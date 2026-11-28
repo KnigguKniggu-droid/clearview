@@ -2,44 +2,36 @@
 
 ## Objective
 
-Deliver the owner's Warm Civic Daylight rebuild of ClearView. It supersedes the dark Guard HUD and the earlier illustrated introduction. The active direction uses warm paper and white surfaces, Inter, 16 px body text, 14 px metadata, a 64 px desktop header, and a 55/45 workspace.
+Build ClearView as a consumer protection and accessibility prototype. The Warm Civic Daylight direction remains active. Research now prioritizes clear choice, predictable review, source evidence, and reversible changes. It does not treat older age, disability, literacy, and temporary stress as one user profile.
 
-The main scenario labels are Medical Bill, Internet Checkout, and Senior Tax Form. The assistant presents a plain review summary. Technical scores and rule details are collapsed. Removing an add-on remains an explicit opt-in.
+## Published runtime and visual access
 
-## Current execution and evidence
+The published runtime is `33d9ac60803c9775182b5b2e45b9ada12aba8c6c`. The public sandbox is https://clearview-brown.vercel.app/. The public expert brief is https://clearview-brown.vercel.app/review/. It includes the verified Code for Change context, project explanation, actual November 28 screenshots, walkthrough, and limitations. No sign-in is required. The extension ZIP is available from the sandbox installation view.
 
-The daylight integrated `npm run verify` passed with exit code 0: 129 tests (56 analyzer, 52 reporting, 21 extension), lint, workspace types, and production builds. Subsequent web filter semantics, review-footer, and import-error fixes passed a fresh web build and all 21 browser tests in 21.1 seconds. The final web assets are index-BArohdx3.js and index-BDzfqFmG.css. Extension assets are index-DwQrynLZ.js and index-BNoosXM1.css; the final unpacked runtime passed. The daylight source is published on GitHub and the live sandbox passes all 21 browser tests. All 29 deployed static files match the verified local build. Visible multi-site checks in the owner's installed Chrome remain pending.
+Web assets: `index-C7WHG3fi.js` / `index-BDzfqFmG.css`. Extension assets: `index-CPfuUct-.js` / `index-DRf4m67Y.css`; content script 28.11 kB. All 34 deployed static files exactly match the local production build. A later Vite development-route fix does not change those production assets.
 
-The web evidence at docs/evidence/daylight-ui-audit.json is dated 2026-11-27T18:10:55.659Z. Its calibrated 7:1 text check found zero violations and zero incomplete checks across workspace, repair review, saved report, and installation at 375/768/1440 px. Browser checks also verified 16 px body/14 px metadata, 44 px controls/52 px primary actions, 3 px focus, 64 px desktop header, and 55/45 desktop panes. Native Tab checks confirmed that the review footer no longer obscures focused choices at all three widths.
+Both interfaces now use Review Suggested Changes to open review without mutation, then Apply Selected Changes to act on the reviewed selection. Optional financial changes remain unselected by default. The extension focuses its review region and returns focus to Restore after success. Web status describes selected or partial changes instead of a whole-page safety guarantee. Charges We Could Identify states that the result is not a complete bill. A report with no included charges no longer implies a verified zero bill.
 
-The unpacked Chromium extension runtime passed at 2026-11-27T18:07:13.843Z. The evidence is docs/evidence/extension-browser-receipt.json. Checks covered 320/420 px widths, 3 px keyboard focus, preserving selected add-ons by default, verified $29.99 monthly removal when selected, restore, and W3C 47 → 41 → 47 findings with exact rollback. The calibrated 7:1 text check produced zero violations and zero incomplete checks in initial, expanded review, and active states. The compact 14 px repair marker fits the narrow progress row, retains its title, and uses the specified colors. Readability repairs use at least 16 px and preserve larger computed sizes. This is isolated Chromium evidence, not the owner's installed-Chrome test or full AAA conformance.
+## Verification
 
-Earlier runtime claims of a custom 7:1 threshold at 17:56 and 18:02 were invalid: the old configuration was ignored. The final runs use a corrected top-level check configuration. A controlled #666-on-white specimen failed at 5.74:1 against an observed 7:1 threshold for both normal and large text; #111827-on-white passed. The final receipts supersede those earlier measurement claims. The palette calculations remain valid.
+November 28 integrated `npm run verify` passed:134 tests (59 analyzer, 52 reporting, 23 extension), lint, types, and production builds. The final local browser suite passed 27/27 in 27.0 seconds. The deployed browser suite passed 27/27 in 39.2 seconds. The isolated unpacked Chromium extension harness passed 29 recorded checks. Evidence: docs/evidence/inclusive-review-verification.json, extension-browser-receipt.json, and deployment-check.json.
 
-The previous dark revision passed 123 unit/integration tests and 21 Chromium browser tests. Those are historical results. They are not a new daylight verification pass. Earlier automated Chromium extension tests do not establish that the rebuilt extension was exercised visibly in the owner's actual Chrome.
+Capturing the review exposed a narrow freshness mismatch: screenshot caret handling changed absent inline styles into empty style attributes. The analyzer skipped three valid actions, including the selected add-on. The fingerprint now treats only absent and exactly empty styles as equivalent; substantive style, price, selection, context, and node-identity changes remain guarded. Unit and actual screenshot regressions passed. The sample now reports 9 changed nodes, 0 skipped actions, and $0.00 monthly after explicit membership removal; restore returns the original state.
 
-The owner's Chrome profile is available through computer use. Its extension installation page is blocked by the tool's explicit `chrome://extensions` protocol restriction; workarounds are forbidden. Loading the unpacked extension requires a manual step after the warm build is ready. Ordinary web-page and visible multi-site extension checks in that Chrome profile are not yet complete. Other profile data remains untouched.
+The initial GitHub CI for 33d9ac6 passed25 sandbox tests but failed2 new review-page tests because Vite's development SPA fallback served the sandbox for /review/. A narrowly scoped development middleware now resolves /review/index.html before the fallback. Both review-page tests pass against the development server. Check the latest GitHub run for final remote status; the first failure is recorded in docs/VERIFICATION.md.
 
-The analyzer supports selective reviewed repairs, protected controls, stale-context rejection, per-action outcomes, live repaired-node counts, and conflict-aware rollback. Receipt parsing separates mixed cadence, annual equivalents, unit rates, credits/refunds, and explicit non-USD currencies. The web app supports local JSON/Markdown export, read-only JSON import, and source-linked removal evidence. The integrated and updated web browser checks passed within their recorded scope.
+## Research and limits
 
-## Design and accessibility boundary
+docs/INCLUSIVE_DESIGN_RESEARCH.md synthesizes primary research and W3C guidance. Its observations distinguish the baseline from implementation follow-through. The private research and outreach working files stay outside the public repository.
 
-The actual daylight palette is recorded in DESIGN.md. Error text #991B1B on #FEF2F2 calculates to 7.596644:1. Warning text #78350F on #FFFBEB calculates to 8.748451:1. Primary, secondary, action, and applied-change text pairs also exceed 7:1 as specified.
+High contrast and automated browser checks do not establish full WCAG AAA conformance. Actual browser zoom, human screen-reader use, switch/voice operation, and participant comprehension remain UNKNOWN. No participant study, financial saving, cancellation, eligibility, or expert endorsement is claimed. The sample portals intentionally contain detectable problems.
 
-These calculations do not certify the app as AAA. Axe results apply only to the tested surfaces and states. Screen-reader behavior and actual browser zoom remain UNKNOWN. The sample portals deliberately retain detectable defects.
+Visible multi-site testing in the owner's installed Chrome remains pending. The computer-use tool blocks chrome://extensions and forbids workarounds. Loading the unpacked build requires the owner's manual step. The isolated automated Chromium result is separate evidence.
 
-GOV.UK type-scale and official Apple typography guidance informed the direction. ClearView does not copy their templates or claim conformance to their complete systems. Wise remains conceptual inspiration; attempted documentation links returned 404.
+## Publication and operations
 
-## Publication and media
+GitHub and Vercel publication authorization persists. No further permission is needed for verified project updates. No video upload or Devpost submission is authorized. The 157.3-second earlier film documents 86676fa and is historical; it does not show Warm Civic Daylight.
 
-Publication authorization to KnigguKniggu-droid/clearview and the signed-in Vercel account persists. The GitHub CLI workflow scope was approved. Do not request that authorization again merely because the visual direction changed. Publish only after the concrete current release passes its checks.
+Repository: outputs/clearview. User deliverables: parent outputs directory. Intermediate work: parent work and repo work. The local preview at http://127.0.0.1:4173 serves built dist files; rebuild before judging changes. Do not copy staging environment files or private outreach records into source or archives.
 
-The current published daylight runtime is `690e28bf19f04c995fa759892de39a18a4be5090`. The earlier published runtime was `86676fa`. The 157.3-second film and comparison reel document that historical runtime and do not show Warm Civic Daylight. They do not freeze current development. No video upload or Devpost submission is authorized.
-
-## Next verification
-
-Inspect the visible extension flow across multiple sites in the owner's installed Chrome after the manual installation step. Record the actual browser, source revision, state, and result separately from automated Chromium runs. Deployment bytes are verified. Release archives and checksums are recorded in the parent outputs folder. Preserve earlier verification as historical evidence.
-
-## Operations
-
-Repository: outputs/clearview. Intermediate work: parent workspace work/product-rebuild. User deliverables: parent workspace outputs. The existing preview is http://127.0.0.1:4173 and serves built dist files. Rebuild before judging the preview. Preserve unrelated processes and other workers' edits. Never copy private staging .env.local files into source or archives.
+Next product work: participant-tested comprehension, actual browser zoom, screen-reader source/return orientation, and the owner's visible Chrome extension checks. Preserve explicit financial choice and conflict-aware rollback.

@@ -1,9 +1,27 @@
 {
-  "checkedAt": "2026-11-27T18:11:37.195534+00:00",
+  "checkedAt": "2026-11-28T19:04:55.993372+00:00",
   "url": "https://clearview-brown.vercel.app",
-  "sourceRevision": "690e28bf19f04c995fa759892de39a18a4be5090",
+  "sourceRevision": "33d9ac60803c9775182b5b2e45b9ada12aba8c6c",
   "status": "PASS",
   "exactStaticAssetMatches": [
+    {
+      "path": "favicon.svg",
+      "bytes": 348,
+      "sha256": "dbb2919b270109d1e66057da62a7c678e239e54b94d953ff2ed3c85910e05a71",
+      "status": 200
+    },
+    {
+      "path": "index.html",
+      "bytes": 655,
+      "sha256": "d252149d20f0c5644b9481c9bf5825462bde22b41b1eba3ae7582f956c791209",
+      "status": 200
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "bytes": 22393,
+      "sha256": "719a0aab18279bc9e42090fa84fb7aae9f72c58fb501d6fb77a2f61fe26e91ff",
+      "status": 200
+    },
     {
       "path": "art/electric-meter.webp",
       "bytes": 63052,
@@ -59,27 +77,21 @@
       "status": 200
     },
     {
-      "path": "assets/index-BArohdx3.js",
-      "bytes": 320042,
-      "sha256": "f54aac0b913933ec71721c613f43264f500761b2f254f468291f51a7e5b7cd7f",
-      "status": 200
-    },
-    {
       "path": "assets/index-BDzfqFmG.css",
       "bytes": 39210,
       "sha256": "1ccce29b40808fca1d58110d945701a94fbebcb409607490dcbfa6e1b25012f0",
       "status": 200
     },
     {
-      "path": "downloads/clearview-extension.zip",
-      "bytes": 443639,
-      "sha256": "3c4f547af5828d3a88a33b16444b73f0cc16c8e2624e1527b8bb5498210a4e20",
+      "path": "assets/index-C7WHG3fi.js",
+      "bytes": 320502,
+      "sha256": "ca31ebb988ea672274ac2080c83a028289598b19cf45b4add08632bd1d46395c",
       "status": 200
     },
     {
-      "path": "favicon.svg",
-      "bytes": 348,
-      "sha256": "dbb2919b270109d1e66057da62a7c678e239e54b94d953ff2ed3c85910e05a71",
+      "path": "downloads/clearview-extension.zip",
+      "bytes": 443864,
+      "sha256": "b2bfbe573898659527338fbc13d731e4a3d6890b41a4485742a13faca5acf5db",
       "status": 200
     },
     {
@@ -167,19 +179,37 @@
       "status": 200
     },
     {
-      "path": "index.html",
-      "bytes": 655,
-      "sha256": "5541f80da146ba4e5630686934a184abe3a0a47dc46b496d1afd37c16134536b",
+      "path": "review/applied.png",
+      "bytes": 198691,
+      "sha256": "92960bf6223d155b4ebb56d33b326d516380aa466dce1f4bfdb92a07dab61718",
       "status": 200
     },
     {
-      "path": "THIRD_PARTY_NOTICES.txt",
-      "bytes": 22393,
-      "sha256": "719a0aab18279bc9e42090fa84fb7aae9f72c58fb501d6fb77a2f61fe26e91ff",
+      "path": "review/capture.json",
+      "bytes": 317,
+      "sha256": "ede4d2fd1c8f5ef6c82243dca8741198fe2d9cc57b0149c296d5e522a08677f0",
+      "status": 200
+    },
+    {
+      "path": "review/index.html",
+      "bytes": 11765,
+      "sha256": "3f9d0d23a4373eb8b15c5c384ad30b8649e6b106fdec9f6d03a127fa7be2c10e",
+      "status": 200
+    },
+    {
+      "path": "review/review.png",
+      "bytes": 221278,
+      "sha256": "92e30879e2404a023b3a0428205f50f5a8e5ae2c6e0e4f1acffc0a4eae49abdb",
+      "status": 200
+    },
+    {
+      "path": "review/workspace.png",
+      "bytes": 202066,
+      "sha256": "bdc3c2e8262face2552b64324bdbe3445864a2a84c9af0a42a2d77800e85d606",
       "status": 200
     }
   ],
-  "standaloneStatus": 200,
+  "standaloneRouteStatus": 200,
   "headers": {
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "no-referrer"

@@ -27,6 +27,7 @@ test('review brief reflows with text spacing and retains high contrast', async (
   for (const width of [375, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto('/review/');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Understand the page.');
     await page.addStyleTag({ content: '* { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important; } p { margin-bottom: 2em !important; }' });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     const result = await new AxeBuilder({ page, axeSource: contrastSource }).analyze();

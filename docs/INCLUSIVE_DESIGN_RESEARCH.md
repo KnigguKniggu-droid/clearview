@@ -84,3 +84,15 @@ The rules require original work created during the event and student entrants ab
 ## Conclusion
 
 ClearView's useful contribution depends on making the boundary between observation and action visible. The assistant should help a person inspect evidence and choose a limited change while leaving uncertainty understandable. The next release decision should therefore attach each claim to its evidence: fixture tests for mutation behavior, actual assistive-technology sessions for operation, and participant explanations for comprehension. Any later claim about savings or sustained independence needs a separate evaluation designed for that outcome.
+
+## Implementation follow-through — 28 November 2026
+
+This note updates implementation status after the research baseline above. It preserves the original observations, recommendations, and study plan. The project lead supplied the following verified release results; this report-writing step did not rerun them.
+
+**Implemented:** both applications now separate “Review Suggested Changes” from “Apply Selected Changes.” Charge headings describe identified page evidence. A scan that identifies no qualifying charges does not present that absence as a verified zero bill. The empty-versus-absent style freshness fix prevents that superficial difference from blocking a reviewed repair while preserving checks for meaningful page changes.
+
+**Verified checks:** `npm run verify` passed **134 tests**: 59 analyzer, 52 reporting, and 23 extension tests. Lint, type checks, and builds passed. **27 local browser tests and 27 deployed browser tests passed.** The isolated Chromium extension run passed **29 runtime checks**. The lead also verified an exact match for **34 deployed files**. These results support their tested scope; they do not establish whole-product accessibility conformance or participant comprehension.
+
+The public [project review page](https://clearview-brown.vercel.app/review/) now provides the project brief, actual screenshots, and hackathon context. The first CI attempt failed because the development server treated `/review/` as an SPA fallback. The lead fixed that route and confirmed two targeted development-server tests passed. The final CI result is tracked separately in the project’s [GitHub Actions runs](https://github.com/KnigguKniggu-droid/clearview/actions).
+
+**Still UNKNOWN:** outcomes from the proposed user study, human screen-reader operation, and actual browser-zoom testing. The isolated Chromium checks do not substitute for those evaluations. Benefits, sustained financial outcomes, and expert endorsement remain unestablished.

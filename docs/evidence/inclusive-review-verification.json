@@ -24,5 +24,21 @@
     "Human screen-reader operation and actual browser zoom remain UNKNOWN",
     "No full AAA certification",
     "Installed Chrome multi-site checks remain pending"
-  ]
+  ],
+  "publishedRuntime": "33d9ac60803c9775182b5b2e45b9ada12aba8c6c",
+  "deployedBrowser": {
+    "passed": 27,
+    "durationSeconds": 39.2
+  },
+  "deployment": {
+    "exactStaticFileMatches": 34,
+    "status": "PASS"
+  },
+  "developmentRouteRegression": {
+    "initialCi": "25 passed, 2 failed",
+    "cause": "Vite development SPA fallback served the sandbox at /review/",
+    "fix": "Resolve static review index before fallback",
+    "targetedDevelopmentTests": 2,
+    "status": "PASS"
+  }
 }
