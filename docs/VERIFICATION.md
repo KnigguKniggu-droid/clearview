@@ -2,9 +2,20 @@
 
 Initial checks ran November 26, 2026. Subsequent redesign and publication checks ran November 27. Each section identifies its revision or stage. Later evidence supersedes earlier measurements only for the stated check.
 
-## Current stage — Warm Civic Daylight, November 27
+## Current stage — review clarity and expert review materials, November 28
 
-This section records the current stage. The earlier sections below remain historical evidence and are not deleted. Warm Civic Daylight supersedes the dark Guard HUD and the older `86676fa` video interface.
+- `npm run verify`: PASS, exit 0. 134 tests: 59 analyzer, 52 reporting, 23 extension. Lint, workspace type checks, and production builds passed.
+- Full local browser suite: PASS, 27/27 in 27.0 seconds. Includes review-before-apply, cancellation, explicit add-on removal, exact and conflict-aware restore, absence of misleading zero totals, text-spacing overrides, screenshot freshness, and the public review page.
+- Unpacked Chromium extension harness: PASS, 29 recorded checks at `2026-11-28T19:02:46.061Z` (see the receipt for its exact timestamp). Review focuses its region without changing the page; Apply is separate; optional extras remain explicit. W3C checks include exact rollback. This is not the owner's installed-Chrome session.
+- Actual screenshots: `apps/web-sandbox/public/review/`. Captured from the built local sample at 1440×1000 with fictional data. The public brief explains the hackathon, project, walkthrough, and limitations.
+- Screenshot capture first exposed a regression: caret handling materialized `style=""` where an input had no style attribute. The freshness check skipped three valid actions, including the selected add-on; monthly remained $29.99. The fix normalizes only absent versus exactly empty inline styles. Real style, selection, price, context, and identity changes remain guarded. The capture now shows $0.00, 9 changed nodes, and 0 skipped actions. New tests cover both equivalent representations and reject substantive style changes.
+- The first capture/runtime attempt returned `net::ERR_CONNECTION_REFUSED` because the old preview process had stopped. Starting the built preview resolved that environment failure. Final runs above used the running preview.
+
+These checks do not establish participant comprehension, full WCAG AAA conformance, real cancellation or savings, actual browser zoom behavior, or human screen-reader performance. The previous dated results below remain historical evidence.
+
+## Historical stage — Warm Civic Daylight, November 27
+
+This section records the November 27 stage. The earlier sections below remain historical evidence and are not deleted. Warm Civic Daylight supersedes the dark Guard HUD and the older `86676fa` video interface.
 
 | Check | Current observed status |
 | --- | --- |

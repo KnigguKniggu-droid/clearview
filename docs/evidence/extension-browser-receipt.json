@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-27T18:07:13.843Z",
+  "checkedAt": "2026-11-28T19:02:46.061Z",
   "status": "PASS",
   "browser": "Chrome/159.0.8154.6",
   "method": "Real unpacked Chromium extension; CDP Extensions.triggerAction invokes the toolbar action. No host permission changes.",
@@ -80,6 +80,24 @@
       "findings": "10"
     },
     {
+      "name": "Native Tab and Enter open the focused review without changing the page",
+      "id": "change-review",
+      "outline": "3px",
+      "hidden": false,
+      "applyText": "Apply Selected Changes",
+      "sourceBeforeReview": {
+        "badges": 0,
+        "checked": true,
+        "label": null
+      },
+      "sourceAfterReview": {
+        "badges": 0,
+        "checked": true,
+        "label": null
+      },
+      "passed": true
+    },
+    {
       "name": "Sidepanel 320px has no horizontal overflow",
       "viewport": 320,
       "content": 320
@@ -96,7 +114,7 @@
       "thresholds": [
         "7:1"
       ],
-      "measuredPasses": 170
+      "measuredPasses": 171
     },
     {
       "name": "Self-hosted Inter font loaded",
@@ -110,12 +128,6 @@
         }
       ],
       "computed": "Inter, sans-serif"
-    },
-    {
-      "name": "Native Tab and Enter reach the review with 3px focus",
-      "id": "change-review",
-      "outline": "3px",
-      "passed": true
     },
     {
       "name": "Current monthly extra is linked to its real option source",
@@ -132,14 +144,18 @@
       "passed": true
     },
     {
+      "name": "Apply Selected Changes returns focus to Restore Original Page",
+      "passed": true
+    },
+    {
       "name": "Default selection repairs access while preserving chosen subscription",
       "passed": true
     },
     {
       "name": "Score count-up settles to actual report values",
       "during": [
-        68,
-        32
+        88,
+        74
       ],
       "settled": [
         {

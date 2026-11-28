@@ -93,12 +93,32 @@ export function SidePanelApp() {
   const [notice, setNotice] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
   const [selection, setSelection] = useState<string[]>([]);
+  const [reviewOpen, setReviewOpen] = useState(false);
   const [stale, setStale] = useState(false);
   const [operation, setOperation] = useState<OperationResult>();
   const [removedExtras, setRemovedExtras] = useState<FinancialCommitment[]>([]);
   const epoch = useRef(0);
   const tabId = useRef<number | null>(null);
+  const reviewRegion = useRef<HTMLElement>(null);
+  const primaryAction = useRef<HTMLButtonElement>(null);
+  const focusAfterApply = useRef(false);
   const report = result?.report;
+
+  function focusReview() {
+    reviewRegion.current?.scrollIntoView?.({ block: 'start', behavior: 'auto' });
+    reviewRegion.current?.focus({ preventScroll: true });
+  }
+  function openReview() {
+    if (reviewOpen) focusReview();
+    else setReviewOpen(true);
+  }
+  useEffect(() => { if (reviewOpen) focusReview(); }, [reviewOpen]);
+  useEffect(() => {
+    if (!busy && focusAfterApply.current) {
+      focusAfterApply.current = false;
+      primaryAction.current?.focus();
+    }
+  }, [busy, result]);
 
   useEffect(() => {
     let disposed = false;
@@ -111,6 +131,8 @@ export function SidePanelApp() {
       setNotice('');
       setFilter('all');
       setSelection([]);
+      setReviewOpen(false);
+      focusAfterApply.current = false;
       setStale(false);
       setOperation(undefined);
       setRemovedExtras([]);
@@ -186,6 +208,8 @@ export function SidePanelApp() {
       setResult({ tabId: current.id, documentToken: response.documentToken, reportId: response.reportId, url: response.url, report: response.report, selectedMonthlyOptionIds: response.selectedMonthlyOptionIds ?? [] });
       if (action !== 'locate') {
         setSelection(defaultSelection(response.report));
+        setReviewOpen(false);
+        focusAfterApply.current = action === 'apply';
         setStale(false);
         setOperation(response.operation);
       }
@@ -240,17 +264,16 @@ export function SidePanelApp() {
           {report.safeModeActive ? <p>{report.repairSummary.nodes} page items currently repaired. These changes do not make the entire page safe or certified.</p> : <p>Review these automated findings before you continue. Optional choices stay selected unless you choose to change them.</p>}
           {!report.safeModeActive && currentExtras.length > 0 && <p className="extra-summary"><strong>{money(extraMonthly)}/month</strong> in currently selected extras.</p>}
           {removedExtras.length > 0 && <p className="extra-summary"><strong>{money(removedMonthly)}/month</strong> in selected monthly extras removed from this page. Confirm the provider’s total; this does not cancel a subscription.</p>}
-          <button className={`safe-button ${report.safeModeActive ? 'active' : ''}`} aria-pressed={report.safeModeActive} disabled={busy || (!report.safeModeActive && (stale || selection.length === 0))} onClick={() => { void run(report.safeModeActive ? 'revert' : 'apply'); }}>{report.safeModeActive ? <RotateCcw size={21} aria-hidden="true" /> : <ShieldCheck size={21} aria-hidden="true" />}<span>{report.safeModeActive ? 'Restore Original Page' : 'Protect Me & Fix This Page'}</span></button>
-          <p className="action-scope">{report.safeModeActive ? 'Restores recorded properties. Later conflicting changes are preserved.' : `${selection.length} reviewed changes selected. Financial extras need your explicit choice below.`}</p>
-          {!report.safeModeActive && <button className="review-link" onClick={() => { const section = document.getElementById('change-review'); section?.scrollIntoView({ block: 'start', behavior: 'auto' }); section?.focus(); }}>Review the selected changes</button>}
+          <button ref={primaryAction} className={`safe-button ${report.safeModeActive ? 'active' : ''}`} aria-expanded={report.safeModeActive ? undefined : reviewOpen} aria-controls={report.safeModeActive ? undefined : 'change-review'} disabled={busy || (!report.safeModeActive && (stale || repairable.length === 0))} onClick={() => { if (report.safeModeActive) void run('revert'); else openReview(); }}>{report.safeModeActive ? <RotateCcw size={21} aria-hidden="true" /> : <ShieldCheck size={21} aria-hidden="true" />}<span>{report.safeModeActive ? 'Restore Original Page' : 'Review Suggested Changes'}</span></button>
+          <p className="action-scope">{report.safeModeActive ? 'Restores recorded properties. Later conflicting changes are preserved.' : repairable.length === 0 ? 'No supported local changes in this report. Review the remaining issues on the page.' : 'Review the choices before applying. Opening the review does not change the page.'}</p>
         </section>
         {(report.repairState === 'expired' || report.repairState === 'partial') && <p className="session-warning" role="status">{report.repairState === 'expired' ? 'The site changed the recorded repairs. Review the current findings before choosing new changes.' : 'Some recorded repairs changed or disappeared. Restore the remaining changes before choosing a new set.'}</p>}
         {operation && <p className="operation-result">{operationNotice(operation)}</p>}
-        <section className="receipt card" aria-labelledby="receipt-title"><div className="section-title"><Receipt size={23} aria-hidden="true" /><h2 id="receipt-title">What You Are Actually Paying</h2></div><p className="receipt-scope">Identified amounts from this page, not a verified bill. Fixed USD charges only. Confirm the provider’s final amount.</p>{included.length > 0 && <div className="totals"><div><span>Due now · identified</span><strong key={`today-${report.summary.totalImmediateDue}`}>{money(report.summary.totalImmediateDue)}</strong></div><div><span>Monthly · identified</span><strong key={`monthly-${report.summary.totalRecurringMonthly}`}>{money(report.summary.totalRecurringMonthly)}</strong></div></div>}{included.length ? <ul>{included.map(item => <ReceiptLine key={item.id} item={item} locate={locate} busy={busy || stale} />)}</ul> : <p className="empty-line">No current fixed USD amount identified. That does not mean the page is free.</p>}{removedExtras.length > 0 && <ul className="removed-extras">{removedExtras.map(item => <ReceiptLine key={item.id} item={item} locate={locate} busy={busy || stale} removed />)}</ul>}{excluded.length > 0 && <details><summary>Other price disclosures ({excluded.length})</summary><ul>{excluded.map(item => <ReceiptLine key={item.id} item={item} locate={locate} busy={busy || stale} removed={removedExtras.some(removed => removed.id === item.id)} />)}</ul></details>}</section>
-        {!report.safeModeActive && <section id="change-review" tabIndex={-1} className="repair-preview card" aria-labelledby="repair-title"><h2 id="repair-title">Choose what changes</h2><p>Read each choice before applying. Issue filters do not change this selection.</p>{[{ financial: false, title: 'Make the page easier to read and use' }, { financial: true, title: 'Optional extras — your choice' }].map(group => {
+        <section className="receipt card" aria-labelledby="receipt-title"><div className="section-title"><Receipt size={23} aria-hidden="true" /><h2 id="receipt-title">Charges We Could Identify</h2></div><p className="receipt-scope">Identified amounts from this page, not a verified bill. Fixed USD charges only. Confirm the provider’s final amount.</p>{included.length > 0 && <div className="totals"><div><span>Due now · identified</span><strong key={`today-${report.summary.totalImmediateDue}`}>{money(report.summary.totalImmediateDue)}</strong></div><div><span>Monthly · identified</span><strong key={`monthly-${report.summary.totalRecurringMonthly}`}>{money(report.summary.totalRecurringMonthly)}</strong></div></div>}{included.length ? <ul>{included.map(item => <ReceiptLine key={item.id} item={item} locate={locate} busy={busy || stale} />)}</ul> : <p className="empty-line">No current fixed USD amount identified. That does not mean the page is free.</p>}{removedExtras.length > 0 && <ul className="removed-extras">{removedExtras.map(item => <ReceiptLine key={item.id} item={item} locate={locate} busy={busy || stale} removed />)}</ul>}{excluded.length > 0 && <details><summary>Other price disclosures ({excluded.length})</summary><ul>{excluded.map(item => <ReceiptLine key={item.id} item={item} locate={locate} busy={busy || stale} removed={removedExtras.some(removed => removed.id === item.id)} />)}</ul></details>}</section>
+        {!report.safeModeActive && <section ref={reviewRegion} id="change-review" hidden={!reviewOpen} tabIndex={-1} className="repair-preview card" aria-labelledby="repair-title"><h2 id="repair-title">Review suggested changes</h2><p>Read each choice before applying. Issue filters do not change this selection. Optional extras are not selected by default.</p>{[{ financial: false, title: 'Make the page easier to read and use' }, { financial: true, title: 'Optional extras — your choice' }].map(group => {
           const choices = repairable.filter(item => (item.ruleId === 'DP-001') === group.financial);
           return choices.length > 0 && <fieldset key={group.title} disabled={busy || stale}><legend>{group.title}</legend>{group.financial && <p>Check a change only if you want to uncheck that option on the page.</p>}{choices.map(item => <label className="repair-option" data-rule={item.ruleId} key={item.id}><input type="checkbox" checked={selection.includes(item.id)} onChange={event => choose(item.id, event.target.checked)} /><span><strong>{group.financial ? 'Uncheck this option' : item.title}</strong><span>{item.evidenceText || item.recommendedAction}</span></span></label>)}</fieldset>;
-        })}{repairable.length === 0 && <p>No supported local changes in this report. Review the remaining issues on the page.</p>}</section>}
+        })}<p>{selection.length} {selection.length === 1 ? 'change selected' : 'changes selected'}. Only the selected changes will be applied to this page.</p><button className="apply-button" disabled={busy || stale || selection.length === 0} onClick={() => { void run('apply'); }}><Check size={21} aria-hidden="true" />Apply Selected Changes</button></section>}
         <section className="audit" aria-labelledby="audit-title"><div className="section-title"><ShieldAlert size={23} aria-hidden="true" /><h2 id="audit-title">What needs attention</h2><span className="count">{report.summary.totalFindings}</span></div><div className="filters" aria-label="Filter issues">{filters.map(item => <button key={item.value} aria-pressed={filter === item.value} onClick={() => setFilter(item.value)}>{item.label}</button>)}</div><div className="finding-list">{matching.map(finding => <Finding key={finding.id} finding={finding} locate={locate} busy={busy || stale} />)}{!matching.length && <div className="empty card"><Check size={25} aria-hidden="true" /><p>No issues in this filter.</p><span>Other issues may still be present on the page.</span></div>}</div></section>
         <details className="score-details card"><summary>View automated check scores</summary><section className="scores" aria-label="Page scores"><Score label="Trust checks" value={report.summary.trustScore} before={before?.trustScore} /><Score label="Access checks" value={report.summary.accessibilityScore} before={before?.accessibilityScore} /></section><p className="score-note">These heuristic scores are not a safety or accessibility certification.</p></details>
         <div className="report-tools"><p className="footnote">Scanned {new Date(report.timestamp).toLocaleTimeString()}. {stale ? 'Please rescan this changed page.' : 'Relevant page changes are checked again before applying.'}</p><button className="export-button" disabled={busy} onClick={downloadReport}><Download size={19} aria-hidden="true" /> Save report JSON</button></div>

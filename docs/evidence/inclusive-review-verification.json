@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-11-28T19:03:59.489182+00:00",
+  "status": "PASS",
+  "unitIntegration": {
+    "analyzer": 59,
+    "reporting": 52,
+    "extension": 23,
+    "total": 134
+  },
+  "lint": "PASS",
+  "typecheck": "PASS",
+  "productionBuild": "PASS",
+  "localBrowser": {
+    "passed": 27,
+    "durationSeconds": 27.0
+  },
+  "extensionRuntime": {
+    "status": "PASS",
+    "checkCount": 29,
+    "checkedAt": "2026-11-28T19:02:46.061Z"
+  },
+  "limits": [
+    "No participant study completed",
+    "Human screen-reader operation and actual browser zoom remain UNKNOWN",
+    "No full AAA certification",
+    "Installed Chrome multi-site checks remain pending"
+  ]
+}

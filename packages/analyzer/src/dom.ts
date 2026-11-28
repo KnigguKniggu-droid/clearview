@@ -8,7 +8,12 @@ function targetSignature(element: HTMLElement): string {
   const checkbox = element.tagName === 'INPUT' && (element as HTMLInputElement).type === 'checkbox';
   return JSON.stringify({
     tag: element.tagName,
-    attributes: ['type', 'required', 'disabled', 'aria-disabled', 'aria-label', 'role', 'tabindex', 'style', 'placeholder', 'name'].map(name => element.getAttribute(name)),
+    attributes: ['type', 'required', 'disabled', 'aria-disabled', 'aria-label', 'role', 'tabindex', 'style', 'placeholder', 'name'].map(name => {
+      const value = element.getAttribute(name);
+      // CSSOM/caret tooling may leave style="" where no inline style existed.
+      // Only that empty representation is equivalent; real style changes stay stale.
+      return name === 'style' && value === null ? '' : value;
+    }),
     checked: checkbox ? (element as HTMLInputElement).checked : undefined,
     visible: isVisible(element),
     text: checkbox ? labelText(element) || visibleText(element.parentElement?.parentElement ?? element.parentElement ?? element) : visibleText(element),

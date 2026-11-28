@@ -28,3 +28,9 @@
 - A sticky dialog footer covered focused choices at both 375 px and 1440 px. Native Tab navigation exposed the obstruction that a simple focus-ring check missed. The review footer now stays in normal flow, and the browser suite checks focused controls against its bounds.
 - Repair annotations are part of ClearView's own UI. The old 10 px labels violated its 14 px metadata floor. Compact 14 px checkmarks preserve the annotation without adding long text to tight host rows; repaired text uses at least 16 px and preserves larger computed sizes.
 - Automatic rescans must not dismiss unrelated errors. A deployed test exposed an import error being cleared by a later scan. Only an explicit Rescan clears that error now; the regression changes a real checkbox and waits for the receipt update before asserting the import error is still visible.
+
+## Inclusive review lessons — November 28
+
+- The same action label opened review in the web app but immediately applied changes in the extension. Keep Review and Apply separate and consistent. Test mutation and focus behavior, not just text.
+- Screenshot caret handling can materialize an empty inline style. In a freshness signature, absent and exactly empty styles can be equivalent while real style strings remain strict. Preserve the original attribute representation for rollback.
+- High contrast is not evidence of comprehension. Distinguish age, literacy, disability, stress, and assistive strategy; test task understanding with participants rather than claiming one universal accessible design.

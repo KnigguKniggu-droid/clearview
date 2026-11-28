@@ -55,10 +55,9 @@ h3 { font-size: 18px; line-height: 1.4; font-weight: 700; }
 .summary-card.applied>svg, .summary-card.applied h2 { color: var(--safe); }
 .extra-summary { margin-top: 14px; }
 .extra-summary strong { font-variant-numeric: tabular-nums; color: var(--ink); }
-.safe-button { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 52px; padding: 13px 12px; margin-top: 20px; background: var(--primary); color: white; border: 1.5px solid var(--primary); border-radius: 8px; font-weight: 700; }
+.safe-button, .apply-button { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 52px; padding: 13px 12px; margin-top: 20px; background: var(--primary); color: white; border: 1.5px solid var(--primary); border-radius: 8px; font-weight: 700; }
 .safe-button.active { color: var(--primary); background: white; }
 .summary-card .action-scope { margin-top: 10px; font-size: 14px; color: var(--secondary); }
-.review-link { width: 100%; margin-top: 12px; text-decoration: underline; text-underline-offset: 3px; color: var(--primary); background: transparent; padding: 8px 0; }
 .session-warning { padding: 14px; margin-top: 18px; color: var(--warning-text); background: var(--warning-bg); border: 1.5px solid var(--warning-border); border-radius: 8px; }
 .operation-result { margin: 14px 0 0; font-size: 14px; color: var(--secondary); }
 .receipt { margin-top: 24px; }
@@ -138,9 +137,9 @@ details { margin-top: 16px; }
 footer { display: flex; align-items: flex-start; gap: 8px; padding: 20px 16px; margin-top: 20px; border-top: 1.5px solid var(--border); font-size: 14px; color: var(--secondary); }
 ::selection { color: white; background: var(--primary); }
 @media (hover:hover) and (pointer:fine) {
-  .safe-button:hover:not(:disabled), .filters button[aria-pressed=true]:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: white; }
+  .safe-button:hover:not(:disabled), .apply-button:hover:not(:disabled), .filters button[aria-pressed=true]:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: white; }
   .safe-button.active:hover:not(:disabled), .scan-button:hover:not(:disabled), .export-button:hover:not(:disabled), .finding-bottom button:hover:not(:disabled) { background: #F1F5F9; border-color: var(--primary-hover); color: var(--primary-hover); }
-  .source-link:hover:not(:disabled), .review-link:hover { color: var(--primary-hover); text-decoration: underline; text-underline-offset: 3px; }
+  .source-link:hover:not(:disabled) { color: var(--primary-hover); text-decoration: underline; text-underline-offset: 3px; }
   .filters button:hover:not([aria-pressed=true]) { background: #F1F5F9; }
 }
 @media (max-width:359px) { .totals { grid-template-columns: 1fr; } .totals>div+div { padding-top: 12px; border-top: 1.5px solid var(--border); } .brand { padding-inline: 16px; } .brand h1 { font-size: 21px; } .card { padding-inline: 14px; } }

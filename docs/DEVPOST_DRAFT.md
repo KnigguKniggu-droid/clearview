@@ -16,9 +16,9 @@ ClearView inspects a page in the browser. It reports selected recurring add-ons,
 
 The receipt view separates identifiable immediate charges from fixed monthly commitments. It retains context for future, annual, unknown, and usage-based prices. It summarizes page evidence; it does not replace a contract or guarantee a complete bill.
 
-Safe Mode applies supported changes, such as unchecking selected add-ons, making disclosures readable, adding inferred input labels, and enabling keyboard activation for supported controls. Revert restores the recorded properties. The user keeps control of the page and the final decision.
+Review Suggested Changes opens a review without changing the page. Apply Selected Changes applies the selected supported changes, such as making disclosures readable, adding inferred input labels, and enabling keyboard activation for supported controls. Removing an add-on requires an explicit choice. Restore reverses recorded properties where the page has not since changed and preserves later conflicting edits. The user keeps control of the page and the final decision.
 
-The sandbox contains three simulated scenarios: medical intake and billing, telecom checkout, and electricity enrollment. The Chrome extension brings the shared analyzer to supported active browser tabs.
+The sandbox contains three simulated scenarios: medical intake and billing, internet checkout, and a senior tax form. The Chrome extension brings the shared analyzer to supported active browser tabs.
 
 ## How we built it
 
@@ -53,8 +53,8 @@ TypeScript, React, Vite, Tailwind CSS, Lucide, npm workspaces, Vitest, JSDOM, Ch
 | Live demo URL | https://clearview-brown.vercel.app |
 | Source repository URL | https://github.com/KnigguKniggu-droid/clearview |
 | Demo video URL | Not published; local 157.3-second film, captions, and review copy are delivered. See VIDEO_VERIFICATION.md. |
-| Extension release URL | Not published |
+| Extension release URL | https://clearview-brown.vercel.app/downloads/clearview-extension.zip (developer preview; manual unpacked installation) |
 | Team member names | Owner must provide |
 | Participant eligibility | Owner must confirm against current event rules |
-| Test and browser evidence | Published runtime86676fa passed33analyzer tests,6extension integration tests, and13Chromium browser tests; actual extension tested on W3C educational page; see docs/VERIFICATION.md |
+| Test and browser evidence | November 28 local verification:134 unit/integration tests,27 browser tests,lint,types,builds,and unpacked Chromium extension checks passed. See docs/VERIFICATION.md for exact scope and deployed evidence. |
 | AI and third-party attribution | Codex-assisted implementation and review with ECC and documented design skills. Intro/scenario artwork generated with Limora. Third-party notices are included. Video uses local Microsoft Zira narration. See FRONTEND_SKILLS.md, DESIGN_REFERENCES.md, and ARTWORK_PROVENANCE.md. |

@@ -67,6 +67,14 @@ async function click(panel, selector) {
   await panel.send('Input.dispatchMouseEvent', { type: 'mousePressed', ...point, button: 'left', clickCount: 1 });
   await panel.send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...point, button: 'left', clickCount: 1 });
 }
+async function openReview(panel) {
+  await click(panel, '.safe-button:not(.active)');
+  await until(() => panel.evaluate(`document.querySelector('#change-review')?.hidden === false`), 'explicit change review');
+}
+async function applyReviewed(panel) {
+  await openReview(panel);
+  await click(panel, '.apply-button');
+}
 try {
   const browser = context.browser();
   const browserSession = await browser.newBrowserCDPSession();
@@ -139,6 +147,21 @@ try {
   const localBefore = await panel.evaluate(`({totals:Array.from(document.querySelectorAll('.totals strong')).map(e=>e.textContent), findings:document.querySelector('.count')?.textContent,error:document.querySelector('.error')?.textContent})`);
   receipt.checks.push({ name: 'Local medical report through real sidepanel', ...localBefore });
   if (localBefore.totals.join('|') !== '$334.00|$29.99') throw new Error(`Unexpected local receipt: ${JSON.stringify(localBefore)}`);
+  const reviewClosed = await panel.evaluate(`document.querySelector('#change-review')?.hidden && document.querySelector('.safe-button')?.textContent === 'Review Suggested Changes'`);
+  if (!reviewClosed) throw new Error('The review should start closed behind the explicitly named review action.');
+  const sourceBeforeReview = await page.locator('body').evaluate(element => ({ badges: element.querySelectorAll('[data-clearview-badge]').length, checked: element.querySelector('input[type=checkbox]').checked, label: element.querySelector('input[placeholder]').getAttribute('aria-label') }));
+  await panel.evaluate("document.querySelector('.scan-button').focus()");
+  await panel.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+  await panel.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+  const reviewFocused = await panel.evaluate("document.activeElement?.classList.contains('safe-button')");
+  if (!reviewFocused) throw new Error('Keyboard traversal did not reach the review action.');
+  await panel.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r', unmodifiedText: '\r' });
+  await panel.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+  await until(() => panel.evaluate(`document.activeElement?.id === 'change-review'`), 'keyboard review focus');
+  const keyboardReview = await panel.evaluate("({id:document.activeElement?.id,outline:getComputedStyle(document.activeElement).outlineWidth,hidden:document.querySelector('#change-review').hidden,applyText:document.querySelector('.apply-button')?.textContent})");
+  const sourceAfterReview = await page.locator('body').evaluate(element => ({ badges: element.querySelectorAll('[data-clearview-badge]').length, checked: element.querySelector('input[type=checkbox]').checked, label: element.querySelector('input[placeholder]').getAttribute('aria-label') }));
+  if (keyboardReview.id !== 'change-review' || keyboardReview.outline !== '3px' || keyboardReview.hidden || keyboardReview.applyText !== 'Apply Selected Changes' || JSON.stringify(sourceBeforeReview) !== JSON.stringify(sourceAfterReview)) throw new Error(`Review did not focus without applying: ${JSON.stringify({ keyboardReview, sourceBeforeReview, sourceAfterReview })}`);
+  receipt.checks.push({ name: 'Native Tab and Enter open the focused review without changing the page', ...keyboardReview, sourceBeforeReview, sourceAfterReview, passed: true });
   for (const width of [320, 420]) {
     await panel.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
     await panel.evaluate('window.scrollTo(0,0)');
@@ -158,18 +181,6 @@ try {
   const fonts = await panel.evaluate(`document.fonts.ready.then(()=>({ui:document.fonts.check('16px "Inter"'),data:document.fonts.check('700 16px "Inter"'),faces:Array.from(document.fonts).map(face=>({family:face.family,status:face.status,weight:face.weight})),computed:getComputedStyle(document.body).fontFamily}))`);
   receipt.checks.push({ name: 'Self-hosted Inter font loaded', ...fonts });
   if (!fonts.ui || !fonts.data) throw new Error('Inter panel font did not load.');
-  await panel.evaluate("document.querySelector('.scan-button').focus()");
-  for (let key = 0; key < 2; key++) {
-    await panel.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
-    await panel.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
-  }
-  const reviewFocused = await panel.evaluate("document.activeElement?.classList.contains('review-link')");
-  if (!reviewFocused) throw new Error('Keyboard traversal did not reach the review action.');
-  await panel.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r', unmodifiedText: '\r' });
-  await panel.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
-  const keyboardReview = await panel.evaluate("({id:document.activeElement?.id,outline:getComputedStyle(document.activeElement).outlineWidth})");
-  if (keyboardReview.id !== 'change-review' || keyboardReview.outline !== '3px') throw new Error(`Review did not receive visible keyboard focus: ${JSON.stringify(keyboardReview)}`);
-  receipt.checks.push({ name: 'Native Tab and Enter reach the review with 3px focus', ...keyboardReview, passed: true });
   const selectedExtra = await panel.evaluate("document.querySelector('.extra-summary')?.textContent");
   if (!selectedExtra?.includes('$29.99/month in currently selected extras')) throw new Error('Selected extra lacks exact DOM-linked amount.');
   receipt.checks.push({ name: 'Current monthly extra is linked to its real option source', text: selectedExtra, passed: true });
@@ -188,7 +199,7 @@ try {
     row.innerHTML = '<input type="checkbox" checked> Late monthly membership $99/mo';
     document.body.append(row);
   });
-  await click(panel, '.safe-button');
+  await click(panel, '.apply-button');
   await until(() => panel.evaluate(`Boolean(document.querySelector('.error'))`), 'stale review rejection');
   const staleChoicePreserved = await page.locator('#late-subscription input').isChecked();
   const staleDisabled = await panel.evaluate(`document.querySelector('.safe-button').disabled`);
@@ -199,16 +210,19 @@ try {
   await until(() => panel.evaluate(`!document.querySelector('.error') && !document.querySelector('.safe-button').disabled`), 'fresh review');
   const addonDefault = await panel.evaluate(`document.querySelector('[data-rule="DP-001"] input').checked`);
   if (addonDefault) throw new Error('Optional financial change was selected by default.');
-  await click(panel, '.safe-button');
-  await until(() => panel.evaluate(`document.querySelector('.safe-button')?.getAttribute('aria-pressed')==='true'`), 'selected readability repairs');
+  await applyReviewed(panel);
+  await until(() => panel.evaluate(`document.querySelector('.safe-button')?.classList.contains('active')===true`), 'selected readability repairs');
+  await until(() => panel.evaluate(`document.activeElement === document.querySelector('.safe-button') && document.activeElement.textContent === 'Restore Original Page'`), 'focus returns to Restore');
+  receipt.checks.push({ name: 'Apply Selected Changes returns focus to Restore Original Page', passed: true });
   const keptChoice = await page.locator('input[type=checkbox]').isChecked();
   if (!keptChoice || !await page.locator('input[placeholder]').first().getAttribute('aria-label')) throw new Error('Readability repair did not preserve the intended add-on.');
   receipt.checks.push({ name: 'Default selection repairs access while preserving chosen subscription', passed: true });
   await click(panel, '.safe-button');
-  await until(() => panel.evaluate(`document.querySelector('.safe-button')?.getAttribute('aria-pressed')==='false'`), 'selected repairs reverted');
+  await until(() => panel.evaluate(`document.querySelector('.safe-button')?.classList.contains('active')===false`), 'selected repairs reverted');
+  await openReview(panel);
   await click(panel, '[data-rule="DP-001"] input');
-  await click(panel, '.safe-button');
-  await until(() => panel.evaluate(`document.querySelector('.safe-button')?.getAttribute('aria-pressed')==='true'`), 'explicit financial change');
+  await click(panel, '.apply-button');
+  await until(() => panel.evaluate(`document.querySelector('.safe-button')?.classList.contains('active')===true`), 'explicit financial change');
   const scoresDuring = await panel.evaluate(`Array.from(document.querySelectorAll('.score-number strong')).map(element=>Number(element.textContent))`);
   await sleep(400);
   const scoreSettlement = await panel.evaluate(`Array.from(document.querySelectorAll('.score')).map(element=>({label:element.getAttribute('aria-label'),displayed:Number(element.querySelector('strong').textContent)}))`);
@@ -253,7 +267,7 @@ try {
   await panel.screenshot(resolve(evidence, 'extension-medical-panel-after.png'));
   await page.screenshot({ path: resolve(evidence, 'extension-medical-page-after.png') });
   await click(panel, '.safe-button');
-  await until(() => panel.evaluate(`document.querySelector('.safe-button')?.getAttribute('aria-pressed')==='false'`), 'local revert');
+  await until(() => panel.evaluate(`document.querySelector('.safe-button')?.classList.contains('active')===false`), 'local revert');
   if (!await page.locator('input[type=checkbox]').isChecked()) throw new Error('Local revert did not restore checkbox.');
   receipt.checks.push({ name: 'Local revert restores the explicitly changed checkbox', passed: true });
 
@@ -267,12 +281,12 @@ try {
   await page.evaluate(() => { document.body.innerHTML = '<main style="background:#fff;color:#111827;font-size:16px"><input placeholder="Initial field"></main>'; });
   await click(panel, '.scan-button');
   await until(() => panel.evaluate(`document.querySelector('.repair-option')?.textContent.includes('Initial field')`), 'replacement fixture report');
-  await click(panel, '.safe-button');
-  await until(() => panel.evaluate(`document.querySelector('.safe-button')?.getAttribute('aria-pressed')==='true'`), 'fixture apply');
+  await applyReviewed(panel);
+  await until(() => panel.evaluate(`document.querySelector('.safe-button')?.classList.contains('active')===true`), 'fixture apply');
   await page.evaluate(() => { document.body.innerHTML = '<main style="background:#fff;color:#111827;font-size:16px"><input placeholder="Replacement field"></main>'; });
   await click(panel, '.scan-button');
-  await until(() => panel.evaluate(`Boolean(document.querySelector('.session-warning')) && document.querySelector('.safe-button')?.getAttribute('aria-pressed')==='false'`), 'expired repair recovery');
-  await click(panel, '.safe-button');
+  await until(() => panel.evaluate(`Boolean(document.querySelector('.session-warning')) && document.querySelector('.safe-button')?.classList.contains('active')===false`), 'expired repair recovery');
+  await applyReviewed(panel);
   await until(() => page.locator('input').getAttribute('aria-label').then(value => value === 'Replacement field'), 'fresh reviewed replacement repair');
   receipt.checks.push({ name: 'Detached repair session expires and a newly reviewed set can be applied', passed: true });
   await page.goto('https://www.w3.org/WAI/demos/bad/before/home.html', { waitUntil: 'load' });
@@ -304,8 +318,8 @@ try {
   await page.screenshot({ path: resolve(evidence, 'extension-w3c-page-locate.png') });
   await sleep(2200);
   const originalState = await page.locator('[data-clearview-id]').evaluateAll(elements => elements.map(element => ({ id: element.getAttribute('data-clearview-id'), style: element.getAttribute('style'), ariaLabel: element.getAttribute('aria-label'), role: element.getAttribute('role'), tabIndex: element.getAttribute('tabindex'), checked: element instanceof HTMLInputElement ? element.checked : null })));
-  await click(publicPanel, '.safe-button');
-  await until(() => publicPanel.evaluate(`document.querySelector('.safe-button')?.getAttribute('aria-pressed')==='true'`), 'public safe mode');
+  await applyReviewed(publicPanel);
+  await until(() => publicPanel.evaluate(`document.querySelector('.safe-button')?.classList.contains('active')===true`), 'public safe mode');
   const publicAfter = await publicPanel.evaluate(`({findings:Number(document.querySelector('.count')?.textContent),scores:Array.from(document.querySelectorAll('.score-number strong')).map(e=>Number(e.textContent))})`);
   const badges = await page.locator('[data-clearview-badge]').count();
   receipt.checks.push({ name: 'Live W3C local repairs', ...publicAfter, badges });
@@ -313,7 +327,7 @@ try {
   await publicPanel.screenshot(resolve(evidence, 'extension-w3c-panel-after.png'));
   await page.screenshot({ path: resolve(evidence, 'extension-w3c-page-after.png') });
   await click(publicPanel, '.safe-button');
-  await until(() => publicPanel.evaluate(`document.querySelector('.safe-button')?.getAttribute('aria-pressed')==='false'`), 'public revert');
+  await until(() => publicPanel.evaluate(`document.querySelector('.safe-button')?.classList.contains('active')===false`), 'public revert');
   const restoredState = await page.locator('[data-clearview-id]').evaluateAll(elements => elements.map(element => ({ id: element.getAttribute('data-clearview-id'), style: element.getAttribute('style'), ariaLabel: element.getAttribute('aria-label'), role: element.getAttribute('role'), tabIndex: element.getAttribute('tabindex'), checked: element instanceof HTMLInputElement ? element.checked : null })));
   const exactRollback = originalState.every(before => JSON.stringify(restoredState.find(after => after.id === before.id)) === JSON.stringify(before));
   receipt.rollbackDifferences = originalState.filter(before => JSON.stringify(restoredState.find(after => after.id === before.id)) !== JSON.stringify(before)).map(before => ({ before, after: restoredState.find(after => after.id === before.id) }));

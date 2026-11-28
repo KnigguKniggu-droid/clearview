@@ -37,9 +37,10 @@ afterEach(async () => { await act(async () => { root.unmount(); }); document.bod
 async function click(selector: string) { await act(async () => { (document.querySelector(selector) as HTMLElement).click(); }); }
 
 it('defaults optional subscription changes off and applies only selected repair ids', async () => {
+  await click('.safe-button');
   expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')!.checked).toBe(false);
   expect(document.querySelector<HTMLInputElement>('[data-rule="WCAG-3.3.2"] input')!.checked).toBe(true);
-  await click('.safe-button');
+  await click('.apply-button');
   const message = sendMessage.mock.calls.at(-1)![1] as GuardRequest;
   expect(message.action).toBe('apply');
   expect(message.reportId).toBe('report-1');
@@ -47,8 +48,9 @@ it('defaults optional subscription changes off and applies only selected repair 
 });
 
 it('includes an optional selection only after an explicit checkbox choice', async () => {
-  await click('[data-rule="DP-001"] input');
   await click('.safe-button');
+  await click('[data-rule="DP-001"] input');
+  await click('.apply-button');
   const message = sendMessage.mock.calls.at(-1)![1] as GuardRequest;
   expect(message.findingIds).toContain(report.findings.find(item => item.ruleId === 'DP-001')!.id);
 });
@@ -56,12 +58,17 @@ it('includes an optional selection only after an explicit checkbox choice', asyn
 it('blocks a stale Apply until the user rescans and reviews the refreshed selection', async () => {
   failedApply = true;
   await click('.safe-button');
+  await click('.apply-button');
   expect(document.querySelector('.error')!.textContent).toContain('page changed');
   expect(document.querySelector<HTMLButtonElement>('.safe-button')!.disabled).toBe(true);
+  expect(document.querySelector<HTMLButtonElement>('.apply-button')!.disabled).toBe(true);
+  expect(document.querySelector<HTMLElement>('#change-review')!.hidden).toBe(false);
   expect(document.querySelector('.scan-button')!.textContent).toContain('Rescan changed page');
   failedApply = false;
   await click('.scan-button');
   expect(document.querySelector<HTMLButtonElement>('.safe-button')!.disabled).toBe(false);
+  expect(document.querySelector<HTMLElement>('#change-review')!.hidden).toBe(true);
+  await click('.safe-button');
   expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')!.checked).toBe(false);
 });
 
@@ -85,7 +92,9 @@ it('downloads the actual report in the validated local import format', async () 
 it('shows the plain-language summary and keeps technical references collapsed', () => {
   expect(document.querySelector('h1')?.textContent).toBe('ClearView Assistant');
   expect(document.querySelector('#summary-title')?.textContent).toMatch(/potential money traps and \d+ accessibility barriers/);
-  expect(document.querySelector('.safe-button')?.textContent).toBe('Protect Me & Fix This Page');
+  expect(document.querySelector('.safe-button')?.textContent).toBe('Review Suggested Changes');
+  expect(document.querySelector('#receipt-title')?.textContent).toBe('Charges We Could Identify');
+  expect(document.querySelector('.receipt-scope')?.textContent).toContain('not a verified bill');
   const references = [...document.querySelectorAll<HTMLDetailsElement>('.technical-reference')];
   expect(references.length).toBeGreaterThan(0);
   expect(references.every(reference => !reference.open)).toBe(true);
@@ -93,12 +102,64 @@ it('shows the plain-language summary and keeps technical references collapsed', 
   expect(document.querySelector<HTMLDetailsElement>('.score-details')?.open).toBe(false);
 });
 
-it('focuses the actual change review from the summary action', async () => {
+it('opens and focuses the labeled review without sending a page command', async () => {
   const scroll = vi.fn();
-  document.querySelector<HTMLElement>('#change-review')!.scrollIntoView = scroll;
-  await click('.review-link');
+  const review = document.querySelector<HTMLElement>('#change-review')!;
+  const primary = document.querySelector<HTMLButtonElement>('.safe-button')!;
+  review.scrollIntoView = scroll;
+  expect(review.hidden).toBe(true);
+  expect(primary.getAttribute('aria-expanded')).toBe('false');
+  expect(primary.getAttribute('aria-controls')).toBe(review.id);
+  expect(review.getAttribute('aria-labelledby')).toBe('repair-title');
+  sendMessage.mockClear();
+  await click('.safe-button');
+  expect(review.hidden).toBe(false);
+  expect(primary.getAttribute('aria-expanded')).toBe('true');
   expect(document.activeElement?.id).toBe('change-review');
   expect(scroll).toHaveBeenCalledOnce();
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(document.querySelector('.apply-button')?.textContent).toBe('Apply Selected Changes');
+  primary.focus();
+  await click('.safe-button');
+  expect(document.activeElement).toBe(review);
+  expect(sendMessage).not.toHaveBeenCalled();
+});
+
+it('keeps review available when no changes are selected and prevents an empty Apply', async () => {
+  await click('.safe-button');
+  for (const input of document.querySelectorAll<HTMLInputElement>('.repair-option input:checked')) {
+    await act(async () => { input.click(); });
+  }
+  expect(document.querySelector<HTMLButtonElement>('.apply-button')!.disabled).toBe(true);
+  expect(document.querySelector<HTMLButtonElement>('.safe-button')!.disabled).toBe(false);
+  sendMessage.mockClear();
+  await click('.apply-button');
+  expect(sendMessage).not.toHaveBeenCalled();
+  await click('.safe-button');
+  expect(document.activeElement?.id).toBe('change-review');
+  await click('[data-rule="WCAG-3.3.2"] input');
+  expect(document.querySelector<HTMLButtonElement>('.apply-button')!.disabled).toBe(false);
+});
+
+it('returns focus to Restore after Apply and preserves the rollback action', async () => {
+  await click('.safe-button');
+  const originalReport = report;
+  sendMessage.mockImplementation(async (_id: number, message: GuardRequest) => {
+    report = message.action === 'apply'
+      ? { ...originalReport, safeModeActive: true, repairState: 'active', repairSummary: { applied: 1, nodes: 1, skipped: 0, conflicted: 0 } }
+      : originalReport;
+    return response();
+  });
+  document.querySelector<HTMLButtonElement>('.apply-button')!.focus();
+  await click('.apply-button');
+  const primary = document.querySelector<HTMLButtonElement>('.safe-button')!;
+  expect(primary.textContent).toBe('Restore Original Page');
+  expect(document.activeElement).toBe(primary);
+  expect(document.querySelector('#change-review')).toBeNull();
+  await click('.safe-button');
+  expect((sendMessage.mock.calls.at(-1)![1] as GuardRequest).action).toBe('revert');
+  expect(primary.textContent).toBe('Review Suggested Changes');
+  expect(document.querySelector<HTMLElement>('#change-review')!.hidden).toBe(true);
 });
 
 it('shows selected and removed extra amounts only when the content response verifies their identities', async () => {

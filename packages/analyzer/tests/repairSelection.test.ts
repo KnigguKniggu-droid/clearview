@@ -55,6 +55,33 @@ describe('reviewed repair selection and lifecycle', () => {
     expect(root.querySelector('input')!.checked).toBe(false);
   });
 
+  it.each([false, true])('accepts equivalent absent and empty inline styles (initially empty: %s)', initiallyEmpty => {
+    const root = setup('<label><input type="checkbox" checked>Membership $20/month</label><input placeholder="Account">');
+    const inputs = root.querySelectorAll('input');
+    if (initiallyEmpty) inputs.forEach(input => input.setAttribute('style', ''));
+    const report = scanDocument(root);
+    inputs.forEach(input => initiallyEmpty ? input.removeAttribute('style') : input.setAttribute('style', ''));
+    const before = root.innerHTML;
+    const snapshot = applySafeMode(root, report); snapshots.push({ root, snapshot });
+    expect(snapshot.outcomes.map(item => item.status)).toEqual(['applied', 'applied']);
+    expect(inputs[0].checked).toBe(false);
+    expect(inputs[1].getAttribute('aria-label')).toBe('Account');
+    revertSafeMode(root, snapshot);
+    expect(inputs[0].checked).toBe(true);
+    expect(root.innerHTML).toBe(before);
+  });
+
+  it('still rejects a real inline style change before clearing a reviewed checkbox', () => {
+    const root = setup('<label><input type="checkbox" checked>Membership $20/month</label>');
+    const report = scanDocument(root);
+    const input = root.querySelector('input')!;
+    input.style.opacity = '0.5';
+    const snapshot = applySafeMode(root, report); snapshots.push({ root, snapshot });
+    expect(snapshot.outcomes).toEqual([expect.objectContaining({ status: 'skipped', reason: 'Page evidence changed. Rescan before choosing this repair.' })]);
+    expect(input.checked).toBe(true);
+    expect(input.style.opacity).toBe('0.5');
+  });
+
   it('expires a detached repair session and applies a freshly reviewed replacement', () => {
     const root = setup('<input placeholder="Old account">');
     const old = applySafeMode(root, scanDocument(root));

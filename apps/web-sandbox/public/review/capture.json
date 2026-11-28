@@ -1,0 +1,14 @@
+{
+  "capturedAt": "2026-11-28T19:02:36.331Z",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "browser": "159.0.8154.6",
+  "method": "Playwright capture of the actual built ClearView sample UI. Fictional demo data only.",
+  "screenshots": [
+    "workspace.png",
+    "review.png",
+    "applied.png"
+  ]
+}

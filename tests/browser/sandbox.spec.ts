@@ -22,7 +22,7 @@ async function review(page: Page, removeAddons = false) {
 }
 async function apply(page: Page, removeAddons = false) {
   const dialog = await review(page, removeAddons);
-  await dialog.getByRole('button', { name: 'Apply selected changes' }).click();
+  await dialog.getByRole('button', { name: 'Apply Selected Changes' }).click();
   await expect(dialog).not.toBeVisible();
   await expect(page.getByTestId('safe-toggle')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.protection-card>p').first()).toContainText(/[1-9]\d* page elements changed/);
@@ -127,6 +127,7 @@ test('workspace opens on usable evidence and explains its limits', async ({ page
   await expect(page.getByRole('heading', { name: 'Medical Bill', exact: true })).toBeInViewport();
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
   await expect(page.getByRole('navigation', { name: 'More ClearView tools' })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'More ClearView tools' }).getByRole('link', { name: 'Project & Screenshots' })).toHaveAttribute('href', '/review/');
   await expect(page.locator('.source-context')).toContainText('Simulated website. No real transaction.');
   await expect(page.locator('.technical-summary')).not.toHaveAttribute('open');
   await page.locator('.technical-summary summary').click();
@@ -139,8 +140,8 @@ test('workspace opens on usable evidence and explains its limits', async ({ page
   await expect(rule.locator('code')).toBeVisible();
   await rule.locator('summary').click();
   await expect(page.locator('.receipt-note')).toContainText('current fixed US-dollar charges we can identify');
-  await expect(page.getByTestId('safe-toggle')).toHaveText('Protect Me & Fix This Page');
-  await expect(page.getByRole('heading', { name: 'What You Are Actually Paying' })).toBeVisible();
+  await expect(page.getByTestId('safe-toggle')).toHaveText('Review Suggested Changes');
+  await expect(page.getByRole('heading', { name: 'Charges We Could Identify' })).toBeVisible();
   expect((await page.locator('.topbar').boundingBox())!.height).toBe(64);
   const source = (await page.locator('.portal-column').boundingBox())!;
   const assistant = (await page.getByTestId('guard-panel').boundingBox())!;
@@ -155,13 +156,87 @@ test('workspace opens on usable evidence and explains its limits', async ({ page
   await expect(page.locator('.session-notice')).toContainText('Scan updated.');
 });
 
+test('review and selection leave checkout unchanged until confirmation', async ({ page }) => {
+  const portal = page.getByTestId('portal-root');
+  const checkoutState = () => portal.evaluate(root => Array.from(root.querySelectorAll('*')).map(node => ({
+    tag: node.tagName,
+    attributes: Array.from(node.attributes).map(attribute => [attribute.name, attribute.value]),
+    checked: node instanceof HTMLInputElement ? node.checked : undefined,
+    value: node instanceof HTMLInputElement ? node.value : undefined,
+    text: node.children.length ? undefined : node.textContent,
+  })));
+  await portal.getByPlaceholder('Member ID').fill('DEMO-REVIEW');
+  const original = await checkoutState();
+  await expect(page.getByRole('button', { name: 'Review Suggested Changes', exact: true })).toBeVisible();
+  await expect(page.locator('.portal-protection')).toHaveText('Suggested changes available');
+  const dialog = await review(page, true);
+  expect(await checkoutState()).toEqual(original);
+  await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
+  await expect(portal.getByTestId('portal-monthly')).toHaveText('$29.99/mo');
+  await dialog.getByRole('button', { name: 'Close repair review' }).click();
+  expect(await checkoutState()).toEqual(original);
+  const confirmed = await review(page, true);
+  await confirmed.getByRole('button', { name: 'Apply Selected Changes', exact: true }).click();
+  await expect(portal.locator('input[type=checkbox]')).not.toBeChecked();
+  await expect(page.getByTestId('receipt-monthly')).toHaveText('$0.00');
+  await expect(page.locator('.portal-protection')).toHaveText('Selected changes applied');
+  await page.getByRole('button', { name: 'Restore Original Page', exact: true }).click();
+  expect(await checkoutState()).toEqual(original);
+  await expect(page.locator('.portal-protection')).toHaveText('Suggested changes available');
+});
+
+test('a captured review still applies explicit consent without relaxing stale evidence checks', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot();
+  const dialog = await review(page);
+  // Chromium screenshot caret handling can leave style="" on the unchanged inputs.
+  await page.screenshot();
+  await dialog.getByRole('checkbox', { name: /^Remove selected add-on/ }).check();
+  await dialog.getByRole('button', { name: 'Apply Selected Changes', exact: true }).click();
+  await expect(page.getByTestId('receipt-monthly')).toHaveText('$0.00');
+  await expect(page.getByTestId('portal-root').getByTestId('portal-monthly')).toHaveText('$0.00/mo');
+  await expect(page.locator('.session-notice')).toContainText('0 actions skipped. 0 conflicts.');
+  await page.getByRole('button', { name: 'Restore Original Page', exact: true }).click();
+  await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
+  await expect(page.getByTestId('portal-root').locator('input[type=checkbox]')).toBeChecked();
+});
+
+test('missing identified charges are not presented as a verified zero bill', async ({ page }) => {
+  await page.getByTestId('portal-root').locator('[data-charge]').evaluateAll(nodes => nodes.forEach(node => node.remove()));
+  await expect(page.getByRole('heading', { name: 'Charges We Could Identify', exact: true })).toBeVisible();
+  await expect(page.getByTestId('receipt-due')).toHaveCount(0);
+  await expect(page.getByTestId('receipt-monthly')).toHaveCount(0);
+  await expect(page.locator('.receipt-empty')).toContainText('This does not mean the page is free.');
+});
+
+test('review remains usable with increased text spacing', async ({ page }) => {
+  for (const width of [375, 1440]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.addStyleTag({ content: `
+      .topbar, .topbar *, .guard-column, .guard-column *, .repair-dialog, .repair-dialog *, .page-footer, .page-footer * {
+        line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important;
+      }
+      .guard-column p, .repair-dialog p, .page-footer p { margin-bottom: 2em !important; }
+    ` });
+    await fits(page);
+    const dialog = await review(page);
+    await fits(page);
+    await checkDialogFocusVisibility(page);
+    await expect(dialog.getByRole('button', { name: 'Apply Selected Changes', exact: true })).toBeEnabled();
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('safe-toggle')).toBeFocused();
+    await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
+  }
+});
+
 test('default repair changes real nodes and preserves the selected medical add-on', async ({ page }) => {
   const portal = page.getByTestId('portal-root'), fee = portal.getByTestId('facility-fee');
   const style = await fee.getAttribute('style');
   const dialog = await review(page);
   await expect(portal.locator('input[type=checkbox]')).toBeChecked();
   await expect(fee).toHaveAttribute('style', style!);
-  await dialog.getByRole('button', { name: 'Apply selected changes' }).click();
+  await dialog.getByRole('button', { name: 'Apply Selected Changes' }).click();
   await expect(page.getByTestId('safe-toggle')).toHaveAttribute('aria-pressed', 'true');
   await expect(portal.locator('input[type=checkbox]')).toBeChecked();
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
@@ -197,7 +272,7 @@ test('explicit add-on consent updates medical host and receipt totals, then rest
 test('repair review can be cancelled and cannot apply an empty selection', async ({ page }) => {
   const dialog = await review(page);
   for (const choice of await dialog.getByRole('checkbox').all()) await choice.uncheck();
-  await expect(dialog.getByRole('button', { name: 'Apply selected changes' })).toBeDisabled();
+  await expect(dialog.getByRole('button', { name: 'Apply Selected Changes' })).toBeDisabled();
   await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
   await expect(page.getByTestId('safe-toggle')).toBeFocused();
@@ -274,11 +349,11 @@ test('keyboard review traps focus and repaired payment responds to Enter and Spa
   await page.keyboard.press('Enter');
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
-  await dialog.getByRole('button', { name: 'Apply selected changes' }).focus();
+  await dialog.getByRole('button', { name: 'Apply Selected Changes' }).focus();
   await page.keyboard.press('Tab');
   await expect(dialog.getByRole('button', { name: 'Close repair review' })).toBeFocused();
   await page.keyboard.press('Shift+Tab');
-  await expect(dialog.getByRole('button', { name: 'Apply selected changes' })).toBeFocused();
+  await expect(dialog.getByRole('button', { name: 'Apply Selected Changes' })).toBeFocused();
   await page.keyboard.press('Enter');
   const payment = page.getByTestId('portal-root').getByRole('button', { name: 'Submit Payment & Intake' });
   await payment.focus(); await page.keyboard.press('Enter');
@@ -330,6 +405,12 @@ test('later host price changes and manual checkbox choices are not attributed to
   await page.getByTestId('facility-fee').evaluate(node => { node.style.fontSize = '18px'; });
   await expect(page.locator('.protection-heading h3')).toHaveText('Some selected changes are applied.');
   await expect(page.locator('.partial-notice')).toContainText('Some changes no longer match the page');
+  await expect(page.locator('.portal-protection')).toHaveText('Some selected changes applied');
+  await page.getByRole('button', { name: 'Restore Original Page', exact: true }).click();
+  await expect(page.getByTestId('facility-fee')).toHaveCSS('font-size', '18px');
+  await expect(page.locator('.session-notice')).toContainText('newer page changes were preserved');
+  await expect(page.getByTestId('portal-root').getByPlaceholder('Member ID')).not.toHaveAttribute('aria-label');
+  await expect(page.getByTestId('portal-root').locator('[data-clearview-badge]')).toHaveCount(0);
 });
 
 test('a resized workspace reviews current evidence and preserves default financial consent', async ({ page }) => {
@@ -339,7 +420,7 @@ test('a resized workspace reviews current evidence and preserves default financi
   await expect.poll(async () => parseAuditExport((await exportFile(page)).text).report.timestamp).not.toBe(before);
   const dialog = await review(page);
   await expect(dialog.getByRole('checkbox', { name: /^Remove selected add-on/ })).not.toBeChecked();
-  await dialog.getByRole('button', { name: 'Apply selected changes' }).click();
+  await dialog.getByRole('button', { name: 'Apply Selected Changes' }).click();
   await expect(page.getByTestId('safe-toggle')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
   await expect(page.getByTestId('portal-root').locator('input[type=checkbox]')).toBeChecked();
