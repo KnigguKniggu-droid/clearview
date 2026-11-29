@@ -34,3 +34,10 @@
 - The same action label opened review in the web app but immediately applied changes in the extension. Keep Review and Apply separate and consistent. Test mutation and focus behavior, not just text.
 - Screenshot caret handling can materialize an empty inline style. In a freshness signature, absent and exactly empty styles can be equivalent while real style strings remain strict. Preserve the original attribute representation for rollback.
 - High contrast is not evidence of comprehension. Distinguish age, literacy, disability, stress, and assistive strategy; test task understanding with participants rather than claiming one universal accessible design.
+
+## Task clarity and review freshness — November 29
+
+- Source-location controls must explain that locating is not applying a repair, removing a fee, or disputing it. Keep a textual confirmation after the pulse ends. Return focus to the actual opener and announce a truthful fallback if it disappeared.
+- Checked review choices are proposals until Apply. Explain nonvisual field-label and keyboard changes separately from their visible appearance.
+- An asynchronous observation can briefly retain a scan taken during screenshot caret suppression. Scan synchronously when opening Review, then keep that exact report for Apply. This avoids observer lag without weakening stale-target checks.
+- Flush an export cleanup timer while its URL test stub still exists. Restoring globals first allowed an unrelated later test to receive an unhandled revokeObjectURL error.

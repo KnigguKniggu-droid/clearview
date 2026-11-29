@@ -33,7 +33,14 @@ beforeEach(async () => {
   await act(async () => { root.render(createElement(SidePanelApp)); });
   await click('.scan-button');
 });
-afterEach(async () => { await act(async () => { root.unmount(); }); document.body.innerHTML = ''; vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+afterEach(async () => {
+  await act(async () => { root.unmount(); });
+  if (vi.isFakeTimers()) await vi.runOnlyPendingTimersAsync();
+  vi.useRealTimers();
+  document.body.innerHTML = '';
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
 async function click(selector: string) { await act(async () => { (document.querySelector(selector) as HTMLElement).click(); }); }
 
 it('defaults optional subscription changes off and applies only selected repair ids', async () => {
@@ -73,10 +80,12 @@ it('blocks a stale Apply until the user rescans and reviews the refreshed select
 });
 
 it('downloads the actual report in the validated local import format', async () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
   let saved: Blob | undefined;
+  const revoke = vi.fn();
   vi.stubGlobal('URL', class extends URL {
     static createObjectURL(blob: Blob) { saved = blob; return 'blob:local-report'; }
-    static revokeObjectURL() {}
+    static revokeObjectURL(url: string) { revoke(url); }
   });
   const download = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
   await click('.export-button');
@@ -87,6 +96,10 @@ it('downloads the actual report in the validated local import format', async () 
   expect(imported.source.kind).toBe('extension');
   expect(imported.report.summary.totalRecurringMonthly).toBe(29);
   expect(imported.report.findings).toEqual(report.findings);
+  expect(revoke).not.toHaveBeenCalled();
+  await vi.advanceTimersByTimeAsync(1000);
+  expect(revoke).toHaveBeenCalledOnce();
+  expect(revoke).toHaveBeenCalledWith('blob:local-report');
 });
 
 it('shows the plain-language summary and keeps technical references collapsed', () => {
@@ -180,4 +193,51 @@ it('shows selected and removed extra amounts only when the content response veri
   expect(document.querySelector('.extra-summary')?.textContent).toContain('selected monthly extras removed from this page');
   expect(document.querySelector('.removed-extras s')?.textContent).toBe(extra.amountText);
   expect(document.querySelector('.removed-extras')?.closest('details')).toBeNull();
+});
+
+it('explains the first step and distinguishes selected proposals from applied changes', async () => {
+  expect(document.querySelector('.first-step')?.textContent).toContain('Start here');
+  expect(document.querySelector('.first-step')?.textContent).toContain('No page changes');
+  sendMessage.mockClear();
+  await click('.safe-button');
+  expect(document.querySelector('.selection-explanation')?.textContent).toContain('Nothing applied yet');
+  expect(document.querySelector('.selection-explanation')?.textContent).toContain('Apply Selected Changes');
+  expect(document.querySelector('[data-rule="WCAG-3.3.2"] .repair-outcome')?.textContent).toContain('screen readers');
+  expect(document.querySelector('[data-rule="WCAG-3.3.2"] .repair-outcome')?.textContent).toContain('visible label may stay the same');
+  expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')?.checked).toBe(false);
+  expect(sendMessage).not.toHaveBeenCalled();
+});
+
+it('keeps a locate-only confirmation beside the source until the report changes', async () => {
+  expect(document.querySelector('.locate-help')?.textContent).toContain('does not remove a fee');
+  await click('.receipt .source-link');
+  expect((sendMessage.mock.calls.at(-1)![1] as GuardRequest).action).toBe('locate');
+  const confirmation = document.querySelector('.receipt .source-location-confirmation');
+  expect(confirmation?.textContent).toContain('Source located');
+  expect(confirmation?.textContent).toContain('No fees or choices changed');
+  await click('.filters button:last-child');
+  await click('.safe-button');
+  expect(document.querySelector('.receipt .source-location-confirmation')?.textContent).toBe(confirmation?.textContent);
+  expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')?.checked).toBe(false);
+  await click('.scan-button');
+  expect(document.querySelector('.source-location-confirmation')).toBeNull();
+});
+
+it('does not retain a successful source confirmation after a failed locate', async () => {
+  await click('.receipt .source-link');
+  expect(document.querySelector('.source-location-confirmation')).not.toBeNull();
+  sendMessage.mockResolvedValueOnce({ ok: false, code: 'STALE_REPORT', error: 'The source changed. Scan again.' });
+  await click('.receipt .source-link');
+  expect(document.querySelector('.source-location-confirmation')).toBeNull();
+  expect(document.querySelector('.error')?.textContent).toContain('source changed');
+});
+
+it('gives concrete checkout checks and nonvisual repair expectations without promising a payment change', async () => {
+  expect(document.querySelector('.receipt-scope')?.textContent).toContain('final checkout or payment summary');
+  expect(document.querySelector('.receipt-scope')?.textContent).toContain('amount due now and each recurring charge');
+  report = { ...report, safeModeActive: true, repairState: 'active', repairSummary: { applied: 1, nodes: 1, skipped: 0, conflicted: 0 } };
+  await click('.scan-button');
+  expect(document.querySelector('.nonvisual-outcome')?.textContent).toContain('may not change visible text');
+  expect(document.querySelector('.nonvisual-outcome')?.textContent).toContain('Use Tab to check');
+  expect(document.querySelector('.nonvisual-outcome')?.textContent).not.toMatch(/Enter|Space/);
 });

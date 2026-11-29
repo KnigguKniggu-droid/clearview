@@ -311,12 +311,15 @@ try {
   await publicPanel.screenshot(resolve(evidence, 'extension-w3c-panel-before.png'));
   await page.screenshot({ path: resolve(evidence, 'extension-w3c-page-before.png') });
   await click(publicPanel, '.finding-bottom button');
-  await until(() => publicPanel.evaluate(`document.querySelector('.notice')?.textContent.includes('Source highlighted')`), 'public source locate');
+  await until(() => publicPanel.evaluate(`document.querySelector('.notice')?.textContent.includes('Source located:')`), 'public source locate');
   const highlighted = await page.locator('[data-clearview-id]').evaluateAll(elements => elements.filter(element => element.style.outline.includes('3px')).length);
   if (!highlighted) throw new Error('The source locate did not outline a real page element.');
   receipt.checks.push({ name: 'Public source locate highlights a real page element', highlighted, passed: true });
   await page.screenshot({ path: resolve(evidence, 'extension-w3c-page-locate.png') });
   await sleep(2200);
+  const persistentSource = await publicPanel.evaluate(`({ text:document.querySelector('.source-location-confirmation')?.textContent, notice:document.querySelector('.notice')?.textContent })`);
+  if (!persistentSource.text || !persistentSource.notice?.includes('No fees or choices changed.')) throw new Error('Locate must retain an explicit non-mutating confirmation after its pulse ends.');
+  receipt.checks.push({ name:'Locate-only confirmation survives the temporary page pulse', ...persistentSource, passed:true });
   const originalState = await page.locator('[data-clearview-id]').evaluateAll(elements => elements.map(element => ({ id: element.getAttribute('data-clearview-id'), style: element.getAttribute('style'), ariaLabel: element.getAttribute('aria-label'), role: element.getAttribute('role'), tabIndex: element.getAttribute('tabindex'), checked: element instanceof HTMLInputElement ? element.checked : null })));
   await applyReviewed(publicPanel);
   await until(() => publicPanel.evaluate(`document.querySelector('.safe-button')?.classList.contains('active')===true`), 'public safe mode');

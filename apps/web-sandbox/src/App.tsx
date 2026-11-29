@@ -88,7 +88,8 @@ function Workspace() {
   const [loadingFile, setLoadingFile] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
-  const [selectedSource, setSelectedSource] = useState<string | null>(null);
+  const [selectedSource, setSelectedSource] = useState<{ id: string; text: string } | null>(null);
+  const sourceOpener = useRef<HTMLElement | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const snapshot = useRef<RepairSnapshot | null>(null);
   const removalEvidence = useRef<RemovalCandidate[]>([]);
@@ -149,6 +150,7 @@ function Workspace() {
     setView('workspace'); setError(''); setNotice(next === scenario ? 'Sample restored to its starting state.' : '');
   };
   const rescan = () => {
+    setSelectedSource(null);
     const result = scan(true);
     if (result) setNotice('Scan updated. ' + result.summary.totalFindings + ' findings on this page.');
   };
@@ -161,6 +163,7 @@ function Workspace() {
       const applied = applySafeMode(root.current, review, {findingIds: ids});
       snapshot.current = applied;
       removalEvidence.current = candidates;
+      setSelectedSource(null);
       setReview(null);
       const result = scan();
       setNotice(result ? result.repairSummary.nodes + ' page elements changed. ' + result.repairSummary.skipped + ' actions skipped. ' + result.repairSummary.conflicted + ' conflicts.' : 'Review the scan error before continuing.');
@@ -173,6 +176,7 @@ function Workspace() {
     const previous = snapshot.current;
     revertSafeMode(root.current, previous);
     snapshot.current = null; removalEvidence.current = []; setBaseline(null);
+    setSelectedSource(null);
     const conflicts = previous.revertOutcomes.filter(item => item.status === 'conflict').length;
     scan(); setNotice(conflicts ? 'Reverted owned changes. ' + conflicts + ' newer page changes were preserved.' : 'ClearView changes reverted. Original page state restored.');
   };
@@ -180,10 +184,21 @@ function Workspace() {
     if (!root.current) return;
     const found = highlightElement(root.current, id);
     if (!found) { setError('This source is no longer on the page. Rescan to review the current content.'); return; }
-    setSelectedSource(id); setError('');
+    sourceOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const finding = report?.findings.find(item => item.clearviewId === id);
+    const charge = report?.financialCommitments.find(item => item.clearviewId === id);
+    setSelectedSource({ id, text: finding?.evidenceText || charge?.label || finding?.title || 'Selected page item' }); setError('');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.getElementById('source-panel')?.scrollIntoView({behavior: reduced ? 'instant' : 'smooth', block: 'nearest'});
-    setNotice('Source highlighted in the page. Use Return to assistant to continue your review.');
+    setNotice('Source highlighted for inspection only. No charge was removed or disputed. Use Back to the finding I opened to continue.');
+  };
+  const returnToFinding = () => {
+    const returningToOpener = Boolean(sourceOpener.current?.isConnected);
+    const target = returningToOpener ? sourceOpener.current : document.getElementById('clearview-review');
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    setSelectedSource(null);
+    setNotice((returningToOpener ? 'Back at the finding you opened.' : 'That finding is no longer visible. You are now at ClearView Assistant.') + ' To change the page, use Review Suggested Changes, then Apply Selected Changes.');
   };
   const exportReport = (format: 'json' | 'markdown') => {
     if (!displayedReport) return;
@@ -230,9 +245,9 @@ function Workspace() {
         </div>
         <div className="session-notice" role="status" aria-live="polite"><span className="status-line" aria-hidden="true" />{notice || (view === 'workspace' ? 'Try the demo. Review suggested changes before applying them.' : 'Read-only report. Open the original page with the extension to run a fresh scan.')}</div>
         <div className={'split-view ' + (view === 'report' ? 'snapshot-view' : '')}>
-          {view === 'workspace' ? <PortalFrame key={scenario + generation} portalRef={root} domain={selected.domain} scenario={scenario} report={report} selectedSource={selectedSource} onReturn={() => { document.getElementById('clearview-review')?.focus(); document.getElementById('clearview-review')?.scrollIntoView({block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'}); }}><Portal scenario={scenario} /></PortalFrame> :
+          {view === 'workspace' ? <PortalFrame key={scenario + generation} portalRef={root} domain={selected.domain} scenario={scenario} report={report} selectedSource={selectedSource} onReturn={returnToFinding}><Portal scenario={scenario} /></PortalFrame> :
             <section className="snapshot-context"><span className="eyebrow">Saved evidence</span><h2>{imported!.source.label}</h2><dl><div><dt>Source</dt><dd>{imported!.source.kind === 'extension' ? 'Chrome extension' : 'Simulated sample'}</dd></div><div><dt>Origin</dt><dd>{imported!.source.origin || 'Not included'}</dd></div><div><dt>Captured</dt><dd>{new Date(imported!.report.timestamp).toLocaleString()}</dd></div></dl><h3>What this report can tell you</h3><p>These findings describe the page when it was scanned. Prices, selections, and page content may have changed since then.</p><h3>Analysis limits</h3><ul>{imported!.report.limitations.map(item => <li key={item}>{item}</li>)}</ul><button className="secondary-button" onClick={() => navigate('install')}><PanelRight size={16} />Inspect a live page</button></section>}
-          <GuardPanel key={view + scenario + generation} report={displayedReport} baseline={view === 'workspace' ? baseline : null} verifiedRemovals={removedOptions} selectedOptions={selectedOptions} onReview={() => { if (report) setReview(report); }} onRevert={revert} onLocate={view === 'workspace' ? locate : undefined} readOnly={view === 'report'} error={error} />
+          <GuardPanel key={view + scenario + generation} report={displayedReport} baseline={view === 'workspace' ? baseline : null} verifiedRemovals={removedOptions} selectedOptions={selectedOptions} onReview={() => { const current = scan(); if (current) setReview(current); }} onRevert={revert} onLocate={view === 'workspace' ? locate : undefined} readOnly={view === 'report'} error={error} />
         </div>
       </>}
     </main>

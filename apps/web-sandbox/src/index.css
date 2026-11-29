@@ -96,7 +96,10 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .address { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--cv-muted); font-size: 14px; }
 .address span { overflow-wrap: anywhere; }
 .source-context { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 16px; background: #fff; border-bottom: 1px solid var(--cv-border); color: var(--cv-muted); font-size: 14px; }
-.source-context button { display: flex; align-items: center; gap: 7px; min-height: 44px; border: 0; background: transparent; color: var(--cv-action); font-size: 16px; padding: 4px; font-weight: 600; }
+.source-selection { padding: 16px; color: var(--cv-ink); background: #F3F5F4; border-bottom: 1.5px solid var(--cv-border); font-size: 16px; overflow-wrap: anywhere; }
+.source-selection p { margin-top: 8px; color: var(--cv-muted); }
+.source-selection button { display: flex; align-items: center; gap: 7px; min-height: 44px; border: 0; background: transparent; color: var(--cv-action); font-size: 16px; padding: 4px; margin-top: 8px; font-weight: 600; text-align: left; }
+.charge-source-action { display: block; font-size: 16px; color: var(--cv-action); margin-top: 8px; }
 .portal-viewport { max-height: calc(100vh - 370px); min-height: 430px; overflow: auto; overscroll-behavior: contain; scrollbar-color: #6B7280 #E5E7EB; scrollbar-width: thin; }
 .portal-caption { display: block; padding: 12px 0 0; color: var(--cv-muted); font-size: 14px; line-height: 1.6; }
 .guard-column { overflow: hidden; }

@@ -318,17 +318,17 @@ test('filters, Locate, return focus, and reset work together', async ({ page }) 
   await expect(page.locator('[data-finding-category="dark-pattern"]')).toHaveCount(0);
   await expect(page.locator('[data-finding-category="accessibility"]').first()).toBeVisible();
   await page.getByRole('button', { name: 'Money Traps', exact: true }).click();
-  const locate = page.locator('[data-finding-category="hidden-fee"]').first().getByRole('button', { name: /^Show on Page:/ });
+  const locate = page.locator('[data-finding-category="hidden-fee"]').first().getByRole('button', { name: /^Find on Page:/ });
   const sourceId = await locate.getAttribute('data-cv-source');
   expect(sourceId).toBeTruthy();
   await locate.click();
   await expect(page.getByTestId('portal-root').locator('[data-clearview-id="' + sourceId + '"]')).toHaveCSS('outline-style', 'solid');
   await expect(page.locator('.session-notice')).toContainText('Source highlighted');
-  await page.getByRole('button', { name: 'Return to assistant' }).click();
-  await expect(page.getByTestId('guard-panel')).toBeFocused();
+  await page.getByRole('button', { name: 'Back to the finding I opened' }).click();
+  await expect(locate).toBeFocused();
   await page.getByTestId('reset-portal').click();
   await expect(page.getByRole('button', { name: 'All Issues', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('button', { name: 'Return to assistant' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Back to the finding I opened' })).toHaveCount(0);
   await expect(page.locator('[data-finding-category="dark-pattern"]').first()).toBeVisible();
 });
 
@@ -532,8 +532,8 @@ test('reduced motion preserves receipt navigation, repair, and undo', async ({ p
   await apply(page, true);
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$0.00');
   await page.locator('.receipt-lines button').first().click();
-  await page.getByRole('button', { name: 'Return to assistant' }).click();
-  await expect(page.getByTestId('guard-panel')).toBeFocused();
+  await page.getByRole('button', { name: 'Back to the finding I opened' }).click();
+  await expect(page.locator('.receipt-lines button').first()).toBeFocused();
   await expect.poll(() => page.evaluate(() => document.getAnimations().filter(item => item.playState === 'running').length)).toBe(0);
   await page.getByTestId('safe-toggle').click();
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');

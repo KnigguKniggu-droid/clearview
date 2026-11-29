@@ -12,7 +12,7 @@ export function FindingItem({finding,onLocate}: {finding: AuditFinding; onLocate
   return <article className={'finding finding-' + finding.severity} data-finding-category={finding.category}>
     <div className="finding-body"><div className="finding-title">{finding.category === 'accessibility' ? <Accessibility size={22} /> : <CircleDollarSign size={22} />}<h4>{title}</h4></div>
       <p>{finding.plainLanguageExplanation}</p>
-      {onLocate && <button className="show-source" data-cv-source={finding.clearviewId} onClick={() => onLocate(finding.clearviewId)} aria-label={'Show on Page: ' + title}><Eye size={19} />Show on Page</button>}
+      {onLocate && <><button className="show-source" data-cv-source={finding.clearviewId} onClick={() => onLocate(finding.clearviewId)} aria-label={'Find on Page: ' + title}><Eye size={19} />Find on Page</button><p className="source-action-help">This locates the item. It does not fix it or change a charge.</p></>}
       <details className="rule-details"><summary>Rule ID &amp; WCAG Reference</summary><p><code>{finding.ruleId}</code>{finding.wcagCriterion && <> · {finding.wcagCriterion}</>}</p><blockquote>{finding.evidenceText || 'Unnamed control'}</blockquote><p>{finding.isAutoRepairable ? 'A local repair is available for review.' : 'This issue needs manual review.'}</p></details>
     </div>
   </article>;

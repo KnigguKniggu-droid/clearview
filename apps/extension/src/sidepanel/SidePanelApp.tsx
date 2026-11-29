@@ -14,10 +14,23 @@ const filters: { value: Filter; label: string }[] = [
 ];
 const money = (value: number) => value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 const defaultSelection = (report: AuditReport) => report.findings.filter(item => item.isAutoRepairable && item.ruleId !== 'DP-001').map(item => item.id);
+const checkoutCheck = 'Before you pay or agree, check the site’s final checkout or payment summary for the amount due now and each recurring charge, including its billing period.';
+const locateExplanation = 'Find on Page locates the source only. It does not remove a fee, dispute a charge, or change a choice.';
+
+function repairOutcome(finding: AuditFinding): string {
+  if (finding.ruleId === 'WCAG-3.3.2') return 'Proposed change: add an inferred name for screen readers. The visible label may stay the same. Check that the spoken name describes the field correctly.';
+  if (finding.ruleId === 'WCAG-2.1.1') return 'Proposed change: make this control reachable with Tab and support keyboard activation. Its appearance may stay the same. Check that Tab reaches it. Activate it only when you intend to perform its action.';
+  if (finding.ruleId === 'WCAG-2.4.3') return 'Proposed change: return this control to the normal Tab order. Its appearance may stay the same. Check the order with Tab and Shift+Tab.';
+  return finding.recommendedAction;
+}
+
+function SourceConfirmation() {
+  return <p className="source-location-confirmation">Source located. The page scrolled to it and briefly outlined it. No fees or choices changed. You can use Find on Page again.</p>;
+}
 
 function operationNotice(operation?: OperationResult): string {
   if (!operation) return '';
-  if (operation.action === 'apply') return `${operation.appliedNodes} page targets changed for ${operation.applied} findings. ${operation.skipped} skipped. ${operation.conflicted} could not be applied. Confirm the site’s own totals.`;
+  if (operation.action === 'apply') return `${operation.appliedNodes} page targets changed for ${operation.applied} findings. ${operation.skipped} skipped. ${operation.conflicted} could not be applied. ${checkoutCheck}`;
   return `${operation.restored} properties restored. ${operation.conflicted} later changes preserved. ${operation.detached} detached targets skipped.`;
 }
 
@@ -64,22 +77,25 @@ function Score({ label, value, before }: { label: string; value: number; before?
   </div>;
 }
 
-function ReceiptLine({ item, busy, locate, removed = false }: { item: FinancialCommitment; busy: boolean; locate: (id: string) => void; removed?: boolean }) {
+function ReceiptLine({ item, busy, locate, located, removed = false }: { item: FinancialCommitment; busy: boolean; locate: (id: string) => void; located: boolean; removed?: boolean }) {
   return <li className="receipt-line">
     <div className="receipt-status">{removed ? <Check size={18} aria-hidden="true" /> : item.isHiddenOrLowContrast ? <AlertTriangle size={18} aria-hidden="true" /> : <Info size={18} aria-hidden="true" />}<span>{removed ? 'Selected extra removed from this page' : item.isHiddenOrLowContrast ? 'Hard-to-read amount' : item.includedInTotals ? 'Included in identified charges' : 'Listed separately'}</span></div>
-    <button disabled={busy} onClick={() => locate(item.clearviewId)} className="source-link" title="Show the source price on the page"><span>{item.label}</span><LocateFixed size={18} aria-hidden="true" /></button>
+    <button disabled={busy} onClick={() => locate(item.clearviewId)} className="source-link" aria-label={`Find on Page: ${item.label}`} title="Find this price on the page. This does not remove or dispute the charge."><span>{item.label}</span><LocateFixed size={18} aria-hidden="true" /></button>
+    {located && <SourceConfirmation />}
     <div className="receipt-meta"><strong>{removed ? <s>{item.amountText}</s> : item.amountText}</strong><span>{item.cadence === 'unknown' ? 'Timing unknown' : item.cadence}</span></div>
     {!item.includedInTotals && <p className="exclusion">{item.exclusionReason || 'Not included in the displayed totals.'}</p>}
   </li>;
 }
 
-function Finding({ finding, locate, busy }: { finding: AuditFinding; locate: (id: string) => void; busy: boolean }) {
+function Finding({ finding, locate, busy, located }: { finding: AuditFinding; locate: (id: string) => void; busy: boolean; located: boolean }) {
   return <article className={`finding ${finding.severity}`}>
     <div className="finding-heading"><AlertTriangle size={21} aria-hidden="true" /><h3>{finding.title}</h3></div>
     <p>{finding.plainLanguageExplanation}</p>
     {finding.evidenceText && <blockquote>{finding.evidenceText}</blockquote>}
-    <p className="recommendation">{finding.recommendedAction}</p>
-    <div className="finding-bottom"><span>{finding.isAutoRepairable ? 'A local fix is available' : 'Please review this choice'}</span><button disabled={busy} onClick={() => locate(finding.clearviewId)}><LocateFixed size={18} aria-hidden="true" /> Show on Page</button></div>
+    <p className="recommendation">{repairOutcome(finding)}</p>
+    <div className="finding-bottom"><span>{finding.isAutoRepairable ? 'A local fix is available' : 'Please review this choice'}</span><button disabled={busy} aria-label={`Find on Page: ${finding.title}`} onClick={() => locate(finding.clearviewId)}><LocateFixed size={18} aria-hidden="true" /> Find on Page</button></div>
+    <p className="locate-help">{locateExplanation}</p>
+    {located && <SourceConfirmation />}
     <details className="technical-reference"><summary>Rule ID &amp; WCAG Reference</summary><p>{finding.ruleId}{finding.ruleId.startsWith('WCAG-') ? ' — a limited automated check, not a compliance finding.' : ' — a ClearView heuristic, not proof of deception.'}</p></details>
   </article>;
 }
@@ -91,6 +107,7 @@ export function SidePanelApp() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [locatedId, setLocatedId] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>('all');
   const [selection, setSelection] = useState<string[]>([]);
   const [reviewOpen, setReviewOpen] = useState(false);
@@ -129,6 +146,7 @@ export function SidePanelApp() {
       setBefore(null);
       setError('');
       setNotice('');
+      setLocatedId(null);
       setFilter('all');
       setSelection([]);
       setReviewOpen(false);
@@ -170,6 +188,7 @@ export function SidePanelApp() {
     setBusy(true);
     setError('');
     setNotice('');
+    setLocatedId(null);
     try {
       const current = await activeTab();
       if (requestEpoch !== epoch.current) return;
@@ -214,7 +233,13 @@ export function SidePanelApp() {
         setOperation(response.operation);
       }
       setTab({ id: current.id, title: response.title || current.title, url: response.url });
-      setNotice(operationNotice(response.operation) || (action === 'locate' ? 'Source highlighted on the page.' : `${response.report.summary.totalFindings} findings from the current page.`));
+      if (action === 'locate') {
+        setLocatedId(clearviewId ?? null);
+        const source = response.report.financialCommitments.find(item => item.clearviewId === clearviewId)?.label
+          || response.report.findings.find(item => item.clearviewId === clearviewId)?.evidenceText
+          || 'the selected finding';
+        setNotice(`Source located: ${source}. No fees or choices changed. The location confirmation stays beside this source in the report.`);
+      } else setNotice(operationNotice(response.operation) || `${response.report.summary.totalFindings} findings from the current page.`);
     } catch (failure) {
       if (requestEpoch === epoch.current) setError(friendlyError(failure));
     } finally {
@@ -263,18 +288,20 @@ export function SidePanelApp() {
           <h2 id="summary-title">{fullApply ? 'Your selected changes are applied' : report.safeModeActive ? 'Some selected changes are applied' : `We found ${moneyTraps} potential money traps and ${accessBarriers} accessibility barriers`}</h2>
           {report.safeModeActive ? <p>{report.repairSummary.nodes} page items currently repaired. These changes do not make the entire page safe or certified.</p> : <p>Review these automated findings before you continue. Optional choices stay selected unless you choose to change them.</p>}
           {!report.safeModeActive && currentExtras.length > 0 && <p className="extra-summary"><strong>{money(extraMonthly)}/month</strong> in currently selected extras.</p>}
-          {removedExtras.length > 0 && <p className="extra-summary"><strong>{money(removedMonthly)}/month</strong> in selected monthly extras removed from this page. Confirm the provider’s total; this does not cancel a subscription.</p>}
+          {removedExtras.length > 0 && <p className="extra-summary"><strong>{money(removedMonthly)}/month</strong> in selected monthly extras removed from this page. Check the site’s final checkout summary for the amount due now and recurring charges. This does not cancel a subscription.</p>}
+          {!report.safeModeActive && repairable.length > 0 && <p className="first-step"><strong>Start here:</strong> review suggested changes, then choose what to apply. No page changes happen when you open the review.</p>}
+          {report.safeModeActive && <p className="nonvisual-outcome">Some label and keyboard changes may not change visible text. Use Tab to check that you can reach the changed controls. Read the field names with your screen reader and check that each name describes the field correctly. Activate a control only when you intend to perform its action.</p>}
           <button ref={primaryAction} className={`safe-button ${report.safeModeActive ? 'active' : ''}`} aria-expanded={report.safeModeActive ? undefined : reviewOpen} aria-controls={report.safeModeActive ? undefined : 'change-review'} disabled={busy || (!report.safeModeActive && (stale || repairable.length === 0))} onClick={() => { if (report.safeModeActive) void run('revert'); else openReview(); }}>{report.safeModeActive ? <RotateCcw size={21} aria-hidden="true" /> : <ShieldCheck size={21} aria-hidden="true" />}<span>{report.safeModeActive ? 'Restore Original Page' : 'Review Suggested Changes'}</span></button>
           <p className="action-scope">{report.safeModeActive ? 'Restores recorded properties. Later conflicting changes are preserved.' : repairable.length === 0 ? 'No supported local changes in this report. Review the remaining issues on the page.' : 'Review the choices before applying. Opening the review does not change the page.'}</p>
         </section>
         {(report.repairState === 'expired' || report.repairState === 'partial') && <p className="session-warning" role="status">{report.repairState === 'expired' ? 'The site changed the recorded repairs. Review the current findings before choosing new changes.' : 'Some recorded repairs changed or disappeared. Restore the remaining changes before choosing a new set.'}</p>}
         {operation && <p className="operation-result">{operationNotice(operation)}</p>}
-        <section className="receipt card" aria-labelledby="receipt-title"><div className="section-title"><Receipt size={23} aria-hidden="true" /><h2 id="receipt-title">Charges We Could Identify</h2></div><p className="receipt-scope">Identified amounts from this page, not a verified bill. Fixed USD charges only. Confirm the provider’s final amount.</p>{included.length > 0 && <div className="totals"><div><span>Due now · identified</span><strong key={`today-${report.summary.totalImmediateDue}`}>{money(report.summary.totalImmediateDue)}</strong></div><div><span>Monthly · identified</span><strong key={`monthly-${report.summary.totalRecurringMonthly}`}>{money(report.summary.totalRecurringMonthly)}</strong></div></div>}{included.length ? <ul>{included.map(item => <ReceiptLine key={item.id} item={item} locate={locate} busy={busy || stale} />)}</ul> : <p className="empty-line">No current fixed USD amount identified. That does not mean the page is free.</p>}{removedExtras.length > 0 && <ul className="removed-extras">{removedExtras.map(item => <ReceiptLine key={item.id} item={item} locate={locate} busy={busy || stale} removed />)}</ul>}{excluded.length > 0 && <details><summary>Other price disclosures ({excluded.length})</summary><ul>{excluded.map(item => <ReceiptLine key={item.id} item={item} locate={locate} busy={busy || stale} removed={removedExtras.some(removed => removed.id === item.id)} />)}</ul></details>}</section>
-        {!report.safeModeActive && <section ref={reviewRegion} id="change-review" hidden={!reviewOpen} tabIndex={-1} className="repair-preview card" aria-labelledby="repair-title"><h2 id="repair-title">Review suggested changes</h2><p>Read each choice before applying. Issue filters do not change this selection. Optional extras are not selected by default.</p>{[{ financial: false, title: 'Make the page easier to read and use' }, { financial: true, title: 'Optional extras — your choice' }].map(group => {
+        <section className="receipt card" aria-labelledby="receipt-title"><div className="section-title"><Receipt size={23} aria-hidden="true" /><h2 id="receipt-title">Charges We Could Identify</h2></div><p className="receipt-scope">Identified amounts from this page, not a verified bill. Fixed USD charges only. {checkoutCheck}</p><p className="locate-help">{locateExplanation}</p>{included.length > 0 && <div className="totals"><div><span>Due now · identified</span><strong key={`today-${report.summary.totalImmediateDue}`}>{money(report.summary.totalImmediateDue)}</strong></div><div><span>Monthly · identified</span><strong key={`monthly-${report.summary.totalRecurringMonthly}`}>{money(report.summary.totalRecurringMonthly)}</strong></div></div>}{included.length ? <ul>{included.map(item => <ReceiptLine key={item.id} item={item} locate={locate} busy={busy || stale} located={locatedId === item.clearviewId} />)}</ul> : <p className="empty-line">No current fixed USD amount identified. That does not mean the page is free.</p>}{removedExtras.length > 0 && <ul className="removed-extras">{removedExtras.map(item => <ReceiptLine key={item.id} item={item} locate={locate} busy={busy || stale} located={locatedId === item.clearviewId} removed />)}</ul>}{excluded.length > 0 && <details><summary>Other price disclosures ({excluded.length})</summary><ul>{excluded.map(item => <ReceiptLine key={item.id} item={item} locate={locate} busy={busy || stale} located={locatedId === item.clearviewId} removed={removedExtras.some(removed => removed.id === item.id)} />)}</ul></details>}</section>
+        {!report.safeModeActive && <section ref={reviewRegion} id="change-review" hidden={!reviewOpen} tabIndex={-1} className="repair-preview card" aria-labelledby="repair-title"><h2 id="repair-title">Review suggested changes</h2><p className="selection-explanation"><strong>Nothing applied yet from this review.</strong> A checked box selects a proposed change. It does not mean the change is already applied. Use Apply Selected Changes to make the selected changes.</p><p>Read each choice before applying. Issue filters do not change this selection. Optional extras are not selected by default.</p>{[{ financial: false, title: 'Make the page easier to read and use' }, { financial: true, title: 'Optional extras — your choice' }].map(group => {
           const choices = repairable.filter(item => (item.ruleId === 'DP-001') === group.financial);
-          return choices.length > 0 && <fieldset key={group.title} disabled={busy || stale}><legend>{group.title}</legend>{group.financial && <p>Check a change only if you want to uncheck that option on the page.</p>}{choices.map(item => <label className="repair-option" data-rule={item.ruleId} key={item.id}><input type="checkbox" checked={selection.includes(item.id)} onChange={event => choose(item.id, event.target.checked)} /><span><strong>{group.financial ? 'Uncheck this option' : item.title}</strong><span>{item.evidenceText || item.recommendedAction}</span></span></label>)}</fieldset>;
+          return choices.length > 0 && <fieldset key={group.title} disabled={busy || stale}><legend>{group.title}</legend>{group.financial && <p>Check a change only if you want to uncheck that option on the page.</p>}{choices.map(item => <label className="repair-option" data-rule={item.ruleId} key={item.id}><input type="checkbox" checked={selection.includes(item.id)} onChange={event => choose(item.id, event.target.checked)} /><span><strong>{group.financial ? 'Uncheck this option' : item.title}</strong><span>{item.evidenceText || item.recommendedAction}</span><span className="repair-outcome">{group.financial ? 'If applied, this unchecks the option on this page. Check the final checkout totals. It does not cancel a subscription.' : repairOutcome(item)}</span></span></label>)}</fieldset>;
         })}<p>{selection.length} {selection.length === 1 ? 'change selected' : 'changes selected'}. Only the selected changes will be applied to this page.</p><button className="apply-button" disabled={busy || stale || selection.length === 0} onClick={() => { void run('apply'); }}><Check size={21} aria-hidden="true" />Apply Selected Changes</button></section>}
-        <section className="audit" aria-labelledby="audit-title"><div className="section-title"><ShieldAlert size={23} aria-hidden="true" /><h2 id="audit-title">What needs attention</h2><span className="count">{report.summary.totalFindings}</span></div><div className="filters" aria-label="Filter issues">{filters.map(item => <button key={item.value} aria-pressed={filter === item.value} onClick={() => setFilter(item.value)}>{item.label}</button>)}</div><div className="finding-list">{matching.map(finding => <Finding key={finding.id} finding={finding} locate={locate} busy={busy || stale} />)}{!matching.length && <div className="empty card"><Check size={25} aria-hidden="true" /><p>No issues in this filter.</p><span>Other issues may still be present on the page.</span></div>}</div></section>
+        <section className="audit" aria-labelledby="audit-title"><div className="section-title"><ShieldAlert size={23} aria-hidden="true" /><h2 id="audit-title">What needs attention</h2><span className="count">{report.summary.totalFindings}</span></div><div className="filters" aria-label="Filter issues">{filters.map(item => <button key={item.value} aria-pressed={filter === item.value} onClick={() => setFilter(item.value)}>{item.label}</button>)}</div><div className="finding-list">{matching.map(finding => <Finding key={finding.id} finding={finding} locate={locate} busy={busy || stale} located={locatedId === finding.clearviewId} />)}{!matching.length && <div className="empty card"><Check size={25} aria-hidden="true" /><p>No issues in this filter.</p><span>Other issues may still be present on the page.</span></div>}</div></section>
         <details className="score-details card"><summary>View automated check scores</summary><section className="scores" aria-label="Page scores"><Score label="Trust checks" value={report.summary.trustScore} before={before?.trustScore} /><Score label="Access checks" value={report.summary.accessibilityScore} before={before?.accessibilityScore} /></section><p className="score-note">These heuristic scores are not a safety or accessibility certification.</p></details>
         <div className="report-tools"><p className="footnote">Scanned {new Date(report.timestamp).toLocaleTimeString()}. {stale ? 'Please rescan this changed page.' : 'Relevant page changes are checked again before applying.'}</p><button className="export-button" disabled={busy} onClick={downloadReport}><Download size={19} aria-hidden="true" /> Save report JSON</button></div>
         <details className="limitations"><summary><Info size={19} aria-hidden="true" /> What this scan can tell you</summary><ul>{report.limitations.map(line => <li key={line}>{line}</li>)}<li>Changes stay on the current page. The site may reject or replace them.</li><li>Restore changes only recorded properties that still match the applied value. Later edits can be skipped.</li></ul></details>

@@ -1,14 +1,33 @@
 {
-  "capturedAt": "2026-11-28T19:02:36.331Z",
+  "capturedAt": "2026-11-29T16:24:34.79Z",
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "browser": "159.0.8154.6",
-  "method": "Playwright capture of the actual built ClearView sample UI. Fictional demo data only.",
+  "method": "Real Playwright clicks and native viewport screenshots of the built sandbox; no UI replacement or style overrides.",
+  "builtScript": "/assets/index-CEpnbKek.js",
   "screenshots": [
-    "workspace.png",
-    "review.png",
-    "applied.png"
+    {
+      "file": "workspace.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 214818,
+      "sha256": "9f47e11770979b5d96b57e407fd78939a4ffdda53f4b8d404a9580ae0971548f"
+    },
+    {
+      "file": "review.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 246920,
+      "sha256": "09f5875c14f2b469f29bbf1b6455b72d54f571f34a60da366d6f1af7d4c20b37"
+    },
+    {
+      "file": "applied.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 213125,
+      "sha256": "f5c91a3c5fd72dbe0287ee5fbca2d6e2477077a55c585a48b5336406114edc98"
+    }
   ]
 }

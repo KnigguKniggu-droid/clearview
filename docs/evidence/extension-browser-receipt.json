@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-28T19:02:46.061Z",
+  "checkedAt": "2026-11-29T16:24:05.528Z",
   "status": "PASS",
   "browser": "Chrome/159.0.8154.6",
   "method": "Real unpacked Chromium extension; CDP Extensions.triggerAction invokes the toolbar action. No host permission changes.",
@@ -114,7 +114,7 @@
       "thresholds": [
         "7:1"
       ],
-      "measuredPasses": 171
+      "measuredPasses": 196
     },
     {
       "name": "Self-hosted Inter font loaded",
@@ -154,8 +154,8 @@
     {
       "name": "Score count-up settles to actual report values",
       "during": [
-        88,
-        74
+        66,
+        26
       ],
       "settled": [
         {
@@ -175,7 +175,7 @@
       "thresholds": [
         "7:1"
       ],
-      "measuredPasses": 45
+      "measuredPasses": 47
     },
     {
       "name": "Explicitly selected local repair and live receipt",
@@ -274,7 +274,7 @@
     },
     {
       "name": "Only the verified selected monthly extra is struck from the receipt",
-      "summary": "$29.99/month in selected monthly extras removed from this page. Confirm the provider’s total; this does not cancel a subscription.",
+      "summary": "$29.99/month in selected monthly extras removed from this page. Check the site’s final checkout summary for the amount due now and recurring charges. This does not cancel a subscription.",
       "strike": "$29.99/mo",
       "collapsed": false,
       "passed": true
@@ -303,6 +303,12 @@
     {
       "name": "Public source locate highlights a real page element",
       "highlighted": 1,
+      "passed": true
+    },
+    {
+      "name": "Locate-only confirmation survives the temporary page pulse",
+      "text": "Source located. The page scrolled to it and briefly outlined it. No fees or choices changed. You can use Find on Page again.",
+      "notice": "Source located: Inaccessible Home Page. No fees or choices changed. The location confirmation stays beside this source in the report.",
       "passed": true
     },
     {
