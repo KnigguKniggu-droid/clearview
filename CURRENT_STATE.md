@@ -4,7 +4,7 @@
 
 The current source clarifies Find on Page versus Apply, adds persistent locate-only confirmation, returns focus to the source opener, explains pending selections and nonvisual repairs, and gives concrete checkout-total checks. Opening Review takes a fresh synchronous scan; Apply still uses that exact report. Financial opt-in and stale-target protections remain unchanged.
 
-Local verification: 138 tests, lint, types and builds pass. The browser suite passes 29/29. The isolated unpacked Chromium extension passes 30 runtime checks. Three actual screenshots and the byte-verified extension ZIP are refreshed. Web assets: `index-rcTO6xpn.js` / `index-C9mGMROC.css`. Extension assets: `index-R5-_IMdE.js` / `index-CMDlYujY.css`. Publication verification is pending for this update. The older release details below are historical.
+Verification: 138 tests, lint, types and builds pass. The browser suite passes 29/29 locally and 29/29 against the production site. The isolated unpacked Chromium extension passes 30 runtime checks. Three actual screenshots and the byte-verified extension ZIP are refreshed. Web assets: `index-rcTO6xpn.js` / `index-C9mGMROC.css`. Extension assets: `index-R5-_IMdE.js` / `index-CMDlYujY.css`. Runtime `112c7982164afeae5e91f5733dd5a8269509fb93` is on GitHub and live at https://clearview-brown.vercel.app/. All 34 deployed files match the build. GitHub Actions run 46284084517 passes. The older release details below are historical.
 
 See docs/TASK_CLARITY_RELEASE.md and docs/COGNITIVE_WALKTHROUGH.md. Private expert correspondence remains outside this repository. Participant comprehension and human screen-reader testing remain UNKNOWN. The R9 film preserves earlier source recordings and does not show these new labels.
 

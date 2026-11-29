@@ -12,6 +12,7 @@ Opening a web review now scans synchronously. A captured review previously could
 - Integrated verification passes 138 tests: 59 analyzer, 52 reporting, 27 extension; lint, types, and builds also pass.
 - All 29 local browser tests pass. They cover financial consent, exact restore, source focus, import/export, responsive layouts, keyboard interaction, reduced motion, text size, target size, and calibrated 7:1 text checks.
 - The isolated unpacked Chromium extension passes 30 recorded checks. The source confirmation survives the temporary pulse. See `evidence/extension-browser-receipt.json`.
+- Production runtime `112c7982164afeae5e91f5733dd5a8269509fb93` is live at https://clearview-brown.vercel.app/. All 34 deployed static files match the build. The deployed 29-test browser suite passes in 53.1 seconds. GitHub Actions run [46284084517](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46284084517) passes. See `evidence/task-clarity-deployment.json`.
 - The updated public screenshots show actual 1440×1000 sample states. Opening review leaves the membership selected at $29.99. Explicit removal produces $0 monthly and keeps $334 one-time. Restore returns $29.99.
 
 The initial integrated run failed on a test cleanup timer; the second failed on an unsupported matcher. Both are fixed. A first browser run passed 27/29: one stale focus expectation was updated and the screenshot freshness issue above was fixed. The successful rerun is separate from those failures.

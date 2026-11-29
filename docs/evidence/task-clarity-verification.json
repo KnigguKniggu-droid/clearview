@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-29",
+  "runtimeCommit": "112c7982164afeae5e91f5733dd5a8269509fb93",
+  "verify": {"exitCode": 0, "analyzerTests": 59, "reportingTests": 52, "extensionTests": 27, "lint": "PASS", "types": "PASS", "build": "PASS"},
+  "localBrowser": {"exitCode": 0, "passed": 29, "seconds": 42.1},
+  "productionBrowser": {"exitCode": 0, "passed": 29, "seconds": 53.1},
+  "extensionRuntime": {"status": "PASS", "checks": 30, "browserKind": "isolated unpacked Chromium", "receipt": "extension-browser-receipt.json"},
+  "githubActions": {"id": 46284084517, "status": "completed", "conclusion": "success"},
+  "deployment": {"filesMatched": 34, "receipt": "task-clarity-deployment.json"},
+  "priorFailures": ["New cognitive regressions failed on old UI as expected.", "Export cleanup timer outlived URL test stub.", "Replacement assertion used a matcher unavailable in Vitest 2.", "First browser suite: 27 passed, 2 failed. Fixed review scan freshness and updated the exact-opener focus expectation."],
+  "humanComprehension": "UNKNOWN",
+  "humanScreenReaderTesting": "UNKNOWN",
+  "privateCorrespondencePublished": false
+}
