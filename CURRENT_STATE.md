@@ -1,5 +1,11 @@
 # Current state
 
+## November 29 onboarding release candidate
+
+Get extension is now in the header. Setup includes extraction, Chrome installation, pinning, sample handoff, scan, review, Apply, Restore, updates, and troubleshooting. The extension keeps help available after scanning, retries failed page lookup without changing source binding, and supports Cancel Review. Navigating away from a pending import resets the file picker so the identical file can be selected again. See docs/ONBOARDING_RELEASE_2026-11-29.md.
+
+Verified: 240 unit/integration tests; lint/types/builds; 34 local web tests; 38 real Chromium extension checks; 39 fallback checks. All 25 ZIP files match. Web assets index-BZUXEe1B.js / index-CQQKqohU.css. Extension assets index-CUImoRju.js / index-DIRyeu1E.css. Publication is pending in this checkpoint. A separate R14 video refinement is active under the parent work/video-v9; preserve the delivered R13 film.
+
 ## November 29 visible interface refresh
 
 The owner found the preceding refinement visually indistinct. The open tab was verified on the correct published bundle, so this was not a stale-page issue. The new composition uses separate assistant sections, a pale blue heading, compact count panels, and distinct amount panels before their explanation. The extension uses matching tonal surfaces. Review/Apply consent and analyzer behavior remain unchanged. See docs/VISIBLE_UI_REFRESH_2026-11-29.md for the rejected tall iteration, corrected 14px label, actual comparison images, and verification.

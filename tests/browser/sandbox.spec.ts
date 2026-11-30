@@ -385,6 +385,27 @@ test('a delayed import cannot override a newer scenario selection', async ({ pag
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$84.98');
 });
 
+test('leaving a pending import lets the same file be chosen again', async ({ page }) => {
+  const exported = await exportFile(page);
+  await page.evaluate(() => {
+    const read = File.prototype.text;
+    File.prototype.text = function () {
+      File.prototype.text = read;
+      document.documentElement.dataset.importPending = 'true';
+      return new Promise<string>(resolve => document.addEventListener('clearview-test-release-import', event => resolve((event as CustomEvent<string>).detail), { once: true }));
+    };
+  });
+  await importFile(page, exported.text);
+  await expect(page.locator('html')).toHaveAttribute('data-import-pending', 'true');
+  await page.getByRole('button', { name: 'Get extension', exact: true }).click();
+  await expect(page.getByLabel('Open ClearView report file')).toHaveValue('');
+  await page.evaluate(text => document.dispatchEvent(new CustomEvent('clearview-test-release-import', { detail: text })), exported.text);
+  await expect(page.locator('.install-page')).toBeVisible();
+  await importFile(page, exported.text);
+  await expect(page.locator('.review-state')).toHaveText('Saved report');
+  await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
+});
+
 test('later host price changes and manual checkbox choices are not attributed to ClearView', async ({ page }) => {
   await page.getByTestId('scenario-subscription').click();
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$84.98');
@@ -561,6 +582,8 @@ for (const width of [375, 768, 1440]) {
     await checkTextAndTargets(page);
     await page.getByRole('button', { name: /Get extension/ }).click();
     await expect(page.locator('.install-page')).toBeVisible(); await fits(page);
+    for (const disclosure of await page.locator('.install-help summary').all()) await disclosure.click();
+    await fits(page);
     await auditUi(page, 'Installation');
     await checkTextAndTargets(page);
     await page.screenshot({ path: `test-results/clearview-install-${width}.png`, fullPage: true });

@@ -143,6 +143,13 @@ try {
   for (const width of [320, 420, 620]) {
     await panel.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
     await panel.screenshot(resolve(evidence, `extension-panel-initial-${width}.png`));
+    await click(panel, '.how-to-help summary');
+    const helpLayout = await panel.evaluate(`({open:document.querySelector('.how-to-help').open,viewport:innerWidth,content:document.documentElement.scrollWidth,font:parseFloat(getComputedStyle(document.querySelector('.help-content p')).fontSize),report:!!document.querySelector('.summary-card')})`);
+    const helpContrast = await panel.evaluate(contrastResultExpression);
+    if (!helpLayout.open || helpLayout.content > helpLayout.viewport || helpLayout.font < 16 || helpLayout.report || helpContrast.violations.length || helpContrast.incomplete.length) throw new Error('First-use help failed: ' + JSON.stringify({helpLayout,helpContrast}));
+    receipt.checks.push({name:`Expanded first-use help at ${width}px fits, uses16px text, passes7:1 and does not scan`,...helpLayout,...helpContrast,passed:true});
+    await panel.screenshot(resolve(evidence, `extension-help-${width}.png`));
+    await click(panel, '.how-to-help summary');
   }
   await click(panel, '.scan-button');
   await until(() => panel.evaluate(`Boolean(document.querySelector('.safe-button'))`), 'local report');
@@ -155,6 +162,17 @@ try {
   await panel.evaluate("document.querySelector('.scan-button').focus()");
   await panel.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
   await panel.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+  if (!await panel.evaluate("document.activeElement?.matches('.how-to-help summary')")) throw new Error('Keyboard traversal did not reach persistent help.');
+  for (const expected of [true, false]) {
+    await panel.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r', unmodifiedText: '\r' });
+    await panel.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+    await until(() => panel.evaluate(`document.querySelector('.how-to-help').open === ${expected}`), 'keyboard help toggle');
+  }
+  const sourceAfterHelp = await page.locator('body').evaluate(element => ({ badges: element.querySelectorAll('[data-clearview-badge]').length, checked: element.querySelector('input[type=checkbox]').checked, label: element.querySelector('input[placeholder]').getAttribute('aria-label') }));
+  if (JSON.stringify(sourceBeforeReview) !== JSON.stringify(sourceAfterHelp)) throw new Error('Opening help changed the source.');
+  receipt.checks.push({name:'Keyboard help disclosure preserves the source page and scan',passed:true});
+  await panel.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+  await panel.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
   const reviewFocused = await panel.evaluate("document.activeElement?.classList.contains('safe-button')");
   if (!reviewFocused) throw new Error('Keyboard traversal did not reach the review action.');
   await panel.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r', unmodifiedText: '\r' });
@@ -164,6 +182,12 @@ try {
   const sourceAfterReview = await page.locator('body').evaluate(element => ({ badges: element.querySelectorAll('[data-clearview-badge]').length, checked: element.querySelector('input[type=checkbox]').checked, label: element.querySelector('input[placeholder]').getAttribute('aria-label') }));
   if (keyboardReview.id !== 'change-review' || keyboardReview.outline !== '3px' || keyboardReview.hidden || keyboardReview.applyText !== 'Apply Selected Changes' || JSON.stringify(sourceBeforeReview) !== JSON.stringify(sourceAfterReview)) throw new Error(`Review did not focus without applying: ${JSON.stringify({ keyboardReview, sourceBeforeReview, sourceAfterReview })}`);
   receipt.checks.push({ name: 'Native Tab and Enter open the focused review without changing the page', ...keyboardReview, sourceBeforeReview, sourceAfterReview, passed: true });
+  await click(panel, '.cancel-review');
+  await until(() => panel.evaluate(`document.querySelector('#change-review').hidden && document.activeElement?.classList.contains('safe-button')`), 'cancel returns to overview and focus');
+  const sourceAfterCancel = await page.locator('body').evaluate(element => ({ badges: element.querySelectorAll('[data-clearview-badge]').length, checked: element.querySelector('input[type=checkbox]').checked, label: element.querySelector('input[placeholder]').getAttribute('aria-label') }));
+  if (JSON.stringify(sourceBeforeReview) !== JSON.stringify(sourceAfterCancel)) throw new Error('Cancel Review changed the page.');
+  receipt.checks.push({name:'Cancel Review returns focus without applying or changing the page',passed:true});
+  await openReview(panel);
   for (const width of [320, 420, 620]) {
     await panel.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
     await panel.evaluate('window.scrollTo(0,0)');

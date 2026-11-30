@@ -1,39 +1,46 @@
 {
-  "capturedAt": "2026-11-30T02:17:20.347Z",
+  "capturedAt": "2026-11-30T03:54:32.975Z",
+  "method": "Actual local production build at http://127.0.0.1:4179; no style or DOM modifications; UI interactions only.",
   "viewport": {
-    "height": 1000,
-    "width": 1440
-  },
-  "method": "Isolated headless Chromium against local Vite source; real UI clicks and viewport screenshots. No native browser control, style overrides, publication, or build.",
-  "sourceFingerprints": {
-    "apps/web-sandbox/src/index.css": "75f05b7cc23c947d8bcf13384d133a17189b9ebc91950c7e65c7ae7fd54bb798",
-    "apps/web-sandbox/src/App.tsx": "a86513533979666a83788b01d417288ede7cbc4d5f4e09c07efdf0ca98a5dec7",
-    "apps/web-sandbox/src/components/GuardPanel.tsx": "9dd9231c5794f36a96c5a9706b76efda5ebd4772d31a12398b4741f2948bb3c4",
-    "apps/web-sandbox/src/components/ReceiptCard.tsx": "cc1dfac9d97c5bc787f65e6d38d8e7be3008f911d955f094a56255e5d8bc866e",
-    "apps/web-sandbox/src/components/FindingItem.tsx": "ac4ea9e4a6a9481e07cd716c5c1da8d2f8c2c9698554d716b8a60356f1744540",
-    "apps/web-sandbox/src/components/RepairDialog.tsx": "83d915c0ce6c096579f290bdc8ee7042a942714ea9bf72f8985dd0bbddbe7059"
+    "width": 1440,
+    "height": 1000
   },
   "screenshots": [
     {
       "file": "workspace.png",
+      "sha256": "a4d0832c5575a168b3cdda19c4b9ebd6748f4f856cfaa8768157b8de5891a63e",
+      "bytes": 207642,
       "width": 1440,
-      "height": 1000,
-      "bytes": 205585,
-      "sha256": "2483a447ebf4923e1f9da6df345abe53ee18ff1671f25d1acc14dd510a82e35c"
+      "height": 1000
     },
     {
       "file": "review.png",
+      "sha256": "9b5efe892f2cd8cc1de088bf632c7113bccf256001aae2193720309739616f5a",
+      "bytes": 244380,
       "width": 1440,
-      "height": 1000,
-      "bytes": 242268,
-      "sha256": "32000324a10305df238b5e3f42f494d8519e2d77b1c0131b85d824a8b8f79ae0"
+      "height": 1000
     },
     {
       "file": "applied.png",
+      "sha256": "d7a2b09acf1ecae1688f8465b7434eec5267d36005a10ec8238a640f3578e66b",
+      "bytes": 214408,
       "width": 1440,
-      "height": 1000,
-      "bytes": 212414,
-      "sha256": "8ffbca3b32024f7321057c1690b084b9d37f42dd81da6ed00bdf89e0939a2f11"
+      "height": 1000
+    },
+    {
+      "file": "installation.png",
+      "sha256": "8421d6820b32ea085a36ecb4dc84d2e2c18fe970dbc46b8bc671d30cb9fcd3e1",
+      "bytes": 209195,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "installation-661.png",
+      "sha256": "1f2fb907c8c4754898abff27c2eba6424e54bfbcbbc7305af95aca2f63bec6c3",
+      "bytes": 97193,
+      "width": 661,
+      "height": 1000
     }
-  ]
+  ],
+  "bundleHtmlSha256": "debfdc732469ea58e71f3c67790565c669db2f88b3e5edea594bffd68a0efec8"
 }

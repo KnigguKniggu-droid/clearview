@@ -1,16 +1,45 @@
-import { Download, ExternalLink, ShieldCheck, MousePointer2, ScanLine } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Copy, Download, ExternalLink, ShieldCheck } from 'lucide-react';
 
 export function InstallExtension() {
+  const heading = useRef<HTMLHeadingElement>(null);
+  const [copyStatus, setCopyStatus] = useState('');
+  useEffect(() => { heading.current?.focus(); }, []);
+
+  const copyChromeAddress = async () => {
+    try {
+      await navigator.clipboard.writeText('chrome://extensions');
+      setCopyStatus('Address copied. Paste it into Chrome’s address bar and press Enter.');
+    } catch {
+      setCopyStatus('Copy is unavailable. Type chrome://extensions into Chrome’s address bar and press Enter.');
+    }
+  };
+
   return <section className="install-page" aria-labelledby="install-title">
-    <div className="install-copy"><span className="eyebrow">CLEARVIEW / CHROME EXTENSION</span><h1 id="install-title">Bring the inspector<br />to your own pages.</h1><p>Review visible charges, inspect accessibility findings, and choose reversible changes in a side panel beside the page.</p>
-      <a className="primary-button download-extension" href="/downloads/clearview-extension.zip" download><Download size={19} />Download extension ZIP</a><small>Developer preview · Chrome desktop · No account</small>
-      <div className="local-guarantee"><ShieldCheck size={20} /><div><strong>Your page stays in your browser.</strong><p>The extension reads the tab you open it on. It does not upload the page or contact a remote analysis service.</p></div></div>
+    <div className="install-copy"><span className="eyebrow">ClearView for Chrome</span><h1 ref={heading} id="install-title" tabIndex={-1}>Bring the inspector<br />to your own pages.</h1><p>Check visible charges and possible reading or control issues. Review the evidence, then choose which supported changes to apply.</p>
+      <a className="primary-button download-extension" href="/downloads/clearview-extension.zip" download><Download size={19} aria-hidden="true" />Download extension ZIP</a><small>Manual prototype install · Desktop Google Chrome · No account</small>
+      <p className="install-note">This preview is loaded unpacked; it is not a Chrome Web Store listing. Follow the steps to install it yourself. This website cannot confirm whether it is installed.</p>
+      <div className="local-guarantee"><ShieldCheck size={20} aria-hidden="true" /><div><strong>Your page stays in your browser.</strong><p>Clicking the extension grants access to that tab. Page analysis stays on your device; it does not upload the page or contact a remote analysis service.</p></div></div>
+      <a className="text-link install-source" href="https://github.com/KnigguKniggu-droid/clearview" target="_blank" rel="noreferrer">Review the source <span className="visually-hidden">(opens in a new tab)</span><ExternalLink size={16} aria-hidden="true" /></a>
     </div>
-    <div className="install-steps"><h2>Install once. Inspect any permitted tab.</h2><ol>
-      <li><span>01</span><div><h3>Extract the download</h3><p>Unzip the extension into a folder you can keep. The folder must contain <code>manifest.json</code>.</p></div></li>
-      <li><span>02</span><div><h3>Load it in Chrome</h3><p>Open <code>chrome://extensions</code>, enable Developer mode, then choose <strong>Load unpacked</strong> and select that folder.</p></div></li>
-      <li><span>03</span><div><h3>Open the page you want to inspect</h3><p><MousePointer2 size={15} />Select ClearView from Chrome’s extensions menu. This grants access to that tab.</p></div></li>
-      <li><span>04</span><div><h3>Scan, review, then choose changes</h3><p><ScanLine size={15} />Use source links to check the evidence. Review changes before applying them. Export a report to reopen it here.</p></div></li>
-    </ol><p className="install-note">Chrome blocks extensions on internal and some protected pages. This preview is loaded unpacked; it is not a Chrome Web Store listing.</p><a className="text-link" href="https://github.com/KnigguKniggu-droid/clearview" target="_blank" rel="noreferrer">Review the source <ExternalLink size={15} /></a></div>
+    <div className="install-steps"><h2>From download to your first scan</h2><ol>
+      <li><span aria-hidden="true">1</span><div><h3>Download and extract the ZIP</h3><p>Use <strong>Download extension ZIP</strong>, then extract or unzip it. Keep the extracted folder in a permanent location. Chrome cannot load the ZIP directly.</p><p>The folder you select must contain <code>manifest.json</code>. Do not move or delete it after installation; Chrome keeps using those files.</p></div></li>
+      <li><span aria-hidden="true">2</span><div><h3>Load the folder in Chrome</h3><p>Enter <code>chrome://extensions</code> in Chrome’s address bar. Turn on <strong>Developer mode</strong>, choose <strong>Load unpacked</strong>, and select the extracted folder.</p><button className="secondary-button copy-chrome-address" onClick={() => { void copyChromeAddress(); }}><Copy size={16} aria-hidden="true" />Copy Chrome address</button><p className="copy-address-status" role="status" aria-live="polite">{copyStatus}</p><p>Look for <strong>ClearView — Page Guard</strong> in the extension list and check that its switch is on.</p></div></li>
+      <li><span aria-hidden="true">3</span><div><h3>Pin ClearView to the toolbar</h3><p>Open Chrome’s <strong>Extensions</strong> menu (the puzzle-piece icon). Select the pin beside <strong>ClearView — Page Guard</strong> so its icon stays visible.</p></div></li>
+      <li><span aria-hidden="true">4</span><div><h3>Try the medical sample</h3><p>Open this fictional billing page in a new tab. It uses simulated data and processes no payment. Keep these instructions open here.</p><a className="secondary-button install-sample" href="/?standalone=medical" target="_blank" rel="noreferrer">Open medical sample <span className="visually-hidden">(opens in a new tab)</span><ExternalLink size={16} aria-hidden="true" /></a></div></li>
+      <li><span aria-hidden="true">5</span><div><h3>Click ClearView, then scan</h3><p>On the sample tab, click the ClearView toolbar icon. In the inspector, select <strong>Scan active tab</strong> or <strong>Scan this page</strong>, whichever is shown. Scanning does not apply suggested changes.</p><p>Read the charges and use <strong>Find on Page</strong> to check their source. To inspect another webpage, open ClearView from that page’s toolbar.</p></div></li>
+      <li><span aria-hidden="true">6</span><div><h3>Review, apply, and restore</h3><p>Select <strong>Review Suggested Changes</strong> when supported changes are available. Read each choice. Options to uncheck extras start unselected.</p><p>Only <strong>Apply Selected Changes</strong> applies the choices in that review. Check the result. <strong>Restore Original Page</strong> reverts recorded changes that still match; later website edits may be kept.</p><p>Changes stay on the page. They do not make payments or cancel subscriptions. Always compare the charges with the website’s final bill.</p></div></li>
+    </ol>
+      <div className="install-help">
+        <details><summary>Already installed? Update ClearView</summary><div><p>If you already have the current build, open the sample and start at step 5.</p><ol><li>Restore changes on any open page before updating, where possible.</li><li>Download and extract the new ZIP. Replace the files in the same permanent extension folder. Keep <code>manifest.json</code> at that folder’s top level.</li><li>Open <code>chrome://extensions</code>. Find <strong>ClearView — Page Guard</strong> and select its <strong>Reload</strong> circular-arrow button.</li><li>Refresh the webpage you want to inspect. Click ClearView on that tab and run a fresh scan.</li></ol><p>Reloading the extension can end its current repair session. Do not rely on a previous report or Restore after an update.</p></div></details>
+        <details><summary>Help with installation and scanning</summary><div>
+          <h3>Chrome cannot load the extension</h3><p>Extract the ZIP first. Select the folder that directly contains <code>manifest.json</code>, not its parent folder or the ZIP. If your organization blocks Developer mode, ask its administrator; this website cannot enable it.</p>
+          <h3>The icon does not open an inspector</h3><p>Check that ClearView is enabled in <code>chrome://extensions</code>. Return to an ordinary webpage and click its toolbar icon again. If the toolbar asks you to click again, do so to open the popup. After an update, refresh the webpage first.</p>
+          <h3>The page cannot be scanned</h3><p>Use desktop Google Chrome on a regular <code>https://</code> or <code>http://</code> webpage. Chrome blocks internal pages such as <code>chrome://</code> and protected pages such as the Chrome Web Store. Start with the medical sample above. Mobile browsers and other browsers are not the supported installation path.</p>
+          <h3>The inspector opened in a tab or popup</h3><p>Some browser environments cannot show the side panel. A separate inspector stays linked to the page where you clicked ClearView. After <strong>Find on Page</strong>, select that source tab to see the highlight. A popup closes when you return to the page; reopen ClearView and scan again to continue or restore changes.</p>
+          <h3>A report has no suggested changes</h3><p>Some findings require a manual check. A scan covers selected automated checks, not every possible issue. Use the source evidence and confirm the final terms with the provider.</p>
+        </div></details>
+      </div>
+    </div>
   </section>;
 }

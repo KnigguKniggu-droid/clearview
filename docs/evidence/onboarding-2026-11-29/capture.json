@@ -1,0 +1,46 @@
+{
+  "capturedAt": "2026-11-30T03:54:32.975Z",
+  "method": "Actual local production build at http://127.0.0.1:4179; no style or DOM modifications; UI interactions only.",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "screenshots": [
+    {
+      "file": "workspace.png",
+      "sha256": "a4d0832c5575a168b3cdda19c4b9ebd6748f4f856cfaa8768157b8de5891a63e",
+      "bytes": 207642,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "review.png",
+      "sha256": "9b5efe892f2cd8cc1de088bf632c7113bccf256001aae2193720309739616f5a",
+      "bytes": 244380,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "applied.png",
+      "sha256": "d7a2b09acf1ecae1688f8465b7434eec5267d36005a10ec8238a640f3578e66b",
+      "bytes": 214408,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "installation.png",
+      "sha256": "8421d6820b32ea085a36ecb4dc84d2e2c18fe970dbc46b8bc671d30cb9fcd3e1",
+      "bytes": 209195,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "installation-661.png",
+      "sha256": "1f2fb907c8c4754898abff27c2eba6424e54bfbcbbc7305af95aca2f63bec6c3",
+      "bytes": 97193,
+      "width": 661,
+      "height": 1000
+    }
+  ],
+  "bundleHtmlSha256": "debfdc732469ea58e71f3c67790565c669db2f88b3e5edea594bffd68a0efec8"
+}

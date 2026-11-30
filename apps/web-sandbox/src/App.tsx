@@ -140,6 +140,7 @@ function Workspace() {
   };
   const navigate = (next: View) => {
     importSequence.current++;
+    if (upload.current) upload.current.value = '';
     if (next !== view) clearSession();
     setView(next); setError(''); setNotice(''); setLoadingFile(false);
   };
@@ -228,7 +229,7 @@ function Workspace() {
     <header className="topbar">
       <button className="brand-pill" onClick={() => navigate('workspace')}><ShieldCheck size={29} /><span className="brand-copy"><strong>ClearView</strong><span className="privacy-badge">On-device checks · No page uploads</span></span></button>
       <nav className="scenario-pills" aria-label="Choose a sample scenario">{scenarios.map(item => <button key={item.id} data-testid={'scenario-' + item.id} aria-pressed={view === 'workspace' && scenario === item.id} className={view === 'workspace' && scenario === item.id ? 'selected' : ''} onClick={() => { if (scenario !== item.id || view !== 'workspace') reset(item.id); }}>{item.number}. {item.label}</button>)}</nav>
-      <button data-testid="reset-portal" className="secondary-button reset-demo" onClick={() => reset()}><RotateCcw size={18} />Reset Demo</button>
+      <div className="header-actions"><button className="secondary-button header-get-extension" aria-current={view === 'install' ? 'page' : undefined} onClick={() => navigate('install')}><PanelRight size={18} aria-hidden="true" />Get extension</button><button data-testid="reset-portal" className="secondary-button reset-demo" onClick={() => reset()}><RotateCcw size={18} />Reset Demo</button></div>
     </header>
     <main id="live-audit" tabIndex={-1}>
       <input ref={upload} className="visually-hidden" type="file" accept=".json,application/json" aria-label="Open ClearView report file" onChange={event => { void importFile(event.target.files?.[0]); }} />
@@ -251,7 +252,7 @@ function Workspace() {
         </div>
       </>}
     </main>
-    <footer className="page-footer"><div><span><LockKeyhole size={16} />Your page stays on your device.</span><p>Selected automated checks. Always confirm the final terms.</p></div><nav aria-label="More ClearView tools"><button className="text-link" onClick={() => navigate('workspace')}>Live workspace</button><button className="text-link" onClick={() => navigate('report')}><FolderOpen size={17} />Open report</button><button className="text-link" onClick={() => navigate('install')}><PanelRight size={17} />Get extension</button><a className="text-link" href="/review/">Project &amp; Screenshots</a><a className="text-link" href="https://github.com/KnigguKniggu-droid/clearview" target="_blank" rel="noreferrer">View source ↗</a></nav></footer>
+    <footer className="page-footer"><div><span><LockKeyhole size={16} />Your page stays on your device.</span><p>Selected automated checks. Always confirm the final terms.</p></div><nav aria-label="More ClearView tools"><button className="text-link" onClick={() => navigate('workspace')}>Live workspace</button><button className="text-link" onClick={() => navigate('report')}><FolderOpen size={17} />Open report</button><button className="text-link" onClick={() => navigate('install')}><PanelRight size={17} />Installation &amp; help</button><a className="text-link" href="/review/">Project &amp; Screenshots</a><a className="text-link" href="https://github.com/KnigguKniggu-droid/clearview" target="_blank" rel="noreferrer">View source ↗</a></nav></footer>
     {review && <RepairDialog report={review} onApply={apply} onClose={() => setReview(null)} />}
   </div>;
 }

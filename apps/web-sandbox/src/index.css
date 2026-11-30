@@ -71,6 +71,9 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .scenario-pills button { min-height: 44px; padding: 8px 12px; border: 1.5px solid transparent; border-radius: 7px; background: transparent; font-size: 16px; font-weight: 550; white-space: nowrap; }
 .scenario-pills button.selected { background: #E8F0F7; color: var(--cv-action); border-color: var(--cv-action); }
 .reset-demo { white-space: nowrap; }
+.header-actions { display: flex; align-items: center; gap: 8px; }
+.header-get-extension { white-space: nowrap; }
+.header-get-extension[aria-current="page"] { background: var(--cv-assistant-tint); border-color: var(--cv-action); }
 .primary-button,.secondary-button,.icon-button { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 44px; padding: 9px 14px; border: 1.5px solid var(--cv-border); border-radius: 7px; background: #fff; color: var(--cv-action); font-weight: 600; font-size: 16px; line-height: 1.5; }
 .primary-button { min-height: 52px; background: var(--cv-action); color: #fff; border-color: var(--cv-action); }
 .icon-button { width: 44px; flex-shrink: 0; padding: 9px; }
@@ -238,7 +241,7 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .report-empty h1 { font-size: 38px; line-height: 1.2; letter-spacing: -1px; font-weight: 700; }
 .report-empty>p { color: var(--cv-muted); font-size: 18px; line-height: 1.7; }
 .local-file-note { display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--cv-muted); }
-.install-page { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; padding: 60px 24px; }
+.install-page { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; gap: 48px; padding: 48px 24px; }
 .install-copy h1 { font-size: clamp(34px,3.5vw,52px); line-height: 1.15; letter-spacing: -1.6px; font-weight: 700; margin-top: 18px; }
 .install-copy>p { color: var(--cv-muted); font-size: 18px; line-height: 1.7; margin-top: 24px; max-width: 490px; }
 .download-extension { margin-top: 28px; }
@@ -248,14 +251,27 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .local-guarantee strong { font-size: 16px; font-weight: 650; }
 .local-guarantee p { font-size: 16px; color: var(--cv-muted); margin-top: 8px; }
 .install-steps h2 { font-size: 24px; line-height: 1.4; font-weight: 650; }
-.install-steps ol { list-style: none; margin: 25px 0 0; padding: 0; }
-.install-steps li { display: flex; gap: 16px; margin-bottom: 25px; }
-.install-steps li>span { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border: 1.5px solid #A9BED1; background: #E8F0F7; color: var(--cv-action); border-radius: 7px; font-size: 16px; font-weight: 600; }
+.install-steps>ol { list-style: none; margin: 24px 0 0; padding: 0; }
+.install-steps>ol>li { display: flex; gap: 16px; padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1.5px solid var(--cv-border); }
+.install-steps>ol>li>div { min-width: 0; }
+.install-steps>ol>li>span { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border: 1.5px solid var(--cv-assistant-border); background: var(--cv-assistant-tint); color: var(--cv-ink); border-radius: 7px; font-size: 16px; font-weight: 600; }
 .install-steps h3 { font-size: 18px; font-weight: 650; }
 .install-steps li p { font-size: 16px; color: var(--cv-muted); margin-top: 8px; }
-.install-steps li svg { display: inline; vertical-align: middle; margin-right: 5px; }
 .install-steps code { font-size: 14px; color: var(--cv-ink); background: #F3F4F6; padding: 3px 5px; border-radius: 4px; }
 .install-note { color: var(--cv-muted); font-size: 16px; padding-top: 18px; border-top: 1px solid var(--cv-border); }
+.install-copy>.install-note { font-size: 16px; line-height: 1.6; margin-top: 24px; }
+.install-source { margin-top: 16px; }
+.copy-chrome-address,.install-sample { margin-top: 12px; }
+.copy-address-status:empty { margin: 0; }
+.install-help { display: grid; gap: 12px; }
+.install-help details { border: 1.5px solid var(--cv-control-border); border-radius: 12px; background: var(--cv-surface); overflow-wrap: anywhere; }
+.install-help summary { min-height: 52px; padding: 12px 16px; color: var(--cv-ink); font-size: 16px; font-weight: 600; cursor: pointer; }
+.install-help details>div { padding: 0 16px 16px; color: var(--cv-muted); font-size: 16px; }
+.install-help h3 { color: var(--cv-ink); margin-top: 20px; }
+.install-help h3:first-child { margin-top: 0; }
+.install-help p+p { margin-top: 12px; }
+.install-help ol { list-style: decimal; padding-left: 24px; margin: 16px 0; }
+.install-help li { padding-left: 4px; margin-bottom: 12px; }
 .brand-pill,.scenario-pills button,.secondary-button,.primary-button,.icon-button,.safe-toggle,.filter-tabs button,.show-source { transition: background 180ms var(--ease),border-color 180ms var(--ease),transform 180ms var(--ease); }
 @media (hover:hover) {
   .primary-button:hover:not(:disabled),.safe-toggle:not(.active):hover:not(:disabled) { background: var(--cv-action-hover); border-color: var(--cv-action-hover); }
@@ -269,7 +285,7 @@ button:active:not(:disabled) { transform: translateY(1px); }
   .topbar { flex-wrap: wrap; gap: 10px 18px; padding: 10px 0; }
   .scenario-pills { order: 3; width: 100%; justify-content: center; }
   .scenario-pills button { flex: 1; }
-  .reset-demo { margin-left: auto; }
+  .header-actions { margin-left: auto; }
   .split-view { gap: 20px; }
   .hud-scroll { max-height: calc(100vh - 298px); }
   .portal-viewport { max-height: calc(100vh - 426px); }
@@ -286,7 +302,7 @@ button:active:not(:disabled) { transform: translateY(1px); }
   .hud-scroll { max-height: none; min-height: 0; }
   .portal-viewport { max-height: 650px; min-height: 350px; }
   .findings-feed { grid-template-columns: 1fr; }
-  .install-page { gap: 35px; padding: 40px 0; }
+  .install-page { grid-template-columns: 1fr; gap: 32px; padding: 32px 0; }
   .page-footer { flex-direction: column; align-items: start; gap: 14px; }
   .page-footer nav { justify-content: space-between; width: 100%; }
 }
@@ -298,7 +314,8 @@ button:active:not(:disabled) { transform: translateY(1px); }
   .privacy-badge { white-space: normal; font-size: 14px; }
   .scenario-pills { order: 2; display: grid; grid-template-columns: 1fr; gap: 6px; }
   .scenario-pills button { white-space: normal; text-align: left; min-height: 44px; padding: 8px 12px; border-color: var(--cv-border); background: #fff; }
-  .reset-demo { order: 3; width: 100%; }
+  .header-actions { order: 3; width: 100%; }
+  .header-actions>button { flex: 1; white-space: normal; }
   .workspace-toolbar { padding-top: 22px; flex-wrap: wrap; gap: 14px; }
   .workspace-toolbar h1 { font-size: 25px; }
   .workspace-toolbar p { font-size: 14px; }
@@ -345,7 +362,7 @@ button:active:not(:disabled) { transform: translateY(1px); }
   .snapshot-context h2 { font-size: 25px; }
   .snapshot-context dl>div { flex-direction: column; gap: 5px; }
   .snapshot-context dd { text-align: left; max-width: 100%; }
-  .install-page { grid-template-columns: 1fr; gap: 40px; padding: 35px 0; }
+  .install-page { gap: 32px; padding: 32px 0; }
   .install-copy h1 { font-size: 38px; }
   .install-copy>.primary-button { width: 100%; }
   .install-steps h2 { font-size: 23px; }
@@ -361,10 +378,3 @@ button:active:not(:disabled) { transform: translateY(1px); }
 /* The standalone demo notice belongs to ClearView, not the flawed sample. */
 .standalone-note{font:400 14px/1.6 var(--font-body);background:var(--cv-bg);color:var(--cv-muted);border-bottom:1.5px solid var(--cv-border)}
 @media(min-width:1281px){.topbar{padding-top:3px;padding-bottom:3px;height:64px}}
-/* Keep the single navigation row where the full labels fit. */
-@media(min-width:1101px) and (max-width:1280px){
- .topbar{height:64px;min-height:64px;flex-wrap:nowrap;gap:14px;padding:3px 0}
- .scenario-pills{order:initial;width:auto;justify-content:center}
- .scenario-pills button{flex:0 1 auto;padding:8px 10px}
- .reset-demo{margin-left:0}
-}

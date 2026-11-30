@@ -83,6 +83,16 @@ This focused pass inherits the existing 180 ms hover transitions, press feedback
 
 ## Interaction and truthfulness
 
+### Extension onboarding
+
+Keep one prominent Get extension entry in the header and an Installation & help entry in the footer. The install view focuses its heading when opened. It is a page, not a forced dialog, and it never claims to detect installation. Label the build as a manual prototype for desktop Google Chrome, not a Chrome Web Store listing.
+
+Use six numbered stages: download and extract the ZIP; load the folder containing manifest.json through Developer mode and Load unpacked; pin ClearView — Page Guard; open the simulated medical sample in a separate tab; click the toolbar icon and scan; review, explicitly apply, and restore recorded changes. Keep the extracted folder in a permanent location. The ZIP cannot be loaded directly. The Copy Chrome address control reports success only after the clipboard operation resolves and provides typed-address instructions if it fails.
+
+Keep update/reload instructions and troubleshooting in optional native details disclosures. Cover restricted pages, supported browser, missing manifest, blocked Developer mode, toolbar retry, source-bound inspector tabs, and popup closure. Preserve current repair limits: scanning does not apply suggested changes, optional add-on removal starts unselected, only Apply Selected Changes applies the review, and Restore can preserve later website edits. Updating can end an existing repair session. Do not claim that local changes cancel a subscription or establish the final bill.
+
+Use the existing font, colors, 16 px body, 14 px file/address metadata, and 44 px minimum controls. Numbered steps use neutral separators instead of a stack of alert cards. Header controls wrap before scenario labels become crowded; installation content becomes one column below 980 px. No animation, new font, automatic browser navigation, installation permission request, or fake completion state is added.
+
 “Review Suggested Changes” opens review; it does not apply changes immediately. Only “Apply Selected Changes” applies the choices in that review. Selecting a review checkbox is not an apply operation. “Restore Original Page” requests rollback of still-owned changes. Later host changes can be preserved as conflicts. Do not describe this as a guaranteed restoration of every external page state or promise restoration “anytime.”
 
 The selected-extras subtotal requires a live checked-checkbox-to-price relationship. The overview says “in extras selected on the website. Included in the monthly total below”; that linkage does not prove that a provider considers an extra optional. Base charges are not extras merely because isPreselected is true. Removed amounts require a successful selected DP-001 action, original source and checkbox identity, unchanged price terms, and a currently unchecked choice. A lower total alone does not prove removal or savings.

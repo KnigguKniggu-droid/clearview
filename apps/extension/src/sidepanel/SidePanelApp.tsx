@@ -56,8 +56,8 @@ function hostname(url?: string): string {
 }
 function friendlyError(error: unknown): string {
   const text = error instanceof Error ? error.message : String(error);
-  if (/cannot access|missing host permission|extensions gallery|chrome:\/\/|not allowed/i.test(text)) return 'Page access is not available. Switch to a regular webpage, click the ClearView toolbar icon on that tab, then scan again.';
-  if (/receiving end|message port|frame.*removed|tab.*closed/i.test(text)) return 'The tab changed while ClearView was working. Scan the active tab again.';
+  if (/cannot access|missing host permission|extensions gallery|chrome:\/\/|not allowed/i.test(text)) return 'Page access is not available. On the regular webpage you want to inspect, click its ClearView toolbar icon and scan from the inspector it opens.';
+  if (/receiving end|message port|frame.*removed|tab.*closed/i.test(text)) return 'The inspected page changed while ClearView was working. Scan this page again. If it is closed, click ClearView on the page you want to check.';
   return text;
 }
 
@@ -114,6 +114,7 @@ export function SidePanelApp() {
   const boundToPage = new URLSearchParams(window.location.search).has('targetTabId');
   const popup = new URLSearchParams(window.location.search).get('presentation') === 'popup';
   const [tab, setTab] = useState<TabInfo | null>(null);
+  const [lookupRetry, setLookupRetry] = useState(0);
   const [result, setResult] = useState<ReportState | null>(null);
   const [before, setBefore] = useState<AuditReport['summary'] | null>(null);
   const [busy, setBusy] = useState(false);
@@ -132,6 +133,9 @@ export function SidePanelApp() {
   const tabId = useRef<number | null>(null);
   const reviewRegion = useRef<HTMLElement>(null);
   const primaryAction = useRef<HTMLButtonElement>(null);
+  const scanAction = useRef<HTMLButtonElement>(null);
+  const retryAction = useRef<HTMLButtonElement>(null);
+  const focusAfterLookup = useRef(false);
   const focusAfterApply = useRef(false);
   const findingList = useRef<HTMLDivElement>(null);
   const otherPriceList = useRef<HTMLUListElement>(null);
@@ -158,6 +162,11 @@ export function SidePanelApp() {
     if (reviewOpen) focusReview();
     else setReviewOpen(true);
   }
+  function cancelReview() {
+    if (busy) return;
+    setReviewOpen(false);
+    (stale ? scanAction.current : primaryAction.current)?.focus();
+  }
   useEffect(() => { if (reviewOpen) focusReview(); }, [reviewOpen]);
   useEffect(() => {
     if (!busy && focusAfterApply.current) {
@@ -165,6 +174,14 @@ export function SidePanelApp() {
       primaryAction.current?.focus();
     }
   }, [busy, result]);
+  useEffect(() => {
+    if (!focusAfterLookup.current) return;
+    const target = tab ? scanAction.current : error ? retryAction.current : null;
+    if (target) {
+      focusAfterLookup.current = false;
+      target.focus();
+    }
+  }, [tab, error]);
 
   useEffect(() => {
     let disposed = false;
@@ -219,7 +236,7 @@ export function SidePanelApp() {
       chrome.tabs.onUpdated.removeListener(onUpdated);
       chrome.tabs.onRemoved.removeListener(onRemoved);
     };
-  }, [boundToPage]);
+  }, [boundToPage, lookupRetry]);
 
   async function run(action: GuardAction, clearviewId?: string) {
     if (busy) return;
@@ -235,7 +252,7 @@ export function SidePanelApp() {
       if (action !== 'scan' && (!result || current.id !== result.tabId || current.url !== result.url)) {
         setResult(null);
         setBefore(null);
-        throw new Error('The active tab changed. Scan this tab before applying changes.');
+        throw new Error('The inspected page changed. Scan this page before applying changes.');
       }
       if (!current.url) {
         throw new Error('Page access is not available. Select the page and click its ClearView toolbar icon, then scan again.');
@@ -262,7 +279,7 @@ export function SidePanelApp() {
       if (confirmed.url !== response.url) {
         setResult(null);
         setBefore(null);
-        throw new Error('The page navigated during this operation. Scan the active tab again.');
+        throw new Error('The page navigated during this operation. Scan this page again.');
       }
       if (!Array.isArray(response.report?.findings) || !Array.isArray(response.report.financialCommitments)) throw new Error('The page report is incomplete. Scan again.');
       if (action === 'apply' && report && response.operation?.action === 'apply' && response.operation.applied > 0) setBefore(report.summary);
@@ -336,13 +353,27 @@ export function SidePanelApp() {
   return <div className="panel">
     <header className="brand"><div className="brand-mark"><ClearViewMark /></div><div><h1>ClearView Assistant</h1><p>Understand this page. Keep your choice.</p></div></header>
     <main>
-      <section className="page-context" aria-label="Current page"><strong title={tab?.title}>{tab?.title || 'Finding your active tab…'}</strong><span className="host"><LockKeyhole size={16} aria-hidden="true" />{hostname(tab?.url)}</span></section>
-      {boundToPage && !popup && <p className="source-return-help">This report stays with {hostname(tab?.url)}. After Find on Page, select that tab to see the source. To inspect another page, click its ClearView toolbar icon.</p>}
+      <section className="page-context" aria-label="Current page"><strong title={tab?.title}>{tab?.title || (error ? 'Page unavailable' : boundToPage ? 'Finding the original page…' : 'Finding your active tab…')}</strong><span className="host"><LockKeyhole size={16} aria-hidden="true" />{hostname(tab?.url)}</span></section>
+      {boundToPage && !popup && <p className="source-return-help">This inspector stays with {tab?.url ? hostname(tab.url) : 'the page where you opened ClearView'}. After Find on Page, select that tab to see the source. To inspect another page, click its ClearView toolbar icon.</p>}
       {popup && <p className="popup-help">This inspector closes when you return to the page. Reopen ClearView and scan to continue or restore changes.</p>}
-      <button className="scan-button" disabled={busy || !tab} onClick={() => { void run('scan'); }}><ScanLine size={20} aria-hidden="true" />{busy ? 'Checking this page…' : stale ? 'Rescan changed page' : report ? 'Scan page again' : boundToPage ? 'Scan this page' : 'Scan active tab'}{report && !busy && <RefreshCw size={16} aria-hidden="true" />}</button>
-      {error && <div className="error" role="alert"><AlertTriangle size={21} aria-hidden="true" /><p>{error}</p></div>}
+      <button ref={scanAction} className="scan-button" disabled={busy || !tab} onClick={() => { void run('scan'); }}><ScanLine size={20} aria-hidden="true" />{busy ? 'Checking this page…' : stale ? 'Rescan changed page' : report ? 'Scan page again' : boundToPage ? 'Scan this page' : 'Scan active tab'}{report && !busy && <RefreshCw size={16} aria-hidden="true" />}</button>
+      {error && <div className="error" role="alert"><AlertTriangle size={21} aria-hidden="true" /><div><p>{error}</p>{!tab && <button ref={retryAction} className="retry-page" onClick={() => { focusAfterLookup.current = true; setLookupRetry(current => current + 1); }}>Try finding page again</button>}</div></div>}
       <p className="notice" role="status" aria-live="polite">{notice}</p>
-      {!report && <section className="intro card"><ShieldCheck size={36} aria-hidden="true" /><h2>A clearer view before you continue.</h2><p>Check selected extras, hard-to-read charges, and common barriers to using this page.</p><ol><li>Open the page you want to inspect.</li><li>Click the ClearView toolbar icon.</li><li>Scan, review the sources, and choose your changes.</li></ol><p className="footnote">The page stays on your device. ClearView does not submit forms or make payments.</p></section>}
+      {!report && <section className="intro card"><ShieldCheck size={30} aria-hidden="true" /><h2>Start with a scan.</h2><p>Select <strong>{boundToPage ? 'Scan this page' : 'Scan active tab'}</strong> above to check identified charges, selected extras, and possible reading or control issues.</p><p>Scanning does not apply suggested changes. You review the source and choose what to apply.</p><p>Page analysis runs on your device.</p></section>}
+      <details className="how-to-help">
+        <summary>How to use ClearView</summary>
+        <div className="help-content">
+          <p className="help-source">{popup ? 'This popup checks the page where you clicked ClearView. It closes when you return to that page. Reopen ClearView there and scan again to continue or restore changes.' : boundToPage ? 'This inspector checks the original page shown above, even when another tab is active. After finding a source, return to this ClearView tab to continue. To check another page, click its ClearView toolbar icon.' : 'This side panel checks your active webpage. To check another page, switch to it and click its ClearView toolbar icon. Scan that page before making changes.'}</p>
+          <ol>
+            <li><strong>{boundToPage ? 'Scan this page' : 'Scan active tab'}.</strong> Read the identified charges and possible issues. Scanning does not apply suggested changes.</li>
+            <li><strong>Find on Page.</strong> Locate and highlight the source. This does not change a charge or choice.</li>
+            <li><strong>Review Suggested Changes.</strong> When supported changes are available, open the review and choose what you want. Opening the review or selecting a checkbox does not change the page. Options to uncheck extras start unselected. Cancel Review returns to the overview without applying your choices.</li>
+            <li><strong>Apply Selected Changes.</strong> This separate action changes the supported items you selected on this page. Check the result and the website’s final bill.</li>
+            <li><strong>Restore Original Page.</strong> After changes are applied, use Restore to undo properties ClearView still owns. Later conflicting website changes are preserved.</li>
+          </ol>
+          <p>ClearView does not upload page content, submit forms, or make payments. Unchecking an extra here does not cancel a subscription. Downloaded reports can contain visible page text; review them before sharing.</p>
+        </div>
+      </details>
       {report && <>
         <section className={`summary-card card ${report.safeModeActive ? 'applied' : ''}`} aria-labelledby="summary-title">
           <div className="summary-heading">{report.safeModeActive ? <Check size={26} aria-hidden="true" /> : <ShieldCheck size={26} aria-hidden="true" />}
@@ -376,7 +407,7 @@ export function SidePanelApp() {
         {!report.safeModeActive && <section ref={reviewRegion} id="change-review" hidden={!reviewOpen} tabIndex={-1} className="repair-preview card" aria-labelledby="repair-title"><h2 id="repair-title">Review suggested changes</h2><p className="selection-explanation"><strong>Nothing applied yet from this review.</strong> A checked box selects a proposed change. It does not mean the change is already applied. Use Apply Selected Changes to make the selected changes.</p><p>Read each choice before applying. Issue filters do not change this selection. Optional extras are not selected by default.</p>{[{ financial: false, title: 'Make the page easier to read and use' }, { financial: true, title: 'Optional extras — your choice' }].map(group => {
           const choices = repairable.filter(item => (item.ruleId === 'DP-001') === group.financial);
           return choices.length > 0 && <fieldset key={group.title} disabled={busy || stale}><legend>{group.title}</legend>{group.financial && <p>Check a change only if you want to uncheck that option on the page.</p>}{choices.map(item => <label className="repair-option" data-rule={item.ruleId} key={item.id}><input type="checkbox" checked={selection.includes(item.id)} onChange={event => choose(item.id, event.target.checked)} /><span><strong>{group.financial ? 'Uncheck this option' : item.title}</strong><span>{item.evidenceText || item.recommendedAction}</span><span className="repair-outcome">{group.financial ? 'If applied, this unchecks the option on this page. Check the final checkout totals. It does not cancel a subscription.' : repairOutcome(item)}</span></span></label>)}</fieldset>;
-        })}<p>{selection.length} {selection.length === 1 ? 'change selected' : 'changes selected'}. Only the selected changes will be applied to this page.</p><button className="apply-button" disabled={busy || stale || selection.length === 0} onClick={() => { void run('apply'); }}><Check size={21} aria-hidden="true" />Apply Selected Changes</button></section>}
+        })}<p>{selection.length} {selection.length === 1 ? 'change selected' : 'changes selected'}. Only the selected changes will be applied to this page.</p><button className="apply-button" disabled={busy || stale || selection.length === 0} onClick={() => { void run('apply'); }}><Check size={21} aria-hidden="true" />Apply Selected Changes</button><button className="cancel-review" disabled={busy} onClick={cancelReview}>{stale ? 'Close Review' : 'Cancel Review'}</button></section>}
         <section className="audit" aria-labelledby="audit-title">
           <div className="section-title"><ShieldAlert size={23} aria-hidden="true" /><h2 id="audit-title">Items to review</h2><span className="count">{report.findings.length}</span></div>
           <div className="filters" aria-label="Filter issues">{filters.map(item => <button key={item.value} data-filter={item.value} aria-pressed={filter === item.value} onClick={() => { setFilter(item.value); setVisibleCount(PAGE_SIZE); }}>{item.label}</button>)}</div>

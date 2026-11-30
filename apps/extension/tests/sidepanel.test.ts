@@ -44,6 +44,207 @@ afterEach(async () => {
 });
 async function click(selector: string) { await act(async () => { (document.querySelector(selector) as HTMLElement).click(); }); }
 
+it.each([false, true])('retries a failed initial page lookup without scanning automatically (bound=%s)', async bound => {
+  const target = { id: bound ? 17 : 1, title: 'Checkout', url: 'https://example.test/checkout' };
+  if (bound) {
+    window.history.replaceState(null, '', '/?targetTabId=17');
+    chrome.tabs.get = vi.fn().mockRejectedValueOnce(new Error('Temporary lookup failure')).mockResolvedValue(target);
+  } else vi.mocked(chrome.tabs.query).mockRejectedValueOnce(new Error('Temporary lookup failure')).mockResolvedValue([target]);
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'lookup-failure' })); });
+  expect(document.querySelector('.page-context strong')?.textContent).toBe('Page unavailable');
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')?.disabled).toBe(true);
+  sendMessage.mockClear();
+  vi.mocked(chrome.scripting.executeScript).mockClear();
+  vi.mocked(chrome.tabs.query).mockClear();
+  await click('.retry-page');
+  expect(document.querySelector('.error')).toBeNull();
+  expect(document.querySelector('.page-context strong')?.textContent).toBe('Checkout');
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')?.disabled).toBe(false);
+  expect(document.activeElement).toBe(document.querySelector('.scan-button'));
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+  if (bound) {
+    expect(chrome.tabs.get).toHaveBeenLastCalledWith(17);
+    expect(chrome.tabs.query).not.toHaveBeenCalled();
+  }
+  await click('.scan-button');
+  expect(sendMessage.mock.calls.at(-1)![0]).toBe(target.id);
+});
+
+it('keeps a failed bound lookup on the original source instead of switching to a working active tab', async () => {
+  window.history.replaceState(null, '', '/?targetTabId=17');
+  chrome.tabs.get = vi.fn().mockRejectedValue(new Error('No tab with id: 17'));
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'missing-bound-source' })); });
+  vi.mocked(chrome.tabs.query).mockClear();
+  sendMessage.mockClear();
+  await click('.retry-page');
+  expect(chrome.tabs.get).toHaveBeenCalledTimes(2);
+  expect(chrome.tabs.get).toHaveBeenLastCalledWith(17);
+  expect(chrome.tabs.query).not.toHaveBeenCalled();
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')?.disabled).toBe(true);
+  expect(document.querySelector('.error')?.textContent).toContain('original page is no longer available');
+  expect(document.activeElement).toBe(document.querySelector('.retry-page'));
+});
+
+it('retries an expired initial lookup and ignores its late response', async () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  let finish: (value: chrome.tabs.Tab[]) => void = () => {};
+  vi.mocked(chrome.tabs.query).mockImplementationOnce(() => new Promise<chrome.tabs.Tab[]>(resolve => { finish = resolve; }));
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'lookup-timeout' })); });
+  await act(async () => { await vi.advanceTimersByTimeAsync(15001); });
+  expect(document.querySelector('.retry-page')).not.toBeNull();
+  await click('.retry-page');
+  expect(document.querySelector('.page-context strong')?.textContent).toBe('Checkout');
+  await act(async () => { finish([{ id: 99, title: 'Late unrelated page', url: 'https://wrong.test/' } as chrome.tabs.Tab]); });
+  expect(document.querySelector('.page-context strong')?.textContent).toBe('Checkout');
+  sendMessage.mockClear();
+  await click('.scan-button');
+  expect(sendMessage.mock.calls.at(-1)![0]).toBe(1);
+});
+
+it('cancels review without applying or discarding the report and keeps explicit choices on reopening', async () => {
+  await click('.safe-button');
+  await click('[data-rule="DP-001"] input');
+  const summary = document.querySelector('#summary-title')?.textContent;
+  sendMessage.mockClear();
+  await click('.cancel-review');
+  expect(document.querySelector<HTMLElement>('#change-review')?.hidden).toBe(true);
+  expect(document.querySelector('#summary-title')?.textContent).toBe(summary);
+  expect(document.activeElement).toBe(document.querySelector('.safe-button'));
+  expect(document.querySelector('.safe-button')?.getAttribute('aria-expanded')).toBe('false');
+  expect(sendMessage).not.toHaveBeenCalled();
+  await click('.safe-button');
+  expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')?.checked).toBe(true);
+  await click('.apply-button');
+  expect(sendMessage.mock.calls.at(-1)![1].findingIds).toContain(report.findings.find(item => item.ruleId === 'DP-001')!.id);
+});
+
+it('returns a stale review to Scan without removing the stale guard', async () => {
+  failedApply = true;
+  await click('.safe-button');
+  await click('.apply-button');
+  const error = document.querySelector('.error')?.textContent;
+  expect(document.querySelector('.cancel-review')?.textContent).toBe('Close Review');
+  sendMessage.mockClear();
+  await click('.cancel-review');
+  expect(document.querySelector<HTMLElement>('#change-review')?.hidden).toBe(true);
+  expect(document.querySelector('.error')?.textContent).toBe(error);
+  expect(document.activeElement).toBe(document.querySelector('.scan-button'));
+  expect(document.querySelector<HTMLButtonElement>('.safe-button')?.disabled).toBe(true);
+  expect(sendMessage).not.toHaveBeenCalled();
+});
+
+it('does not imply cancellation of an Apply operation that was already sent', async () => {
+  await click('.safe-button');
+  let finish: (value: GuardResponse) => void = () => {};
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  await click('.apply-button');
+  const calls = sendMessage.mock.calls.length;
+  expect(document.querySelector<HTMLButtonElement>('.cancel-review')?.disabled).toBe(true);
+  await click('.cancel-review');
+  expect(document.querySelector<HTMLElement>('#change-review')?.hidden).toBe(false);
+  expect(sendMessage).toHaveBeenCalledTimes(calls);
+  await act(async () => { finish(response()); });
+});
+
+it('offers an optional first-use guide without automatically scanning or changing the page', async () => {
+  sendMessage.mockClear();
+  vi.mocked(chrome.scripting.executeScript).mockClear();
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'first-use' })); });
+  expect(document.querySelector('.intro h2')?.textContent).toBe('Start with a scan.');
+  expect(document.querySelector('.intro')?.textContent).toContain('Scan active tab');
+  const help = document.querySelector<HTMLDetailsElement>('.how-to-help')!;
+  expect(help.open).toBe(false);
+  await click('.how-to-help > summary');
+  expect(help.open).toBe(true);
+  expect(help.textContent).toContain('Options to uncheck extras start unselected');
+  expect(help.textContent).toContain('does not cancel a subscription');
+  expect(help.textContent).toContain('does not upload page content');
+  expect(help.querySelectorAll('button, a, input')).toHaveLength(0);
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+  await click('.scan-button');
+  expect(sendMessage.mock.calls.at(-1)![1].action).toBe('scan');
+  expect(document.querySelector('#summary-title')).not.toBeNull();
+});
+
+it.each([false, true])('explains the original page instead of the active tab in bound help (popup=%s)', async popup => {
+  window.history.replaceState(null, '', `/?targetTabId=17${popup ? '&presentation=popup' : ''}`);
+  chrome.tabs.get = vi.fn().mockResolvedValue({ id: 17, title: 'Original checkout', url: 'https://example.test/checkout' });
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'bound-first-use' })); });
+  expect(document.querySelector('.intro')?.textContent).toContain('Scan this page');
+  expect(document.querySelector('.intro')?.textContent).not.toContain('Scan active tab');
+  sendMessage.mockClear();
+  await click('.how-to-help > summary');
+  const sourceHelp = document.querySelector('.help-source')?.textContent;
+  expect(sourceHelp).toContain(popup ? 'Reopen ClearView there and scan again' : 'even when another tab is active');
+  expect(sourceHelp).not.toContain('checks your active webpage');
+  expect(sendMessage).not.toHaveBeenCalled();
+  await click('.scan-button');
+  expect(sendMessage.mock.calls.at(-1)![0]).toBe(17);
+});
+
+it('keeps a report, located source, filter, and explicit review choices when help is opened and closed', async () => {
+  await click('.safe-button');
+  await click('[data-rule="DP-001"] input');
+  await click('.filters button[data-filter="money"]');
+  await click('.receipt .source-link');
+  const summary = document.querySelector('#summary-title')?.textContent;
+  const notice = document.querySelector('.notice')?.textContent;
+  sendMessage.mockClear();
+  vi.mocked(chrome.scripting.executeScript).mockClear();
+  await click('.how-to-help > summary');
+  await click('.how-to-help > summary');
+  expect(document.querySelector('#summary-title')?.textContent).toBe(summary);
+  expect(document.querySelector('.notice')?.textContent).toBe(notice);
+  expect(document.querySelector('.receipt .source-location-confirmation')).not.toBeNull();
+  expect(document.querySelector('.filters button[data-filter="money"]')?.getAttribute('aria-pressed')).toBe('true');
+  expect(document.querySelector<HTMLElement>('#change-review')?.hidden).toBe(false);
+  expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')?.checked).toBe(true);
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+  await click('.apply-button');
+  expect(sendMessage.mock.calls.at(-1)![1].findingIds).toContain(report.findings.find(item => item.ruleId === 'DP-001')!.id);
+});
+
+it('does not clear a stale-report error or enable Apply through help', async () => {
+  failedApply = true;
+  await click('.safe-button');
+  await click('.apply-button');
+  const error = document.querySelector('.error')?.textContent;
+  sendMessage.mockClear();
+  await click('.how-to-help > summary');
+  expect(document.querySelector('.error')?.textContent).toBe(error);
+  expect(document.querySelector<HTMLButtonElement>('.apply-button')?.disabled).toBe(true);
+  expect(document.querySelector<HTMLElement>('#change-review')?.hidden).toBe(false);
+  expect(sendMessage).not.toHaveBeenCalled();
+});
+
+it('keeps applied changes in place until the actual Restore action is selected', async () => {
+  report = { ...report, safeModeActive: true, repairState: 'active', repairSummary: { applied: 1, nodes: 1, skipped: 0, conflicted: 0 } };
+  await click('.scan-button');
+  sendMessage.mockClear();
+  await click('.how-to-help > summary');
+  expect(document.querySelector('.safe-button')?.textContent).toBe('Restore Original Page');
+  expect(document.querySelector('#summary-title')?.textContent).toBe('Your selected changes are applied');
+  expect(sendMessage).not.toHaveBeenCalled();
+  await click('.safe-button');
+  expect(sendMessage.mock.calls.at(-1)![1].action).toBe('revert');
+});
+
+it('does not tell a bound inspector to scan an unrelated active tab after a connection error', async () => {
+  window.history.replaceState(null, '', '/?targetTabId=17');
+  chrome.tabs.get = vi.fn().mockResolvedValue({ id: 17, title: 'Original checkout', url: 'https://example.test/checkout' });
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'bound-error' })); });
+  sendMessage.mockRejectedValueOnce(new Error('Receiving end does not exist'));
+  await click('.scan-button');
+  expect(document.querySelector('.error')?.textContent).toContain('Scan this page again');
+  expect(document.querySelector('.error')?.textContent).not.toContain('active tab');
+  await click('.how-to-help > summary');
+  expect(document.querySelector('.help-source')?.textContent).toContain('original page shown above');
+});
+
 it('explains missing page access without calling an ordinary webpage restricted', async () => {
   vi.mocked(chrome.tabs.query).mockResolvedValue([{ id: 1, title: 'Checkout' } as chrome.tabs.Tab]);
   sendMessage.mockClear();
