@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { scanDocument } from '@clearview/analyzer';
-import type { AuditReport } from '@clearview/analyzer';
+import type { AuditFinding, AuditReport } from '@clearview/analyzer';
 import { parseAuditExport } from '@clearview/reporting';
 import { SidePanelApp } from '../src/sidepanel/SidePanelApp';
 import type { GuardRequest, GuardResponse } from '../src/protocol';
@@ -40,8 +40,107 @@ afterEach(async () => {
   document.body.innerHTML = '';
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
+  window.history.replaceState(null, '', '/');
 });
 async function click(selector: string) { await act(async () => { (document.querySelector(selector) as HTMLElement).click(); }); }
+
+it('explains missing page access without calling an ordinary webpage restricted', async () => {
+  vi.mocked(chrome.tabs.query).mockResolvedValue([{ id: 1, title: 'Checkout' } as chrome.tabs.Tab]);
+  sendMessage.mockClear();
+  await click('.scan-button');
+  expect(document.querySelector('.error')?.textContent).toContain('Page access is not available');
+  expect(document.querySelector('.error')?.textContent).not.toContain('Browser pages cannot');
+  expect(sendMessage).not.toHaveBeenCalled();
+});
+
+it('ends a stalled scan and ignores its late response until a fresh scan succeeds', async () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  let finish: (value: GuardResponse) => void = () => {};
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  await click('.scan-button');
+  await act(async () => { await vi.advanceTimersByTimeAsync(15001); });
+  expect(document.querySelector('.error')?.textContent).toContain('did not respond');
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')?.disabled).toBe(false);
+  expect(document.querySelector<HTMLButtonElement>('.safe-button')?.disabled).toBe(true);
+  await act(async () => { finish(response()); });
+  expect(document.querySelector('.error')?.textContent).toContain('did not respond');
+  await click('.scan-button');
+  expect(document.querySelector('.error')).toBeNull();
+  expect(document.querySelector<HTMLButtonElement>('.safe-button')?.disabled).toBe(false);
+});
+
+it('never retries a timed-out mutation and requires a rescan before another change', async () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  await click('.safe-button');
+  sendMessage.mockClear();
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(() => {}));
+  await click('.apply-button');
+  await act(async () => { await vi.advanceTimersByTimeAsync(15001); });
+  expect(document.querySelector('.error')?.textContent).toContain('may still be finishing');
+  expect(sendMessage).toHaveBeenCalledTimes(1);
+  expect(document.querySelector<HTMLButtonElement>('.apply-button')?.disabled).toBe(true);
+  await click('.apply-button');
+  expect(sendMessage).toHaveBeenCalledTimes(1);
+  await click('.scan-button');
+  expect((sendMessage.mock.calls.at(-1)![1] as GuardRequest).action).toBe('scan');
+});
+
+it('explains popup closure and binds its next scan to the original source', async () => {
+  window.history.replaceState(null, '', '/?targetTabId=17&presentation=popup');
+  chrome.tabs.get = vi.fn().mockResolvedValue({ id: 17, title: 'Checkout', url: 'https://example.test/checkout' });
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'popup' })); });
+  expect(document.querySelector('.popup-help')?.textContent).toContain('closes when you return to the page');
+  await click('.scan-button');
+  expect(sendMessage.mock.calls.at(-1)![0]).toBe(17);
+});
+
+it('keeps fallback scan and repair requests attached to the toolbar source page', async () => {
+  window.history.replaceState(null, '', '/?targetTabId=17');
+  const get = vi.fn().mockResolvedValue({ id: 17, title: 'Original checkout', url: 'https://example.test/checkout' });
+  chrome.tabs.get = get;
+  vi.mocked(chrome.tabs.query).mockResolvedValue([{ id: 99 } as chrome.tabs.Tab]);
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'fallback' })); });
+  expect(document.querySelector('.scan-button')?.textContent).toBe('Scan this page');
+  await click('.scan-button');
+  expect(chrome.scripting.executeScript).toHaveBeenLastCalledWith({ target: { tabId: 17 }, files: ['contentScript.js'] });
+  const activated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls.at(-1)![0];
+  await act(async () => { activated({ tabId: 99, windowId: 90 }); });
+  expect(document.querySelector('#summary-title')).not.toBeNull();
+  await click('.safe-button');
+  await click('.apply-button');
+  expect(sendMessage.mock.calls.at(-1)![0]).toBe(17);
+  expect((sendMessage.mock.calls.at(-1)![1] as GuardRequest).action).toBe('apply');
+});
+
+it('discards a fallback report when its original page closes', async () => {
+  window.history.replaceState(null, '', '/?targetTabId=17');
+  const get = vi.fn().mockResolvedValue({ id: 17, title: 'Checkout', url: 'https://example.test/checkout' });
+  chrome.tabs.get = get;
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'fallback' })); });
+  await click('.scan-button');
+  get.mockRejectedValue(new Error('No tab with id: 17'));
+  const removed = vi.mocked(chrome.tabs.onRemoved.addListener).mock.calls.at(-1)![0];
+  await act(async () => { removed(17, { windowId: 1, isWindowClosing: false }); });
+  expect(document.querySelector('#summary-title')).toBeNull();
+  expect(document.querySelector('.error')?.textContent).toContain('original page');
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')!.disabled).toBe(true);
+});
+
+it('updates a settled source title without discarding the review or its selected choices', async () => {
+  await click('.safe-button');
+  await click('[data-rule="DP-001"] input');
+  const updated = vi.mocked(chrome.tabs.onUpdated.addListener).mock.calls.at(-1)![0];
+  const originalSummary = document.querySelector('#summary-title')?.textContent;
+  const originalRequests = sendMessage.mock.calls.length;
+  await act(async () => { updated(1, { title: 'Finished checkout page' }, { id: 1 } as chrome.tabs.Tab); });
+  expect(document.querySelector('.page-context strong')?.textContent).toBe('Finished checkout page');
+  expect(document.querySelector('#summary-title')?.textContent).toBe(originalSummary);
+  expect(document.querySelector<HTMLElement>('#change-review')?.hidden).toBe(false);
+  expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')?.checked).toBe(true);
+  expect(sendMessage).toHaveBeenCalledTimes(originalRequests);
+  await act(async () => { updated(99, { title: 'Unrelated page' }, { id: 99 } as chrome.tabs.Tab); });
+  expect(document.querySelector('.page-context strong')?.textContent).toBe('Finished checkout page');
+});
 
 it('defaults optional subscription changes off and applies only selected repair ids', async () => {
   await click('.safe-button');
@@ -104,7 +203,7 @@ it('downloads the actual report in the validated local import format', async () 
 
 it('shows the plain-language summary and keeps technical references collapsed', () => {
   expect(document.querySelector('h1')?.textContent).toBe('ClearView Assistant');
-  expect(document.querySelector('#summary-title')?.textContent).toMatch(/potential money traps and \d+ accessibility barriers/);
+  expect(document.querySelector('#summary-title')?.textContent).toMatch(/items? to review/);
   expect(document.querySelector('.safe-button')?.textContent).toBe('Review Suggested Changes');
   expect(document.querySelector('#receipt-title')?.textContent).toBe('Charges We Could Identify');
   expect(document.querySelector('.receipt-scope')?.textContent).toContain('not a verified bill');
@@ -113,6 +212,115 @@ it('shows the plain-language summary and keeps technical references collapsed', 
   expect(references.every(reference => !reference.open)).toBe(true);
   expect(references[0].querySelector('summary')?.textContent).toBe('Rule ID & WCAG Reference');
   expect(document.querySelector<HTMLDetailsElement>('.score-details')?.open).toBe(false);
+});
+
+function manualKeyboardFinding(index: number): AuditFinding {
+  return {
+    ...report.findings[0], id: `manual-${index}`, clearviewId: `control-${index}`,
+    ruleId: 'WCAG-2.1.1', category: 'accessibility', severity: 'warning',
+    title: 'This item may need a keyboard check', evidenceText: `Menu ${index}`,
+    plainLanguageExplanation: 'A pointer cursor alone cannot establish how this item works.',
+    recommendedAction: 'Use Tab to check whether this item is reachable. Do not activate it unless you intend to use it.',
+    isAutoRepairable: false
+  };
+}
+
+it('preserves the manual keyboard explanation without offering an unsupported repair', async () => {
+  const finding = manualKeyboardFinding(1);
+  report = { ...report, findings: [finding], summary: { ...report.summary, totalFindings: 1 } };
+  await click('.scan-button');
+  expect(document.querySelector('.finding-heading')?.textContent).toBe(finding.title);
+  expect(document.querySelector('.finding .recommendation')?.textContent).toBe(finding.recommendedAction);
+  expect(document.querySelector('.finding')?.textContent).not.toContain('Proposed change:');
+  expect(document.querySelector('.finding-bottom')?.textContent).toContain('Needs a manual check');
+  expect(document.querySelector<HTMLButtonElement>('.safe-button')!.disabled).toBe(true);
+});
+
+it('groups a large report and reveals the next bounded set without losing source controls', async () => {
+  const findings = Array.from({ length: 25 }, (_, index) => manualKeyboardFinding(index + 1));
+  report = { ...report, findings, summary: { ...report.summary, totalFindings: findings.length } };
+  await click('.scan-button');
+  expect(document.querySelectorAll('.finding')).toHaveLength(12);
+  expect(document.querySelector('.finding-group-heading')?.textContent).toContain('Keyboard access');
+  expect(document.querySelector('.finding-group-heading')?.textContent).toContain('25');
+  expect(document.querySelector('.finding-count')?.textContent).toBe('Showing 12 of 25 items');
+  expect(document.querySelector('.show-more-findings')?.textContent).toBe('Show next 12 items');
+  await click('.show-more-findings');
+  expect(document.querySelectorAll('.finding')).toHaveLength(24);
+  expect(document.activeElement).toBe(document.querySelectorAll('.finding')[12]);
+  expect(document.querySelector('.show-more-findings')?.textContent).toBe('Show next 1 item');
+  await click('.show-more-findings');
+  expect(document.querySelectorAll('.finding')).toHaveLength(25);
+  expect(document.querySelector('.show-more-findings')).toBeNull();
+  expect(document.querySelectorAll('.finding button[aria-label^="Find on Page:"]')).toHaveLength(25);
+  const lastSource = document.querySelectorAll<HTMLButtonElement>('.finding-bottom button')[24];
+  await act(async () => { lastSource.click(); });
+  expect((sendMessage.mock.calls.at(-1)![1] as GuardRequest).clearviewId).toBe('control-25');
+  expect(document.querySelectorAll('.finding')).toHaveLength(25);
+});
+
+it('resets the bounded list on filter changes and rescans without changing review choices', async () => {
+  const financial = report.findings.find(item => item.ruleId === 'DP-001')!;
+  const findings = [financial, ...Array.from({ length: 25 }, (_, index) => manualKeyboardFinding(index + 1))];
+  report = { ...report, findings, summary: { ...report.summary, totalFindings: findings.length } };
+  await click('.scan-button');
+  await click('.safe-button');
+  await click('[data-rule="DP-001"] input');
+  await click('.show-more-findings');
+  await click('.filters button[data-filter="money"]');
+  expect(document.querySelectorAll('.finding')).toHaveLength(1);
+  expect(document.querySelector('.show-more-findings')).toBeNull();
+  await click('.filters button[data-filter="readability"]');
+  expect(document.querySelectorAll('.finding')).toHaveLength(12);
+  expect(document.querySelector('.finding-count')?.textContent).toBe('Showing 12 of 25 items');
+  expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')!.checked).toBe(true);
+  await click('.show-more-findings');
+  await click('.scan-button');
+  expect(document.querySelectorAll('.finding')).toHaveLength(12);
+});
+
+it('keeps non-total price disclosures visible and does not show an invented zero bill', async () => {
+  const price = report.financialCommitments[0];
+  report = { ...report, financialCommitments: [{ ...price, includedInTotals: false, exclusionReason: 'The billing period is not clear.' }] };
+  await click('.scan-button');
+  expect(document.querySelector('.totals')).toBeNull();
+  expect(document.querySelector('.empty-line')?.textContent).toContain('does not mean the page is free');
+  const line = document.querySelector('.other-prices .receipt-line');
+  expect(line?.textContent).toContain(price.amountText);
+  expect(line?.textContent).toContain('The billing period is not clear.');
+  expect(line?.closest('details')).toBeNull();
+  expect(line?.querySelector('.source-link')).not.toBeNull();
+});
+
+it('explains how to return to the source when the host keeps the inspector tab open', async () => {
+  window.history.replaceState(null, '', '/?targetTabId=17');
+  chrome.tabs.get = vi.fn().mockResolvedValue({ id: 17, title: 'Checkout', url: 'https://example.test/checkout' });
+  chrome.tabs.update = vi.fn().mockResolvedValue({ id: 17 });
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'fallback' })); });
+  await click('.scan-button');
+  await click('.receipt .source-link');
+  expect(document.querySelector('.notice')?.textContent).toContain('Select the example.test tab');
+  expect(document.querySelector('.notice')?.textContent).not.toContain('Returned to');
+  expect(chrome.tabs.update).toHaveBeenCalledWith(17, { active: true });
+});
+
+it('pages other amounts without hiding selected charges or losing source access', async () => {
+  const current = report.financialCommitments[0];
+  const other = Array.from({ length: 9 }, (_, index) => ({ ...current, id: `other-${index}`, clearviewId: `price-${index}`, includedInTotals: false, label: `Future price ${index}`, exclusionReason: 'Future pricing is not a current fixed charge.' }));
+  report = { ...report, financialCommitments: [current, ...other] };
+  await click('.scan-button');
+  expect(document.querySelectorAll('.receipt > ul .receipt-line')).toHaveLength(1);
+  expect(document.querySelectorAll('.other-prices .receipt-line')).toHaveLength(4);
+  expect(document.querySelector('.price-count')?.textContent).toBe('Showing 4 of 9 amounts');
+  await click('.show-more-prices');
+  expect(document.querySelectorAll('.other-prices .receipt-line')).toHaveLength(8);
+  expect(document.activeElement).toBe(document.querySelectorAll('.other-prices .source-link')[4]);
+  expect(document.querySelector('.show-more-prices')?.textContent).toBe('Show next 1 amount');
+  await click('.show-more-prices');
+  expect(document.querySelectorAll('.other-prices .receipt-line')).toHaveLength(9);
+  expect(document.querySelector('.show-more-prices')).toBeNull();
+  await click('.scan-button');
+  expect(document.querySelectorAll('.other-prices .receipt-line')).toHaveLength(4);
 });
 
 it('opens and focuses the labeled review without sending a page command', async () => {
@@ -180,7 +388,7 @@ it('shows selected and removed extra amounts only when the content response veri
   const extra = report.financialCommitments.find(item => item.cadence === 'monthly')!;
   selectedMonthlyOptionIds = [extra.id];
   await click('.scan-button');
-  expect(document.querySelector('.extra-summary')?.textContent).toContain('$29.00/month in currently selected extras');
+  expect(document.querySelector('.extra-summary')?.textContent).toContain('$29.00/month in extras selected on the website');
   report = { ...report, safeModeActive: true, repairState: 'active', repairSummary: { applied: 1, nodes: 1, skipped: 0, conflicted: 0 }, financialCommitments: report.financialCommitments.map(item => item.id === extra.id ? { ...item, includedInTotals: false, isPreselected: false, exclusionReason: 'Option is not selected or is only suggested.' } : item), summary: { ...report.summary, totalRecurringMonthly: 0 } };
   selectedMonthlyOptionIds = [];
   await click('.scan-button');

@@ -1,9 +1,38 @@
 import { accessibleName, elements, finding, hasControlLabel, isVisible, styleOf } from './dom';
 import type { AuditFinding, AuditRoot } from './types';
 
+const nativeControlSelector = 'button, a[href], area[href], input:not([type="hidden"]), select, textarea, summary, label';
+const interactiveRoles = new Set([
+  'button', 'link', 'checkbox', 'radio', 'switch', 'tab', 'menuitem', 'menuitemcheckbox',
+  'menuitemradio', 'option', 'combobox', 'textbox', 'searchbox', 'slider', 'spinbutton',
+  'scrollbar', 'treeitem', 'gridcell', 'listbox', 'tree', 'grid', 'menu', 'menubar',
+  'radiogroup', 'tablist', 'toolbar'
+]);
+const roleOf = (element: HTMLElement): string => element.getAttribute('role')?.trim() ?? '';
+const hasExplicitClickEvidence = (element: HTMLElement): boolean => element.hasAttribute('onclick')
+  || element.hasAttribute('data-clickable');
+const hasDirectClickEvidence = (element: HTMLElement): boolean => hasExplicitClickEvidence(element)
+  || typeof element.onclick === 'function';
+const isExplicitControlOwner = (element: HTMLElement): boolean => element.matches(nativeControlSelector)
+  || interactiveRoles.has(roleOf(element)) || hasExplicitClickEvidence(element);
+const isControlOwner = (element: HTMLElement): boolean => isExplicitControlOwner(element)
+  || typeof element.onclick === 'function';
+
+function hasControlAncestor(element: HTMLElement, root: AuditRoot): boolean {
+  for (let ancestor = element.parentElement; ancestor; ancestor = ancestor.parentElement) {
+    // Framework hosts may install delegated/no-op onclick properties outside the
+    // audited subtree. Those properties alone do not establish a control owner.
+    // Explicit controls still guard against nested repairs across a sliced root.
+    if (isExplicitControlOwner(ancestor) || root.contains(ancestor) && hasDirectClickEvidence(ancestor)) return true;
+  }
+  return false;
+}
+
 export function auditAria(root: AuditRoot): AuditFinding[] {
   const findings: AuditFinding[]=[];
-  for (const element of elements(root).filter(isVisible)) {
+  const visibleElements = elements(root).filter(isVisible);
+  const controlOwners = visibleElements.filter(isControlOwner);
+  for (const element of visibleElements) {
     if (element.closest('[aria-hidden="true"], [inert]')) continue;
     const tag=element.tagName;
     if ((tag==='INPUT' && !['hidden','submit','button','reset','image'].includes((element as HTMLInputElement).type) || tag==='SELECT' || tag==='TEXTAREA') && !hasControlLabel(element)) {
@@ -13,9 +42,27 @@ export function auditAria(root: AuditRoot): AuditFinding[] {
       findings.push(finding(element,'WCAG-4.1.2','accessibility','warning','Control has no accessible name','This interactive control has no readable name.','The site author must supply a meaningful accessible name.',false));
     }
     const nonsemantic=['DIV','SPAN','A'].includes(tag) && !(tag==='A' && element.hasAttribute('href'));
-    const clickable=element.hasAttribute('onclick') || typeof element.onclick==='function' || element.hasAttribute('data-clickable') || styleOf(element).cursor==='pointer';
-    if (nonsemantic && clickable && !(element.getAttribute('role')==='button' && element.hasAttribute('tabindex') && element.tabIndex>=0)) {
-      findings.push(finding(element,'WCAG-2.1.1','accessibility','warning','Clickable control lacks keyboard access','This custom control may not be reachable or identifiable from a keyboard.','Safe Mode adds button semantics, natural focus order, and Enter/Space activation.',true));
+    if (nonsemantic) {
+      const directClick = hasDirectClickEvidence(element);
+      const pointerOnly = !directClick && styleOf(element).cursor === 'pointer';
+      const ownedByControl = (directClick || pointerOnly) && hasControlAncestor(element, root);
+      const role = roleOf(element);
+      const focusableWidget = interactiveRoles.has(role) && element.tabIndex >= 0;
+      const containsControl = directClick && controlOwners.some(control => control !== element && element.contains(control));
+
+      // A pointer cursor is inherited by text inside buttons and links. It is not
+      // evidence of a separate action and must never authorize a new tab stop.
+      if (pointerOnly && !ownedByControl && !focusableWidget) {
+        findings.push(finding(element,'WCAG-2.1.1','accessibility','warning','Check keyboard access for this possible control','Pointer styling suggests an action, but does not prove this element is interactive or lacks keyboard support.','Check whether this element performs an action and whether the keyboard can reach and activate it. No automatic change is offered.',false));
+      } else if (directClick && (ownedByControl || containsControl)) {
+        findings.push(finding(element,'WCAG-2.1.1','accessibility','warning','Check keyboard access for this nested action','This click handler is inside or contains another control. Its keyboard behavior needs review; adding another button or tab stop could interfere with the page.','Test the separate actions with a keyboard. The site author should resolve nested interactions; no automatic change is offered.',false));
+      } else if (directClick && !focusableWidget) {
+        if (role) {
+          findings.push(finding(element,'WCAG-2.1.1','accessibility','warning','Check keyboard access for this custom control','This element has a click handler and an existing role. Focus may be managed by a larger widget; keyboard support cannot be established from these attributes alone.','Check keyboard navigation and activation in the complete widget. ClearView will not replace its existing role with button semantics.',false));
+        } else {
+          findings.push(finding(element,'WCAG-2.1.1','accessibility','warning','Clickable control lacks keyboard access','This custom control may not be reachable or identifiable from a keyboard.','Safe Mode adds button semantics, natural focus order, and Enter/Space activation.',true));
+        }
+      }
     }
     if (element.tabIndex>0) findings.push(finding(element,'WCAG-2.4.3','accessibility','warning','Focus order overrides the page order','A positive tabindex moves this element ahead of natural keyboard order.','Safe Mode resets this tabindex to zero.',true));
     if (tag==='IMG' && !element.hasAttribute('alt') && !['presentation','none'].includes(element.getAttribute('role') ?? '')) findings.push(finding(element,'WCAG-1.1.1','accessibility','warning','Image has no text alternative','The image has no alt attribute. Its purpose requires human review.','The site author must add a meaningful alternative or mark the image decorative.',false));

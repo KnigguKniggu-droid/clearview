@@ -12,7 +12,26 @@ The event page lists Impact, Originality, Technical Execution, and Presentation.
 
 The rules page says winners will be announced on November 21, 2026. That date precedes the displayed December 1 deadline. Treat the winner date as unresolved. The owner can ask the organizer to reconcile it; no message has been sent on the owner's behalf.
 
-## Release gates
+## Current release gates — November 29, 2026
+
+Publication of the accumulated changes is authorized. The final app source has passed its local release checks and is frozen for publication. GitHub publication, Vercel deployment, and deployed verification remain pending.
+
+| Gate | Latest verified baseline | Release candidate state |
+| --- | --- | --- |
+| Integrated checks | 226 tests: 84 analyzer, 52 reporting, 90 extension; lint, types, and builds pass | PASS for final app source |
+| Sandbox | Final 29 browser tests passed in 37.5 seconds; 56 UI checks passed across six widths | Local PASS; deployed checks pending |
+| Extension | 33 real side-panel checks and 39 fallback/popup checks passed in isolated Chromium; final side-panel receipt at `2026-11-30T02:03:19.398Z` | PASS for updated extension; native Apply/Restore remains unverified |
+| Extension ZIP | All 25 archive files match the updated extension build; SHA-256 recorded in VERIFICATION.md | PASS for package contents; final public download verification pending |
+| Public source | Existing repository: https://github.com/KnigguKniggu-droid/clearview | Current release commit and push pending |
+| Public demo | Existing site: https://clearview-brown.vercel.app | Current deployment, exact file comparison, and smoke checks pending |
+| Video | Historical films have separate dated verification | Current film review and upload are separate from this release |
+| Submission | Eligibility and final submission require separate review | Not submitted |
+
+Evidence and scope: [local baseline](LOCAL_SANDBOX_VERIFICATION_2026-11-29.md), [native observation](NATIVE_OPENING_FOLLOWUP_2026-11-29.md), and [release verification](VERIFICATION.md). Simulated API failures test fallback behavior in Chromium; they do not prove every embedded browser supports the same surfaces. Automated checks do not establish full WCAG AAA conformance or participant comprehension.
+
+## Historical release gates — superseded refinement
+
+This table records the earlier refinement. Its test counts, film, archive, and deployment claims are historical and do not describe the current release candidate.
 
 | Gate | Required evidence | Current state |
 | --- | --- | --- |
@@ -43,7 +62,7 @@ Record the source revision, exact command, real exit code, relevant log, and dat
 3. Confirm that all portal names and screenshots are clearly presented as simulated content.
 4. Run the release gates and inspect the packaged extension.
 5. Show the owner the runnable build, release files, video, and proposed publication destinations.
-6. Obtain publication approval.
+6. Confirm that the destination and assets are within the existing publication approval. Request new approval only for a new destination or scope.
 7. Publish the approved assets and verify each public URL.
 8. Update `DEVPOST_DRAFT.md` with the verified URLs and owner-supplied team details.
 9. Obtain approval for the final Devpost submission.

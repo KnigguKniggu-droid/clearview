@@ -4,7 +4,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve, relative } from 'node:path';
 
 const root = resolve(import.meta.dirname, '../..');
-const evidence = resolve(root, 'docs/evidence');
+const evidence = resolve(root, 'docs/evidence', `extension-runtime-${new Date().toISOString().replaceAll(':', '-')}`);
 const work = resolve(root, 'work/extension');
 await mkdir(evidence, { recursive: true });
 await mkdir(work, { recursive: true });
@@ -17,11 +17,13 @@ const receipt = { method: 'Real unpacked Chromium extension; CDP Extensions.trig
 async function saveReceipt() {
   const checkedAt = new Date().toISOString();
   await writeFile(resolve(work, `runtime-${checkedAt.replaceAll(':', '-')}.json`), JSON.stringify({ checkedAt, ...receipt }, null, 2));
-  await writeFile(resolve(evidence, 'extension-browser-receipt.json'), JSON.stringify({
+  const summary = JSON.stringify({
     checkedAt, status: receipt.status, browser: receipt.browser, method: receipt.method,
     checks: receipt.checks, error: receipt.error,
     screenshots: receipt.screenshots.filter(path => !path.includes('failure')).map(path => relative(root, path).replaceAll('\\', '/'))
-  }, null, 2));
+  }, null, 2);
+  await writeFile(resolve(evidence, 'receipt.json'), summary);
+  if (receipt.status === 'PASS') await writeFile(resolve(root, 'docs/evidence/extension-browser-receipt.json'), summary);
 }
 const contrastResultExpression = `axe.run(document,{runOnly:{type:'rule',values:['color-contrast']}}).then(result=>({
   violations:result.violations.map(rule=>({id:rule.id,nodes:rule.nodes.map(node=>({target:node.target,summary:node.failureSummary,data:node.any.map(check=>check.data)}))})),
@@ -138,7 +140,7 @@ try {
   const initialContrast = await panel.evaluate(contrastResultExpression);
   receipt.checks.push({ name: 'Initial instructions text contrast at 7:1 threshold', ...initialContrast });
   if (initialContrast.violations.length || initialContrast.incomplete.length || initialContrast.thresholds.join() !== '7:1') throw new Error('Initial instructions need contrast review.');
-  for (const width of [320, 420]) {
+  for (const width of [320, 420, 620]) {
     await panel.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
     await panel.screenshot(resolve(evidence, `extension-panel-initial-${width}.png`));
   }
@@ -162,7 +164,7 @@ try {
   const sourceAfterReview = await page.locator('body').evaluate(element => ({ badges: element.querySelectorAll('[data-clearview-badge]').length, checked: element.querySelector('input[type=checkbox]').checked, label: element.querySelector('input[placeholder]').getAttribute('aria-label') }));
   if (keyboardReview.id !== 'change-review' || keyboardReview.outline !== '3px' || keyboardReview.hidden || keyboardReview.applyText !== 'Apply Selected Changes' || JSON.stringify(sourceBeforeReview) !== JSON.stringify(sourceAfterReview)) throw new Error(`Review did not focus without applying: ${JSON.stringify({ keyboardReview, sourceBeforeReview, sourceAfterReview })}`);
   receipt.checks.push({ name: 'Native Tab and Enter open the focused review without changing the page', ...keyboardReview, sourceBeforeReview, sourceAfterReview, passed: true });
-  for (const width of [320, 420]) {
+  for (const width of [320, 420, 620]) {
     await panel.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
     await panel.evaluate('window.scrollTo(0,0)');
     await panel.screenshot(resolve(evidence, `extension-panel-${width}.png`));
@@ -178,11 +180,18 @@ try {
   receipt.checks.push({ name: 'Warm review and all expanded disclosures text contrast at 7:1 threshold', ...contrast });
   if (contrast.violations.length || contrast.incomplete.length || contrast.thresholds.join() !== '7:1') throw new Error(`Sidepanel contrast failure: ${JSON.stringify(contrast)}`);
   await panel.evaluate(`document.querySelectorAll('details').forEach(element=>{element.open=false})`);
+  const accessAudit = await panel.evaluate(`axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}}).then(result=>({violations:result.violations.map(rule=>({id:rule.id,impact:rule.impact,nodes:rule.nodes.map(node=>({target:node.target,summary:node.failureSummary}))})),incomplete:result.incomplete.map(rule=>({id:rule.id,count:rule.nodes.length}))}))`);
+  receipt.checks.push({ name: 'Rendered extension review automated WCAG A/AA rules', ...accessAudit });
+  if (accessAudit.violations.length) throw new Error(`Extension review accessibility violations: ${JSON.stringify(accessAudit)}`);
+  const targetSizes = await panel.evaluate(`Array.from(document.querySelectorAll('button,summary,.repair-option')).map(element=>{const r=element.getBoundingClientRect();return {name:element.textContent.trim().slice(0,80),width:r.width,height:r.height}}).filter(item=>item.width&&item.height)`);
+  const smallTargets = targetSizes.filter(item => item.width < 44 || item.height < 44);
+  receipt.checks.push({ name: 'Visible review action targets meet 44 by 44 CSS pixels', measured: targetSizes.length, smallTargets });
+  if (smallTargets.length) throw new Error(`Small extension targets: ${JSON.stringify(smallTargets)}`);
   const fonts = await panel.evaluate(`document.fonts.ready.then(()=>({ui:document.fonts.check('16px "Inter"'),data:document.fonts.check('700 16px "Inter"'),faces:Array.from(document.fonts).map(face=>({family:face.family,status:face.status,weight:face.weight})),computed:getComputedStyle(document.body).fontFamily}))`);
   receipt.checks.push({ name: 'Self-hosted Inter font loaded', ...fonts });
   if (!fonts.ui || !fonts.data) throw new Error('Inter panel font did not load.');
   const selectedExtra = await panel.evaluate("document.querySelector('.extra-summary')?.textContent");
-  if (!selectedExtra?.includes('$29.99/month in currently selected extras')) throw new Error('Selected extra lacks exact DOM-linked amount.');
+  if (!selectedExtra?.includes('$29.99/month in extras selected on the website')) throw new Error('Selected extra lacks exact DOM-linked amount.');
   receipt.checks.push({ name: 'Current monthly extra is linked to its real option source', text: selectedExtra, passed: true });
   await panel.send('Emulation.setDeviceMetricsOverride', { width: 380, height: 900, deviceScaleFactor: 1, mobile: false });
   await panel.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
@@ -255,7 +264,7 @@ try {
   const removedExtra = await panel.evaluate("({summary:document.querySelector('.extra-summary')?.textContent,strike:document.querySelector('.removed-extras s')?.textContent,collapsed:!!document.querySelector('.removed-extras')?.closest('details')})");
   if (!removedExtra.summary?.includes('$29.99/month') || !removedExtra.strike?.includes('29.99') || removedExtra.collapsed) throw new Error('Verified removal is not clearly shown in the actual receipt.');
   receipt.checks.push({ name: 'Only the verified selected monthly extra is struck from the receipt', ...removedExtra, passed: true });
-  for (const width of [320, 420]) {
+  for (const width of [320, 420, 620]) {
     await panel.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
     await panel.evaluate("document.querySelector('.summary-card').scrollIntoView({block:'start'})");
     await panel.screenshot(resolve(evidence, `extension-panel-active-${width}.png`));
@@ -355,6 +364,7 @@ try {
   if (!/Browser pages cannot be audited|Page access/.test(restrictedError)) throw new Error('Restricted browser page did not show an actionable error.');
   receipt.checks.push({ name: 'Restricted chrome:// page reports unsupported access', passed: true, message: restrictedError });
   await publicPanel.screenshot(resolve(evidence, 'extension-restricted-page-message.png'));
+  if (receipt.checks.some(check => check.name === 'Panel runtime exception')) throw new Error('Extension panel emitted a runtime exception.');
   receipt.status = 'PASS';
   console.log(JSON.stringify({ status: receipt.status, checks: receipt.checks, rollbackDifferences: receipt.rollbackDifferences }, null, 2));
   await saveReceipt();

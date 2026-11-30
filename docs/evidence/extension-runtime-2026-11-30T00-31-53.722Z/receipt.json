@@ -1,0 +1,380 @@
+{
+  "checkedAt": "2026-11-30T00:32:03.497Z",
+  "status": "PASS",
+  "browser": "Chrome/159.0.8154.6",
+  "method": "Real unpacked Chromium extension; CDP Extensions.triggerAction invokes the toolbar action. No host permission changes.",
+  "checks": [
+    {
+      "name": "No page access before toolbar action",
+      "denied": true,
+      "error": "Cannot access contents of the page. Extension manifest must request permission to access the respective host."
+    },
+    {
+      "name": "Contrast threshold validated by normal/large 5.74:1 failures and a high-contrast control",
+      "controls": [
+        {
+          "label": "normal below7",
+          "violations": 1,
+          "incomplete": 0,
+          "data": [
+            {
+              "fgColor": "#666666",
+              "bgColor": "#ffffff",
+              "contrastRatio": 5.74,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "7:1"
+            }
+          ]
+        },
+        {
+          "label": "large below7",
+          "violations": 1,
+          "incomplete": 0,
+          "data": [
+            {
+              "fgColor": "#666666",
+              "bgColor": "#ffffff",
+              "contrastRatio": 5.74,
+              "fontSize": "21.0pt (28px)",
+              "fontWeight": "bold",
+              "messageKey": null,
+              "expectedContrastRatio": "7:1"
+            }
+          ]
+        },
+        {
+          "label": "high contrast",
+          "violations": 0,
+          "incomplete": 0,
+          "data": [
+            {
+              "fgColor": "#111827",
+              "bgColor": "#ffffff",
+              "contrastRatio": 17.73,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "7:1"
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "Initial instructions text contrast at 7:1 threshold",
+      "violations": [],
+      "incomplete": [],
+      "thresholds": [
+        "7:1"
+      ],
+      "measuredPasses": 12
+    },
+    {
+      "name": "Local medical report through real sidepanel",
+      "totals": [
+        "$334.00",
+        "$29.99"
+      ],
+      "findings": "10"
+    },
+    {
+      "name": "Native Tab and Enter open the focused review without changing the page",
+      "id": "change-review",
+      "outline": "3px",
+      "hidden": false,
+      "applyText": "Apply Selected Changes",
+      "sourceBeforeReview": {
+        "badges": 0,
+        "checked": true,
+        "label": null
+      },
+      "sourceAfterReview": {
+        "badges": 0,
+        "checked": true,
+        "label": null
+      },
+      "passed": true
+    },
+    {
+      "name": "Sidepanel 320px has no horizontal overflow",
+      "viewport": 320,
+      "content": 320
+    },
+    {
+      "name": "Sidepanel 420px has no horizontal overflow",
+      "viewport": 420,
+      "content": 420
+    },
+    {
+      "name": "Sidepanel 620px has no horizontal overflow",
+      "viewport": 620,
+      "content": 620
+    },
+    {
+      "name": "Warm review and all expanded disclosures text contrast at 7:1 threshold",
+      "violations": [],
+      "incomplete": [],
+      "thresholds": [
+        "7:1"
+      ],
+      "measuredPasses": 204
+    },
+    {
+      "name": "Rendered extension review automated WCAG A/AA rules",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "name": "Visible review action targets meet 44 by 44 CSS pixels",
+      "measured": 44,
+      "smallTargets": []
+    },
+    {
+      "name": "Self-hosted Inter font loaded",
+      "ui": true,
+      "data": true,
+      "faces": [
+        {
+          "family": "Inter",
+          "status": "loaded",
+          "weight": "100 900"
+        }
+      ],
+      "computed": "Inter, sans-serif"
+    },
+    {
+      "name": "Current monthly extra is linked to its real option source",
+      "text": "$29.99/month in currently selected extras.",
+      "passed": true
+    },
+    {
+      "name": "Reduced motion disables amount settlement",
+      "reduced": true,
+      "animation": "none"
+    },
+    {
+      "name": "Changed page blocks Apply before any unreviewed selection changes",
+      "passed": true
+    },
+    {
+      "name": "Apply Selected Changes returns focus to Restore Original Page",
+      "passed": true
+    },
+    {
+      "name": "Default selection repairs access while preserving chosen subscription",
+      "passed": true
+    },
+    {
+      "name": "Score count-up settles to actual report values",
+      "during": [
+        89,
+        77
+      ],
+      "settled": [
+        {
+          "label": "Trust checks: 100 out of 100",
+          "displayed": 100
+        },
+        {
+          "label": "Access checks: 100 out of 100",
+          "displayed": 100
+        }
+      ]
+    },
+    {
+      "name": "Active repair panel text contrast at 7:1 threshold",
+      "violations": [],
+      "incomplete": [],
+      "thresholds": [
+        "7:1"
+      ],
+      "measuredPasses": 60
+    },
+    {
+      "name": "Explicitly selected local repair and live receipt",
+      "totals": [
+        "$334.00",
+        "$0.00"
+      ],
+      "findings": "0",
+      "checkboxChecked": false
+    },
+    {
+      "name": "Real page badges use 14px civic colors and repaired text is at least16px",
+      "measurements": [
+        {
+          "symbol": "✓",
+          "title": "ClearView · adjusted",
+          "badgeSize": "14px",
+          "badgeColor": "rgb(6, 95, 70)",
+          "badgeBackground": "rgb(236, 253, 245)",
+          "targetSize": "16px"
+        },
+        {
+          "symbol": "✓",
+          "title": "ClearView · adjusted",
+          "badgeSize": "14px",
+          "badgeColor": "rgb(6, 95, 70)",
+          "badgeBackground": "rgb(236, 253, 245)",
+          "targetSize": "16px"
+        },
+        {
+          "symbol": "✓",
+          "title": "ClearView · adjusted",
+          "badgeSize": "14px",
+          "badgeColor": "rgb(6, 95, 70)",
+          "badgeBackground": "rgb(236, 253, 245)",
+          "targetSize": "16px"
+        },
+        {
+          "symbol": "✓",
+          "title": "ClearView · adjusted",
+          "badgeSize": "14px",
+          "badgeColor": "rgb(6, 95, 70)",
+          "badgeBackground": "rgb(236, 253, 245)",
+          "targetSize": "16px"
+        },
+        {
+          "symbol": "✓",
+          "title": "ClearView · adjusted",
+          "badgeSize": "14px",
+          "badgeColor": "rgb(6, 95, 70)",
+          "badgeBackground": "rgb(236, 253, 245)",
+          "targetSize": null
+        },
+        {
+          "symbol": "✓",
+          "title": "ClearView · adjusted",
+          "badgeSize": "14px",
+          "badgeColor": "rgb(6, 95, 70)",
+          "badgeBackground": "rgb(236, 253, 245)",
+          "targetSize": null
+        },
+        {
+          "symbol": "✓",
+          "title": "ClearView · adjusted",
+          "badgeSize": "14px",
+          "badgeColor": "rgb(6, 95, 70)",
+          "badgeBackground": "rgb(236, 253, 245)",
+          "targetSize": "16px"
+        },
+        {
+          "symbol": "✓",
+          "title": "ClearView · option cleared",
+          "badgeSize": "14px",
+          "badgeColor": "rgb(6, 95, 70)",
+          "badgeBackground": "rgb(236, 253, 245)",
+          "targetSize": null
+        },
+        {
+          "symbol": "✓",
+          "title": "ClearView · adjusted",
+          "badgeSize": "14px",
+          "badgeColor": "rgb(6, 95, 70)",
+          "badgeBackground": "rgb(236, 253, 245)",
+          "targetSize": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "Compact repair badges preserve the medical progress row bounds",
+      "left": 321,
+      "right": 1119,
+      "minimumChildLeft": 353,
+      "maximumChildRight": 1084,
+      "passed": true
+    },
+    {
+      "name": "Only the verified selected monthly extra is struck from the receipt",
+      "summary": "$29.99/month in selected monthly extras removed from this page. Check the site’s final checkout summary for the amount due now and recurring charges. This does not cancel a subscription.",
+      "strike": "$29.99/mo",
+      "collapsed": false,
+      "passed": true
+    },
+    {
+      "name": "Local revert restores the explicitly changed checkbox",
+      "passed": true
+    },
+    {
+      "name": "Detached repair session expires and a newly reviewed set can be applied",
+      "passed": true
+    },
+    {
+      "name": "Navigation clears the old report",
+      "passed": true
+    },
+    {
+      "name": "Live W3C educational page audit",
+      "url": "https://www.w3.org/WAI/demos/bad/before/home.html",
+      "findings": 44,
+      "scores": [
+        100,
+        0
+      ]
+    },
+    {
+      "name": "Public source locate highlights a real page element",
+      "highlighted": 1,
+      "passed": true
+    },
+    {
+      "name": "Locate-only confirmation survives the temporary page pulse",
+      "text": "Source located. The page scrolled to it and briefly outlined it. No fees or choices changed. You can use Find on Page again.",
+      "notice": "Source located: Free Penguins (3.88:1). No fees or choices changed. The location confirmation stays beside this source in the report.",
+      "passed": true
+    },
+    {
+      "name": "Live W3C local repairs",
+      "findings": 41,
+      "scores": [
+        100,
+        0
+      ],
+      "badges": 3
+    },
+    {
+      "name": "Live W3C exact captured attributes restored",
+      "exactRollback": true,
+      "remainingBadges": 0
+    },
+    {
+      "name": "Cross-tab change clears report and requires its own toolbar grant",
+      "passed": true,
+      "message": "Page access is not available. Select the page and click its ClearView toolbar icon, then scan again."
+    },
+    {
+      "name": "Restricted chrome:// page reports unsupported access",
+      "passed": true,
+      "message": "Page access is not available. Select the page and click its ClearView toolbar icon, then scan again."
+    }
+  ],
+  "screenshots": [
+    "docs/evidence/extension-runtime-2026-11-30T00-31-53.722Z/extension-panel-initial-320.png",
+    "docs/evidence/extension-runtime-2026-11-30T00-31-53.722Z/extension-panel-initial-420.png",
+    "docs/evidence/extension-runtime-2026-11-30T00-31-53.722Z/extension-panel-initial-620.png",
+    "docs/evidence/extension-runtime-2026-11-30T00-31-53.722Z/extension-panel-320.png",
+    "docs/evidence/extension-runtime-2026-11-30T00-31-53.722Z/extension-panel-preview-320.png",
+    "docs/evidence/extension-runtime-2026-11-30T00-31-53.722Z/extension-panel-420.png",
+    "docs/evidence/extension-runtime-2026-11-30T00-31-53.722Z/extension-panel-preview-420.png",
+    "docs/evidence/extension-runtime-2026-11-30T00-31-53.722Z/extension-panel-620.png",
+    "docs/evidence/extension-runtime-2026-11-30T00-31-53.722Z/extension-panel-preview-620.png",
+    "docs/evidence/extension-runtime-2026-11-30T00-31-53.722Z/extension-panel-reduced-motion.png",
+    "docs/evidence/extension-runtime-2026-11-30T00-31-53.722Z/extension-medical-panel-before.png",
+    "docs/evidence/extension-runtime-2026-11-30T00-31-53.722Z/extension-panel-active-320.png",
+    "docs/evidence/extension-runtime-2026-11-30T00-31-53.722Z/extension-panel-active-420.png",
+    "docs/evidence/extension-runtime-2026-11-30T00-31-53.722Z/extension-panel-active-620.png",
+    "docs/evidence/extension-runtime-2026-11-30T00-31-53.722Z/extension-panel-verified-removal.png",
+    "docs/evidence/extension-runtime-2026-11-30T00-31-53.722Z/extension-medical-panel-after.png",
+    "docs/evidence/extension-runtime-2026-11-30T00-31-53.722Z/extension-w3c-panel-before.png",
+    "docs/evidence/extension-runtime-2026-11-30T00-31-53.722Z/extension-w3c-panel-after.png",
+    "docs/evidence/extension-runtime-2026-11-30T00-31-53.722Z/extension-restricted-page-message.png"
+  ]
+}

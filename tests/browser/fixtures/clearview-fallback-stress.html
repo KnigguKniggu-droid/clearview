@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ClearView owned fallback stress fixture</title>
+  <style>
+    body { margin: 0; padding: 24px; font: 16px/1.6 system-ui,sans-serif; color: #111827; background: #fff; }
+    main { max-width: 900px; margin: auto; }
+    button,a { color: #111827; background: #fff; font: inherit; }
+    button { padding: 10px; border: 1px solid #64748b; }
+    .native-row { margin: 12px 0; display: flex; flex-wrap: wrap; gap: 12px; }
+    .native-control,.native-control span { cursor: pointer; }
+    .possible-control { cursor: pointer; padding: 12px; margin: 8px 0; border: 1px solid #64748b; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Owned fixture for a large ClearView report</h1>
+    <p>This local fixture has 100 pointer-styled items with unknown behavior. They require manual review. Text inside native buttons and links must not create duplicate keyboard findings.</p>
+    <section aria-labelledby="native-title"><h2 id="native-title">Native controls with pointer-styled children</h2><div id="native-controls"></div></section>
+    <section aria-labelledby="possible-title"><h2 id="possible-title">Items whose behavior needs review</h2><div id="possible-controls"></div></section>
+  </main>
+  <script>
+    const native = document.querySelector('#native-controls');
+    const possible = document.querySelector('#possible-controls');
+    for (let index = 1; index <= 25; index += 1) {
+      const row = document.createElement('div');
+      row.className = 'native-row';
+      row.innerHTML = '<button class="native-control" id="native-button-' + index + '"><span>Native button ' + index + '</span></button><a class="native-control" id="native-link-' + index + '" href="#possible-title"><span>Native link ' + index + '</span></a>';
+      native.append(row);
+    }
+    for (let index = 1; index <= 100; index += 1) {
+      const item = document.createElement('div');
+      item.id = 'possible-' + index;
+      item.className = 'possible-control';
+      item.textContent = 'Possible action ' + index;
+      possible.append(item);
+    }
+  </script>
+</body>
+</html>

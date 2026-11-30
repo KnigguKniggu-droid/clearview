@@ -1,6 +1,7 @@
 import { Eye, CircleDollarSign, Accessibility } from 'lucide-react';
 import type { AuditFinding } from '@clearview/analyzer';
 function friendlyTitle(finding: AuditFinding): string {
+  if (finding.ruleId === 'WCAG-2.1.1' && !finding.isAutoRepairable) return finding.title;
   if (finding.ruleId === 'DP-001') {
     const price = finding.evidenceText.match(/\$\s*\d[\d,.]*(?:\s*\/mo)?/)?.[0];
     return price ? `A ${price} extra is already selected` : 'An extra option is already selected';
@@ -10,10 +11,12 @@ function friendlyTitle(finding: AuditFinding): string {
 export function FindingItem({finding,onLocate}: {finding: AuditFinding; onLocate?: (id:string) => void}) {
   const title = friendlyTitle(finding);
   return <article className={'finding finding-' + finding.severity} data-finding-category={finding.category}>
-    <div className="finding-body"><div className="finding-title">{finding.category === 'accessibility' ? <Accessibility size={22} /> : <CircleDollarSign size={22} />}<h4>{title}</h4></div>
+    <div className="finding-body"><div className="finding-title">{finding.category === 'accessibility' ? <Accessibility size={22} aria-hidden="true" /> : <CircleDollarSign size={22} aria-hidden="true" />}<h4>{title}</h4></div>
       <p>{finding.plainLanguageExplanation}</p>
-      {onLocate && <><button className="show-source" data-cv-source={finding.clearviewId} onClick={() => onLocate(finding.clearviewId)} aria-label={'Find on Page: ' + title}><Eye size={19} />Find on Page</button><p className="source-action-help">This locates the item. It does not fix it or change a charge.</p></>}
-      <details className="rule-details"><summary>Rule ID &amp; WCAG Reference</summary><p><code>{finding.ruleId}</code>{finding.wcagCriterion && <> · {finding.wcagCriterion}</>}</p><blockquote>{finding.evidenceText || 'Unnamed control'}</blockquote><p>{finding.isAutoRepairable ? 'A local repair is available for review.' : 'This issue needs manual review.'}</p></details>
+      {finding.evidenceText && <blockquote className="finding-evidence">{finding.evidenceText}</blockquote>}
+      {finding.ruleId === 'WCAG-2.1.1' && !finding.isAutoRepairable && <p>{finding.recommendedAction}</p>}
+      {onLocate && <button className="show-source" data-cv-source={finding.clearviewId} onClick={() => onLocate(finding.clearviewId)} aria-label={'Find on Page: ' + title}><Eye size={19} aria-hidden="true" />Find on Page</button>}
+      <details className="rule-details"><summary>Rule ID &amp; WCAG Reference</summary><p><code>{finding.ruleId}</code>{finding.wcagCriterion && <> · {finding.wcagCriterion}</>}</p><p>{finding.isAutoRepairable ? 'A local repair is available for review.' : 'This issue needs manual review.'}</p></details>
     </div>
   </article>;
 }

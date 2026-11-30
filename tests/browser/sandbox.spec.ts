@@ -14,7 +14,7 @@ async function review(page: Page, removeAddons = false) {
   await page.getByTestId('safe-toggle').click();
   const dialog = page.getByRole('dialog', { name: 'Choose what ClearView changes.' });
   await expect(dialog).toBeVisible();
-  for (const choice of await dialog.getByRole('checkbox', { name: /^Remove selected add-on/ }).all()) {
+  for (const choice of await dialog.getByRole('checkbox', { name: /^Uncheck selected add-on/ }).all()) {
     await expect(choice).not.toBeChecked();
     if (removeAddons) await choice.check();
   }
@@ -192,7 +192,7 @@ test('a captured review still applies explicit consent without relaxing stale ev
   const dialog = await review(page);
   // Chromium screenshot caret handling can leave style="" on the unchanged inputs.
   await page.screenshot();
-  await dialog.getByRole('checkbox', { name: /^Remove selected add-on/ }).check();
+  await dialog.getByRole('checkbox', { name: /^Uncheck selected add-on/ }).check();
   await dialog.getByRole('button', { name: 'Apply Selected Changes', exact: true }).click();
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$0.00');
   await expect(page.getByTestId('portal-root').getByTestId('portal-monthly')).toHaveText('$0.00/mo');
@@ -314,10 +314,10 @@ test('senior sample exposes 88 due and 14.99 monthly without an eligibility clai
 });
 
 test('filters, Locate, return focus, and reset work together', async ({ page }) => {
-  await page.getByRole('button', { name: 'Hard to Read', exact: true }).click();
+  await page.getByRole('button', { name: 'Reading & controls', exact: true }).click();
   await expect(page.locator('[data-finding-category="dark-pattern"]')).toHaveCount(0);
   await expect(page.locator('[data-finding-category="accessibility"]').first()).toBeVisible();
-  await page.getByRole('button', { name: 'Money Traps', exact: true }).click();
+  await page.getByRole('button', { name: 'Charges & choices', exact: true }).click();
   const locate = page.locator('[data-finding-category="hidden-fee"]').first().getByRole('button', { name: /^Find on Page:/ });
   const sourceId = await locate.getAttribute('data-cv-source');
   expect(sourceId).toBeTruthy();
@@ -327,7 +327,7 @@ test('filters, Locate, return focus, and reset work together', async ({ page }) 
   await page.getByRole('button', { name: 'Back to the finding I opened' }).click();
   await expect(locate).toBeFocused();
   await page.getByTestId('reset-portal').click();
-  await expect(page.getByRole('button', { name: 'All Issues', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'All items', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: 'Back to the finding I opened' })).toHaveCount(0);
   await expect(page.locator('[data-finding-category="dark-pattern"]').first()).toBeVisible();
 });
@@ -336,11 +336,11 @@ test('native choices rescan and scenario switches clear repairs and filters', as
   await page.getByTestId('portal-root').locator('input[type=checkbox]').uncheck();
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$0.00');
   await apply(page);
-  await page.getByRole('button', { name: 'Hard to Read', exact: true }).click();
+  await page.getByRole('button', { name: 'Reading & controls', exact: true }).click();
   await page.getByTestId('scenario-subscription').click();
   await expect(page.getByTestId('safe-toggle')).toHaveAttribute('aria-pressed', 'false');
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$84.98');
-  await expect(page.getByRole('button', { name: 'All Issues', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'All items', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByTestId('portal-root').locator('[data-clearview-badge]')).toHaveCount(0);
 });
 
@@ -419,7 +419,7 @@ test('a resized workspace reviews current evidence and preserves default financi
   await fits(page);
   await expect.poll(async () => parseAuditExport((await exportFile(page)).text).report.timestamp).not.toBe(before);
   const dialog = await review(page);
-  await expect(dialog.getByRole('checkbox', { name: /^Remove selected add-on/ })).not.toBeChecked();
+  await expect(dialog.getByRole('checkbox', { name: /^Uncheck selected add-on/ })).not.toBeChecked();
   await dialog.getByRole('button', { name: 'Apply Selected Changes' }).click();
   await expect(page.getByTestId('safe-toggle')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');

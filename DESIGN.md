@@ -15,6 +15,7 @@ The web and extension stylesheets use this daylight system. Current scoped verif
 | Paper / --cv-bg | #F6F5F1 |
 | White surfaces / --cv-surface, --cv-surface-elevated | #FFFFFF |
 | Border / --cv-border | #D1D5DB |
+| Identifiable control border / --cv-control-border | #6B7280 |
 | Main text / --cv-ink | #111827 |
 | Secondary text / --cv-muted | #374151 |
 | Primary action / --cv-action | #0F4C81 |
@@ -65,13 +66,19 @@ The desktop header has a 64 px minimum height. Its scenario labels are Medical B
 - PortalFrame labels the source as simulated and keeps the original page available. The legacy utility fixture remains available through its standalone route.
 - InstallExtension and the saved-report view support real-page inspection and local evidence review. Imported reports cannot authorize live mutations.
 
-The current hero uses “potential money traps” and “accessibility barriers.” These count finding records, not verified deception or unique affected elements. Several findings can refer to the same element. Technical scores are collapsed and explicitly described as selected automated checks, not certification.
+The overview uses “N items to review.” Its labeled counts and filters are “Charges & choices” and “Reading & controls”; the complete view is “All items.” These count finding records, not verified deception, confirmed barriers, or unique affected elements. Several findings can refer to the same element. Technical scores are collapsed and explicitly describe selected automated checks, not certification.
+
+The web overview is a white section within the assistant, separated by a neutral rule. Reserve the pale green section for an applied-change result. Findings use one white list with neutral separators, a category icon, visible source wording, and one blue Find on Page action per item. Keep rule IDs in collapsed disclosures. State the non-mutating source-action explanation once above the findings rather than repeating it in every row. Receipt scope and source guidance remain beside the financial information because that region can be used independently.
+
+For these web inspector sections, reuse 20 px desktop padding and 16 px narrow-layout padding. Section headings and review counts are 20 px; finding titles are 18 px; selected monthly extras are 24 px; receipt amounts remain 32 px. Body and source evidence are 16 px, and technical metadata is 14 px. Internal gaps use 8/12/16/20 px. Controls use the existing 7 px radius, 44 px minimum secondary height, and 52 px primary height. The new control-border token reuses the existing #6B7280 neutral and provides a visible boundary for unselected filter buttons. Summary counts and receipt totals use semantic description lists. Counts wrap into rows on narrow layouts; findings stay in one reading column at every breakpoint.
+
+This focused pass inherits the existing 180 ms hover transitions, press feedback, and reduced-motion behavior. It adds no font, ambient animation, or interaction kit. Planned visual checks cover 320/375/661/768/1440/2560 px with the review open and closed; new runtime measurements belong in the release evidence, not this specification.
 
 ## Interaction and truthfulness
 
-“Protect Me & Fix This Page” opens review; it does not apply changes immediately. “Restore Original Page” requests rollback of still-owned changes. Later host changes can be preserved as conflicts. Do not describe this as a guaranteed restoration of every external page state.
+“Review Suggested Changes” opens review; it does not apply changes immediately. Only “Apply Selected Changes” applies the choices in that review. Selecting a review checkbox is not an apply operation. “Restore Original Page” requests rollback of still-owned changes. Later host changes can be preserved as conflicts. Do not describe this as a guaranteed restoration of every external page state or promise restoration “anytime.”
 
-The selected-extras subtotal requires a live checked-checkbox-to-price relationship. Base charges are not extras merely because isPreselected is true. Removed amounts require a successful selected DP-001 action, original source and checkbox identity, unchanged price terms, and a currently unchecked choice. A lower total alone does not prove removal or savings.
+The selected-extras subtotal requires a live checked-checkbox-to-price relationship. The overview says “in extras selected on the website. Included in the monthly total below”; that linkage does not prove that a provider considers an extra optional. Base charges are not extras merely because isPreselected is true. Removed amounts require a successful selected DP-001 action, original source and checkbox identity, unchanged price terms, and a currently unchecked choice. A lower total alone does not prove removal or savings.
 
 Receipt labels use Selected add-on only with live linkage, Hard-to-read fee only when the source identifies a fee, and Included charge when required status is unknown. Changes happen locally; they do not cancel a provider subscription or submit a payment.
 

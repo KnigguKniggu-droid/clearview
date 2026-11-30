@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test('finding a fee explains the action and returns to the same control', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByTestId('receipt-due')).toHaveText('$334.00');
-  await expect(page.locator('.protection-card')).toContainText('Start with Review Suggested Changes');
+  await expect(page.locator('.protection-card')).toContainText('Only Apply Selected Changes applies the choices in your review.');
   const source = page.locator('[data-finding-category="hidden-fee"]').first().getByRole('button');
   await source.click();
   await expect(page.locator('.source-selection')).toContainText('Finding this item does not remove or dispute a charge.');
@@ -13,7 +13,7 @@ test('finding a fee explains the action and returns to the same control', async 
   await page.getByRole('button', { name: 'Back to the finding I opened' }).click();
   await expect(source).toBeFocused();
   await source.click();
-  await page.getByRole('button', { name: 'Hard to Read', exact: true }).click();
+  await page.getByRole('button', { name: 'Reading & controls', exact: true }).click();
   await page.getByRole('button', { name: 'Back to the finding I opened' }).click();
   await expect(page.getByTestId('guard-panel')).toBeFocused();
   await expect(page.locator('.session-notice')).toContainText('That finding is no longer visible.');
@@ -26,7 +26,7 @@ test('review selections are clearly pending until Apply and results explain nonv
   await expect(dialog).toContainText('Nothing has been applied yet.');
   await expect(dialog).toContainText('Checked boxes are proposed changes');
   await expect(dialog).toContainText('screen reader');
-  await expect(dialog.getByRole('checkbox', { name: /^Remove selected add-on/ })).not.toBeChecked();
+  await expect(dialog.getByRole('checkbox', { name: /^Uncheck selected add-on/ })).not.toBeChecked();
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
   await dialog.getByRole('button', { name: 'Apply Selected Changes' }).click();
   await expect(page.locator('.applied-guidance')).toContainText('Tab');

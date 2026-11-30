@@ -1,5 +1,27 @@
 # Verified lessons
 
+## Bounded extension opening — November 29
+
+- Preserve the direct user gesture when opening a side panel. Bound the resulting promise afterward. A timeout is uncertainty, not proof that no surface opened; configure a next-click popup rather than automatically spawning another surface.
+- Deduplicate in-flight attempts by source. Invalidate their continuations on navigation, but preserve the existing source-bound inspector cache for explicit reuse. Clear that cache when its source closes. A superseded pending creation can still be reused by a newer click.
+- Browser title metadata can arrive after navigation invalidates a report. Update the title without clearing a review or changing its financial consent. The fallback browser runner exposed this race; a focused regression verifies that selections survive title-only events.
+- Separate native observations from isolated capability simulations. The native app opened and scanned after an earlier host rejection. Logging was the only interim change; that is insufficient evidence to credit logging with repairing the host. Native Apply/Restore remains separate from the passing isolated Chromium tests.
+
+## Local extension recovery — November 29
+
+- A scoped Element audit must distinguish explicit ancestor control semantics from inferred property-only click ownership outside its root. React's delegated root click handler made the real medical payment control falsely look nested. Keep explicit native/ARIA/attribute safeguards across boundaries; do not recognize framework no-ops by function names or source strings.
+- A configured per-tab action popup can preserve the original source when both side-panel and new-tab creation fail. The next real toolbar click opens it and grants activeTab. Popup dismissal destroys its UI state; reopening must rescan the content script to recover applied changes and Restore. Real isolated Chromium tests cover this lifecycle; embedded-host support is a separate observation.
+- A request timeout does not cancel a page mutation already sent. Release the UI wait, retain uncertainty, block further changes until rescan, and never replay Apply or Restore automatically.
+- Browser validation must use an unchanged extension artifact. A concurrent rebuild invalidated a passing functional run; a start/end hash check caught it. Freeze builds during final browser tests.
+- Save browser images and receipts under per-run paths. A partial screenshot failure should preserve its failed run without overwriting the last successful canonical receipt.
+
+## Native stress pass — November 29
+
+- A pointer cursor can be inherited by text inside a working control. It is not independent evidence that the child needs a button role or a new tab stop. Keep pointer-only findings manual and preserve existing widget semantics. Focused regression fixtures reproduce this distinction.
+- An earlier successful native inspector launch does not establish persistent embedded-browser support. After reload, the app returned `Owl extension-created tab was blocked before presentation.` Record the exact host failure and keep baseline scans separate from unverified new-build scans.
+- Toolbar error state must clear after a later successful open. Badge/title cleanup is best effort and must not change a successful opening into an opening failure. Regression tests cover both side-panel and fallback-tab destinations.
+- Paginating findings must preserve each source action, the total count, and keyboard position. Financial commitments and consent choices need independent visibility rules; a general findings cap must not silently hide them.
+
 - React checkbox onChange follows its click/change plugin path. Programmatic input/change events alone are insufficient for controlled checkbox integration. The sandbox needs a native event adapter and a browser regression test.
 - The event rules state age-of-majority eligibility. They do not state a parental-consent exception. See docs/SUBMISSION.md for dated links and discrepancies.
 - Windows symbolic-link creation is unavailable under this process token. CLAUDE.md uses the supported @AGENTS.md import fallback.
@@ -41,3 +63,13 @@
 - Checked review choices are proposals until Apply. Explain nonvisual field-label and keyboard changes separately from their visible appearance.
 - An asynchronous observation can briefly retain a scan taken during screenshot caret suppression. Scan synchronously when opening Review, then keep that exact report for Apply. This avoids observer lag without weakening stale-target checks.
 - Flush an export cleanup timer while its URL test stub still exists. Restoring globals first allowed an unrelated later test to receive an unhandled revokeObjectURL error.
+
+## Embedded browser compatibility — November 29
+
+- A screenshot critique can suggest inaccurate behavior. Correct the model's assumptions before using its recommendations. Preserve measured keyboard fixes when a later model proposes an untested sticky action bar.
+- A selected DOM option does not establish who selected it. Use current-state wording unless the selection history is known. Explain that a highlighted extra is included in the recurring total so duplicated amounts are not mistaken for two charges.
+
+- The app's native extension manager can load unpacked extensions even when the browser automation capability list has no installer. Do not equate missing automation controls with missing product support.
+- In the observed ChatGPT app build, `chrome.sidePanel.open` rejects with `Side panel is not available in this window.` and `chrome.windows.create` rejects with `Creating browser windows from extensions is not supported in Owl.` A normal extension tab created with `chrome.tabs.create` opened and scanned Best Buy successfully.
+- A detached inspector must retain the toolbar source tab ID. Querying the current active tab would select the inspector itself. Reject invalid IDs, clear reports on source closure/navigation, and preserve content-script document/report identity checks.
+- A successful `chrome.tabs.update({ active: true })` did not visibly change the app's selected shell tab in this test. Do not claim visible source switching from an API resolution alone.

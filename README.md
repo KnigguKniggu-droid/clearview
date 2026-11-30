@@ -8,7 +8,9 @@ The project contains a browser sandbox and a Chrome side-panel extension. Both u
 
 **Source:** [KnigguKniggu-droid/clearview](https://github.com/KnigguKniggu-droid/clearview). Release evidence is recorded in `docs/VERIFICATION.md` and `CURRENT_STATE.md`.
 
-The current direction is **Warm Civic Daylight**: readable Inter text, plain explanations, explicit choices, and local reports. Both interfaces now separate **Review Suggested Changes** from **Apply Selected Changes**. Identified charges are not presented as a verified bill. November 28 verification passed 134 unit/integration tests, lint, types, builds, 27 local and 27 deployed browser tests, and the unpacked Chromium extension harness. See [project context and actual screenshots](https://clearview-brown.vercel.app/review/), [the inclusive-design research](docs/INCLUSIVE_DESIGN_RESEARCH.md), and [verification boundaries](docs/VERIFICATION.md). Visible multi-site checks in the owner's installed Chrome remain pending.
+The current direction is **Warm Civic Daylight**: readable Inter text, plain explanations, explicit choices, and local reports. Both interfaces separate **Review Suggested Changes** from **Apply Selected Changes**. Identified charges are not presented as a verified bill. See [project context and actual screenshots](https://clearview-brown.vercel.app/review/), [the inclusive-design research](docs/INCLUSIVE_DESIGN_RESEARCH.md), and [verification boundaries](docs/VERIFICATION.md).
+
+**Release status:** the final app source passed 226 unit/integration tests, lint, types, builds, 29 web browser tests, 33 isolated Chromium side-panel checks, and 39 fallback/popup checks. A separate UI review passed 56 checks across six widths. Three [Google AI critique rounds](docs/GOOGLE_AI_UI_AUDIT_2026-11-29.md) informed the changes; they are not independent validation. Publication is authorized and in preparation. Public-site and download verification remain pending.
 
 The earlier narrated film and comparison reel document runtime `86676fa`; they do not show this rebuild. Earlier 123 unit/integration and 21 Chromium browser passes belong to the preceding dark revision. They are not current daylight results. No video upload or Devpost submission has been made.
 
@@ -40,7 +42,7 @@ npm run test:coverage -w @clearview/analyzer
 The portals use simulated organizations, transactions, and charges. They are not affiliated with any real medical provider, telecom provider, or tax service. Use sample values only. Senior Tax Form represents a fictional commercial service; it makes no tax eligibility or government benefit claims.
 
 1. Open **Medical Bill**. Locate the facility-fee finding. Compare the page text with the receipt entry.
-2. Select **Protect Me & Fix This Page** to open the review. Add-on removal starts unchecked. Select it explicitly to clear the membership on this page. Apply the reviewed actions. Check that the fee becomes readable and the unlabeled controls receive names.
+2. Select **Review Suggested Changes** to open the review. Add-on removal starts unchecked. Select it explicitly to clear the membership on this page. Apply the reviewed actions. Check that the fee becomes readable and the unlabeled controls receive names.
 3. Use the repaired payment control with the keyboard. The sandbox must show a simulated result; it must not send a payment.
 4. Select **Restore Original Page**. Compare the selection, styles, labels, and keyboard attributes with the initial state. Later host changes can be preserved rather than overwritten.
 5. Open **Internet Checkout**. Compare the selected monthly items with the future promotional renewal disclosure.
@@ -69,7 +71,7 @@ To test the extension against an isolated sample, select **Open sample** above t
 4. Select **Load unpacked**.
 5. Select `apps/extension/dist`, which must contain the built `manifest.json`.
 6. Open a normal HTTP or HTTPS page.
-7. Select ClearView's toolbar action to open its side panel.
+7. Select ClearView's toolbar action to open its side panel. If the browser rejects side panels, ClearView attempts an inspector tab bound to that page. If it also rejects new tabs, click ClearView again to try the compact popup. Use **Scan this page**. A popup closes when you return to the page; reopen and rescan to continue or restore changes. Support for these surfaces varies by browser host.
 8. Scan the page. Locate the evidence, review the proposed changes, then apply only the selected actions. If the page changed after review, rescan before trying again.
 9. Export a JSON report. Open it in the web workspace to review its saved evidence. Exported origins omit paths, queries, and credentials. Reports can still contain visible page text; review their contents before sharing.
 
@@ -77,13 +79,15 @@ After rebuilding, select **Reload** on the extension card and refresh the inspec
 
 Visible multi-site testing of this rebuild in the owner's installed Chrome is pending. Earlier automated Chromium tests are separate evidence and do not establish that check.
 
-The current unpacked Chromium extension run passed at `2026-11-27T18:07:13.843Z`. It covered 320/420 px widths, keyboard focus, default preservation of selected add-ons, explicit $29.99 monthly removal, restore, and exact rollback on the W3C demonstration page. The initial, expanded review, and active panel states had zero violations and zero incomplete results at a calibrated 7:1 text-contrast threshold. Earlier claimed 7:1 measurements used an ignored configuration; this final run supersedes them. This is limited automated evidence, not full AAA conformance. See [the runtime receipt](docs/evidence/extension-browser-receipt.json).
+The updated extension passed 33 real side-panel checks and 39 fallback/popup checks at the November 29 release stage. Its refreshed ZIP contains 25 files that match the checked build. Coverage includes 320/420/620px extension layouts, calibrated 7:1 text contrast, explicit add-on consent, apply/restore, navigation reuse, and recovery after stalled opening requests. Capability failures are deliberately simulated for fallback tests; the extension UI and page operations are real Chromium operations. A separate native app attempt on an earlier traced build opened the inspector and scanned the medical sample; native Apply/Restore remains unverified. This is limited automated evidence, not full AAA conformance. See [release verification](docs/VERIFICATION.md), [baseline commands](docs/LOCAL_SANDBOX_VERIFICATION_2026-11-29.md), [native observation](docs/NATIVE_OPENING_FOLLOWUP_2026-11-29.md), and [runtime receipt](docs/evidence/extension-browser-receipt.json).
 
 The release ZIP is a distribution of the same built directory. Extract it before selecting **Load unpacked**. A ZIP is not a Chrome Web Store listing.
 
 ## Deploy the sandbox to Vercel
 
-The owner's GitHub and signed-in Vercel publication authorization persists for this rebuild. Complete the current release checks before publishing. Import the repository into Vercel with these settings:
+The owner's GitHub and signed-in Vercel publication authorization persists for this rebuild. Complete the current release checks before publishing. The existing `clearview-brown.vercel.app` project uses prebuilt static output: copy the verified web `dist` into `.vercel/output/static` in a fresh staging directory, retain the linked project's Build Output v3 routes and headers, and deploy with `vercel deploy --prebuilt --prod`. Refresh the extension download before the final web build. Record the exact source commit and verify deployed bytes afterward.
+
+For a separate new Vercel project that builds directly from Git, import the full repository with these settings:
 
 | Setting | Value |
 | --- | --- |

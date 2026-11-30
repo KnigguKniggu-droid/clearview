@@ -1,8 +1,26 @@
 # Verification evidence
 
-Initial checks ran November 26, 2026. Subsequent redesign and publication checks ran November 27. Each section identifies its revision or stage. Later evidence supersedes earlier measurements only for the stated check.
+Checks began November 26, 2026. Each section identifies its revision or stage. Later evidence supersedes earlier measurements only for the stated check.
 
-## Current stage — review clarity and expert review materials, November 28
+## Current stage — release preparation, November 29, 2026
+
+The owner authorized publication of the accumulated changes and additional UI polish. The final app source passed its local release checks and is frozen for publication. Source publication and deployment verification remain pending. The last recorded public runtime is `112c7982164afeae5e91f5733dd5a8269509fb93`; its evidence commit is `8eeeeb9`. See [the previous public release](TASK_CLARITY_RELEASE.md).
+
+Release checks completed so far:
+
+- Root `npm run verify`: PASS, exit 0; 226 tests (84 analyzer, 52 reporting, 90 extension), lint, types, and production builds. Final log: `work/ui-release-final-verify.log`.
+- Isolated unpacked Chromium: PASS; 33 side-panel checks at `2026-11-30T02:03:19.398Z`, recorded in [the runtime receipt](evidence/extension-browser-receipt.json). The fallback/popup run passed 39 checks; receipt: `work/extension-fallback/2026-11-30T02-03-09.230Z/receipt.json`. The fallback runner deliberately simulates rejected or stalled capabilities, then operates the real extension UI and sample page.
+- Final web browser suite: PASS, 29/29 in 37.5 seconds after the receipt-text adjustment. Log: `work/ui-release-final-web.log`. Final assets: `index-DCOOKyu0.js` and `index-bYCH9SD9.css`. The earlier 35.5-second run is superseded for this final source.
+- UI review: PASS, 56 checks across six widths. Actual screenshots and the [review receipt](evidence/ui-release-review-2026-11-29/receipt.json) are in `docs/evidence/ui-release-review-2026-11-29/`.
+- Google AI critique: three rounds completed. The first two assessed supplied descriptions; the third assessed actual screenshots captured before the last copy/text-size adjustments. Findings informed the final changes. This is model-generated advice, not an independent test or endorsement. See [the audit and decisions](GOOGLE_AI_UI_AUDIT_2026-11-29.md).
+- Extension archive: all 25 files match the updated extension build byte-for-byte. ZIP SHA-256: `41FC50C514443D4D4635DFBEE5548F857BDE9FC12ABEFE6BB923B8043267720B`. Final public download verification is pending.
+- Native app: an earlier traced build opened its source-bound inspector and scanned the medical sample. Native Review / Apply / Restore and repeatable host compatibility remain unverified. Do not extend that observation to later builds.
+
+The preceding baseline, repeatable commands, earlier failures, and boundaries are recorded in [the local baseline report](LOCAL_SANDBOX_VERIFICATION_2026-11-29.md) and [the native follow-up](NATIVE_OPENING_FOLLOWUP_2026-11-29.md). Opening deadlines stop stale controller continuations; they cannot cancel native browser operations already sent. No UI-readiness guarantee, full AAA conformance, or participant-comprehension result follows from these checks.
+
+Pending release evidence: final source commit, GitHub push/CI result, Vercel deployment identity, exact deployed-file comparison, and deployed browser results. Record actual results here when available.
+
+## Historical stage — review clarity and expert review materials, November 28
 
 - `npm run verify`: PASS, exit 0. 134 tests: 59 analyzer, 52 reporting, 23 extension. Lint, workspace type checks, and production builds passed.
 - Full local browser suite: PASS, 27/27 in 27.0 seconds. Includes review-before-apply, cancellation, explicit add-on removal, exact and conflict-aware restore, absence of misleading zero totals, text-spacing overrides, screenshot freshness, and the public review page.
