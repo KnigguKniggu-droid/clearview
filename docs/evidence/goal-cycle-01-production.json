@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-11-30T23:36:35.4655453Z",
+  "sourceRevision": "6ae85cae8594418b35d1eb05926d6c9adb61f4b1",
+  "status": "PASS",
+  "deploymentId": "dpl_EXBaWPoXKTdTkxxsRBBxqP7zqZAv",
+  "readyState": "READY",
+  "url": "https://clearview-brown.vercel.app/",
+  "deploymentUrl": "https://clearview-k0w9gfi29-kartikeya-lathi.vercel.app",
+  "matchedFiles": 34,
+  "routeChecks": 5,
+  "productionBrowserTests": 38,
+  "durationSeconds": 52.7,
+  "ciRunId": 46536930952,
+  "ciConclusion": "success"
+}

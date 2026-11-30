@@ -1,6 +1,6 @@
 # Improvement cycle 01 — November 30, 2026
 
-Status: local release gates pass. Publication and production verification are pending.
+Status: published and verified. Runtime `6ae85cae8594418b35d1eb05926d6c9adb61f4b1` is on GitHub and live at https://clearview-brown.vercel.app/.
 
 ## Reproduced interface failures
 
@@ -33,13 +33,19 @@ The independent reviewer passed 12 adversarial checks and independently reran al
 
 Machine-readable evidence: [verification receipt](evidence/goal-cycle-01-verification.json) and [extension receipt](evidence/extension-browser-receipt.json). Native owner-installed Chrome final Apply/Restore, human screen-reader use, actual browser zoom, participant comprehension, and continuous audio listening remain UNKNOWN. No full WCAG conformance claim follows.
 
+## Production verification
+
+Vercel deployment `dpl_EXBaWPoXKTdTkxxsRBBxqP7zqZAv` is Ready and serves the production alias. All 34 static files match the local build. Five route/header checks pass. All 38 production browser tests pass in 52.7 seconds. GitHub Actions run [46536930952](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46536930952) completed successfully for the runtime commit. Receipts: [deployed file identity](evidence/goal-cycle-01-deployment.json), [production result](evidence/goal-cycle-01-production.json), and [CI result](evidence/goal-cycle-01-ci.json).
+
+The first unscoped CLI attempt returned `Not authorized`. The scoped attempt then ended with `fetch failed` after streaming its uploads. A supported prebuilt archive retry with the existing team scope succeeded. No account permissions changed. The CLI's no-wait response said “ready” while its structured state was INITIALIZING; readiness was confirmed separately through inspection and public file checks.
+
 ## Same-session Google AI review
 
 The existing **Audit Clearview Accessibility Copy** conversation was recovered from AI Mode history. Earlier screenshot and onboarding exchanges were verified before sending new material. No replacement conversation was started.
 
 Google AI received actual R14 storyboard and comparison images, the approved Liam MP3, and actual interface stress-test screenshots. It found no concrete visual regression in the two new interface screenshots. That is a bounded model critique; the behavioral assertions come from our tests. It cannot establish DOM semantics, user comprehension, or full WCAG conformance from those images.
 
-The follow-up [cognitive task audit plan](COGNITIVE_TASK_AUDIT_PLAN.md) checks primary guidance and records the next hypotheses. Unsupported model-generated time and panel-switch cutoffs were rejected. The media team prepared a separate 78-second current-action replacement plan with three six-second proof clips. No new capture or render is claimed. R14 and approved Liam audio remain frozen.
+The follow-up [cognitive task audit plan](COGNITIVE_TASK_AUDIT_PLAN.md) checks primary guidance and records the next hypotheses. Unsupported model-generated time and panel-switch cutoffs were rejected. The media team prepared a separate 78-second current-action replacement plan with three six-second proof clips. Subsequent state rehearsals passed 50 web checks and 40 real-extension checks. Current W3C footage has three actual repairable elements, so it cannot replace the historical spoken-six segment without a narration decision. The historical segment stays labeled. These are state and still-image rehearsals; no new finished film is claimed. R14 and approved Liam audio remain frozen.
 
 The audio attachment produced a transcript-only review. Google AI explicitly said it could not decode or listen to the raw audio. Its claimed timestamps and words-per-minute figure were checked independently and found inaccurate. The actual mechanism sentence boundary is near 73.10 seconds; the charge-qualification boundary is near 105.66 seconds. The 74–81 second interval has 17 timed word starts, about 145.7 words per minute, rather than the claimed 24 words and 205 words per minute. Missing transcript punctuation does not establish a missing audible pause. These corrections were returned to the same conversation.
 

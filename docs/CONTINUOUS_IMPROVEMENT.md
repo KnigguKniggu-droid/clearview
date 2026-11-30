@@ -28,9 +28,9 @@ Runtime `aad848b` is published. Source documentation is at `5540c04`. The preced
 
 The existing Google AI conversation titled **Audit Clearview Accessibility Copy** was recovered from AI Mode history. Earlier uploaded screenshots and onboarding prompts were verified before sending new audit requests. A separate conversation was not started.
 
-Two independent code audits identified reproducible analyzer problems and potential accessibility problems. The analyzer regressions cover disabled fieldsets, changed financial-option semantics before Restore, and a synchronous host label update during Apply. Accessibility hypotheses cover selected filters in forced colors and desktop header containment with doubled text. Runtime reproduction and fixes are in progress.
+Two independent code audits identified reproducible analyzer and accessibility problems. The final candidate adds 43 analyzer safety regressions and four web regressions. It passes 283 unit/integration tests, 38 local web tests, 39 extension checks, 39 fallback checks, and 12 independent adversarial probes. See GOAL_CYCLE_01.md for deployment status and measured limits.
 
-Google AI received the actual R14 storyboard and R13/R14 comparison images. It also received explicitly labeled audio measurements, with an instruction not to claim listening. Direct audio review is not yet verified.
+Google AI received the actual R14 storyboard and R13/R14 comparison images, Liam MP3, interface stress captures, and final normal web/extension screenshots. Its audio access was transcript-only. Timing claims were independently checked and corrected; direct listening remains unverified.
 
 ## Gates and limits
 

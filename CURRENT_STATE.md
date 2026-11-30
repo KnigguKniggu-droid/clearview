@@ -2,7 +2,7 @@
 
 ## November 30 continuous-improvement cycle 01
 
-Local release gates pass; publication is pending. See docs/GOAL_CYCLE_01.md and docs/evidence/goal-cycle-01-verification.json. The active goal covers product, interface, research, visual/audio audits, media, and submission. The same Google AI conversation was recovered and reused; its advice was checked against tests and primary sources.
+Runtime6ae85cae8594418b35d1eb05926d6c9adb61f4b1 is published on GitHub and Vercel. All34deployedfiles match,5route/header checks pass,38productionbrowser tests pass, and CI46536930952 succeeded. See docs/GOAL_CYCLE_01.md and its evidence receipts. The active goal covers product, interface, research, visual/audio audits, media, and submission. The same Google AI conversation was recovered and reused; its advice was checked against tests and primary sources.
 
 Repairs now account for disabled fieldsets, changed option terms before Restore, synchronous host callbacks, and changing keyboard ownership. Both interfaces retain a visible selected-filter cue in forced colors. The desktop header wraps when text grows. Verification:283 unit/integration tests, lint/types/builds,38 web tests,39 extension checks,39 fallback checks,12 independent adversarial probes. Analyzer coverage98.41%lines/93.4%branches. All25 ZIP entries match. R14/Liam remains unchanged. Current-action media recapture is planned, not rendered. Native final Apply/Restore, human screen-reader use, actual browser zoom, participant comprehension, and continuous listening remain UNKNOWN. Final Devpost submission and public film hosting remain pending separate authorization and eligibility confirmation.
 
