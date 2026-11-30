@@ -32,4 +32,14 @@ Google AI received actual before and after 661px screenshots in the same audit c
 - All 25 files in the extension download match the build. ZIP SHA-256: `B8FE9E42AB5E832E51B67C123AB68FA28F808D1192BBADCAB33CEFA11A21A79C`.
 - Final assets: `index-CRydTJMG.js` and `index-CCYt1jdp.css`.
 
-The focused six-width review and actual before/after captures are in [the visual evidence folder](evidence/visible-ui-refresh-2026-11-29/README.md). Publication checks are recorded separately after deployment. Native Apply/Restore, human screen-reader use, actual browser zoom, and participant comprehension remain unverified.
+The final focused review passed 56/56 checks after the typography correction. Its six-width measurements and actual before/after captures are in [the visual evidence folder](evidence/visible-ui-refresh-2026-11-29/README.md).
+
+## Publication
+
+Runtime `ce9bfdb7005248035d00f9680d72de68f19111e4` is published on GitHub and at https://clearview-brown.vercel.app/. Vercel deployment `dpl_3nBzXD78JgAFxk9XEFf1dFTMMRnX` is READY. All 34 deployed files match the build, and five route/header checks pass. The first comparison encountered a mismatch for `review/capture.json`; the unchanged rerun matched all files. The cause of that transient response difference is UNKNOWN. The first receipt is preserved in `work/visible-refresh-deployment-first-attempt.json`.
+
+All 29 production browser tests pass in 45.9 seconds (`work/visible-refresh-production-web.log`). See [the deployed-byte receipt](evidence/visible-refresh-deployment-2026-11-29.json). The owner's existing in-app tab was reloaded and observed on `index-CRydTJMG.js`, with two count panels, two amount panels, and the blue assistant heading. This is a visible web-page observation, not native extension verification.
+
+GitHub Actions run [46340031472](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46340031472) completed successfully for this runtime, including clean installation, integrated checks, coverage, and browser tests. The [CI receipt](evidence/visible-refresh-ci-2026-11-29.json) records the exact revision.
+
+Native Apply/Restore, human screen-reader use, actual browser zoom, and participant comprehension remain unverified.

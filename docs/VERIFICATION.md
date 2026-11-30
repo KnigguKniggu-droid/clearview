@@ -4,7 +4,7 @@ Checks began November 26, 2026. Each section identifies its revision or stage. L
 
 ## Latest visual refresh — November 29, 2026
 
-The stronger composition and its final local verification are recorded in [the visible refresh report](VISIBLE_UI_REFRESH_2026-11-29.md). Its actual before/after images and scoped checks are in [the evidence report](evidence/visible-ui-refresh-2026-11-29/README.md). Publication verification is in progress. The preceding published stage below remains historical evidence.
+The stronger composition is published as runtime `ce9bfdb7005248035d00f9680d72de68f19111e4`. Final local tests pass 29/29 in 33.8 seconds; production tests pass 29/29 in 45.9 seconds; all 34 deployed files match. The final six-width review passes56/56 after correcting the new source-label size to 16px. See [the visible refresh report](VISIBLE_UI_REFRESH_2026-11-29.md), [the deployed-byte receipt](evidence/visible-refresh-deployment-2026-11-29.json), and [actual comparison images](evidence/visible-ui-refresh-2026-11-29/README.md). The preceding published stage below remains historical evidence.
 
 ## Preceding published UI and opening reliability release, November 29, 2026
 

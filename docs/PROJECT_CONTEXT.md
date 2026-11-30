@@ -4,7 +4,11 @@ ClearView is a local-first browser inspector for visible financial disclosures, 
 
 Stack: TypeScript strict mode, npm workspaces, framework-free DOM analyzer, React19, Vite6, Tailwind3, Vitest2, JSDOM25, Chrome ManifestV3.
 
-## Current published release — November 29, 2026
+## Latest visible refresh — November 29, 2026
+
+Runtime `ce9bfdb7005248035d00f9680d72de68f19111e4` is live. The assistant now has visibly separate sections, compact count panels, and distinct identified-charge panels. The existing in-app tab was reloaded and verified on the new bundle. Final local web tests pass 29/29; production tests pass 29/29; all 34 deployed files match; the final six-width review passes56/56. See [the complete current evidence](VISIBLE_UI_REFRESH_2026-11-29.md). Native extension and human accessibility limits still apply.
+
+## Preceding published release — November 29, 2026
 
 The current direction is Warm Civic Daylight. The published release passed 226 unit/integration tests (84 analyzer, 52 reporting, 90 extension), lint, types, and builds. The updated extension passed 33 side-panel checks and 39 fallback/popup checks in isolated Chromium. The final local web suite passed 29 tests in 37.5 seconds. A separate UI review passed 56 checks across six widths. Three Google AI critique rounds informed the final copy and hierarchy; they are model-generated advice, not independent validation. See [release verification](VERIFICATION.md) and [the Google AI audit and limits](GOOGLE_AI_UI_AUDIT_2026-11-29.md).
 

@@ -15,6 +15,8 @@ The [first 661px preview](iteration-1-661.png) is retained as iteration evidence
 
 The broader browser suite then reported **26 passed and 3 failed** because the source-evidence guidance label read **14px**, below the **16px** body-guidance minimum, at 375px, 768px and 1440px. This was a typography-classification failure, not a contrast failure. The label was corrected to 16px before this final capture. The failed baseline log is preserved at `work/visible-ui-refresh-20261129/typography-baseline.log`; its SHA-256 is recorded in the receipt. The 56 focused checks below are separate from that broader suite.
 
+The broader browser suite subsequently passed **all 29 tests in 33.8 seconds**. Its verified log is preserved at `work/visible-ui-refresh-20261129/typography-followup.log`, with its SHA-256 in the receipt. All six captured source hashes were rechecked against the current files before the parent copied the screenshots for publication.
+
 ## Source and method
 
 - Captured 2026-11-30T02:17:20.347Z with headless Chromium 159.0.8154.6.

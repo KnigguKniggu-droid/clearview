@@ -12,7 +12,11 @@ The event page lists Impact, Originality, Technical Execution, and Presentation.
 
 The rules page says winners will be announced on November 21, 2026. That date precedes the displayed December 1 deadline. Treat the winner date as unresolved. The owner can ask the organizer to reconcile it; no message has been sent on the owner's behalf.
 
-## Current release gates — November 29, 2026
+## Latest visible refresh — November 29, 2026
+
+The current runtime is `ce9bfdb7005248035d00f9680d72de68f19111e4`. It is published on GitHub and Vercel. All 34 deployed files match; five route/header checks pass; all 29 production browser tests pass in 45.9 seconds. The final six-width interface review passes56/56. See [the current release report](VISIBLE_UI_REFRESH_2026-11-29.md). The table below records the preceding release; it does not override the new runtime or download hashes.
+
+## Preceding release gates — November 29, 2026
 
 Runtime `11daa20c6759df3123d40883e49e47297517528d` is published on GitHub main and the production Vercel site. Local release checks, deployed-file verification, all 29 production browser tests, and GitHub CI pass.
 
