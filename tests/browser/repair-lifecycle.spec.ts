@@ -9,6 +9,28 @@ async function reviewMembership(page: Page) {
   return review;
 }
 
+test('inherited progress repairs avoid duplicate markers while real field repairs remain marked', async ({ page }, testInfo) => {
+  const review = await reviewMembership(page);
+  const portal = page.getByTestId('portal-root');
+  const sourceState = () => portal.locator('*:not([data-clearview-badge])').evaluateAll(nodes => nodes.map(node => ({
+    attributes: Array.from(node.attributes).map(attribute => [attribute.name, attribute.value]),
+    checked: node instanceof HTMLInputElement ? node.checked : undefined,
+  })));
+  const before = await sourceState();
+  await review.getByRole('button', { name: 'Apply Selected Changes' }).click();
+  await expect(portal.locator('.portal-progress [data-clearview-badge]')).toHaveCount(2);
+  await expect(portal.locator('[data-clearview-badge]')).toHaveCount(7);
+  await expect(page.locator('.protection-card>p').first()).toContainText('7 page elements changed');
+  for (const name of ['MM / DD / YYYY', 'Member ID']) {
+    const id = await portal.getByPlaceholder(name).getAttribute('data-clearview-id');
+    await expect(portal.locator(`[data-clearview-badge="${id}"]`)).toBeVisible();
+  }
+  await portal.locator('.portal-progress').screenshot({ path: testInfo.outputPath('progress-markers.png'), caret: 'initial' });
+  await page.getByRole('button', { name: 'Restore Original Page', exact: true }).click();
+  await expect(portal.locator('[data-clearview-badge]')).toHaveCount(0);
+  expect(await sourceState()).toEqual(before);
+});
+
 test('Apply leaves a financial option selected when its fieldset becomes disabled after review', async ({ page }) => {
   const review = await reviewMembership(page);
   const portal = page.getByTestId('portal-root');

@@ -1,5 +1,11 @@
 # Verified lessons
 
+## Owned repair markers — November 30
+
+- An applied finding does not always mean its target received a DOM mutation. A child can inherit a parent's repaired style. Show a repair marker only for a record with an owned patch. Preserve the child's outcome and separate controls' identities. Unit and real-browser regressions reproduce duplicate markers and verify conflict-aware cleanup.
+- Exact DOM restoration tests must account for screenshot tooling. Playwright's default caret hiding inserted empty style attributes on inputs in this run. Use `caret: 'initial'` for a non-editing capture and keep the exact source-attribute assertion.
+- A visible bounding box is insufficient capture evidence under a sticky header. Sample the text's actual hit-test locations and inspect the captured pixels after real scrolling. Separate fee, source, and receipt shots when one frame cannot show all three clearly.
+
 ## Bounded extension opening — November 29
 
 - Preserve the direct user gesture when opening a side panel. Bound the resulting promise afterward. A timeout is uncertainty, not proof that no surface opened; configure a next-click popup rather than automatically spawning another surface.

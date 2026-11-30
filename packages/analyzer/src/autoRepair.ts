@@ -253,7 +253,7 @@ export function applySafeMode(root: AuditRoot, report: AuditReport, options: Rep
       snapshot.outcomes.push({ findingId: finding.id, clearviewId: id, status: failure ? 'conflict' : 'applied', ...(failure ? { reason: failure } : {}) });
       if (!failure) applied = true;
     }
-    if (applied) {
+    if (applied && hasOwnedPatch(root, entry)) {
       const badge = documentOf(root).createElement('span');
       badge.setAttribute('data-clearview-badge', id); badge.setAttribute('aria-hidden', 'true');
       badge.textContent = '✓';

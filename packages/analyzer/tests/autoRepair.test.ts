@@ -3,6 +3,37 @@ import {applySafeMode,highlightElement,revertSafeMode,scanDocument} from '../src
 
 beforeEach(()=>{document.body.innerHTML='';});
 describe('safe repair and rollback',()=>{
+  it('marks owned changes without duplicating inherited fixes or merging separate controls',()=>{
+    document.body.innerHTML='<section style="background:white;color:#111827"><span style="color:#aaa">01 <b>Visit</b></span><input placeholder="First field"><input placeholder="Second field"></section>';
+    const root=document.querySelector('section')!;
+    const report=scanDocument(root);
+    const child=root.querySelector('b')!;
+    const childFinding=report.findings.find(finding=>finding.clearviewId===child.getAttribute('data-clearview-id') && finding.ruleId==='WCAG-1.4.3')!;
+    expect(childFinding).toBeDefined();
+    const snapshot=applySafeMode(root,report);
+    expect(snapshot.outcomes).toContainEqual(expect.objectContaining({findingId:childFinding.id,status:'applied'}));
+    expect(child.getAttribute('style')).toBeNull();
+    expect(root.querySelector(`[data-clearview-badge="${childFinding.clearviewId}"]`)).toBeNull();
+    const fields=Array.from(root.querySelectorAll('input'));
+    for(const field of fields) expect(root.querySelector(`[data-clearview-badge="${field.getAttribute('data-clearview-id')}"]`)).not.toBeNull();
+    expect(scanDocument(root).repairSummary.nodes).toBe(3);
+    expect(root.querySelectorAll('[data-clearview-badge]')).toHaveLength(3);
+    fields[0].setAttribute('aria-label','New host label');
+    expect(scanDocument(root).repairSummary.nodes).toBe(2);
+    expect(root.querySelector(`[data-clearview-badge="${fields[0].getAttribute('data-clearview-id')}"]`)).toBeNull();
+    expect(root.querySelector(`[data-clearview-badge="${fields[1].getAttribute('data-clearview-id')}"]`)).not.toBeNull();
+    const step=root.querySelector('span:not([data-clearview-badge])')!;
+    step.setAttribute('style','color:#065f46');
+    expect(scanDocument(root).repairSummary.nodes).toBe(1);
+    expect(root.querySelector(`[data-clearview-badge="${step.getAttribute('data-clearview-id')}"]`)).toBeNull();
+    expect(root.querySelector(`[data-clearview-badge="${childFinding.clearviewId}"]`)).toBeNull();
+    expect(root.querySelector(`[data-clearview-badge="${fields[1].getAttribute('data-clearview-id')}"]`)).not.toBeNull();
+    revertSafeMode(root,snapshot);
+    expect(root.querySelectorAll('[data-clearview-badge]')).toHaveLength(0);
+    expect(fields[0].getAttribute('aria-label')).toBe('New host label');
+    expect(fields[1].getAttribute('aria-label')).toBeNull();
+    expect(step.getAttribute('style')).toBe('color:#065f46');
+  });
   it('repairs the original node when the host inserts a duplicate data id',()=>{
     vi.useFakeTimers();
     document.body.innerHTML='<label><input type="checkbox" checked>Membership $20/mo</label>';

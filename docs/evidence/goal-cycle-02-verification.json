@@ -1,0 +1,98 @@
+{
+  "checkedAt": "2026-11-30T23:48:11.655419+00:00",
+  "status": "PASS",
+  "sourceParent": "684f926e63af904fbfa589e86b7169133f90a8bd",
+  "unitIntegration": {
+    "analyzer": 128,
+    "reporting": 52,
+    "extension": 104,
+    "total": 284
+  },
+  "lint": "PASS",
+  "typecheck": "PASS",
+  "build": "PASS",
+  "webBrowser": {
+    "passed": 39,
+    "seconds": 49.3,
+    "base": "http://127.0.0.1:4173"
+  },
+  "extensionRuntime": {
+    "passed": 39,
+    "receipt": "docs/evidence/extension-browser-receipt.json"
+  },
+  "fallback": {
+    "passed": 39,
+    "receipt": "work/extension-fallback/2026-11-30T23-44-35.911Z/receipt.json"
+  },
+  "regression": {
+    "progressMarkersBefore": 4,
+    "progressMarkersAfter": 2,
+    "changedNodes": 7,
+    "restoreMarkers": 0,
+    "exactRestore": "PASS",
+    "hostEditsPreserved": "PASS",
+    "independentControlsRemainMarked": "PASS"
+  },
+  "analyzerCoverage": {
+    "lines": 98.41,
+    "branches": 93.55
+  },
+  "download": {
+    "sha256": "0aee7bf1e6245d6418ccc23b009d69366cb0d258e20f77b305a43503ef809f96",
+    "bytes": 450764,
+    "entriesMatched": 25,
+    "distCopyMatches": true
+  },
+  "assets": {
+    "web-sandbox": [
+      "index-BhxHY6tQ.css",
+      "index-CJiaTFz5.js"
+    ],
+    "extension": [
+      "index-6kCL05Z5.css",
+      "index-CMS2J7lY.js"
+    ]
+  },
+  "evidenceHashes": [
+    {
+      "path": "work/goal-cycle-02/verify.log",
+      "sha256": "924b06b11762de33363d8137ff5f8364b6fae08688741663be2bdc5fe92c2e83"
+    },
+    {
+      "path": "work/goal-cycle-02/web.log",
+      "sha256": "b01c74c54e89686abdc1f205a800237e08c4cb46fe47bdc3ed9fcd6486796beb"
+    },
+    {
+      "path": "work/goal-cycle-02/coverage.log",
+      "sha256": "3c77882c4f28c613139d16bcee15267acea220a8cd0556c70e266a4429ddf7fd"
+    },
+    {
+      "path": "work/goal-cycle-02/marker-unit-final.log",
+      "sha256": "1875b8fb509d608619fcb1f29e1f3531c916f26781747fb3d73c5e831a5b5ce7"
+    },
+    {
+      "path": "work/goal-cycle-02/marker-browser-final.log",
+      "sha256": "62408fab9906ebe37cd25b41ab79837a4d850f4f4bd115f141030675ca784a3b"
+    },
+    {
+      "path": "work/goal-cycle-02/visual/applied-1440.png",
+      "sha256": "c1b4e6fd86a1b79e39254cd4bc7a0ec930b0e294c71da2670e3c504af269e1c1"
+    },
+    {
+      "path": "docs/evidence/extension-browser-receipt.json",
+      "sha256": "f84a02ef1c4814a3be3920fc787c60260ce5b9403dfeb284be9d9a0a33094a9e"
+    },
+    {
+      "path": "work/extension-fallback/2026-11-30T23-44-35.911Z/receipt.json",
+      "sha256": "88d3609c49c34d657cb09a607d08c8cac541c9c50f1774d985b8ffbf7048ce69"
+    }
+  ],
+  "limits": [
+    "Native owner-installed final Apply/Restore UNKNOWN",
+    "Human screen-reader use UNKNOWN",
+    "Actual browser zoom UNKNOWN",
+    "Participant comprehension UNKNOWN",
+    "Continuous audio listening UNKNOWN",
+    "No full WCAG conformance claim"
+  ]
+}
