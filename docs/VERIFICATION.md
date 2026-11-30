@@ -2,7 +2,11 @@
 
 Checks began November 26, 2026. Each section identifies its revision or stage. Later evidence supersedes earlier measurements only for the stated check.
 
-## Latest visual refresh — November 29, 2026
+## Latest onboarding release — November 29, 2026
+
+Runtime `aad848bcef575d4e42d9f0b555b3a4c69dcff5d6` is published. Integrated verification passes 240 tests, lint, types, and builds. The final web suites pass 34 tests locally and 34 against production. Actual unpacked Chromium checks pass 38 side-panel checks and 39 fallback checks. All 34 deployed files match the build, and all 25 extension ZIP entries match the extension build. GitHub CI run 46350052799 passed. See [the release report](ONBOARDING_RELEASE_2026-11-29.md), [deployment evidence](evidence/onboarding-deployment-2026-11-29.json), and [CI evidence](evidence/onboarding-ci-2026-11-29.json). These results supersede the earlier counts below for this release. Native Apply/Restore and human accessibility testing remain unverified.
+
+## Preceding visual refresh — November 29, 2026
 
 The stronger composition is published as runtime `ce9bfdb7005248035d00f9680d72de68f19111e4`. Final local tests pass 29/29 in 33.8 seconds; production tests pass 29/29 in 45.9 seconds; all 34 deployed files match. The final six-width review passes56/56 after correcting the new source-label size to 16px. See [the visible refresh report](VISIBLE_UI_REFRESH_2026-11-29.md), [the deployed-byte receipt](evidence/visible-refresh-deployment-2026-11-29.json), and [actual comparison images](evidence/visible-ui-refresh-2026-11-29/README.md). The preceding published stage below remains historical evidence.
 

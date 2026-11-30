@@ -10,7 +10,7 @@ The project contains a browser sandbox and a Chrome side-panel extension. Both u
 
 The current direction is **Warm Civic Daylight**: readable Inter text, plain explanations, explicit choices, and local reports. Both interfaces separate **Review Suggested Changes** from **Apply Selected Changes**. Identified charges are not presented as a verified bill. See [project context and actual screenshots](https://clearview-brown.vercel.app/review/), [the inclusive-design research](docs/INCLUSIVE_DESIGN_RESEARCH.md), and [verification boundaries](docs/VERIFICATION.md).
 
-**Release status:** runtime [`ce9bfdb`](https://github.com/KnigguKniggu-droid/clearview/commit/ce9bfdb7005248035d00f9680d72de68f19111e4) is published. The assistant has visibly separate sections, compact count panels, and distinct charge panels. All 34 deployed files match the build. All 29 local and 29 production browser tests pass. The final six-width UI review passes 56 checks; the extension passes 33 side-panel and 39 fallback checks. See [actual before/after images and the release evidence](docs/VISIBLE_UI_REFRESH_2026-11-29.md). Google AI reviewed the actual comparison screenshots; this is model advice, not a user study.
+**Release status:** runtime [`aad848b`](https://github.com/KnigguKniggu-droid/clearview/commit/aad848bcef575d4e42d9f0b555b3a4c69dcff5d6) is published. Select **Get extension** in the header for installation, updates, and troubleshooting. The extension keeps help available after a scan, supports Cancel Review, and can retry a failed page lookup. All 34 deployed files match the build. Verification passes 240 unit/integration tests, 34 local and 34 production web tests, 38 extension checks, and 39 fallback checks. See [the onboarding release](docs/ONBOARDING_RELEASE_2026-11-29.md) and [the earlier visual comparison](docs/VISIBLE_UI_REFRESH_2026-11-29.md). Google AI critique informed this work; it is model advice, not a user study.
 
 The earlier narrated film and comparison reel document runtime `86676fa`; they do not show this rebuild. Earlier 123 unit/integration and 21 Chromium browser passes belong to the preceding dark revision. They are not current daylight results. No video upload or Devpost submission has been made.
 
@@ -65,13 +65,17 @@ To test the extension against an isolated sample, select **Open sample** above t
 
 ## Load the Chrome extension
 
+For the packaged preview, select **Get extension** on [the live sandbox](https://clearview-brown.vercel.app/). Download and extract the ZIP. Keep the extracted folder in a permanent location. Follow the installation guide, then use the fictional medical sample for the first scan. The folder selected in **Load unpacked** must contain `manifest.json`. The guide also explains updating an existing installation.
+
+To build the extension from source:
+
 1. Run `npm run build` from the repository root.
 2. Open `chrome://extensions` in Chrome.
 3. Enable **Developer mode**.
 4. Select **Load unpacked**.
 5. Select `apps/extension/dist`, which must contain the built `manifest.json`.
 6. Open a normal HTTP or HTTPS page.
-7. Select ClearView's toolbar action to open its side panel. If the browser rejects side panels, ClearView attempts an inspector tab bound to that page. If it also rejects new tabs, click ClearView again to try the compact popup. Use **Scan this page**. A popup closes when you return to the page; reopen and rescan to continue or restore changes. Support for these surfaces varies by browser host.
+7. Select ClearView's toolbar action to open its side panel. If the browser rejects side panels, ClearView attempts an inspector tab bound to that page. If it also rejects new tabs or opening times out, click ClearView again to try the compact popup. Select **Scan active tab** or **Scan this page**, whichever is shown. A popup closes when you return to the page; reopen and rescan to continue or restore changes. Support for these surfaces varies by browser host.
 8. Scan the page. Locate the evidence, review the proposed changes, then apply only the selected actions. If the page changed after review, rescan before trying again.
 9. Export a JSON report. Open it in the web workspace to review its saved evidence. Exported origins omit paths, queries, and credentials. Reports can still contain visible page text; review their contents before sharing.
 
@@ -79,7 +83,7 @@ After rebuilding, select **Reload** on the extension card and refresh the inspec
 
 Visible multi-site testing of this rebuild in the owner's installed Chrome is pending. Earlier automated Chromium tests are separate evidence and do not establish that check.
 
-The updated extension passed 33 real side-panel checks and 39 fallback/popup checks at the November 29 release stage. Its refreshed ZIP contains 25 files that match the checked build. Coverage includes 320/420/620px extension layouts, calibrated 7:1 text contrast, explicit add-on consent, apply/restore, navigation reuse, and recovery after stalled opening requests. Capability failures are deliberately simulated for fallback tests; the extension UI and page operations are real Chromium operations. A separate native app attempt on an earlier traced build opened the inspector and scanned the medical sample; native Apply/Restore remains unverified. This is limited automated evidence, not full AAA conformance. See [release verification](docs/VERIFICATION.md), [baseline commands](docs/LOCAL_SANDBOX_VERIFICATION_2026-11-29.md), [native observation](docs/NATIVE_OPENING_FOLLOWUP_2026-11-29.md), and [runtime receipt](docs/evidence/extension-browser-receipt.json).
+The updated extension passed 38 real side-panel checks and 39 fallback/popup checks at the November 29 onboarding release. Its refreshed ZIP contains 25 files that match the checked build. Coverage includes 320/420/620px extension layouts, expanded help, calibrated 7:1 text contrast, explicit add-on consent, Cancel Review, apply/restore, navigation reuse, and recovery after stalled opening requests. Capability failures are deliberately simulated for fallback tests; the extension UI and page operations are real Chromium operations. A separate native app attempt on an earlier traced build opened the inspector and scanned the medical sample; native Apply/Restore remains unverified. This is limited automated evidence, not full AAA conformance. See [release verification](docs/ONBOARDING_RELEASE_2026-11-29.md), [baseline commands](docs/LOCAL_SANDBOX_VERIFICATION_2026-11-29.md), [native observation](docs/NATIVE_OPENING_FOLLOWUP_2026-11-29.md), and [runtime receipt](docs/evidence/extension-browser-receipt.json).
 
 The release ZIP is a distribution of the same built directory. Extract it before selecting **Load unpacked**. A ZIP is not a Chrome Web Store listing.
 

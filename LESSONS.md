@@ -73,3 +73,8 @@
 - In the observed ChatGPT app build, `chrome.sidePanel.open` rejects with `Side panel is not available in this window.` and `chrome.windows.create` rejects with `Creating browser windows from extensions is not supported in Owl.` A normal extension tab created with `chrome.tabs.create` opened and scanned Best Buy successfully.
 - A detached inspector must retain the toolbar source tab ID. Querying the current active tab would select the inspector itself. Reject invalid IDs, clear reports on source closure/navigation, and preserve content-script document/report identity checks.
 - A successful `chrome.tabs.update({ active: true })` did not visibly change the app's selected shell tab in this test. Do not claim visible source switching from an API resolution alone.
+
+## First-use recovery — November 29
+
+- A failed initial tab lookup needs a separate retry path because Scan has no source tab yet. Retry must retain the bound source, expire older lookups, and restore keyboard focus without scanning automatically.
+- Cancelling an import by navigation must reset the native file input as well as the asynchronous sequence. Otherwise selecting the identical file can fail to emit change. The browser regression checks both cancellation and a second successful import.

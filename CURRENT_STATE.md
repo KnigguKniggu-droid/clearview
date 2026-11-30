@@ -1,10 +1,10 @@
 # Current state
 
-## November 29 onboarding release candidate
+## November 29 published onboarding release
 
 Get extension is now in the header. Setup includes extraction, Chrome installation, pinning, sample handoff, scan, review, Apply, Restore, updates, and troubleshooting. The extension keeps help available after scanning, retries failed page lookup without changing source binding, and supports Cancel Review. Navigating away from a pending import resets the file picker so the identical file can be selected again. See docs/ONBOARDING_RELEASE_2026-11-29.md.
 
-Verified: 240 unit/integration tests; lint/types/builds; 34 local web tests; 38 real Chromium extension checks; 39 fallback checks. All 25 ZIP files match. Web assets index-BZUXEe1B.js / index-CQQKqohU.css. Extension assets index-CUImoRju.js / index-DIRyeu1E.css. Publication is pending in this checkpoint. A separate R14 video refinement is active under the parent work/video-v9; preserve the delivered R13 film.
+Verified: 240 unit/integration tests; lint/types/builds; 34 local web tests; 38 real Chromium extension checks; 39 fallback checks. All 25 ZIP files match. Web assets index-BZUXEe1B.js / index-CQQKqohU.css. Extension assets index-CUImoRju.js / index-DIRyeu1E.css. Runtime aad848bcef575d4e42d9f0b555b3a4c69dcff5d6 is public. All 34 deployed files match, five route/header checks pass, and 34 production browser tests pass in 57.1 seconds. GitHub CI run 46350052799 passed. The in-app browser visibly shows the new installation screen. A separate R14 video refinement is active under the parent work/video-v9; preserve the delivered R13 film.
 
 ## November 29 visible interface refresh
 

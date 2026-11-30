@@ -1,60 +1,71 @@
-# Devpost draft — ClearView
+# ClearView — revised Devpost draft
 
-**Draft status:** Review against the final build and evidence before submitting. The app and source are public. Team details and eligibility remain owner-supplied information. This draft has not been submitted.
+**Editorial status:** Not submitted. The onboarding release `aad848bcef575d4e42d9f0b555b3a4c69dcff5d6` is live. All 34 deployed files match, 34 production browser tests pass, and GitHub CI succeeds. The owner supplied the participant name Kartikeya Lathi. Eligibility and the final video still require review. Test counts are linked to dated evidence rather than frozen into marketing copy.
 
 ## Tagline
 
-See recurring charges and accessibility barriers before you commit.
+Understand page charges and possible accessibility barriers before you agree.
 
 ## Inspiration
 
-A checkout can look simple while placing a recurring membership in a selected checkbox or a fee in faint text. Missing labels and broken keyboard controls can make the same page harder to use. We wanted a practical way to expose these problems at the point where someone makes a decision.
+A bill can place a recurring membership in a selected checkbox or put a fee in faint text. Missing labels and controls that do not work with a keyboard can make the same decision harder. We built ClearView for Code for Change to explore a practical response: help people inspect the page evidence and choose supported changes themselves.
+
+We want to make difficult online decisions easier for people with low vision, people who use a keyboard, older adults, and people under time pressure. This is an intended audience, not a claim of validation with those groups.
 
 ## What it does
 
-ClearView inspects a page in the browser. It reports selected recurring add-ons, low-visibility financial disclosures, pressure language, and a defined set of accessibility defects. Each finding points back to the page element that produced it.
+ClearView is a prototype with a live sandbox and a Chrome extension. It looks for selected recurring options, low-visibility price disclosures, pressure language, and selected accessibility issues. Each finding links to its source element. Findings identify possible issues; they do not prove deceptive intent or certify a website.
 
-The receipt view separates identifiable immediate charges from fixed monthly commitments. It retains context for future, annual, unknown, and usage-based prices. It summarizes page evidence; it does not replace a contract or guarantee a complete bill.
+The charge summary separates identifiable current one-time and fixed monthly USD amounts. Future, annual, usage-based, other-currency, and uncertain amounts retain separate context. The summary may be incomplete. Users still need to check the provider's final total and recurring terms.
 
-Review Suggested Changes opens a review without changing the page. Apply Selected Changes applies the selected supported changes, such as making disclosures readable, adding inferred input labels, and enabling keyboard activation for supported controls. Removing an add-on requires an explicit choice. Restore reverses recorded properties where the page has not since changed and preserves later conflicting edits. The user keeps control of the page and the final decision.
+The action sequence is explicit: scan, find the source, review suggested changes, then apply selected changes. Opening a review or selecting its checkboxes does not apply changes. Optional actions that uncheck extras start unselected. Supported changes can make disclosures readable, add inferred input labels, or enable keyboard use for supported controls. Restore reverts recorded properties that still match ClearView's changes and preserves conflicting later website edits.
 
-The sandbox contains three simulated scenarios: medical intake and billing, internet checkout, and a senior tax form. The Chrome extension brings the shared analyzer to supported active browser tabs.
+The new installation guide explains extracting the ZIP, loading its folder in Chrome, pinning the icon, and trying a fictional medical sample. The inspector has a first-use explanation and a collapsible How to use ClearView guide that remains available after scanning. A source-bound inspector keeps checking the page where it opened. Cancel Review returns to the overview without applying choices. Page-access retry recovers a failed lookup without automatically scanning.
+
+Three fictional sandbox scenarios cover medical billing, internet checkout, and a senior tax form. They use simulated data and process no payment. Choosing to uncheck the medical membership changes the identified monthly amount from $29.99 to $0 while the $334 one-time amount remains. This demonstrates a page selection change, not a refund, subscription cancellation, or proven real-world savings.
+
+Reports can be downloaded for later review. A saved report describes the captured page state; it is not a live connection to the website.
 
 ## How we built it
 
-The project is a strict TypeScript npm monorepo. A framework-independent analyzer supplies both React interfaces. Its contrast code uses sRGB luminance calculations and supported ancestor-background compositing. DOM rules produce element-cited findings. A repair snapshot captures the properties needed for rollback.
+A strict TypeScript monorepo shares one framework-independent analyzer between the React web app and Manifest V3 extension. Deterministic DOM rules identify evidence. Contrast calculations use sRGB luminance and supported background compositing. Repair snapshots record the properties needed for controlled restoration.
 
-React 19, Vite, Tailwind CSS, and Lucide provide the sandbox and inspector interfaces. The extension uses Manifest V3, a content script, and a Chrome side panel. Vitest and JSDOM test the engine. Browser checks verify interactions that a simulated DOM cannot prove.
+The extension uses Chrome's sidePanel, activeTab, and scripting capabilities. It binds reports and actions to their source and rejects stale evidence before applying changes. Browser-host fallbacks and bounded waits recover opening or messaging failures without automatically repeating a change.
 
-Runtime analysis uses no paid LLM API or external scraping endpoint. ECC guided task boundaries, coding conventions, interface design, and verification. AI-assisted implementation and review should be disclosed accurately in the final submission.
+Vitest and JSDOM cover analysis, reporting, state, and failures. Separate real Chromium checks cover keyboard interaction, controlled forms, source binding, extension runtime, and responsive layouts. Dated verification reports document the tested build and remaining limits.
 
-## Challenges
+## Privacy and limits
 
-A visible price is not automatically a charge due today. Future renewal prices, annual fees, usage rates, duplicate totals, and unchecked options need different treatment. We also had to preserve page state while applying changes and notify host-page logic through native events.
+Page analysis runs locally without an account, paid LLM API, or remote scraping service. ClearView does not upload page content, submit forms, or make payments. The visited website still has its own network behavior and privacy policy. Reports may contain visible page text and source information; review them before sharing.
 
-DOM heuristics have limits. A timer does not prove deception. A missing-image-alt finding does not provide enough evidence to invent an image description. A high score does not establish WCAG conformance. We keep those boundaries visible instead of claiming comprehensive verification.
+This is a developer preview, not a Chrome Web Store release or an accessibility certification. Protected browser pages and some embedded content are outside its supported inspection scope. Inferred labels, detected prices, and suggested changes can be wrong or incomplete. Changing a page checkbox does not cancel a real subscription. Full WCAG conformance, broad false-positive rates, and usability with intended participants remain unestablished.
 
-## What we learned
+## Challenges and learning
 
-Shared contracts make browser and sandbox behavior easier to compare. Regression tests protect numerical and rollback behavior. Real-browser checks remain necessary for controlled form state, keyboard interaction, and extension messaging.
+A visible price is not necessarily due today. We had to separate current commitments from later renewals, usage rates, duplicate totals, and unselected options. Browser integration also required preserving source identity, rejecting stale reports, and handling timeouts without replaying an operation.
+
+Large websites exposed a false positive: text inside an existing control can inherit a pointer cursor without being a separate inaccessible control. Conservative evidence checks and regression cases reduced that failure mode. We learned to explain uncertainty and keep review separate from action instead of treating every detector output as a command to repair the page.
 
 ## What's next
 
-Evaluate the rules with users and more page structures. Expand documented accessible-name handling and supported pricing formats. Improve reporting for unsupported visual backgrounds and embedded content. Measure false-positive rates before making broader accuracy claims.
+Test comprehension and keyboard/screen-reader workflows with intended participants. Measure false positives across more supported page structures. Expand pricing and accessible-name coverage with explicit limits. Validate the final installed extension across native browser environments. Use observed task success to guide improvements.
 
-## Built with
+## Built with and assistance
 
-TypeScript, React, Vite, Tailwind CSS, Lucide, npm workspaces, Vitest, JSDOM, Chrome Manifest V3, and ECC-assisted development.
+TypeScript, React, Vite, Tailwind CSS, Lucide, npm workspaces, Vitest, JSDOM, Chrome Manifest V3, and ECC-assisted development. Codex assisted implementation, research, tests, and review. Model critique is not expert endorsement or a participant study. Video preparation used Figma, Blender, and VoiceStudio Liam narration; R13's manifest records the exact media and technical evidence. Teaching-page content does not imply W3C endorsement. Review artwork and third-party provenance before publication.
 
-## Final submission fields
+## Submission fields
 
-| Field | State |
+| Field | Value |
 | --- | --- |
-| Live demo URL | https://clearview-brown.vercel.app |
-| Source repository URL | https://github.com/KnigguKniggu-droid/clearview |
-| Demo video URL | Not published; local 157.3-second film, captions, and review copy are delivered. See VIDEO_VERIFICATION.md. |
-| Extension release URL | https://clearview-brown.vercel.app/downloads/clearview-extension.zip (developer preview; manual unpacked installation) |
-| Team member names | Owner must provide |
-| Participant eligibility | Owner must confirm against current event rules |
-| Test and browser evidence | November 28 local verification:134 unit/integration tests,27 browser tests,lint,types,builds,and unpacked Chromium extension checks passed. See docs/VERIFICATION.md for exact scope and deployed evidence. |
-| AI and third-party attribution | Codex-assisted implementation and review with ECC and documented design skills. Intro/scenario artwork generated with Limora. Third-party notices are included. Video uses local Microsoft Zira narration. See FRONTEND_SKILLS.md, DESIGN_REFERENCES.md, and ARTWORK_PROVENANCE.md. |
+| Project name | ClearView |
+| Live demo | https://clearview-brown.vercel.app/ |
+| Code/setup | https://github.com/KnigguKniggu-droid/clearview |
+| Context/screenshots | https://clearview-brown.vercel.app/review/ |
+| Extension preview | https://clearview-brown.vercel.app/downloads/clearview-extension.zip |
+| Video | PENDING — no verified public upload; local R13 is 121.4 seconds at 1080p60 and shows an earlier interface |
+| Team members | Kartikeya Lathi — supplied by the owner |
+| Eligibility | PENDING — each participant must confirm against current event rules |
+| Verification | https://github.com/KnigguKniggu-droid/clearview/blob/main/docs/VERIFICATION.md |
+
+**Pre-copy gate:** confirm eligibility. Review the final video before any upload. Do not present this internal status table or pending labels as completed facts.

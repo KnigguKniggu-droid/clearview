@@ -25,4 +25,6 @@ Full logs remain local under `work/onboarding-*`. The implementation-time initia
 
 This is a manually installed prototype for desktop Chrome. It does not certify accessibility, verify bills, cancel subscriptions, or prove deception. Automated results do not establish user comprehension or full WCAG AAA conformance. Current installed native app Apply/Restore, actual browser zoom, and human screen-reader testing remain UNKNOWN. The installed extension must be reloaded to run this build.
 
-Publication verification will be recorded after deployment. The video revision is a separate work stream; no video upload or Devpost submission is implied by this app release.
+Runtime `aad848bcef575d4e42d9f0b555b3a4c69dcff5d6` is published on GitHub and Vercel. Deployment `dpl_8PdMojTQuAvKL5EVSBUawR46gc1D` is READY at https://clearview-brown.vercel.app/. All 34 deployed files match and five route/header checks pass. All 34 production browser tests pass in 57.1 seconds. GitHub Actions run `46350052799` completed successfully. Receipts: `docs/evidence/onboarding-deployment-2026-11-29.json` and `docs/evidence/onboarding-ci-2026-11-29.json`.
+
+The existing in-app browser tab was reloaded. Its visible Get extension button opened the new installation screen and focused its heading. Native extension actions were not tested by that observation. The video revision is a separate work stream; no video upload or Devpost submission is implied by this app release.

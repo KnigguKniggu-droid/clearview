@@ -38,6 +38,8 @@ The final decision message explained these choices in the same Google AI convers
 
 ## Next participant checks
 
+The same Google AI conversation received a further text-only onboarding audit after implementation. It found no concrete blocker in the described flow. It suggested using one scan label and separating update instructions. We retained both exact labels because normal side panels and source-bound inspectors intentionally use different text; the installation step already says “whichever is shown.” The update disclosure already starts “Already installed?” and directs current-build users to step 5. No untested behavioral change was made from this model advice. This review did not inspect the new layout or establish usability/conformance.
+
 - Ask a participant to explain what selecting a review checkbox does before pressing Apply.
 - Ask whether unchecking the sample membership cancels a real subscription.
 - Observe how a participant verifies a label or keyboard repair that does not change visible text.
