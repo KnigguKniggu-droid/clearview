@@ -128,7 +128,7 @@ details { margin-top: 16px; }
 .count { margin-left: auto; font-variant-numeric: tabular-nums; font-size: 16px; font-weight: 600; color: var(--secondary); }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .filters button { border: 1.5px solid var(--control-border); background: var(--card); color: var(--ink); padding: 10px 12px; border-radius: 8px; }
-.filters button[aria-pressed=true] { background: var(--primary); color: white; border-color: var(--primary); }
+.filters button[aria-pressed=true] { background: var(--primary); color: white; border-color: var(--primary); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 2px; }
 .finding-count { color: var(--secondary); font-size: 14px; font-variant-numeric: tabular-nums; }
 .finding-guidance { color: var(--secondary); margin-top: 10px; }
 .finding-group { border: 1.5px solid var(--border); border-radius: 10px; background: var(--card); margin-top: 20px; }

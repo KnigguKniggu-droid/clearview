@@ -15,12 +15,12 @@ export function checkboxContext(element: HTMLInputElement): string {
   return grandparent && grandparent.querySelectorAll('input[type="checkbox"]').length===1 ? visibleText(grandparent) : visibleText(parent ?? element);
 }
 export function canClearCheckbox(element: HTMLInputElement): boolean {
-  return element.checked && !element.required && !element.disabled && element.getAttribute('aria-disabled') !== 'true'
+  return element.checked && !element.required && !element.matches(':disabled') && element.getAttribute('aria-disabled') !== 'true'
     && !/\b(?:agree|consent|terms|privacy|mandatory|required)\b/i.test(checkboxContext(element));
 }
-export function auditDarkPatterns(root: AuditRoot): AuditFinding[] {
+export function auditDarkPatterns(root: AuditRoot, targets = elements(root)): AuditFinding[] {
   const findings: AuditFinding[]=[];
-  for (const element of elements(root).filter(isVisible)) {
+  for (const element of targets.filter(isVisible)) {
     const text=ownText(element);
     if (element.tagName==='INPUT' && (element as HTMLInputElement).type==='checkbox' && (element as HTMLInputElement).checked && addOn.test(checkboxContext(element as HTMLInputElement))) {
       const repairable = canClearCheckbox(element as HTMLInputElement);

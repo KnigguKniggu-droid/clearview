@@ -66,8 +66,8 @@ export function isLowVisibility(element: Element): boolean {
   const ratio=getContrastRatio(element);
   return parseFloat(styleOf(element).fontSize || '16') < 11 || effectiveOpacity(element) < .75 || ratio !== null && ratio < 4.5;
 }
-export function auditContrast(root: AuditRoot): AuditFinding[] {
-  return elements(root).flatMap(element => {
+export function auditContrast(root: AuditRoot, targets = elements(root)): AuditFinding[] {
+  return targets.flatMap(element => {
     if (!isVisible(element) || !ownText(element)) return [];
     const style=styleOf(element),size=parseFloat(style.fontSize || '16'),weight=style.fontWeight;
     const threshold=size>=24 || size>=18.66 && (Number(weight)>=700 || weight==='bold') ? 3 : 4.5;

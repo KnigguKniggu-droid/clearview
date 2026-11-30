@@ -218,7 +218,15 @@ try {
   if (!selectedExtra?.includes('$29.99/month in extras selected on the website')) throw new Error('Selected extra lacks exact DOM-linked amount.');
   receipt.checks.push({ name: 'Current monthly extra is linked to its real option source', text: selectedExtra, passed: true });
   await panel.send('Emulation.setDeviceMetricsOverride', { width: 380, height: 900, deviceScaleFactor: 1, mobile: false });
-  await panel.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  await panel.send('Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value: 'active' }] });
+  const forcedFilters = await panel.evaluate(`Array.from(document.querySelectorAll('.filters button')).map(button=>{const s=getComputedStyle(button);return {selected:button.getAttribute('aria-pressed')==='true',appearance:{decoration:s.textDecorationLine,weight:s.fontWeight,borderStyle:s.borderStyle,borderWidth:s.borderWidth,background:s.backgroundColor,color:s.color,marker:getComputedStyle(button,'::before').content}}})`);
+  const forcedSelected = forcedFilters.find(button => button.selected);
+  const forcedDifferent = forcedSelected && forcedFilters.filter(button => !button.selected).every(button => JSON.stringify(button.appearance) !== JSON.stringify(forcedSelected.appearance));
+  receipt.checks.push({ name: 'Selected issue filter remains visually distinct in forced colors', filters: forcedFilters, passed: !!forcedDifferent });
+  if (!forcedDifferent) throw new Error('Forced colors hides the selected extension issue filter.');
+  await panel.evaluate(`document.querySelector('.filters').scrollIntoView({block:'center'})`);
+  await panel.screenshot(resolve(evidence, 'extension-forced-colors.png'));
+  await panel.send('Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value: 'none' }, { name: 'prefers-reduced-motion', value: 'reduce' }] });
   await panel.screenshot(resolve(evidence, 'extension-panel-reduced-motion.png'));
   const reduced = await panel.evaluate("({reduced:matchMedia('(prefers-reduced-motion:reduce)').matches,animation:getComputedStyle(document.querySelector('.totals strong')).animationName})");
   receipt.checks.push({ name: 'Reduced motion disables amount settlement', ...reduced });

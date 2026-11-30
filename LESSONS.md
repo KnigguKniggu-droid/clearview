@@ -84,3 +84,13 @@
 - Use explicit UTF-8 when editing authored text through Windows tools. The R14 motion proof exposed a stray U+00C2 before a separator after a default-decoding edit. Unicode escapes fixed the labels. Inspect rendered glyphs as well as source strings before the full encode.
 - Bind a review to the exact encoded master and its receipt. A storyboard approval does not verify final captions, audio packets, source framing, or playback.
 - Label earlier prototype footage when current-release footage appears in the same film. A current opening does not make an old repair count a current measurement.
+
+## Continuous audit — November 30
+
+- Forced colors can erase the difference between selected and unselected filters. A persistent underline remains visible when keyboard focus moves elsewhere. Verify selection and focus separately.
+- A desktop minimum header height can remain compact at normal text size while allowing enlarged text to wrap. A fixed height and nowrap groups caused measured overflow. Header-only doubled-text checks do not establish whole-interface zoom accessibility.
+- Native `:disabled` covers inherited fieldset state and the first-legend exception. Checking only a checkbox's `disabled` property missed that boundary.
+- A same-node checkbox can acquire different financial terms. Restore needs private semantic evidence as well as an unchanged checked bit. Do not treat caller-editable snapshots as mutation authority.
+- An attribute write can synchronously invoke host callbacks. Advance only the expected owned field in evidence; recapturing the whole DOM after the write can accept unrelated host changes. Recheck contextual keyboard eligibility between sequential writes.
+- Per-action full-root rescans caused large delays in the local 100/200-field fixtures. Reusing detector predicates with targeted candidates reduced those measured delays. JSDOM timings are not browser latency guarantees.
+- Google AI accepted the narration attachment but explicitly reviewed only a transcript. Incorrect timestamps and word counts were found by comparison with local timing evidence. Transcript punctuation cannot establish audible pauses, pronunciation, or naturalness.

@@ -28,10 +28,19 @@ function hasControlAncestor(element: HTMLElement, root: AuditRoot): boolean {
   return false;
 }
 
-export function auditAria(root: AuditRoot): AuditFinding[] {
+export function canRepairKeyboardControl(root: AuditRoot, element: HTMLElement, ownedButtonRole = false): boolean {
+  const nonsemantic = ['DIV', 'SPAN', 'A'].includes(element.tagName) && !(element.tagName === 'A' && element.hasAttribute('href'));
+  const role = roleOf(element);
+  return nonsemantic && isVisible(element) && !element.closest('[aria-hidden="true"], [inert]')
+    && hasDirectClickEvidence(element) && !hasControlAncestor(element, root)
+    && (!role || ownedButtonRole && role === 'button')
+    && !elements(element).some(control => control !== element && isVisible(control) && isControlOwner(control));
+}
+
+export function auditAria(root: AuditRoot, targets?: HTMLElement[]): AuditFinding[] {
   const findings: AuditFinding[]=[];
-  const visibleElements = elements(root).filter(isVisible);
-  const controlOwners = visibleElements.filter(isControlOwner);
+  const visibleElements = (targets ?? elements(root)).filter(isVisible);
+  const controlOwners = (targets ? targets.flatMap(element => elements(element).filter(isVisible)) : visibleElements).filter(isControlOwner);
   for (const element of visibleElements) {
     if (element.closest('[aria-hidden="true"], [inert]')) continue;
     const tag=element.tagName;

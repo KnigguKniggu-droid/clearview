@@ -1,19 +1,60 @@
-import { documentOf, elementId, findElement, isFindingCurrent, isReportForRoot, normalize, reviewedFindingIds, styleOf, visibleText } from './dom';
-import { canClearCheckbox } from './darkPatterns';
+import { accessibleName, checkboxRow, checkboxRowText, documentOf, elementId, findElement, isFindingCurrent, isReportForRoot, isVisible, labelText, normalize, reviewedFindingIds, styleOf, targetSignature, visibleText } from './dom';
+import { auditDarkPatterns, canClearCheckbox } from './darkPatterns';
+import { auditAria, canRepairKeyboardControl } from './ariaAudit';
+import { auditContrast } from './contrast';
 import type { AuditFinding, AuditReport, AuditRoot, ElementRepairRecord, RepairOptions, RepairSnapshot } from './types';
 
 interface AttributePatch { before: string | null; after: string | null }
+type OwnedProperty = 'checked' | 'style' | 'aria-label' | 'role' | 'tabindex';
+function signatureAfterWrite(signature: string, property: OwnedProperty, value: string | null | boolean): string {
+  const evidence = JSON.parse(signature) as { attributes: Record<string, string | null>; checked?: boolean; accessibleName: string };
+  if (property === 'checked') {
+    if ('checked' in evidence) evidence.checked = value as boolean;
+  } else {
+    if (property in evidence.attributes) evidence.attributes[property] = value as string | null;
+    if (property === 'aria-label') evidence.accessibleName = normalize(value as string | null);
+  }
+  return JSON.stringify(evidence);
+}
+interface CheckboxEvidence { signature: string; ancestors: Element[]; controls: Element[]; form: HTMLFormElement | null }
 interface RuntimeRecord {
   element: HTMLElement;
   record: ElementRepairRecord;
   patches: Map<string, AttributePatch>;
-  checked?: { before: boolean; after: boolean };
+  checked?: { before: boolean; after: boolean; evidence: CheckboxEvidence };
   keyListener?: EventListener;
   badge?: HTMLElement;
 }
 const active = new WeakMap<AuditRoot, RepairSnapshot>();
 const runtime = new WeakMap<RepairSnapshot, { root: AuditRoot; records: RuntimeRecord[] }>();
 const inScope = (root: AuditRoot, element: HTMLElement): boolean => element.isConnected && (root === element || root.contains(element));
+function checkboxEvidence(element: HTMLInputElement): CheckboxEvidence {
+  const ancestors: Element[] = [];
+  for (let parent = element.parentElement; parent; parent = parent.parentElement) ancestors.push(parent);
+  const row = checkboxRow(element);
+  const controls = Array.from(row.querySelectorAll('input, select, textarea, button'));
+  return {
+    form: element.form, ancestors, controls,
+    signature: JSON.stringify({
+      type: element.type, required: element.required, disabled: element.matches(':disabled'),
+      attributes: Object.fromEntries(['id', 'type', 'name', 'value', 'form', 'required', 'disabled', 'aria-disabled', 'aria-label', 'aria-labelledby', 'role'].map(name => [name, element.getAttribute(name)])),
+      label: labelText(element), accessibleName: accessibleName(element),
+      form: element.form ? ['id', 'action', 'method'].map(name => element.form!.getAttribute(name)) : null,
+      // Include a price beside a wrapping label, but do not borrow another choice's row.
+      row: checkboxRowText(element),
+    }),
+  };
+}
+function sameCheckboxEvidence(element: HTMLElement, evidence: CheckboxEvidence): boolean {
+  if (element.tagName !== 'INPUT' || (element as HTMLInputElement).type !== 'checkbox') return false;
+  const current = checkboxEvidence(element as HTMLInputElement);
+  return current.signature === evidence.signature && current.form === evidence.form
+    && current.ancestors.length === evidence.ancestors.length && current.ancestors.every((ancestor, index) => ancestor === evidence.ancestors[index])
+    && current.controls.length === evidence.controls.length && current.controls.every((control, index) => control === evidence.controls[index]);
+}
+function ownsChecked(entry: RuntimeRecord): boolean {
+  return Boolean(entry.checked && (entry.element as HTMLInputElement).checked === entry.checked.after && sameCheckboxEvidence(entry.element, entry.checked.evidence));
+}
 function currentAttribute(element: HTMLElement, name: string): string | null {
   const highlight = highlights.get(element);
   if (name !== 'style') return element.getAttribute(name);
@@ -26,7 +67,7 @@ function currentAttribute(element: HTMLElement, name: string): string | null {
 }
 function hasOwnedPatch(root: AuditRoot, entry: RuntimeRecord): boolean {
   return inScope(root, entry.element) && (
-    Boolean(entry.checked && (entry.element as HTMLInputElement).checked === entry.checked.after)
+    ownsChecked(entry)
     || [...entry.patches].some(([name, patch]) => currentAttribute(entry.element, name) === patch.after)
   );
 }
@@ -44,7 +85,7 @@ export function getRepairStatus(root: AuditRoot): Pick<AuditReport, 'safeModeAct
   const owned = changed.filter(entry => hasOwnedPatch(root, entry));
   repairSummary.nodes = owned.length;
   const lostMutation = changed.some(entry => !inScope(root, entry.element)
-    || entry.checked && (entry.element as HTMLInputElement).checked !== entry.checked.after
+    || entry.checked && !ownsChecked(entry)
     || [...entry.patches].some(([name, patch]) => currentAttribute(entry.element, name) !== patch.after));
   // An obsolete badge must not continue to claim success after a host update.
   for (const entry of changed) if (!hasOwnedPatch(root, entry)) entry.badge?.remove();
@@ -54,10 +95,13 @@ export function getRepairStatus(root: AuditRoot): Pick<AuditReport, 'safeModeAct
 }
 export const isSafeModeActive = (root: AuditRoot): boolean => getRepairStatus(root).safeModeActive;
 
-function setChecked(element: HTMLInputElement, checked: boolean): void {
+function writeChecked(element: HTMLInputElement, checked: boolean): void {
   const window = element.ownerDocument.defaultView!;
   const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'checked')?.set;
   if (setter) setter.call(element, checked); else element.checked = checked;
+}
+function notifyChecked(element: HTMLInputElement): void {
+  const window = element.ownerDocument.defaultView!;
   element.dispatchEvent(new window.Event('input', { bubbles: true }));
   element.dispatchEvent(new window.Event('change', { bubbles: true }));
 }
@@ -81,8 +125,20 @@ export function applySafeMode(root: AuditRoot, report: AuditReport, options: Rep
   if (previous) { dispose(runtime.get(previous)?.records ?? []); runtime.delete(previous); }
   const snapshot: RepairSnapshot = { appliedAt: Date.now(), records: [], outcomes: [], revertOutcomes: [] };
   const records: RuntimeRecord[] = [];
+  const expected = new Map<HTMLElement, string>();
   active.set(root, snapshot);
   runtime.set(snapshot, { root, records });
+  const ownedWrite = (element: HTMLElement, property: OwnedProperty, value: string | null | boolean, change: () => void): boolean => {
+    const signature = expected.get(element);
+    const choice = records.find(entry => entry.element === element && entry.checked && sameCheckboxEvidence(element, entry.checked.evidence));
+    const wasCurrent = signature !== undefined && targetSignature(element) === signature;
+    change();
+    // Predict only the intended field delta. Attribute callbacks and checkbox
+    // events may change other evidence, which must never acquire authorization.
+    if (wasCurrent) expected.set(element, signatureAfterWrite(signature, property, value));
+    if (choice?.checked) choice.checked.evidence.signature = signatureAfterWrite(choice.checked.evidence.signature, property, value);
+    return inScope(root, element) && (!wasCurrent || expected.get(element) === targetSignature(element));
+  };
   const capture = (element: HTMLElement): RuntimeRecord => {
     const existing = records.find(entry => entry.element === element);
     if (existing) return existing;
@@ -94,12 +150,19 @@ export function applySafeMode(root: AuditRoot, report: AuditReport, options: Rep
     records.push(entry); snapshot.records.push(record);
     return entry;
   };
-  const patch = (entry: RuntimeRecord, name: string, change: () => void): void => {
+  const patch = (entry: RuntimeRecord, name: Exclude<OwnedProperty, 'checked'>, change: (target: HTMLElement) => void): boolean => {
     const previousPatch = entry.patches.get(name);
     const before = previousPatch ? previousPatch.before : entry.element.getAttribute(name);
-    change();
-    const after = currentAttribute(entry.element, name);
+    const scratch = entry.element.ownerDocument.createElement('div');
+    const current = entry.element.getAttribute(name);
+    if (current !== null) scratch.setAttribute(name, current);
+    change(scratch);
+    const after = currentAttribute(scratch, name);
+    const currentEvidence = ownedWrite(entry.element, name, after, () => {
+      if (after === null) entry.element.removeAttribute(name); else entry.element.setAttribute(name, after);
+    });
     if (before !== after) entry.patches.set(name, { before, after });
+    return currentEvidence && currentAttribute(entry.element, name) === after;
   };
   const selected = options.findingIds === undefined ? undefined : new Set(options.findingIds);
   const grouped = new Map<string, AuditFinding[]>();
@@ -108,6 +171,7 @@ export function applySafeMode(root: AuditRoot, report: AuditReport, options: Rep
     const group = grouped.get(finding.clearviewId) ?? [];
     group.push(finding); grouped.set(finding.clearviewId, group);
   }
+  const planned: { id: string; element: HTMLElement; findings: AuditFinding[] }[] = [];
   for (const [id, findings] of grouped) {
     const element = findElement(root, id);
     if (element) clearHighlight(element);
@@ -118,11 +182,29 @@ export function applySafeMode(root: AuditRoot, report: AuditReport, options: Rep
       return !reason;
     });
     if (!element || !eligible.length) continue;
+    expected.set(element, targetSignature(element));
+    planned.push({ id, element, findings: eligible });
+  }
+  for (const { id, element, findings } of planned) {
     const entry = capture(element);
     let applied = false;
-    for (const finding of eligible) {
+    for (const finding of findings) {
       const rule = finding.ruleId;
       let failure: string | undefined;
+      if (!inScope(root, element) || !isVisible(element) || expected.get(element) !== targetSignature(element)) {
+        snapshot.outcomes.push({ findingId: finding.id, clearviewId: id, status: 'skipped', reason: 'Page evidence changed. Rescan before choosing this repair.' });
+        continue;
+      }
+      const current = (rule.startsWith('DP-') ? auditDarkPatterns(root, [element]) : rule === 'WCAG-1.4.3' ? auditContrast(root, [element]) : auditAria(root, [element]))
+        .find(item => item.id === finding.id && item.isAutoRepairable);
+      if (!current) {
+        const satisfiedByOwnedRepair = rule === 'WCAG-2.4.3' && entry.patches.has('tabindex') && element.tabIndex === 0
+          || (rule === 'DP-002' || rule === 'WCAG-1.4.3') && records.some(record => record.patches.has('style') && (record.element === element || record.element.contains(element)));
+        snapshot.outcomes.push({ findingId: finding.id, clearviewId: id, status: satisfiedByOwnedRepair ? 'applied' : 'skipped',
+          ...(!satisfiedByOwnedRepair ? { reason: 'This finding no longer meets the repair conditions. Rescan before choosing this repair.' } : {}) });
+        if (satisfiedByOwnedRepair) applied = true;
+        continue;
+      }
       if (rule === 'DP-001') {
         const checkbox = element as HTMLInputElement;
         if (element.tagName !== 'INPUT' || checkbox.type !== 'checkbox' || !canClearCheckbox(checkbox)) {
@@ -130,26 +212,34 @@ export function applySafeMode(root: AuditRoot, report: AuditReport, options: Rep
           continue;
         }
         const before = checkbox.checked;
-        setChecked(checkbox, false);
+        ownedWrite(checkbox, 'checked', false, () => writeChecked(checkbox, false));
+        const evidence = checkboxEvidence(checkbox);
+        notifyChecked(checkbox);
         if (checkbox.checked) failure = 'The page did not accept the checkbox change. Review the original page.';
-        else { entry.checked = { before, after: false }; entry.record.originalChecked = before; }
+        else { entry.checked = { before, after: false, evidence }; entry.record.originalChecked = before; }
       } else if (rule === 'DP-002' || rule === 'WCAG-1.4.3') {
         const readableFontSize = `${Math.max(16, Number.parseFloat(styleOf(element).fontSize) || 16)}px`;
-        patch(entry, 'style', () => {
-          for (const [property, value] of Object.entries({ 'background-color': '#FEF08A', color: '#111827', 'font-size': readableFontSize, opacity: '1', padding: '2px 6px', 'border-radius': '4px', 'font-weight': '600' })) element.style.setProperty(property, value, 'important');
-        });
-        for (let ancestor = element.parentElement; ancestor && (root.nodeType === 9 || root.contains(ancestor)); ancestor = ancestor.parentElement) {
+        if (!patch(entry, 'style', target => {
+          for (const [property, value] of Object.entries({ 'background-color': '#FEF08A', color: '#111827', 'font-size': readableFontSize, opacity: '1', padding: '2px 6px', 'border-radius': '4px', 'font-weight': '600' })) target.style.setProperty(property, value, 'important');
+        })) failure = 'Page evidence changed during the repair. Review the original page.';
+        for (let ancestor = element.parentElement; !failure && ancestor && (root.nodeType === 9 || root.contains(ancestor)); ancestor = ancestor.parentElement) {
           if (Number(styleOf(ancestor).opacity || 1) < 1) {
             const parentEntry = capture(ancestor);
-            patch(parentEntry, 'style', () => ancestor!.style.setProperty('opacity', '1', 'important'));
+            if (!patch(parentEntry, 'style', target => target.style.setProperty('opacity', '1', 'important'))) failure = 'Page evidence changed during the repair. Review the original page.';
           }
           if (ancestor === root) break;
         }
       } else if (rule === 'WCAG-3.3.2') {
-        patch(entry, 'aria-label', () => element.setAttribute('aria-label', inferredName(element)));
+        const name = inferredName(element);
+        if (!patch(entry, 'aria-label', target => target.setAttribute('aria-label', name))) failure = 'Page evidence changed during the repair. Review the original page.';
       } else if (rule === 'WCAG-2.1.1') {
-        patch(entry, 'role', () => element.setAttribute('role', 'button'));
-        patch(entry, 'tabindex', () => element.setAttribute('tabindex', '0'));
+        if (!patch(entry, 'role', target => target.setAttribute('role', 'button'))
+          || !canRepairKeyboardControl(root, element, true)
+          || !patch(entry, 'tabindex', target => target.setAttribute('tabindex', '0'))
+          || !canRepairKeyboardControl(root, element, true)) {
+          snapshot.outcomes.push({ findingId: finding.id, clearviewId: id, status: 'conflict', reason: 'Page evidence changed during the repair. Review the original page.' });
+          continue;
+        }
         entry.keyListener = (event: Event) => {
           const key = event as KeyboardEvent;
           if (event.target === element && !key.repeat && !element.hasAttribute('disabled') && element.getAttribute('aria-disabled') !== 'true' && (key.key === 'Enter' || key.key === ' ')) {
@@ -158,7 +248,7 @@ export function applySafeMode(root: AuditRoot, report: AuditReport, options: Rep
         };
         element.addEventListener('keydown', entry.keyListener); entry.record.addedKeyListener = true;
       } else if (rule === 'WCAG-2.4.3') {
-        patch(entry, 'tabindex', () => element.setAttribute('tabindex', '0'));
+        if (!patch(entry, 'tabindex', target => target.setAttribute('tabindex', '0'))) failure = 'Page evidence changed during the repair. Review the original page.';
       } else failure = 'No supported repair is available for this rule.';
       snapshot.outcomes.push({ findingId: finding.id, clearviewId: id, status: failure ? 'conflict' : 'applied', ...(failure ? { reason: failure } : {}) });
       if (!failure) applied = true;
@@ -185,6 +275,20 @@ export function revertSafeMode(root: AuditRoot, snapshot: RepairSnapshot): void 
     clearHighlight(element);
     entry.badge?.remove();
     if (entry.keyListener) element.removeEventListener('keydown', entry.keyListener);
+    // Check the post-apply meaning before reverting our own label/role patches.
+    // Restoring an unchecked bit alone must never opt into a repurposed choice.
+    if (entry.checked) {
+      const checkbox = element as HTMLInputElement;
+      let status: 'restored' | 'conflict' | 'detached' = 'restored';
+      if (!inScope(root, element)) status = 'detached';
+      else if (!ownsChecked(entry) || !isVisible(element) || checkbox.required || checkbox.matches(':disabled') || checkbox.getAttribute('aria-disabled') === 'true') status = 'conflict';
+      else {
+        writeChecked(checkbox, entry.checked.before);
+        notifyChecked(checkbox);
+        if (checkbox.checked !== entry.checked.before) status = 'conflict';
+      }
+      snapshot.revertOutcomes.push({ clearviewId: record.clearviewElementId, property: 'checked', status });
+    }
     for (const [property, patch] of entry.patches) {
       let status: 'restored' | 'conflict' | 'detached' = 'restored';
       if (!inScope(root, element)) status = 'detached';
@@ -196,14 +300,6 @@ export function revertSafeMode(root: AuditRoot, snapshot: RepairSnapshot): void 
         element.removeAttribute(property);
       }
       snapshot.revertOutcomes.push({ clearviewId: record.clearviewElementId, property, status });
-    }
-    if (entry.checked) {
-      const checkbox = element as HTMLInputElement;
-      let status: 'restored' | 'conflict' | 'detached' = 'restored';
-      if (!inScope(root, element)) status = 'detached';
-      else if (checkbox.checked !== entry.checked.after) status = 'conflict';
-      else { setChecked(checkbox, entry.checked.before); if (checkbox.checked !== entry.checked.before) status = 'conflict'; }
-      snapshot.revertOutcomes.push({ clearviewId: record.clearviewElementId, property: 'checked', status });
     }
   }
   active.delete(root); runtime.delete(snapshot);

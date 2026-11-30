@@ -1,0 +1,84 @@
+{
+  "checkedAt": "2026-11-30T23:27:36.525019+00:00",
+  "status": "PASS",
+  "sourceParent": "5540c0445c5481b7b381155543d7958b1caa2e77",
+  "unitIntegration": {
+    "analyzer": 127,
+    "reporting": 52,
+    "extension": 104,
+    "total": 283
+  },
+  "lint": "PASS",
+  "typecheck": "PASS",
+  "build": "PASS",
+  "webBrowser": {
+    "passed": 38,
+    "base": "http://127.0.0.1:4181"
+  },
+  "extensionRuntime": {
+    "passed": 39,
+    "receipt": "docs/evidence/extension-browser-receipt.json"
+  },
+  "fallback": {
+    "passed": 39
+  },
+  "independentReview": {
+    "adversarialChecks": 12,
+    "trackedSafetyRerun": 43,
+    "sourceHashes": [
+      {
+        "path": "packages/analyzer/src/autoRepair.ts",
+        "sha256": "52D44F6A120A639150D5B18735705D8D206A3E14B54004748028D409E0E55C6F"
+      },
+      {
+        "path": "packages/analyzer/src/dom.ts",
+        "sha256": "CD839D0F8C7D052D3BEAB82DFA56263CF05BCD2B0ED73712BC043E02500E80C0"
+      },
+      {
+        "path": "packages/analyzer/src/darkPatterns.ts",
+        "sha256": "8BB3A37F28307F8BAB83B45891A36945EA8FF7100117F3A64400ECD2C299AE22"
+      },
+      {
+        "path": "packages/analyzer/src/ariaAudit.ts",
+        "sha256": "457D3EC4A422DFE2FA7DF748EE0F1497621E563A1D9AC43E9A3DAFC30D54F5A0"
+      },
+      {
+        "path": "packages/analyzer/src/contrast.ts",
+        "sha256": "7338F4223F2E35592B1F811317938CF5451C396B15F0C4748FC8FDD3FAF88F41"
+      },
+      {
+        "path": "packages/analyzer/tests/repairSafety.test.ts",
+        "sha256": "583179BC0B00CD94D74DC9792EE2787168911AD0CE8CF3CD20758D27E1F38C4E"
+      }
+    ],
+    "method": "Source inspection and JSDOM"
+  },
+  "analyzerCoverage": {
+    "lines": 98.41,
+    "branches": 93.4
+  },
+  "download": {
+    "sha256": "1e48de4bd24c74c09b68cf642c1742e53db54974109a4e1f90fb8adda0fb1caf",
+    "bytes": 450759,
+    "entriesMatched": 25,
+    "distCopyMatches": true
+  },
+  "assets": {
+    "web-sandbox": [
+      "index-6tS_S7Cb.js",
+      "index-BhxHY6tQ.css"
+    ],
+    "extension": [
+      "index-6kCL05Z5.css",
+      "index-CMS2J7lY.js"
+    ]
+  },
+  "limits": [
+    "Owner-installed native Chrome final Apply/Restore UNKNOWN",
+    "Human screen-reader use UNKNOWN",
+    "Actual browser zoom UNKNOWN",
+    "Participant comprehension UNKNOWN",
+    "Continuous audio listening UNKNOWN",
+    "No full WCAG conformance claim"
+  ]
+}

@@ -4,20 +4,36 @@ const ids = new WeakMap<Element, string>();
 const counters = new WeakMap<Document, number>();
 const reportRoots = new WeakMap<AuditReport, AuditRoot>();
 const reviewedTargets = new WeakMap<AuditReport, Map<string, { element: HTMLElement; signature: string }>>();
-function targetSignature(element: HTMLElement): string {
+export function targetSignature(element: HTMLElement): string {
   const checkbox = element.tagName === 'INPUT' && (element as HTMLInputElement).type === 'checkbox';
   return JSON.stringify({
     tag: element.tagName,
-    attributes: ['type', 'required', 'disabled', 'aria-disabled', 'aria-label', 'role', 'tabindex', 'style', 'placeholder', 'name'].map(name => {
+    attributes: Object.fromEntries(['id', 'type', 'required', 'disabled', 'aria-disabled', 'aria-label', 'aria-labelledby', 'role', 'tabindex', 'style', 'placeholder', 'name', 'value', 'form'].map(name => {
       const value = element.getAttribute(name);
       // CSSOM/caret tooling may leave style="" where no inline style existed.
       // Only that empty representation is equivalent; real style changes stay stale.
-      return name === 'style' && value === null ? '' : value;
-    }),
+      return [name, name === 'style' && value === null ? '' : value];
+    })),
     checked: checkbox ? (element as HTMLInputElement).checked : undefined,
+    disabled: checkbox ? element.matches(':disabled') : undefined,
     visible: isVisible(element),
-    text: checkbox ? labelText(element) || visibleText(element.parentElement?.parentElement ?? element.parentElement ?? element) : visibleText(element),
+    accessibleName: accessibleName(element),
+    choiceRow: checkbox ? checkboxRowText(element as HTMLInputElement) : undefined,
+    text: checkbox ? labelText(element) || checkboxRowText(element as HTMLInputElement) : visibleText(element),
   });
+}
+export function checkboxRow(element: HTMLInputElement): Element {
+  const explicit = element.closest('[data-charge], [data-price-row], tr, li');
+  if (explicit?.querySelectorAll('input[type="checkbox"]').length === 1) return explicit;
+  const parent = element.parentElement;
+  const context = parent?.parentElement;
+  return context?.querySelectorAll('input[type="checkbox"]').length === 1 ? context : parent ?? element;
+}
+export function checkboxRowText(element: HTMLInputElement): string {
+  // Keep both upfront and recurring option prices. Identified aggregate rows
+  // legitimately update after selection events and are not the option's price.
+  return visibleText(checkboxRow(element), candidate => candidate.hasAttribute('data-receipt-total')
+    || !candidate.querySelector('input[type="checkbox"]') && /^(?:subtotal|grand total|total due|total today|estimated total|order total|monthly total|total monthly|total\s*:)/i.test(visibleText(candidate)));
 }
 export function registerReport(root: AuditRoot, report: AuditReport): AuditReport {
   reportRoots.set(report, root);
@@ -70,9 +86,10 @@ export function ownText(element: Element): string {
   if(element.closest('input, textarea, [contenteditable="true"], [contenteditable=""]'))return '';
   return normalize(Array.from(element.childNodes).filter(node => node.nodeType === 3).map(node => node.textContent).join(' '));
 }
-export function visibleText(element: Element): string {
+export function visibleText(element: Element, exclude?: (candidate: Element) => boolean): string {
+  if (exclude?.(element)) return '';
   if(element.closest('input, textarea, [contenteditable="true"], [contenteditable=""]'))return '';
-  return normalize(Array.from(element.childNodes).map(node => node.nodeType === 3 ? node.textContent : node.nodeType === 1 && isVisible(node as Element) ? visibleText(node as Element) : '').join(' '));
+  return normalize(Array.from(element.childNodes).map(node => node.nodeType === 3 ? node.textContent : node.nodeType === 1 && isVisible(node as Element) ? visibleText(node as Element, exclude) : '').join(' '));
 }
 export function labelText(element: Element): string {
   const id = element.id;
