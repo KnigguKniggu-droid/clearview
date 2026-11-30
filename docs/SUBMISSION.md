@@ -14,16 +14,16 @@ The rules page says winners will be announced on November 21, 2026. That date pr
 
 ## Current release gates — November 29, 2026
 
-Publication of the accumulated changes is authorized. The final app source has passed its local release checks and is frozen for publication. GitHub publication, Vercel deployment, and deployed verification remain pending.
+Runtime `11daa20c6759df3123d40883e49e47297517528d` is published on GitHub main and the production Vercel site. Local release checks, deployed-file verification, all 29 production browser tests, and GitHub CI pass.
 
 | Gate | Latest verified baseline | Release candidate state |
 | --- | --- | --- |
 | Integrated checks | 226 tests: 84 analyzer, 52 reporting, 90 extension; lint, types, and builds pass | PASS for final app source |
-| Sandbox | Final 29 browser tests passed in 37.5 seconds; 56 UI checks passed across six widths | Local PASS; deployed checks pending |
+| Sandbox | Final 29 local browser tests passed in 37.5 seconds; 56 UI checks passed across six widths | PASS; production browser suite also passed 29/29 in 45.1 seconds |
 | Extension | 33 real side-panel checks and 39 fallback/popup checks passed in isolated Chromium; final side-panel receipt at `2026-11-30T02:03:19.398Z` | PASS for updated extension; native Apply/Restore remains unverified |
-| Extension ZIP | All 25 archive files match the updated extension build; SHA-256 recorded in VERIFICATION.md | PASS for package contents; final public download verification pending |
-| Public source | Existing repository: https://github.com/KnigguKniggu-droid/clearview | Current release commit and push pending |
-| Public demo | Existing site: https://clearview-brown.vercel.app | Current deployment, exact file comparison, and smoke checks pending |
+| Extension ZIP | All 25 archive files match the updated extension build; public ZIP matches through the deployed-file check | PASS; SHA-256 recorded in VERIFICATION.md |
+| Public source | https://github.com/KnigguKniggu-droid/clearview; runtime `11daa20c6759df3123d40883e49e47297517528d` | Push PASS; GitHub Actions run `46338617805` completed SUCCESS |
+| Public demo | https://clearview-brown.vercel.app; deployment `dpl_7PoqcKvtUVGF4AfnyQ2fp8pDZ36t` | READY; all 34 files match, five route/security-header checks pass, and 29 production browser tests pass |
 | Video | Historical films have separate dated verification | Current film review and upload are separate from this release |
 | Submission | Eligibility and final submission require separate review | Not submitted |
 
