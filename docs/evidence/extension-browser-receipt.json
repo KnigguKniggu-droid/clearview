@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-30T02:03:19.398Z",
+  "checkedAt": "2026-11-30T02:11:25.190Z",
   "status": "PASS",
   "browser": "Chrome/159.0.8154.6",
   "method": "Real unpacked Chromium extension; CDP Extensions.triggerAction invokes the toolbar action. No host permission changes.",
@@ -175,7 +175,7 @@
       "name": "Score count-up settles to actual report values",
       "during": [
         89,
-        75
+        77
       ],
       "settled": [
         {
@@ -357,24 +357,24 @@
     }
   ],
   "screenshots": [
-    "docs/evidence/extension-runtime-2026-11-30T02-03-09.266Z/extension-panel-initial-320.png",
-    "docs/evidence/extension-runtime-2026-11-30T02-03-09.266Z/extension-panel-initial-420.png",
-    "docs/evidence/extension-runtime-2026-11-30T02-03-09.266Z/extension-panel-initial-620.png",
-    "docs/evidence/extension-runtime-2026-11-30T02-03-09.266Z/extension-panel-320.png",
-    "docs/evidence/extension-runtime-2026-11-30T02-03-09.266Z/extension-panel-preview-320.png",
-    "docs/evidence/extension-runtime-2026-11-30T02-03-09.266Z/extension-panel-420.png",
-    "docs/evidence/extension-runtime-2026-11-30T02-03-09.266Z/extension-panel-preview-420.png",
-    "docs/evidence/extension-runtime-2026-11-30T02-03-09.266Z/extension-panel-620.png",
-    "docs/evidence/extension-runtime-2026-11-30T02-03-09.266Z/extension-panel-preview-620.png",
-    "docs/evidence/extension-runtime-2026-11-30T02-03-09.266Z/extension-panel-reduced-motion.png",
-    "docs/evidence/extension-runtime-2026-11-30T02-03-09.266Z/extension-medical-panel-before.png",
-    "docs/evidence/extension-runtime-2026-11-30T02-03-09.266Z/extension-panel-active-320.png",
-    "docs/evidence/extension-runtime-2026-11-30T02-03-09.266Z/extension-panel-active-420.png",
-    "docs/evidence/extension-runtime-2026-11-30T02-03-09.266Z/extension-panel-active-620.png",
-    "docs/evidence/extension-runtime-2026-11-30T02-03-09.266Z/extension-panel-verified-removal.png",
-    "docs/evidence/extension-runtime-2026-11-30T02-03-09.266Z/extension-medical-panel-after.png",
-    "docs/evidence/extension-runtime-2026-11-30T02-03-09.266Z/extension-w3c-panel-before.png",
-    "docs/evidence/extension-runtime-2026-11-30T02-03-09.266Z/extension-w3c-panel-after.png",
-    "docs/evidence/extension-runtime-2026-11-30T02-03-09.266Z/extension-restricted-page-message.png"
+    "docs/evidence/extension-runtime-2026-11-30T02-11-15.190Z/extension-panel-initial-320.png",
+    "docs/evidence/extension-runtime-2026-11-30T02-11-15.190Z/extension-panel-initial-420.png",
+    "docs/evidence/extension-runtime-2026-11-30T02-11-15.190Z/extension-panel-initial-620.png",
+    "docs/evidence/extension-runtime-2026-11-30T02-11-15.190Z/extension-panel-320.png",
+    "docs/evidence/extension-runtime-2026-11-30T02-11-15.190Z/extension-panel-preview-320.png",
+    "docs/evidence/extension-runtime-2026-11-30T02-11-15.190Z/extension-panel-420.png",
+    "docs/evidence/extension-runtime-2026-11-30T02-11-15.190Z/extension-panel-preview-420.png",
+    "docs/evidence/extension-runtime-2026-11-30T02-11-15.190Z/extension-panel-620.png",
+    "docs/evidence/extension-runtime-2026-11-30T02-11-15.190Z/extension-panel-preview-620.png",
+    "docs/evidence/extension-runtime-2026-11-30T02-11-15.190Z/extension-panel-reduced-motion.png",
+    "docs/evidence/extension-runtime-2026-11-30T02-11-15.190Z/extension-medical-panel-before.png",
+    "docs/evidence/extension-runtime-2026-11-30T02-11-15.190Z/extension-panel-active-320.png",
+    "docs/evidence/extension-runtime-2026-11-30T02-11-15.190Z/extension-panel-active-420.png",
+    "docs/evidence/extension-runtime-2026-11-30T02-11-15.190Z/extension-panel-active-620.png",
+    "docs/evidence/extension-runtime-2026-11-30T02-11-15.190Z/extension-panel-verified-removal.png",
+    "docs/evidence/extension-runtime-2026-11-30T02-11-15.190Z/extension-medical-panel-after.png",
+    "docs/evidence/extension-runtime-2026-11-30T02-11-15.190Z/extension-w3c-panel-before.png",
+    "docs/evidence/extension-runtime-2026-11-30T02-11-15.190Z/extension-w3c-panel-after.png",
+    "docs/evidence/extension-runtime-2026-11-30T02-11-15.190Z/extension-restricted-page-message.png"
   ]
 }

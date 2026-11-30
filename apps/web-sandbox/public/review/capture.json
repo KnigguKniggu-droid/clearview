@@ -1,16 +1,16 @@
 {
-  "capturedAt": "2026-11-30T02:02:16.812Z",
+  "capturedAt": "2026-11-30T02:17:20.347Z",
   "viewport": {
-    "width": 1440,
-    "height": 1000
+    "height": 1000,
+    "width": 1440
   },
   "method": "Isolated headless Chromium against local Vite source; real UI clicks and viewport screenshots. No native browser control, style overrides, publication, or build.",
   "sourceFingerprints": {
-    "apps/web-sandbox/src/index.css": "bfd3f7bc18d8049fcd63ef4b2b986c90e63c4fd8122897b75d01a8c0a8c53f8f",
-    "apps/web-sandbox/src/App.tsx": "c77ff8d94e5220cca08fa8b75d60431c8ca615787b87b3a0f1b9debb5ebd2c5a",
-    "apps/web-sandbox/src/components/GuardPanel.tsx": "24d3182693b41082dd9723edb7a08492e8bdee31104b2a77b97425e0ba02cb62",
-    "apps/web-sandbox/src/components/ReceiptCard.tsx": "a69a3dcee9426b30fbb9e34614d24b793d23423bc6f93cc0e8bf0d82c817d0d9",
-    "apps/web-sandbox/src/components/FindingItem.tsx": "0a2292045c0bbf83863eb5f73b312703e4cfaa19a948666de1a177e66e097b7f",
+    "apps/web-sandbox/src/index.css": "75f05b7cc23c947d8bcf13384d133a17189b9ebc91950c7e65c7ae7fd54bb798",
+    "apps/web-sandbox/src/App.tsx": "a86513533979666a83788b01d417288ede7cbc4d5f4e09c07efdf0ca98a5dec7",
+    "apps/web-sandbox/src/components/GuardPanel.tsx": "9dd9231c5794f36a96c5a9706b76efda5ebd4772d31a12398b4741f2948bb3c4",
+    "apps/web-sandbox/src/components/ReceiptCard.tsx": "cc1dfac9d97c5bc787f65e6d38d8e7be3008f911d955f094a56255e5d8bc866e",
+    "apps/web-sandbox/src/components/FindingItem.tsx": "ac4ea9e4a6a9481e07cd716c5c1da8d2f8c2c9698554d716b8a60356f1744540",
     "apps/web-sandbox/src/components/RepairDialog.tsx": "83d915c0ce6c096579f290bdc8ee7042a942714ea9bf72f8985dd0bbddbe7059"
   },
   "screenshots": [
@@ -18,22 +18,22 @@
       "file": "workspace.png",
       "width": 1440,
       "height": 1000,
-      "bytes": 205150,
-      "sha256": "94231bf43a24bacbbd9f7a0f41273bff46dea5858abfaa429060f317356c87da"
+      "bytes": 205585,
+      "sha256": "2483a447ebf4923e1f9da6df345abe53ee18ff1671f25d1acc14dd510a82e35c"
     },
     {
       "file": "review.png",
       "width": 1440,
       "height": 1000,
-      "bytes": 240956,
-      "sha256": "1a77747f91d832542c877c738f793c88f9404e2336d9d16accae7406e0aabfc2"
+      "bytes": 242268,
+      "sha256": "32000324a10305df238b5e3f42f494d8519e2d77b1c0131b85d824a8b8f79ae0"
     },
     {
       "file": "applied.png",
       "width": 1440,
       "height": 1000,
-      "bytes": 213872,
-      "sha256": "07cb4d4234863e283642a27dcc39d14bb6a5f69e6ceebbd7f5933744d910b12c"
+      "bytes": 212414,
+      "sha256": "8ffbca3b32024f7321057c1690b084b9d37f42dd81da6ed00bdf89e0939a2f11"
     }
   ]
 }

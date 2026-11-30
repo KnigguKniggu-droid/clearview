@@ -1,5 +1,11 @@
 # Current state
 
+## November 29 visible interface refresh
+
+The owner found the preceding refinement visually indistinct. The open tab was verified on the correct published bundle, so this was not a stale-page issue. The new composition uses separate assistant sections, a pale blue heading, compact count panels, and distinct amount panels before their explanation. The extension uses matching tonal surfaces. Review/Apply consent and analyzer behavior remain unchanged. See docs/VISIBLE_UI_REFRESH_2026-11-29.md for the rejected tall iteration, corrected 14px label, actual comparison images, and verification.
+
+Final local browser tests pass 29/29 in 33.8s. Integrated verification passed 226 tests; final build, lint, and type checks pass. Extension checks pass 33 side-panel and 39 fallback checks. Final web assets: `index-CRydTJMG.js` / `index-CCYt1jdp.css`. Extension ZIP SHA-256: `B8FE9E42AB5E832E51B67C123AB68FA28F808D1192BBADCAB33CEFA11A21A79C`. Publication is in progress. Earlier dated sections below describe prior releases.
+
 ## November 29 interface polish and public release
 
 The owner explicitly requested public deployment and another small interface improvement, with Google AI audit iterations. The web and extension now use neutral item counts, clearer selected-extra wording, semantic charge totals, and calm white finding rows. The web review says **Uncheck selected add-on**. It does not infer who selected an option. Review remains separate from Apply, and add-on removal remains opt-in. Google AI completed three critique rounds, including actual desktop/mobile screenshots. Accepted and rejected advice is recorded in docs/GOOGLE_AI_UI_AUDIT_2026-11-29.md.

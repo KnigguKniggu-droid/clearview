@@ -16,6 +16,9 @@ The web and extension stylesheets use this daylight system. Current scoped verif
 | White surfaces / --cv-surface, --cv-surface-elevated | #FFFFFF |
 | Border / --cv-border | #D1D5DB |
 | Identifiable control border / --cv-control-border | #6B7280 |
+| Assistant header and action tint / --cv-assistant-tint | #EAF2F8 |
+| Count, amount and source-evidence tint / --cv-section-tint | #F1F5F9 |
+| Assistant tint boundary / --cv-assistant-border | #A9BED1 |
 | Main text / --cv-ink | #111827 |
 | Secondary text / --cv-muted | #374151 |
 | Primary action / --cv-action | #0F4C81 |
@@ -68,9 +71,13 @@ The desktop header has a 64 px minimum height. Its scenario labels are Medical B
 
 The overview uses “N items to review.” Its labeled counts and filters are “Charges & choices” and “Reading & controls”; the complete view is “All items.” These count finding records, not verified deception, confirmed barriers, or unique affected elements. Several findings can refer to the same element. Technical scores are collapsed and explicitly describe selected automated checks, not certification.
 
-The web overview is a white section within the assistant, separated by a neutral rule. Reserve the pale green section for an applied-change result. Findings use one white list with neutral separators, a category icon, visible source wording, and one blue Find on Page action per item. Keep rule IDs in collapsed disclosures. State the non-mutating source-action explanation once above the findings rather than repeating it in every row. Receipt scope and source guidance remain beside the financial information because that region can be used independently.
+The assistant uses a blue-tinted header above distinct overview, receipt, findings, and technical-detail sections. Separate the white sections with 16 px of visible page canvas, neutral boundaries, and 12 px radii. This supersedes the earlier single white assistant surface: the separation must be visible at both 661 px and desktop widths. The overview has two compact labeled count tiles and a blue review button in normal flow; do not add another box around the action. The receipt has separate one-time and monthly amount tiles directly below its heading, followed immediately by the billing caveat. The monthly tile uses the assistant tint while the one-time tile uses the section tint. Reserve the pale green treatment for an applied-change result.
 
-For these web inspector sections, reuse 20 px desktop padding and 16 px narrow-layout padding. Section headings and review counts are 20 px; finding titles are 18 px; selected monthly extras are 24 px; receipt amounts remain 32 px. Body and source evidence are 16 px, and technical metadata is 14 px. Internal gaps use 8/12/16/20 px. Controls use the existing 7 px radius, 44 px minimum secondary height, and 52 px primary height. The new control-border token reuses the existing #6B7280 neutral and provides a visible boundary for unselected filter buttons. Summary counts and receipt totals use semantic description lists. Counts wrap into rows on narrow layouts; findings stay in one reading column at every breakpoint.
+The extension uses the same #EAF2F8 assistant tint, #F1F5F9 section tint, 12 px section radii, and 32 px count figures. These colors distinguish the report's regions; labels remain the source of their meaning. Keep primary and secondary body text in their existing dark tokens and action text in the existing blue token.
+
+Findings remain one reading column with neutral separators. A 40 px category-icon badge supports the title; a tinted quotation labeled “From the page” keeps source evidence visible. Each item retains one blue Find on Page action. Keep rule IDs in collapsed disclosures. State the non-mutating source-action explanation once above the findings rather than repeating it in every row. Receipt scope and source guidance remain beside the financial information because that region can be used independently.
+
+For these web inspector sections, reuse 20 px desktop padding and 16 px narrow-layout padding; receipt vertical padding remains 24 px. Section headings are 20 px; count figures and receipt amounts are 32 px; finding titles are 18 px; selected monthly extras are 24 px. Body and source evidence are 16 px, and technical metadata is 14 px. Internal gaps use 8/12/16/20 px. Count tiles place their label left and number right with 12/16 px padding and a 68 px minimum height. Amount tiles use 16 px padding. Both use 12 px radii; source quotations use 12/16 px padding and the existing 8 px radius. Controls use the existing 7 px radius, 44 px minimum secondary height, and 52 px primary height. The control-border token reuses #6B7280 and provides a visible boundary for unselected filter buttons. Summary counts and receipt totals use semantic description lists. Count labels wrap without shrinking; receipt amount tiles stack on narrow layouts. An empty live session notice retains a 16 px space and stays in the DOM; meaningful notifications keep their normal presentation.
 
 This focused pass inherits the existing 180 ms hover transitions, press feedback, and reduced-motion behavior. It adds no font, ambient animation, or interaction kit. Planned visual checks cover 320/375/661/768/1440/2560 px with the review open and closed; new runtime measurements belong in the release evidence, not this specification.
 
@@ -93,6 +100,8 @@ The [GOV.UK type scale](https://design-system.service.gov.uk/styles/type-scale/)
 Wise is conceptual inspiration only. Earlier attempted documentation links returned 404. No Wise template or source was inspected or copied. Earlier skill and reference investigations remain in docs/FRONTEND_SKILLS.md and docs/DESIGN_REFERENCES.md; they do not override this later owner direction.
 
 ## Verification boundary
+
+The following measurements describe the historical November 27 release. Current source and deployment evidence is in docs/VERIFICATION.md and docs/VISIBLE_UI_REFRESH_2026-11-29.md. The “From the page” source label uses the 16 px body size.
 
 The daylight integrated `npm run verify` passed with exit code 0: 129 tests (56 analyzer, 52 reporting, 21 extension), lint, types, and production builds. Subsequent web filter semantics, review-footer, and import-error fixes passed a fresh web build and all 21 browser tests in 21.1 seconds. Final web assets are `index-BArohdx3.js` and `index-BDzfqFmG.css`; extension assets are `index-DwQrynLZ.js` and `index-BNoosXM1.css`.
 

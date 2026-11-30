@@ -1,0 +1,4969 @@
+{
+  "phase": "final-typography",
+  "startedAt": "2026-11-30T02:17:20.347Z",
+  "baseURL": "http://127.0.0.1:4178/",
+  "outputDirectory": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z",
+  "status": "PASS_MEASURED_CHECKS",
+  "method": "Isolated headless Chromium against local Vite source; real UI clicks and viewport screenshots. No native browser control, style overrides, publication, or build.",
+  "scope": "ClearView UI; intentionally defective portal-root excluded. Review audits include every expanded technical disclosure.",
+  "contrastThreshold": "7:1 for both normal and large text, calibrated with known failing/passing controls.",
+  "sourceBefore": {
+    "apps/web-sandbox/src/index.css": "75f05b7cc23c947d8bcf13384d133a17189b9ebc91950c7e65c7ae7fd54bb798",
+    "apps/web-sandbox/src/App.tsx": "a86513533979666a83788b01d417288ede7cbc4d5f4e09c07efdf0ca98a5dec7",
+    "apps/web-sandbox/src/components/GuardPanel.tsx": "9dd9231c5794f36a96c5a9706b76efda5ebd4772d31a12398b4741f2948bb3c4",
+    "apps/web-sandbox/src/components/ReceiptCard.tsx": "cc1dfac9d97c5bc787f65e6d38d8e7be3008f911d955f094a56255e5d8bc866e",
+    "apps/web-sandbox/src/components/FindingItem.tsx": "ac4ea9e4a6a9481e07cd716c5c1da8d2f8c2c9698554d716b8a60356f1744540",
+    "apps/web-sandbox/src/components/RepairDialog.tsx": "83d915c0ce6c096579f290bdc8ee7042a942714ea9bf72f8985dd0bbddbe7059"
+  },
+  "sourceAfter": {
+    "apps/web-sandbox/src/index.css": "75f05b7cc23c947d8bcf13384d133a17189b9ebc91950c7e65c7ae7fd54bb798",
+    "apps/web-sandbox/src/App.tsx": "a86513533979666a83788b01d417288ede7cbc4d5f4e09c07efdf0ca98a5dec7",
+    "apps/web-sandbox/src/components/GuardPanel.tsx": "9dd9231c5794f36a96c5a9706b76efda5ebd4772d31a12398b4741f2948bb3c4",
+    "apps/web-sandbox/src/components/ReceiptCard.tsx": "cc1dfac9d97c5bc787f65e6d38d8e7be3008f911d955f094a56255e5d8bc866e",
+    "apps/web-sandbox/src/components/FindingItem.tsx": "ac4ea9e4a6a9481e07cd716c5c1da8d2f8c2c9698554d716b8a60356f1744540",
+    "apps/web-sandbox/src/components/RepairDialog.tsx": "83d915c0ce6c096579f290bdc8ee7042a942714ea9bf72f8985dd0bbddbe7059"
+  },
+  "checks": [
+    {
+      "name": "Contrast calibration catches sub-7:1 normal and large text",
+      "status": "PASS"
+    },
+    {
+      "name": "initial-320: no horizontal overflow",
+      "status": "PASS",
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "textOverflow": []
+    },
+    {
+      "name": "initial-320: rendered controls have 44px targets",
+      "status": "PASS",
+      "measured": 41,
+      "failures": []
+    },
+    {
+      "name": "initial-320: calibrated 7:1 text contrast",
+      "status": "PASS",
+      "measuredPairs": 124,
+      "thresholds": [
+        "7:1"
+      ],
+      "violations": [],
+      "incomplete": [],
+      "manualGlyphContrast": [],
+      "unresolved": []
+    },
+    {
+      "name": "review-320: financial changes remain unselected",
+      "status": "PASS"
+    },
+    {
+      "name": "review-expanded-320: no horizontal overflow",
+      "status": "PASS",
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "textOverflow": []
+    },
+    {
+      "name": "review-expanded-320: rendered controls have 44px targets",
+      "status": "PASS",
+      "measured": 22,
+      "failures": []
+    },
+    {
+      "name": "review-expanded-320: calibrated 7:1 text contrast",
+      "status": "PASS",
+      "measuredPairs": 11,
+      "thresholds": [
+        "7:1"
+      ],
+      "violations": [],
+      "incomplete": [],
+      "manualGlyphContrast": [],
+      "unresolved": []
+    },
+    {
+      "name": "review-320: Escape returns focus to review action",
+      "status": "PASS"
+    },
+    {
+      "name": "initial-375: no horizontal overflow",
+      "status": "PASS",
+      "documentWidth": 375,
+      "viewportWidth": 375,
+      "textOverflow": []
+    },
+    {
+      "name": "initial-375: rendered controls have 44px targets",
+      "status": "PASS",
+      "measured": 41,
+      "failures": []
+    },
+    {
+      "name": "initial-375: calibrated 7:1 text contrast",
+      "status": "PASS",
+      "measuredPairs": 124,
+      "thresholds": [
+        "7:1"
+      ],
+      "violations": [],
+      "incomplete": [],
+      "manualGlyphContrast": [],
+      "unresolved": []
+    },
+    {
+      "name": "review-375: financial changes remain unselected",
+      "status": "PASS"
+    },
+    {
+      "name": "review-expanded-375: no horizontal overflow",
+      "status": "PASS",
+      "documentWidth": 375,
+      "viewportWidth": 375,
+      "textOverflow": []
+    },
+    {
+      "name": "review-expanded-375: rendered controls have 44px targets",
+      "status": "PASS",
+      "measured": 22,
+      "failures": []
+    },
+    {
+      "name": "review-expanded-375: calibrated 7:1 text contrast",
+      "status": "PASS",
+      "measuredPairs": 13,
+      "thresholds": [
+        "7:1"
+      ],
+      "violations": [],
+      "incomplete": [],
+      "manualGlyphContrast": [],
+      "unresolved": []
+    },
+    {
+      "name": "review-375: Escape returns focus to review action",
+      "status": "PASS"
+    },
+    {
+      "name": "initial-661: no horizontal overflow",
+      "status": "PASS",
+      "documentWidth": 661,
+      "viewportWidth": 661,
+      "textOverflow": []
+    },
+    {
+      "name": "initial-661: rendered controls have 44px targets",
+      "status": "PASS",
+      "measured": 41,
+      "failures": []
+    },
+    {
+      "name": "initial-661: calibrated 7:1 text contrast",
+      "status": "PASS",
+      "measuredPairs": 124,
+      "thresholds": [
+        "7:1"
+      ],
+      "violations": [],
+      "incomplete": [],
+      "manualGlyphContrast": [],
+      "unresolved": []
+    },
+    {
+      "name": "review-661: financial changes remain unselected",
+      "status": "PASS"
+    },
+    {
+      "name": "review-expanded-661: no horizontal overflow",
+      "status": "PASS",
+      "documentWidth": 661,
+      "viewportWidth": 661,
+      "textOverflow": []
+    },
+    {
+      "name": "review-expanded-661: rendered controls have 44px targets",
+      "status": "PASS",
+      "measured": 22,
+      "failures": []
+    },
+    {
+      "name": "review-expanded-661: calibrated 7:1 text contrast",
+      "status": "PASS",
+      "measuredPairs": 18,
+      "thresholds": [
+        "7:1"
+      ],
+      "violations": [],
+      "incomplete": [],
+      "manualGlyphContrast": [],
+      "unresolved": []
+    },
+    {
+      "name": "review-661: Escape returns focus to review action",
+      "status": "PASS"
+    },
+    {
+      "name": "initial-768: no horizontal overflow",
+      "status": "PASS",
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "textOverflow": []
+    },
+    {
+      "name": "initial-768: rendered controls have 44px targets",
+      "status": "PASS",
+      "measured": 41,
+      "failures": []
+    },
+    {
+      "name": "initial-768: calibrated 7:1 text contrast",
+      "status": "PASS",
+      "measuredPairs": 124,
+      "thresholds": [
+        "7:1"
+      ],
+      "violations": [],
+      "incomplete": [],
+      "manualGlyphContrast": [],
+      "unresolved": []
+    },
+    {
+      "name": "review-768: financial changes remain unselected",
+      "status": "PASS"
+    },
+    {
+      "name": "review-expanded-768: no horizontal overflow",
+      "status": "PASS",
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "textOverflow": []
+    },
+    {
+      "name": "review-expanded-768: rendered controls have 44px targets",
+      "status": "PASS",
+      "measured": 22,
+      "failures": []
+    },
+    {
+      "name": "review-expanded-768: calibrated 7:1 text contrast",
+      "status": "PASS",
+      "measuredPairs": 21,
+      "thresholds": [
+        "7:1"
+      ],
+      "violations": [],
+      "incomplete": [],
+      "manualGlyphContrast": [],
+      "unresolved": []
+    },
+    {
+      "name": "review-768: Escape returns focus to review action",
+      "status": "PASS"
+    },
+    {
+      "name": "initial-1440: no horizontal overflow",
+      "status": "PASS",
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "textOverflow": []
+    },
+    {
+      "name": "initial-1440: rendered controls have 44px targets",
+      "status": "PASS",
+      "measured": 41,
+      "failures": []
+    },
+    {
+      "name": "initial-1440: calibrated 7:1 text contrast",
+      "status": "PASS",
+      "measuredPairs": 124,
+      "thresholds": [
+        "7:1"
+      ],
+      "violations": [],
+      "incomplete": [],
+      "manualGlyphContrast": [],
+      "unresolved": []
+    },
+    {
+      "name": "review-1440: financial changes remain unselected",
+      "status": "PASS"
+    },
+    {
+      "name": "review-expanded-1440: no horizontal overflow",
+      "status": "PASS",
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "textOverflow": []
+    },
+    {
+      "name": "review-expanded-1440: rendered controls have 44px targets",
+      "status": "PASS",
+      "measured": 22,
+      "failures": []
+    },
+    {
+      "name": "review-expanded-1440: calibrated 7:1 text contrast",
+      "status": "PASS",
+      "measuredPairs": 21,
+      "thresholds": [
+        "7:1"
+      ],
+      "violations": [],
+      "incomplete": [],
+      "manualGlyphContrast": [],
+      "unresolved": []
+    },
+    {
+      "name": "review-1440: Escape returns focus to review action",
+      "status": "PASS"
+    },
+    {
+      "name": "applied-1440: no horizontal overflow",
+      "status": "PASS",
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "textOverflow": []
+    },
+    {
+      "name": "applied-1440: rendered controls have 44px targets",
+      "status": "PASS",
+      "measured": 22,
+      "failures": []
+    },
+    {
+      "name": "applied-1440: calibrated 7:1 text contrast",
+      "status": "PASS",
+      "measuredPairs": 68,
+      "thresholds": [
+        "7:1"
+      ],
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "target": [
+                "p > span"
+              ],
+              "html": "<span>→</span>",
+              "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters",
+              "checks": [
+                {
+                  "messageKey": "nonBmp"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "manualGlyphContrast": [
+        {
+          "target": [
+            "p > span"
+          ],
+          "text": "→",
+          "resolved": true,
+          "method": "Computed flat CSS color stack, WCAG relative luminance",
+          "foreground": "rgb(6, 95, 70)",
+          "background": [
+            236,
+            253,
+            245
+          ],
+          "stack": [
+            {
+              "tag": "HTML",
+              "color": "rgb(246, 245, 241)"
+            },
+            {
+              "tag": "BODY",
+              "color": "rgb(246, 245, 241)"
+            },
+            {
+              "tag": "SECTION",
+              "color": "rgb(255, 255, 255)"
+            },
+            {
+              "tag": "DIV",
+              "color": "rgb(236, 253, 245)"
+            }
+          ],
+          "ratio": 7.294077894689702,
+          "requiredRatio": 7,
+          "passes": true
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "name": "applied-1440: explicit optional-removal changes only recurring amount",
+      "status": "PASS",
+      "dueToday": "$334.00",
+      "monthly": "$0.00"
+    },
+    {
+      "name": "initial-2560: no horizontal overflow",
+      "status": "PASS",
+      "documentWidth": 2560,
+      "viewportWidth": 2560,
+      "textOverflow": []
+    },
+    {
+      "name": "initial-2560: rendered controls have 44px targets",
+      "status": "PASS",
+      "measured": 41,
+      "failures": []
+    },
+    {
+      "name": "initial-2560: calibrated 7:1 text contrast",
+      "status": "PASS",
+      "measuredPairs": 124,
+      "thresholds": [
+        "7:1"
+      ],
+      "violations": [],
+      "incomplete": [],
+      "manualGlyphContrast": [],
+      "unresolved": []
+    },
+    {
+      "name": "review-2560: financial changes remain unselected",
+      "status": "PASS"
+    },
+    {
+      "name": "review-expanded-2560: no horizontal overflow",
+      "status": "PASS",
+      "documentWidth": 2560,
+      "viewportWidth": 2560,
+      "textOverflow": []
+    },
+    {
+      "name": "review-expanded-2560: rendered controls have 44px targets",
+      "status": "PASS",
+      "measured": 22,
+      "failures": []
+    },
+    {
+      "name": "review-expanded-2560: calibrated 7:1 text contrast",
+      "status": "PASS",
+      "measuredPairs": 21,
+      "thresholds": [
+        "7:1"
+      ],
+      "violations": [],
+      "incomplete": [],
+      "manualGlyphContrast": [],
+      "unresolved": []
+    },
+    {
+      "name": "review-2560: Escape returns focus to review action",
+      "status": "PASS"
+    },
+    {
+      "name": "No page errors",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "No HTTP error responses",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "Source remained unchanged during capture",
+      "status": "PASS"
+    }
+  ],
+  "views": [
+    {
+      "label": "initial-320",
+      "layout": {
+        "viewport": {
+          "width": 320,
+          "height": 1000
+        },
+        "documentWidth": 320,
+        "scopeWidth": 320,
+        "scopeClientWidth": 320,
+        "controls": [
+          {
+            "name": "ClearViewOn-device checks · No page uploads",
+            "tag": "BUTTON",
+            "x": 16,
+            "y": 10,
+            "width": 288,
+            "height": 56,
+            "fontSize": 16
+          },
+          {
+            "name": "1. Medical Bill",
+            "tag": "BUTTON",
+            "x": 16,
+            "y": 78,
+            "width": 288,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "2. Internet Checkout",
+            "tag": "BUTTON",
+            "x": 16,
+            "y": 128,
+            "width": 288,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "3. Senior Tax Form",
+            "tag": "BUTTON",
+            "x": 16,
+            "y": 178,
+            "width": 288,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Reset Demo",
+            "tag": "BUTTON",
+            "x": 16,
+            "y": 234,
+            "width": 288,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Rescan portal",
+            "tag": "BUTTON",
+            "x": 16,
+            "y": 418.03125,
+            "width": 110.9375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Export report",
+            "tag": "SUMMARY",
+            "x": 134.9375,
+            "y": 406.03125,
+            "width": 169.0625,
+            "height": 68,
+            "fontSize": 16
+          },
+          {
+            "name": "Open sample",
+            "tag": "A",
+            "x": 16,
+            "y": 6865.09375,
+            "width": 122.5625,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Review Suggested Changes",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 1056.78125,
+            "width": 255.9375,
+            "height": 74,
+            "fontSize": 16
+          },
+          {
+            "name": "Outpatient Visit Copay Visit copayFind on Page$185.00",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 1848.078125,
+            "width": 255.9375,
+            "height": 158.1875,
+            "fontSize": 16
+          },
+          {
+            "name": "Administrative Facility FeeHard-to-read feeFind on Page$149.00",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 2006.265625,
+            "width": 255.9375,
+            "height": 158.1875,
+            "fontSize": 16
+          },
+          {
+            "name": "Priority Telehealth Membership Enroll in on-demand care. Billed monthly. Selected add-onFind on Page",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 2164.453125,
+            "width": 255.9375,
+            "height": 207.78125,
+            "fontSize": 16
+          },
+          {
+            "name": "All items",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 2686.390625,
+            "width": 255.9375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Charges & choices",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 2738.984375,
+            "width": 255.9375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Reading & controls",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 2791.578125,
+            "width": 255.9375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Find on Page: A price is easy to miss",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 3220.90625,
+            "width": 255.9375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 33,
+            "y": 3276.5,
+            "width": 255.9375,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: A $29.99/mo extra is already selected",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 3681.40625,
+            "width": 255.9375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 33,
+            "y": 3737,
+            "width": 255.9375,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: A form field needs a clear label",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 4065.125,
+            "width": 255.9375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 33,
+            "y": 4120.71875,
+            "width": 255.9375,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: A form field needs a clear label",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 4448.84375,
+            "width": 255.9375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 33,
+            "y": 4504.4375,
+            "width": 255.9375,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: A button is hard to use with a keyboard",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 4832.5625,
+            "width": 255.9375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 33,
+            "y": 4888.15625,
+            "width": 255.9375,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 5179.515625,
+            "width": 255.9375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 33,
+            "y": 5235.109375,
+            "width": 255.9375,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 5526.46875,
+            "width": 255.9375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 33,
+            "y": 5582.0625,
+            "width": 255.9375,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 5873.421875,
+            "width": 255.9375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 33,
+            "y": 5929.015625,
+            "width": 255.9375,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 6220.375,
+            "width": 255.9375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 33,
+            "y": 6275.96875,
+            "width": 255.9375,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 6592.921875,
+            "width": 255.9375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 33,
+            "y": 6648.515625,
+            "width": 255.9375,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 37,
+            "y": 6750.90625,
+            "width": 247.9375,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Live workspace",
+            "tag": "BUTTON",
+            "x": 16,
+            "y": 7901,
+            "width": 120.109375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Open report",
+            "tag": "BUTTON",
+            "x": 152.109375,
+            "y": 7901,
+            "width": 116.21875,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Get extension",
+            "tag": "BUTTON",
+            "x": 16,
+            "y": 7953,
+            "width": 129.609375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Project & Screenshots",
+            "tag": "A",
+            "x": 16,
+            "y": 8005,
+            "width": 168.671875,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "View source ↗",
+            "tag": "A",
+            "x": 16,
+            "y": 8057,
+            "width": 110.5,
+            "height": 44,
+            "fontSize": 16
+          }
+        ],
+        "smallTargets": [],
+        "textOverflow": [],
+        "assistant": {
+          "x": 16,
+          "y": 500.03125,
+          "width": 289.9375,
+          "height": 6304.265625
+        },
+        "receiptTotals": {
+          "x": 33,
+          "y": 1353.5625,
+          "width": 255.9375,
+          "height": 228.375
+        },
+        "focusedElement": {
+          "name": "Skip to inspectorClearViewOn-device checks · No page uploads1. Medical Bill2. Internet Checkout3. Se",
+          "tag": "BODY"
+        }
+      },
+      "contrast": {
+        "violations": [],
+        "incomplete": [],
+        "manualGlyphContrast": [],
+        "unresolved": [],
+        "thresholds": [
+          "7:1"
+        ],
+        "measuredPairs": 124,
+        "minimumMeasuredRatio": 7.59
+      }
+    },
+    {
+      "label": "review-expanded-320",
+      "layout": {
+        "viewport": {
+          "width": 320,
+          "height": 1000
+        },
+        "documentWidth": 320,
+        "scopeWidth": 280,
+        "scopeClientWidth": 280,
+        "controls": [
+          {
+            "name": "Close repair review",
+            "tag": "BUTTON",
+            "x": 236,
+            "y": 33,
+            "width": 44,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Financial terms are hard to seeSafe Mode highlights these terms. Check whether they apply to you.Adm",
+            "tag": "LABEL",
+            "x": 55,
+            "y": 593.109375,
+            "width": 210,
+            "height": 214.34375,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 55,
+            "y": 817.453125,
+            "width": 210,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Uncheck selected add-onYou can choose to clear this option. Confirm the page accepts the change.Prio",
+            "tag": "LABEL",
+            "x": 55,
+            "y": 943.234375,
+            "width": 210,
+            "height": 259.125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 55,
+            "y": 1212.359375,
+            "width": 210,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Form field has no labelSafe Mode infers an accessible label. Confirm that its wording is correct.MM ",
+            "tag": "LABEL",
+            "x": 55,
+            "y": 1338.140625,
+            "width": 210,
+            "height": 166.359375,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 55,
+            "y": 1514.5,
+            "width": 210,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Form field has no labelSafe Mode infers an accessible label. Confirm that its wording is correct.Mem",
+            "tag": "LABEL",
+            "x": 55,
+            "y": 1640.28125,
+            "width": 210,
+            "height": 166.359375,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 55,
+            "y": 1816.640625,
+            "width": 210,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Clickable control lacks keyboard accessSafe Mode adds button semantics, natural focus order, and Ent",
+            "tag": "LABEL",
+            "x": 55,
+            "y": 1942.421875,
+            "width": 210,
+            "height": 191.953125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 55,
+            "y": 2144.375,
+            "width": 210,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.01 (4.35:1)",
+            "tag": "LABEL",
+            "x": 55,
+            "y": 2270.15625,
+            "width": 210,
+            "height": 140.765625,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 55,
+            "y": 2420.921875,
+            "width": 210,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.Your visit (4.35:1)",
+            "tag": "LABEL",
+            "x": 55,
+            "y": 2546.703125,
+            "width": 210,
+            "height": 140.765625,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 55,
+            "y": 2697.46875,
+            "width": 210,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.03 (4.35:1)",
+            "tag": "LABEL",
+            "x": 55,
+            "y": 2823.25,
+            "width": 210,
+            "height": 140.765625,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 55,
+            "y": 2974.015625,
+            "width": 210,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.Confirmation (4.35:1)",
+            "tag": "LABEL",
+            "x": 55,
+            "y": 3099.796875,
+            "width": 210,
+            "height": 140.765625,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 55,
+            "y": 3250.5625,
+            "width": 210,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.Administrative Facility Fee:",
+            "tag": "LABEL",
+            "x": 55,
+            "y": 3376.34375,
+            "width": 210,
+            "height": 163.15625,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 55,
+            "y": 3549.5,
+            "width": 210,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Apply Selected Changes",
+            "tag": "BUTTON",
+            "x": 40,
+            "y": 3737.0625,
+            "width": 240,
+            "height": 68,
+            "fontSize": 16
+          }
+        ],
+        "smallTargets": [],
+        "textOverflow": [],
+        "assistant": {
+          "x": 16,
+          "y": 0.03125,
+          "width": 289.9375,
+          "height": 6304.265625
+        },
+        "receiptTotals": null,
+        "focusedElement": {
+          "name": "Technical rule details",
+          "tag": "SUMMARY"
+        }
+      },
+      "contrast": {
+        "violations": [],
+        "incomplete": [],
+        "manualGlyphContrast": [],
+        "unresolved": [],
+        "thresholds": [
+          "7:1"
+        ],
+        "measuredPairs": 11,
+        "minimumMeasuredRatio": 8.85
+      }
+    },
+    {
+      "label": "initial-375",
+      "layout": {
+        "viewport": {
+          "width": 375,
+          "height": 1000
+        },
+        "documentWidth": 375,
+        "scopeWidth": 375,
+        "scopeClientWidth": 375,
+        "controls": [
+          {
+            "name": "ClearViewOn-device checks · No page uploads",
+            "tag": "BUTTON",
+            "x": 16,
+            "y": 10,
+            "width": 343,
+            "height": 56,
+            "fontSize": 16
+          },
+          {
+            "name": "1. Medical Bill",
+            "tag": "BUTTON",
+            "x": 16,
+            "y": 78,
+            "width": 343,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "2. Internet Checkout",
+            "tag": "BUTTON",
+            "x": 16,
+            "y": 128,
+            "width": 343,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "3. Senior Tax Form",
+            "tag": "BUTTON",
+            "x": 16,
+            "y": 178,
+            "width": 343,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Reset Demo",
+            "tag": "BUTTON",
+            "x": 16,
+            "y": 234,
+            "width": 343,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Rescan portal",
+            "tag": "BUTTON",
+            "x": 16,
+            "y": 406.03125,
+            "width": 110.9375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Export report",
+            "tag": "SUMMARY",
+            "x": 181.40625,
+            "y": 406.03125,
+            "width": 177.59375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Open sample",
+            "tag": "A",
+            "x": 16,
+            "y": 6507.359375,
+            "width": 122.5625,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Review Suggested Changes",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 981.59375,
+            "width": 309,
+            "height": 52,
+            "fontSize": 16
+          },
+          {
+            "name": "Outpatient Visit Copay Visit copayFind on Page$185.00",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 1671.703125,
+            "width": 309,
+            "height": 158.1875,
+            "fontSize": 16
+          },
+          {
+            "name": "Administrative Facility FeeHard-to-read feeFind on Page$149.00",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 1829.890625,
+            "width": 309,
+            "height": 158.1875,
+            "fontSize": 16
+          },
+          {
+            "name": "Priority Telehealth Membership Enroll in on-demand care. Billed monthly. Selected add-onFind on Page",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 1988.078125,
+            "width": 309,
+            "height": 207.78125,
+            "fontSize": 16
+          },
+          {
+            "name": "All items",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 2484.421875,
+            "width": 112.0625,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Charges & choices",
+            "tag": "BUTTON",
+            "x": 152.0625,
+            "y": 2484.421875,
+            "width": 189.9375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Reading & controls",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 2537.015625,
+            "width": 309,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Find on Page: A price is easy to miss",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 2888.765625,
+            "width": 309,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 33,
+            "y": 2944.359375,
+            "width": 309,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: A $29.99/mo extra is already selected",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 3323.671875,
+            "width": 309,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 33,
+            "y": 3379.265625,
+            "width": 309,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: A form field needs a clear label",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 3707.390625,
+            "width": 309,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 33,
+            "y": 3762.984375,
+            "width": 309,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: A form field needs a clear label",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 4091.109375,
+            "width": 309,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 33,
+            "y": 4146.703125,
+            "width": 309,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: A button is hard to use with a keyboard",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 4474.828125,
+            "width": 309,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 33,
+            "y": 4530.421875,
+            "width": 309,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 4821.78125,
+            "width": 309,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 33,
+            "y": 4877.375,
+            "width": 309,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 5168.734375,
+            "width": 309,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 33,
+            "y": 5224.328125,
+            "width": 309,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 5515.6875,
+            "width": 309,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 33,
+            "y": 5571.28125,
+            "width": 309,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 5862.640625,
+            "width": 309,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 33,
+            "y": 5918.234375,
+            "width": 309,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 33,
+            "y": 6235.1875,
+            "width": 309,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 33,
+            "y": 6290.78125,
+            "width": 309,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 37,
+            "y": 6393.171875,
+            "width": 301,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Live workspace",
+            "tag": "BUTTON",
+            "x": 16,
+            "y": 7480.703125,
+            "width": 120.109375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Open report",
+            "tag": "BUTTON",
+            "x": 152.109375,
+            "y": 7480.703125,
+            "width": 116.21875,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Get extension",
+            "tag": "BUTTON",
+            "x": 16,
+            "y": 7532.703125,
+            "width": 129.609375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Project & Screenshots",
+            "tag": "A",
+            "x": 161.609375,
+            "y": 7532.703125,
+            "width": 168.671875,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "View source ↗",
+            "tag": "A",
+            "x": 16,
+            "y": 7584.703125,
+            "width": 110.5,
+            "height": 44,
+            "fontSize": 16
+          }
+        ],
+        "smallTargets": [],
+        "textOverflow": [],
+        "assistant": {
+          "x": 16,
+          "y": 476.03125,
+          "width": 343,
+          "height": 5970.53125
+        },
+        "receiptTotals": {
+          "x": 33,
+          "y": 1202.78125,
+          "width": 309,
+          "height": 228.375
+        },
+        "focusedElement": {
+          "name": "Skip to inspectorClearViewOn-device checks · No page uploads1. Medical Bill2. Internet Checkout3. Se",
+          "tag": "BODY"
+        }
+      },
+      "contrast": {
+        "violations": [],
+        "incomplete": [],
+        "manualGlyphContrast": [],
+        "unresolved": [],
+        "thresholds": [
+          "7:1"
+        ],
+        "measuredPairs": 124,
+        "minimumMeasuredRatio": 7.59
+      }
+    },
+    {
+      "label": "review-expanded-375",
+      "layout": {
+        "viewport": {
+          "width": 375,
+          "height": 1000
+        },
+        "documentWidth": 375,
+        "scopeWidth": 335,
+        "scopeClientWidth": 335,
+        "controls": [
+          {
+            "name": "Close repair review",
+            "tag": "BUTTON",
+            "x": 291,
+            "y": 33,
+            "width": 44,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Financial terms are hard to seeSafe Mode highlights these terms. Check whether they apply to you.Adm",
+            "tag": "LABEL",
+            "x": 55,
+            "y": 508.125,
+            "width": 265,
+            "height": 188.75,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 55,
+            "y": 706.875,
+            "width": 265,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Uncheck selected add-onYou can choose to clear this option. Confirm the page accepts the change.Prio",
+            "tag": "LABEL",
+            "x": 55,
+            "y": 832.65625,
+            "width": 265,
+            "height": 185.546875,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 55,
+            "y": 1028.203125,
+            "width": 265,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Form field has no labelSafe Mode infers an accessible label. Confirm that its wording is correct.MM ",
+            "tag": "LABEL",
+            "x": 55,
+            "y": 1153.984375,
+            "width": 265,
+            "height": 140.765625,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 55,
+            "y": 1304.75,
+            "width": 265,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Form field has no labelSafe Mode infers an accessible label. Confirm that its wording is correct.Mem",
+            "tag": "LABEL",
+            "x": 55,
+            "y": 1430.53125,
+            "width": 265,
+            "height": 140.765625,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 55,
+            "y": 1581.296875,
+            "width": 265,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Clickable control lacks keyboard accessSafe Mode adds button semantics, natural focus order, and Ent",
+            "tag": "LABEL",
+            "x": 55,
+            "y": 1707.078125,
+            "width": 265,
+            "height": 166.359375,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 55,
+            "y": 1883.4375,
+            "width": 265,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.01 (4.35:1)",
+            "tag": "LABEL",
+            "x": 55,
+            "y": 2009.21875,
+            "width": 265,
+            "height": 115.171875,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 55,
+            "y": 2134.390625,
+            "width": 265,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.Your visit (4.35:1)",
+            "tag": "LABEL",
+            "x": 55,
+            "y": 2260.171875,
+            "width": 265,
+            "height": 115.171875,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 55,
+            "y": 2385.34375,
+            "width": 265,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.03 (4.35:1)",
+            "tag": "LABEL",
+            "x": 55,
+            "y": 2511.125,
+            "width": 265,
+            "height": 115.171875,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 55,
+            "y": 2636.296875,
+            "width": 265,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.Confirmation (4.35:1)",
+            "tag": "LABEL",
+            "x": 55,
+            "y": 2762.078125,
+            "width": 265,
+            "height": 115.171875,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 55,
+            "y": 2887.25,
+            "width": 265,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.Administrative Facility Fee:",
+            "tag": "LABEL",
+            "x": 55,
+            "y": 3013.03125,
+            "width": 265,
+            "height": 137.5625,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 55,
+            "y": 3160.59375,
+            "width": 265,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Apply Selected Changes",
+            "tag": "BUTTON",
+            "x": 40,
+            "y": 3348.15625,
+            "width": 295,
+            "height": 52,
+            "fontSize": 16
+          }
+        ],
+        "smallTargets": [],
+        "textOverflow": [],
+        "assistant": {
+          "x": 16,
+          "y": 0.03125,
+          "width": 343,
+          "height": 5970.53125
+        },
+        "receiptTotals": null,
+        "focusedElement": {
+          "name": "Technical rule details",
+          "tag": "SUMMARY"
+        }
+      },
+      "contrast": {
+        "violations": [],
+        "incomplete": [],
+        "manualGlyphContrast": [],
+        "unresolved": [],
+        "thresholds": [
+          "7:1"
+        ],
+        "measuredPairs": 13,
+        "minimumMeasuredRatio": 8.85
+      }
+    },
+    {
+      "label": "initial-661",
+      "layout": {
+        "viewport": {
+          "width": 661,
+          "height": 1000
+        },
+        "documentWidth": 661,
+        "scopeWidth": 661,
+        "scopeClientWidth": 661,
+        "controls": [
+          {
+            "name": "ClearViewOn-device checks · No page uploads",
+            "tag": "BUTTON",
+            "x": 24,
+            "y": 10,
+            "width": 286.140625,
+            "height": 56,
+            "fontSize": 16
+          },
+          {
+            "name": "1. Medical Bill",
+            "tag": "BUTTON",
+            "x": 24,
+            "y": 76,
+            "width": 201.65625,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "2. Internet Checkout",
+            "tag": "BUTTON",
+            "x": 229.65625,
+            "y": 76,
+            "width": 201.671875,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "3. Senior Tax Form",
+            "tag": "BUTTON",
+            "x": 435.328125,
+            "y": 76,
+            "width": 201.671875,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Reset Demo",
+            "tag": "BUTTON",
+            "x": 487.9375,
+            "y": 16,
+            "width": 149.0625,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Rescan portal",
+            "tag": "BUTTON",
+            "x": 340.46875,
+            "y": 174.140625,
+            "width": 110.9375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Export report",
+            "tag": "SUMMARY",
+            "x": 459.40625,
+            "y": 174.140625,
+            "width": 177.59375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Open sample",
+            "tag": "A",
+            "x": 514.4375,
+            "y": 5312.9375,
+            "width": 122.5625,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Review Suggested Changes",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 633.65625,
+            "width": 579,
+            "height": 52,
+            "fontSize": 16
+          },
+          {
+            "name": "Outpatient Visit Copay Visit copayFind on Page$185.00",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 1099.203125,
+            "width": 579,
+            "height": 124.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Administrative Facility FeeHard-to-read feeFind on Page$149.00",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 1223.796875,
+            "width": 579,
+            "height": 124.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Priority Telehealth Membership Enroll in on-demand care. Billed monthly. Selected add-onFind on Page",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 1348.390625,
+            "width": 579,
+            "height": 149.390625,
+            "fontSize": 16
+          },
+          {
+            "name": "All items",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 1709.5625,
+            "width": 87.25,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Charges & choices",
+            "tag": "BUTTON",
+            "x": 134.25,
+            "y": 1709.5625,
+            "width": 165.109375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Reading & controls",
+            "tag": "BUTTON",
+            "x": 305.359375,
+            "y": 1709.5625,
+            "width": 165.46875,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Find on Page: A price is easy to miss",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 2011.734375,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 41,
+            "y": 2067.328125,
+            "width": 579,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: A $29.99/mo extra is already selected",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 2392.28125,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 41,
+            "y": 2447.875,
+            "width": 579,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: A form field needs a clear label",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 2747.234375,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 41,
+            "y": 2802.828125,
+            "width": 579,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: A form field needs a clear label",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 3102.1875,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 41,
+            "y": 3157.78125,
+            "width": 579,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: A button is hard to use with a keyboard",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 3430.75,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 41,
+            "y": 3486.34375,
+            "width": 579,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 3759.3125,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 41,
+            "y": 3814.90625,
+            "width": 579,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 4087.875,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 41,
+            "y": 4143.46875,
+            "width": 579,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 4416.4375,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 41,
+            "y": 4472.03125,
+            "width": 579,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 4745,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 41,
+            "y": 4800.59375,
+            "width": 579,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 5073.5625,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 41,
+            "y": 5129.15625,
+            "width": 579,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 45,
+            "y": 5235.546875,
+            "width": 571,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Live workspace",
+            "tag": "BUTTON",
+            "x": 24,
+            "y": 6309.890625,
+            "width": 120.109375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Open report",
+            "tag": "BUTTON",
+            "x": 170.234375,
+            "y": 6309.890625,
+            "width": 116.21875,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Get extension",
+            "tag": "BUTTON",
+            "x": 312.59375,
+            "y": 6309.890625,
+            "width": 129.609375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Project & Screenshots",
+            "tag": "A",
+            "x": 468.328125,
+            "y": 6309.890625,
+            "width": 168.671875,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "View source ↗",
+            "tag": "A",
+            "x": 24,
+            "y": 6373.890625,
+            "width": 110.5,
+            "height": 44,
+            "fontSize": 16
+          }
+        ],
+        "smallTargets": [],
+        "textOverflow": [],
+        "assistant": {
+          "x": 24,
+          "y": 263.28125,
+          "width": 613,
+          "height": 5025.65625
+        },
+        "receiptTotals": {
+          "x": 41,
+          "y": 829.25,
+          "width": 579,
+          "height": 106.1875
+        },
+        "focusedElement": {
+          "name": "Skip to inspectorClearViewOn-device checks · No page uploads1. Medical Bill2. Internet Checkout3. Se",
+          "tag": "BODY"
+        }
+      },
+      "contrast": {
+        "violations": [],
+        "incomplete": [],
+        "manualGlyphContrast": [],
+        "unresolved": [],
+        "thresholds": [
+          "7:1"
+        ],
+        "measuredPairs": 124,
+        "minimumMeasuredRatio": 7.59
+      }
+    },
+    {
+      "label": "review-expanded-661",
+      "layout": {
+        "viewport": {
+          "width": 661,
+          "height": 1000
+        },
+        "documentWidth": 661,
+        "scopeWidth": 621,
+        "scopeClientWidth": 621,
+        "controls": [
+          {
+            "name": "Close repair review",
+            "tag": "BUTTON",
+            "x": 571,
+            "y": 51,
+            "width": 44,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Financial terms are hard to seeSafe Mode highlights these terms. Check whether they apply to you.Adm",
+            "tag": "LABEL",
+            "x": 63,
+            "y": 368.953125,
+            "width": 535,
+            "height": 115.171875,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 63,
+            "y": 494.125,
+            "width": 535,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Uncheck selected add-onYou can choose to clear this option. Confirm the page accepts the change.Prio",
+            "tag": "LABEL",
+            "x": 63,
+            "y": 623.90625,
+            "width": 535,
+            "height": 137.5625,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 63,
+            "y": 771.46875,
+            "width": 535,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Form field has no labelSafe Mode infers an accessible label. Confirm that its wording is correct.MM ",
+            "tag": "LABEL",
+            "x": 63,
+            "y": 901.25,
+            "width": 535,
+            "height": 115.171875,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 63,
+            "y": 1026.421875,
+            "width": 535,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Form field has no labelSafe Mode infers an accessible label. Confirm that its wording is correct.Mem",
+            "tag": "LABEL",
+            "x": 63,
+            "y": 1156.203125,
+            "width": 535,
+            "height": 115.171875,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 63,
+            "y": 1281.375,
+            "width": 535,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Clickable control lacks keyboard accessSafe Mode adds button semantics, natural focus order, and Ent",
+            "tag": "LABEL",
+            "x": 63,
+            "y": 1411.15625,
+            "width": 535,
+            "height": 115.171875,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 63,
+            "y": 1536.328125,
+            "width": 535,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.01 (4.35:1)",
+            "tag": "LABEL",
+            "x": 63,
+            "y": 1666.109375,
+            "width": 535,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 63,
+            "y": 1765.6875,
+            "width": 535,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.Your visit (4.35:1)",
+            "tag": "LABEL",
+            "x": 63,
+            "y": 1895.46875,
+            "width": 535,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 63,
+            "y": 1995.046875,
+            "width": 535,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.03 (4.35:1)",
+            "tag": "LABEL",
+            "x": 63,
+            "y": 2124.828125,
+            "width": 535,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 63,
+            "y": 2224.40625,
+            "width": 535,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.Confirmation (4.35:1)",
+            "tag": "LABEL",
+            "x": 63,
+            "y": 2354.1875,
+            "width": 535,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 63,
+            "y": 2453.765625,
+            "width": 535,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.Administrative Facility Fee:",
+            "tag": "LABEL",
+            "x": 63,
+            "y": 2583.546875,
+            "width": 535,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 63,
+            "y": 2683.125,
+            "width": 535,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Apply Selected Changes",
+            "tag": "BUTTON",
+            "x": 379.4375,
+            "y": 2819.90625,
+            "width": 235.5625,
+            "height": 68,
+            "fontSize": 16
+          }
+        ],
+        "smallTargets": [],
+        "textOverflow": [],
+        "assistant": {
+          "x": 24,
+          "y": 0.28125,
+          "width": 613,
+          "height": 5025.65625
+        },
+        "receiptTotals": null,
+        "focusedElement": {
+          "name": "Technical rule details",
+          "tag": "SUMMARY"
+        }
+      },
+      "contrast": {
+        "violations": [],
+        "incomplete": [],
+        "manualGlyphContrast": [],
+        "unresolved": [],
+        "thresholds": [
+          "7:1"
+        ],
+        "measuredPairs": 18,
+        "minimumMeasuredRatio": 8.85
+      }
+    },
+    {
+      "label": "initial-768",
+      "layout": {
+        "viewport": {
+          "width": 768,
+          "height": 1000
+        },
+        "documentWidth": 768,
+        "scopeWidth": 768,
+        "scopeClientWidth": 768,
+        "controls": [
+          {
+            "name": "ClearViewOn-device checks · No page uploads",
+            "tag": "BUTTON",
+            "x": 24,
+            "y": 10,
+            "width": 286.140625,
+            "height": 56,
+            "fontSize": 16
+          },
+          {
+            "name": "1. Medical Bill",
+            "tag": "BUTTON",
+            "x": 24,
+            "y": 76,
+            "width": 237.328125,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "2. Internet Checkout",
+            "tag": "BUTTON",
+            "x": 265.328125,
+            "y": 76,
+            "width": 237.34375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "3. Senior Tax Form",
+            "tag": "BUTTON",
+            "x": 506.671875,
+            "y": 76,
+            "width": 237.328125,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Reset Demo",
+            "tag": "BUTTON",
+            "x": 594.9375,
+            "y": 16,
+            "width": 149.0625,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Rescan portal",
+            "tag": "BUTTON",
+            "x": 447.46875,
+            "y": 162.9375,
+            "width": 110.9375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Export report",
+            "tag": "SUMMARY",
+            "x": 566.40625,
+            "y": 162.9375,
+            "width": 177.59375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Open sample",
+            "tag": "A",
+            "x": 621.4375,
+            "y": 5127,
+            "width": 122.5625,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Review Suggested Changes",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 578.078125,
+            "width": 686,
+            "height": 52,
+            "fontSize": 16
+          },
+          {
+            "name": "Outpatient Visit Copay Visit copayFind on Page$185.00",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 1018.03125,
+            "width": 686,
+            "height": 124.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Administrative Facility FeeHard-to-read feeFind on Page$149.00",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 1142.625,
+            "width": 686,
+            "height": 124.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Priority Telehealth Membership Enroll in on-demand care. Billed monthly. Selected add-onFind on Page",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 1267.21875,
+            "width": 686,
+            "height": 149.390625,
+            "fontSize": 16
+          },
+          {
+            "name": "All items",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 1628.390625,
+            "width": 87.25,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Charges & choices",
+            "tag": "BUTTON",
+            "x": 134.25,
+            "y": 1628.390625,
+            "width": 165.109375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Reading & controls",
+            "tag": "BUTTON",
+            "x": 305.359375,
+            "y": 1628.390625,
+            "width": 165.46875,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Find on Page: A price is easy to miss",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 1930.5625,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 41,
+            "y": 1986.15625,
+            "width": 686,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: A $29.99/mo extra is already selected",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 2259.125,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 41,
+            "y": 2314.71875,
+            "width": 686,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: A form field needs a clear label",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 2587.6875,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 41,
+            "y": 2643.28125,
+            "width": 686,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: A form field needs a clear label",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 2916.25,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 41,
+            "y": 2971.84375,
+            "width": 686,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: A button is hard to use with a keyboard",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 3244.8125,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 41,
+            "y": 3300.40625,
+            "width": 686,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 3573.375,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 41,
+            "y": 3628.96875,
+            "width": 686,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 3901.9375,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 41,
+            "y": 3957.53125,
+            "width": 686,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 4230.5,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 41,
+            "y": 4286.09375,
+            "width": 686,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 4559.0625,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 41,
+            "y": 4614.65625,
+            "width": 686,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 41,
+            "y": 4887.625,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 41,
+            "y": 4943.21875,
+            "width": 686,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 45,
+            "y": 5049.609375,
+            "width": 678,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Live workspace",
+            "tag": "BUTTON",
+            "x": 24,
+            "y": 6101.5625,
+            "width": 120.109375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Open report",
+            "tag": "BUTTON",
+            "x": 205.90625,
+            "y": 6101.5625,
+            "width": 116.21875,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Get extension",
+            "tag": "BUTTON",
+            "x": 383.921875,
+            "y": 6101.5625,
+            "width": 129.609375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Project & Screenshots",
+            "tag": "A",
+            "x": 575.328125,
+            "y": 6101.5625,
+            "width": 168.671875,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "View source ↗",
+            "tag": "A",
+            "x": 24,
+            "y": 6165.5625,
+            "width": 110.5,
+            "height": 44,
+            "fontSize": 16
+          }
+        ],
+        "smallTargets": [],
+        "textOverflow": [],
+        "assistant": {
+          "x": 24,
+          "y": 240.890625,
+          "width": 720,
+          "height": 4862.109375
+        },
+        "receiptTotals": {
+          "x": 41,
+          "y": 773.671875,
+          "width": 686,
+          "height": 106.1875
+        },
+        "focusedElement": {
+          "name": "Skip to inspectorClearViewOn-device checks · No page uploads1. Medical Bill2. Internet Checkout3. Se",
+          "tag": "BODY"
+        }
+      },
+      "contrast": {
+        "violations": [],
+        "incomplete": [],
+        "manualGlyphContrast": [],
+        "unresolved": [],
+        "thresholds": [
+          "7:1"
+        ],
+        "measuredPairs": 124,
+        "minimumMeasuredRatio": 7.59
+      }
+    },
+    {
+      "label": "review-expanded-768",
+      "layout": {
+        "viewport": {
+          "width": 768,
+          "height": 1000
+        },
+        "documentWidth": 768,
+        "scopeWidth": 728,
+        "scopeClientWidth": 728,
+        "controls": [
+          {
+            "name": "Close repair review",
+            "tag": "BUTTON",
+            "x": 678,
+            "y": 51,
+            "width": 44,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Financial terms are hard to seeSafe Mode highlights these terms. Check whether they apply to you.Adm",
+            "tag": "LABEL",
+            "x": 63,
+            "y": 343.359375,
+            "width": 642,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 63,
+            "y": 442.9375,
+            "width": 642,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Uncheck selected add-onYou can choose to clear this option. Confirm the page accepts the change.Prio",
+            "tag": "LABEL",
+            "x": 63,
+            "y": 572.71875,
+            "width": 642,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 63,
+            "y": 672.296875,
+            "width": 642,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Form field has no labelSafe Mode infers an accessible label. Confirm that its wording is correct.MM ",
+            "tag": "LABEL",
+            "x": 63,
+            "y": 802.078125,
+            "width": 642,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 63,
+            "y": 901.65625,
+            "width": 642,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Form field has no labelSafe Mode infers an accessible label. Confirm that its wording is correct.Mem",
+            "tag": "LABEL",
+            "x": 63,
+            "y": 1031.4375,
+            "width": 642,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 63,
+            "y": 1131.015625,
+            "width": 642,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Clickable control lacks keyboard accessSafe Mode adds button semantics, natural focus order, and Ent",
+            "tag": "LABEL",
+            "x": 63,
+            "y": 1260.796875,
+            "width": 642,
+            "height": 115.171875,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 63,
+            "y": 1385.96875,
+            "width": 642,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.01 (4.35:1)",
+            "tag": "LABEL",
+            "x": 63,
+            "y": 1515.75,
+            "width": 642,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 63,
+            "y": 1615.328125,
+            "width": 642,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.Your visit (4.35:1)",
+            "tag": "LABEL",
+            "x": 63,
+            "y": 1745.109375,
+            "width": 642,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 63,
+            "y": 1844.6875,
+            "width": 642,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.03 (4.35:1)",
+            "tag": "LABEL",
+            "x": 63,
+            "y": 1974.46875,
+            "width": 642,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 63,
+            "y": 2074.046875,
+            "width": 642,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.Confirmation (4.35:1)",
+            "tag": "LABEL",
+            "x": 63,
+            "y": 2203.828125,
+            "width": 642,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 63,
+            "y": 2303.40625,
+            "width": 642,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.Administrative Facility Fee:",
+            "tag": "LABEL",
+            "x": 63,
+            "y": 2433.1875,
+            "width": 642,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 63,
+            "y": 2532.765625,
+            "width": 642,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Apply Selected Changes",
+            "tag": "BUTTON",
+            "x": 473.453125,
+            "y": 2669.546875,
+            "width": 248.546875,
+            "height": 52,
+            "fontSize": 16
+          }
+        ],
+        "smallTargets": [],
+        "textOverflow": [],
+        "assistant": {
+          "x": 24,
+          "y": -0.109375,
+          "width": 720,
+          "height": 4862.109375
+        },
+        "receiptTotals": null,
+        "focusedElement": {
+          "name": "Technical rule details",
+          "tag": "SUMMARY"
+        }
+      },
+      "contrast": {
+        "violations": [],
+        "incomplete": [],
+        "manualGlyphContrast": [],
+        "unresolved": [],
+        "thresholds": [
+          "7:1"
+        ],
+        "measuredPairs": 21,
+        "minimumMeasuredRatio": 8.85
+      }
+    },
+    {
+      "label": "initial-1440",
+      "layout": {
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "documentWidth": 1440,
+        "scopeWidth": 1440,
+        "scopeClientWidth": 1440,
+        "controls": [
+          {
+            "name": "ClearViewOn-device checks · No page uploads",
+            "tag": "BUTTON",
+            "x": 32,
+            "y": 3.5,
+            "width": 286.140625,
+            "height": 56,
+            "fontSize": 16
+          },
+          {
+            "name": "1. Medical Bill",
+            "tag": "BUTTON",
+            "x": 541.53125,
+            "y": 9.5,
+            "width": 132.953125,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "2. Internet Checkout",
+            "tag": "BUTTON",
+            "x": 678.484375,
+            "y": 9.5,
+            "width": 183.125,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "3. Senior Tax Form",
+            "tag": "BUTTON",
+            "x": 865.609375,
+            "y": 9.5,
+            "width": 169.953125,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Reset Demo",
+            "tag": "BUTTON",
+            "x": 1258.9375,
+            "y": 9.5,
+            "width": 149.0625,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Rescan portal",
+            "tag": "BUTTON",
+            "x": 1111.46875,
+            "y": 95.9375,
+            "width": 110.9375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Export report",
+            "tag": "SUMMARY",
+            "x": 1230.40625,
+            "y": 95.9375,
+            "width": 177.59375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Open sample",
+            "tag": "A",
+            "x": 653.03125,
+            "y": 177.890625,
+            "width": 122.5625,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Review Suggested Changes",
+            "tag": "BUTTON",
+            "x": 820.59375,
+            "y": 548.265625,
+            "width": 566.40625,
+            "height": 52,
+            "fontSize": 16
+          },
+          {
+            "name": "Outpatient Visit Copay Visit copayFind on Page$185.00",
+            "tag": "BUTTON",
+            "x": 820.59375,
+            "y": 1017.8125,
+            "width": 566.40625,
+            "height": 124.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Administrative Facility FeeHard-to-read feeFind on Page$149.00",
+            "tag": "BUTTON",
+            "x": 820.59375,
+            "y": 1142.40625,
+            "width": 566.40625,
+            "height": 124.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Priority Telehealth Membership Enroll in on-demand care. Billed monthly. RecommendedSelected add-onF",
+            "tag": "BUTTON",
+            "x": 820.59375,
+            "y": 1267,
+            "width": 566.40625,
+            "height": 149.390625,
+            "fontSize": 16
+          },
+          {
+            "name": "All items",
+            "tag": "BUTTON",
+            "x": 820.59375,
+            "y": 1632.171875,
+            "width": 91.25,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Charges & choices",
+            "tag": "BUTTON",
+            "x": 919.84375,
+            "y": 1632.171875,
+            "width": 169.109375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Reading & controls",
+            "tag": "BUTTON",
+            "x": 1096.953125,
+            "y": 1632.171875,
+            "width": 169.46875,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Find on Page: A price is easy to miss",
+            "tag": "BUTTON",
+            "x": 820.59375,
+            "y": 1934.34375,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 820.59375,
+            "y": 1989.9375,
+            "width": 566.40625,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: A $29.99/mo extra is already selected",
+            "tag": "BUTTON",
+            "x": 820.59375,
+            "y": 2314.890625,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 820.59375,
+            "y": 2370.484375,
+            "width": 566.40625,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: A form field needs a clear label",
+            "tag": "BUTTON",
+            "x": 820.59375,
+            "y": 2669.84375,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 820.59375,
+            "y": 2725.4375,
+            "width": 566.40625,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: A form field needs a clear label",
+            "tag": "BUTTON",
+            "x": 820.59375,
+            "y": 3024.796875,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 820.59375,
+            "y": 3080.390625,
+            "width": 566.40625,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: A button is hard to use with a keyboard",
+            "tag": "BUTTON",
+            "x": 820.59375,
+            "y": 3353.359375,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 820.59375,
+            "y": 3408.953125,
+            "width": 566.40625,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 820.59375,
+            "y": 3681.921875,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 820.59375,
+            "y": 3737.515625,
+            "width": 566.40625,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 820.59375,
+            "y": 4010.484375,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 820.59375,
+            "y": 4066.078125,
+            "width": 566.40625,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 820.59375,
+            "y": 4339.046875,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 820.59375,
+            "y": 4394.640625,
+            "width": 566.40625,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 820.59375,
+            "y": 4667.609375,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 820.59375,
+            "y": 4723.203125,
+            "width": 566.40625,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 820.59375,
+            "y": 4996.171875,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 820.59375,
+            "y": 5051.765625,
+            "width": 566.40625,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 820.59375,
+            "y": 5162.15625,
+            "width": 566.40625,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Live workspace",
+            "tag": "BUTTON",
+            "x": 682.890625,
+            "y": 1072.0625,
+            "width": 120.109375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Open report",
+            "tag": "BUTTON",
+            "x": 823,
+            "y": 1072.0625,
+            "width": 116.21875,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Get extension",
+            "tag": "BUTTON",
+            "x": 959.21875,
+            "y": 1072.0625,
+            "width": 129.609375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Project & Screenshots",
+            "tag": "A",
+            "x": 1108.828125,
+            "y": 1072.0625,
+            "width": 168.671875,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "View source ↗",
+            "tag": "A",
+            "x": 1297.5,
+            "y": 1072.0625,
+            "width": 110.5,
+            "height": 44,
+            "fontSize": 16
+          }
+        ],
+        "smallTargets": [],
+        "textOverflow": [],
+        "assistant": {
+          "x": 799.59375,
+          "y": 173.890625,
+          "width": 608.40625,
+          "height": 840
+        },
+        "receiptTotals": {
+          "x": 820.59375,
+          "y": 747.859375,
+          "width": 566.40625,
+          "height": 106.1875
+        },
+        "focusedElement": {
+          "name": "Skip to inspectorClearViewOn-device checks · No page uploads1. Medical Bill2. Internet Checkout3. Se",
+          "tag": "BODY"
+        }
+      },
+      "contrast": {
+        "violations": [],
+        "incomplete": [],
+        "manualGlyphContrast": [],
+        "unresolved": [],
+        "thresholds": [
+          "7:1"
+        ],
+        "measuredPairs": 124,
+        "minimumMeasuredRatio": 7.59
+      }
+    },
+    {
+      "label": "review-expanded-1440",
+      "layout": {
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "documentWidth": 1440,
+        "scopeWidth": 738,
+        "scopeClientWidth": 738,
+        "controls": [
+          {
+            "name": "Close repair review",
+            "tag": "BUTTON",
+            "x": 1019,
+            "y": 51,
+            "width": 44,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Financial terms are hard to seeSafe Mode highlights these terms. Check whether they apply to you.Adm",
+            "tag": "LABEL",
+            "x": 394,
+            "y": 343.359375,
+            "width": 652,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 394,
+            "y": 442.9375,
+            "width": 652,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Uncheck selected add-onYou can choose to clear this option. Confirm the page accepts the change.Prio",
+            "tag": "LABEL",
+            "x": 394,
+            "y": 572.71875,
+            "width": 652,
+            "height": 111.96875,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 394,
+            "y": 694.6875,
+            "width": 652,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Form field has no labelSafe Mode infers an accessible label. Confirm that its wording is correct.MM ",
+            "tag": "LABEL",
+            "x": 394,
+            "y": 824.46875,
+            "width": 652,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 394,
+            "y": 924.046875,
+            "width": 652,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Form field has no labelSafe Mode infers an accessible label. Confirm that its wording is correct.Mem",
+            "tag": "LABEL",
+            "x": 394,
+            "y": 1053.828125,
+            "width": 652,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 394,
+            "y": 1153.40625,
+            "width": 652,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Clickable control lacks keyboard accessSafe Mode adds button semantics, natural focus order, and Ent",
+            "tag": "LABEL",
+            "x": 394,
+            "y": 1283.1875,
+            "width": 652,
+            "height": 115.171875,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 394,
+            "y": 1408.359375,
+            "width": 652,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.01 (4.35:1)",
+            "tag": "LABEL",
+            "x": 394,
+            "y": 1538.140625,
+            "width": 652,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 394,
+            "y": 1637.71875,
+            "width": 652,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.Your visit (4.35:1)",
+            "tag": "LABEL",
+            "x": 394,
+            "y": 1767.5,
+            "width": 652,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 394,
+            "y": 1867.078125,
+            "width": 652,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.03 (4.35:1)",
+            "tag": "LABEL",
+            "x": 394,
+            "y": 1996.859375,
+            "width": 652,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 394,
+            "y": 2096.4375,
+            "width": 652,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.Confirmation (4.35:1)",
+            "tag": "LABEL",
+            "x": 394,
+            "y": 2226.21875,
+            "width": 652,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 394,
+            "y": 2325.796875,
+            "width": 652,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.Administrative Facility Fee:",
+            "tag": "LABEL",
+            "x": 394,
+            "y": 2455.578125,
+            "width": 652,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 394,
+            "y": 2555.15625,
+            "width": 652,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Apply Selected Changes",
+            "tag": "BUTTON",
+            "x": 814.453125,
+            "y": 2691.9375,
+            "width": 248.546875,
+            "height": 52,
+            "fontSize": 16
+          }
+        ],
+        "smallTargets": [],
+        "textOverflow": [],
+        "assistant": {
+          "x": 799.59375,
+          "y": 173.890625,
+          "width": 608.40625,
+          "height": 840
+        },
+        "receiptTotals": null,
+        "focusedElement": {
+          "name": "Technical rule details",
+          "tag": "SUMMARY"
+        }
+      },
+      "contrast": {
+        "violations": [],
+        "incomplete": [],
+        "manualGlyphContrast": [],
+        "unresolved": [],
+        "thresholds": [
+          "7:1"
+        ],
+        "measuredPairs": 21,
+        "minimumMeasuredRatio": 8.85
+      }
+    },
+    {
+      "label": "applied-1440",
+      "layout": {
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "documentWidth": 1440,
+        "scopeWidth": 1440,
+        "scopeClientWidth": 1440,
+        "controls": [
+          {
+            "name": "ClearViewOn-device checks · No page uploads",
+            "tag": "BUTTON",
+            "x": 32,
+            "y": 3.5,
+            "width": 286.140625,
+            "height": 56,
+            "fontSize": 16
+          },
+          {
+            "name": "1. Medical Bill",
+            "tag": "BUTTON",
+            "x": 541.53125,
+            "y": 9.5,
+            "width": 132.953125,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "2. Internet Checkout",
+            "tag": "BUTTON",
+            "x": 678.484375,
+            "y": 9.5,
+            "width": 183.125,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "3. Senior Tax Form",
+            "tag": "BUTTON",
+            "x": 865.609375,
+            "y": 9.5,
+            "width": 169.953125,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Reset Demo",
+            "tag": "BUTTON",
+            "x": 1258.9375,
+            "y": 9.5,
+            "width": 149.0625,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Rescan portal",
+            "tag": "BUTTON",
+            "x": 1111.46875,
+            "y": 95.9375,
+            "width": 110.9375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Export report",
+            "tag": "SUMMARY",
+            "x": 1230.40625,
+            "y": 95.9375,
+            "width": 177.59375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Open sample",
+            "tag": "A",
+            "x": 653.03125,
+            "y": 202.28125,
+            "width": 122.5625,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Restore Original Page",
+            "tag": "BUTTON",
+            "x": 820.59375,
+            "y": 412.46875,
+            "width": 566.40625,
+            "height": 52,
+            "fontSize": 16
+          },
+          {
+            "name": "Outpatient Visit Copay Visit copayFind on Page$185.00",
+            "tag": "BUTTON",
+            "x": 820.59375,
+            "y": 1101.578125,
+            "width": 566.40625,
+            "height": 124.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Administrative Facility FeeIncluded chargeFind on Page$149.00",
+            "tag": "BUTTON",
+            "x": 820.59375,
+            "y": 1226.171875,
+            "width": 566.40625,
+            "height": 124.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "1 other price to check separately",
+            "tag": "SUMMARY",
+            "x": 820.59375,
+            "y": 1486.34375,
+            "width": 566.40625,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Find on Page: Priority Telehealth Membership Enroll in on-demand care. Billed monthly. $29.99/mo Recommended",
+            "tag": "BUTTON",
+            "x": 820.59375,
+            "y": 1541.9375,
+            "width": 216.671875,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "All items",
+            "tag": "BUTTON",
+            "x": 820.59375,
+            "y": 1811.71875,
+            "width": 91.25,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Charges & choices",
+            "tag": "BUTTON",
+            "x": 919.84375,
+            "y": 1811.71875,
+            "width": 169.109375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Reading & controls",
+            "tag": "BUTTON",
+            "x": 1096.953125,
+            "y": 1811.71875,
+            "width": 169.46875,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 820.59375,
+            "y": 2066.90625,
+            "width": 566.40625,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Live workspace",
+            "tag": "BUTTON",
+            "x": 682.890625,
+            "y": 1096.453125,
+            "width": 120.109375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Open report",
+            "tag": "BUTTON",
+            "x": 823,
+            "y": 1096.453125,
+            "width": 116.21875,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Get extension",
+            "tag": "BUTTON",
+            "x": 959.21875,
+            "y": 1096.453125,
+            "width": 129.609375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Project & Screenshots",
+            "tag": "A",
+            "x": 1108.828125,
+            "y": 1096.453125,
+            "width": 168.671875,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "View source ↗",
+            "tag": "A",
+            "x": 1297.5,
+            "y": 1096.453125,
+            "width": 110.5,
+            "height": 44,
+            "fontSize": 16
+          }
+        ],
+        "smallTargets": [],
+        "textOverflow": [],
+        "assistant": {
+          "x": 799.59375,
+          "y": 198.28125,
+          "width": 608.40625,
+          "height": 840
+        },
+        "receiptTotals": {
+          "x": 820.59375,
+          "y": 700.84375,
+          "width": 566.40625,
+          "height": 106.1875
+        },
+        "focusedElement": {
+          "name": "Restore Original Page",
+          "tag": "BUTTON"
+        }
+      },
+      "contrast": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  "p > span"
+                ],
+                "html": "<span>→</span>",
+                "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters",
+                "checks": [
+                  {
+                    "messageKey": "nonBmp"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "manualGlyphContrast": [
+          {
+            "target": [
+              "p > span"
+            ],
+            "text": "→",
+            "resolved": true,
+            "method": "Computed flat CSS color stack, WCAG relative luminance",
+            "foreground": "rgb(6, 95, 70)",
+            "background": [
+              236,
+              253,
+              245
+            ],
+            "stack": [
+              {
+                "tag": "HTML",
+                "color": "rgb(246, 245, 241)"
+              },
+              {
+                "tag": "BODY",
+                "color": "rgb(246, 245, 241)"
+              },
+              {
+                "tag": "SECTION",
+                "color": "rgb(255, 255, 255)"
+              },
+              {
+                "tag": "DIV",
+                "color": "rgb(236, 253, 245)"
+              }
+            ],
+            "ratio": 7.294077894689702,
+            "requiredRatio": 7,
+            "passes": true
+          }
+        ],
+        "unresolved": [],
+        "thresholds": [
+          "7:1"
+        ],
+        "measuredPairs": 68,
+        "minimumMeasuredRatio": 7.29
+      }
+    },
+    {
+      "label": "initial-2560",
+      "layout": {
+        "viewport": {
+          "width": 2560,
+          "height": 1000
+        },
+        "documentWidth": 2560,
+        "scopeWidth": 1680,
+        "scopeClientWidth": 1680,
+        "controls": [
+          {
+            "name": "ClearViewOn-device checks · No page uploads",
+            "tag": "BUTTON",
+            "x": 472,
+            "y": 3.5,
+            "width": 286.140625,
+            "height": 56,
+            "fontSize": 16
+          },
+          {
+            "name": "1. Medical Bill",
+            "tag": "BUTTON",
+            "x": 1101.53125,
+            "y": 9.5,
+            "width": 132.953125,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "2. Internet Checkout",
+            "tag": "BUTTON",
+            "x": 1238.484375,
+            "y": 9.5,
+            "width": 183.125,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "3. Senior Tax Form",
+            "tag": "BUTTON",
+            "x": 1425.609375,
+            "y": 9.5,
+            "width": 169.953125,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Reset Demo",
+            "tag": "BUTTON",
+            "x": 1938.9375,
+            "y": 9.5,
+            "width": 149.0625,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Rescan portal",
+            "tag": "BUTTON",
+            "x": 1791.46875,
+            "y": 95.9375,
+            "width": 110.9375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Export report",
+            "tag": "SUMMARY",
+            "x": 1910.40625,
+            "y": 95.9375,
+            "width": 177.59375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Open sample",
+            "tag": "A",
+            "x": 1225.03125,
+            "y": 177.890625,
+            "width": 122.5625,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Review Suggested Changes",
+            "tag": "BUTTON",
+            "x": 1392.59375,
+            "y": 548.265625,
+            "width": 674.40625,
+            "height": 52,
+            "fontSize": 16
+          },
+          {
+            "name": "Outpatient Visit Copay Visit copayFind on Page$185.00",
+            "tag": "BUTTON",
+            "x": 1392.59375,
+            "y": 992.21875,
+            "width": 674.40625,
+            "height": 124.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Administrative Facility FeeHard-to-read feeFind on Page$149.00",
+            "tag": "BUTTON",
+            "x": 1392.59375,
+            "y": 1116.8125,
+            "width": 674.40625,
+            "height": 124.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Priority Telehealth Membership Enroll in on-demand care. Billed monthly. RecommendedSelected add-onF",
+            "tag": "BUTTON",
+            "x": 1392.59375,
+            "y": 1241.40625,
+            "width": 674.40625,
+            "height": 149.390625,
+            "fontSize": 16
+          },
+          {
+            "name": "All items",
+            "tag": "BUTTON",
+            "x": 1392.59375,
+            "y": 1606.578125,
+            "width": 91.25,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Charges & choices",
+            "tag": "BUTTON",
+            "x": 1491.84375,
+            "y": 1606.578125,
+            "width": 169.109375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Reading & controls",
+            "tag": "BUTTON",
+            "x": 1668.953125,
+            "y": 1606.578125,
+            "width": 169.46875,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Find on Page: A price is easy to miss",
+            "tag": "BUTTON",
+            "x": 1392.59375,
+            "y": 1908.75,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 1392.59375,
+            "y": 1964.34375,
+            "width": 674.40625,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: A $29.99/mo extra is already selected",
+            "tag": "BUTTON",
+            "x": 1392.59375,
+            "y": 2262.90625,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 1392.59375,
+            "y": 2318.5,
+            "width": 674.40625,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: A form field needs a clear label",
+            "tag": "BUTTON",
+            "x": 1392.59375,
+            "y": 2591.46875,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 1392.59375,
+            "y": 2647.0625,
+            "width": 674.40625,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: A form field needs a clear label",
+            "tag": "BUTTON",
+            "x": 1392.59375,
+            "y": 2920.03125,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 1392.59375,
+            "y": 2975.625,
+            "width": 674.40625,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: A button is hard to use with a keyboard",
+            "tag": "BUTTON",
+            "x": 1392.59375,
+            "y": 3248.59375,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 1392.59375,
+            "y": 3304.1875,
+            "width": 674.40625,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 1392.59375,
+            "y": 3577.15625,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 1392.59375,
+            "y": 3632.75,
+            "width": 674.40625,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 1392.59375,
+            "y": 3905.71875,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 1392.59375,
+            "y": 3961.3125,
+            "width": 674.40625,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 1392.59375,
+            "y": 4234.28125,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 1392.59375,
+            "y": 4289.875,
+            "width": 674.40625,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 1392.59375,
+            "y": 4562.84375,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 1392.59375,
+            "y": 4618.4375,
+            "width": 674.40625,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Find on Page: Text is difficult to read",
+            "tag": "BUTTON",
+            "x": 1392.59375,
+            "y": 4891.40625,
+            "width": 155.34375,
+            "height": 45.59375,
+            "fontSize": 16
+          },
+          {
+            "name": "Rule ID & WCAG Reference",
+            "tag": "SUMMARY",
+            "x": 1392.59375,
+            "y": 4947,
+            "width": 674.40625,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 1392.59375,
+            "y": 5057.390625,
+            "width": 674.40625,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Live workspace",
+            "tag": "BUTTON",
+            "x": 1362.890625,
+            "y": 1072.0625,
+            "width": 120.109375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Open report",
+            "tag": "BUTTON",
+            "x": 1503,
+            "y": 1072.0625,
+            "width": 116.21875,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Get extension",
+            "tag": "BUTTON",
+            "x": 1639.21875,
+            "y": 1072.0625,
+            "width": 129.609375,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Project & Screenshots",
+            "tag": "A",
+            "x": 1788.828125,
+            "y": 1072.0625,
+            "width": 168.671875,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "View source ↗",
+            "tag": "A",
+            "x": 1977.5,
+            "y": 1072.0625,
+            "width": 110.5,
+            "height": 44,
+            "fontSize": 16
+          }
+        ],
+        "smallTargets": [],
+        "textOverflow": [],
+        "assistant": {
+          "x": 1371.59375,
+          "y": 173.890625,
+          "width": 716.40625,
+          "height": 840
+        },
+        "receiptTotals": {
+          "x": 1392.59375,
+          "y": 747.859375,
+          "width": 674.40625,
+          "height": 106.1875
+        },
+        "focusedElement": {
+          "name": "Skip to inspectorClearViewOn-device checks · No page uploads1. Medical Bill2. Internet Checkout3. Se",
+          "tag": "BODY"
+        }
+      },
+      "contrast": {
+        "violations": [],
+        "incomplete": [],
+        "manualGlyphContrast": [],
+        "unresolved": [],
+        "thresholds": [
+          "7:1"
+        ],
+        "measuredPairs": 124,
+        "minimumMeasuredRatio": 7.59
+      }
+    },
+    {
+      "label": "review-expanded-2560",
+      "layout": {
+        "viewport": {
+          "width": 2560,
+          "height": 1000
+        },
+        "documentWidth": 2560,
+        "scopeWidth": 738,
+        "scopeClientWidth": 738,
+        "controls": [
+          {
+            "name": "Close repair review",
+            "tag": "BUTTON",
+            "x": 1579,
+            "y": 51,
+            "width": 44,
+            "height": 44,
+            "fontSize": 16
+          },
+          {
+            "name": "Financial terms are hard to seeSafe Mode highlights these terms. Check whether they apply to you.Adm",
+            "tag": "LABEL",
+            "x": 954,
+            "y": 343.359375,
+            "width": 652,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 954,
+            "y": 442.9375,
+            "width": 652,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Uncheck selected add-onYou can choose to clear this option. Confirm the page accepts the change.Prio",
+            "tag": "LABEL",
+            "x": 954,
+            "y": 572.71875,
+            "width": 652,
+            "height": 111.96875,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 954,
+            "y": 694.6875,
+            "width": 652,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Form field has no labelSafe Mode infers an accessible label. Confirm that its wording is correct.MM ",
+            "tag": "LABEL",
+            "x": 954,
+            "y": 824.46875,
+            "width": 652,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 954,
+            "y": 924.046875,
+            "width": 652,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Form field has no labelSafe Mode infers an accessible label. Confirm that its wording is correct.Mem",
+            "tag": "LABEL",
+            "x": 954,
+            "y": 1053.828125,
+            "width": 652,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 954,
+            "y": 1153.40625,
+            "width": 652,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Clickable control lacks keyboard accessSafe Mode adds button semantics, natural focus order, and Ent",
+            "tag": "LABEL",
+            "x": 954,
+            "y": 1283.1875,
+            "width": 652,
+            "height": 115.171875,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 954,
+            "y": 1408.359375,
+            "width": 652,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.01 (4.35:1)",
+            "tag": "LABEL",
+            "x": 954,
+            "y": 1538.140625,
+            "width": 652,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 954,
+            "y": 1637.71875,
+            "width": 652,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.Your visit (4.35:1)",
+            "tag": "LABEL",
+            "x": 954,
+            "y": 1767.5,
+            "width": 652,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 954,
+            "y": 1867.078125,
+            "width": 652,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.03 (4.35:1)",
+            "tag": "LABEL",
+            "x": 954,
+            "y": 1996.859375,
+            "width": 652,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 954,
+            "y": 2096.4375,
+            "width": 652,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.Confirmation (4.35:1)",
+            "tag": "LABEL",
+            "x": 954,
+            "y": 2226.21875,
+            "width": 652,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 954,
+            "y": 2325.796875,
+            "width": 652,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Text is difficult to readSafe Mode adds readable, high-contrast styling.Administrative Facility Fee:",
+            "tag": "LABEL",
+            "x": 954,
+            "y": 2455.578125,
+            "width": 652,
+            "height": 89.578125,
+            "fontSize": 16
+          },
+          {
+            "name": "Technical rule details",
+            "tag": "SUMMARY",
+            "x": 954,
+            "y": 2555.15625,
+            "width": 652,
+            "height": 44.390625,
+            "fontSize": 14
+          },
+          {
+            "name": "Apply Selected Changes",
+            "tag": "BUTTON",
+            "x": 1374.453125,
+            "y": 2691.9375,
+            "width": 248.546875,
+            "height": 52,
+            "fontSize": 16
+          }
+        ],
+        "smallTargets": [],
+        "textOverflow": [],
+        "assistant": {
+          "x": 1371.59375,
+          "y": 173.890625,
+          "width": 716.40625,
+          "height": 840
+        },
+        "receiptTotals": null,
+        "focusedElement": {
+          "name": "Technical rule details",
+          "tag": "SUMMARY"
+        }
+      },
+      "contrast": {
+        "violations": [],
+        "incomplete": [],
+        "manualGlyphContrast": [],
+        "unresolved": [],
+        "thresholds": [
+          "7:1"
+        ],
+        "measuredPairs": 21,
+        "minimumMeasuredRatio": 8.85
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/initial-320.png",
+      "description": "Initial viewport at 320px; no styles changed.",
+      "width": 320,
+      "height": 1000,
+      "bytes": 59910,
+      "sha256": "353710bb4d9b96e40f3c88d4312c8c1348f8cdee31ed2a9374d73dae2265a922"
+    },
+    {
+      "file": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/assistant-320.png",
+      "description": "Initial assistant at 320px, scrolled to its heading.",
+      "width": 320,
+      "height": 1000,
+      "bytes": 57419,
+      "sha256": "b4a3f76480934779a1defc22767e6126eb438c3022db53c8596eeea884df270f"
+    },
+    {
+      "file": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/review-320.png",
+      "description": "Review dialog at 320px before expanding technical details; no changes applied.",
+      "width": 320,
+      "height": 1000,
+      "bytes": 71431,
+      "sha256": "634305b4c0c8295cbc7670ff2031c9287771a68bc546b0312f7ccedf1afcf70d"
+    },
+    {
+      "file": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/review-expanded-320.png",
+      "description": "Review dialog at 320px; all technical disclosures expanded, no changes applied.",
+      "width": 320,
+      "height": 1000,
+      "bytes": 69922,
+      "sha256": "26bfac06c28738d33bcd72844d6905541a610021f9a8f6a0d8ef7ccc127caa32"
+    },
+    {
+      "file": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/initial-375.png",
+      "description": "Initial viewport at 375px; no styles changed.",
+      "width": 375,
+      "height": 1000,
+      "bytes": 61511,
+      "sha256": "3a47102f30cddf0b896dc68ade8a15448f8bd325c748b5fb66fd4d1336316b1c"
+    },
+    {
+      "file": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/assistant-375.png",
+      "description": "Initial assistant at 375px, scrolled to its heading.",
+      "width": 375,
+      "height": 1000,
+      "bytes": 66967,
+      "sha256": "02b82c56cb66a49272790532bbcb51984c371fd557f07fd64615ccf8f19c36f1"
+    },
+    {
+      "file": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/review-375.png",
+      "description": "Review dialog at 375px before expanding technical details; no changes applied.",
+      "width": 375,
+      "height": 1000,
+      "bytes": 82118,
+      "sha256": "696ef413c8be71618cbd7f8ae6a68b6cc6475bea10544cdf454e199b7024a46a"
+    },
+    {
+      "file": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/review-expanded-375.png",
+      "description": "Review dialog at 375px; all technical disclosures expanded, no changes applied.",
+      "width": 375,
+      "height": 1000,
+      "bytes": 80407,
+      "sha256": "39ce77e1676810865a4014e95a8459d76cfd6db4a8d927972e4bfb45857cce46"
+    },
+    {
+      "file": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/initial-661.png",
+      "description": "Initial viewport at 661px; no styles changed.",
+      "width": 661,
+      "height": 1000,
+      "bytes": 100548,
+      "sha256": "c7ac595523e5d169e3fbf521fbac165c0b436fe97dff54217641c115187038cb"
+    },
+    {
+      "file": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/assistant-661.png",
+      "description": "Initial assistant at 661px, scrolled to its heading.",
+      "width": 661,
+      "height": 1000,
+      "bytes": 97853,
+      "sha256": "eed3519c90b727b0aa13052b169ccd3864a2d7fa4bacce8ac64d40b664251c99"
+    },
+    {
+      "file": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/review-661.png",
+      "description": "Review dialog at 661px before expanding technical details; no changes applied.",
+      "width": 661,
+      "height": 1000,
+      "bytes": 106091,
+      "sha256": "a374bfa5a082ec796613e54ce381eb0fafd52eaaf29276899b4b1ea2a9ed89b6"
+    },
+    {
+      "file": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/review-expanded-661.png",
+      "description": "Review dialog at 661px; all technical disclosures expanded, no changes applied.",
+      "width": 661,
+      "height": 1000,
+      "bytes": 103953,
+      "sha256": "9d248ea5c096d188632f319e0a8167ba082ba905573229538bf801b85f632898"
+    },
+    {
+      "file": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/initial-768.png",
+      "description": "Initial viewport at 768px; no styles changed.",
+      "width": 768,
+      "height": 1000,
+      "bytes": 109597,
+      "sha256": "c6c36ba3097c89dfd7184f37ece3b2d4a6eadd198bd4f355f46c0766df669f6f"
+    },
+    {
+      "file": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/assistant-768.png",
+      "description": "Initial assistant at 768px, scrolled to its heading.",
+      "width": 768,
+      "height": 1000,
+      "bytes": 100634,
+      "sha256": "b75312cdd9060653f5c15be89ff13890f3d1479336142ce10b8de81778d62eb6"
+    },
+    {
+      "file": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/review-768.png",
+      "description": "Review dialog at 768px before expanding technical details; no changes applied.",
+      "width": 768,
+      "height": 1000,
+      "bytes": 107799,
+      "sha256": "5ae34c7d1b46be698aaa2e7870326553cf7f27d9a306cd6528c828e463afb66c"
+    },
+    {
+      "file": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/review-expanded-768.png",
+      "description": "Review dialog at 768px; all technical disclosures expanded, no changes applied.",
+      "width": 768,
+      "height": 1000,
+      "bytes": 102272,
+      "sha256": "ef10784f751e6b9cbdee50fe04ea3525c6108340949494449bd2c43f7c6016b3"
+    },
+    {
+      "file": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/initial-1440.png",
+      "description": "Initial viewport at 1440px; no styles changed.",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 205585,
+      "sha256": "2483a447ebf4923e1f9da6df345abe53ee18ff1671f25d1acc14dd510a82e35c"
+    },
+    {
+      "file": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/review-1440.png",
+      "description": "Review dialog at 1440px before expanding technical details; no changes applied.",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 242268,
+      "sha256": "32000324a10305df238b5e3f42f494d8519e2d77b1c0131b85d824a8b8f79ae0"
+    },
+    {
+      "file": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/review-expanded-1440.png",
+      "description": "Review dialog at 1440px; all technical disclosures expanded, no changes applied.",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 239513,
+      "sha256": "6efd25f21a27caae5f8d70862e1be15776b4c95d79535df27a0c1dc3464fc5bd"
+    },
+    {
+      "file": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/applied-1440.png",
+      "description": "Fictional medical sample after explicit optional-membership removal: due today $334.00; recurring $0.00.",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 212414,
+      "sha256": "8ffbca3b32024f7321057c1690b084b9d37f42dd81da6ed00bdf89e0939a2f11"
+    },
+    {
+      "file": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/initial-2560.png",
+      "description": "Initial viewport at 2560px; no styles changed.",
+      "width": 2560,
+      "height": 1000,
+      "bytes": 211933,
+      "sha256": "54766439e54ef00807f255235381d5e338aa807369494ad0cbe802762e34d11e"
+    },
+    {
+      "file": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/review-2560.png",
+      "description": "Review dialog at 2560px before expanding technical details; no changes applied.",
+      "width": 2560,
+      "height": 1000,
+      "bytes": 255099,
+      "sha256": "764d7c37129a1099a4554868e622574b87ab63bd50067321bf60fac91f057132"
+    },
+    {
+      "file": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/review-expanded-2560.png",
+      "description": "Review dialog at 2560px; all technical disclosures expanded, no changes applied.",
+      "width": 2560,
+      "height": 1000,
+      "bytes": 252263,
+      "sha256": "31126a4fc982292ed75045605b07828905c702ff113abf351961bad3bb1f1280"
+    }
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "limitations": {
+    "nativeBrowserZoom": "UNKNOWN",
+    "screenReader": "UNKNOWN",
+    "fullWCAGConformance": "NOT CLAIMED",
+    "visualRegression": "INCONCLUSIVE: no approved visual baseline is supplied; screenshots require visual review.",
+    "textExpansion": "Existing sandbox.spec.ts doubles the two dollar readouts. Full 200% text expansion and native 200% zoom are not measured by that test.",
+    "performanceVitals": "NOT MEASURED: this focused review does not benchmark local development-server performance."
+  },
+  "browser": "159.0.8154.6",
+  "calibration": {
+    "failedTargets": [
+      "#large",
+      "#normal"
+    ],
+    "incomplete": [],
+    "data": [
+      {
+        "fgColor": "#666666",
+        "bgColor": "#ffffff",
+        "contrastRatio": 5.74,
+        "fontSize": "12.0pt (16px)",
+        "fontWeight": "normal",
+        "messageKey": null,
+        "expectedContrastRatio": "7:1"
+      },
+      {
+        "fgColor": "#666666",
+        "bgColor": "#ffffff",
+        "contrastRatio": 5.74,
+        "fontSize": "24.0pt (32px)",
+        "fontWeight": "normal",
+        "messageKey": null,
+        "expectedContrastRatio": "7:1"
+      }
+    ]
+  },
+  "finishedAt": "2026-11-30T02:17:34.501Z",
+  "evidenceCopies": [
+    {
+      "file": "workspace-1440.png",
+      "original": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/initial-1440.png",
+      "sha256": "2483a447ebf4923e1f9da6df345abe53ee18ff1671f25d1acc14dd510a82e35c"
+    },
+    {
+      "file": "review-1440.png",
+      "original": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/review-1440.png",
+      "sha256": "32000324a10305df238b5e3f42f494d8519e2d77b1c0131b85d824a8b8f79ae0"
+    },
+    {
+      "file": "applied-1440.png",
+      "original": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/applied-1440.png",
+      "sha256": "8ffbca3b32024f7321057c1690b084b9d37f42dd81da6ed00bdf89e0939a2f11"
+    },
+    {
+      "file": "assistant-375.png",
+      "original": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/assistant-375.png",
+      "sha256": "02b82c56cb66a49272790532bbcb51984c371fd557f07fd64615ccf8f19c36f1"
+    },
+    {
+      "file": "review-expanded-375.png",
+      "original": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/review-expanded-375.png",
+      "sha256": "39ce77e1676810865a4014e95a8459d76cfd6db4a8d927972e4bfb45857cce46"
+    },
+    {
+      "file": "workspace-661.png",
+      "original": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/initial-661.png",
+      "sha256": "c7ac595523e5d169e3fbf521fbac165c0b436fe97dff54217641c115187038cb"
+    }
+  ],
+  "comparisons": [
+    {
+      "viewportWidth": 661,
+      "viewportHeight": 1000,
+      "before": "work/visible-ui-refresh-20261129/before/workspace-661.png",
+      "beforeSha256": "c55e808ad1c47c4fd77714032a8c67ffb8df1fadda2f58019aec74f4be1ae6aa",
+      "beforeCapturedAt": "2026-11-30T02:02:16.812Z",
+      "after": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/initial-661.png",
+      "afterSha256": "c7ac595523e5d169e3fbf521fbac165c0b436fe97dff54217641c115187038cb",
+      "comparison": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/comparison-661.png",
+      "comparisonSha256": "1252ad85c1dce1de0600e305873d46f0f81edc36560fb9fff04594f4f63c99d8",
+      "changedPixels": 290842,
+      "totalPixels": 661000,
+      "method": "Native screenshots pasted without scaling, retouching or color changes. Only labels and a gutter were added.",
+      "limitation": "Raw pixel difference proves image change, not usability or accessibility quality."
+    },
+    {
+      "viewportWidth": 1440,
+      "viewportHeight": 1000,
+      "before": "work/visible-ui-refresh-20261129/before/workspace-1440.png",
+      "beforeSha256": "94231bf43a24bacbbd9f7a0f41273bff46dea5858abfaa429060f317356c87da",
+      "beforeCapturedAt": "2026-11-30T02:02:16.812Z",
+      "after": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/initial-1440.png",
+      "afterSha256": "2483a447ebf4923e1f9da6df345abe53ee18ff1671f25d1acc14dd510a82e35c",
+      "comparison": "work/visible-ui-refresh-20261129/final-typography-2026-11-30T02-17-20.347Z/comparison-1440.png",
+      "comparisonSha256": "a626fc76b41cc48004914847da850bd44275b3c41522a977dc7c0044cce01ae4",
+      "changedPixels": 495825,
+      "totalPixels": 1440000,
+      "method": "Native screenshots pasted without scaling, retouching or color changes. Only labels and a gutter were added.",
+      "limitation": "Raw pixel difference proves image change, not usability or accessibility quality."
+    }
+  ],
+  "iterationEvidence": {
+    "file": "iteration-1-661.png",
+    "sha256": "092cc87140f32fa35a1674c0c4f90e1c7bdf134d761af3b70506d38b479931a3",
+    "observation": "First preview pushed identified totals below the initial 1000px viewport at 661px. This was a usability tradeoff, not an automated accessibility failure.",
+    "resolution": "Compact counts, an unboxed action area, and receipt totals before instructions restored both amounts to the initial viewport."
+  },
+  "typographyCorrection": {
+    "baseline": "Broader browser suite: 26 passed, 3 failed at 375px, 768px and 1440px.",
+    "error": "Text From the page: 14px < 16",
+    "cause": "Source-evidence guidance was styled as 14px metadata; the body-guidance minimum is 16px. This was not a contrast failure.",
+    "correction": ".finding-evidence-label font-size changed from 14px to 16px before this final recapture.",
+    "baselineLog": "work/visible-ui-refresh-20261129/typography-baseline.log",
+    "baselineLogSha256": "e5702667b2900a4a74b1e5ed758c71374774f443ec2824fbbeffc2a6dbda063c"
+  }
+}

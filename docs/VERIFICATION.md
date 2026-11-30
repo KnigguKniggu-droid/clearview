@@ -2,7 +2,11 @@
 
 Checks began November 26, 2026. Each section identifies its revision or stage. Later evidence supersedes earlier measurements only for the stated check.
 
-## Current stage — published UI and opening reliability release, November 29, 2026
+## Latest visual refresh — November 29, 2026
+
+The stronger composition and its final local verification are recorded in [the visible refresh report](VISIBLE_UI_REFRESH_2026-11-29.md). Its actual before/after images and scoped checks are in [the evidence report](evidence/visible-ui-refresh-2026-11-29/README.md). Publication verification is in progress. The preceding published stage below remains historical evidence.
+
+## Preceding published UI and opening reliability release, November 29, 2026
 
 Runtime `11daa20c6759df3123d40883e49e47297517528d` was pushed to [GitHub main](https://github.com/KnigguKniggu-droid/clearview/commit/11daa20c6759df3123d40883e49e47297517528d) and deployed to [the production sandbox](https://clearview-brown.vercel.app). Vercel deployment `dpl_7PoqcKvtUVGF4AfnyQ2fp8pDZ36t` is READY at [its deployment URL](https://clearview-a9pjio9md-kartikeya-lathi.vercel.app), with the production alias assigned. All 34 deployed files match the final local build; five route/security-header checks pass. The production browser suite passed 29/29 in 45.1 seconds, exit 0 (`work/ui-release-deployed-web.log`). See [the deployment receipt](evidence/ui-release-deployment-2026-11-29.json). [GitHub Actions run 46338617805](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46338617805) completed SUCCESS for this runtime; see [the CI receipt](evidence/ui-release-ci-2026-11-29.json).
 
