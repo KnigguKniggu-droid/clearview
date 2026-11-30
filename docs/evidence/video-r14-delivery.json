@@ -1,0 +1,132 @@
+{
+  "checkedAt": "2026-11-30T04:29:38.036580+00:00",
+  "revision": "R14",
+  "status": "TECHNICAL_AND_SAMPLED_VISUAL_PASS_LISTENING_UNKNOWN",
+  "deliveryManifestSha256": "d775b9b612d33888fb464999f307243c234d76f37c902f173e472b8c3fda33a4",
+  "durationSeconds": 121.4,
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "files": {
+    "ClearView-R14-1080p60.mp4": {
+      "sha256": "61410de3fe809e071163c0257305f7ef03177ed07886c126a4c6051a6b181f7c",
+      "bytes": 40412046
+    },
+    "ClearView-R14-Liam-Narration.mp3": {
+      "sha256": "c70b9340c1373429fb0e4ddb678a098aeba7bb963f0d8873c78f3410f1f3dbbb",
+      "bytes": 1816103
+    },
+    "ClearView-R14.srt": {
+      "sha256": "f34b66dddd2122186b4c18aaf0f0836bdac7c604747c921e1a9c33818125d366",
+      "bytes": 3338
+    },
+    "ClearView-R14-transcript.txt": {
+      "sha256": "1c315b85cb5cb6b87ded4d22c9dec844e700619c0e4c447bcf7cc428aa12c0e9",
+      "bytes": 2069
+    },
+    "ClearView-R14-poster.jpg": {
+      "sha256": "ff249c435e332dc2d1d6635be0aae9454d9ae1e4d16843b60066b84784ca050a",
+      "bytes": 351058
+    },
+    "ClearView-R14-storyboard.jpg": {
+      "sha256": "88df71ff5f778a962dde1e8d53df0ae73aae6d068ac2606eb3eb89eb9b3e57ea",
+      "bytes": 567161
+    },
+    "ClearView-R14-before-after.jpg": {
+      "sha256": "52cdb71e423c52427b3693a92c67b7f3bfebed263fc31bcd9122db82f684e9f6",
+      "bytes": 539050
+    },
+    "ClearView-R14-storyboard.json": {
+      "sha256": "49f27bdd9e0d1427ec94de69a75526fd7879c6ea2e73b278d4f9f9616ebe435f",
+      "bytes": 2049
+    },
+    "ClearView-R14-before-after.json": {
+      "sha256": "9944018e07cadea364e1bd16c4976e4e75e0361a6b8b14055113c537b63de791",
+      "bytes": 2153
+    },
+    "README.md": {
+      "sha256": "d125677e9f62afe368fbba35d5e7d41b8c41e1c1c0829ca05e818b6528e2d983",
+      "bytes": 1762
+    },
+    "QA.md": {
+      "sha256": "feffd6012d1fc9e20218388e6f3e450ffced03c9b18fb664569156c367e542b7",
+      "bytes": 3934
+    },
+    "CREDITS.md": {
+      "sha256": "8f9027fe8f77165b5394ad1451a489f08f957ceac1806ef9b25ecfbd99d5a2eb",
+      "bytes": 1367
+    }
+  },
+  "localEvidence": [
+    {
+      "pathRelativeToTaskWorkspace": "work/video-v9/qa/encoded-proofs/run-20261130T042200.889178Z-61410de3fe80/REPORT.json",
+      "sha256": "077d0d6890edb04a16d819569200c62a364a865c3cca77a39789b5567d365b6f"
+    },
+    {
+      "pathRelativeToTaskWorkspace": "work/video-v9/design/lead-review-final.json",
+      "sha256": "a3ec28cb8f4f81d86c06af8e0cb71d4ed3b80bda1ed67f70c5273246770271de"
+    },
+    {
+      "pathRelativeToTaskWorkspace": "work/video-v9/design/critic-final-encoded.json",
+      "sha256": "69d2903c2698b59577e6d8e143ad508b0f309d1fd6be0224e5746208f42a7bda"
+    },
+    {
+      "pathRelativeToTaskWorkspace": "work/video-v9/design/critic-strict-footage-final.json",
+      "sha256": "610228f4153e503b82451d9088ea7d3cfdbb09595b0fc4b0c5028b3e31ea9e2f"
+    },
+    {
+      "pathRelativeToTaskWorkspace": "work/video-v9/out/render-20261130T040816.376303Z-a2276805/receipt.json",
+      "sha256": "2673e9215f628cd6484c1c7335cf3957530e81fae3ac88aac6e68556fdea0ba1"
+    },
+    {
+      "pathRelativeToTaskWorkspace": "work/video-v7/audio-mixes/mix-20261129T184805.386238Z-78488c66/RECEIPT.json",
+      "sha256": "ee8c1901fe345d9def5129d1f0f907293e5e9f8621192c9036f25371604398b6"
+    },
+    {
+      "pathRelativeToTaskWorkspace": "work/video-v9/captions/receipt.json",
+      "sha256": "9e254a73f653a1a18321c3f80fc8b670ac2d45bf131f9ff1d7cc053efc609826"
+    },
+    {
+      "pathRelativeToTaskWorkspace": "work/video-v9/design/caption-audit.md",
+      "sha256": "1570083e671f8281b5fd3f84660076f3f0a7f5752807737053d6dd807138118c"
+    },
+    {
+      "pathRelativeToTaskWorkspace": "work/video-v9/assets/background-receipt.json",
+      "sha256": "2c8074861a728a1636d428e9c2d9400947cb7c4b783975e11a4d3a8438948196"
+    },
+    {
+      "pathRelativeToTaskWorkspace": "work/video-v9/captures/current-1796011002278/receipt.json",
+      "sha256": "e7d00a8f9f50bfb4c9286030a8b5ec903f81a462e9c0f3b757a834d31c4b7a3e"
+    }
+  ],
+  "scope": "Local delivery identity and recorded technical, caption, and sampled visual checks. Media and full local evidence are not published in this repository.",
+  "verification": {
+    "decodedVideoFrames": 7284,
+    "decodedAudioThroughEof": true,
+    "compressedVideoPacketsIdenticalToApprovedRender": 7284,
+    "compressedAudioPacketsIdenticalToApprovedMix": 5692,
+    "maximumMuxPtsDifferenceSeconds": 0,
+    "integratedLufs": -14.17,
+    "truePeakDbTP": -1.37,
+    "captionCues": 37,
+    "captionMaximumCharactersPerLine": 42,
+    "captionMaximumCharactersPerSecond": 20,
+    "captionMinimumDurationSeconds": 1.12,
+    "strictReadableProductFrames": 4535,
+    "strictReadableProductPercent": 62.25974739154311,
+    "leadFinalReview": "PASS_BOUNDED",
+    "independentFinalReview": "PASS_BOUNDED",
+    "finalPackageCreditsCheck": "PASS_BOUNDED"
+  },
+  "currentOpeningAndEndingRuntime": "aad848bcef575d4e42d9f0b555b3a4c69dcff5d6",
+  "earlierActionFootage": "Explicitly labeled Earlier prototype. Recorded counts are historical.",
+  "humanListening": "UNKNOWN",
+  "continuousPlayback": "UNKNOWN",
+  "externalFilmPublication": false,
+  "limitations": [
+    "Sampled visual review does not establish continuous playback or audience comprehension.",
+    "Small inherited page prose and natural viewport clipping remain.",
+    "137 source-hold frames remain; 60 fps does not imply every frame is visually unique.",
+    "No complete WCAG conformance or comprehensive rights clearance is claimed."
+  ]
+}

@@ -1,5 +1,25 @@
 # Demo video verification
 
+## R14 — current local revision, November 29, 2026
+
+`ClearView-R14-1080p60.mp4` is the latest rendered film. It is 121.4 seconds, 1920 × 1080, 60 fps, and 40,412,046 bytes. SHA-256: `61410de3fe809e071163c0257305f7ef03177ed07886c126a4c6051a6b181f7c`. The local delivery folder is `outputs/ClearView-Demo-R14` beside this repository. No public video upload or Devpost submission is implied.
+
+This revision replaces the gray-green backdrop with warm ivory, enlarges and aligns the mechanism diagram, and replaces the long closing still with an actual current-app scroll. The opening and ending use runtime `aad848bcef575d4e42d9f0b555b3a4c69dcff5d6`. Other action scenes carry **Earlier prototype** labels. Their recorded counts are historical observations, not new measurements of the current release.
+
+Technical verification passes complete decoding of all 7,284 frames and audio through the end. The mux preserves all 5,692 approved AAC packets and all video packets with identical compressed bytes and timestamps. The retained mix measures −14.17 LUFS and −1.37 dBTP. Liam remains the narrator. No voice attribution appears on screen.
+
+All expected source transforms match before lossy encoding. The authored-text check finds zero settled failures against its stated thresholds; this is not an accessibility certification of the entire film or every captured page. The corrected SRT has 37 cues, at most 42 characters per line and 20 characters per second, no overlaps, and a minimum 1.12-second cue. Its independent word/amount audit passes. SRT SHA-256: `f34b66dddd2122186b4c18aaf0f0836bdac7c604747c921e1a9c33818125d366`.
+
+Two proof rounds preceded the full render. They exposed and corrected a text-overlap preflight issue and a malformed separator in the historical labels. The lead reviewed all 50 final grid samples plus four native frames. The independent critic reviewed all 50 grid and 40 native contact positions, plus 20 enlarged native frames. Both exact-master reviews pass within this sampled scope. Conservative readable-product coverage is 4,535 of 7,284 frames, or 62.26%. No blocking presentation issue was found in the reviewed frames.
+
+The workflow uses the installed creator-method record, a new browser capture, an updated [Figma storyboard](https://www.figma.com/board/2FJPGxMNZ3biFW2hNAHpap/ClearView-Daylight-Demo-Storyboard?node-id=56-2), retained Blender assets, exact approved VoiceStudio Liam audio, existing Whisper timings, FFmpeg, and independent critique. The final board upload succeeded. Figma's Starter read quota and a browser-control timeout prevented a fresh live-board screenshot. No new Blender scene or Instagram rewatch is claimed for this revision.
+
+Known limits: small inherited page prose and viewport clipping remain. There are 73 consent-reading hold frames and 64 final hold frames. Human listening, perceived narration fluidity, continuous playback, and audience comprehension remain UNKNOWN. The full-bleed house target is a declared exception for less zoomed framing. Code/font notices are present, and the music matches a locally synthesized source. The final package and [credits record](VIDEO_R14_CREDITS.md) include the W3C source, copyright notice, status, and license. The selected reference-voice rights and Limora output-rights scope remain UNKNOWN; generation provenance does not establish rights clearance.
+
+The [delivery evidence](evidence/video-r14-delivery.json) binds the artifact hashes and review scope. All 12 manifest-listed delivery files and 10 evidence hashes were rechecked during final packaging.
+
+## Historical November 27 delivery
+
 Verified on November 27, 2026. The film captures runtime `86676fa7176cdeec8f03d8505e1c1f2f929f4b6a`. Later documentation commits do not change the captured app or extension.
 
 ## Delivered files

@@ -12,7 +12,7 @@ The current direction is **Warm Civic Daylight**: readable Inter text, plain exp
 
 **Release status:** runtime [`aad848b`](https://github.com/KnigguKniggu-droid/clearview/commit/aad848bcef575d4e42d9f0b555b3a4c69dcff5d6) is published. Select **Get extension** in the header for installation, updates, and troubleshooting. The extension keeps help available after a scan, supports Cancel Review, and can retry a failed page lookup. All 34 deployed files match the build. Verification passes 240 unit/integration tests, 34 local and 34 production web tests, 38 extension checks, and 39 fallback checks. See [the onboarding release](docs/ONBOARDING_RELEASE_2026-11-29.md) and [the earlier visual comparison](docs/VISIBLE_UI_REFRESH_2026-11-29.md). Google AI critique informed this work; it is model advice, not a user study.
 
-The earlier narrated film and comparison reel document runtime `86676fa`; they do not show this rebuild. Earlier 123 unit/integration and 21 Chromium browser passes belong to the preceding dark revision. They are not current daylight results. No video upload or Devpost submission has been made.
+The latest local film is **R14: 121.4 seconds at 1080p60**, with Liam narration, a warm-ivory background, a clearer mechanism diagram, and current-release opening/ending footage. Earlier action scenes are explicitly labeled. Complete decode, caption checks, and two bounded final frame reviews pass. See [video verification and limits](docs/VIDEO_VERIFICATION.md). Previous films and test counts remain historical evidence. No video upload or Devpost submission has been made.
 
 ## Run locally
 

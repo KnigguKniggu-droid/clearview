@@ -78,3 +78,9 @@
 
 - A failed initial tab lookup needs a separate retry path because Scan has no source tab yet. Retry must retain the bound source, expire older lookups, and restore keyboard focus without scanning automatically.
 - Cancelling an import by navigation must reset the native file input as well as the asynchronous sequence. Otherwise selecting the identical file can fail to emit change. The browser regression checks both cancellation and a second successful import.
+
+## Video delivery — November 29
+
+- Use explicit UTF-8 when editing authored text through Windows tools. The R14 motion proof exposed a stray U+00C2 before a separator after a default-decoding edit. Unicode escapes fixed the labels. Inspect rendered glyphs as well as source strings before the full encode.
+- Bind a review to the exact encoded master and its receipt. A storyboard approval does not verify final captions, audio packets, source framing, or playback.
+- Label earlier prototype footage when current-release footage appears in the same film. A current opening does not make an old repair count a current measurement.
