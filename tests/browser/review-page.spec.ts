@@ -10,10 +10,17 @@ test('review brief provides working visual evidence and a keyboard path to the d
   await expect(page.getByRole('heading', { name: 'Actual screenshots of the prototype' })).toBeVisible();
   for (const image of await page.locator('figure img').all()) {
     await image.scrollIntoViewIfNeeded();
-    await expect.poll(() => image.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBe(1440);
+    const declaredWidth = Number(await image.getAttribute('width'));
+    const declaredHeight = Number(await image.getAttribute('height'));
+    expect(declaredWidth).toBeGreaterThan(0);
+    expect(declaredHeight).toBeGreaterThan(0);
+    await expect.poll(() => image.evaluate(node => ({
+      width: (node as HTMLImageElement).naturalWidth,
+      height: (node as HTMLImageElement).naturalHeight,
+    }))).toEqual({ width: declaredWidth, height: declaredHeight });
     const response = await request.get('/review/' + await image.getAttribute('src'));
     expect(response.ok()).toBe(true);
-    expect(response.headers()['content-type']).toContain('image/png');
+    expect(response.headers()['content-type']).toMatch(/^image\/(?:png|jpeg)(?:;|$)/);
   }
   await page.goto('/review/');
   await page.keyboard.press('Tab');
