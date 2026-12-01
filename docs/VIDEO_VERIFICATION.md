@@ -1,3 +1,7 @@
+## Caption delivery update — cycle 10
+
+R15 is unchanged. Its MP4 has video and audio streams only. The complete SRT sidecar does not display automatically in every player. The separate local review player now loads all37 WebVTT cues, uses a caption strip below normal-view video and native captions in fullscreen. The first overlay layout obscured source content on mobile and was revised. Root checked four timed samples, click/Space toggling, seeking, muted playback, actual fullscreen API transitions,375px reflow, a44.39px caption control and a bounded axe scan. Five token contrast pairs exceed8.85:1. Independent file/cue preservation checks pass. Native fullscreen button, native CC menu and human listening remain UNKNOWN. See [cycle10](GOAL_CYCLE_10.md). No video/audio re-encode or public film upload occurred.
+
 # Demo video verification
 
 ## R15 — current local revision, December 1, 2026

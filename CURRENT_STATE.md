@@ -1,4 +1,14 @@
-## Active continuous-improvement goal — cycle 09, November 30
+## Active continuous-improvement goal — cycle 10, November 30
+
+This section supersedes earlier checkpoints. Runtime `15a58c8ff500cf32cfdf2b33963c5ba7df841327` is live. Vercel `dpl_Ef7qVnzj9GRtBg1oocZbsj2z4KBH` is Ready. Runtime CI46566222085 succeeded. Unsupported backgrounds propagate unknown instead of invented white. Stable normal/important grouping fixes connected CSSOM repair ownership without weakening raw source signatures or later host-edit preservation.
+
+Verification: 434 tests/lint/types/build; 49 runtime; 39 fallback; six grouped actual-extension contrast/Apply/Restore assertions; 46 local tests in40.2s and46 production tests in59.3s. Public35 files, eight routes, three missing resources,25 exact ZIP entries and two previous/current document flows pass. Use parentwork/vercel-goal-cycle-10 next. See docs/GOAL_CYCLE_10.md and docs/CURRENT_RELEASE.md for evidence and ZIP identity. The same original Google conversation reviewed actual360/320 panel captures and found no blocking issue in those crops. No conformance claim follows.
+
+R15 movie, Liam narration and1080p60 remain unchanged. New local caption player: parentoutputs/ClearView-Demo-Review. Its localhost server runs at127.0.0.1:4196 in owned session78425. It uses37 exact WebVTT cues, a separate normal-view strip and native fullscreen captions. Root browser/API/HTTP and bounded visual checks pass. Twenty-seven static/controller checks and independent17 R15/11 player/5 input hash checks pass. Native fullscreen button, native CC menu, human listening, continuous playback and comprehension remain UNKNOWN.
+
+Next bounded work: native caption controls, current-release extension rehearsal for future film refresh, and controlled CSS-readiness/currentness investigation. The earlier Wikipedia104-to21 cause remains UNKNOWN. Human AT/real zoom and owner-installed final Apply/Restore remain UNKNOWN. Public film hosting/final Devpost need separate authorization and eligibility. The goal stays active.
+
+## Historical cycle 09, November 30
 
 This section supersedes earlier release checkpoints. Runtime `8024b80ba2fb3fad220a50136a59806798e25194` is pushed and deployed. Vercel `dpl_2pAgxmWGLsU85dYiLBMaJsZvSksH` is Ready. DP-004 no longer treats a numeric clock alone as countdown evidence. Explicit urgency, marked countdowns and bounded form/session timers remain supported. Excerpts retain the signal, timer value and whole words where feasible. Unsafe named references cannot fall through to contradictory labels. Plaintext-only regions are excluded locally. Financial and repair behavior is unchanged.
 

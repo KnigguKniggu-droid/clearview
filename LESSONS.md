@@ -1,3 +1,9 @@
+## Verified cycle 10 lessons
+
+- Unsupported color syntax is not transparency. Propagate an unknown contributing background; do not invent a white background or passing contrast result. Preserve later ancestor opacity even after an opaque layer. Actual Chromium fixtures and 25 focused tests bound this result.
+- A detached CSS round trip can miss connected-page serialization behavior. Capture both raw style and live CSSOM. Chromium159 reordered normal/important groups in the reproduced repair failure. Prepare stable priority grouping before writing, preserve order within each group, and retain strict ownership plus exact raw Restore. Actual Apply/Restore and later host-edit tests pass.
+- Editorial video text is not necessarily a full caption track. R15 has a complete SRT but only video/audio streams. Test the actual playback delivery. Its7.6-second result view is not7.6seconds of silence; cue/ASR evidence establishes7.08seconds of caption coverage. Human listening remains UNKNOWN.
+
 # Verified lessons
 
 ## Deployment and startup — November 30

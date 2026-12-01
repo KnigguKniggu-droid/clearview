@@ -1,0 +1,239 @@
+{
+  "cycle": 10,
+  "status": "PASS_BOUNDED_LOCAL_BROWSER",
+  "browser": "Chrome/159.0.8154.6",
+  "method": "Actual unpacked Chromium extension, toolbar action and panel clicks, controlled local HTTP fixture. No public-site changes or host permission expansion.",
+  "checks": [
+    {
+      "name": "UI scan shows only two supported failing examples",
+      "passed": true
+    },
+    {
+      "name": "Unknown backgrounds and foregrounds do not create contrast findings; opaque supported cover still does",
+      "passed": true
+    },
+    {
+      "name": "A reviewed known color becoming unknown rejects Apply without source style changes",
+      "passed": true
+    },
+    {
+      "name": "Explicit Apply changes only the two supported failing examples",
+      "passed": true
+    },
+    {
+      "name": "Restore returns every sample and the ancestor to exact original inline styles",
+      "passed": true
+    },
+    {
+      "name": "Restore preserves the complete later host-edited style while exactly restoring the still-owned target",
+      "passed": true
+    }
+  ],
+  "narrowLayout": {
+    "width": 320,
+    "overflow": false,
+    "sourceButtons": [
+      {
+        "height": 44.390625,
+        "width": 151.8125
+      },
+      {
+        "height": 44.390625,
+        "width": 151.8125
+      }
+    ]
+  },
+  "findingTargetIds": [
+    "opaque-cover",
+    "rgb-fail"
+  ],
+  "extensionFiles": [
+    {
+      "path": "assets/index-BVuM5BCG.css",
+      "bytes": 20503,
+      "sha256": "1fa250cf2b5809f6ad43d77bcf93274dba92f00909c9330dc3808283b792d152"
+    },
+    {
+      "path": "assets/index-CRvv43wB.js",
+      "bytes": 274708,
+      "sha256": "2445820e3444ed6ac39ec44f7b12f84982a28810a96ab71f122f2490725eea3e"
+    },
+    {
+      "path": "background.js",
+      "bytes": 3778,
+      "sha256": "5642c75277c1dc31a210517fcf27e0b637fec2ec2afe04af69e82c4a776ac43f"
+    },
+    {
+      "path": "contentScript.js",
+      "bytes": 36197,
+      "sha256": "604b766741043d4f6f4e1504da1f261b0e2699bc0fa43c7a5fc41e9e2974769c"
+    },
+    {
+      "path": "fonts/IBM-Plex-NOTICE.txt",
+      "bytes": 904,
+      "sha256": "74f306d171ab67491ac007c09779ca6b19059368b1fab1a71ce2b01d15b80787"
+    },
+    {
+      "path": "fonts/IBM-Plex-OFL.txt",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+    },
+    {
+      "path": "fonts/ibm-plex.css",
+      "bytes": 2654,
+      "sha256": "ee78818f962ac88f7d4dd59ad4f72e874ba97c90f1c26602015229b4a2ff12d8"
+    },
+    {
+      "path": "fonts/IBMPlexMono-400.woff2",
+      "bytes": 14648,
+      "sha256": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f"
+    },
+    {
+      "path": "fonts/IBMPlexMono-500.woff2",
+      "bytes": 14904,
+      "sha256": "6e618344335cc436ffd25deba4f4cb5a60ca6c3a4832e67f236ca43922f74eea"
+    },
+    {
+      "path": "fonts/IBMPlexMono-600.woff2",
+      "bytes": 15588,
+      "sha256": "cecb8f0bc58b996a828bc0a23e2814e4acec33f0f531adf565c0248e242061e1"
+    },
+    {
+      "path": "fonts/IBMPlexSans-400.woff2",
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    {
+      "path": "fonts/IBMPlexSans-500.woff2",
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    {
+      "path": "fonts/IBMPlexSans-600.woff2",
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    {
+      "path": "fonts/IBMPlexSans-700.woff2",
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    {
+      "path": "fonts/Inter-latin.woff2",
+      "bytes": 48256,
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    },
+    {
+      "path": "fonts/Inter-OFL.txt",
+      "bytes": 4377,
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+    },
+    {
+      "path": "fonts/Manrope-OFL.txt",
+      "bytes": 4386,
+      "sha256": "d6a309fcfb963d329a93baf9df66fa5f3c23a4be2b5f67edf24d6cafecde12ac"
+    },
+    {
+      "path": "fonts/Manrope-Variable.woff2",
+      "bytes": 53824,
+      "sha256": "af9e02c20829b5559efe9ffe337ec3711e3034bab476759e2fa85528bdf21147"
+    },
+    {
+      "path": "icons/icon-128.png",
+      "bytes": 1732,
+      "sha256": "1b822b3ea5446c494dbf1efbcd5a132265dacd65c280aa769abb985c0e31ce0f"
+    },
+    {
+      "path": "icons/icon-16.png",
+      "bytes": 326,
+      "sha256": "9f5f0df6730f85f8a6abe07e5fe5405bd6e4e1332bef9e72c947dd03f77ca12e"
+    },
+    {
+      "path": "icons/icon-32.png",
+      "bytes": 539,
+      "sha256": "a2a0907b78a6bbaa76cd0f91280333d6432dba604e908c60964a89dd412667db"
+    },
+    {
+      "path": "icons/icon-48.png",
+      "bytes": 741,
+      "sha256": "fa84b12d9b21e67c575737cbb4d88947fc7d8e02c4d9eac73529d9fd22716d42"
+    },
+    {
+      "path": "index.html",
+      "bytes": 367,
+      "sha256": "f46f1acce7a797e13ffc5f68823e73fcd07b5c7abf5184dae074875c74b58a31"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 826,
+      "sha256": "28975e44d1d56b2fc6d4229d22e8a361680efe4555543a6e67fe48ec2043d64c"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "bytes": 22393,
+      "sha256": "719a0aab18279bc9e42090fa84fb7aae9f72c58fb501d6fb77a2f61fe26e91ff"
+    }
+  ],
+  "sourceBindings": [
+    {
+      "path": "packages/analyzer/src/autoRepair.ts",
+      "sha256": "26a8e800268d981216c673d387aa78701dcdecf7ec16c4f80b07d8171fdfdc02"
+    },
+    {
+      "path": "packages/analyzer/src/contrast.ts",
+      "sha256": "f23a0465bdfd98161d4949d84b74ecea87ba3d5ff8334fae6bbab08dd4abc4ea"
+    },
+    {
+      "path": "packages/analyzer/src/index.ts",
+      "sha256": "77bda399e7d4bffc59f42c5c41284aebca01202f87d950e7f615b1c7e6cc3c72"
+    },
+    {
+      "path": "packages/analyzer/src/types.ts",
+      "sha256": "fdb130bfb502b8cb0d6a71c207972a5524b3034321314a88aa33ab9d7a9c3979"
+    },
+    {
+      "path": "packages/analyzer/tests/autoRepair.test.ts",
+      "sha256": "a9896463f8a09ea331ecebf2151c644a00b771182ded945a71a09d8f4762da35"
+    },
+    {
+      "path": "packages/analyzer/tests/contrast.test.ts",
+      "sha256": "b3b7bf2c1160aa2c9c10866053079795b27ac0f796eb7b326ba6632718a11a6b"
+    },
+    {
+      "path": "tests/browser/contrast-extension.mjs",
+      "sha256": "f6d42d4f89a08a90e261ee7480ad30114ce7138f6473912efe771e17a316d483"
+    },
+    {
+      "path": "tests/fixtures/modern-colors.html",
+      "sha256": "3fd2a6b2919a4c5cafe33e0aa24cd57f7fe069c7ff6414d4ca5e29e3f423c35e"
+    }
+  ],
+  "limits": [
+    "Controlled local fixture only; not the owner-installed Chrome profile.",
+    "Unsupported colors remain unmeasured, not passed.",
+    "Scrolled screenshots do not prove full-panel reach, assistive technology usability, or full WCAG conformance."
+  ],
+  "failedBaselineReceipts": [
+    "work/goal-cycle-10/contrast-extension-evidence/contrast-extension-2026-12-01T02-55-46.482Z/receipt.json",
+    "work/goal-cycle-10/contrast-extension-evidence/contrast-extension-2026-12-01T02-57-22.745Z/receipt.json",
+    "work/goal-cycle-10/contrast-extension-evidence/contrast-extension-2026-12-01T03-01-58.895Z/receipt.json"
+  ],
+  "screenshots": [
+    {
+      "path": "docs/evidence/contrast-panel-applied-cycle10.png",
+      "sha256": "1c8ecd6176d16805672d268584c8233c30e4859927faa4e8173d438e125085d2"
+    },
+    {
+      "path": "docs/evidence/contrast-panel-320-cycle10.png",
+      "sha256": "83bf5d6a0d7b228791daca6e8dc12e2309f54dd316244d32b4dbc5e5291890d9"
+    },
+    {
+      "path": "docs/evidence/contrast-source-before-cycle10.png",
+      "sha256": "233030c85ca66e8b9525a9bbb458e8a6d0c335e1912f0872f2f78d47aa49bdb1"
+    },
+    {
+      "path": "docs/evidence/contrast-source-applied-cycle10.png",
+      "sha256": "2b87d3801493e479683310ef533cfefce3ed80cd89e40684023164c630521ff7"
+    }
+  ]
+}

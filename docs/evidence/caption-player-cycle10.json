@@ -1,0 +1,95 @@
+{
+  "status": "PASS_BOUNDED_LOCAL_REVIEW",
+  "filmUnchangedSha256": "e93581d93bba85554da1a1eddcea26c0ff2fbd7236ad1c673886c33bfd20895c",
+  "playerManifestSha256": "a87991d40796a4dd1d5884023bbf4700c2bd055721a029cac05442fe59fbae34",
+  "scope": "Actual Chromium local-player functional and sampled visual evidence. Muted automated playback is not a listening or comprehension review.",
+  "browserChecks": [
+    "All 37 English cues load with the separate caption strip enabled by default.",
+    "Caption toggle responds to click and keyboard Space, with mode and pressed state synchronized.",
+    "Muted playback advances the media clock and pauses successfully.",
+    "Actual fullscreen API switches to native captions; exit returns to the separate caption strip. Native fullscreen button itself was not exercised.",
+    "375-pixel layout has no horizontal overflow and a 44-pixel-or-taller caption button; bounded axe scan has no violations."
+  ],
+  "timedSamples": [
+    {
+      "time": 7.460045,
+      "active": [
+        "Confusing bills and forms can make\ndecisions harder."
+      ],
+      "paused": true,
+      "strip": "Confusing bills and forms can make\ndecisions harder."
+    },
+    {
+      "time": 43.640103,
+      "active": [
+        "The identified monthly amount drops from\n$29.99 to zero."
+      ],
+      "paused": true,
+      "strip": "The identified monthly amount drops from\n$29.99 to zero."
+    },
+    {
+      "time": 89.460136,
+      "active": [
+        "Six page elements change, while other\nfindings remain."
+      ],
+      "paused": true,
+      "strip": "Six page elements change, while other\nfindings remain."
+    },
+    {
+      "time": 108.960072,
+      "active": [
+        "Changing a page doesn't cancel\na real subscription."
+      ],
+      "paused": true,
+      "strip": "Changing a page doesn't cancel\na real subscription."
+    }
+  ],
+  "mobile": {
+    "overflow": false,
+    "captionButton": 44.390625
+  },
+  "axe": {
+    "violations": [],
+    "incomplete": []
+  },
+  "tokenContrasts": [
+    {
+      "foreground": "ink",
+      "background": "canvas",
+      "ratio": 16.261157131538862
+    },
+    {
+      "foreground": "secondary",
+      "background": "canvas",
+      "ratio": 9.448264309745571
+    },
+    {
+      "foreground": "blue",
+      "background": "surface",
+      "ratio": 8.856708611655117
+    },
+    {
+      "foreground": "surface",
+      "background": "blue",
+      "ratio": 8.856708611655117
+    },
+    {
+      "foreground": "ink",
+      "background": "tint",
+      "ratio": 15.674137721798692
+    }
+  ],
+  "limits": [
+    "Human listening, continuous playback and comprehension UNKNOWN.",
+    "Native fullscreen button and native CC menu were not exercised; actual fullscreen API and caption toggle were.",
+    "Historical footage and small peripheral source text remain."
+  ],
+  "staticChecks": 27,
+  "liveHttpChecks": 6,
+  "independentBindings": {
+    "frozenR15Files": 17,
+    "playerOutputFiles": 11,
+    "buildInputs": 5,
+    "captionCues": 37
+  }
+}
