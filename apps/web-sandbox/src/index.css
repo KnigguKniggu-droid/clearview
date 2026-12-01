@@ -45,7 +45,7 @@
   font-variant-numeric: tabular-nums;
 }
 * { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; line-height: 1.6; background: var(--cv-bg); }
+body { margin: 0; line-height: 1.6; background: var(--cv-bg); }
 button, input, select, textarea { font: inherit; }
 button, a, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 button { color: inherit; cursor: pointer; }
@@ -249,6 +249,11 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .install-copy>p { color: var(--cv-muted); font-size: 18px; line-height: 1.7; margin-top: 24px; max-width: 490px; }
 .download-extension { margin-top: 28px; }
 .install-copy>small { display: block; font-size: 14px; color: var(--cv-muted); margin-top: 12px; }
+.extension-build { margin-top: 20px; padding: 16px; border: 1.5px solid var(--cv-border); border-radius: 8px; background: var(--cv-surface); color: var(--cv-muted); overflow-wrap: anywhere; }
+.extension-build p { font-size: 16px; line-height: 1.6; margin: 0; }
+.extension-build p+p { margin-top: 8px; }
+.extension-build strong { color: var(--cv-ink); }
+.extension-build code { display: inline-block; max-width: 100%; font-size: 16px; }
 .local-guarantee { display: flex; align-items: start; gap: 14px; border-top: 1.5px solid var(--cv-border); padding-top: 24px; margin-top: 32px; max-width: 470px; }
 .local-guarantee svg { color: var(--cv-safe); }
 .local-guarantee strong { font-size: 16px; font-weight: 650; }

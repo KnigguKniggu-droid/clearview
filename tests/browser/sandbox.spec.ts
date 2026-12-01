@@ -1,4 +1,5 @@
 import { readFile, readdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { inflateRawSync } from 'node:zlib';
 import { test, expect, type Page } from '@playwright/test';
@@ -550,6 +551,11 @@ test('installation downloads the exact tested Manifest V3 extension build', asyn
   await expect(page.getByRole('heading', { name: /Bring the inspector/ })).toBeVisible();
   await expect(page.locator('.install-steps')).toContainText('chrome://extensions');
   await expect(page.locator('.install-note')).toContainText('not a Chrome Web Store listing');
+  const metadataResponse = await page.request.get('/downloads/clearview-extension-release.json');
+  expect(metadataResponse.ok()).toBe(true);
+  const metadata = await metadataResponse.json();
+  await expect(page.getByTestId('download-build')).toHaveText(metadata.buildId);
+  await expect(page.getByRole('link', { name: 'Download extension ZIP' })).toHaveAttribute('href', `/downloads/${metadata.file}`);
   const pending = page.waitForEvent('download');
   await page.getByRole('link', { name: 'Download extension ZIP' }).click();
   const download = await pending;
@@ -557,12 +563,15 @@ test('installation downloads the exact tested Manifest V3 extension build', asyn
   expect(download.suggestedFilename()).toBe('clearview-extension.zip');
   const path = await download.path(); expect(path).not.toBeNull();
   const zip = await readFile(path!);
+  expect(zip.byteLength).toBe(metadata.bytes);
+  expect(createHash('sha256').update(zip).digest('hex')).toBe(metadata.sha256);
   const entries = zipEntries(zip);
   const expected = await extensionBuildFiles();
   expect([...entries.keys()].sort()).toEqual([...expected.keys()].sort());
   for (const [name, bytes] of expected) expect(entries.get(name)?.equals(bytes), 'Downloaded build differs: ' + name).toBe(true);
   const manifest = JSON.parse(entries.get('manifest.json')!.toString('utf8'));
   expect(manifest.manifest_version).toBe(3);
+  expect(manifest.version_name).toBe(`${metadata.version} (${metadata.buildId})`);
   expect(manifest.permissions).toEqual(expect.arrayContaining(['activeTab', 'sidePanel', 'scripting']));
   expect(entries.get(manifest.background.service_worker)?.length).toBeGreaterThan(0);
   expect(entries.get(manifest.side_panel.default_path)?.length).toBeGreaterThan(0);

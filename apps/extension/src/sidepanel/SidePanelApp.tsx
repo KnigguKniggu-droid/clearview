@@ -6,6 +6,7 @@ import { ClearViewMark } from '../../../../packages/brand/ClearViewBrand';
 import type { GuardAction, GuardRequest, GuardResponse, OperationResult } from '../protocol';
 import { inspectionTab as activeTab, type TabInfo } from './targetTab';
 import { beforeDeadline, PageRequestTimeout } from './requestDeadline';
+import { installedBuild } from './installedBuild';
 
 type Filter = 'all' | 'money' | 'readability';
 type ReportState = { tabId: number; documentToken: string; reportId: string; url: string; report: AuditReport; selectedMonthlyOptionIds: string[] };
@@ -404,7 +405,7 @@ export function SidePanelApp() {
   const sourceHint = boundToPage ? `Select the ${hostname(tab?.url)} tab if it does not open automatically.` : undefined;
 
   return <div className="panel">
-    <header className="brand"><div className="brand-mark"><ClearViewMark /></div><div><h1>ClearView Assistant</h1><p>Understand this page. Keep your choice.</p></div></header>
+    <header className="brand"><div className="brand-mark"><ClearViewMark /></div><div><h1>ClearView Assistant</h1><p>Understand this page. Keep your choice.</p><p className="installed-build">Installed build <span data-testid="installed-build-id">{installedBuild() ?? 'unavailable'}</span></p></div></header>
     <main>
       <section className="page-context" aria-label="Current page"><strong title={tab?.title}>{tab?.title || (error ? 'Page unavailable' : boundToPage ? 'Finding the original page…' : 'Finding your active tab…')}</strong><span className="host"><LockKeyhole size={16} aria-hidden="true" />{hostname(tab?.url)}</span></section>
       {boundToPage && !popup && <p className="source-return-help">This inspector stays with {tab?.url ? hostname(tab.url) : 'the page where you opened ClearView'}. After Find on Page, select that tab to see the source. To inspect another page, click its ClearView toolbar icon.</p>}

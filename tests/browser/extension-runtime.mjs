@@ -142,6 +142,9 @@ try {
   if (initialContrast.violations.length || initialContrast.incomplete.length || initialContrast.thresholds.join() !== '7:1') throw new Error('Initial instructions need contrast review.');
   for (const width of [320, 420, 620]) {
     await panel.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
+    const buildLabel = await panel.evaluate(`(() => { const node=document.querySelector('[data-testid="installed-build-id"]'); const range=document.createRange(); range.selectNodeContents(node); const boxes=[...range.getClientRects()]; return {text:node.textContent,versionName:chrome.runtime.getManifest().version_name,font:parseFloat(getComputedStyle(node).fontSize),lines:boxes.length,inside:boxes.every(box=>box.left>=0&&box.right<=document.documentElement.clientWidth)}; })()`);
+    if (!/^cv-[a-f0-9]{16}$/.test(buildLabel.text) || !buildLabel.versionName.endsWith(`(${buildLabel.text})`) || buildLabel.font < 14 || buildLabel.lines !== 1 || !buildLabel.inside) throw new Error('Installed build identifier must match the running manifest and fit: ' + JSON.stringify(buildLabel));
+    receipt.checks.push({name:`Installed build matches the running manifest and stays together at ${width}px`,...buildLabel,passed:true});
     await panel.screenshot(resolve(evidence, `extension-panel-initial-${width}.png`));
     await click(panel, '.how-to-help summary');
     const helpLayout = await panel.evaluate(`({open:document.querySelector('.how-to-help').open,viewport:innerWidth,content:document.documentElement.scrollWidth,font:parseFloat(getComputedStyle(document.querySelector('.help-content p')).fontSize),report:!!document.querySelector('.summary-card')})`);

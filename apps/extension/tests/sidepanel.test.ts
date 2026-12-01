@@ -44,6 +44,26 @@ afterEach(async () => {
 });
 async function click(selector: string) { await act(async () => { (document.querySelector(selector) as HTMLElement).click(); }); }
 
+it('states when the installed build identity is unavailable', () => {
+  expect(document.querySelector('.installed-build')?.textContent).toBe('Installed build unavailable');
+});
+
+it('reads the installed identity from the runtime manifest without a network request', async () => {
+  chrome.runtime = { getManifest: vi.fn(() => ({ version: '1.0.0', version_name: '1.0.0 (cv-0123456789abcdef)' })) } as unknown as typeof chrome.runtime;
+  const fetch = vi.fn(); vi.stubGlobal('fetch', fetch);
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'identified-build' })); });
+  expect(document.querySelector('.installed-build')?.textContent).toBe('Installed build cv-0123456789abcdef');
+  expect(document.querySelector('[data-testid="installed-build-id"]')?.textContent).toBe('cv-0123456789abcdef');
+  expect(chrome.runtime.getManifest).toHaveBeenCalled();
+  expect(fetch).not.toHaveBeenCalled();
+});
+
+it.each(['1.0.0', '1.0.0 (cv-ABCDEF0123456789)', '2.0.0 (cv-0123456789abcdef)', '1.0.0 (cv-0123456789abcdef) extra'])('does not invent an installed identity for malformed metadata: %s', async version_name => {
+  chrome.runtime = { getManifest: vi.fn(() => ({ version: '1.0.0', version_name })) } as unknown as typeof chrome.runtime;
+  await act(async () => { root.render(createElement(SidePanelApp, { key: version_name })); });
+  expect(document.querySelector('.installed-build')?.textContent).toBe('Installed build unavailable');
+});
+
 it.each([false, true])('retries a failed initial page lookup without scanning automatically (bound=%s)', async bound => {
   const target = { id: bound ? 17 : 1, title: 'Checkout', url: 'https://example.test/checkout' };
   if (bound) {

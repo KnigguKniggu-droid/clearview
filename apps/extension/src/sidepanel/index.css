@@ -34,6 +34,8 @@ button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex='-1'
 .brand-mark .clearview-mark { width: 27px; height: 27px; color: var(--primary); --clearview-source: var(--primary); }
 .brand h1 { font-size: 23px; line-height: 1.25; letter-spacing: -.5px; font-weight: 700; }
 .brand p { font-size: 16px; color: var(--secondary); margin-top: 7px; }
+.brand .installed-build { font-size: 14px; overflow-wrap: anywhere; }
+.installed-build [data-testid="installed-build-id"] { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
 main { padding: 18px 16px 0; }
 .page-context { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
 .page-context strong { font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }

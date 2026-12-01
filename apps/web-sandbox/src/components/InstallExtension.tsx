@@ -1,10 +1,41 @@
 import { useEffect, useRef, useState } from 'react';
 import { Copy, Download, ExternalLink, ShieldCheck } from 'lucide-react';
 
+interface ExtensionRelease { version: string; buildId: string; file: string }
+
+function readExtensionRelease(value: unknown): ExtensionRelease | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const record = value as Record<string, unknown>;
+  if (record.schemaVersion !== 1 || typeof record.version !== 'string' || !/^\d+(?:\.\d+){0,3}$/.test(record.version)
+    || typeof record.payloadSha256 !== 'string' || !/^[a-f0-9]{64}$/.test(record.payloadSha256)
+    || typeof record.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(record.sha256)
+    || !Number.isSafeInteger(record.bytes) || (record.bytes as number) <= 0
+    || record.buildId !== `cv-${record.payloadSha256.slice(0, 16)}`
+    || record.file !== `clearview-extension-${record.payloadSha256}.zip`) return null;
+  return { version: record.version, buildId: record.buildId as string, file: record.file as string };
+}
+
 export function InstallExtension() {
   const heading = useRef<HTMLHeadingElement>(null);
   const [copyStatus, setCopyStatus] = useState('');
+  const [release, setRelease] = useState<ExtensionRelease | null>(null);
+  const [releaseStatus, setReleaseStatus] = useState<'loading' | 'ready' | 'unavailable'>('loading');
   useEffect(() => { heading.current?.focus(); }, []);
+  useEffect(() => {
+    const controller = new AbortController();
+    let current = true;
+    const timeout = window.setTimeout(() => controller.abort(), 8000);
+    void fetch('/downloads/clearview-extension-release.json', { cache: 'no-store', signal: controller.signal })
+      .then(async response => {
+        if (!response.ok) throw new Error('Build details unavailable');
+        const next = readExtensionRelease(await response.json());
+        if (!next) throw new Error('Build details invalid');
+        if (current) { setRelease(next); setReleaseStatus('ready'); }
+      })
+      .catch(() => { if (current) setReleaseStatus('unavailable'); })
+      .finally(() => window.clearTimeout(timeout));
+    return () => { current = false; controller.abort(); window.clearTimeout(timeout); };
+  }, []);
 
   const copyChromeAddress = async () => {
     try {
@@ -17,7 +48,12 @@ export function InstallExtension() {
 
   return <section className="install-page" aria-labelledby="install-title">
     <div className="install-copy"><span className="eyebrow">ClearView for Chrome</span><h1 ref={heading} id="install-title" tabIndex={-1}>Bring the inspector<br />to your own pages.</h1><p>Check visible charges and possible reading or control issues. Review the evidence, then choose which supported changes to apply.</p>
-      <a className="primary-button download-extension" href="/downloads/clearview-extension.zip" download><Download size={19} aria-hidden="true" />Download extension ZIP</a><small>Manual prototype install · Desktop Google Chrome · No account</small>
+      <a className="primary-button download-extension" href={release ? `/downloads/${release.file}` : '/downloads/clearview-extension.zip'} download="clearview-extension.zip"><Download size={19} aria-hidden="true" />Download extension ZIP</a><small>Manual prototype install · Desktop Google Chrome · No account</small>
+      <div className="extension-build" role="status" aria-live="polite">
+        {releaseStatus === 'loading' && <p>Loading download build details…</p>}
+        {releaseStatus === 'unavailable' && <p>Build details are unavailable. You can still download the ZIP, but this page cannot compare build identifiers right now.</p>}
+        {release && <><p>Download build <strong><code data-testid="download-build">{release.buildId}</code></strong></p><p>Version {release.version}. Compare this identifier with <strong>Installed build</strong> near the top of the ClearView inspector.</p></>}
+      </div>
       <p className="install-note">This preview is loaded unpacked; it is not a Chrome Web Store listing. Follow the steps to install it yourself. This website cannot confirm whether it is installed.</p>
       <div className="local-guarantee"><ShieldCheck size={20} aria-hidden="true" /><div><strong>Your page stays in your browser.</strong><p>Clicking the extension grants access to that tab. Page analysis stays on your device; it does not upload the page or contact a remote analysis service.</p></div></div>
       <a className="text-link install-source" href="https://github.com/KnigguKniggu-droid/clearview" target="_blank" rel="noreferrer">Review the source <span className="visually-hidden">(opens in a new tab)</span><ExternalLink size={16} aria-hidden="true" /></a>
@@ -28,10 +64,10 @@ export function InstallExtension() {
       <li><span aria-hidden="true">3</span><div><h3>Pin ClearView to the toolbar</h3><p>Open Chrome’s <strong>Extensions</strong> menu (the puzzle-piece icon). Select the pin beside <strong>ClearView — Page Guard</strong> so its icon stays visible.</p></div></li>
       <li><span aria-hidden="true">4</span><div><h3>Try the medical sample</h3><p>Open this fictional billing page in a new tab. It uses simulated data and processes no payment. Keep these instructions open here.</p><a className="secondary-button install-sample" href="/?standalone=medical" target="_blank" rel="noreferrer">Open medical sample <span className="visually-hidden">(opens in a new tab)</span><ExternalLink size={16} aria-hidden="true" /></a></div></li>
       <li><span aria-hidden="true">5</span><div><h3>Click ClearView, then scan</h3><p>On the sample tab, click the ClearView toolbar icon. In the inspector, select <strong>Scan active tab</strong> or <strong>Scan this page</strong>, whichever is shown. Scanning does not apply suggested changes.</p><p>Read the charges and use <strong>Find on Page</strong> to check their source. To inspect another webpage, open ClearView from that page’s toolbar.</p></div></li>
-      <li><span aria-hidden="true">6</span><div><h3>Review, apply, and restore</h3><p>Select <strong>Review Suggested Changes</strong> when supported changes are available. Read each choice. Options to uncheck extras start unselected.</p><p>Only <strong>Apply Selected Changes</strong> applies the choices in that review. Check the result. <strong>Restore Original Page</strong> reverts recorded changes that still match; later website edits may be kept.</p><p>Changes stay on the page. They do not make payments or cancel subscriptions. Always compare the charges with the website’s final bill.</p></div></li>
+      <li><span aria-hidden="true">6</span><div><h3>Review, apply, and restore</h3><p>Select <strong>Review Suggested Changes</strong> when supported changes are available. Read each choice. Options to uncheck extras start unselected.</p><p>Only <strong>Apply Selected Changes</strong> applies the choices in that review. Check the result. <strong>Restore Original Page</strong> reverts recorded changes that still match; later website edits may be kept.</p><p>This simulated sample processes no payment. On real sites, changing a choice can trigger the site’s own behavior. Check the provider’s final total and account status. A changed checkbox is not proof that a subscription was cancelled.</p></div></li>
     </ol>
       <div className="install-help">
-        <details><summary>Already installed? Update ClearView</summary><div><p>If you already have the current build, open the sample and start at step 5.</p><ol><li>Restore changes on any open page before updating, where possible.</li><li>Download and extract the new ZIP. Replace the files in the same permanent extension folder. Keep <code>manifest.json</code> at that folder’s top level.</li><li>Open <code>chrome://extensions</code>. Find <strong>ClearView — Page Guard</strong> and select its <strong>Reload</strong> circular-arrow button.</li><li>Refresh the webpage you want to inspect. Click ClearView on that tab and run a fresh scan.</li></ol><p>Reloading the extension can end its current repair session. Do not rely on a previous report or Restore after an update.</p></div></details>
+        <details><summary>Already installed? Update ClearView</summary><div><p>Refresh these instructions. Compare <strong>Installed build</strong> near the top of your ClearView inspector with <strong>Download build</strong> above. If the identifiers match, open the sample and start at step 5. If they differ, or your older inspector shows no identifier, follow these update steps.</p><ol><li>Restore changes on any open page before updating, where possible.</li><li>Download and extract the new ZIP. Replace the files in the same permanent extension folder. Keep <code>manifest.json</code> at that folder’s top level.</li><li>Open <code>chrome://extensions</code>. Find <strong>ClearView — Page Guard</strong> and select its <strong>Reload</strong> circular-arrow button.</li><li>Reopen the inspector and compare its build identifier. Refresh the webpage you want to inspect and run a fresh scan.</li></ol><p>Reloading the extension can end its current repair session. Do not rely on a previous report or Restore after an update.</p></div></details>
         <details><summary>Help with installation and scanning</summary><div>
           <h3>Chrome cannot load the extension</h3><p>Extract the ZIP first. Select the folder that directly contains <code>manifest.json</code>, not its parent folder or the ZIP. If your organization blocks Developer mode, ask its administrator; this website cannot enable it.</p>
           <h3>The icon does not open an inspector</h3><p>Check that ClearView is enabled in <code>chrome://extensions</code>. Return to an ordinary webpage and click its toolbar icon again. If the toolbar asks you to click again, do so to open the popup. After an update, refresh the webpage first.</p>

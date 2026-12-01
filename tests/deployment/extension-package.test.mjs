@@ -6,15 +6,17 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { zipSync, unzipSync } from 'fflate';
-import { createExtensionZip, packageExtension, verifyExtensionZip } from '../../scripts/package-extension.mjs';
+import { createExtensionZip, packageExtension, verifyExtensionRelease, verifyExtensionZip } from '../../scripts/package-extension.mjs';
+import { extensionIdentity, readExtensionFiles, stampExtensionBuild } from '../../scripts/extension-identity.mjs';
 
 const script = fileURLToPath(new URL('../../scripts/package-extension.mjs', import.meta.url));
 const files = {
-  'manifest.json': JSON.stringify({ manifest_version: 3, background: { service_worker: 'background.js' }, side_panel: { default_path: 'index.html' }, icons: { 16: 'icons/16.png' } }),
+  'manifest.json': JSON.stringify({ manifest_version: 3, version: '1.0.0', background: { service_worker: 'background.js' }, side_panel: { default_path: 'index.html' }, icons: { 16: 'icons/16.png' } }),
   'index.html': '<script src="./assets/current.js"></script><link href="./assets/current.css" rel="stylesheet">',
   'background.js': 'background', 'contentScript.js': 'content', 'THIRD_PARTY_NOTICES.txt': 'notice',
   'assets/current.js': 'current application', 'assets/current.css': 'body {}', 'icons/16.png': 'icon',
 };
+files['manifest.json'] = JSON.stringify({ ...JSON.parse(files['manifest.json']), version_name: extensionIdentity(files).versionName });
 
 async function fixture(entries = files) {
   const root = await mkdtemp(join(tmpdir(), 'clearview-extension-package-'));
@@ -75,6 +77,84 @@ test('overwrites both stale download copies with the current archive', async () 
   const copies = await Promise.all(result.outputs.map(path => readFile(path)));
   assert.deepEqual(copies[0], copies[1]);
   await verifyExtensionZip(copies[0], f.dist);
+});
+
+test('publishes release metadata with an addressed archive beside both download copies', async () => {
+  const f = await fixture();
+  const result = await packageExtension({ extensionDist: f.dist, publicDownloads: f.publicDownloads, webDownloads: f.webDownloads });
+  for (const directory of [f.publicDownloads, f.webDownloads]) {
+    const metadata = JSON.parse(await readFile(join(directory, 'clearview-extension-release.json'), 'utf8'));
+    assert.equal(metadata.schemaVersion, 1);
+    assert.equal(metadata.buildId, `cv-${metadata.payloadSha256.slice(0, 16)}`);
+    assert.equal(metadata.file, `clearview-extension-${metadata.payloadSha256}.zip`);
+    assert.equal(metadata.sha256, result.sha256);
+    assert.equal(metadata.bytes, result.bytes);
+    assert.deepEqual(await verifyExtensionRelease(await readFile(join(directory, metadata.file)), JSON.stringify(metadata), f.dist), metadata);
+    assert.deepEqual(await readFile(join(directory, metadata.file)), await readFile(join(directory, 'clearview-extension.zip')));
+  }
+});
+
+test('identity ignores filesystem times, source docs and Git state but changes with emitted content or paths', async () => {
+  const f = await fixture();
+  const first = extensionIdentity(await readExtensionFiles(f.dist), { requireStamp: true });
+  await writeFile(join(f.root, 'README.md'), 'source documentation changed');
+  await mkdir(join(f.root, '.git')); await writeFile(join(f.root, '.git/HEAD'), 'different revision');
+  for (const name of Object.keys(files)) await utimes(join(f.dist, name), new Date('2020-01-01'), new Date('2030-01-01'));
+  assert.deepEqual(extensionIdentity(await readExtensionFiles(f.dist)), first);
+  await writeFile(join(f.dist, 'background.js'), 'changed emitted code');
+  assert.notEqual(extensionIdentity(await readExtensionFiles(f.dist)).buildId, first.buildId);
+  await assert.rejects(createExtensionZip(f.dist), /identity stamp is missing or mismatched/);
+  await stampExtensionBuild(f.dist);
+  await createExtensionZip(f.dist);
+  const renamed = { ...files, 'renamed.js': files['background.js'] }; delete renamed['background.js'];
+  assert.notEqual(extensionIdentity(renamed).buildId, first.buildId);
+});
+
+test('canonical manifest identity excludes only version_name and avoids stamp feedback', async () => {
+  const f = await fixture();
+  const first = await stampExtensionBuild(f.dist), second = await stampExtensionBuild(f.dist);
+  assert.deepEqual(second, first);
+  const manifest = JSON.parse(files['manifest.json']);
+  const reordered = Object.fromEntries(Object.entries(manifest).reverse());
+  reordered.version_name = 'arbitrary generated label';
+  assert.deepEqual(extensionIdentity({ ...files, 'manifest.json': JSON.stringify(reordered, null, 4) }), first);
+  reordered.version = '1.0.1';
+  assert.notEqual(extensionIdentity({ ...files, 'manifest.json': JSON.stringify(reordered) }).buildId, first.buildId);
+});
+
+test('canonical stamping gives equivalent source manifests identical archive bytes', async () => {
+  const first = await fixture(), second = await fixture();
+  const manifest = JSON.parse(files['manifest.json']);
+  await writeFile(join(second.dist, 'manifest.json'), JSON.stringify(Object.fromEntries(Object.entries(manifest).reverse()), null, 4));
+  await stampExtensionBuild(first.dist); await stampExtensionBuild(second.dist);
+  assert(Buffer.from(await createExtensionZip(first.dist)).equals(Buffer.from(await createExtensionZip(second.dist))), 'Canonical manifests must produce identical ZIP bytes');
+});
+
+test('refuses to overwrite an existing addressed ZIP with different bytes before changing release aliases', async () => {
+  const f = await fixture();
+  const { release } = await packageExtension({ extensionDist: f.dist, publicDownloads: f.publicDownloads, webDownloads: f.webDownloads });
+  await writeFile(join(f.webDownloads, release.file), 'existing different bytes');
+  await writeFile(join(f.publicDownloads, 'clearview-extension.zip'), 'preserve alias until all addressed destinations are checked');
+  await assert.rejects(packageExtension({ extensionDist: f.dist, publicDownloads: f.publicDownloads, webDownloads: f.webDownloads }), /Existing addressed extension ZIP differs/);
+  assert.equal(await readFile(join(f.webDownloads, release.file), 'utf8'), 'existing different bytes');
+  assert.equal(await readFile(join(f.publicDownloads, 'clearview-extension.zip'), 'utf8'), 'preserve alias until all addressed destinations are checked');
+});
+
+test('rejects missing, malformed, stale and mismatched manifest stamps', async () => {
+  for (const version_name of [undefined, 'cv-1234', '1.0.0 (cv-0000000000000000)', '2.0.0 (cv-0123456789abcdef)']) {
+    const f = await fixture({ ...files, 'manifest.json': JSON.stringify({ ...JSON.parse(files['manifest.json']), version_name }) });
+    await assert.rejects(createExtensionZip(f.dist), /identity stamp is missing or mismatched/);
+  }
+});
+
+test('rejects malformed and mismatched release metadata', async () => {
+  const f = await fixture();
+  const { release } = await packageExtension({ extensionDist: f.dist, publicDownloads: f.publicDownloads, webDownloads: f.webDownloads });
+  const zip = await readFile(join(f.publicDownloads, release.file));
+  for (const bad of [null, [], {}, { ...release, schemaVersion: 2 }, { ...release, extra: true }, { ...release, bytes: -1 }, { ...release, bytes: release.bytes + 1 }, { ...release, sha256: '0'.repeat(64) }, { ...release, buildId: 'cv-0000000000000000' }, { ...release, file: 'clearview-extension.zip' }, { ...release, file: '../escape.zip' }, { ...release, version: '1.0.1' }]) {
+    await assert.rejects(verifyExtensionRelease(zip, JSON.stringify(bad), f.dist), /extension release metadata/i);
+  }
+  await assert.rejects(verifyExtensionRelease(zip, '{broken', f.dist), /Invalid extension release metadata JSON/);
 });
 
 test('CLI fails if the build is missing instead of reporting a stale ZIP as current', async () => {

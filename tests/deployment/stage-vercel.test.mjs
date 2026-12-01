@@ -4,7 +4,8 @@ import { mkdtemp, mkdir, readFile, writeFile, access, symlink } from 'node:fs/pr
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { snapshot, stage, outputConfig } from '../../scripts/stage-vercel.mjs';
-import { zipSync } from 'fflate';
+import { packageExtension } from '../../scripts/package-extension.mjs';
+import { stampExtensionBuild } from '../../scripts/extension-identity.mjs';
 
 const oldRevision = '1'.repeat(40), currentRevision = '2'.repeat(40);
 async function fixture() {
@@ -25,8 +26,10 @@ async function fixture() {
   const previousManifest = join(root, 'previous.json'), project = join(root, 'project.json');
   await writeFile(previousManifest, JSON.stringify(await snapshot(previous, oldRevision)));
   await writeFile(project, JSON.stringify({ projectId: 'prj_test', orgId: 'team_test', projectName: 'clearview', privateUnusedField: 'must-not-be-copied' }));
-  return { root, previous, current, output, previousManifest, project, write,
+  const f = { root, previous, current, output, previousManifest, project, write,
     run: (extra = {}) => stage({ current, previousStatic: previous, previousManifest, output, project, sourceRevision: currentRevision, ...extra }) };
+  f.extensionDist = await extensionFixture(f);
+  return f;
 }
 
 test('retains the predecessor dependency files, preserves current HTML/download, and excludes project extras', async () => {
@@ -34,7 +37,7 @@ test('retains the predecessor dependency files, preserves current HTML/download,
   assert.equal(Object.keys(result.manifest.retainedFiles).length, 4);
   const dir = join(f.output, '.vercel/output/static');
   assert.deepEqual(await readFile(join(dir, 'index.html')), await readFile(join(f.current, 'index.html')));
-  assert.equal(await readFile(join(dir, 'downloads/clearview-extension.zip'), 'utf8'), 'new-download');
+  assert.deepEqual(await readFile(join(dir, 'downloads/clearview-extension.zip')), await readFile(join(f.current, 'downloads/clearview-extension.zip')));
   assert.equal(await readFile(join(dir, 'assets/chunk-old12345.js'), 'utf8'), 'export const old = true;');
   assert(!('assets/chunk-old12345.js' in result.manifest.currentFiles));
   assert.equal(JSON.parse(await readFile(join(f.output, '.vercel/project.json'), 'utf8')).privateUnusedField, undefined);
@@ -43,14 +46,15 @@ test('retains the predecessor dependency files, preserves current HTML/download,
 async function extensionFixture(f) {
   const extensionDist = join(f.root, 'extension');
   const files = {
-    'manifest.json': JSON.stringify({ manifest_version: 3, background: { service_worker: 'background.js' }, side_panel: { default_path: 'index.html' } }),
+    'manifest.json': JSON.stringify({ manifest_version: 3, version: '1.0.0', background: { service_worker: 'background.js' }, side_panel: { default_path: 'index.html' } }),
     'index.html': '<!doctype html><title>ClearView fixture</title>',
     'background.js': 'const currentBuild = true;',
     'contentScript.js': 'const localInspection = true;',
     'THIRD_PARTY_NOTICES.txt': 'Test fixture notices',
   };
   for (const [name, value] of Object.entries(files)) await f.write(extensionDist, name, value);
-  await f.write(f.current, 'downloads/clearview-extension.zip', zipSync(Object.fromEntries(Object.entries(files).map(([name, value]) => [name, Buffer.from(value)]))));
+  await stampExtensionBuild(extensionDist);
+  await packageExtension({ extensionDist, publicDownloads: join(f.current, 'downloads'), webDownloads: join(f.current, 'downloads') });
   return extensionDist;
 }
 
@@ -65,6 +69,7 @@ test('rejects a valid but stale extension download before creating output', asyn
   const f = await fixture();
   const extensionDist = await extensionFixture(f);
   await f.write(extensionDist, 'background.js', 'const newerBuild = true;');
+  await stampExtensionBuild(extensionDist);
   await assert.rejects(f.run({ extensionDist }), /background\.js/);
   await assert.rejects(access(f.output));
 });
@@ -76,7 +81,7 @@ test('retention stops after the explicitly selected predecessor instead of inher
   await f.write(next, 'assets/entry-third123.js', 'third');
   await f.write(next, 'fonts/font.woff2', 'same-font');
   await f.write(next, 'favicon.svg', '<svg/>');
-  await f.write(next, 'downloads/clearview-extension.zip', 'latest-download');
+  await packageExtension({ extensionDist: f.extensionDist, publicDownloads: join(next, 'downloads'), webDownloads: join(next, 'downloads') });
   const result = await f.run({ current: next, previousStatic: join(f.output, '.vercel/output/static'), previousManifest: join(f.output, '.vercel/output/release-manifest.json'), output: join(f.root, 'next-output') });
   assert.deepEqual(Object.keys(result.manifest.retainedFiles), ['assets/entry-new12345.js']);
 });
@@ -148,4 +153,59 @@ test('routes existing assets before missing-resource 404 and document fallback i
   assert.equal(routes[fallback].headers['Cache-Control'], 'no-cache');
   const directConfig = JSON.parse(await readFile(new URL('../../apps/web-sandbox/vercel.json', import.meta.url), 'utf8'));
   assert.deepEqual(directConfig.routes, routes);
+  assert.equal(directConfig.buildCommand, 'cd ../.. && npm run build');
+  const mutable = routes.find(route => route.src?.includes('clearview-extension'));
+  assert.equal(mutable.headers['Cache-Control'], 'no-cache');
+  assert(new RegExp(mutable.src).test('/downloads/clearview-extension-release.json'));
+  assert(new RegExp(mutable.src).test('/downloads/clearview-extension.zip'));
+  assert(!new RegExp(mutable.src).test(`/downloads/clearview-extension-${'a'.repeat(64)}.zip`));
+});
+
+test('rejects metadata, alias and addressed ZIP inconsistencies before creating output', async () => {
+  for (const fault of ['metadata', 'alias', 'addressed', 'missing']) {
+    const f = await fixture();
+    const metadataPath = 'downloads/clearview-extension-release.json';
+    const release = JSON.parse(await readFile(join(f.current, metadataPath), 'utf8'));
+    if (fault === 'metadata') await f.write(f.current, metadataPath, JSON.stringify({ ...release, bytes: release.bytes + 1 }));
+    if (fault === 'alias') await f.write(f.current, 'downloads/clearview-extension.zip', 'stale alias');
+    if (fault === 'addressed') await f.write(f.current, `downloads/${release.file}`, 'wrong archive');
+    if (fault === 'missing') await f.write(f.current, metadataPath, JSON.stringify({ ...release, payloadSha256: '0'.repeat(64), buildId: `cv-${'0'.repeat(16)}`, file: `clearview-extension-${'0'.repeat(64)}.zip` }));
+    await assert.rejects(f.run(), /extension|ZIP/i);
+    await assert.rejects(access(f.output));
+  }
+});
+
+test('retains only the selected predecessor addressed ZIP and preserves historical source archives', async () => {
+  const f = await fixture();
+  const initial = JSON.parse(await readFile(join(f.current, 'downloads/clearview-extension-release.json'), 'utf8'));
+  await f.run();
+  await f.write(f.extensionDist, 'background.js', 'const nextBuild = true;');
+  await stampExtensionBuild(f.extensionDist);
+  const nextRelease = await packageExtension({ extensionDist: f.extensionDist, publicDownloads: join(f.current, 'downloads'), webDownloads: join(f.current, 'downloads') });
+  const nextOutput = join(f.root, 'next-output');
+  const next = await f.run({ previousStatic: join(f.output, '.vercel/output/static'), previousManifest: join(f.output, '.vercel/output/release-manifest.json'), output: nextOutput });
+  const oldPath = `downloads/${initial.file}`;
+  assert.deepEqual(next.manifest.excludedHistoricalDownloads, [oldPath]);
+  assert(Object.hasOwn(next.manifest.retainedFiles, oldPath));
+  assert(!Object.hasOwn(next.manifest.currentFiles, oldPath));
+  assert(Object.hasOwn(next.manifest.currentFiles, `downloads/${nextRelease.release.file}`));
+  assert.deepEqual(await readFile(join(nextOutput, '.vercel/output/static', oldPath)), await readFile(join(f.current, oldPath)));
+  await f.write(f.extensionDist, 'background.js', 'const thirdBuild = true;');
+  await stampExtensionBuild(f.extensionDist);
+  await packageExtension({ extensionDist: f.extensionDist, publicDownloads: join(f.current, 'downloads'), webDownloads: join(f.current, 'downloads') });
+  const third = await f.run({ previousStatic: join(nextOutput, '.vercel/output/static'), previousManifest: join(nextOutput, '.vercel/output/release-manifest.json'), output: join(f.root, 'third-output') });
+  assert(!Object.hasOwn(third.manifest.retainedFiles, oldPath));
+  assert(Object.hasOwn(third.manifest.retainedFiles, `downloads/${nextRelease.release.file}`));
+  await access(join(f.current, oldPath));
+});
+
+test('does not hide a malformed historical addressed archive or broaden download collision exemptions', async () => {
+  const f = await fixture();
+  await f.write(f.current, `downloads/clearview-extension-${'0'.repeat(64)}.zip`, 'not an archive');
+  await assert.rejects(f.run(), /Invalid extension ZIP/);
+  const g = await fixture();
+  await g.write(g.previous, 'downloads/other-release.json', 'old metadata');
+  await writeFile(g.previousManifest, JSON.stringify(await snapshot(g.previous, oldRevision)));
+  await g.write(g.current, 'downloads/other-release.json', 'new metadata');
+  await assert.rejects(g.run(), /Same-path resource changed: downloads\/other-release.json/);
 });

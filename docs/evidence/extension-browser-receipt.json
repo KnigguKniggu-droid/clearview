@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-01T04:43:56.466Z",
+  "checkedAt": "2026-12-01T05:30:57.182Z",
   "status": "PASS",
   "browser": "Chrome/159.0.8154.6",
   "method": "Real unpacked Chromium extension; CDP Extensions.triggerAction invokes the toolbar action. No host permission changes.",
@@ -69,7 +69,16 @@
       "thresholds": [
         "7:1"
       ],
-      "measuredPasses": 12
+      "measuredPasses": 14
+    },
+    {
+      "name": "Installed build matches the running manifest and stays together at 320px",
+      "text": "cv-573256c1b903a6a5",
+      "versionName": "1.0.0 (cv-573256c1b903a6a5)",
+      "font": 14,
+      "lines": 1,
+      "inside": true,
+      "passed": true
     },
     {
       "name": "Expanded first-use help at 320px fits, uses16px text, passes7:1 and does not scan",
@@ -83,7 +92,16 @@
       "thresholds": [
         "7:1"
       ],
-      "measuredPasses": 24,
+      "measuredPasses": 26,
+      "passed": true
+    },
+    {
+      "name": "Installed build matches the running manifest and stays together at 420px",
+      "text": "cv-573256c1b903a6a5",
+      "versionName": "1.0.0 (cv-573256c1b903a6a5)",
+      "font": 14,
+      "lines": 1,
+      "inside": true,
       "passed": true
     },
     {
@@ -98,7 +116,16 @@
       "thresholds": [
         "7:1"
       ],
-      "measuredPasses": 24,
+      "measuredPasses": 26,
+      "passed": true
+    },
+    {
+      "name": "Installed build matches the running manifest and stays together at 620px",
+      "text": "cv-573256c1b903a6a5",
+      "versionName": "1.0.0 (cv-573256c1b903a6a5)",
+      "font": 14,
+      "lines": 1,
+      "inside": true,
       "passed": true
     },
     {
@@ -113,7 +140,7 @@
       "thresholds": [
         "7:1"
       ],
-      "measuredPasses": 24,
+      "measuredPasses": 26,
       "passed": true
     },
     {
@@ -172,7 +199,7 @@
       "thresholds": [
         "7:1"
       ],
-      "measuredPasses": 222
+      "measuredPasses": 224
     },
     {
       "name": "Rendered extension review automated WCAG A/AA rules",
@@ -269,8 +296,8 @@
     {
       "name": "Score count-up settles to actual report values",
       "during": [
-        68,
-        32
+        88,
+        74
       ],
       "settled": [
         {
@@ -290,7 +317,7 @@
       "thresholds": [
         "7:1"
       ],
-      "measuredPasses": 64
+      "measuredPasses": 66
     },
     {
       "name": "Explicitly selected local repair and live receipt",
@@ -393,7 +420,7 @@
       "thresholds": [
         "7:1"
       ],
-      "measuredPasses": 65
+      "measuredPasses": 67
     },
     {
       "name": "Optional verification guidance opens and closes by keyboard while financial warnings stay visible",
@@ -410,29 +437,29 @@
         {
           "width": 320,
           "height": 568,
-          "buttonTop": 1067.640625,
-          "buttonBottom": 1119.640625,
+          "buttonTop": 1118.015625,
+          "buttonBottom": 1170.015625,
           "buttonHeight": 52,
-          "summaryTop": 666.890625,
-          "scrollNeeded": 551.640625
+          "summaryTop": 717.265625,
+          "scrollNeeded": 602.015625
         },
         {
           "width": 320,
           "height": 640,
-          "buttonTop": 1067.640625,
-          "buttonBottom": 1119.640625,
+          "buttonTop": 1118.015625,
+          "buttonBottom": 1170.015625,
           "buttonHeight": 52,
-          "summaryTop": 666.890625,
-          "scrollNeeded": 479.640625
+          "summaryTop": 717.265625,
+          "scrollNeeded": 530.015625
         },
         {
           "width": 420,
           "height": 640,
-          "buttonTop": 867.96875,
-          "buttonBottom": 919.96875,
+          "buttonTop": 896.65625,
+          "buttonBottom": 948.65625,
           "buttonHeight": 52,
-          "summaryTop": 545.40625,
-          "scrollNeeded": 279.96875
+          "summaryTop": 574.09375,
+          "scrollNeeded": 308.65625
         }
       ]
     },
@@ -453,8 +480,8 @@
       "width": 320,
       "content": 320,
       "height": 52,
-      "top": 421.453125,
-      "bottom": 473.453125,
+      "top": 421.828125,
+      "bottom": 473.828125,
       "label": "Scan this page again",
       "disabled": false,
       "passed": true
@@ -464,8 +491,8 @@
       "width": 420,
       "content": 420,
       "height": 52,
-      "top": 347.375,
-      "bottom": 399.375,
+      "top": 347.0625,
+      "bottom": 399.0625,
       "label": "Scan this page again",
       "disabled": false,
       "passed": true
@@ -477,13 +504,13 @@
       "thresholds": [
         "7:1"
       ],
-      "measuredPasses": 61
+      "measuredPasses": 63
     },
     {
       "name": "Keyboard rescan clears stale history and focuses the refreshed summary",
       "focused": true,
-      "top": 21.015625,
-      "bottom": 78.203125,
+      "top": 20.703125,
+      "bottom": 77.890625,
       "viewportHeight": 900,
       "outlineWidth": "3px",
       "outlineStyle": "solid",
@@ -502,8 +529,8 @@
       "name": "Keyboard Restore at 320x568 restores the explicitly changed checkbox",
       "tabsFromScan": 2,
       "focused": true,
-      "top": 257.65625,
-      "bottom": 309.65625,
+      "top": 258.03125,
+      "bottom": 310.03125,
       "height": 52,
       "viewportHeight": 568,
       "passed": true
@@ -562,31 +589,31 @@
     }
   ],
   "screenshots": [
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-initial-320.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-help-320.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-initial-420.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-help-420.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-initial-620.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-help-620.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-320.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-preview-320.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-420.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-preview-420.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-620.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-preview-620.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-forced-colors.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-reduced-motion.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-medical-panel-before.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-verification-guidance-320.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-active-320.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-active-420.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-active-620.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-verified-removal.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-medical-panel-after.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-stale-restore-320.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-stale-restore-420.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-w3c-panel-before.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-w3c-panel-after.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-restricted-page-message.png"
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-panel-initial-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-help-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-panel-initial-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-help-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-panel-initial-620.png",
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-help-620.png",
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-panel-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-panel-preview-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-panel-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-panel-preview-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-panel-620.png",
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-panel-preview-620.png",
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-forced-colors.png",
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-panel-reduced-motion.png",
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-medical-panel-before.png",
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-verification-guidance-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-panel-active-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-panel-active-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-panel-active-620.png",
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-panel-verified-removal.png",
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-medical-panel-after.png",
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-stale-restore-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-stale-restore-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-w3c-panel-before.png",
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-w3c-panel-after.png",
+    "docs/evidence/extension-runtime-2026-12-01T05-30-45.944Z/extension-restricted-page-message.png"
   ]
 }

@@ -4,12 +4,14 @@ import { basename, dirname, isAbsolute, relative, resolve, sep } from 'node:path
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import assert from 'node:assert/strict';
-import { verifyExtensionZip } from './package-extension.mjs';
+import { verifyAddressedExtensionZip, verifyExtensionRelease } from './package-extension.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const revisionPattern = /^[a-f0-9]{40}$/;
 const hashedAsset = /^assets\/(?:[^/]+\/)*[^/]+-[A-Za-z0-9_-]{6,}\.[A-Za-z0-9.]+$/;
 const mutableDownload = 'downloads/clearview-extension.zip';
+const mutableMetadata = 'downloads/clearview-extension-release.json';
+const addressedDownload = /^downloads\/clearview-extension-[a-f0-9]{64}\.zip$/;
 const inside = (parent, child) => { const path = relative(parent, child); return path === '' || (!path.startsWith(`..${sep}`) && path !== '..' && !isAbsolute(path)); };
 
 export const outputConfig = {
@@ -18,6 +20,7 @@ export const outputConfig = {
     { src: '/(.*)', headers: { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' }, continue: true },
     { src: '/(?:index\\.html)?$', headers: { 'Cache-Control': 'no-cache' }, continue: true },
     { src: '/review(?:/|/index\\.html)?$', headers: { 'Cache-Control': 'no-cache' }, continue: true },
+    { src: '/downloads/clearview-extension(?:-release\\.json|\\.zip)$', headers: { 'Cache-Control': 'no-cache' }, continue: true },
     { handle: 'filesystem' },
     { src: '/(?:assets|fonts|downloads)/(.*)', status: 404 },
     { src: '/(.*)', dest: '/index.html', headers: { 'Cache-Control': 'no-cache' } },
@@ -67,6 +70,15 @@ function verifyPredecessor(previous, files) {
   assert(names.size === files.size && [...files.keys()].every(name => names.has(name)), 'Predecessor inventory is incomplete');
 }
 
+async function verifyDownloads(files, extensionDist) {
+  assert(files.has(mutableDownload), 'The current extension download is missing');
+  assert(files.has(mutableMetadata), 'The current extension release metadata is missing');
+  const release = await verifyExtensionRelease(files.get(mutableDownload).bytes, files.get(mutableMetadata).bytes, extensionDist);
+  const path = `downloads/${release.file}`;
+  assert(files.has(path) && files.get(path).bytes.equals(files.get(mutableDownload).bytes), 'The addressed extension download must match the current alias');
+  return path;
+}
+
 export async function snapshot(staticRoot, sourceRevision) {
   assert(revisionPattern.test(sourceRevision), 'A full source revision is required');
   return { version: 1, sourceRevision, currentFiles: fileRecords(await inventory(resolve(staticRoot))) };
@@ -82,20 +94,27 @@ export async function stage({ current, previousStatic, previousManifest, output,
   const physicalOutput = resolve(await realpath(dirname(stageRoot)), basename(stageRoot));
   assert(!inside(await realpath(currentRoot), physicalOutput) && !inside(await realpath(previousRoot), physicalOutput), 'Output must be outside both input directories');
   const currentFiles = await inventory(currentRoot);
-  if (extensionDist) {
-    assert(currentFiles.has(mutableDownload), 'The current extension download is missing');
-    await verifyExtensionZip(currentFiles.get(mutableDownload).bytes, extensionDist);
+  const currentDownload = await verifyDownloads(currentFiles, extensionDist);
+  const excludedHistoricalDownloads = [];
+  for (const [name, file] of currentFiles) {
+    if (addressedDownload.test(name) && name !== currentDownload) {
+      verifyAddressedExtensionZip(file.bytes, name.slice('downloads/'.length));
+      excludedHistoricalDownloads.push(name);
+      currentFiles.delete(name);
+    }
   }
   const previousFiles = await inventory(previousRoot);
   const previous = JSON.parse(await readFile(previousManifest, 'utf8'));
   verifyPredecessor(previous, previousFiles);
+  // Legacy predecessors have only the alias. New predecessors must keep their ZIP/metadata pair intact.
+  const previousDownload = previous.currentFiles[mutableMetadata] ? await verifyDownloads(previousFiles) : undefined;
   const retained = new Map(), shared = [];
   for (const name of Object.keys(previous.currentFiles)) {
     // Only the previous release's own files are eligible. Its retained files are not inherited.
     const old = previousFiles.get(name);
     if (name.endsWith('.html')) continue;
-    if (name === mutableDownload) {
-      assert(currentFiles.has(name), 'The current extension download must remain available');
+    if (name === mutableDownload || name === mutableMetadata) {
+      assert(currentFiles.has(name), 'The current extension download and release metadata must remain available');
       continue;
     }
     const present = currentFiles.get(name);
@@ -103,7 +122,7 @@ export async function stage({ current, previousStatic, previousManifest, output,
       assert(present.sha256 === old.sha256, `Same-path resource changed: ${name}. Version the resource or review compatibility before staging.`);
       shared.push(name);
     } else {
-      assert(hashedAsset.test(name) || name.startsWith('fonts/') || name === 'favicon.svg', `Missing unversioned resource needs a compatibility review: ${name}`);
+      assert(hashedAsset.test(name) || name.startsWith('fonts/') || name === 'favicon.svg' || (addressedDownload.test(name) && name === previousDownload), `Missing unversioned resource needs a compatibility review: ${name}`);
       retained.set(name, old);
     }
   }
@@ -124,7 +143,8 @@ export async function stage({ current, previousStatic, previousManifest, output,
   const manifest = {
     version: 1, sourceRevision, predecessorRevision: previous.sourceRevision,
     currentFiles: fileRecords(currentFiles), retainedFiles: fileRecords(retained),
-    sharedFilesVerified: shared, mutablePaths: [mutableDownload],
+    sharedFilesVerified: shared, mutablePaths: [mutableDownload, mutableMetadata],
+    excludedHistoricalDownloads,
     limits: ['One explicit predecessor; older sessions are not covered.', 'Old documents execute their previous code.', 'HTML documents stay current; extension download intentionally stays current.', 'No claim about backend/API compatibility or arbitrary computed resource URLs.'],
   };
   for (const [name, value] of [

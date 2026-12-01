@@ -1,5 +1,5 @@
 {
-  "buildCommand": "cd ../.. && npm run build -w @clearview/web-sandbox",
+  "buildCommand": "cd ../.. && npm run build",
   "installCommand": "cd ../.. && npm ci",
   "outputDirectory": "dist",
   "framework": "vite",
@@ -7,6 +7,7 @@
     { "src": "/(.*)", "headers": { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer" }, "continue": true },
     { "src": "/(?:index\\.html)?$", "headers": { "Cache-Control": "no-cache" }, "continue": true },
     { "src": "/review(?:/|/index\\.html)?$", "headers": { "Cache-Control": "no-cache" }, "continue": true },
+    { "src": "/downloads/clearview-extension(?:-release\\.json|\\.zip)$", "headers": { "Cache-Control": "no-cache" }, "continue": true },
     { "handle": "filesystem" },
     { "src": "/(?:assets|fonts|downloads)/(.*)", "status": 404 },
     { "src": "/(.*)", "dest": "/index.html", "headers": { "Cache-Control": "no-cache" } }
