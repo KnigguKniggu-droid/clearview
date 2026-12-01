@@ -1,3 +1,9 @@
+## Verified cycle63 lessons
+
+- Separate enforcement from its visual cue. The stale fieldset blocked all sampled clicks while its labels retained pointer. A cursor-only correction improved consistency without changing the working safety mechanism. Test genuine stale rejection and recovery; do not fake a disabled state in the panel.
+- An input can match :disabled through its fieldset while input.disabled is false. Measure the native effective state and the actual interaction; the own-property value alone is insufficient.
+- Content-hashed entry filenames can change with a CSS build while JavaScript bytes stay identical. Compare complete payload hash inventories. Distinguish entry CSS from auxiliary font CSS before asserting the compiled delta.
+
 ## Verified cycle62 lessons
 
 - A small checkbox can have a larger native label target, but geometry alone is not activation evidence. Verify label.control, actual hit coordinates, one intended state transition and reversal. Keep visual input size, label area and sampled coverage distinct. Web card padding outside the label is not part of its target; the sibling disclosure must not toggle it.

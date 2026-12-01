@@ -137,6 +137,7 @@ details { margin-top: 16px; }
 .repair-option strong { display: block; font-size: 16px; }
 .repair-option span span { display: block; margin-top: 7px; font-size: 16px; color: var(--secondary); }
 .repair-preview fieldset:disabled { color: var(--secondary); }
+.repair-preview fieldset:disabled .repair-option, .repair-preview fieldset:disabled .repair-option input { cursor: not-allowed; }
 .audit { margin-top: 28px; }
 .count { margin-left: auto; font-variant-numeric: tabular-nums; font-size: 16px; font-weight: 600; color: var(--secondary); }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }

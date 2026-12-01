@@ -1,0 +1,111 @@
+{
+  "cycle": 63,
+  "status": "LOCALLY_VERIFIED_NOT_DEPLOYED",
+  "baselineBuild": "cv-a27530581f7030e0",
+  "candidateBuild": "cv-0cb53bc30e1db86c",
+  "sourceScope": "One disabled-review cursor rule in extension CSS; no JavaScript or web application code change",
+  "sourceCssSha256": "fa6c0def61e3df357b94faff243c11fe820ff69517a055694c748e8996a105d6",
+  "compiledCssDelta": {
+    "status": "PASS",
+    "baselineCssSha256": "4b419967e4414e7fba2dfdc20c7c9d55578b194475cb702cc7db76ca6254348b",
+    "candidateCssSha256": "6776f508a555c0d3fd61a963b8ce01dda270ab22a4fd6e71ee5b7f96fdb5fe4e",
+    "onlyAddedMinifiedRule": ".repair-preview fieldset:disabled .repair-option,.repair-preview fieldset:disabled .repair-option input{cursor:not-allowed}",
+    "allOtherCompiledCssBytesEqual": true,
+    "fontCssBytesEqual": true,
+    "sourceCssSha256": "fa6c0def61e3df357b94faff243c11fe820ff69517a055694c748e8996a105d6"
+  },
+  "javascriptBytesUnchanged": true,
+  "extensionJavascriptFiles": 3,
+  "webNonDownloadFilesUnchanged": 36,
+  "baseline": {
+    "enforcementAndRecoveryPassed": true,
+    "labelAndTextCursor": "pointer",
+    "inputCursor": "default",
+    "disabledClicks": 12,
+    "widthsCssPx": [
+      320,
+      420
+    ],
+    "receiptSha256": "16a7742a1bb77087a8fb53523b243f3d35fca40736be3ed6295df43cad1bb025"
+  },
+  "candidate": {
+    "disabledLabelTextInputAndHitTargetCursor": "not-allowed",
+    "enabledLabelAndTextCursorAfterRescan": "pointer",
+    "enabledInputCursorAfterRescan": "default",
+    "disabledClicks": 12,
+    "widthsCssPx": [
+      320,
+      420
+    ],
+    "heightCssPx": 900,
+    "deviceScaleFactor": 1,
+    "geometryAndSelectionMatchBaseline": true,
+    "fullInitialAndRecoveryReportParity": {
+      "initial": true,
+      "recovery": true,
+      "timestampOnly": true,
+      "idsUnchanged": true
+    },
+    "staleResponse": "STALE_REPORT",
+    "selectedStaleApply": "One nonfinancial DP-002 only; financial proposal unchecked",
+    "commands": [
+      "scan",
+      "rejected nonfinancial apply",
+      "scan"
+    ],
+    "deliberateFixtureMutation": "Platform fee $12/mo to Platform fee $13/mo",
+    "sourceAfterRejectedApplyEqualsAfterDeliberateMutation": true,
+    "financialProposalUncheckedAfterRecovery": true,
+    "enabledNonfinancialToggleAndRestorePairs": 1,
+    "sourceMembershipRemainsChecked": true,
+    "sourceEmailEmpty": true,
+    "sourceActions": 0,
+    "sourceInputChangeSubmitEvents": 0,
+    "noLocateRestoreExport": true,
+    "sourceBindingVerified": true,
+    "distFiles": 25,
+    "distUnchanged": true,
+    "ownedContextAndServerClosed": true,
+    "cleanupErrors": [],
+    "receiptSha256": "8e9eabcba6b9b1681c0b656a1b76c12cbf1db3b64b600a4700ac43b9e66ea9cb"
+  },
+  "bitmapEvidence": {
+    "bothSettledScreenshotsByteMatchBaseline": true,
+    "physicalCursorNotCaptured": true,
+    "file": "stale-review-settled-320.png",
+    "sha256": "94b89366d6fc287540220d115eeb5320850bfef4ff192e4194379af705f5f07d"
+  },
+  "verification": {
+    "rootVerify": {
+      "tests": 883,
+      "analyzer": 536,
+      "reporting": 53,
+      "extension": 265,
+      "deployment": 29,
+      "lintTypesBuild": "PASS",
+      "exitCode": 0,
+      "logSha256": "1f1096b1e0c91e617113c80d190b3b9a5ad5cfa731791ba19198d89db71a89f0"
+    },
+    "focusedWeb": {
+      "tests": 5,
+      "mockedMetadataCases": 4,
+      "actualExactDownload": 1,
+      "exitCode": 0,
+      "logSha256": "6ed43de0ba10dcd65652c61100238528f90cd4ddeb127d15cf5205ada339b596"
+    },
+    "full102WebSuiteRerun": false,
+    "priorNative13And35SuitesRerun": false
+  },
+  "methodCorrections": [
+    "First byte check assumed prior hashed JavaScript path would persist; content hashes proved all3JavaScript payloads equal after path change",
+    "First compiled CSS check assumed one CSS file; entry CSS and unchanged font CSS were then distinguished"
+  ],
+  "googleReview": "PENDING_CHROME_CONNECTOR_UPDATE; existing conversation retained",
+  "publication": "Public app remains Cycle49; Vercel same-account refresh approval pending; candidate CI unobserved",
+  "limits": [
+    "Cursor values are computed style, not physical cursor photographs",
+    "Stale state measured; busy timing not separately exercised",
+    "No new human motor usability, wholeAAA, physical touch, owner-install, listening or comprehension claim",
+    "No color baseline invented; exact other CSS bytes and bitmap matches are separate evidence"
+  ]
+}

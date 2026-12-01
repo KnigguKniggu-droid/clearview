@@ -1,3 +1,11 @@
+## Cycle63 disabled review cursor candidate — December 1, 2026 UTC
+
+Locally verified build `cv-0cb53bc30e1db86c` changes only the cursor on disabled extension review labels and inputs. Actual baseline stale protection worked; labels still used pointer. Candidate uses not-allowed at all12 sampled disabled hit targets, preserves selection and command count, and returns to baseline enabled cursors after actual Close/Scan/reopen. A deliberately stale nonfinancial Apply is rejected; financial proposal remains unchecked. Reports match baseline with timestamp-only differences, IDs exact; measured geometry and both screenshot bytes match. See `docs/GOAL_CYCLE_63.md`.
+
+Verify883 plus lint/types/build PASS. Five focused metadata/download web checks PASS; one downloads the exact candidate payload. All3extensionJavaScript byte hashes and36webnon-download files are unchanged. Compiled CSS differs by only the approved cursor rule; fontCSS unchanged. No full102web or prior13/35native rerun claim. All25dist files remained unchanged during native verification; owned contexts/servers closed. The root preview33190 was intentionally stopped after tests. Cursor evidence is computed style, not a physical mouse-cursor photograph. Busy timing remains unmeasured.
+
+Source publication, stage and archives follow this cutoff. Use actual publicC49 as predecessor, not an unpublished stage. Googleconnectorupdate, exact-sourceCI observation and separateVercelrefreshapproval remain pending; noCUA/accountchange/retry. Public app stillC49. Liam/1080p60notedited; publicfilm/finalsubmission/eligibilitypending. GoalACTIVE; this turn made verified progress. Earlier entries are historical.
+
 ## Cycle62 review-label pointer audit — December 1, 2026 UTC
 
 No runtime change. The current C59 build passed 42 web and 48 installed-extension point-and-restore pairs through the larger labels around 22px checkboxes. Actual text/blank-area and sampled44px-region clicks changed only the intended review choice. Initial financial opt-in remained unchecked; all selections were restored before Close/Cancel. Source fields, choices and events stayed unchanged. The web technical disclosure did not toggle its sibling choice. See `docs/GOAL_CYCLE_62.md` for exact widths, finite-sample and state limits.
