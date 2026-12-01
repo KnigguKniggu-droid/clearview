@@ -1,0 +1,206 @@
+{
+  "cycle": 53,
+  "date": "2026-12-01",
+  "status": "LOCAL_VERIFIED",
+  "publication": {
+    "sourceStatus": "PUBLISHED",
+    "runtimeCommit": "8cfbf0afc9f5291126d6154ad58eab74c4652c45",
+    "appDeployment": "FAILED",
+    "deploymentProvider": "Vercel",
+    "exitCode": 1,
+    "error": "Not authorized",
+    "publicAppAtCutoff": "Cycle49",
+    "publicExtensionBuildAtCutoff": "cv-f6e5e8fcae4099ef"
+  },
+  "ci": {
+    "run": 46702360770,
+    "status": "SUCCESS",
+    "job": 142839068604,
+    "sourceRevision": "8cfbf0afc9f5291126d6154ad58eab74c4652c45",
+    "observedAt": "2026-12-01T17:28:25.331Z",
+    "method": "Normal GitHub UI; exact commit link and Success summary",
+    "successClaimed": true
+  },
+  "extension": {
+    "build": "cv-dc7dfa06989cefbe",
+    "payloadSha256": "dc7dfa06989cefbe9fd1a9e9d83e5bd15b1561d7f0982a102ed87c085a6d6e81",
+    "files": 25,
+    "testedFilesUnchanged": true,
+    "zipBytes": 462165,
+    "zipSha256": "4a0569e03ed9725528d66cc9b196f526d3b73b504a7d8d909f900f9c63f433e4"
+  },
+  "localVerification": {
+    "unitDeploymentTests": 813,
+    "grouping": {
+      "analyzer": 466,
+      "reporting": 53,
+      "extension": 265,
+      "deployment": 29
+    },
+    "lint": "PASS",
+    "types": "PASS",
+    "build": "PASS",
+    "webE2E": 102
+  },
+  "recoveryUI": {
+    "cases": 4,
+    "labelStateChecks": 23,
+    "widths": [
+      320,
+      360,
+      420
+    ],
+    "loadingViewportChecks": 3,
+    "recoveryViewportChecks": 12,
+    "keyboardRescans": 3,
+    "bodyTextMinimumPx": 16,
+    "controlHeightMinimumPx": 44,
+    "keyboardFocusOutlineMinimumPx": 3,
+    "horizontalOverflow": false,
+    "busyDOMObservations": 7,
+    "busyVisiblePaint": "UNKNOWN",
+    "messages": {
+      "scan": 7,
+      "success": 5,
+      "notReady": 2,
+      "apply": 0,
+      "revert": 0,
+      "locate": 0
+    }
+  },
+  "controlledContrast": {
+    "baselineImageFinding": {
+      "reportedRatio": 1,
+      "knownAuthoredRatio": 11.604736898389367,
+      "classification": "CONTROLLED_FALSE_POSITIVE"
+    },
+    "candidate": {
+      "imageBacked": "No numeric finding; manual review required, not a pass",
+      "cssNavy": "No contrast finding",
+      "whiteOnWhite": {
+        "rule": "WCAG-1.4.3",
+        "ratio": 1
+      },
+      "opaqueWhiteCover": {
+        "rule": "WCAG-1.4.3",
+        "ratio": 1
+      }
+    },
+    "findings": 2,
+    "scans": 1,
+    "locate": 0,
+    "apply": 0,
+    "restore": 0,
+    "financialEntries": 0,
+    "repairedNodes": 0,
+    "sourceTabUrlAndMainFrameBound": true,
+    "sourceTextStylesGeometryUnchanged": true,
+    "export": {
+      "bytes": 2096,
+      "sha256": "c6cad102c67b15420a54b3bdeb3770d88f10fd578407d12eb3414f5415759f51",
+      "downloadMatchesLiveBlob": true,
+      "manualReviewCaveatRetained": true
+    }
+  },
+  "finalAnalyzerBundleEdges": {
+    "sourceSha256": "ed4eec10100ad7ae1f32b5bb3a0ec47c569d54a2f53d20106b49396ebaba555e",
+    "cases": [
+      "absolute",
+      "fixed",
+      "dialog",
+      "popover",
+      "common-transform",
+      "outer-transform",
+      "body-overflow"
+    ],
+    "results": "7 UNKNOWN/null",
+    "installedExtensionRun": false,
+    "exitCode": 0
+  },
+  "finalInstalledRegressions": [
+    {
+      "suite": "stale",
+      "checks": 35,
+      "passed": 35,
+      "exitCode": 0
+    },
+    {
+      "suite": "association",
+      "checks": 30,
+      "passed": 30,
+      "exitCode": 0
+    }
+  ],
+  "independentReview": {
+    "acceptedSourceSha256": "ed4eec10100ad7ae1f32b5bb3a0ec47c569d54a2f53d20106b49396ebaba555e",
+    "scope": "Image-overlap and narrow opaque-cover proof; prior transform/body-overflow blockers corrected",
+    "sameGoogleVisualReview": {
+      "status": "COMPLETED",
+      "capture": "extension-recovery-320.png",
+      "result": "NONE: no remaining contradictory instructions or visible clipping identified",
+      "limit": "Model critique of one actual image; not computed measurements, human comprehension or AT speech"
+    }
+  },
+  "intermediatePerformance": {
+    "contrastSourceSha256": "44c472970198cdfa9b3ac5db2912dc11cf1e91d6df1dd9a4a7281a44a6f40f64",
+    "finalSourceMeasurement": false,
+    "method": "Engine-only, three sequential scans per workload; medians, not extension latency",
+    "textRows": 2000,
+    "unrelatedImages": 120,
+    "totalImages": 127,
+    "baselineMedianMs": 95.8,
+    "candidateMedianMs": 299.7,
+    "addedMedianMs": 203.9,
+    "complexity": "O(text targets × images)",
+    "tradeoffAcceptedByRoot": true
+  },
+  "cleanup": {
+    "ownedContextsClosed": true,
+    "ownedServersClosed": true,
+    "nativeRunCleanupErrors": 0
+  },
+  "media": {
+    "acceptedLiam1080p60Changed": false,
+    "retainedPlayerBlankCause": "UNKNOWN",
+    "humanListening": "UNKNOWN"
+  },
+  "limits": [
+    "Controlled local fixtures; no new public-site result",
+    "Image colors are not measured; missing warning is not a pass",
+    "Private analyzer edge bundle and installed-extension proofs are separate",
+    "No full WCAG/AAA, owner-profile, human comprehension or AT speech certification"
+  ],
+  "screenshots": [
+    {
+      "file": "extension-recovery-320.png",
+      "width": 320,
+      "height": 1000,
+      "bytes": 68725,
+      "sha256": "7d1f35f9fe6071b594df6bf7fdd3a0c3c1923f0c1c21286bec4637bdc83a1e2b",
+      "pixelModification": false
+    },
+    {
+      "file": "contrast-fixture.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 37133,
+      "sha256": "ec5e49cc9c66ce33137024b61a2b75030b0d97b2e96e9ad4cf41a3c4acd10236",
+      "pixelModification": false
+    },
+    {
+      "file": "extension-contrast-result.png",
+      "width": 360,
+      "height": 857,
+      "bytes": 66002,
+      "sha256": "0671474831f19138d971d336bba0bb0cc54d201adf939a9dc421b727adeb114b",
+      "pixelModification": false
+    }
+  ],
+  "localReleaseStage": {
+    "status": "PASS",
+    "byteMatchedFiles": 41,
+    "routes": 8,
+    "expectedMissing404s": 3,
+    "previousCurrentExplicitReviewFlows": 2
+  }
+}

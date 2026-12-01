@@ -1,3 +1,12 @@
+## Verified cycles52–55 lessons
+
+- Ancestor background colors cannot establish text contrast over a sibling image. Return UNKNOWN for unsupported image overlap and explain that no warning does not establish readable text. Preserve proven opaque solid-color failures.
+- A bounding box alone cannot prove image clipping or opaque coverage. Escaped positioned children, top-layer elements, transformed ancestors and body/root overflow propagation need conservative handling. Keep real-browser controls alongside geometry-contract unit tests.
+- A correctness fix can cost time. Record the exact measured source and workload. Do not relabel intermediate-source engine timings as final-source extension latency. Cross-target memoization requires a freshness design because audit metadata writes can affect authored CSS.
+- Share the visible scan action label across the primary control and recovery guidance. A first failed scan is not a changed accepted report. Preserve the distinction between an active-tab scan and a source-bound inspector scan.
+- Successful project reads do not prove deployment permission. Preserve the failed deployment and the previous live identity until a new deployment succeeds and its served files are verified.
+- A screenshot review cannot establish CSS font size, assistive-technology speech or human comprehension. A nonblank decoded movie frame cannot establish playback or listening quality in a retained player.
+
 ## Verified cycles43–44 lessons
 
 - Browser naming and visible price text need different rules. Image alternatives and opacity-zero descendants can name a control. Explicit hidden label references also need a distinct boundary. Compare bounded cases to actual browser accessibility nodes before changing the collector.
