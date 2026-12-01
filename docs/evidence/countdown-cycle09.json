@@ -1,0 +1,256 @@
+{
+  "checkedAt": "2026-12-01T02:44:23.650Z",
+  "runtimeRevision": "8024b80ba2fb3fad220a50136a59806798e25194",
+  "status": "PASS_WITH_RECORDED_LIMITS",
+  "sourceSha256": "c49efee7411fe742f64099b9c6e0225e1ccaa0c93e965611acb3fb9c5faf6eb5",
+  "observedFooter": {
+    "url": "https://en.wikipedia.org/wiki/Web_accessibility",
+    "text": " This page was last edited on 27 November 2026, at 07:12 (UTC).",
+    "beforeFindings": {
+      "DP-004": 1,
+      "WCAG-4.1.2": 9,
+      "WCAG-1.4.3": 11
+    },
+    "afterFindings": {
+      "WCAG-4.1.2": 9,
+      "WCAG-1.4.3": 11
+    },
+    "afterFooterFindings": [],
+    "earlier104FindingCause": "UNKNOWN"
+  },
+  "extensionFiles": [
+    {
+      "path": "assets/index-BVuM5BCG.css",
+      "bytes": 20503,
+      "sha256": "1fa250cf2b5809f6ad43d77bcf93274dba92f00909c9330dc3808283b792d152"
+    },
+    {
+      "path": "assets/index-CRvv43wB.js",
+      "bytes": 274708,
+      "sha256": "2445820e3444ed6ac39ec44f7b12f84982a28810a96ab71f122f2490725eea3e"
+    },
+    {
+      "path": "background.js",
+      "bytes": 3778,
+      "sha256": "5642c75277c1dc31a210517fcf27e0b637fec2ec2afe04af69e82c4a776ac43f"
+    },
+    {
+      "path": "contentScript.js",
+      "bytes": 35745,
+      "sha256": "f2b072f54dc5e4b0fc4a25b0fcc57283d2272778d0fad59156692f5245415fee"
+    },
+    {
+      "path": "fonts/IBM-Plex-NOTICE.txt",
+      "bytes": 904,
+      "sha256": "74f306d171ab67491ac007c09779ca6b19059368b1fab1a71ce2b01d15b80787"
+    },
+    {
+      "path": "fonts/IBM-Plex-OFL.txt",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+    },
+    {
+      "path": "fonts/ibm-plex.css",
+      "bytes": 2654,
+      "sha256": "ee78818f962ac88f7d4dd59ad4f72e874ba97c90f1c26602015229b4a2ff12d8"
+    },
+    {
+      "path": "fonts/IBMPlexMono-400.woff2",
+      "bytes": 14648,
+      "sha256": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f"
+    },
+    {
+      "path": "fonts/IBMPlexMono-500.woff2",
+      "bytes": 14904,
+      "sha256": "6e618344335cc436ffd25deba4f4cb5a60ca6c3a4832e67f236ca43922f74eea"
+    },
+    {
+      "path": "fonts/IBMPlexMono-600.woff2",
+      "bytes": 15588,
+      "sha256": "cecb8f0bc58b996a828bc0a23e2814e4acec33f0f531adf565c0248e242061e1"
+    },
+    {
+      "path": "fonts/IBMPlexSans-400.woff2",
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    {
+      "path": "fonts/IBMPlexSans-500.woff2",
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    {
+      "path": "fonts/IBMPlexSans-600.woff2",
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    {
+      "path": "fonts/IBMPlexSans-700.woff2",
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    {
+      "path": "fonts/Inter-latin.woff2",
+      "bytes": 48256,
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    },
+    {
+      "path": "fonts/Inter-OFL.txt",
+      "bytes": 4377,
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+    },
+    {
+      "path": "fonts/Manrope-OFL.txt",
+      "bytes": 4386,
+      "sha256": "d6a309fcfb963d329a93baf9df66fa5f3c23a4be2b5f67edf24d6cafecde12ac"
+    },
+    {
+      "path": "fonts/Manrope-Variable.woff2",
+      "bytes": 53824,
+      "sha256": "af9e02c20829b5559efe9ffe337ec3711e3034bab476759e2fa85528bdf21147"
+    },
+    {
+      "path": "icons/icon-128.png",
+      "bytes": 1732,
+      "sha256": "1b822b3ea5446c494dbf1efbcd5a132265dacd65c280aa769abb985c0e31ce0f"
+    },
+    {
+      "path": "icons/icon-16.png",
+      "bytes": 326,
+      "sha256": "9f5f0df6730f85f8a6abe07e5fe5405bd6e4e1332bef9e72c947dd03f77ca12e"
+    },
+    {
+      "path": "icons/icon-32.png",
+      "bytes": 539,
+      "sha256": "a2a0907b78a6bbaa76cd0f91280333d6432dba604e908c60964a89dd412667db"
+    },
+    {
+      "path": "icons/icon-48.png",
+      "bytes": 741,
+      "sha256": "fa84b12d9b21e67c575737cbb4d88947fc7d8e02c4d9eac73529d9fd22716d42"
+    },
+    {
+      "path": "index.html",
+      "bytes": 367,
+      "sha256": "f46f1acce7a797e13ffc5f68823e73fcd07b5c7abf5184dae074875c74b58a31"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 826,
+      "sha256": "28975e44d1d56b2fc6d4229d22e8a361680efe4555543a6e67fe48ec2043d64c"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "bytes": 22393,
+      "sha256": "719a0aab18279bc9e42090fa84fb7aae9f72c58fb501d6fb77a2f61fe26e91ff"
+    }
+  ],
+  "sourceCaptures": [
+    {
+      "path": "work/goal-cycle-09/wiki-2026-12-01T02-23-41.775Z/dom-evidence.json",
+      "sha256": "722980076c3b9933072a1b17a9f87a1cdb2beeaf6bde7f90c4ddd49357c6fa91"
+    },
+    {
+      "path": "work/goal-cycle-09/wiki-2026-12-01T02-39-40.580Z/dom-evidence.json",
+      "sha256": "7d6a1d42f80bfee15190f6a1de2d5e1989779698ba9246982f0e0a5ed6c98cad"
+    }
+  ],
+  "tests": {
+    "analyzer": 193,
+    "reporting": 52,
+    "extension": 145,
+    "deployment": 18,
+    "total": 408,
+    "focused": 70,
+    "independentDetectorProbes": 18,
+    "independentFinalExcerptCases": 55,
+    "independentFinalExcerptFailures": 0,
+    "runtime": 49,
+    "fallback": 39,
+    "localWeb": {
+      "passed": 46,
+      "duration": "42.4 seconds"
+    },
+    "productionWeb": {
+      "passed": 46,
+      "duration": "1.2 minutes"
+    },
+    "lint": "PASS",
+    "types": "PASS",
+    "build": "PASS"
+  },
+  "failedBaselines": [
+    {
+      "log": "countdown-red.log",
+      "exit": 1,
+      "passed": 23,
+      "failed": 26
+    },
+    {
+      "exit": 1,
+      "failed": 7,
+      "passed": 51,
+      "log": "evidence-window-red.log"
+    },
+    {
+      "exit": 1,
+      "failed": 16,
+      "passed": 52,
+      "log": "bounded-context-red.log"
+    },
+    {
+      "passed": 68,
+      "failed": 2,
+      "exit": 1,
+      "log": "word-boundaries-red.log"
+    }
+  ],
+  "narrowCard": {
+    "width": 320,
+    "scrollWidth": 320,
+    "cards": [
+      {
+        "text": "Countdown or urgency language\n\nThe page uses a timer or urgency claim. This audit cannot verify whether its deadline is genuine.\n\n…information for this test. Your form session expires in 04:59.\n\nReview the terms at your own pace. Confirm the deadline independently.\n\nNeeds a manual check\nFind on Page\nRule ID & WCAG Reference",
+        "excerpt": "…information for this test. Your form session expires in 04:59.",
+        "sourceButton": " Find on Page",
+        "sourceButtonHeight": 44.390625
+      },
+      {
+        "text": "Countdown or urgency language\n\nThe page uses a timer or urgency claim. This audit cannot verify whether its deadline is genuine.\n\nForm information. Form information. Form information. Form information. Form information. Time remaining: 04:59\n\nReview the terms at your own pace. Confirm the deadline independently.\n\nNeeds a manual check\nFind on Page\nRule ID & WCAG Reference",
+        "excerpt": "Form information. Form information. Form information. Form information. Form information. Time remaining: 04:59",
+        "sourceButton": " Find on Page",
+        "sourceButtonHeight": 44.390625
+      }
+    ],
+    "frame": {
+      "scrollY": 1937,
+      "width": 320,
+      "height": 900,
+      "firstCardTop": 0.3125
+    },
+    "image": "countdown-card-320-cycle09.png",
+    "scope": "First-card crop of an actual isolated extension viewport, deliberately scrolled to the card. Not above-the-fold or whole-panel evidence.",
+    "imageSha256": "35391b92487c42110dd993da13e5b4686bad786bb31e1d6f95a83f384ed20e07"
+  },
+  "publicFiles": {
+    "files": 35,
+    "routes": 8,
+    "missing404s": 3,
+    "downloadEntriesMatched": 25,
+    "previousCurrentDocumentFlows": 2
+  },
+  "google": {
+    "conversation": "Audit Clearview Accessibility Copy",
+    "replacementCreated": false,
+    "finalBoundedCardReview": "No concrete blocking readability issue in supplied card crop; omitted context remains a limit.",
+    "evidence": "Review input only, not conformance or participant testing."
+  },
+  "limits": [
+    "Unmarked numeric-only timers and generic timer roles can be omitted.",
+    "Names over120characters, unsafe label references, split unmarked phrases and noneditable islands within editable ancestors remain unsupported.",
+    "Excerpts may omit the subject; Find on Page exposes the full source. Long unbroken tokens may be clipped.",
+    "Actual deadline behavior, deception, complete accessible-name computation and WCAG conformance are not established.",
+    "Human AT, real browser zoom, comprehension, listening, continuous playback and owner-installed final Apply/Restore remain UNKNOWN.",
+    "R15 remains unchanged and local-only. Public video hosting and final Devpost require separate authorization and eligibility confirmation."
+  ]
+}

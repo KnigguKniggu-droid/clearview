@@ -1,4 +1,14 @@
-## Active continuous-improvement goal — cycle 08, November 30
+## Active continuous-improvement goal — cycle 09, November 30
+
+This section supersedes earlier release checkpoints. Runtime `8024b80ba2fb3fad220a50136a59806798e25194` is pushed and deployed. Vercel `dpl_2pAgxmWGLsU85dYiLBMaJsZvSksH` is Ready. DP-004 no longer treats a numeric clock alone as countdown evidence. Explicit urgency, marked countdowns and bounded form/session timers remain supported. Excerpts retain the signal, timer value and whole words where feasible. Unsafe named references cannot fall through to contradictory labels. Plaintext-only regions are excluded locally. Financial and repair behavior is unchanged.
+
+Final verification: 408 tests/lint/types/build; 49 unpacked-runtime checks; 39 fallback checks; 46 local browser tests in42.4s; 46 production tests in1.2m. Public35files/8routes/3missing404s pass. The downloaded ZIP matches25testedfiles. Both previous/current documents pass opt-in/Apply/exactRestore. Public ZIP455224bytes SHA`f93551bce670d10026a044f7ddb5f2d07c27c4b22cfe0b0ef7c32d1d8c9675f0`. Next stage predecessor: parentwork/vercel-goal-cycle-09. Runtime CI46563040332 completed successfully for this exact runtime.
+
+Independent detector review18probes and final55excerpt checks pass. Actual final Wikipedia read-only capture has20findings:9labels/11contrast, no timestamp warning. Eleven contrast calculations are independently supported. Earlier104-to21cause UNKNOWN. Actual320px card has no horizontal overflow and44.39px source buttons. Root viewed it; the same original Google conversation reviewed its first-card crop and found no concrete blocking readability issue. Not above-the-fold or whole-panel evidence. Excerpted context can still omit the subject. See docs/GOAL_CYCLE_09.md and docs/evidence/countdown-cycle09.json.
+
+R15 remains unchanged, local-only and hash-bound to its existing17-file delivery manifest. Human listening/continuousplayback/AT/realzoom/comprehension and owner-installed finalApply/Restore remain UNKNOWN. Public video hosting/finalDevpost still need separateauthorization andeligibilityconfirmation. The goal stays active. Next bounded reliability work: controlled CSS-readiness/currentness fixture and actual-browser unsupported-background-color evidence. Neither is established as the cause of the Wikipedia count difference.
+
+## Historical cycle 08, November 30
 
 This section supersedes the release/media checkpoints below. Runtime `09e61fba92cb9248e995ea834857503925270810` is pushed and live. Vercel `dpl_8FX7QRxHQBuVwqgquYbqVguyfgnT` is Ready. The extension now offers a nearby52px **Scan this page again** for stale reports. Guarded keyboard focus recovery does not steal focus after user movement or a source change. Detailed keyboard/label guidance is expandable; financial, consent and Restore warnings remain visible.
 

@@ -44,7 +44,7 @@ This is a developer preview, not a Chrome Web Store release or an accessibility 
 
 A visible price is not necessarily due today. We had to separate current commitments from later renewals, usage rates, duplicate totals, and unselected options. Browser integration also required preserving source identity, rejecting stale reports, and handling timeouts without replaying an operation.
 
-Large websites exposed a false positive: text inside an existing control can inherit a pointer cursor without being a separate inaccessible control. Conservative evidence checks and regression cases reduced that failure mode. We learned to explain uncertainty and keep review separate from action instead of treating every detector output as a command to repair the page.
+Large websites exposed false positives. Text inside an existing control can inherit a pointer cursor without being a separate inaccessible control. A page's last-edited timestamp can resemble a numeric countdown. Conservative evidence checks and regression cases reduced these failure modes. Countdown excerpts now retain their triggering phrase, with a source action for the full context. We learned to explain uncertainty and keep review separate from action instead of treating every detector output as a command to repair the page.
 
 ## What's next
 

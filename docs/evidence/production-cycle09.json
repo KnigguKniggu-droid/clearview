@@ -1,0 +1,359 @@
+{
+  "checkedAt": "2026-12-01T02:42:20.933Z",
+  "sourceRevision": "8024b80ba2fb3fad220a50136a59806798e25194",
+  "predecessorRevision": "09e61fba92cb9248e995ea834857503925270810",
+  "base": "https://clearview-brown.vercel.app",
+  "files": [
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "bytes": 22393,
+      "sha256": "719a0aab18279bc9e42090fa84fb7aae9f72c58fb501d6fb77a2f61fe26e91ff",
+      "contentType": "text/plain; charset=utf-8",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "art/electric-meter.webp",
+      "bytes": 63052,
+      "sha256": "b31f944fe8927ab693a33ef4ebb5352071cc1ec87f83d8ea009baf56460baf3f",
+      "contentType": "image/webp",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "art/folded-receipt.webp",
+      "bytes": 36280,
+      "sha256": "e336f7a91d515cad0f09befa7d09750f972c535b89c094182903ca68d1f5b1a4",
+      "contentType": "image/webp",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "art/inspection-frame.webp",
+      "bytes": 48390,
+      "sha256": "08de0ea533e1373c4cb260cdd6bb4be8bd18e786c463891e3ab568d1d5d06487",
+      "contentType": "image/webp",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "art/intro-background.webp",
+      "bytes": 58150,
+      "sha256": "221715bb4ea6f7deedd7c6ce8b97a0e709e3e2496c1332355c645ac1bcc2a609",
+      "contentType": "image/webp",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "art/intro-frame.webp",
+      "bytes": 52120,
+      "sha256": "e8b7ab316124e7716876d2c3dc111059c499072232ee97c88c6ca8666e096ea0",
+      "contentType": "image/webp",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "art/intro-receipt.webp",
+      "bytes": 45132,
+      "sha256": "2e3f640618ee6e219706ec7aee363451b8671cc6ea7115491c7f2b098fcdd68f",
+      "contentType": "image/webp",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "art/magnifier.webp",
+      "bytes": 55930,
+      "sha256": "a45fdfe125790c367e2bbcd56af435fb42bebcd5cf42abb81df0ea2840b52f68",
+      "contentType": "image/webp",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "art/medical-clipboard.webp",
+      "bytes": 36172,
+      "sha256": "8d21f6f92338cac1761ea976aad18071f402f26e6bac37937fb3911852419e54",
+      "contentType": "image/webp",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "art/router.webp",
+      "bytes": 46034,
+      "sha256": "7be3ecddb1f5a051f603c4b2aee9aea5581c5869fbf66c260ec8efde7c25543c",
+      "contentType": "image/webp",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "assets/index-BADCmkJl.css",
+      "bytes": 42331,
+      "sha256": "6220d023d56f52ce9b7a6db50e7976d7d6719b578d279355129c9b4638ac37e1",
+      "contentType": "text/css; charset=utf-8",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "assets/index-C8kAzpGq.js",
+      "bytes": 337762,
+      "sha256": "60fc69c98420153ace5a5b280fac0952e84711cb1dec3336f700c6ef7ebdc712",
+      "contentType": "application/javascript; charset=utf-8",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "downloads/clearview-extension.zip",
+      "bytes": 455224,
+      "sha256": "f93551bce670d10026a044f7ddb5f2d07c27c4b22cfe0b0ef7c32d1d8c9675f0",
+      "contentType": "application/zip",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "favicon.svg",
+      "bytes": 348,
+      "sha256": "dbb2919b270109d1e66057da62a7c678e239e54b94d953ff2ed3c85910e05a71",
+      "contentType": "image/svg+xml",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "fonts/IBM-Plex-OFL.txt",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+      "contentType": "text/plain; charset=utf-8",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "fonts/IBMPlexMono-400.woff2",
+      "bytes": 14648,
+      "sha256": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f",
+      "contentType": "font/woff2",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "fonts/IBMPlexMono-500.woff2",
+      "bytes": 14904,
+      "sha256": "6e618344335cc436ffd25deba4f4cb5a60ca6c3a4832e67f236ca43922f74eea",
+      "contentType": "font/woff2",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "fonts/IBMPlexMono-600.woff2",
+      "bytes": 15588,
+      "sha256": "cecb8f0bc58b996a828bc0a23e2814e4acec33f0f531adf565c0248e242061e1",
+      "contentType": "font/woff2",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "fonts/IBMPlexSans-400.woff2",
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470",
+      "contentType": "font/woff2",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "fonts/IBMPlexSans-500.woff2",
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470",
+      "contentType": "font/woff2",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "fonts/IBMPlexSans-600.woff2",
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470",
+      "contentType": "font/woff2",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "fonts/IBMPlexSans-700.woff2",
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470",
+      "contentType": "font/woff2",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "fonts/Inter-OFL.txt",
+      "bytes": 4377,
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+      "contentType": "text/plain; charset=utf-8",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "fonts/Inter-latin.woff2",
+      "bytes": 48256,
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+      "contentType": "font/woff2",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "fonts/Manrope-OFL.txt",
+      "bytes": 4386,
+      "sha256": "d6a309fcfb963d329a93baf9df66fa5f3c23a4be2b5f67edf24d6cafecde12ac",
+      "contentType": "text/plain; charset=utf-8",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "fonts/Manrope-Variable.ttf",
+      "bytes": 164700,
+      "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+      "contentType": "font/ttf",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "fonts/Manrope-Variable.woff2",
+      "bytes": 53824,
+      "sha256": "af9e02c20829b5559efe9ffe337ec3711e3034bab476759e2fa85528bdf21147",
+      "contentType": "font/woff2",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "fonts/ibm-plex.css",
+      "bytes": 2654,
+      "sha256": "ee78818f962ac88f7d4dd59ad4f72e874ba97c90f1c26602015229b4a2ff12d8",
+      "contentType": "text/css; charset=utf-8",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "index.html",
+      "bytes": 1872,
+      "sha256": "2d1c62309caa1fbfddd44c487acfe0c9773f6a9a8caa167cb0d983d5f062b180",
+      "contentType": "text/html; charset=utf-8",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "review/applied.png",
+      "bytes": 214408,
+      "sha256": "d7a2b09acf1ecae1688f8465b7434eec5267d36005a10ec8238a640f3578e66b",
+      "contentType": "image/png",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "review/capture.json",
+      "bytes": 1311,
+      "sha256": "ab537d3d469fc1dfee4250a2de1ff92293f4e5d9f021ab96a6820255f60cedfe",
+      "contentType": "application/json; charset=utf-8",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "review/index.html",
+      "bytes": 11856,
+      "sha256": "58c9f050378a6385d87064a4bbaf8ee1fc95ce01ff1b6261a8421ba3e86a1a38",
+      "contentType": "text/html; charset=utf-8",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "review/review.png",
+      "bytes": 244380,
+      "sha256": "9b5efe892f2cd8cc1de088bf632c7113bccf256001aae2193720309739616f5a",
+      "contentType": "image/png",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "review/workspace.png",
+      "bytes": 207642,
+      "sha256": "a4d0832c5575a168b3cdda19c4b9ebd6748f4f856cfaa8768157b8de5891a63e",
+      "contentType": "image/png",
+      "retained": false,
+      "matched": true
+    },
+    {
+      "path": "assets/index-D2UQHtOn.js",
+      "bytes": 336032,
+      "sha256": "5a6f023489305783f237a679a3289b79a045fe67fd5c716f1df1845ddb45a7df",
+      "contentType": "application/javascript; charset=utf-8",
+      "retained": true,
+      "matched": true
+    }
+  ],
+  "routes": [
+    {
+      "path": "/",
+      "status": 200,
+      "securityHeaders": true,
+      "cacheControl": "no-cache"
+    },
+    {
+      "path": "/index.html",
+      "status": 200,
+      "securityHeaders": true,
+      "cacheControl": "no-cache"
+    },
+    {
+      "path": "/?standalone=medical",
+      "status": 200,
+      "securityHeaders": true,
+      "cacheControl": "no-cache"
+    },
+    {
+      "path": "/?standalone=telecom",
+      "status": 200,
+      "securityHeaders": true,
+      "cacheControl": "no-cache"
+    },
+    {
+      "path": "/?standalone=senior",
+      "status": 200,
+      "securityHeaders": true,
+      "cacheControl": "no-cache"
+    },
+    {
+      "path": "/review/",
+      "status": 200,
+      "securityHeaders": true,
+      "cacheControl": "no-cache"
+    },
+    {
+      "path": "/review/index.html",
+      "status": 200,
+      "securityHeaders": true,
+      "cacheControl": "no-cache"
+    },
+    {
+      "path": "/unmatched-application-route",
+      "status": 200,
+      "securityHeaders": true,
+      "cacheControl": "no-cache"
+    }
+  ],
+  "missingResources": [
+    {
+      "path": "/assets/missing-cycle04.js",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "notSpaDocument": true
+    },
+    {
+      "path": "/fonts/missing-cycle04.woff2",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "notSpaDocument": true
+    },
+    {
+      "path": "/downloads/missing-cycle04.zip",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "notSpaDocument": true
+    }
+  ],
+  "status": "PASS"
+}
