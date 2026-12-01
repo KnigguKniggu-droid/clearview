@@ -8,6 +8,7 @@
     { "src": "/(?:index\\.html)?$", "headers": { "Cache-Control": "no-cache" }, "continue": true },
     { "src": "/review(?:/|/index\\.html)?$", "headers": { "Cache-Control": "no-cache" }, "continue": true },
     { "src": "/downloads/clearview-extension(?:-release\\.json|\\.zip)$", "headers": { "Cache-Control": "no-cache" }, "continue": true },
+    { "src": "^/downloads/clearview-extension(?:-[a-f0-9]{64})?\\.zip$", "headers": { "Content-Disposition": "attachment; filename=\"clearview-extension.zip\"" }, "continue": true },
     { "handle": "filesystem" },
     { "src": "/(?:assets|fonts|downloads)/(.*)", "status": 404 },
     { "src": "/(.*)", "dest": "/index.html", "headers": { "Cache-Control": "no-cache" } }

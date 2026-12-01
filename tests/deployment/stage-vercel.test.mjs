@@ -175,6 +175,25 @@ test('rejects metadata, alias and addressed ZIP inconsistencies before creating 
   }
 });
 
+test('sets a friendly attachment filename only for the fixed and addressed extension ZIP routes', () => {
+  const routes = outputConfig.routes;
+  const index = routes.findIndex(route => route.headers?.['Content-Disposition']);
+  assert(index >= 0, 'Extension ZIP downloads require a Content-Disposition route');
+  assert(index < routes.findIndex(route => route.handle === 'filesystem'));
+  const route = routes[index], pattern = new RegExp(route.src);
+  assert.equal(route.headers['Content-Disposition'], 'attachment; filename="clearview-extension.zip"');
+  assert.equal(route.continue, true);
+  for (const path of ['/downloads/clearview-extension.zip', `/downloads/clearview-extension-${'a1'.repeat(32)}.zip`]) assert(pattern.test(path), path);
+  for (const path of [
+    '/downloads/other.zip', '/downloads/clearview-extension-release.json',
+    '/downloads/clearview-extension.zip/extra', '/downloads/clearview-extension.zip.bak',
+    '/other/downloads/clearview-extension.zip', '/downloads/nested/clearview-extension.zip',
+    `/downloads/clearview-extension-${'A'.repeat(64)}.zip`, `/downloads/clearview-extension-${'a'.repeat(63)}.zip`,
+    `/downloads/clearview-extension-${'a'.repeat(65)}.zip`, `/downloads/clearview-extension-${'g'.repeat(64)}.zip`,
+    `/downloads/clearview-extension-${'a'.repeat(64)}.json`, `/downloads/clearview-extension-${'a'.repeat(64)}.zip/extra`,
+  ]) assert(!pattern.test(path), path);
+});
+
 test('retains only the selected predecessor addressed ZIP and preserves historical source archives', async () => {
   const f = await fixture();
   const initial = JSON.parse(await readFile(join(f.current, 'downloads/clearview-extension-release.json'), 'utf8'));
