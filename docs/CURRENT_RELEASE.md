@@ -1,26 +1,20 @@
 # Current verified release — December 1, 2026
 
-ClearView now recognizes supported image-based control names and form labels, excludes plaintext-only editable text from findings and prices, and refuses an old finding's source action when its element or name changes. The recovery panel labels previous results and requests a fresh scan. Warm Civic Daylight, financial opt-in, source binding and conflict-aware Restore remain intact.
+ClearView's recovery instructions and technical-score explanations now use 16px text. These paragraphs previously used 14px. The update preserves Warm Civic Daylight, explicit financial opt-in, source binding and conflict-aware Restore. All application and extension JavaScript bytes match the previous release.
 
-- [Live app](https://clearview-brown.vercel.app/). Deployment `dpl_HmBgiVvPR51DjGwXfUd4PzNWdqqr` is READY.
-- Runtime source: [3077852](https://github.com/KnigguKniggu-droid/clearview/commit/3077852ec9ef206d8c872a834adb31e360f62488).
-- Verification: **745 unit/deployment tests**, lint, types and build; **102 local and 102 production web tests**; **235 actual extension checks** across six bounded suites.
-- Actual browser accessibility comparisons passed **26 name cases and six form-label cases**. These are controlled fixtures, not a live-site accuracy rate or full AccName implementation.
-- Local/public release checks passed **41 byte-matched files**, eight routes, three missing-resource 404s and two previous/current explicit-opt-in Apply/Restore flows.
-- [Runtime CI 46685301383](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46685301383) completed **SUCCESS** on the exact runtime above.
+- [Live app](https://clearview-brown.vercel.app/). Deployment `dpl_5jzUt2AHPdRXmqdVH8jkp8iMPVDS` is READY.
+- Runtime source: [0b6b646](https://github.com/KnigguKniggu-droid/clearview/commit/0b6b646e746852a76fadab8ef5c8353e9369236c).
+- Verification: **745 unit/deployment tests**, lint, types and build; **102 local and 102 production web tests**; **25 focused interface checks**.
+- Tested extension widths: 320/420 px. Tested web widths: 320/390 px. Corrected paragraphs measure 16 px. Minimum sampled text contrast is 7.5966:1. Sampled controls meet 44 px height. No document horizontal overflow appeared.
+- Local/public release checks passed **42 byte-matched files**, eight routes, three missing-resource 404s and two previous/current explicit-opt-in Apply/Restore flows.
+- [Runtime CI 46690011196](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46690011196) completed **SUCCESS** on the exact runtime above.
 
-See [Cycle 43](GOAL_CYCLE_43.md), [Cycle 44](GOAL_CYCLE_44.md), [actual stale recovery](evidence/cycle43/extension-stale-panel.png) and [publication evidence](evidence/cycle43/publication.json). The current public project brief retains the truthful December 1 captures and their original build caption.
+See [Cycle47](GOAL_CYCLE_47.md), [actual guidance capture](evidence/cycle47/extension-guidance-320.png), [technical explanation capture](evidence/cycle47/web-technical-disclosure-320.png) and [publication evidence](evidence/cycle47/publication.json). The independent worker, root and same Google AI conversation reviewed the actual narrow-panel image. Model critique is review input; computed style and browser evidence support the measurements.
 
-The separate [Cycle45 public-site audit](GOAL_CYCLE_45.md) passed applicable checks on five pages. Wikipedia Locate now succeeded. Best Buy rendered but missed the navigation readiness deadline, so no scan ran there and the matrix remains **INCOMPLETE**. Finding counts are not certified defects; changing public content prevents a causal before/after accuracy claim.
+The native public install guide shows **cv-8fe80dd4e808f264** and its matching download. Existing unpacked installations need updated files, extension Reload and inspected-page refresh. No permissions expanded. Extension payload SHA-256: `8fe80dd4e808f264d539a765308b734f5af53afcee7e524c7f8ae236efef5ffd`. Public ZIP: 460359 bytes, SHA-256 `e9688d1ce513f22c84c3642e759aff75e37bb7aa7576697c9541827077b64398`. Next staging predecessor: `work/vercel-goal-cycle-47`.
 
-The native public install guide shows **cv-b7ccd4161985d657** and its matching addressed download. Existing unpacked installations need updated files, extension Reload and inspected-page refresh. No permissions expanded. Next staging predecessor: `work/vercel-goal-cycle-43`.
+The previous [naming/stale-source](GOAL_CYCLE_43.md) and [editable-text](GOAL_CYCLE_44.md) corrections remain. Their original finite browser evidence is preserved; it is not relabeled as a fresh rerun. The separate [six-site audit](GOAL_CYCLE_45.md) remains historically **INCOMPLETE**. Later Best Buy diagnosis reached Scan but did not record a scan request; its specific cause remains unproven. A controlled local fixture reproduced a default script-injection wait that reaches the 15-second timeout. Explicit keyboard Rescan worked after the resource finished. This release does not fix that wait.
 
-Extension payload SHA-256: `b7ccd4161985d657c7166db8278c00410b6de2cf7017fe2baff1f791f380a305`. Public ZIP: 460360 bytes, SHA-256 `afdea5c223ca0206d425704aaa0d6fc1ff3344d1c6354b69c541af4c05d2fee3`.
+The accepted **121.4-second Liam 1080p60 film** remains unchanged. Existing final-film action/caption samples remain coherent. A native private-player check again showed a blank picture despite `readyState: 4` and no media error. One reload restored the picture. Short sampled playback then matched the review/Apply captions. The cause remains UNKNOWN. This does not establish a defective encoded film or a completed listening review.
 
-The same Google AI conversation proposed testing changes to external label references. Both measured text and image-alt cases rejected stale Locate, then recovered after explicit Rescan. Google also reviewed the actual recovery screenshot and reported no visible misleading state or clipping. Root independently inspected it. A model's pixel-based claims about exact CSS size or document overflow are not measurements and are not adopted.
-
-Earlier failures remain recorded: Cycle42's obsolete screenshot assertion and first-reference-panel timeout, and Cycle43's accepted stale name before the fix. The reference harness now waits for its installed toolbar listener; the earlier CI timeout's cause remains UNKNOWN. No failed workflow was silently retried.
-
-The accepted **121.4-second Liam 1080p60 film** remains unchanged. Previous encoded-frame and private-player checks remain bound to their artifacts; this release makes no new listening-quality claim.
-
-This is bounded prototype evidence. Complex price layouts, unscanned shadow roots/frames, the incomplete public-site matrix, native fullscreen cause, owner-installed operation, human listening/comprehension/AT speech and whole-WCAG conformance remain unresolved or UNKNOWN. Public video hosting and final submission require separate authorization and eligibility confirmation. Owner-browser access denials remain binding. The [continuous audit plan](CONTINUOUS_AUDIT_PLAN.md) and goal remain active.
+These are bounded prototype results, not whole-WCAG conformance or guarantees about real financial liability. Complex price layouts, unscanned shadow roots/frames, owner-installed operation, human listening/comprehension/AT speech and full-film perceptual playback remain unresolved or UNKNOWN. Public film hosting and final submission remain pending separate authorization and eligibility confirmation. Owner-browser access denials remain binding. The [continuous audit plan](CONTINUOUS_AUDIT_PLAN.md) and goal remain active.

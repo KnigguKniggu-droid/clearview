@@ -1,0 +1,40 @@
+{
+  "runtimeSource": "0b6b646e746852a76fadab8ef5c8353e9369236c",
+  "deploymentId": "dpl_5jzUt2AHPdRXmqdVH8jkp8iMPVDS",
+  "deploymentStatus": "READY",
+  "url": "https://clearview-brown.vercel.app/",
+  "immutableUrl": "https://clearview-10afd2xwv-kartikeya-lathi.vercel.app",
+  "runtimeCi": {
+    "runId": 46690011196,
+    "status": "completed",
+    "conclusion": "success",
+    "observedAt": "2026-12-01T16:26:31.472041+00:00"
+  },
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-8fe80dd4e808f264",
+    "payloadSha256": "8fe80dd4e808f264d539a765308b734f5af53afcee7e524c7f8ae236efef5ffd",
+    "sha256": "e9688d1ce513f22c84c3642e759aff75e37bb7aa7576697c9541827077b64398",
+    "bytes": 460359,
+    "file": "clearview-extension-8fe80dd4e808f264d539a765308b734f5af53afcee7e524c7f8ae236efef5ffd.zip"
+  },
+  "checks": {
+    "unitDeployment": 745,
+    "localWeb": 102,
+    "publicWeb": 102,
+    "focusedUi": 25,
+    "matchedPublicFiles": 42,
+    "routes": 8,
+    "missing404s": 3,
+    "previousCurrentOptInApplyRestoreFlows": 2
+  },
+  "scope": "Two CSS font sizes and an existing test classification changed. JavaScript bytes match the previous release. No whole-WCAG claim.",
+  "unresolved": [
+    "Best Buy specific failure cause",
+    "Delayed-script injection wait: controlled reproduction only, no fix in this release",
+    "Recurring private-player blank picture recovered after reload; cause unknown",
+    "Human listening, comprehension and assistive-technology speech"
+  ],
+  "acceptedFilmUnchanged": "07842858f84020ad8b3746f1fcb4d54852dcb49069858b5306e78cb592ce811c"
+}

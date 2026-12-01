@@ -45,3 +45,7 @@ Root and the independent worker inspected both changed captures. The same Google
 These measurements cover owned local fixtures and the listed states. Extension widths use a layout viewport override, not browser zoom. The color calculation composites authored foreground/background colors and opacity; image, gradient, filter or unresolved backgrounds would remain UNKNOWN. It does not establish every overlapping paint layer, pseudo-element or glyph-rasterization outcome.
 
 Whole-WCAG/AAA conformance, human assistive-technology behavior, comprehension and physical-monitor presentation remain unmeasured. No customer or public-site content appears in this evidence. No financial change, transaction or owner-profile access occurred during this audit.
+
+## Publication
+
+Published at [the live app](https://clearview-brown.vercel.app/) from runtime`0b6b646e746852a76fadab8ef5c8353e9369236c`. The production102-test suite and exact runtimeCI46690011196 passed. Local/public42-file release checks passed. [Publication receipt](evidence/cycle47/publication.json).

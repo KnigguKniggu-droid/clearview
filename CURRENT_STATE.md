@@ -1,3 +1,9 @@
+## Cycle47 published verification — December1,2026 UTC
+
+Runtime `0b6b646e746852a76fadab8ef5c8353e9369236c`, build`cv-8fe80dd4e808f264`, deployment`dpl_5jzUt2AHPdRXmqdVH8jkp8iMPVDS` READY. RuntimeCI46690011196 SUCCESS.745 verify,102 local+102productionweb,25focused interface checks and42file/8route/3missing404/2previous-currentApplyRestore release checks pass. Bodyguidance16px; sampledcontrastminimum7.5966;44pxcontrols; testednarrowviewsnooverflow. JSbytesunchanged. See docs/CURRENT_RELEASE.md. Nextstagingpredecessor W/work/vercel-goal-cycle-47. Source/archiveclosure follows; do not rebuild until it finishes.
+
+Next priority: C49 immediate-injection/readiness fix after controlled17.562s delay/15.002s timeout and successfulkeyboardrecovery. No loading fix is included in this published runtime; uncommitted candidate work is separate. C46BestBuy remainsunproven. C48playerblankpicture recurredand one reloadrecovered; causeUNKNOWN. AcceptedLiam1080p60unchanged. SameGoogle retained; publicfilm/finalsubmission/eligibilitypending. GoalACTIVE.
+
 ## Cycle 47 local typography candidate — December 1, 2026 UTC
 
 Candidate `cv-8fe80dd4e808f264` raises extension report/recovery guidance and web technical-score explanations from 14 px to 16 px. Existing web metadata tests now distinguish the disclosure heading from explanatory paragraphs. All application and extension JavaScript bytes match Cycle43; CSS and packaging changed. Full verify passed745 tests/lint/types/build;102 local web tests passed;25 focused actual-browser checks passed across extension320/420 and web320/390. Measured minimum text contrast7.5966:1; corrected paragraphs16px; sampled controls44px or taller; no document overflow. No whole-AAA claim. Public release remains Cycle43 until this candidate is deployed and verified.
