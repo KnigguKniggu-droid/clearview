@@ -275,6 +275,13 @@ try {
   const localAfter = await panel.evaluate(`({totals:Array.from(document.querySelectorAll('.totals strong')).map(e=>e.textContent),findings:document.querySelector('.count')?.textContent})`);
   const localCheckbox = await page.locator('input[type=checkbox]').isChecked();
   receipt.checks.push({ name: 'Explicitly selected local repair and live receipt', ...localAfter, checkboxChecked: localCheckbox });
+  const appliedMessage = await panel.evaluate(`(()=>{
+    const status=document.querySelector('.notice');
+    const text=status.textContent;
+    return {text,role:status.getAttribute('role'),live:status.getAttribute('aria-live'),copies:[...document.querySelectorAll('p')].filter(p=>p.textContent===text && p.getClientRects().length).length};
+  })()`);
+  if (appliedMessage.role !== 'status' || appliedMessage.live !== 'polite' || !/page targets changed for .* findings/.test(appliedMessage.text) || !appliedMessage.text.includes('0 skipped. 0 could not be applied.') || appliedMessage.copies !== 1) throw new Error('Successful Apply must retain one complete polite operation message without a second visible copy.');
+  receipt.checks.push({ name: 'Successful Apply retains one full polite operation message', ...appliedMessage, passed: true });
   const repairTypography = await page.locator('[data-clearview-badge]').evaluateAll(badges => badges.map(badge => {
     const badgeStyle = getComputedStyle(badge);
     const target = badge.previousElementSibling;
@@ -319,6 +326,41 @@ try {
   await panel.screenshot(resolve(evidence, 'extension-panel-verified-removal.png'));
   await panel.screenshot(resolve(evidence, 'extension-medical-panel-after.png'));
   await page.screenshot({ path: resolve(evidence, 'extension-medical-page-after.png') });
+  // Explicit response fault injection tests stale presentation; the real page is not reverted here.
+  await panel.evaluate(`(()=>{
+    globalThis.clearviewOriginalSendMessage=chrome.tabs.sendMessage;
+    chrome.tabs.sendMessage=function(...args){
+      if(args[1]?.action==='revert')return Promise.resolve({ok:false,code:'PAGE_CHANGED',error:'Injected source-change response. Scan this page again.'});
+      return globalThis.clearviewOriginalSendMessage.apply(chrome.tabs,args);
+    };
+  })()`);
+  try {
+    await click(panel, '.safe-button');
+    await until(() => panel.evaluate("document.querySelector('.error')?.textContent.includes('Injected source-change response')"), 'injected Restore failure');
+  } finally {
+    await panel.evaluate('chrome.tabs.sendMessage=globalThis.clearviewOriginalSendMessage;delete globalThis.clearviewOriginalSendMessage');
+  }
+  const staleRestore = await panel.evaluate(`({
+    heading:document.querySelector('#summary-title')?.textContent,
+    receiptHeading:document.querySelector('#receipt-title')?.textContent,
+    history:document.querySelector('.operation-result')?.textContent,
+    mutationDisabled:document.querySelector('.safe-button').disabled,
+    summary:document.querySelector('.summary-card')?.textContent,
+    extraSummary:document.querySelector('.extra-summary')?.textContent
+  })`);
+  if (staleRestore.heading !== 'Previous scan — rescan needed' || staleRestore.receiptHeading !== 'Last-Scanned Amounts' || !staleRestore.history?.includes('Previous operation.') || !staleRestore.mutationDisabled || staleRestore.summary.includes('currently repaired')) throw new Error('Failed Restore does not clearly distinguish the earlier scan from current page state.');
+  if (await page.locator('input[type=checkbox]').isChecked()) throw new Error('Injected failed Restore unexpectedly changed the real selection.');
+  receipt.checks.push({ name: 'Injected stale Restore preserves historical evidence without claiming current repair state', method: 'One PAGE_CHANGED response injected in isolated panel; no source revert performed', ...staleRestore, passed: true });
+  await panel.send('Emulation.setDeviceMetricsOverride', { width: 420, height: 900, deviceScaleFactor: 1, mobile: false });
+  await panel.evaluate("document.querySelector('.summary-card').scrollIntoView({block:'start'})");
+  await panel.screenshot(resolve(evidence, 'extension-stale-restore-420.png'));
+  const staleContrast = await panel.evaluate(contrastResultExpression);
+  if (staleContrast.violations.length || staleContrast.incomplete.length || staleContrast.thresholds.join() !== '7:1') throw new Error('Stale repair panel has a text contrast violation.');
+  receipt.checks.push({ name: 'Stale repair panel text contrast at 7:1 threshold', ...staleContrast });
+  await click(panel, '.scan-button');
+  await until(() => panel.evaluate("!document.querySelector('.error') && !document.querySelector('.safe-button').disabled && document.querySelector('.safe-button').classList.contains('active')"), 'real rescan after injected failure');
+  if (await panel.evaluate("!!document.querySelector('.operation-result') || document.querySelector('#receipt-title').textContent!=='Charges We Could Identify'")) throw new Error('Fresh rescan did not clear historical operation presentation.');
+  receipt.checks.push({ name: 'Real rescan clears stale history and allows the remaining repair to be restored', passed: true });
   await panel.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 568, deviceScaleFactor: 1, mobile: false });
   await panel.evaluate("document.querySelector('.scan-button').focus();scrollTo(0,0)");
   let restoreTabs = 0;

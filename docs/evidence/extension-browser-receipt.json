@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-01T01:06:50.905Z",
+  "checkedAt": "2026-12-01T01:37:16.596Z",
   "status": "PASS",
   "browser": "Chrome/159.0.8154.6",
   "method": "Real unpacked Chromium extension; CDP Extensions.triggerAction invokes the toolbar action. No host permission changes.",
@@ -269,8 +269,8 @@
     {
       "name": "Score count-up settles to actual report values",
       "during": [
-        90,
-        78
+        66,
+        27
       ],
       "settled": [
         {
@@ -290,7 +290,7 @@
       "thresholds": [
         "7:1"
       ],
-      "measuredPasses": 61
+      "measuredPasses": 60
     },
     {
       "name": "Explicitly selected local repair and live receipt",
@@ -300,6 +300,14 @@
       ],
       "findings": "0",
       "checkboxChecked": false
+    },
+    {
+      "name": "Successful Apply retains one full polite operation message",
+      "text": "7 page targets changed for 10 findings. 0 skipped. 0 could not be applied. Before you pay or agree, check the site’s final checkout or payment summary for the amount due now and each recurring charge, including its billing period.",
+      "role": "status",
+      "live": "polite",
+      "copies": 1,
+      "passed": true
     },
     {
       "name": "Real page badges use 14px civic colors and repaired text is at least16px",
@@ -411,11 +419,35 @@
       ]
     },
     {
+      "name": "Injected stale Restore preserves historical evidence without claiming current repair state",
+      "method": "One PAGE_CHANGED response injected in isolated panel; no source revert performed",
+      "heading": "Previous scan — rescan needed",
+      "receiptHeading": "Last-Scanned Amounts",
+      "history": "Previous operation. These counts describe an earlier operation. Scan again to check the page’s current state. 7 page targets changed for 10 findings. 0 skipped. 0 could not be applied. Before you pay or agree, check the site’s final checkout or payment summary for the amount due now and each recurring charge, including its billing period.",
+      "mutationDisabled": true,
+      "summary": "Previous scan — rescan neededLast scan recorded 7 repaired page items. Their current state is unknown. Scan again before relying on this report. These changes do not make the entire page safe or certified.$29.99/month in extras recorded as unchecked at the last scan. Check the site’s final checkout summary for the amount due now and recurring charges. This does not cancel a subscription.Restore Original PageScan again before applying or restoring changes. Later conflicting changes are preserved.Earlier-result guidance: Some label and keyboard changes may not change visible text. Use Tab to check that you can reach the changed controls. Read the field names with your screen reader and check that each name describes the field correctly. Activate a control only when you intend to perform its action.",
+      "extraSummary": "$29.99/month in extras recorded as unchecked at the last scan. Check the site’s final checkout summary for the amount due now and recurring charges. This does not cancel a subscription.",
+      "passed": true
+    },
+    {
+      "name": "Stale repair panel text contrast at 7:1 threshold",
+      "violations": [],
+      "incomplete": [],
+      "thresholds": [
+        "7:1"
+      ],
+      "measuredPasses": 56
+    },
+    {
+      "name": "Real rescan clears stale history and allows the remaining repair to be restored",
+      "passed": true
+    },
+    {
       "name": "Keyboard Restore at 320x568 restores the explicitly changed checkbox",
       "tabsFromScan": 2,
       "focused": true,
-      "top": 258.0625,
-      "bottom": 310.0625,
+      "top": 257.875,
+      "bottom": 309.875,
       "height": 52,
       "viewportHeight": 568,
       "passed": true
@@ -474,28 +506,29 @@
     }
   ],
   "screenshots": [
-    "docs/evidence/extension-runtime-2026-12-01T01-06-40.785Z/extension-panel-initial-320.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-06-40.785Z/extension-help-320.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-06-40.785Z/extension-panel-initial-420.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-06-40.785Z/extension-help-420.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-06-40.785Z/extension-panel-initial-620.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-06-40.785Z/extension-help-620.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-06-40.785Z/extension-panel-320.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-06-40.785Z/extension-panel-preview-320.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-06-40.785Z/extension-panel-420.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-06-40.785Z/extension-panel-preview-420.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-06-40.785Z/extension-panel-620.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-06-40.785Z/extension-panel-preview-620.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-06-40.785Z/extension-forced-colors.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-06-40.785Z/extension-panel-reduced-motion.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-06-40.785Z/extension-medical-panel-before.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-06-40.785Z/extension-panel-active-320.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-06-40.785Z/extension-panel-active-420.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-06-40.785Z/extension-panel-active-620.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-06-40.785Z/extension-panel-verified-removal.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-06-40.785Z/extension-medical-panel-after.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-06-40.785Z/extension-w3c-panel-before.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-06-40.785Z/extension-w3c-panel-after.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-06-40.785Z/extension-restricted-page-message.png"
+    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-initial-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-help-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-initial-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-help-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-initial-620.png",
+    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-help-620.png",
+    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-preview-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-preview-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-620.png",
+    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-preview-620.png",
+    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-forced-colors.png",
+    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-reduced-motion.png",
+    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-medical-panel-before.png",
+    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-active-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-active-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-active-620.png",
+    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-verified-removal.png",
+    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-medical-panel-after.png",
+    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-stale-restore-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-w3c-panel-before.png",
+    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-w3c-panel-after.png",
+    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-restricted-page-message.png"
   ]
 }

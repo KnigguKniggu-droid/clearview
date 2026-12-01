@@ -5,14 +5,14 @@ import { scanDocument } from '@clearview/analyzer';
 import type { AuditFinding, AuditReport } from '@clearview/analyzer';
 import { parseAuditExport } from '@clearview/reporting';
 import { SidePanelApp } from '../src/sidepanel/SidePanelApp';
-import type { GuardRequest, GuardResponse } from '../src/protocol';
+import type { GuardRequest, GuardResponse, OperationResult } from '../src/protocol';
 let root: Root;
 let report: AuditReport;
 let sendMessage: ReturnType<typeof vi.fn>;
 let failedApply = false;
 let selectedMonthlyOptionIds: string[] = [];
 let removedMonthlyOptionIds: string[] = [];
-const response = (): GuardResponse => ({ ok: true, documentToken: 'document-1', reportId: 'report-1', url: 'https://example.test/checkout', title: 'Checkout', report, selectedMonthlyOptionIds, removedMonthlyOptionIds });
+const response = (operation?: OperationResult): GuardResponse => ({ ok: true, documentToken: 'document-1', reportId: 'report-1', url: 'https://example.test/checkout', title: 'Checkout', report, selectedMonthlyOptionIds, removedMonthlyOptionIds, operation });
 beforeEach(async () => {
   (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   const source = document.createElement('section');
@@ -651,4 +651,199 @@ it('gives concrete checkout checks and nonvisual repair expectations without pro
   expect(document.querySelector('.nonvisual-outcome')?.textContent).toContain('may not change visible text');
   expect(document.querySelector('.nonvisual-outcome')?.textContent).toContain('Use Tab to check');
   expect(document.querySelector('.nonvisual-outcome')?.textContent).not.toMatch(/Enter|Space/);
+});
+
+const completeApply: Extract<OperationResult, { action: 'apply' }> = { action: 'apply', applied: 10, appliedNodes: 7, skipped: 0, conflicted: 0 };
+async function applyResult(operation = completeApply, result: Partial<AuditReport> = {}) {
+  await click('.safe-button');
+  report = { ...report, safeModeActive: true, repairState: 'active', repairSummary: { applied: operation.applied, nodes: operation.appliedNodes, skipped: 0, conflicted: 0 }, ...result };
+  sendMessage.mockResolvedValueOnce(response(operation));
+  await click('.apply-button');
+}
+
+it('shows a complete Apply result once while preserving its mounted polite announcement, limits, and Restore focus', async () => {
+  const status = document.querySelector('.notice');
+  await applyResult();
+  expect(document.querySelector('.notice')).toBe(status);
+  expect(status?.getAttribute('role')).toBe('status');
+  expect(status?.getAttribute('aria-live')).toBe('polite');
+  expect(status?.textContent).toBe('7 page targets changed for 10 findings. 0 skipped. 0 could not be applied. Before you pay or agree, check the site’s final checkout or payment summary for the amount due now and each recurring charge, including its billing period.');
+  expect(document.querySelector('.operation-result')).toBeNull();
+  expect(document.querySelector('.summary-card')?.textContent).toContain('7 page items currently repaired. These changes do not make the entire page safe or certified.');
+  expect(document.querySelector('.receipt-scope')?.textContent).toContain('Amounts found on this page, not a verified bill.');
+  expect(document.querySelector('.action-scope')?.textContent).toContain('Later conflicting changes are preserved.');
+  expect(document.activeElement).toBe(document.querySelector('.safe-button'));
+  expect(document.activeElement?.textContent).toBe('Restore Original Page');
+});
+
+it.each([
+  { name: 'zero changes', operation: { ...completeApply, applied: 0, appliedNodes: 0 }, result: { safeModeActive: false, repairState: 'inactive' as const } },
+  { name: 'no applied findings', operation: { ...completeApply, applied: 0 }, result: {} },
+  { name: 'no changed targets', operation: { ...completeApply, appliedNodes: 0 }, result: {} },
+  { name: 'skipped findings', operation: { ...completeApply, skipped: 2 }, result: {} },
+  { name: 'conflicting findings', operation: { ...completeApply, conflicted: 1 }, result: {} },
+  { name: 'partial current repairs', operation: completeApply, result: { repairState: 'partial' as const } },
+  { name: 'expired current repairs', operation: completeApply, result: { safeModeActive: false, repairState: 'expired' as const } },
+  { name: 'skipped repair summary', operation: completeApply, result: { repairSummary: { applied: 10, nodes: 7, skipped: 1, conflicted: 0 } } },
+  { name: 'conflicting repair summary', operation: completeApply, result: { repairSummary: { applied: 10, nodes: 7, skipped: 0, conflicted: 1 } } },
+])('retains persistent Apply details for $name', async ({ operation, result }) => {
+  await applyResult(operation, result);
+  const text = `${operation.appliedNodes} page targets changed for ${operation.applied} findings. ${operation.skipped} skipped. ${operation.conflicted} could not be applied.`;
+  expect(document.querySelector('.notice')?.textContent).toContain(text);
+  expect(document.querySelector('.operation-result')?.textContent).toContain(text);
+  expect(document.querySelector('.operation-result')?.textContent).toContain('Before you pay or agree');
+  expect(document.querySelector('.operation-result')?.hasAttribute('role')).toBe(false);
+  if (result.repairState === 'partial' || result.repairState === 'expired') {
+    expect(document.querySelector('.session-warning')?.getAttribute('role')).toBe('status');
+    expect(document.querySelector('.session-warning')?.textContent).toContain(result.repairState === 'partial' ? 'Some recorded repairs changed or disappeared' : 'The site changed the recorded repairs');
+  }
+});
+
+it('keeps partial Apply details when Locate replaces the live announcement, then clears them after a fresh scan', async () => {
+  await applyResult({ ...completeApply, skipped: 2, conflicted: 1 }, { repairState: 'partial' });
+  const details = document.querySelector('.operation-result')?.textContent;
+  await click('.receipt .source-link');
+  expect(document.querySelector('.notice')?.textContent).toContain('Source located:');
+  expect(document.querySelector('.notice')?.textContent).toContain('No fees or choices changed.');
+  expect(document.querySelector('.operation-result')?.textContent).toBe(details);
+  await click('.scan-button');
+  expect(document.querySelector('.operation-result')).toBeNull();
+  expect(document.querySelector('.notice')?.textContent).toContain('No changes applied by scanning.');
+});
+
+it.each([
+  { action: 'revert' as const, restored: 8, conflicted: 0, detached: 0 },
+  { action: 'revert' as const, restored: 3, conflicted: 2, detached: 1 },
+  { action: 'revert' as const, restored: 0, conflicted: 0, detached: 0 },
+])('retains Restore outcomes after report download ($restored restored, $conflicted conflicts, $detached detached)', async operation => {
+  const original = report;
+  await applyResult();
+  report = original;
+  sendMessage.mockResolvedValueOnce(response(operation));
+  await click('.safe-button');
+  const text = `${operation.restored} properties restored. ${operation.conflicted} later changes preserved. ${operation.detached} detached targets skipped.`;
+  expect(document.querySelector('.notice')?.textContent).toBe(text);
+  expect(document.querySelector('.operation-result')?.textContent).toBe(text);
+  expect(document.querySelector('.safe-button')?.textContent).toBe('Review Suggested Changes');
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  const revoke = vi.fn();
+  vi.stubGlobal('URL', class extends URL {
+    static createObjectURL() { return 'blob:local-report'; }
+    static revokeObjectURL(url: string) { revoke(url); }
+  });
+  vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+  await click('.export-button');
+  expect(document.querySelector('.notice')?.textContent).toContain('Report downloaded locally.');
+  expect(document.querySelector('.operation-result')?.textContent).toBe(text);
+  await act(async () => { await vi.advanceTimersByTimeAsync(1000); });
+  expect(revoke).toHaveBeenCalledOnce();
+  expect(revoke).toHaveBeenCalledWith('blob:local-report');
+});
+
+it.each([
+  { partial: false, failure: 'STALE_REPORT' }, { partial: true, failure: 'STALE_REPORT' },
+  { partial: false, failure: 'PAGE_CHANGED' }, { partial: true, failure: 'PAGE_CHANGED' },
+  { partial: false, failure: 'timeout' }, { partial: true, failure: 'timeout' },
+] as const)('labels retained Apply counts as historical after failed Restore (partial=$partial, failure=$failure)', async ({ partial, failure }) => {
+  await applyResult({ ...completeApply, skipped: partial ? 1 : 0 }, { repairState: partial ? 'partial' : 'active' });
+  const previousResult = document.querySelector('.notice')?.textContent;
+  if (failure !== 'timeout') sendMessage.mockResolvedValueOnce({ ok: false, code: failure, error: 'The page changed after this review. Scan page again.' });
+  else {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(() => {}));
+  }
+  await click('.safe-button');
+  if (failure === 'timeout') await act(async () => { await vi.advanceTimersByTimeAsync(15001); });
+  expect(document.querySelector('.error')?.getAttribute('role')).toBe('alert');
+  expect(document.querySelector('.error')?.textContent).toContain(failure !== 'timeout' ? 'page changed' : 'A change may still be finishing.');
+  expect(document.querySelector('.notice')?.textContent).toBe('');
+  const history = document.querySelector('.operation-result');
+  expect(history?.textContent).toContain('Previous operation.');
+  expect(history?.textContent).toContain('These counts describe an earlier operation. Scan again to check the page’s current state.');
+  expect(history?.textContent).toContain(previousResult);
+  expect(previousResult).toContain(`${partial ? 1 : 0} skipped`);
+  expect(history?.hasAttribute('role')).toBe(false);
+  expect(document.querySelector('#summary-title')?.textContent).toBe('Previous scan — rescan needed');
+  expect(document.querySelector('.summary-card')?.textContent).toContain('Last scan recorded 7 repaired page items. Their current state is unknown. Scan again before relying on this report.');
+  expect(document.querySelector('.summary-card')?.textContent).not.toContain('currently repaired');
+  expect(document.querySelector('.summary-card')?.classList.contains('applied')).toBe(false);
+  expect(document.querySelector('.action-scope')?.textContent).toContain('Scan again before applying or restoring changes.');
+  expect(document.querySelector('#receipt-title')?.textContent).toBe('Last-Scanned Amounts');
+  expect(document.querySelector('.receipt-scope')?.textContent).toContain('These amounts and option states come from the last scan, not a current or verified bill.');
+  expect(document.querySelector('.receipt-scope')?.textContent).toContain('Before you pay or agree');
+  expect(document.querySelector('#audit-title')?.textContent).toBe('Items from the last scan');
+  expect(document.querySelector('.finding-bottom')?.textContent).not.toContain('A local change is available');
+  expect(document.querySelector('.score-details summary')?.textContent).toBe('View last-scanned check scores');
+  expect(document.querySelector('.export-button')?.textContent).toContain('Save last-scanned report JSON');
+  if (partial) expect(document.querySelector('.session-warning')?.textContent).toContain('At the last scan, some recorded repairs had changed or disappeared.');
+  expect(document.querySelector<HTMLButtonElement>('.safe-button')?.disabled).toBe(true);
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')?.disabled).toBe(false);
+  await click('.scan-button');
+  expect(document.querySelector('.error')).toBeNull();
+  expect(document.querySelector('.operation-result')).toBeNull();
+  expect(document.querySelector('#summary-title')?.textContent).toBe(partial ? 'Some selected changes are applied' : 'Your selected changes are applied');
+  expect(document.querySelector('#receipt-title')?.textContent).toBe('Charges We Could Identify');
+});
+
+it('retains verified extra amounts as historical evidence after failed Restore, without claiming they are still unchecked', async () => {
+  const extra = report.financialCommitments.find(item => item.cadence === 'monthly')!;
+  selectedMonthlyOptionIds = [extra.id];
+  await click('.scan-button');
+  await click('.safe-button');
+  await click('[data-rule="DP-001"] input');
+  report = { ...report, safeModeActive: true, repairState: 'active', repairSummary: { applied: 10, nodes: 7, skipped: 0, conflicted: 0 }, financialCommitments: report.financialCommitments.map(item => item.id === extra.id ? { ...item, includedInTotals: false, isPreselected: false, exclusionReason: 'Option is not selected or is only suggested.' } : item), summary: { ...report.summary, totalRecurringMonthly: 0 } };
+  selectedMonthlyOptionIds = [];
+  removedMonthlyOptionIds = [extra.id];
+  sendMessage.mockResolvedValueOnce(response(completeApply));
+  await click('.apply-button');
+  expect(document.querySelector('.extra-summary')?.textContent).toContain('$29.00/month in selected extras unchecked on this page.');
+  sendMessage.mockResolvedValueOnce({ ok: false, code: 'PAGE_CHANGED', error: 'The page changed. Scan again.' });
+  await click('.safe-button');
+  expect(document.querySelector('.extra-summary')?.textContent).toContain('$29.00/month in extras recorded as unchecked at the last scan.');
+  expect(document.querySelector('.extra-summary')?.textContent).toContain('This does not cancel a subscription.');
+  expect(document.querySelector('.removed-extras .receipt-status')?.textContent).toBe('Recorded as unchecked at the last scan');
+  expect(document.querySelector('.removed-extras s')?.textContent).toBe(extra.amountText);
+  expect(document.querySelector('.removed-extras .exclusion')?.textContent).toBe('Last-scan note: Option is not selected or is only suggested.');
+  expect(document.querySelector('.empty-line')?.textContent).toContain('No fixed USD charges identified in the last scan.');
+});
+
+it.each(['STALE_REPORT', 'timeout'] as const)('scopes an unresolved Apply review and selected extra to the previous scan (%s)', async failure => {
+  const extra = report.financialCommitments.find(item => item.cadence === 'monthly')!;
+  selectedMonthlyOptionIds = [extra.id];
+  await click('.scan-button');
+  await click('.safe-button');
+  if (failure === 'STALE_REPORT') sendMessage.mockResolvedValueOnce({ ok: false, code: failure, error: 'The page changed. Scan again.' });
+  else {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(() => {}));
+  }
+  await click('.apply-button');
+  if (failure === 'timeout') await act(async () => { await vi.advanceTimersByTimeAsync(15001); });
+  expect(document.querySelector('#summary-title')?.textContent).toBe('Previous scan — rescan needed');
+  expect(document.querySelector('.extra-summary')?.textContent).toContain('$29.00/month in extras recorded as selected at the last scan.');
+  expect(document.querySelector('.first-step')?.textContent).toContain('Scan again to refresh these findings before reviewing changes.');
+  expect(document.querySelector('#repair-title')?.textContent).toBe('Previous review — rescan needed');
+  expect(document.querySelector('.selection-explanation')?.textContent).toContain('The earlier selection is shown below. It does not confirm which changes were applied.');
+  expect(document.querySelector('#change-review')?.textContent).not.toContain('Nothing applied yet from this review.');
+  expect(document.querySelector('#change-review')?.textContent).not.toContain('Only the selected changes will be applied to this page.');
+  expect(document.querySelector<HTMLButtonElement>('.apply-button')?.disabled).toBe(true);
+  expect(document.querySelector('.operation-result')).toBeNull();
+});
+
+it.each(['locate', 'export'] as const)('does not relabel a retained operation because of an unrelated generic %s error', async failure => {
+  await applyResult({ ...completeApply, skipped: 1 }, { repairState: 'partial' });
+  const previousResult = document.querySelector('.operation-result')?.textContent;
+  if (failure === 'locate') {
+    sendMessage.mockResolvedValueOnce({ ok: false, error: 'Could not locate that source.' });
+    await click('.receipt .source-link');
+  } else {
+    vi.stubGlobal('URL', class extends URL {
+      static createObjectURL() { throw new Error('Could not save this local report.'); }
+    });
+    await click('.export-button');
+  }
+  expect(document.querySelector('.error')?.getAttribute('role')).toBe('alert');
+  expect(document.querySelector('.operation-result')?.textContent).toBe(previousResult);
+  expect(document.querySelector('.operation-result')?.textContent).not.toContain('Previous operation');
+  expect(document.querySelector<HTMLButtonElement>('.safe-button')?.disabled).toBe(false);
 });
