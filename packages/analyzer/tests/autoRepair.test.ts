@@ -216,3 +216,114 @@ describe('safe repair and rollback',()=>{
     vi.unstubAllGlobals();vi.useRealTimers();
   });
 });
+
+describe('connected CSSOM priority serialization',()=>{
+  let customId=0;
+  const original='color:rgb(170,170,170);background:rgb(255,255,255)';
+
+  function connectedPrioritySerialization(targets: HTMLElement[]): void {
+    const styles=new Set(targets.map(target=>target.style));
+    const prototype=Object.getPrototypeOf(targets[0].style) as CSSStyleDeclaration;
+    const nativeGet=Object.getOwnPropertyDescriptor(prototype,'cssText')!.get!;
+    // Bounded platform shim: Chromium 159 reorders connected CSSOM declarations by priority.
+    // JSDOM does not; it also retains shorthand spelling. This models only priority ordering.
+    // Native evidence: work/goal-cycle-10/serialization-probe-connected.json and -grouped.json.
+    vi.spyOn(prototype,'cssText','get').mockImplementation(function(this: CSSStyleDeclaration){
+      if (!styles.has(this)) return nativeGet.call(this) as string;
+      const normal:string[]=[],important:string[]=[];
+      for(let index=0;index<this.length;index++){
+        const property=this.item(index),priority=this.getPropertyPriority(property);
+        (priority ? important : normal).push(`${property}: ${this.getPropertyValue(property)}${priority ? ' !important' : ''};`);
+      }
+      return [...normal,...important].join(' ');
+    });
+  }
+
+  function setupStyles(extra=''): HTMLElement[] {
+    document.body.innerHTML=`<section><p style="${original}${extra}">Known failing RGB</p><div style="background:color(srgb 0 0 0)"><p style="${original}${extra}">Known opaque cover</p></div></section>`;
+    return [...document.querySelectorAll('p')];
+  }
+
+  it('reports both changed nodes, keeps Apply idempotent and restores exact original inline strings',()=>{
+    const targets=setupStyles();
+    const before=targets.map(target=>target.getAttribute('style'));
+    connectedPrioritySerialization(targets);
+    const report=scanDocument(document);
+    expect(report.findings).toHaveLength(2);
+    const snapshot=applySafeMode(document,report);
+    expect(snapshot.outcomes.map(outcome=>outcome.status)).toEqual(['applied','applied']);
+    expect(scanDocument(document)).toMatchObject({safeModeActive:true,repairState:'active',repairSummary:{applied:2,nodes:2,conflicted:0}});
+    expect(targets.every(target=>target.style.getPropertyValue('background-color')==='rgb(254, 240, 138)')).toBe(true);
+    expect(applySafeMode(document,report)).toBe(snapshot);
+    expect(document.querySelectorAll('[data-clearview-badge]')).toHaveLength(2);
+    revertSafeMode(document,snapshot);
+    expect(targets.map(target=>target.getAttribute('style'))).toEqual(before);
+    expect(snapshot.revertOutcomes.map(outcome=>outcome.status)).toEqual(['restored','restored']);
+    expect(scanDocument(document).safeModeActive).toBe(false);
+  });
+
+  it('preserves a later shorthand host edit and restores only the still-owned target',()=>{
+    const targets=setupStyles();
+    connectedPrioritySerialization(targets);
+    const snapshot=applySafeMode(document,scanDocument(document));
+    expect(snapshot.outcomes.every(outcome=>outcome.status==='applied')).toBe(true);
+    const hostStyle='background:rgb(0,0,0);color:white';
+    targets[0].setAttribute('style',hostStyle);
+    expect(scanDocument(document)).toMatchObject({safeModeActive:true,repairState:'partial',repairSummary:{nodes:1}});
+    revertSafeMode(document,snapshot);
+    expect(targets[0].getAttribute('style')).toBe(hostStyle);
+    expect(targets[1].getAttribute('style')).toBe(original);
+    expect(snapshot.revertOutcomes.map(outcome=>outcome.status)).toEqual(['conflict','restored']);
+  });
+
+  it.each([
+    ['margin-left','margin-inline-start',''],
+    ['margin-inline-start','margin-left',''],
+    ['margin-left','margin-inline-start',' !important'],
+    ['margin-inline-start','margin-left',' !important'],
+  ])('preserves %s before %s within the same priority group%s',(first,second,priority)=>{
+    const extra=`;${first}:7px${priority};${second}:13px${priority}`;
+    const targets=setupStyles(extra);
+    const before=targets.map(target=>target.getAttribute('style'));
+    connectedPrioritySerialization(targets);
+    const snapshot=applySafeMode(document,scanDocument(document));
+    expect(snapshot.outcomes.every(outcome=>outcome.status==='applied')).toBe(true);
+    for(const target of targets){
+      const style=target.getAttribute('style')!;
+      expect(style.indexOf(`${first}:`)).toBeLessThan(style.indexOf(`${second}:`));
+      expect(target.style.getPropertyValue(first)).toBe('7px');
+      expect(target.style.getPropertyValue(second)).toBe('13px');
+      expect(target.style.getPropertyPriority(first)).toBe(priority ? 'important' : '');
+      expect(target.style.getPropertyPriority(second)).toBe(priority ? 'important' : '');
+    }
+    revertSafeMode(document,snapshot);
+    expect(targets.map(target=>target.getAttribute('style'))).toEqual(before);
+  });
+
+  it('does not adopt synchronous host style or evidence edits as an owned repair',()=>{
+    const name=`cv-style-callback-${++customId}`;
+    customElements.define(name,class extends HTMLParagraphElement{
+      static observedAttributes=['style'];
+      private updating=false;
+      attributeChangedCallback(_name:string,_before:string|null,after:string|null):void{
+        if(!this.isConnected || this.updating || !after?.includes('rgb(17, 24, 39)'))return;
+        this.updating=true;
+        this.style.setProperty('color','rgb(127, 29, 29)','important');
+        this.setAttribute('aria-label','Host-verified text');
+        this.updating=false;
+      }
+    },{extends:'p'});
+    document.body.innerHTML=`<p is="${name}" style="${original}">Known failing RGB</p>`;
+    const target=document.querySelector('p')!;
+    connectedPrioritySerialization([target]);
+    const snapshot=applySafeMode(document,scanDocument(document));
+    expect(snapshot.outcomes.map(outcome=>outcome.status)).toEqual(['conflict']);
+    expect(scanDocument(document).repairSummary.nodes).toBe(0);
+    const hostStyle=target.getAttribute('style');
+    revertSafeMode(document,snapshot);
+    expect(target.getAttribute('style')).toBe(hostStyle);
+    expect(target.style.color).toBe('rgb(127, 29, 29)');
+    expect(target.getAttribute('aria-label')).toBe('Host-verified text');
+    expect(snapshot.revertOutcomes.map(outcome=>outcome.status)).toEqual(['conflict']);
+  });
+});

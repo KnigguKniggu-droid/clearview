@@ -65,6 +65,19 @@ function currentAttribute(element: HTMLElement, name: string): string | null {
   if (highlight.offset) style.setProperty('outline-offset', highlight.offset, highlight.offsetPriority); else style.removeProperty('outline-offset');
   return style.cssText;
 }
+function plannedStyle(element: HTMLElement): string {
+  const source=element.style;
+  const planned=element.ownerDocument.createElement('div').style;
+  // Connected Chromium CSSOM groups normal declarations before important ones.
+  // Predict that order while detached; preserve order within each priority group.
+  for (const priority of ['', 'important']) {
+    for (let index=0;index<source.length;index++) {
+      const property=source.item(index);
+      if (source.getPropertyPriority(property) === priority) planned.setProperty(property,source.getPropertyValue(property),priority);
+    }
+  }
+  return planned.cssText;
+}
 function hasOwnedPatch(root: AuditRoot, entry: RuntimeRecord): boolean {
   return inScope(root, entry.element) && (
     ownsChecked(entry)
@@ -157,7 +170,7 @@ export function applySafeMode(root: AuditRoot, report: AuditReport, options: Rep
     const current = entry.element.getAttribute(name);
     if (current !== null) scratch.setAttribute(name, current);
     change(scratch);
-    const after = currentAttribute(scratch, name);
+    const after = name === 'style' ? plannedStyle(scratch) : currentAttribute(scratch, name);
     const currentEvidence = ownedWrite(entry.element, name, after, () => {
       if (after === null) entry.element.removeAttribute(name); else entry.element.setAttribute(name, after);
     });

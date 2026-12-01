@@ -24,6 +24,7 @@ export interface FinancialCommitment {
   numericValue: number;
   cadence: BillingCadence;
   isPreselected: boolean;
+  /** Detector flag only. False does not establish readable text; contrast may be unmeasured. */
   isHiddenOrLowContrast: boolean;
   currency: 'USD' | 'EUR' | 'GBP' | 'CAD' | 'AUD' | 'NZD' | 'unknown';
   amountKind: 'charge' | 'credit' | 'refund' | 'unknown';

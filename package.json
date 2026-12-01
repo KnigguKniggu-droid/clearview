@@ -21,6 +21,7 @@
     "test:e2e": "playwright test",
     "test:extension-runtime": "node tests/browser/extension-runtime.mjs",
     "test:extension-fallback": "node tests/browser/extension-fallback-runtime.mjs",
+    "test:contrast-extension": "node tests/browser/contrast-extension.mjs",
     "test:extension-sites": "node tests/browser/extension-sites.mjs",
     "lint": "eslint ."
   },

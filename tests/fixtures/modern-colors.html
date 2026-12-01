@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>ClearView controlled color examples</title>
+<style>
+  html { color: #111827; background: white; }
+  body { margin: 24px; font: 16px/1.5 Arial, sans-serif; }
+  h1 { font-size: 24px; }
+  .sample { margin: 12px 0; padding: 16px; font: 400 16px/1.5 Arial, sans-serif; }
+</style>
+<h1>Controlled text contrast examples</h1>
+<p>These local examples exercise supported and unsupported color representations.</p>
+<p data-sample id="rgb-dark" class="sample" style="color:rgb(255,255,255);background:rgb(0,0,0)">Supported white on black</p>
+<p data-sample id="srgb-dark" class="sample" style="color:rgb(255,255,255);background:color(srgb 0 0 0)">Modern sRGB background</p>
+<p data-sample id="oklch-dark" class="sample" style="color:rgb(255,255,255);background:oklch(0% 0 0)">Modern OKLCH background</p>
+<p data-sample id="modern-foreground" class="sample" style="color:color(srgb 1 1 1);background:rgb(0,0,0)">Modern foreground</p>
+<p data-sample id="rgb-light" class="sample" style="color:rgb(0,0,0);background:rgb(255,255,255)">Supported black on white</p>
+<p data-sample id="rgb-fail" class="sample" style="color:rgb(170,170,170);background:rgb(255,255,255)">Known failing RGB example</p>
+<section id="unknown-parent" style="background:color(srgb 0 0 0)">
+  <p data-sample id="opaque-cover" class="sample" style="color:rgb(170,170,170);background:rgb(255,255,255)">Known opaque cover example</p>
+  <p data-sample id="alpha-over-unknown" class="sample" style="color:rgb(255,255,255);background:rgba(255,255,255,.5)">Translucent background over an unsupported color</p>
+</section>
+</html>

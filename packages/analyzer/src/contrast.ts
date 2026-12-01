@@ -39,16 +39,20 @@ export function contrastRatio(first: RGBA, second: RGBA): number {
   const a=relativeLuminance(first),b=relativeLuminance(second);
   return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
 }
-function pixel(element: Element, foreground?: RGBA): RGBA {
+function pixel(element: Element, foreground?: RGBA): RGBA | null {
   let result = foreground ?? {...transparent};
   for (let current: Element | null = element; current; current=current.parentElement) {
     const style=styleOf(current);
-    result=composite(result,parseColor(style.backgroundColor) ?? transparent);
+    const background=parseColor(style.backgroundColor);
+    // An unsupported color is harmless only while this layer is completely covered.
+    if (!background && result.a !== 1) return null;
+    if (background) result=composite(result,background);
+    // Keep walking: group opacity can expose a farther background after an opaque layer.
     result={...result,a:result.a*Number(style.opacity || 1)};
   }
   return composite(result,white);
 }
-export function resolveBackground(element: Element): RGBA {return pixel(element);}
+export function resolveBackground(element: Element): RGBA | null {return pixel(element);}
 export function effectiveOpacity(element: Element): number {
   let opacity=1;
   for (let current: Element|null=element;current;current=current.parentElement) opacity*=Number(styleOf(current).opacity || 1);
@@ -60,7 +64,9 @@ export function getContrastRatio(element: Element): number | null {
     if (style.backgroundImage && style.backgroundImage !== 'none' || style.filter && style.filter !== 'none' || style.mixBlendMode && style.mixBlendMode !== 'normal') return null;
   }
   const color=parseColor(styleOf(element).color || 'black');
-  return color ? contrastRatio(pixel(element,color),resolveBackground(element)) : null;
+  if (!color) return null;
+  const foreground=pixel(element,color),background=resolveBackground(element);
+  return foreground && background ? contrastRatio(foreground,background) : null;
 }
 export function isLowVisibility(element: Element): boolean {
   const ratio=getContrastRatio(element);
