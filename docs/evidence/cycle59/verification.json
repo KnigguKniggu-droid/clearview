@@ -1,0 +1,217 @@
+{
+  "cycle": 59,
+  "status": "LOCALLY_VERIFIED_NOT_PUBLICLY_DEPLOYED",
+  "build": "cv-a27530581f7030e0",
+  "payloadSha256": "a27530581f7030e0f7a3e70fc253930be758bd049fbc322d0a912db9f47896ce",
+  "sourceScope": "Private contrast-only current-state eligibility guard; public ratio, shared visibility, names, prices and protocol unchanged",
+  "sourceFileSha256": {
+    "packages/analyzer/src/contrast.ts": "69e7d8ec33fe861b851e703c0746b12ee66bd0e8153817e3907f6135f1dfeda6",
+    "packages/analyzer/tests/contrastClipping.test.ts": "34c64cfd9962d873ea55416f8b71eb362dfd1275b9ca7adefe72cd91efa1fd7d"
+  },
+  "publicBaseline": {
+    "site": "https://www.bestbuy.com/",
+    "build": "cv-47549c0b5de58db4",
+    "scanCount": 1,
+    "possibleFindings": 5,
+    "contrastFindings": 4,
+    "inspectedContrastTargets": 3,
+    "financialEntries": 0,
+    "pageLoading": true,
+    "observedIssue": "Three inspected numeric contrast warnings referred to tiny fully clipped off-canvas navigation text in the observed state",
+    "actualFocusedState": "UNKNOWN",
+    "wholeSiteAudit": false,
+    "candidatePublicSiteRetest": false,
+    "repairsOrTransactions": 0,
+    "ownedContextClosed": true,
+    "distUnchanged": true,
+    "receiptSha256": "8575ff3f706fe022a0fd02b53cd312eca7ee0ad29f3a6c9f8d85c441f2331b7b"
+  },
+  "controlledBaseline": {
+    "status": "RED_REPRODUCED",
+    "exitCode": 0,
+    "actualPanelScans": 2,
+    "falseHiddenContrastWarnings": 2,
+    "warningRatio": "2.32:1",
+    "receiptSha256": "5a1e8570783142778bddca9e51508c9bed5fd7386cec010c0b937a127a96a60b",
+    "distUnchanged": true,
+    "ownedContextClosed": true,
+    "serverClosed": true
+  },
+  "controlledCandidate": {
+    "status": "CANDIDATE_VERIFIED",
+    "exitCode": 0,
+    "actualPanelScans": 2,
+    "parity": [
+      {
+        "state": "baseline",
+        "findings": 7,
+        "omittedAuthoredIds": [
+          "hidden-inline",
+          "hidden-own"
+        ],
+        "fullReportParityPassed": true,
+        "allowedChanges": [
+          "specified omitted findings",
+          "timestamp",
+          "exact authored-element ID mapping",
+          "derived warning counts and scores"
+        ],
+        "allOtherReportFieldsEqual": true,
+        "fixtureBytesMatchRed": true,
+        "parityReceiptSha256": "91218cfc43c0e442da2b7dca111b43ccb626a958435c7f0be7a08695299cc4e0"
+      },
+      {
+        "state": "requested-focus",
+        "findings": 8,
+        "omittedAuthoredIds": [
+          "hidden-own"
+        ],
+        "fullReportParityPassed": true,
+        "allowedChanges": [
+          "specified omitted findings",
+          "timestamp",
+          "exact authored-element ID mapping",
+          "derived warning counts and scores"
+        ],
+        "allOtherReportFieldsEqual": true,
+        "fixtureBytesMatchRed": true,
+        "parityReceiptSha256": "4beddbd916b7f3c184cca470d1c67e33f2093fca73e41800e6d037a4d3bbea45"
+      }
+    ],
+    "exactSourceBindingVerified": true,
+    "focusMethod": "Programmatic focus on the fictional skip link, then normal trusted Scan button click. Audit-time listener records whether :focus survives.",
+    "focusAtScanArrival": {
+      "focus": true,
+      "overflow": "visible",
+      "rect": {
+        "bottom": 36,
+        "height": 24,
+        "right": 171.640625,
+        "width": 155.640625,
+        "x": 16,
+        "y": 12
+      }
+    },
+    "preservedControls": [
+      "visible",
+      "below-fold",
+      "partial clipping",
+      "overflow visible",
+      "escaped absolute",
+      "escaped fixed",
+      "horizontal scroll confound"
+    ],
+    "sourceBaselineAndRevealedImagesByteMatchRed": true,
+    "reviewSelectedRepairs": 1,
+    "blurChangedMarkup": false,
+    "applyAfterBlur": "STALE_REPORT_REJECTED",
+    "targetStyleUnchanged": true,
+    "noNewBadge": true,
+    "sourceActions": 0,
+    "sourceInputChangeSubmitEvents": 0,
+    "distFiles": 25,
+    "distUnchanged": true,
+    "ownedContextClosed": true,
+    "serverClosed": true,
+    "cleanupErrors": [],
+    "receiptSha256": "a50b28baf98d398e478fa60a8c361f2fdec255d2e37dff0784180a92a7779489"
+  },
+  "independentProbe": {
+    "status": "PASS",
+    "exitCode": 0,
+    "cases": 10,
+    "method": "Actual source bundled in memory in one nonpersistent owned Chromium context; separate from installed extension",
+    "acceptance": "ACCEPT within approved scope",
+    "controls": [
+      "hidden base",
+      "positive fractional edge",
+      "positive clip margin",
+      "root scroll confound",
+      "true hidden after root scroll",
+      "nested scroll confound",
+      "escaped fixed",
+      "open popover",
+      "RTL scroller",
+      "CSS zoom with root scroll"
+    ],
+    "publicRatioAndLowVisibilityUnchanged": true,
+    "sourceAnd25DistFilesUnchanged": true,
+    "ownedBrowserClosed": true,
+    "recordSha256": "0d4583dc190ff50beae2f7dd1b9b086368e84ffd7da68664e78f31e45de1f5c8",
+    "retrospectiveProbeScriptSha256": "83b9eebf404a8af0316f4c20af4e977001c920a02647741646c678f8b3e18bf4",
+    "scriptPackagingLimit": "Saved from executed inline input after the run; original stdin transport-byte hash was not recorded; no rerun"
+  },
+  "verification": {
+    "rootVerify": {
+      "exitCode": 0,
+      "tests": 883,
+      "analyzer": 536,
+      "reporting": 53,
+      "extension": 265,
+      "deployment": 29,
+      "lintTypesBuild": "PASS",
+      "logSha256": "bfd6f3166fbe84e17c20918b22aeeed94ad5c154916e825e920d1548de6f0db7"
+    },
+    "builtWeb": {
+      "exitCode": 0,
+      "tests": 102,
+      "logSha256": "d6c9e74d0dbd65b0828229f7b4edb669cb3b89d03e4fa9e0dabac4149220ebbe"
+    },
+    "focusedAnalyzer": {
+      "exitCode": 0,
+      "tests": 175,
+      "newClippingTests": 46
+    },
+    "analyzerCoverage": {
+      "linesPercent": 98.53,
+      "branchesPercent": 95.3
+    },
+    "testFirst": "Corrected frozen RED: 8 intended failures and 35 passes; initial dialog fixture error and later price-fixture assumption error retained separately; positive clip-margin RED retained",
+    "implementationReceiptSha256": "6f78406cd3bd5394fd8b1a2ea858606d2f50d635440e2436e9c86ab8a51737d2",
+    "installedRegressions": [
+      {
+        "command": "npm run test:contrast-extension",
+        "exitCode": 0,
+        "status": "PASS",
+        "checks": 13,
+        "receiptSha256": "ca63735baaf8add89d236ac5ddb3c7dadab005101f8fbd9ed170e3452a66c4d7"
+      },
+      {
+        "command": "npm run test:extension-stale",
+        "exitCode": 0,
+        "status": "PASS",
+        "checks": 35,
+        "receiptSha256": "86b60c2d6be8afad757094cf6d51248fc4ca21cd6909b3153d6c6356586acfd3"
+      }
+    ],
+    "installedRegressionDistUnchanged": true,
+    "cleanup": "Owned contexts and servers closed; preview intentionally stopped after successful web tests",
+    "associationSuiteRerun": false
+  },
+  "captures": [
+    {
+      "file": "extension-hidden-state.png",
+      "sha256": "64aebe25018f8dae469cbce54092fd942897410016402106aa8f5bb4f2737c65",
+      "method": "Unmodified actual installed-extension capture on a local fictional fixture; partial viewport, not full page"
+    },
+    {
+      "file": "extension-stale-selection.png",
+      "sha256": "afdfe205457fc3bb2d5a99847ced9442c68d53102191e274a0630c2f39522fa0",
+      "method": "Unmodified actual installed-extension capture on a local fictional fixture; partial viewport, not full page"
+    }
+  ],
+  "googleReview": "PENDING_CHROME_CONNECTOR_UPDATE; existing conversation retained, no replacement",
+  "publication": {
+    "publicAppAtCutoff": "Cycle49",
+    "candidateVercelDeployment": "NOT_DEPLOYED_REFRESH_APPROVAL_PENDING",
+    "exactSourceCI": "UNOBSERVED_CONNECTOR_UPDATE_PENDING"
+  },
+  "limits": [
+    "Narrow declared tiny clipping pattern, not complete paint visibility",
+    "No final public-site correction claim",
+    "No full WCAG/AAA, owner-installed, human comprehension or AT speech claim",
+    "Current native fixture contains no financial entries; money preservation has separate unit/browser evidence",
+    "No broad performance or INP measurement",
+    "Liam film unchanged; listening remains unmeasured"
+  ]
+}

@@ -1,3 +1,11 @@
+## Verified cycles59–60 lessons
+
+- A raw text Range is not painted extent. In the observed navigation pattern, text rectangles extended into the viewport while their applicable tiny clipping owner ended at the document start edge. Keep visibility proof scoped to the consumer; do not remove accessible names or financial disclosures to fix a contrast finding.
+- Current viewport position alone cannot prove hidden text. Correct root scroll coordinates and retain analysis for partial edges, intervening scrollers, escaped positioning and unsupported effects. A positive overflow-clip-margin can expose paint outside the border box; the browser counterexample required an explicit refusal.
+- Focus can change repair eligibility without changing markup. Record state at actual Scan/Apply arrival. The candidate's native focus-only blur path rejected STALE_REPORT; do not relabel it as an accepted skipped repair because a separate unit-level repair helper skips.
+- Finding omission can change generated IDs. Compare the whole report with an explicit mapping to authored source elements and allowed derived scores; stripping every ID loses source-binding evidence.
+- Existing pre-master separation windows are not final mastered component measurements. Dynamic loudness normalization and AAC encoding require distinct evidence. An unsupported audio-input response establishes no listening outcome; keep fluency and comprehension UNKNOWN.
+
 ## Verified cycle58 lessons
 
 - Shared recommendation data appears in both live controls and saved reports. Describe an optional page change without assuming the reader has live Apply controls. Preserve guessed-name verification and fee applicability instead of implying verified semantics or waived charges.

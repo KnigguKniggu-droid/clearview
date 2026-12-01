@@ -208,13 +208,60 @@ export function isLowVisibility(element: Element): boolean {
   const ratio=contrastBelow(element,4.5);
   return ratio !== null && ratio < 4.5;
 }
+
+// Contrast eligibility only: recognize a narrow visually-hidden declaration,
+// never arbitrary offscreen text. Names, prices and the public ratio stay intact.
+function hasTinyOffCanvasClip(element: HTMLElement): boolean {
+  try {
+    const document=element.ownerDocument,view=document.defaultView;
+    if (!view) return false;
+    const chain: { node: HTMLElement; style: CSSStyleDeclaration }[]=[];
+    for (let node: HTMLElement|null=element;node;node=node.parentElement) chain.push({node,style:styleOf(node)});
+    const tiny = (value: string): boolean => /^(?:\d+(?:\.\d+)?|\.\d+)px$/.test(value) && parseFloat(value)>0 && parseFloat(value)<=1;
+    const clipped = (value: string): boolean => value==='hidden' || value==='clip';
+    // CSS prefilter: normal-size/overflow-visible paths perform no layout reads.
+    const index=chain.findIndex(({node,style:s}) => node!==document.body && node!==document.documentElement
+      && ['absolute','fixed'].includes(s.position) && tiny(s.width) && tiny(s.height)
+      && clipped(s.overflowX || s.overflow) && clipped(s.overflowY || s.overflow));
+    if (index<0) return false;
+    // overflow:clip can expand its paint area beyond this border box.
+    const margin=chain[index].style.overflowClipMargin;
+    if (margin && margin!=='0px') return false;
+    for (let i=0;i<chain.length;i++) {
+      const {node,style:s}=chain[i];
+      // Do not infer a clipping relationship across escaped positioning, a
+      // top layer or an uncertain coordinate/containing-block transformation.
+      if (i<index && !['','static','relative'].includes(s.position)
+        || node.matches('dialog[open], [popover]')
+        || !none(s.transform) || !none(s.rotate) || !none(s.scale) || !none(s.translate)
+        || !none(s.perspective) || !none(s.offsetPath) || !none(s.filter) || !none(s.backdropFilter)
+        || /layout|paint|strict|content/.test(s.contain) || /transform|perspective|filter|contain/.test(s.willChange)
+        || s.contentVisibility && s.contentVisibility!=='visible'
+        || s.direction && s.direction!=='ltr' || s.writingMode && s.writingMode!=='horizontal-tb') return false;
+      // Window offsets cannot account for an intervening scroller (including
+      // negative RTL scrollLeft). Keep those states eligible for existing checks.
+      if (node!==document.body && node!==document.documentElement && (node.scrollLeft!==0 || node.scrollTop!==0)) return false;
+    }
+    const owner=chain[index],bounds=owner.node.getBoundingClientRect();
+    if (!positiveBox(bounds) || bounds.right-bounds.left>1 || bounds.bottom-bounds.top>1) return false;
+    const x=owner.style.position==='fixed' ? 0 : view.scrollX;
+    const y=owner.style.position==='fixed' ? 0 : view.scrollY;
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return false;
+    // This proven clip bounds all in-flow text paint; no raw Range rectangle
+    // can enlarge it. Correct absolute coordinates for ordinary window scroll.
+    return bounds.right+x<=0 || bounds.bottom+y<=0;
+  } catch {
+    // Unavailable geometry is not proof that text is hidden.
+    return false;
+  }
+}
 export function auditContrast(root: AuditRoot, targets = elements(root)): AuditFinding[] {
   return targets.flatMap(element => {
     if (!isVisible(element) || !ownText(element)) return [];
     const style=styleOf(element),size=parseFloat(style.fontSize || '16'),weight=style.fontWeight;
     const threshold=size>=24 || size>=18.66 && (Number(weight)>=700 || weight==='bold') ? 3 : 4.5;
     const ratio=contrastBelow(element,threshold);
-    if (ratio===null || ratio>=threshold) return [];
+    if (ratio===null || ratio>=threshold || hasTinyOffCanvasClip(element)) return [];
     return [finding(element,'WCAG-1.4.3','accessibility','warning','Text is difficult to read',`Measured contrast is ${ratio.toFixed(2)}:1; this text needs at least ${threshold}:1.`, 'Optional page change: add dark text on a light background and enlarge small text.',true,`${ownText(element)} (${ratio.toFixed(2)}:1)`)];
   });
 }
