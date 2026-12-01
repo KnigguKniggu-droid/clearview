@@ -1,3 +1,9 @@
+# Cycle 20 — repeated export feedback published
+
+Runtime `1db18fbe169fcb7e84ff789487cdb9286345e863` is deployed Ready at `dpl_DJ97hQQPXrdEiAETY2JdmJW1HK8t`. Runtime CI 46592723310 succeeded. 458 tests/lint/types/build,79 local and79 production browser tests,52 extension runtime,39 fallback,13 contrastgroups and34 focused extension checks pass.39publicfiles,8routes,3missing404s and2old/current opt-in/Apply/exactRestore flows pass. Next predecessor: W/work/vercel-goal-cycle-20. See docs/GOAL_CYCLE_20.md and docs/CURRENT_RELEASE.md.
+
+Attempt-specific truthful export feedback produces changed DOM text on repeat; explicit atomic regions and16px web notices retain focus. Extension export errors are isolated from page errors. Six web320/768/1440 states andfive extension320 states fit. No actual AT speech/comprehension claim. Same Google conversation reviewed five captures; reset/chronology/pixel overclaims corrected. New extension build `cv-9b3334451a4cae16` requires unpacked update/reload. R15/Liam/1080p60 unchanged. Owner Chrome denial remains binding; publicfilm/finalsubmission/eligibility remain separate. Goalactive. Next candidate: audit saved-report snapshot-age communication before any fix. Final source/archive closure is private work/goal-cycle-20/CLOSED.md when complete.
+
 # Cycle 19 — report export recovery published
 
 Runtime `bc06b889c90692d8f3b340cf524e892c21604c63` is deployed Ready at `dpl_DcCJqa2HpXCV5ASe84Sgmgxxwi7s`. Exact runtime CI 46589014038 passed. Verification: 451 tests/lint/types/build; 71 local browser tests; final eight strengthened report tests; 71 final production browser tests; 37 public files, eight routes, three missing-resource 404s and two old/current Apply/Restore flows. See docs/GOAL_CYCLE_19.md and docs/CURRENT_RELEASE.md. The next staging predecessor is W/work/vercel-goal-cycle-19.

@@ -1,0 +1,279 @@
+{
+  "cycle": 20,
+  "status": "VERIFIED_PUBLISHED_RUNTIME",
+  "runtimeRevision": "1db18fbe169fcb7e84ff789487cdb9286345e863",
+  "deploymentId": "dpl_DJ97hQQPXrdEiAETY2JdmJW1HK8t",
+  "publicUrl": "https://clearview-brown.vercel.app/",
+  "runtimeCi": {
+    "id": 46592723310,
+    "conclusion": "success",
+    "head_sha": "1db18fbe169fcb7e84ff789487cdb9286345e863"
+  },
+  "change": "Attempt-specific outcome-first export feedback, truthful preparation copy, explicit atomic regions, 16px web notices and isolated extension export errors.",
+  "baseline": {
+    "web": "Repeated identical outcomes produced zero relevant DOM mutations and feedback was 14px. Existing empty workspace status container was present.",
+    "extension": "Seven new regressions failed before the fix; stale export messages and page-error overwrite reproduced.",
+    "firstFixedRun": "12 passed and 4 failed because the new test incorrectly expected an empty saved-report status. Corrected it to require the existing read-only notice."
+  },
+  "verification": {
+    "unitAndDeployment": 458,
+    "localBrowser": 79,
+    "productionBrowser": 79,
+    "focusedWeb": 16,
+    "extensionRuntime": 52,
+    "extensionFallback": 39,
+    "extensionContrastGroups": 13,
+    "focusedExtensionChecks": 34,
+    "focusedExtensionAttempts": 7,
+    "focusedExtensionDownloads": 4,
+    "narrowExtensionStates": 5,
+    "publicFiles": 39,
+    "htmlRoutes": 8,
+    "missing404s": 3,
+    "oldCurrentRepairFlows": 2
+  },
+  "webFeedbackMeasurements": [
+    {
+      "width": 320,
+      "failure": false,
+      "text": "JSON report prepared. Check your browser\u2019s downloads. Entered form values are not included. Export attempt 1.",
+      "font": "16px",
+      "color": "rgb(55, 65, 81)",
+      "background": "rgb(246, 245, 241)",
+      "ratio": 9.448264309745571,
+      "bounds": {
+        "left": 16,
+        "right": 304,
+        "height": 120.375
+      },
+      "viewport": 320,
+      "clientWidth": 320,
+      "scrollWidth": 320
+    },
+    {
+      "width": 320,
+      "failure": true,
+      "text": "JSON export failed. Could not prepare this local report. Try exporting the report again. Export attempt 2.",
+      "font": "16px",
+      "color": "rgb(153, 27, 27)",
+      "background": "rgb(254, 242, 242)",
+      "ratio": 7.596644272500255,
+      "bounds": {
+        "left": 33,
+        "right": 231,
+        "height": 127.96875
+      },
+      "viewport": 320,
+      "clientWidth": 320,
+      "scrollWidth": 320
+    },
+    {
+      "width": 768,
+      "failure": false,
+      "text": "JSON report prepared. Check your browser\u2019s downloads. Entered form values are not included. Export attempt 1.",
+      "font": "16px",
+      "color": "rgb(55, 65, 81)",
+      "background": "rgb(246, 245, 241)",
+      "ratio": 9.448264309745571,
+      "bounds": {
+        "left": 24,
+        "right": 744,
+        "height": 69.1875
+      },
+      "viewport": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768
+    },
+    {
+      "width": 768,
+      "failure": true,
+      "text": "JSON export failed. Could not prepare this local report. Try exporting the report again. Export attempt 2.",
+      "font": "16px",
+      "color": "rgb(153, 27, 27)",
+      "background": "rgb(254, 242, 242)",
+      "ratio": 7.596644272500255,
+      "bounds": {
+        "left": 41,
+        "right": 671,
+        "height": 51.1875
+      },
+      "viewport": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768
+    },
+    {
+      "width": 1440,
+      "failure": false,
+      "text": "JSON report prepared. Check your browser\u2019s downloads. Entered form values are not included. Export attempt 1.",
+      "font": "16px",
+      "color": "rgb(55, 65, 81)",
+      "background": "rgb(246, 245, 241)",
+      "ratio": 9.448264309745571,
+      "bounds": {
+        "left": 32,
+        "right": 1408,
+        "height": 43.59375
+      },
+      "viewport": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "width": 1440,
+      "failure": true,
+      "text": "JSON export failed. Could not prepare this local report. Try exporting the report again. Export attempt 2.",
+      "font": "16px",
+      "color": "rgb(153, 27, 27)",
+      "background": "rgb(254, 242, 242)",
+      "ratio": 7.596644272500255,
+      "bounds": {
+        "left": 49,
+        "right": 829.828125,
+        "height": 25.59375
+      },
+      "viewport": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    }
+  ],
+  "extension": {
+    "buildId": "cv-9b3334451a4cae16",
+    "payloadSha256": "9b3334451a4cae165c8771f55c30f345a37105afd5d9f6cf14f989e9704c2bac",
+    "publicZipBytes": 455808,
+    "publicZipSha256": "a15d199f30e0cb2dce5b590ab3c22bf22ae93b744066b33b110dc00587604adc",
+    "entries": 25,
+    "updateRequiresReload": true
+  },
+  "review": {
+    "independent": "Accepted without blocking findings. Root completed requested narrow-extension integration.",
+    "google": "Existing conversation reviewed proposal, three web captures and two extension captures. Corrected scenario-reset, chronological-test and screenshot-inference errors. Advice is untrusted review input.",
+    "nativeApp": "Published tab reloaded; two keyboard JSON exports showed attempts 1 and 2, closed the menu and retained Export focus. No OS disk-write or AT speech claim.",
+    "measurementCorrection": "Initial overflow probes compared to configured viewport width. Corrected probes assert document scrollWidth <= clientWidth. All six web and five extension states passed. These runs had no classic-scrollbar width reduction; no docked or classic-scrollbar claim."
+  },
+  "images": [
+    {
+      "path": "docs/evidence/export-cycle20/web-failure-320.png",
+      "sha256": "7375dfd1a0eecac62fea7091c7e8c94129b8abdc85c29ecadb865307464b6a5e",
+      "bytes": 61886
+    },
+    {
+      "path": "docs/evidence/export-cycle20/web-prepared-1440.png",
+      "sha256": "1bdf831124fcfd4d2b6d21a8e257814775afdcc30a9b679c3bb7ae553a77c3ef",
+      "bytes": 198588
+    },
+    {
+      "path": "docs/evidence/export-cycle20/saved-markdown-320.png",
+      "sha256": "24aeb131229dcf9664d8da49af16123a26478b37b406ac04f8e9221eb64e84aa",
+      "bytes": 66294
+    },
+    {
+      "path": "docs/evidence/export-cycle20/extension-long-failure-320.png",
+      "sha256": "b39ba28e317748e2a0b77c4ffbdad33760512c691a6c52349ca008230a2cf00f",
+      "bytes": 68524
+    },
+    {
+      "path": "docs/evidence/export-cycle20/extension-page-error-with-retry-320.png",
+      "sha256": "8824e352811ca3d9b6dee647b3986561995094556a05001c7880aaf0ffeff548",
+      "bytes": 72096
+    }
+  ],
+  "privateEvidenceBindings": [
+    {
+      "name": "baseline.log",
+      "sha256": "ad20f7ee26ca58f6298f3916c40938c15ad3f8826262989046a29c924eaaab95"
+    },
+    {
+      "name": "fixed-report.log",
+      "sha256": "a216a39be28b024299022ea8e4a5813cf8a08039e1bf88ad7bf8d267a18a2d31"
+    },
+    {
+      "name": "fixed-report-v2.log",
+      "sha256": "d89bfe04e059ec663b370e6e1cacfe267019b2ee701ddee281137da97d5e075b"
+    },
+    {
+      "name": "verify.log",
+      "sha256": "156dcb14afd27ebc6542de1f23a21a4ee6783cd7a0bd0023b33bc72162e60b21"
+    },
+    {
+      "name": "browser-local.log",
+      "sha256": "a65d09bc2f8d9ce74495cdf369e86c7e44cf8508a3e18ae8c4a87ff058627318"
+    },
+    {
+      "name": "browser-production.log",
+      "sha256": "d7070481f439b2edfd9445c01bb270331a2b7802ca507854ff623d6afdd33007"
+    },
+    {
+      "name": "extension-runtime.log",
+      "sha256": "6dda65ac85e40cbe067d9fc9b09675937a08ea2a091aaa5b7e020bc25782adab"
+    },
+    {
+      "name": "extension-fallback.log",
+      "sha256": "5cb3ddb0558cad5821351332b2ca2db7e91fd9cfdafb5dd0c70a77b0b75619c8"
+    },
+    {
+      "name": "extension-contrast.log",
+      "sha256": "bceebaef341d50c7561267a1eb463678ffedcf9cb367bc235ee709a498cb4ef2"
+    },
+    {
+      "name": "web-layout/receipt.json",
+      "sha256": "245bd0c0afb215bb93e9ac44a06ce326beac661bfa424257fa120fee275947f9"
+    },
+    {
+      "name": "IMPLEMENTATION_REVIEW.md",
+      "sha256": "4156f5fd7e5b621028b3eba6862550ad32f8d1441ff9ec5dc2fac9f60d3b7bd0"
+    },
+    {
+      "name": "EXTENSION_WORK.md",
+      "sha256": "b84c04d41a96674f5046f362acc719f9d4e88ebf73e42a48d5404ad83c8a4dea"
+    },
+    {
+      "name": "native-export-first.txt",
+      "sha256": "dd12f997c175032d86277f86ba3b4bc7f3c26306181b04e9a3b168445f40db23"
+    },
+    {
+      "name": "native-export-repeat.txt",
+      "sha256": "786c4377c8d01a621c6e233293f6fdf03c82c4a25d7a39a50d1c8c466e524585"
+    },
+    {
+      "name": "google-visual-review.txt",
+      "sha256": "72fb52ecff5728dacacc103a051e5896407989d7b158ac1036562b220ed5a24c"
+    },
+    {
+      "name": "google-extension-review.txt",
+      "sha256": "0d16ea24040398c7001040d8152bfa4de7137a9bed43d2225b3bd5853d60a00b"
+    },
+    {
+      "name": "extension-feedback/2026-12-01T06-43-18.917Z/receipt.json",
+      "sha256": "b08bfb28a3b5738bd9353fed246fc2c773c698a7ea009c79c09163eb3f1cc199"
+    },
+    {
+      "name": "web-layout-clientwidth/receipt.json",
+      "sha256": "66ea39525eea15f627f194ae889fb0b85a2559b1926a9785d6d61d971b883e30"
+    },
+    {
+      "name": "web-layout-clientwidth.log",
+      "sha256": "051b1e5a04c0c1259cfa555942f70c7a3aea18511deb6110ef33259d8971534a"
+    },
+    {
+      "name": "extension-feedback/2026-12-01T06-48-48.205Z/receipt.json",
+      "sha256": "4173450ab00c0a071e921c181bcc223e8b783986bd57e37c4e7dbfb5b1e1c296"
+    }
+  ],
+  "preserved": [
+    "Warm Civic Daylight",
+    "Financial changes require explicit opt-in",
+    "Source binding and stale guards",
+    "Conflict-aware reversible repairs",
+    "R15 Liam narration and 1080p60"
+  ],
+  "limits": [
+    "Controlled synchronous Blob URL failures do not simulate OS save cancellation or post-initiation disk errors.",
+    "DOM mutations and atomic attributes do not prove screen-reader speech or user comprehension.",
+    "Owner-installed Chrome, docked panel zoom, unassisted installation and full WCAG conformance remain UNKNOWN.",
+    "The long extension failure is deliberately injected test copy.",
+    "No new audio, listening, continuous-playback or video-edit result this cycle.",
+    "Public film hosting and final Devpost submission remain pending separate authorization and eligibility."
+  ],
+  "nextCandidate": "Audit how exported saved reports communicate snapshot age and source changes. Google raised this as a research question, not a demonstrated defect.",
+  "goal": "active"
+}

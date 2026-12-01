@@ -1,3 +1,11 @@
+## Verified cycle 20 lessons
+
+- Clearing and restoring an identical React message in one event may produce no DOM text mutation. Reproduce repeats with a scoped MutationObserver. A visible attempt number produced new text in this implementation; it does not prove an assistive-technology announcement.
+- Keep export failures separate from page/source errors. Successful local export must not erase a stale-page warning or change the repair guard.
+- An anchor download request does not prove OS save completion. Describe preparation and direct users to browser downloads.
+- Preserve the saved-report read-only fallback in failure tests. A test should reject stale export success without requiring unrelated context to disappear.
+- State which screenshots belong to separate cases. Do not infer action state, chronology or source preservation from a crop.
+
 ## Verified cycle 17 lessons
 
 - Compare content width with documentElement.clientWidth. A 320px body minimum can overflow a 320px Windows viewport when a classic scrollbar leaves 305px. Overlay-scrollbar tests alone missed this defect.
