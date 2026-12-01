@@ -20,6 +20,8 @@ The final isolated extension run passed 44 checks across 320, 360 and wide 1440p
 
 The initial web suite passed 98 tests and failed two assertions that still expected relocated guidance at its old selector. The assertions now verify the same scope and payment guidance at their actual locations. The final 100-test suite passed. The full verification passed 604 unit/deployment tests, lint, types and builds. The changing-page extension suite passed 35 checks. [Bound local evidence](evidence/cycle31.json) records exact artifacts. The new `test:receipt-readability` command also runs in CI.
 
+The first runtime CI run failed the existing association harness because two cases still expected the old final sentence in the shortened ambiguity notice. A local rerun reproduced those two assertion failures while the financial association, Locate and Restore checks passed. The test now expects the new notice; checkout guidance and local per-price reasons remain covered by the receipt and interface suites. This correction changes the test only. Publication evidence distinguishes the deployed runtime from the subsequent verification source revision.
+
 Root's native app-browser check verified the consolidated source button, 16px text, 44px height, exact highlighted source and unchanged checkbox. Restore returned the medical sample to $29.99/month. An immediate measurement captured the short source highlight; later measurements after its timeout did not falsely establish a missing highlight.
 
 ## Research and independent review

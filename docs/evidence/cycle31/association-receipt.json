@@ -1,0 +1,788 @@
+{
+  "status": "PASS",
+  "startedAt": "2026-12-01T12:41:57.352Z",
+  "method": "Actual unpacked extension and side-panel UI in fresh Playwright Chromium; normal Extensions.triggerAction activeTab grant; owned local fictional forms. No permission expansion, personal profiles or account access.",
+  "checks": [
+    {
+      "name": "No extension permission expansion",
+      "passed": true
+    },
+    {
+      "name": "No source access before normal toolbar grant",
+      "passed": true
+    },
+    {
+      "name": "implicit: ambiguous prices remain separately cited, not included or selected",
+      "passed": true,
+      "evidence": {
+        "monthly": 0,
+        "selected": [],
+        "removed": [],
+        "prices": [
+          {
+            "id": "price-cv-3-0",
+            "source": "cv-3",
+            "amount": "$10.00/mo",
+            "included": false,
+            "selected": false,
+            "reason": "This price cannot be linked to one choice. Check the page before choosing."
+          },
+          {
+            "id": "price-cv-4-0",
+            "source": "cv-4",
+            "amount": "$20.00/mo",
+            "included": false,
+            "selected": false,
+            "reason": "This price cannot be linked to one choice. Check the page before choosing."
+          }
+        ]
+      }
+    },
+    {
+      "name": "implicit: visible ambiguity notice explains excluded prices without implying free",
+      "passed": true,
+      "evidence": {
+        "noticePresent": true,
+        "text": "2 prices could not be linked to a choice. They are not included in the totals.",
+        "empty": "No current fixed USD charges identified. This does not mean the page is free. Other amounts appear below with the reason they were left out of the totals.",
+        "viewport": 360,
+        "documentWidth": 360,
+        "fontSize": 16,
+        "strongFontSize": 16,
+        "foreground": "rgb(86, 48, 11)",
+        "strongForeground": "rgb(86, 48, 11)",
+        "background": "rgb(255, 251, 235)",
+        "contrast": 11.106511842613678,
+        "strongContrast": 11.106511842613678,
+        "left": 33,
+        "right": 327,
+        "top": 400.015625,
+        "bottom": 500.796875,
+        "viewportHeight": 900,
+        "clientWidth": 290,
+        "scrollWidth": 290
+      }
+    },
+    {
+      "name": "implicit: ambiguity notice at 360px has 16px text, 7:1 contrast and no overflow",
+      "passed": true,
+      "evidence": {
+        "noticePresent": true,
+        "text": "2 prices could not be linked to a choice. They are not included in the totals.",
+        "empty": "No current fixed USD charges identified. This does not mean the page is free. Other amounts appear below with the reason they were left out of the totals.",
+        "viewport": 360,
+        "documentWidth": 360,
+        "fontSize": 16,
+        "strongFontSize": 16,
+        "foreground": "rgb(86, 48, 11)",
+        "strongForeground": "rgb(86, 48, 11)",
+        "background": "rgb(255, 251, 235)",
+        "contrast": 11.106511842613678,
+        "strongContrast": 11.106511842613678,
+        "left": 33,
+        "right": 327,
+        "top": 400.015625,
+        "bottom": 500.796875,
+        "viewportHeight": 900,
+        "clientWidth": 290,
+        "scrollWidth": 290
+      },
+      "scope": "Actual side-panel DOM with a CDP 360px viewport override; calculated opaque CSS color contrast, not a full accessibility audit."
+    },
+    {
+      "name": "Implicit label: opt-in changes only A, preserves B, and emits only A events",
+      "passed": true,
+      "state": {
+        "a": false,
+        "b": true,
+        "events": [
+          {
+            "id": "a",
+            "type": "input",
+            "checked": false
+          },
+          {
+            "id": "a",
+            "type": "change",
+            "checked": false
+          }
+        ],
+        "submissions": 0,
+        "priceA": "$10.00/mo",
+        "priceB": "$20.00/mo",
+        "samePriceNodes": true
+      }
+    },
+    {
+      "name": "Implicit label: one changed option never claims combined $30 removed",
+      "passed": true,
+      "evidence": {
+        "monthly": 0,
+        "selected": [],
+        "removed": [],
+        "prices": [
+          {
+            "id": "price-cv-3-0",
+            "source": "cv-3",
+            "amount": "$10.00/mo",
+            "included": false,
+            "selected": false,
+            "reason": "This price cannot be linked to one choice. Check the page before choosing."
+          },
+          {
+            "id": "price-cv-4-0",
+            "source": "cv-4",
+            "amount": "$20.00/mo",
+            "included": false,
+            "selected": false,
+            "reason": "This price cannot be linked to one choice. Check the page before choosing."
+          }
+        ]
+      },
+      "ui": {
+        "extras": [],
+        "removed": []
+      }
+    },
+    {
+      "name": "Implicit label: Restore returns only A and preserves price nodes",
+      "passed": true,
+      "state": {
+        "a": true,
+        "b": true,
+        "events": [
+          {
+            "id": "a",
+            "type": "input",
+            "checked": false
+          },
+          {
+            "id": "a",
+            "type": "change",
+            "checked": false
+          },
+          {
+            "id": "a",
+            "type": "input",
+            "checked": true
+          },
+          {
+            "id": "a",
+            "type": "change",
+            "checked": true
+          }
+        ],
+        "submissions": 0,
+        "priceA": "$10.00/mo",
+        "priceB": "$20.00/mo",
+        "samePriceNodes": true
+      }
+    },
+    {
+      "name": "mixed: ambiguous prices remain separately cited, not included or selected",
+      "passed": true,
+      "evidence": {
+        "monthly": 0,
+        "selected": [],
+        "removed": [],
+        "prices": [
+          {
+            "id": "price-cv-3-0",
+            "source": "cv-3",
+            "amount": "$10.00/mo",
+            "included": false,
+            "selected": false,
+            "reason": "This price cannot be linked to one choice. Check the page before choosing."
+          },
+          {
+            "id": "price-cv-4-0",
+            "source": "cv-4",
+            "amount": "$20.00/mo",
+            "included": false,
+            "selected": false,
+            "reason": "This price cannot be linked to one choice. Check the page before choosing."
+          }
+        ]
+      }
+    },
+    {
+      "name": "mixed: visible ambiguity notice explains excluded prices without implying free",
+      "passed": true,
+      "evidence": {
+        "noticePresent": true,
+        "text": "2 prices could not be linked to a choice. They are not included in the totals.",
+        "empty": "No current fixed USD charges identified. This does not mean the page is free. Other amounts appear below with the reason they were left out of the totals.",
+        "viewport": 360,
+        "documentWidth": 360,
+        "fontSize": 16,
+        "strongFontSize": 16,
+        "foreground": "rgb(86, 48, 11)",
+        "strongForeground": "rgb(86, 48, 11)",
+        "background": "rgb(255, 251, 235)",
+        "contrast": 11.106511842613678,
+        "strongContrast": 11.106511842613678,
+        "left": 33,
+        "right": 327,
+        "top": 400.015625,
+        "bottom": 500.796875,
+        "viewportHeight": 900,
+        "clientWidth": 290,
+        "scrollWidth": 290
+      }
+    },
+    {
+      "name": "mixed: ambiguity notice at 360px has 16px text, 7:1 contrast and no overflow",
+      "passed": true,
+      "evidence": {
+        "noticePresent": true,
+        "text": "2 prices could not be linked to a choice. They are not included in the totals.",
+        "empty": "No current fixed USD charges identified. This does not mean the page is free. Other amounts appear below with the reason they were left out of the totals.",
+        "viewport": 360,
+        "documentWidth": 360,
+        "fontSize": 16,
+        "strongFontSize": 16,
+        "foreground": "rgb(86, 48, 11)",
+        "strongForeground": "rgb(86, 48, 11)",
+        "background": "rgb(255, 251, 235)",
+        "contrast": 11.106511842613678,
+        "strongContrast": 11.106511842613678,
+        "left": 33,
+        "right": 327,
+        "top": 400.015625,
+        "bottom": 500.796875,
+        "viewportHeight": 900,
+        "clientWidth": 290,
+        "scrollWidth": 290
+      },
+      "scope": "Actual side-panel DOM with a CDP 360px viewport override; calculated opaque CSS color contrast, not a full accessibility audit."
+    },
+    {
+      "name": "Mixed-state scan preserves original checkbox states and dispatches no events",
+      "passed": true,
+      "state": {
+        "a": true,
+        "b": false,
+        "events": [],
+        "submissions": 0,
+        "priceA": "$10.00/mo",
+        "priceB": "$20.00/mo",
+        "samePriceNodes": true
+      }
+    },
+    {
+      "name": "distinct: unique selected labels count both correct prices",
+      "passed": true,
+      "evidence": {
+        "monthly": 30,
+        "selected": [
+          "price-cv-3-0",
+          "price-cv-4-0"
+        ],
+        "removed": [],
+        "prices": [
+          {
+            "id": "price-cv-3-0",
+            "source": "cv-3",
+            "amount": "$10.00/mo",
+            "included": true,
+            "selected": true
+          },
+          {
+            "id": "price-cv-4-0",
+            "source": "cv-4",
+            "amount": "$20.00/mo",
+            "included": true,
+            "selected": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "distinct: selecting only A removes only its $10, leaving B's $20 selected",
+      "passed": true,
+      "evidence": {
+        "monthly": 20,
+        "selected": [
+          "price-cv-4-0"
+        ],
+        "removed": [
+          "price-cv-3-0"
+        ],
+        "prices": [
+          {
+            "id": "price-cv-3-0",
+            "source": "cv-3",
+            "amount": "$10.00/mo",
+            "included": false,
+            "selected": false,
+            "reason": "Option is not selected or is only suggested."
+          },
+          {
+            "id": "price-cv-4-0",
+            "source": "cv-4",
+            "amount": "$20.00/mo",
+            "included": true,
+            "selected": true
+          }
+        ]
+      },
+      "state": {
+        "a": false,
+        "b": true,
+        "events": [
+          {
+            "id": "a",
+            "type": "input",
+            "checked": false
+          },
+          {
+            "id": "a",
+            "type": "change",
+            "checked": false
+          }
+        ],
+        "submissions": 0,
+        "priceA": "$10.00/mo",
+        "priceB": "$20.00/mo",
+        "samePriceNodes": true
+      }
+    },
+    {
+      "name": "distinct: source control is at least 44px tall",
+      "passed": true,
+      "index": 1,
+      "height": 58.78125
+    },
+    {
+      "name": "distinct: Locate highlights the original price A source",
+      "passed": true,
+      "id": "cv-3",
+      "outlined": true,
+      "original": true,
+      "expected": "cv-3"
+    },
+    {
+      "name": "distinct: unchanged Locate preserves report identity and both choices",
+      "passed": true
+    },
+    {
+      "name": "distinct: Restore recovers A only and keeps exact original price evidence",
+      "passed": true,
+      "evidence": {
+        "monthly": 30,
+        "selected": [
+          "price-cv-3-0",
+          "price-cv-4-0"
+        ],
+        "removed": [],
+        "prices": [
+          {
+            "id": "price-cv-3-0",
+            "source": "cv-3",
+            "amount": "$10.00/mo",
+            "included": true,
+            "selected": true
+          },
+          {
+            "id": "price-cv-4-0",
+            "source": "cv-4",
+            "amount": "$20.00/mo",
+            "included": true,
+            "selected": true
+          }
+        ]
+      },
+      "state": {
+        "a": true,
+        "b": true,
+        "events": [
+          {
+            "id": "a",
+            "type": "input",
+            "checked": false
+          },
+          {
+            "id": "a",
+            "type": "change",
+            "checked": false
+          },
+          {
+            "id": "a",
+            "type": "input",
+            "checked": true
+          },
+          {
+            "id": "a",
+            "type": "change",
+            "checked": true
+          }
+        ],
+        "submissions": 0,
+        "priceA": "$10.00/mo",
+        "priceB": "$20.00/mo",
+        "samePriceNodes": true
+      }
+    },
+    {
+      "name": "external: unique selected labels count both correct prices",
+      "passed": true,
+      "evidence": {
+        "monthly": 30,
+        "selected": [
+          "price-cv-3-0",
+          "price-cv-4-0"
+        ],
+        "removed": [],
+        "prices": [
+          {
+            "id": "price-cv-3-0",
+            "source": "cv-3",
+            "amount": "$10.00/mo",
+            "included": true,
+            "selected": true
+          },
+          {
+            "id": "price-cv-4-0",
+            "source": "cv-4",
+            "amount": "$20.00/mo",
+            "included": true,
+            "selected": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "external: selecting only A removes only its $10, leaving B's $20 selected",
+      "passed": true,
+      "evidence": {
+        "monthly": 20,
+        "selected": [
+          "price-cv-4-0"
+        ],
+        "removed": [
+          "price-cv-3-0"
+        ],
+        "prices": [
+          {
+            "id": "price-cv-3-0",
+            "source": "cv-3",
+            "amount": "$10.00/mo",
+            "included": false,
+            "selected": false,
+            "reason": "Option is not selected or is only suggested."
+          },
+          {
+            "id": "price-cv-4-0",
+            "source": "cv-4",
+            "amount": "$20.00/mo",
+            "included": true,
+            "selected": true
+          }
+        ]
+      },
+      "state": {
+        "a": false,
+        "b": true,
+        "events": [
+          {
+            "id": "a",
+            "type": "input",
+            "checked": false
+          },
+          {
+            "id": "a",
+            "type": "change",
+            "checked": false
+          }
+        ],
+        "submissions": 0,
+        "priceA": "$10.00/mo",
+        "priceB": "$20.00/mo",
+        "samePriceNodes": true
+      }
+    },
+    {
+      "name": "external: source control is at least 44px tall",
+      "passed": true,
+      "index": 1,
+      "height": 58.78125
+    },
+    {
+      "name": "external: Locate highlights the original price A source",
+      "passed": true,
+      "id": "cv-3",
+      "outlined": true,
+      "original": true,
+      "expected": "cv-3"
+    },
+    {
+      "name": "external: unchanged Locate preserves report identity and both choices",
+      "passed": true
+    },
+    {
+      "name": "external: Restore recovers A only and keeps exact original price evidence",
+      "passed": true,
+      "evidence": {
+        "monthly": 30,
+        "selected": [
+          "price-cv-3-0",
+          "price-cv-4-0"
+        ],
+        "removed": [],
+        "prices": [
+          {
+            "id": "price-cv-3-0",
+            "source": "cv-3",
+            "amount": "$10.00/mo",
+            "included": true,
+            "selected": true
+          },
+          {
+            "id": "price-cv-4-0",
+            "source": "cv-4",
+            "amount": "$20.00/mo",
+            "included": true,
+            "selected": true
+          }
+        ]
+      },
+      "state": {
+        "a": true,
+        "b": true,
+        "events": [
+          {
+            "id": "a",
+            "type": "input",
+            "checked": false
+          },
+          {
+            "id": "a",
+            "type": "change",
+            "checked": false
+          },
+          {
+            "id": "a",
+            "type": "input",
+            "checked": true
+          },
+          {
+            "id": "a",
+            "type": "change",
+            "checked": true
+          }
+        ],
+        "submissions": 0,
+        "priceA": "$10.00/mo",
+        "priceB": "$20.00/mo",
+        "samePriceNodes": true
+      }
+    },
+    {
+      "name": "Narrower label: only internal $10 belongs to the option; outer $50 stays separate",
+      "passed": true,
+      "evidence": {
+        "monthly": 10,
+        "selected": [
+          "price-cv-3-0"
+        ],
+        "removed": [],
+        "prices": [
+          {
+            "id": "price-cv-2-0",
+            "source": "cv-2",
+            "amount": "$50.00/mo",
+            "included": false,
+            "selected": false,
+            "reason": "This price cannot be linked to one choice. Check the page before choosing."
+          },
+          {
+            "id": "price-cv-3-0",
+            "source": "cv-3",
+            "amount": "$10.00/mo",
+            "included": true,
+            "selected": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Narrower label: applying option removes only $10, never the outer $50",
+      "passed": true,
+      "evidence": {
+        "monthly": 0,
+        "selected": [],
+        "removed": [
+          "price-cv-3-0"
+        ],
+        "prices": [
+          {
+            "id": "price-cv-2-0",
+            "source": "cv-2",
+            "amount": "$50.00/mo",
+            "included": false,
+            "selected": false,
+            "reason": "This price cannot be linked to one choice. Check the page before choosing."
+          },
+          {
+            "id": "price-cv-3-0",
+            "source": "cv-3",
+            "amount": "$10.00/mo",
+            "included": false,
+            "selected": false,
+            "reason": "Option is not selected or is only suggested."
+          }
+        ]
+      },
+      "state": {
+        "a": false,
+        "b": null,
+        "events": [
+          {
+            "id": "a",
+            "type": "input",
+            "checked": false
+          },
+          {
+            "id": "a",
+            "type": "change",
+            "checked": false
+          }
+        ],
+        "submissions": 0,
+        "priceA": "$10.00/mo",
+        "priceB": "$50.00/mo",
+        "samePriceNodes": true
+      },
+      "ui": {
+        "extras": [
+          "$10.00/month in selected extras unchecked on this page. Check the site’s final checkout summary for the amount due now and recurring charges. This does not cancel a subscription."
+        ],
+        "removed": [
+          "$10.00/mo"
+        ]
+      }
+    },
+    {
+      "name": "narrower: source control is at least 44px tall",
+      "passed": true,
+      "index": 0,
+      "height": 58.78125
+    },
+    {
+      "name": "narrower: Locate highlights the original price A source",
+      "passed": true,
+      "id": "cv-3",
+      "outlined": true,
+      "original": true,
+      "expected": "cv-3"
+    },
+    {
+      "name": "Narrower label: unchanged Locate preserves report identity and original choices",
+      "passed": true
+    },
+    {
+      "name": "Narrower label: Restore recovers only $10 and preserves the separate $50 source",
+      "passed": true,
+      "evidence": {
+        "monthly": 10,
+        "selected": [
+          "price-cv-3-0"
+        ],
+        "removed": [],
+        "prices": [
+          {
+            "id": "price-cv-2-0",
+            "source": "cv-2",
+            "amount": "$50.00/mo",
+            "included": false,
+            "selected": false,
+            "reason": "This price cannot be linked to one choice. Check the page before choosing."
+          },
+          {
+            "id": "price-cv-3-0",
+            "source": "cv-3",
+            "amount": "$10.00/mo",
+            "included": true,
+            "selected": true
+          }
+        ]
+      },
+      "state": {
+        "a": true,
+        "b": null,
+        "events": [
+          {
+            "id": "a",
+            "type": "input",
+            "checked": false
+          },
+          {
+            "id": "a",
+            "type": "change",
+            "checked": false
+          },
+          {
+            "id": "a",
+            "type": "input",
+            "checked": true
+          },
+          {
+            "id": "a",
+            "type": "change",
+            "checked": true
+          }
+        ],
+        "submissions": 0,
+        "priceA": "$10.00/mo",
+        "priceB": "$50.00/mo",
+        "samePriceNodes": true
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "implicit",
+      "completed": true
+    },
+    {
+      "name": "mixed",
+      "completed": true
+    },
+    {
+      "name": "distinct",
+      "completed": true
+    },
+    {
+      "name": "external",
+      "completed": true
+    },
+    {
+      "name": "narrower",
+      "completed": true
+    }
+  ],
+  "screenshots": [
+    "work/goal-cycle-30/extension-association-2026-12-01T12-41-57.351Z/implicit-scan.png",
+    "work/goal-cycle-30/extension-association-2026-12-01T12-41-57.351Z/implicit-notice-360.png",
+    "work/goal-cycle-30/extension-association-2026-12-01T12-41-57.351Z/implicit-after-only-a.png",
+    "work/goal-cycle-30/extension-association-2026-12-01T12-41-57.351Z/mixed-scan.png",
+    "work/goal-cycle-30/extension-association-2026-12-01T12-41-57.351Z/mixed-notice-360.png",
+    "work/goal-cycle-30/extension-association-2026-12-01T12-41-57.351Z/distinct-removed-a.png",
+    "work/goal-cycle-30/extension-association-2026-12-01T12-41-57.351Z/external-removed-a.png",
+    "work/goal-cycle-30/extension-association-2026-12-01T12-41-57.351Z/narrower-removed-a.png"
+  ],
+  "limitations": [
+    "Controlled local fixture, not broad website or owner-installed Chrome validation.",
+    "No human assistive-technology or comprehension claim.",
+    "Profiles and evidence are preserved, not deleted."
+  ],
+  "artifacts": {
+    "build": "1.0.0 (cv-6fe7adde80fe3bce)",
+    "manifestSha256": "36c7a16cf7a8b6aa640de72879751f359036fb5203acfe3b60f6c0b47fc9bbc0",
+    "fixtureSha256": "f18f34109780d06a1a07f4276e31eb7bd9bb3ce7b306438fc313289102f7384b",
+    "contentScriptSha256": "7322a8f4529ecbff3a952cf07b019344f7d8e6bf5240332839d155fed974136d"
+  },
+  "browser": "Chrome/159.0.8154.6",
+  "extensionId": "ffjjfnbpckekaldfpkkgklihocmlaifp",
+  "finishedAt": "2026-12-01T12:42:00.892Z"
+}
