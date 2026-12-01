@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "captures": [
+    {
+      "file": "extension-guidance-320.png",
+      "width": 320,
+      "height": 1000,
+      "sha256": "fa37493c868de7259430bf288bc3f420789f4f978e3a2ad8d7ab24b4c9e7afe3",
+      "candidateBuild": "cv-8fe80dd4e808f264",
+      "source": "Actual screenshot of owned isolated local fixture; copied without pixel modification",
+      "caption": "Actual docked extension at a 320px layout viewport, scrolled to report tools after an actual stale rejection. The 16px rescan guidance is visible above the saved historical report action."
+    },
+    {
+      "file": "web-technical-disclosure-320.png",
+      "width": 320,
+      "height": 1000,
+      "sha256": "a78a37780c0253fa5c27eeb9a097f7ed8a129ba3267f5370e094a0443d0d39dc",
+      "candidateBuild": "cv-8fe80dd4e808f264",
+      "source": "Actual screenshot of owned isolated local fixture; copied without pixel modification",
+      "caption": "Actual local web assistant at 320px with Technical rule details expanded. The score explanation and duplicate-finding explanation are 16px. The fictional medical portal below is excluded from the audit."
+    }
+  ],
+  "review": {
+    "independentInspection": "Root and the audit worker inspected both changed captures.",
+    "sameGoogleConversation": "Returned NONE for a concrete new visible defect in the partial extension capture. Pixel review was not used to infer exact font sizes, contrast, document overflow, or whole-AAA compliance."
+  }
+}

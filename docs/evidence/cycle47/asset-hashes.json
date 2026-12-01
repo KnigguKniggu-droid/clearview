@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "baselineBuild": "cv-b7ccd4161985d657",
+  "candidateBuild": "cv-8fe80dd4e808f264",
+  "baselineSourceCommit": "9ef2683b71055c4fb5a2d5eee302be9db774db5b",
+  "source": [
+    {
+      "path": "apps/extension/src/sidepanel/index.css",
+      "sha256Encoding": "UTF-8 bytes with LF line endings",
+      "beforeSha256": "9b5c8f44f46d9da2c64fc59be6f0cc1282f41eb74b029402782c0b89f3793dfe",
+      "afterSha256": "18594b01422ed71a3d4dcd27b818f91b907da0af067826639b0a7613f98a37c4"
+    },
+    {
+      "path": "apps/web-sandbox/src/index.css",
+      "sha256Encoding": "UTF-8 bytes with LF line endings",
+      "beforeSha256": "550b2a59066fd02d2d4b27e1b5cb0c930167e577467166a54b5642476a7fcd03",
+      "afterSha256": "abec9a0da92e67e23869e88d31f2bb66bb317f6a29ab9e493c97124fa939c7a0"
+    },
+    {
+      "path": "tests/browser/sandbox.spec.ts",
+      "sha256Encoding": "UTF-8 bytes with LF line endings",
+      "beforeSha256": "6fe0e868bc42b602165ee8cd3c6e8ee7288f36fadbe581e09d72a8fced393ead",
+      "afterSha256": "93b72aa8ff40048b9c37d4242caefe3685abdd3c23004fd1cb7f17df5fffd740"
+    }
+  ],
+  "extensionAssetsBefore": {
+    "assets/index-DBXwOXNx.js": "9432b88b7860f75dff23b7cfd8c4585492cda81d1acdcf2cddc8f790f4a4f639",
+    "assets/index-y-sxFWHW.css": "670deb750416553f2d0b86d0a4bfcd0d1faa68469d9e03faec1321a9f3d136dc",
+    "background.js": "0c32451e6a4551925578c22c774a615d17299486ae7da9a144bafd25491f530e",
+    "contentScript.js": "35d3d873afc60bac54b5536f6f359a2cf8939da561e1816e80f3ef9a70b9fb1f",
+    "fonts/ibm-plex.css": "ee78818f962ac88f7d4dd59ad4f72e874ba97c90f1c26602015229b4a2ff12d8"
+  },
+  "extensionAssetsAfter": {
+    "assets/index-CaskrANC.css": "96fe081846da3e89374d4b5c742aa21d0ac7560bf21a9b00a0b10fef0bb97e99",
+    "assets/index-D26Q54CG.js": "9432b88b7860f75dff23b7cfd8c4585492cda81d1acdcf2cddc8f790f4a4f639",
+    "background.js": "0c32451e6a4551925578c22c774a615d17299486ae7da9a144bafd25491f530e",
+    "contentScript.js": "35d3d873afc60bac54b5536f6f359a2cf8939da561e1816e80f3ef9a70b9fb1f",
+    "fonts/ibm-plex.css": "ee78818f962ac88f7d4dd59ad4f72e874ba97c90f1c26602015229b4a2ff12d8"
+  },
+  "webAssetsBefore": {
+    "index-BNVZPu0S.css": "f02a1305694644928acdf2c2dfa2f53cc27a5b35656455009f380b1394710b6d",
+    "index-DW_MwuJ-.js": "68099d31fed7d11cc645e831dc9ab6f44933935bce60c893ea793950487c1f0d"
+  },
+  "webAssetsAfter": {
+    "index-De8U8RPk.js": "68099d31fed7d11cc645e831dc9ab6f44933935bce60c893ea793950487c1f0d",
+    "index-DFXIIIH_.css": "dce746790c35bccbef1a0bbb36aa77f3f11b081e89d23af535475df2cf15a733"
+  },
+  "allExtensionJavaScriptBytesMatch": true,
+  "webJavaScriptBytesMatch": true,
+  "note": "Vite-generated asset filenames changed. JavaScript byte hashes match despite those names. The two stylesheet contents changed. Build identifiers, HTML asset references and archives are generated packaging changes."
+}

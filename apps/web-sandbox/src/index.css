@@ -221,7 +221,7 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .rule-details p { font-size: 14px; margin: 8px 0; overflow-wrap: anywhere; }
 .technical-summary { margin: 0; padding: 8px 20px; color: var(--cv-muted); }
 .technical-summary summary { font-size: 14px; min-height: 44px; padding: 11px 0; cursor: pointer; }
-.technical-summary p { font-size: 14px; margin: 8px 0; }
+.technical-summary p { font-size: 16px; margin: 8px 0; }
 .feed-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 24px 12px; color: var(--cv-muted); font-size: 16px; }
 .feed-empty svg { color: var(--cv-action); }
 .feed-empty strong { color: var(--cv-ink); }

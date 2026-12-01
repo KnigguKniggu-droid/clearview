@@ -354,3 +354,11 @@ For live report exports, compare the complete evidence separately from the inten
 - CSS decoration propagation differs from ordinary inheritance. Atomic inline and out-of-flow boundaries require negative controls. Semantic deletion and visible CSS decoration are separate evidence.
 - Matching text with indexOf can bind an identical sibling amount to the wrong label. Resolve the actual DOM text occurrence before assigning local price context.
 - The same Google reviewer mislabeled an actual 400% comparison as 100%. Measured evidence remains authoritative even when the review approves the result.
+
+
+## Cycle 47: classify text by its purpose
+
+- A metadata CSS class does not make every descendant metadata. The measured report instruction and technical explanation were 14px because broad exceptions hid their body-text role. Apply the 16px body threshold to instructions and explanations; keep genuine rule IDs, build IDs and counts separately classified.
+- Preserve the original automatic result when semantic review exposes an exception that is too broad. Record the corrected classification separately, then verify the actual rendered candidate at narrow widths.
+- Compare generated JavaScript by byte hash when a CSS rebuild changes asset filenames. In this bounded correction, all extension and web JavaScript bytes matched; that evidence supports the CSS-only behavior scope.
+- A model's approval of a screenshot is visual feedback. Use measured computed styles and geometry for exact size, contrast and overflow claims, and retain unknown paint and human-AT limits.

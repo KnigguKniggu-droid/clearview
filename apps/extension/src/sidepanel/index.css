@@ -64,7 +64,7 @@ h3 { font-size: 18px; line-height: 1.4; font-weight: 700; }
 .help-content ol { padding-left: 24px; margin: 16px 0; }
 .help-content li + li { margin-top: 14px; }
 .help-content strong { color: var(--ink); }
-.footnote { font-size: 14px; color: var(--secondary); }
+.footnote { font-size: 16px; color: var(--secondary); }
 .summary-card { margin-top: 20px; }
 .summary-heading { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
 .summary-heading>svg { flex: 0 0 auto; color: var(--primary); }

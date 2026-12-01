@@ -1,0 +1,453 @@
+{
+  "schemaVersion": 1,
+  "baselineBuild": "1.0.0 (cv-b7ccd4161985d657)",
+  "candidateBuild": "1.0.0 (cv-8fe80dd4e808f264)",
+  "browser": "Chrome/159.0.8154.6",
+  "baseline": [
+    {
+      "state": "extension-idle-help",
+      "viewport": {
+        "width": 360,
+        "height": 957,
+        "documentWidth": 360
+      },
+      "textRuns": 28,
+      "minimumContrast": 7.9770267332268725,
+      "minimumInteractiveHeight": 48,
+      "unknownColorChains": 0,
+      "contrastFailures": 0,
+      "buttonFontFailures": 0,
+      "guidance": []
+    },
+    {
+      "state": "extension-report-expanded",
+      "viewport": {
+        "width": 360,
+        "height": 957,
+        "documentWidth": 360
+      },
+      "textRuns": 129,
+      "minimumContrast": 8.310050481211189,
+      "minimumInteractiveHeight": 44,
+      "unknownColorChains": 0,
+      "contrastFailures": 0,
+      "buttonFontFailures": 0,
+      "guidance": [
+        {
+          "selector": "p.footnote",
+          "parent": "div.report-tools",
+          "text": "Relevant page changes are checked again before applying.",
+          "fontPixels": 14,
+          "contrast": 9.448264309745571
+        }
+      ]
+    },
+    {
+      "state": "extension-stale-expanded",
+      "viewport": {
+        "width": 360,
+        "height": 957,
+        "documentWidth": 360
+      },
+      "textRuns": 133,
+      "minimumContrast": 7.596644272500255,
+      "minimumInteractiveHeight": 44,
+      "unknownColorChains": 0,
+      "contrastFailures": 0,
+      "buttonFontFailures": 0,
+      "guidance": [
+        {
+          "selector": "p.footnote",
+          "parent": "div.report-tools",
+          "text": "Please rescan this changed page.",
+          "fontPixels": 14,
+          "contrast": 9.448264309745571
+        }
+      ]
+    },
+    {
+      "state": "web-assistant-expanded",
+      "viewport": {
+        "width": 1440,
+        "height": 1100,
+        "documentWidth": 1440
+      },
+      "textRuns": 149,
+      "minimumContrast": 7.596644272500255,
+      "minimumInteractiveHeight": 44,
+      "unknownColorChains": 0,
+      "contrastFailures": 0,
+      "buttonFontFailures": 0,
+      "guidance": [
+        {
+          "selector": "p",
+          "parent": "details.technical-summary",
+          "text": "Trust score:",
+          "fontPixels": 14,
+          "contrast": 10.307355969735845
+        },
+        {
+          "selector": "p",
+          "parent": "details.technical-summary",
+          "text": "64",
+          "fontPixels": 14,
+          "contrast": 10.307355969735845
+        },
+        {
+          "selector": "p",
+          "parent": "details.technical-summary",
+          "text": "/100. Accessibility score:",
+          "fontPixels": 14,
+          "contrast": 10.307355969735845
+        },
+        {
+          "selector": "p",
+          "parent": "details.technical-summary",
+          "text": "16",
+          "fontPixels": 14,
+          "contrast": 10.307355969735845
+        },
+        {
+          "selector": "p",
+          "parent": "details.technical-summary",
+          "text": "/100. These scores describe selected automated checks. They are not certification.",
+          "fontPixels": 14,
+          "contrast": 10.307355969735845
+        },
+        {
+          "selector": "p",
+          "parent": "details.technical-summary",
+          "text": "Several findings can refer to the same page element.",
+          "fontPixels": 14,
+          "contrast": 10.307355969735845
+        }
+      ]
+    },
+    {
+      "state": "web-install-expanded",
+      "viewport": {
+        "width": 1440,
+        "height": 1100,
+        "documentWidth": 1440
+      },
+      "textRuns": 134,
+      "minimumContrast": 7.825450119020578,
+      "minimumInteractiveHeight": 44,
+      "unknownColorChains": 0,
+      "contrastFailures": 0,
+      "buttonFontFailures": 0,
+      "guidance": []
+    }
+  ],
+  "candidate": [
+    {
+      "state": "extension-idle-help-320",
+      "viewport": {
+        "width": 320,
+        "height": 1000,
+        "documentWidth": 320
+      },
+      "textRuns": 28,
+      "minimumContrast": 8.329398176364332,
+      "minimumInteractiveHeight": 48,
+      "unknownColorChains": 0,
+      "contrastFailures": 0,
+      "buttonFontFailures": 0,
+      "guidance": []
+    },
+    {
+      "state": "extension-idle-help-420",
+      "viewport": {
+        "width": 420,
+        "height": 1000,
+        "documentWidth": 420
+      },
+      "textRuns": 28,
+      "minimumContrast": 8.781655151543104,
+      "minimumInteractiveHeight": 48,
+      "unknownColorChains": 0,
+      "contrastFailures": 0,
+      "buttonFontFailures": 0,
+      "guidance": []
+    },
+    {
+      "state": "extension-report-expanded-320",
+      "viewport": {
+        "width": 320,
+        "height": 1000,
+        "documentWidth": 320
+      },
+      "textRuns": 129,
+      "minimumContrast": 8.094135205289483,
+      "minimumInteractiveHeight": 44,
+      "unknownColorChains": 0,
+      "contrastFailures": 0,
+      "buttonFontFailures": 0,
+      "guidance": [
+        {
+          "selector": "p.footnote",
+          "parent": "div.report-tools",
+          "text": "Relevant page changes are checked again before applying.",
+          "fontPixels": 16,
+          "contrast": 9.448264309745571
+        }
+      ]
+    },
+    {
+      "state": "extension-report-expanded-420",
+      "viewport": {
+        "width": 420,
+        "height": 1000,
+        "documentWidth": 420
+      },
+      "textRuns": 129,
+      "minimumContrast": 8.310050481211189,
+      "minimumInteractiveHeight": 44,
+      "unknownColorChains": 0,
+      "contrastFailures": 0,
+      "buttonFontFailures": 0,
+      "guidance": [
+        {
+          "selector": "p.footnote",
+          "parent": "div.report-tools",
+          "text": "Relevant page changes are checked again before applying.",
+          "fontPixels": 16,
+          "contrast": 9.448264309745571
+        }
+      ]
+    },
+    {
+      "state": "extension-stale-expanded-320",
+      "viewport": {
+        "width": 320,
+        "height": 1000,
+        "documentWidth": 320
+      },
+      "textRuns": 133,
+      "minimumContrast": 7.596644272500255,
+      "minimumInteractiveHeight": 44,
+      "unknownColorChains": 0,
+      "contrastFailures": 0,
+      "buttonFontFailures": 0,
+      "guidance": [
+        {
+          "selector": "p.footnote",
+          "parent": "div.report-tools",
+          "text": "Please rescan this changed page.",
+          "fontPixels": 16,
+          "contrast": 9.448264309745571
+        }
+      ]
+    },
+    {
+      "state": "extension-stale-expanded-420",
+      "viewport": {
+        "width": 420,
+        "height": 1000,
+        "documentWidth": 420
+      },
+      "textRuns": 133,
+      "minimumContrast": 7.596644272500255,
+      "minimumInteractiveHeight": 44,
+      "unknownColorChains": 0,
+      "contrastFailures": 0,
+      "buttonFontFailures": 0,
+      "guidance": [
+        {
+          "selector": "p.footnote",
+          "parent": "div.report-tools",
+          "text": "Please rescan this changed page.",
+          "fontPixels": 16,
+          "contrast": 9.448264309745571
+        }
+      ]
+    },
+    {
+      "state": "web-assistant-expanded-320",
+      "viewport": {
+        "width": 320,
+        "height": 1000,
+        "documentWidth": 320
+      },
+      "textRuns": 149,
+      "minimumContrast": 7.596644272500255,
+      "minimumInteractiveHeight": 44.390625,
+      "unknownColorChains": 0,
+      "contrastFailures": 0,
+      "buttonFontFailures": 0,
+      "guidance": [
+        {
+          "selector": "p",
+          "parent": "details.technical-summary",
+          "text": "Trust score:",
+          "fontPixels": 16,
+          "contrast": 10.307355969735845
+        },
+        {
+          "selector": "p",
+          "parent": "details.technical-summary",
+          "text": "64",
+          "fontPixels": 16,
+          "contrast": 10.307355969735845
+        },
+        {
+          "selector": "p",
+          "parent": "details.technical-summary",
+          "text": "/100. Accessibility score:",
+          "fontPixels": 16,
+          "contrast": 10.307355969735845
+        },
+        {
+          "selector": "p",
+          "parent": "details.technical-summary",
+          "text": "16",
+          "fontPixels": 16,
+          "contrast": 10.307355969735845
+        },
+        {
+          "selector": "p",
+          "parent": "details.technical-summary",
+          "text": "/100. These scores describe selected automated checks. They are not certification.",
+          "fontPixels": 16,
+          "contrast": 10.307355969735845
+        },
+        {
+          "selector": "p",
+          "parent": "details.technical-summary",
+          "text": "Several findings can refer to the same page element.",
+          "fontPixels": 16,
+          "contrast": 10.307355969735845
+        }
+      ]
+    },
+    {
+      "state": "web-assistant-expanded-390",
+      "viewport": {
+        "width": 390,
+        "height": 1000,
+        "documentWidth": 390
+      },
+      "textRuns": 149,
+      "minimumContrast": 7.596644272500255,
+      "minimumInteractiveHeight": 44.390625,
+      "unknownColorChains": 0,
+      "contrastFailures": 0,
+      "buttonFontFailures": 0,
+      "guidance": [
+        {
+          "selector": "p",
+          "parent": "details.technical-summary",
+          "text": "Trust score:",
+          "fontPixels": 16,
+          "contrast": 10.307355969735845
+        },
+        {
+          "selector": "p",
+          "parent": "details.technical-summary",
+          "text": "64",
+          "fontPixels": 16,
+          "contrast": 10.307355969735845
+        },
+        {
+          "selector": "p",
+          "parent": "details.technical-summary",
+          "text": "/100. Accessibility score:",
+          "fontPixels": 16,
+          "contrast": 10.307355969735845
+        },
+        {
+          "selector": "p",
+          "parent": "details.technical-summary",
+          "text": "16",
+          "fontPixels": 16,
+          "contrast": 10.307355969735845
+        },
+        {
+          "selector": "p",
+          "parent": "details.technical-summary",
+          "text": "/100. These scores describe selected automated checks. They are not certification.",
+          "fontPixels": 16,
+          "contrast": 10.307355969735845
+        },
+        {
+          "selector": "p",
+          "parent": "details.technical-summary",
+          "text": "Several findings can refer to the same page element.",
+          "fontPixels": 16,
+          "contrast": 10.307355969735845
+        }
+      ]
+    },
+    {
+      "state": "web-install-expanded-320",
+      "viewport": {
+        "width": 320,
+        "height": 1000,
+        "documentWidth": 320
+      },
+      "textRuns": 134,
+      "minimumContrast": 7.825450119020578,
+      "minimumInteractiveHeight": 44,
+      "unknownColorChains": 0,
+      "contrastFailures": 0,
+      "buttonFontFailures": 0,
+      "guidance": []
+    },
+    {
+      "state": "web-install-expanded-390",
+      "viewport": {
+        "width": 390,
+        "height": 1000,
+        "documentWidth": 390
+      },
+      "textRuns": 134,
+      "minimumContrast": 7.825450119020578,
+      "minimumInteractiveHeight": 44,
+      "unknownColorChains": 0,
+      "contrastFailures": 0,
+      "buttonFontFailures": 0,
+      "guidance": []
+    }
+  ],
+  "thresholds": {
+    "normalTextContrast": 7,
+    "bodyAndButtonFontPixels": 16,
+    "metadataFontPixels": 14,
+    "interactiveHeightPixels": 44
+  },
+  "baselineClassificationCaveat": "The original automatic metadata whitelist exempted .footnote and all .technical-summary descendants. Semantic review classified the instruction and explanation paragraphs as body text. Their 14px measurements failed the user requirement even though the initial classifier reported no size failure.",
+  "candidateChecks": {
+    "passed": 25,
+    "failed": 0,
+    "processExit": 0,
+    "actualStaleResponse": "STALE_REPORT",
+    "explicitRescanNewReportIdentity": true,
+    "recoveredLocateSucceeded": true,
+    "distributionUnchangedDuringRun": true
+  },
+  "textComparison": {
+    "matches": true,
+    "normalization": "Only exact cv-<16 lowercase hex> build-ID text nodes and scan snapshot time nodes are omitted. No prose, numeric price, rule, instruction or source quote is normalized."
+  },
+  "verification": {
+    "rootFullVerify": {
+      "unitAndDeploymentTests": 745,
+      "exitCode": 0,
+      "exitSource": "Root reported; complete build/packaging log inspected"
+    },
+    "localWeb": {
+      "passed": 102,
+      "terminalLogRead": true,
+      "duration": "1.6m"
+    },
+    "newCI": "Not claimed by this evidence",
+    "deployment": "Not claimed by this evidence"
+  },
+  "limits": [
+    "Owned fictional local fixture only; no customer or public-site content.",
+    "Extension widths320/420 are CDP layout overrides of an actual docked panel, not browser zoom. Web widths320/390 are viewport changes.",
+    "Composite CSS foreground/background colors and opacity are measured; image/gradient/filter/unresolved backgrounds would be UNKNOWN. None appeared in these sampled text chains.",
+    "No full glyph-rasterization, overlapping-sibling or pseudo-element paint audit.",
+    "No whole-WCAG/AAA, human AT, comprehension or physical-monitor presentation claim."
+  ]
+}

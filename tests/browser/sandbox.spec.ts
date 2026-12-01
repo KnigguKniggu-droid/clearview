@@ -56,7 +56,7 @@ async function auditUi(page: Page, view: string, scope?: string) {
 }
 async function checkTextAndTargets(page: Page) {
   const failures = await page.evaluate(() => {
-    const metadata = '.rule-details,.technical-summary,.receipt-columns,.safe-control-meta,.eyebrow,.workspace-toolbar p,.session-notice,.pane-heading>.review-state,.privacy-badge,.portal-caption,.source-context,.address,.portal-protection,.page-footer,.money-at-a-glance>span,.charge-status,.audit-heading h3>span,.receipt-change p,.removed-charges b,.repair-choice small,.dialog-actions>span,.local-file-note,.install-copy>small,.install-steps code';
+    const metadata = '.rule-details,.technical-summary summary,.receipt-columns,.safe-control-meta,.eyebrow,.workspace-toolbar p,.session-notice,.pane-heading>.review-state,.privacy-badge,.portal-caption,.source-context,.address,.portal-protection,.page-footer,.money-at-a-glance>span,.charge-status,.audit-heading h3>span,.receipt-change p,.removed-charges b,.repair-choice small,.dialog-actions>span,.local-file-note,.install-copy>small,.install-steps code';
     const failures: string[] = [];
     const visible = (element: Element) => !element.closest('[data-testid="portal-root"],.visually-hidden,svg') && element.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true });
     const walker = document.createTreeWalker(document.querySelector('.app-shell')!, NodeFilter.SHOW_TEXT);
