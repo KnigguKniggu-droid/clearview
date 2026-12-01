@@ -1,0 +1,13 @@
+{
+  "runtime": "2cd18c2ef55c6484e53767ea311637618d100f06",
+  "deployment": "dpl_FYUREwG6fiAJiNcSBsSUUG8zsgco",
+  "url": "https://clearview-brown.vercel.app/",
+  "ready": true,
+  "publicWebTests": 99,
+  "files": 38,
+  "routes": 8,
+  "missing404s": 3,
+  "compatibilityFlows": 2,
+  "runtimeCi": 46638582487,
+  "runtimeCiConclusion": "success"
+}

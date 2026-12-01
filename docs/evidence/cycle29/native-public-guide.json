@@ -1,0 +1,15 @@
+{
+  "buildLines": [
+    "Download build cv-6800f884cd8d0a56",
+    "Version 1.0.0. Compare this identifier with Installed build near the top of the ClearView inspector."
+  ],
+  "download": [
+    {
+      "filename": "clearview-extension.zip",
+      "href": "https://clearview-brown.vercel.app/downloads/clearview-extension-6800f884cd8d0a5655b433532f97fa66d505cdd415244a5a8018c5a742a0b904.zip",
+      "label": "Download extension ZIP"
+    }
+  ],
+  "heading": "Bring the inspectorto your own pages.",
+  "url": "https://clearview-brown.vercel.app/?view=install"
+}

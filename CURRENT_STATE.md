@@ -1,3 +1,12 @@
+## Cycle 29 authoritative update — December 1, 2026 UTC
+
+Runtime `2cd18c2ef55c6484e53767ea311637618d100f06` is deployed Ready at `dpl_FYUREwG6fiAJiNcSBsSUUG8zsgco`. Reviewed financial changes bind form/row/control context, including resolved form actions. Locate detects stale price/choice/repair evidence before and after host highlight reactions. Stale keyboard recovery retains cancellable user intent and focuses Rescan directly. Financial opt-in and conflict-aware Restore remain intact.
+
+Verification: 569 tests, lint/types/build, 99 local/99 production web tests, 53 extension runtime, 39 fallback and 35 changing-page checks. Analyzer coverage98.22% lines/95.23% branches. All38 served files/8 routes/3 missing404s/2 previous-current Apply/Restore flows pass. Runtime CI46638582487 SUCCESS. See docs/CURRENT_RELEASE.md, docs/GOAL_CYCLE_29.md and docs/evidence/cycle29.json.
+
+New extension build `cv-6800f884cd8d0a56` requires updated unpacked files, extension Reload and inspected-page refresh. Native public setup displays this identity and the matching addressed ZIP. No permissions expanded. Next staging predecessor:work/vercel-goal-cycle-29. Same Google conversation retained; its keyboard test produced the verified recovery failure and correction.
+
+Liam/1080p60 and the private caption comparison remain unchanged. Human listening/comprehension/AT and owner-installed final behavior remain UNKNOWN. Video hosting, final submission and eligibility remain pending. Goal ACTIVE. Final source/archive closure is in work/goal-cycle-29/CLOSED.md. Earlier entries below are historical.
 ## Cycle 27 authoritative update — December 1, 2026 UTC
 
 Runtime `04f6edff9173fe13e3e178e5b7ec338b0490d352` is deployed Ready at `dpl_ArTvgRSoWitDavXDikuCwfqF9YWQ`. Separate-price rows now retain visible names, amounts and reasons. Saved reports remain read-only; live source actions preserve binding and financial state. Verification passed 522 tests, lint/types/build, 99 local/99 production browser tests, 38 served files/8 routes/3 missing404s/2 previous-current Apply/Restore flows. Runtime CI 46632130419 SUCCESS. Submission links and current artifact references corrected. See docs/CURRENT_RELEASE.md and docs/GOAL_CYCLE_27.md. Next predecessor: work/vercel-goal-cycle-27.
