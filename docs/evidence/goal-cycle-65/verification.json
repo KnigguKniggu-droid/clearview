@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "baselineBuild": "cv-0cb53bc30e1db86c",
+  "candidateBuild": "cv-ffd70ce6c1d806ac",
+  "candidatePayloadSha256": "ffd70ce6c1d806acdacd9d2f40434f83ba9e2a63a9d8b6da326f1b0be359b132",
+  "publicationStatus": "NOT_ESTABLISHED_BY_THIS_EVIDENCE",
+  "sourceSha256": {
+    "apps/extension/src/sidepanel/SidePanelApp.tsx": "574330d15af266438577607ce1c40e683b83bda33cec0eb6169571a37a54519e",
+    "apps/extension/tests/sidepanel.test.ts": "23ee2e856e1429826d6d9345827ecd9efc2f1c1bf63798dbddb2451c4237248e",
+    "apps/web-sandbox/src/components/InstallExtension.tsx": "599d75cf8dbafa0585220b947ae2a19df13533706554aa5b5699917832ecb15e"
+  },
+  "toolbarTiming": {
+    "method": "Installed unpacked extension; four fresh isolated Chromium profiles; held local image controls document loading; one actual toolbar action per case.",
+    "cases": [
+      {
+        "condition": "loading",
+        "repeat": 1,
+        "status": "OBSERVED_MISSING_SOURCE_URL",
+        "callbackHasSourceUrl": false,
+        "finalWorkerHasSourceUrl": false,
+        "toolbarActions": 1,
+        "scanActions": 0,
+        "sourceActions": 0,
+        "sourceEvents": 0,
+        "contextClosed": true,
+        "serverClosed": true,
+        "distUnchanged": true,
+        "exitCode": 0,
+        "privateReceiptSha256": "20dcf9546b15706e278a69a3f005e52c339f7982c4fa2cc436c52f2234782eb2"
+      },
+      {
+        "condition": "complete",
+        "repeat": 1,
+        "status": "SCAN_SUCCEEDED",
+        "callbackHasSourceUrl": true,
+        "finalWorkerHasSourceUrl": true,
+        "toolbarActions": 1,
+        "scanActions": 1,
+        "sourceActions": 0,
+        "sourceEvents": 0,
+        "contextClosed": true,
+        "serverClosed": true,
+        "distUnchanged": true,
+        "exitCode": 0,
+        "privateReceiptSha256": "e6bf72f4df4d9e1cf22dc50248e557baea0ee5dcc431b0eec2676fd089231e0e"
+      },
+      {
+        "condition": "loading",
+        "repeat": 2,
+        "status": "OBSERVED_MISSING_SOURCE_URL",
+        "callbackHasSourceUrl": false,
+        "finalWorkerHasSourceUrl": false,
+        "toolbarActions": 1,
+        "scanActions": 0,
+        "sourceActions": 0,
+        "sourceEvents": 0,
+        "contextClosed": true,
+        "serverClosed": true,
+        "distUnchanged": true,
+        "exitCode": 0,
+        "privateReceiptSha256": "69dda5983231a92ebdd4e2f02c650695d8eba3412060dc26ca112a0385b2c00a"
+      },
+      {
+        "condition": "complete",
+        "repeat": 2,
+        "status": "SCAN_SUCCEEDED",
+        "callbackHasSourceUrl": true,
+        "finalWorkerHasSourceUrl": true,
+        "toolbarActions": 1,
+        "scanActions": 1,
+        "sourceActions": 0,
+        "sourceEvents": 0,
+        "contextClosed": true,
+        "serverClosed": true,
+        "distUnchanged": true,
+        "exitCode": 0,
+        "privateReceiptSha256": "94ebb43909b31897baa16b196b525a87ebefab2434d360dc7e059a47c4c566cc"
+      }
+    ],
+    "physicalToolbarEquivalence": "UNKNOWN",
+    "underlyingPermissionCause": "UNKNOWN"
+  },
+  "sameSourceRecovery": {
+    "status": "SAME_DOCUMENT_RECOVERY_SUCCEEDED",
+    "toolbarActions": 2,
+    "scanActions": 1,
+    "initialSourceAccess": false,
+    "afterSecondToolbarSourceAccess": true,
+    "exactSourceBindingVerified": true,
+    "monthlyAmount": 12,
+    "contextClosed": true,
+    "serverClosed": true,
+    "distUnchanged": true,
+    "exitCode": 0,
+    "privateReceiptSha256": "ebb0c92755faf66632f7d6010a145fd1e4c63f787d829d0b78533a44eceb7354"
+  },
+  "candidateRecovery": {
+    "status": "SAME_DOCUMENT_RECOVERY_SUCCEEDED",
+    "toolbarActions": 2,
+    "scanActions": 1,
+    "automaticScansBeforeExplicitControl": 0,
+    "guidanceClearedAfterAcceptedScan": true,
+    "fullReportParityTimestampOnly": true,
+    "sourceActions": 0,
+    "sourceEventCount": 0,
+    "viewports": [
+      {
+        "width": 320,
+        "height": 900,
+        "paragraphFontPixels": 16.0,
+        "paragraphLineHeightPixels": 24.8,
+        "paragraphContrast": 9.448264309745571,
+        "foreground": "rgb(55, 65, 81)",
+        "effectiveBackground": "rgb(246, 245, 241)",
+        "scanHeight": 48,
+        "scanFontPixels": 16.0,
+        "horizontalOverflow": false
+      },
+      {
+        "width": 420,
+        "height": 900,
+        "paragraphFontPixels": 16.0,
+        "paragraphLineHeightPixels": 24.8,
+        "paragraphContrast": 9.448264309745571,
+        "foreground": "rgb(55, 65, 81)",
+        "effectiveBackground": "rgb(246, 245, 241)",
+        "scanHeight": 48,
+        "scanFontPixels": 16.0,
+        "horizontalOverflow": false
+      }
+    ],
+    "contextClosed": true,
+    "serverClosed": true,
+    "distUnchanged": true,
+    "exitCode": 0,
+    "privateReceiptSha256": "dc98d26d9d70b958f0c4cae5839cc95265827b7b9636a5c6d73cf5dc738914f3"
+  },
+  "w3cRehearsal": {
+    "url": "https://www.w3.org/WAI/demos/bad/before/home.html",
+    "build": "cv-ffd70ce6c1d806ac",
+    "status": "PASS",
+    "documentComplete": true,
+    "originalFindings": 43,
+    "financialCommitments": 0,
+    "locateStatus": "PASS",
+    "eligibleRuleIds": [
+      "WCAG-3.3.2",
+      "WCAG-1.4.3",
+      "WCAG-1.4.3"
+    ],
+    "applyOperation": {
+      "action": "apply",
+      "applied": 3,
+      "appliedNodes": 3,
+      "skipped": 0,
+      "conflicted": 0
+    },
+    "findingsAfterApply": 40,
+    "restoreOperation": {
+      "action": "revert",
+      "restored": 3,
+      "conflicted": 0,
+      "detached": 0
+    },
+    "findingsAfterRestore": 43,
+    "trackedSourceElements": 43,
+    "trackedSourceAttributesAndInputStatesRestoredExactly": true,
+    "actions": [
+      "scan",
+      "locate",
+      "apply",
+      "revert"
+    ],
+    "distUnchanged": true,
+    "exitCode": 0,
+    "privateReceiptSha256": "3898f3d20d6e6d04c74712b6d6f463f52c19a61ef56a48359db300ccc9c77c70",
+    "initialAttempt": {
+      "status": "FAIL",
+      "observation": "Scan input produced no observed command or error before the observation deadline.",
+      "cause": "UNKNOWN",
+      "preserved": true,
+      "privateReceiptSha256": "ebbcdcd6023215a3b3318fc989b77d01f9053adc24e3a8757fdbcff2dd84bb04"
+    }
+  },
+  "verification": {
+    "npmRunVerify": {
+      "status": "PASS",
+      "exitCode": 0,
+      "analyzerTests": 536,
+      "reportingTests": 53,
+      "extensionTests": 267,
+      "deploymentTests": 29,
+      "totalTests": 885,
+      "lint": "PASS",
+      "types": "PASS",
+      "build": "PASS",
+      "package": "PASS",
+      "privateLogSha256": "fe726154c87a962f40b20e3020cd9c56fb6a990a33421b25bec912cd3f8ff591"
+    },
+    "focusedSidepanel": {
+      "testsPassed": 163,
+      "exitCode": 0,
+      "redFailures": 2,
+      "redRestrictedPageControlPassed": true
+    },
+    "webEndToEnd": {
+      "status": "PASS",
+      "testsPassed": 102,
+      "exitCode": 0,
+      "reportedDuration": "1.6m",
+      "privateLogSha256": "42d4a3d0bf84173f3d12398777b38d50767e4caf3b10b8720b35c82ebced85ae"
+    }
+  },
+  "images": [
+    {
+      "path": "recovery-help-320.png",
+      "width": 320,
+      "height": 900,
+      "sha256": "ad812e7ffd4ea98fff43fb3a0242cb820e8bf0d25630c4d516fd7583d79703c9",
+      "source": "Actual settled fictional-fixture candidate panel capture; visually inspected."
+    }
+  ],
+  "limitations": [
+    "Physical Chrome toolbar equivalence is unknown.",
+    "Underlying permission cause is unknown.",
+    "No whole-interface WCAG certification or human assistive-technology speech claim.",
+    "W3C findings are detector observations, not independently certified defects.",
+    "No public deployment or accepted-film replacement is established by this evidence."
+  ],
+  "demoReferenceReview": {
+    "status": "PASS_EXISTING_REFERENCE_IDENTITY_AND_COMPLETE_HALF_SECOND_SAMPLE_REVIEW",
+    "samplesViewed": 96,
+    "sheetsViewed": 16,
+    "originalBindingsMatched": 10,
+    "probeExitCode": 0,
+    "sourceOrMediaChanged": false,
+    "originalFiles": [
+      {
+        "name": "creator-video.mp4",
+        "bytes": 18083979,
+        "sha256": "372bfb550d872f0c45776dbf22cadd8518ddf32dd04909daead2a5ab88914f5b"
+      },
+      {
+        "name": "creator-audio.mp4",
+        "bytes": 340116,
+        "sha256": "a960411a22aa6f605791eb741c44263df602b46153441a1d56ad699905a7e997"
+      },
+      {
+        "name": "creator-reference-muxed.mp4",
+        "bytes": 18439692,
+        "sha256": "227d1a85b8646e59c40f022ef43623c0909c7fdec67dca33502af355ad38ec04"
+      },
+      {
+        "name": "FRAME_INDEX.json",
+        "bytes": 7048,
+        "sha256": "7003290d46d616a4e73a40b7846b6e49854da0fce9c941834ab07d05c1d76bb2"
+      },
+      {
+        "name": "FRAME_REVIEW.json",
+        "bytes": 37707,
+        "sha256": "39b31554fc80711d7a010855700c7743780e27f127ae67602d8b23a18f5c4f65"
+      },
+      {
+        "name": "ASR-small-en.json",
+        "bytes": 34223,
+        "sha256": "e9fc64c9099425cef3578dda93c32af891717424a6d713a3fa30dafe88531816"
+      },
+      {
+        "name": "ASR-small-en.txt",
+        "bytes": 1265,
+        "sha256": "51e5196c0750e8dfbaba630ee46d7ac598719d5148b573e08c53bc20dd8c1452"
+      },
+      {
+        "name": "video-probe.json",
+        "bytes": 2555,
+        "sha256": "d0e4afe088669d70cb098ad6730252a3568e45f6f460293119488c241559a825"
+      },
+      {
+        "name": "audio-probe.json",
+        "bytes": 2467,
+        "sha256": "985ff973c6141cd602babae947b5e4843539ea9ccdf4ec386cd5270fef9d660e"
+      },
+      {
+        "name": "mux-probe.json",
+        "bytes": 703,
+        "sha256": "d0863e0317be3a8654639f28de6781d0fc33f3413775c21e2ab3a9517f1fa337"
+      }
+    ],
+    "privateValidationSha256": "35eadc137543b0166556588fed8a9560dcf6d79a100d374ab90b84ce2e0913da",
+    "humanListening": "NOT_PERFORMED",
+    "coverage": "All retained half-second samples; not every source frame or repeated real-time audiovisual viewing."
+  },
+  "figma": {
+    "firstOfficialRead": "STARTER_MCP_CAP",
+    "boardEdited": false
+  },
+  "acceptedFilm": {
+    "sha256": "07842858f84020ad8b3746f1fcb4d54852dcb49069858b5306e78cb592ce811c",
+    "changed": false,
+    "newFilmProduced": false
+  }
+}

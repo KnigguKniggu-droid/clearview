@@ -1,3 +1,11 @@
+## Verified cycle65 lessons
+
+- An actual toolbar callback can lack source URL/title while a controlled page is interactive. Completed-document controls and a same-document second-toolbar recovery distinguish observed timing cases. They do not identify Chrome's internal grant cause or prove physical-toolbar equivalence. Give explicit retry guidance without weakening source identity or scanning automatically.
+- Keep status labels short and recovery instructions readable. The unavailable-address label and16px paragraph serve separate purposes. Do not duplicate the paragraph in an error state or expose it during initial unresolved tab lookup.
+- Freeze current outcomes before reusing narration. The current W3C rehearsal changes3 elements; old six-element narration is incompatible with new footage. A narrow review screenshot can omit choices even when interaction works. Require complete-choice framing or a real review scroll before recording Apply.
+- Search project evidence before concluding an original reference is unavailable. C65 found the creator video/audio, verified hashes and reviewed all96 half-second samples and ASR. Distinguish sampled visual coverage, prior passes, house adaptations and human listening.
+- Figma session creation does not establish board access. The next read hit a plan limit. Preserve the board, continue local proofs and record unsynchronized status; do not claim an edit or change billing.
+
 ## Verified cycle64 lessons
 
 - A collection of control-level tests does not establish a connected keyboard path. C64 traversed the current extension with actual Tab/Enter/Space, then Cancel and rescan; report exact observations and preserve the initial input-helper failure. The passing fresh-report path does not prove the separate stale-review path or AT speech.

@@ -46,6 +46,8 @@ function TotalAmount({value}: {value:number}) {
 const defaultSelection = (report: AuditReport) => report.findings.filter(item => item.isAutoRepairable && item.ruleId !== 'DP-001').map(item => item.id);
 const checkoutCheck = 'Before you pay or agree, check the site’s final checkout or payment summary for the amount due now and each recurring charge, including its billing period.';
 const locateExplanation = 'Find on Page locates the source only. It does not remove a fee, dispute a charge, or change a choice.';
+const pageAccessHelp = 'If the page is still loading, wait for it to finish. Then click the ClearView toolbar icon on that page again. Use the scan button in the inspector.';
+const pageAccessError = `Page access is not available. ${pageAccessHelp}`;
 
 function repairOutcome(finding: AuditFinding): string {
   if (!finding.isAutoRepairable) return finding.recommendedAction;
@@ -66,12 +68,12 @@ function operationNotice(operation?: OperationResult): string {
 }
 
 function hostname(url?: string): string {
-  if (!url) return 'Click the toolbar icon to grant page access';
+  if (!url) return 'Selected page';
   try { return new URL(url).hostname || 'Browser page'; } catch { return 'Active tab'; }
 }
 function friendlyError(error: unknown): string {
   const text = error instanceof Error ? error.message : String(error);
-  if (/cannot access|missing host permission|extensions gallery|chrome:\/\/|not allowed/i.test(text)) return 'Page access is not available. On the regular webpage you want to inspect, click its ClearView toolbar icon and scan from the inspector it opens.';
+  if (/cannot access|missing host permission|extensions gallery|chrome:\/\/|not allowed/i.test(text)) return pageAccessError;
   if (/receiving end|message port|frame.*removed|tab.*closed/i.test(text)) return 'The inspected page changed while ClearView was working. Scan this page again. If it is closed, click ClearView on the page you want to check.';
   return text;
 }
@@ -352,7 +354,7 @@ export function SidePanelApp() {
         throw new Error('The inspected page changed. Scan this page before applying changes.');
       }
       if (!current.url) {
-        throw new Error('Page access is not available. Select the page and click its ClearView toolbar icon, then scan again.');
+        throw new Error(pageAccessError);
       }
       if (!/^https?:\/\//i.test(current.url)) {
         throw new Error('Open a regular http or https webpage and click the ClearView toolbar icon on that tab. Browser pages cannot be audited.');
@@ -500,7 +502,8 @@ export function SidePanelApp() {
   return <div className="panel">
     <header className="brand"><div className="brand-mark"><ClearViewMark /></div><div><h1>ClearView Assistant</h1><p>Understand this page. Keep your choice.</p><p className="installed-build">Installed build <span data-testid="installed-build-id">{installedBuild() ?? 'unavailable'}</span></p></div></header>
     <main>
-      <section className="page-context" aria-label="Current page"><strong title={tab?.title}>{tab?.title || (error ? 'Page unavailable' : boundToPage ? 'Finding the original page…' : 'Finding your active tab…')}</strong><span className="host"><LockKeyhole size={16} aria-hidden="true" />{hostname(tab?.url)}</span></section>
+      <section className="page-context" aria-label="Current page"><strong title={tab?.title}>{tab?.title || (error ? 'Page unavailable' : boundToPage ? 'Finding the original page…' : 'Finding your active tab…')}</strong><span className="host"><LockKeyhole size={16} aria-hidden="true" />{tab && !tab.url ? 'Page address unavailable' : hostname(tab?.url)}</span></section>
+      {tab && !tab.url && !error && <p className="page-access-help source-return-help">{pageAccessHelp}</p>}
       {boundToPage && !popup && <p className="source-return-help">This inspector stays with {tab?.url ? hostname(tab.url) : 'the page where you opened ClearView'}. Find on Page brings its tab forward when possible. To inspect another page, click its ClearView toolbar icon.</p>}
       {popup && <p className="popup-help">This inspector closes when you return to the page. Reopen ClearView and scan to continue or restore changes.</p>}
       <button ref={scanAction} className="scan-button" disabled={busy || !tab} onClick={() => { void run('scan'); }}><ScanLine size={20} aria-hidden="true" />{busy ? 'Checking this page…' : scanActionLabel}{report && !busy && <RefreshCw size={16} aria-hidden="true" />}</button>

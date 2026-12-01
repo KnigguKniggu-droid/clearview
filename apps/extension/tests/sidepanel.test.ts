@@ -454,10 +454,50 @@ it('does not tell a bound inspector to scan an unrelated active tab after a conn
 
 it('explains missing page access without calling an ordinary webpage restricted', async () => {
   vi.mocked(chrome.tabs.query).mockResolvedValue([{ id: 1, title: 'Checkout' } as chrome.tabs.Tab]);
+  let finishLookup: (tabs: chrome.tabs.Tab[]) => void = () => {};
+  vi.mocked(chrome.tabs.query).mockImplementationOnce(() => new Promise<chrome.tabs.Tab[]>(resolve => { finishLookup = resolve; }));
   sendMessage.mockClear();
+  vi.mocked(chrome.scripting.executeScript).mockClear();
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'missing-page-access' })); });
+  expect(document.querySelector('.page-access-help')).toBeNull();
+  expect(document.querySelector('.page-context strong')?.textContent).toBe('Finding your active tab…');
+  expect(sendMessage).not.toHaveBeenCalled();
+  await act(async () => { finishLookup([{ id: 1, title: 'Checkout' } as chrome.tabs.Tab]); });
+  expect(document.querySelector('.host')?.textContent).toBe('Page address unavailable');
+  expect(document.querySelector('.page-access-help')?.textContent).toContain('If the page is still loading, wait for it to finish.');
+  expect(document.querySelector('.page-access-help')?.textContent).toContain('Then click the ClearView toolbar icon on that page again.');
+  expect(document.querySelector('.page-access-help')?.textContent).toContain('Use the scan button in the inspector.');
+  expect(sendMessage).not.toHaveBeenCalled();
   await click('.scan-button');
   expect(document.querySelector('.error')?.textContent).toContain('Page access is not available');
+  expect(document.querySelector('.error')?.textContent).toContain('If the page is still loading, wait for it to finish.');
+  expect(document.querySelector('.error')?.textContent).toContain('Then click the ClearView toolbar icon on that page again.');
+  expect(document.querySelector('.error')?.textContent).toContain('Use the scan button in the inspector.');
   expect(document.querySelector('.error')?.textContent).not.toContain('Browser pages cannot');
+  expect(document.querySelector('.page-access-help')).toBeNull();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+  expect(sendMessage).not.toHaveBeenCalled();
+});
+
+it('offers the same explicit recovery after a browser access error without sending a page command', async () => {
+  sendMessage.mockClear();
+  vi.mocked(chrome.scripting.executeScript).mockRejectedValueOnce(new Error('Cannot access contents of url https://example.test/checkout. Missing host permission.'));
+  await click('.scan-button');
+  expect(document.querySelector('.host')?.textContent).toBe('example.test');
+  expect(document.querySelector('.error')?.textContent).toContain('If the page is still loading, wait for it to finish.');
+  expect(document.querySelector('.error')?.textContent).toContain('Then click the ClearView toolbar icon on that page again.');
+  expect(document.querySelector('.error')?.textContent).toContain('Use the scan button in the inspector.');
+  expect(sendMessage).not.toHaveBeenCalled();
+});
+
+it('keeps known browser-page rejection separate from missing-access recovery', async () => {
+  vi.mocked(chrome.tabs.query).mockResolvedValue([{ id: 1, title: 'New tab', url: 'chrome://newtab/' } as chrome.tabs.Tab]);
+  sendMessage.mockClear();
+  vi.mocked(chrome.scripting.executeScript).mockClear();
+  await click('.scan-button');
+  expect(document.querySelector('.error')?.textContent).toContain('Browser pages cannot be audited.');
+  expect(document.querySelector('.error')?.textContent).not.toContain('If the page is still loading');
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
   expect(sendMessage).not.toHaveBeenCalled();
 });
 

@@ -1,3 +1,15 @@
+## Cycle65 recovery guidance and current video facts — December 1, 2026 UTC
+
+Latest locally verified build: cv-ffd70ce6c1d806ac. The extension separates the unavailable address label from readable recovery instructions: wait for loading to finish, click ClearView's toolbar on the intended page again, then scan. Installation help uses the same sequence. No automatic scan, permission expansion, source-selection or repair logic changed. Full verify passed885 tests, lint, types and build. Full local web suite passed102 tests. See docs/GOAL_CYCLE_65.md.
+
+Controlled toolbar tests:2/2 interactive-document cases lacked source URL/title;2/2 completed-document cases exposed them and scanned. A separate same-document second-toolbar recovery passed. Candidate recovery passed at320/420px with16px text, measured9.4483:1 paragraph contrast,48px Scan and no horizontal overflow. No automatic commands or source input/change/submit events occurred. Physical-toolbar equivalence and Chrome's internal grant cause remain UNKNOWN. The original six-site matrix remains INCOMPLETE.
+
+Current W3C rehearsal passed actual Scan, Locate, Review, nonfinancial Apply and Restore:43 findings,3 changed elements,40 remaining, then43 findings with exact tracked source properties restored. The first rehearsal dispatched no Scan and timed out; cause UNKNOWN, evidence preserved. The successful method checks fonts, settled frames and hit targets. These are fact probes, not captured film. The old six-element narration cannot accompany new three-element footage.
+
+Original creator evidence was found and re-reviewed:96 half-second samples across16 sheets and full ASR, with recorded hashes verified. This supersedes the prior narrow installed-skill-only retrieval; no human listening claim. Local storyboard/proof workspace: outer work/video-v18-cycle65. Complete-choice framing and readable duration are pending proof gates. Accepted Liam1080p60 remains unchanged. Official Figma board read hit Starter MCP call limit; no board edit/account change occurred.
+
+Source publication, C65 stage and archive closure follow this cutoff. Use actual publicC49 as staging predecessor. Same Google conversation awaits the Chrome connector update; NO CUA until user reports ready. Exact-source CI remains unobserved. Vercel sign-in refresh approval remains pending; no deployment retry. Public app/download remainC49. Public film hosting, final Devpost and eligibility remain pending. Goal ACTIVE; meaningful verified progress continues. Earlier entries are historical.
+
 ## Cycle64 broader audit — December 1, 2026 UTC
 
 Runtime remains 13ae7c3117efc570a728ed39e2a4ddf342a180c8, build cv-0cb53bc30e1db86c. The connected native keyboard path passed 42 observations, including 37 interactive observations with visible 3px focus. Only two Scans ran; source and distribution hashes stayed unchanged. No product edit followed. See docs/GOAL_CYCLE_64.md.

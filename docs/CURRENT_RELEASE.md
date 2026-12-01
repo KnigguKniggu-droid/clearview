@@ -1,4 +1,10 @@
-# Cycle64 audit update
+# Cycle65 candidate update
+
+[Cycle65](GOAL_CYCLE_65.md) adds page-access recovery instructions to the extension and installation help. Build `cv-ffd70ce6c1d806ac` passed885 unit/deployment tests, lint, types, build and102 local web browser tests. Controlled toolbar recovery passed at320/420px without automatic scanning or source changes. Current W3C teaching-page Apply/Restore rehearsal passed with3 changed elements and exact tracked-property restoration. These bounded observations do not establish physical-toolbar equivalence, whole-interface conformance or owner installation.
+
+This supersedes the earlier local candidates below. The public app/download remain Cycle49. Vercel sign-in refresh approval, same-conversation Google review through the updated Chrome connector and exact-source CI observation remain pending. Accepted Liam1080p60 is unchanged; new extension footage needs truthful three-element narration and readable review framing. The official Figma board read hit the Starter MCP call limit; no new storyboard was synchronized.
+
+# Cycle64 audit update (historical)
 
 [Cycle64](GOAL_CYCLE_64.md) adds current-build connected keyboard evidence and a six-site run. The keyboard path passed; the six-site matrix remains INCOMPLETE. NHS loading recovery passed separately. W3C's missing source URL access remains unexplained. No runtime or media change occurred. The audit identified a current-extension video replacement and an unmet full-screen framing target. The latest local runtime remains Cycle63, and the public runtime remains Cycle49 as recorded below.
 
