@@ -1,3 +1,10 @@
+## Verified cycle58 lessons
+
+- Shared recommendation data appears in both live controls and saved reports. Describe an optional page change without assuming the reader has live Apply controls. Preserve guessed-name verification and fee applicability instead of implying verified semantics or waived charges.
+- Compare the whole report when changing shared copy. Allow only the intended strings and timestamp; keep findings, money, source associations, eligibility and opt-in unchanged.
+- An immediate capture after a viewport override can disagree with the DOM. In this probe, identical geometry and bottom hit targets accompanied different immediate and settled pixels. Preserve both captures and keep the internal cause unknown; do not modify product CSS on that evidence alone.
+- Distinguish a checkbox's visual box from its associated clickable label. Distinguish a single focus-to-Tab probe from full keyboard or screen-reader testing.
+
 ## Verified cycle57 lessons
 
 - Skip expensive geometry only when it cannot alter the supported result. Keep UNKNOWN handling and fresh repair checks intact; a passing CSS ratio over an image is not proof of readable text.

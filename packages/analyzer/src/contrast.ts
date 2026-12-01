@@ -215,6 +215,6 @@ export function auditContrast(root: AuditRoot, targets = elements(root)): AuditF
     const threshold=size>=24 || size>=18.66 && (Number(weight)>=700 || weight==='bold') ? 3 : 4.5;
     const ratio=contrastBelow(element,threshold);
     if (ratio===null || ratio>=threshold) return [];
-    return [finding(element,'WCAG-1.4.3','accessibility','warning','Text is difficult to read',`Measured contrast is ${ratio.toFixed(2)}:1; this text needs at least ${threshold}:1.`, 'Safe Mode adds readable, high-contrast styling.',true,`${ownText(element)} (${ratio.toFixed(2)}:1)`)];
+    return [finding(element,'WCAG-1.4.3','accessibility','warning','Text is difficult to read',`Measured contrast is ${ratio.toFixed(2)}:1; this text needs at least ${threshold}:1.`, 'Optional page change: add dark text on a light background and enlarge small text.',true,`${ownText(element)} (${ratio.toFixed(2)}:1)`)];
   });
 }

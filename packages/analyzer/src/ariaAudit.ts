@@ -45,7 +45,7 @@ export function auditAria(root: AuditRoot, targets?: HTMLElement[]): AuditFindin
     if (element.closest('[aria-hidden="true"], [inert]')) continue;
     const tag=element.tagName;
     if ((tag==='INPUT' && !['hidden','submit','button','reset','image'].includes((element as HTMLInputElement).type) || tag==='SELECT' || tag==='TEXTAREA') && !hasControlLabel(element)) {
-      findings.push(finding(element,'WCAG-3.3.2','accessibility','critical','Form field has no label','Assistive technology may not identify this field. A placeholder is not a persistent label.','Safe Mode infers an accessible label. Confirm that its wording is correct.',true));
+      findings.push(finding(element,'WCAG-3.3.2','accessibility','critical','Form field has no label','Assistive technology may not identify this field. A placeholder is not a persistent label.','Optional page change: add a guessed name for screen readers. Check that it describes this field correctly.',true));
     }
     if ((tag==='BUTTON' || tag==='A' && element.hasAttribute('href') || element.getAttribute('role')==='button') && !accessibleName(element)) {
       findings.push(finding(element,'WCAG-4.1.2','accessibility','warning','Control has no accessible name','This interactive control has no readable name.','The site author must supply a meaningful accessible name.',false));
@@ -69,11 +69,11 @@ export function auditAria(root: AuditRoot, targets?: HTMLElement[]): AuditFindin
         if (role) {
           findings.push(finding(element,'WCAG-2.1.1','accessibility','warning','Check keyboard access for this custom control','This element has a click handler and an existing role. Focus may be managed by a larger widget; keyboard support cannot be established from these attributes alone.','Check keyboard navigation and activation in the complete widget. ClearView will not replace its existing role with button semantics.',false));
         } else {
-          findings.push(finding(element,'WCAG-2.1.1','accessibility','warning','Clickable control lacks keyboard access','This custom control may not be reachable or identifiable from a keyboard.','Safe Mode adds button semantics, natural focus order, and Enter/Space activation.',true));
+          findings.push(finding(element,'WCAG-2.1.1','accessibility','warning','Clickable control lacks keyboard access','This custom control may not be reachable or identifiable from a keyboard.',"Optional page change: add Tab access and Enter or Space activation. Use it only when you intend to perform this control's action.",true));
         }
       }
     }
-    if (element.tabIndex>0) findings.push(finding(element,'WCAG-2.4.3','accessibility','warning','Focus order overrides the page order','A positive tabindex moves this element ahead of natural keyboard order.','Safe Mode resets this tabindex to zero.',true));
+    if (element.tabIndex>0) findings.push(finding(element,'WCAG-2.4.3','accessibility','warning','Focus order overrides the page order','A positive tabindex moves this element ahead of natural keyboard order.',"Optional page change: put this control in the page's normal Tab order. Check the order with Tab and Shift+Tab.",true));
     if (tag==='IMG' && !element.hasAttribute('alt') && !['presentation','none'].includes(element.getAttribute('role') ?? '')) findings.push(finding(element,'WCAG-1.1.1','accessibility','warning','Image has no text alternative','The image has no alt attribute. Its purpose requires human review.','The site author must add a meaningful alternative or mark the image decorative.',false));
   }
   return findings;

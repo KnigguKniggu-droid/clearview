@@ -1,0 +1,344 @@
+{
+  "cycle": 58,
+  "status": "locally verified candidate; not publicly deployed",
+  "build": "cv-47549c0b5de58db4",
+  "sourceScope": "Six approved shared recommendedAction string replacements only; three analyzer source files",
+  "sourceFileSha256": {
+    "packages/analyzer/src/contrast.ts": "409f9a0bfa3de4285de07df77673ec54e972bd14432ade0586b83134a8c60ed8",
+    "packages/analyzer/src/darkPatterns.ts": "5d59efcbf789e41cc505b66390463d9b9fa0303450bd48b95d9893c224774627",
+    "packages/analyzer/src/ariaAudit.ts": "fb27416d8a94f47de25273b93f3592a0c3945f772f3fce398d63b0f4cc7b4d7f"
+  },
+  "approvedReplacements": [
+    {
+      "ruleId": "DP-002",
+      "recommendedAction": "Optional page change: highlight these terms. Check whether they apply to you."
+    },
+    {
+      "ruleId": "DP-003",
+      "recommendedAction": "Review the actual terms before deciding. ClearView does not change this wording."
+    },
+    {
+      "ruleId": "WCAG-3.3.2",
+      "recommendedAction": "Optional page change: add a guessed name for screen readers. Check that it describes this field correctly."
+    },
+    {
+      "ruleId": "WCAG-2.1.1",
+      "recommendedAction": "Optional page change: add Tab access and Enter or Space activation. Use it only when you intend to perform this control's action."
+    },
+    {
+      "ruleId": "WCAG-2.4.3",
+      "recommendedAction": "Optional page change: put this control in the page's normal Tab order. Check the order with Tab and Shift+Tab."
+    },
+    {
+      "ruleId": "WCAG-1.4.3",
+      "recommendedAction": "Optional page change: add dark text on a light background and enlarge small text."
+    }
+  ],
+  "baseline": {
+    "build": "cv-dab1a38c8d1b1045",
+    "status": "INCOMPLETE",
+    "exitCode": 1,
+    "methodFailure": "Private Markdown locator used U+FFFD instead of U+00B7; product label is Markdown · Read and share",
+    "jsonDownloadCompleted": true,
+    "scan": 1,
+    "locate": 1,
+    "apply": 0,
+    "restore": 0,
+    "membershipCheckedAfterScan": true,
+    "postLocateHostState": "UNKNOWN: later locator failure prevented final snapshot",
+    "contextAndServerClosed": true,
+    "receiptSha256": "779db48ac11c97b40afdf2945a06efb040ed17a18cf34ea83aaf2fe45ddf7124"
+  },
+  "baselineWebOnlyRecovery": {
+    "status": "PASS",
+    "exitCode": 0,
+    "usedExistingJSONWithoutRescan": true,
+    "inputSha256": "cd6c77d3d674d0ebfbad248d25943d202767ce3efab4f56628579c83faae442c",
+    "actualExportLabel": "Markdown · Read and share",
+    "markdownBytes": 4467,
+    "markdownSha256": "02724d9e193934396c5d1947baec2dbfd0f24174a8ee7e37d3bebb382d51b41b",
+    "sixLegacyRecommendationLinesPreserved": true,
+    "recommendationsMatch": true,
+    "readOnlyNoLiveApplyRestoreOrFind": true,
+    "contextAndServerClosed": true,
+    "extensionAndWebDistUnchanged": true,
+    "receiptSha256": "8293b7e60f14501cfecd4ced46e2ab70c366ab5377968e80a9aa6f2ddd1305d9"
+  },
+  "candidateNative": {
+    "status": "PASS",
+    "exitCode": 0,
+    "reportParity": {
+      "findings": 7,
+      "allowedChangedRecommendationFields": 6,
+      "allowedOtherChangedFields": [
+        "timestamp"
+      ],
+      "allRemainingReportFieldsEqual": true,
+      "retained": "IDs, source associations, amounts, counts, severity, eligibility, repair state and other text",
+      "sameFictionalFixtureBytes": true
+    },
+    "monthlyChargesUSD": 41.99,
+    "financialReviewChoiceInitiallyChecked": false,
+    "scan": 1,
+    "locate": 1,
+    "apply": 0,
+    "restore": 0,
+    "locateBinding": "Exact original source tab, URL, document and report verified; transient identities omitted",
+    "hostStateObservations": {
+      "afterScan": {
+        "checked": true,
+        "email": "",
+        "actions": 0,
+        "events": []
+      },
+      "afterLocate": {
+        "checked": true,
+        "email": "",
+        "actions": 0,
+        "events": []
+      },
+      "afterReviewCancel": {
+        "checked": true,
+        "email": "",
+        "actions": 0,
+        "events": []
+      },
+      "afterExport": {
+        "checked": true,
+        "email": "",
+        "actions": 0,
+        "events": []
+      }
+    },
+    "jsonDownload": {
+      "bytes": 4964,
+      "sha256": "43b4a05f0444da050847098c2a8c5e262c8cefc931476c34670fe49f8fca9689",
+      "findingsMatch": true
+    },
+    "markdownDownload": {
+      "bytes": 4662,
+      "sha256": "93c6d08c3f639e1c4f5e7ca45bb2dc7bea5e3ee08f020850adfb84ff90e049aa",
+      "recommendationsMatch": true,
+      "readOnly": true
+    },
+    "allSevenMarkdownActionLinesMatchJSON": true,
+    "noLegacyModeRecommendationsInNewExport": true,
+    "sourceTimestampRetainedInExports": true,
+    "savedViewHasNoApplyRestoreOrFindAction": true,
+    "viewportMeasurements": [
+      {
+        "widthCssPx": 320,
+        "phase": "findings",
+        "heightCssPx": 900,
+        "deviceScaleFactor": 1,
+        "minimumRecommendationFontPx": 16,
+        "minimumMeasuredActionButtonHeightPx": 44.390625,
+        "horizontalDocumentOverflow": false,
+        "recommendationBoxesFitWidth": true,
+        "oneTabReachedEnabledTarget": true,
+        "focusVisible": true,
+        "focusOutlineWidth": "3px",
+        "focusOutlineStyle": "solid",
+        "focusOutlineColor": "rgb(15, 76, 129)",
+        "focusedTargetInViewport": true
+      },
+      {
+        "widthCssPx": 360,
+        "phase": "findings",
+        "heightCssPx": 900,
+        "deviceScaleFactor": 1,
+        "minimumRecommendationFontPx": 16,
+        "minimumMeasuredActionButtonHeightPx": 44.390625,
+        "horizontalDocumentOverflow": false,
+        "recommendationBoxesFitWidth": true,
+        "oneTabReachedEnabledTarget": true,
+        "focusVisible": true,
+        "focusOutlineWidth": "3px",
+        "focusOutlineStyle": "solid",
+        "focusOutlineColor": "rgb(15, 76, 129)",
+        "focusedTargetInViewport": true
+      },
+      {
+        "widthCssPx": 420,
+        "phase": "findings",
+        "heightCssPx": 900,
+        "deviceScaleFactor": 1,
+        "minimumRecommendationFontPx": 16,
+        "minimumMeasuredActionButtonHeightPx": 44.390625,
+        "horizontalDocumentOverflow": false,
+        "recommendationBoxesFitWidth": true,
+        "oneTabReachedEnabledTarget": true,
+        "focusVisible": true,
+        "focusOutlineWidth": "3px",
+        "focusOutlineStyle": "solid",
+        "focusOutlineColor": "rgb(15, 76, 129)",
+        "focusedTargetInViewport": true
+      },
+      {
+        "widthCssPx": 320,
+        "phase": "review",
+        "heightCssPx": 900,
+        "deviceScaleFactor": 1,
+        "minimumRecommendationFontPx": 16,
+        "minimumMeasuredActionButtonHeightPx": 48,
+        "horizontalDocumentOverflow": false,
+        "recommendationBoxesFitWidth": true,
+        "oneTabReachedEnabledTarget": true,
+        "focusVisible": true,
+        "focusOutlineWidth": "3px",
+        "focusOutlineStyle": "solid",
+        "focusOutlineColor": "rgb(15, 76, 129)",
+        "focusedTargetInViewport": true
+      },
+      {
+        "widthCssPx": 360,
+        "phase": "review",
+        "heightCssPx": 900,
+        "deviceScaleFactor": 1,
+        "minimumRecommendationFontPx": 16,
+        "minimumMeasuredActionButtonHeightPx": 48,
+        "horizontalDocumentOverflow": false,
+        "recommendationBoxesFitWidth": true,
+        "oneTabReachedEnabledTarget": true,
+        "focusVisible": true,
+        "focusOutlineWidth": "3px",
+        "focusOutlineStyle": "solid",
+        "focusOutlineColor": "rgb(15, 76, 129)",
+        "focusedTargetInViewport": true
+      },
+      {
+        "widthCssPx": 420,
+        "phase": "review",
+        "heightCssPx": 900,
+        "deviceScaleFactor": 1,
+        "minimumRecommendationFontPx": 16,
+        "minimumMeasuredActionButtonHeightPx": 48,
+        "horizontalDocumentOverflow": false,
+        "recommendationBoxesFitWidth": true,
+        "oneTabReachedEnabledTarget": true,
+        "focusVisible": true,
+        "focusOutlineWidth": "3px",
+        "focusOutlineStyle": "solid",
+        "focusOutlineColor": "rgb(15, 76, 129)",
+        "focusedTargetInViewport": true
+      }
+    ],
+    "focusProbeLimit": "Programmatically focus known card/input, then one actual CDP Tab keydown/keyup; not full keyboard navigation",
+    "all25ExtensionFilesAndServedWebDistUnchanged": true,
+    "contextAndServerClosed": true,
+    "cleanupErrors": [],
+    "receiptSha256": "324115bd0156ba4d30491fe9c24c1d0fff4c90ec30b28c4236ea52b17827c422",
+    "reviewCheckboxGeometryFollowup": {
+      "widthCssPx": 320,
+      "inputBoxPx": [
+        22,
+        22
+      ],
+      "associatedLabelWidthPx": 258,
+      "associatedLabelHeightRangePx": [
+        195.78125,
+        319.765625
+      ],
+      "labelBoundsMeasuredSeparatelyFromInputBox": true,
+      "pointerTargetActivationTested": false,
+      "financialReviewCheckboxRemainsUnchecked": true
+    }
+  },
+  "verification": {
+    "fullVerify": {
+      "exitCode": 0,
+      "total": 837,
+      "analyzer": 490,
+      "reporting": 53,
+      "extension": 265,
+      "deployment": 29,
+      "lint": "PASS",
+      "types": "PASS",
+      "build": "PASS"
+    },
+    "webE2E": {
+      "status": "PASS",
+      "passed": 102,
+      "exitCode": 0
+    },
+    "separateStaleAndAssociationSuites": "Not rerun in Cycle58; previous65 checks belong to Cycle57"
+  },
+  "reviews": {
+    "sameGooglePreChangeTextReview": "Completed design input, not measurements or screenshot review",
+    "sameGoogleFinalVisualReview": "PENDING: Chrome connector requires update; user notified",
+    "bottomFindingsCaptureStrip": {
+      "originalDiscrepancyWidthsCssPx": [
+        320,
+        360
+      ],
+      "originalCapturesPreservedPrivately": true,
+      "preLocate": true,
+      "notALocateNotice": true,
+      "followup320": {
+        "status": "PASS",
+        "exitCode": 0,
+        "sameFrozenBuildAndFixture": true,
+        "immediateCaptureExactlyReproducesOriginal320Bytes": true,
+        "oneFeeHeadingInDOM": true,
+        "recordedHeadingAndBottomHitGeometryUnchanged": true,
+        "noRecordedFixedOrStickyOverlay": true,
+        "bottomCoordinateHitsPressureCardOrItsButton": true,
+        "settle": "Fonts ready, two requestAnimationFrame callbacks and a 300 ms wait",
+        "settledCaptureShowsExpectedPressureFooter": true,
+        "inference": "Supports a capture-after-resize artifact in this 320 px probe",
+        "internalCause": "UNKNOWN",
+        "scan": 1,
+        "locate": 0,
+        "apply": 0,
+        "restore": 0,
+        "reviewCancelOnly": true,
+        "extension25FilesUnchanged": true,
+        "contextAndServerClosed": true,
+        "receiptSha256": "3b8ee5817e291658d98abceacf347b3a9eeb02c65cdaabf773867e8e07dbdddd",
+        "reportParityAllowedOnlySixActionsAndTimestamp": true
+      },
+      "original360Bitmap": "Not separately resolved by the 320 px follow-up",
+      "noSourceOrCSSFixJustified": true
+    }
+  },
+  "publication": {
+    "candidatePubliclyDeployed": false,
+    "publicRelease": "Cycle49",
+    "vercel": "Same-account sign-in refresh approval pending",
+    "cycle57ExactSourceCI": "UNKNOWN after connector interruption",
+    "cycle58CI": "No result claimed"
+  },
+  "researchSources": [
+    {
+      "title": "Use Clear Visible Labels",
+      "url": "https://www.w3.org/WAI/WCAG2/supplemental/patterns/o4p06-clear-labels/"
+    },
+    {
+      "title": "Use Clear Step-by-step Instructions",
+      "url": "https://www.w3.org/WAI/WCAG2/supplemental/patterns/o4p07-step-instructions/"
+    }
+  ],
+  "limitations": [
+    "Rendered docked-panel viewport overrides, not physical monitor or browser zoom evidence",
+    "Action-button geometry only, not every interactive target",
+    "No full keyboard, contrast, WCAG AAA, human-comprehension, assistive-technology speech or listening certification",
+    "Historical saved reports keep their original wording",
+    "Raw reports, browser profiles, source identities and traces remain private"
+  ],
+  "images": [
+    {
+      "file": "findings-320-settled.png",
+      "sha256": "67b6b16845d439002c4f0d31211f93121fdea33c26bb720fa3abdf512c140dcf",
+      "bytes": 61280,
+      "unmodifiedActualSyntheticFixtureCapture": true,
+      "widthCssPx": 320
+    },
+    {
+      "file": "review-360.png",
+      "sha256": "98e326faa21489e3b99a5ab758d07a5184b5d93ac500fdc0410c8eb24fccdb30",
+      "bytes": 73775,
+      "unmodifiedActualSyntheticFixtureCapture": true,
+      "widthCssPx": 360
+    }
+  ]
+}
