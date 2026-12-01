@@ -1,0 +1,97 @@
+{
+  "status": "PASS_BOUNDED_VISUAL_WALKTHROUGH",
+  "checkedAt": "2026-12-01T05:15:33.918392+00:00",
+  "playerManifestSha256": "8bd0086c584da4fee15f6e56d65f84860e03a79225901efe147f501d69096b9c",
+  "noteCount": 5,
+  "staticChecks": 10,
+  "controllerServerChecks": 30,
+  "frozenFilesVerified": 17,
+  "playerOutputsVerified": 11,
+  "buildInputsVerified": 6,
+  "unchangedCaptionCues": 37,
+  "narrationSuffix": "Verbatim after newline normalization; frozen transcript unchanged.",
+  "browser": {
+    "status": "PASS_BOUNDED_NATIVE_IAB_LAYOUT_AND_KEYBOARD",
+    "viewports": [
+      {
+        "width": 320,
+        "height": 900,
+        "scrollWidth": 305
+      },
+      {
+        "width": 768,
+        "height": 900,
+        "scrollWidth": 753
+      },
+      {
+        "width": 1440,
+        "height": 1000,
+        "scrollWidth": 1425
+      }
+    ],
+    "screenshotsViewed": [
+      320,
+      1440
+    ],
+    "bodyFontPx": 16,
+    "walkthroughAnchorFocus": "visual-walkthrough",
+    "continueAnchorFocus": "transcript",
+    "demoLinkTargetHeight": 44,
+    "downloadTarget": {
+      "width": 239,
+      "height": 68.78125,
+      "focusOutlinePx": 3
+    },
+    "playbackRemainedPaused": true,
+    "viewportReset": true,
+    "scope": "Native in-app browser observations, not screen-reader usability or full conformance.",
+    "nativeDownloadEvent": "Not rerun. Earlier event wait timed out; HTTP file identity confirmed separately."
+  },
+  "httpTranscript": {
+    "status": "PASS",
+    "httpStatus": 200,
+    "contentType": "text/plain; charset=utf-8",
+    "bytes": 4807,
+    "sha256": "137f5a7ea97583d1922b76662b582113476ef4e0ab29ee1e1226ddf13cba4b62",
+    "exactOutputMatch": true
+  },
+  "googleReview": {
+    "sameConversation": true,
+    "result": "No concrete visible blocker in the two screenshots. Optional terminology preference not adopted.",
+    "scope": "Review input only; no conformance or human-use proof."
+  },
+  "bindings": [
+    {
+      "path": "outputs/clearview/work/goal-cycle-16/independent-review/receipt.json",
+      "sha256": "6d16ee90f5f80d3bb76b0d71944d2a11d594e7733687874b5d23045fc94f068e"
+    },
+    {
+      "path": "work/video-r15-caption-player/visual-notes.json",
+      "sha256": "d62e71e4206714e9ea1829ed1b6b34e896fc3ac4f06c144f1e889c215e37ecb9"
+    },
+    {
+      "path": "work/video-r15-caption-player/build.py",
+      "sha256": "fe436ba5c35686cd5b8bf27e0b74fb45adf5f43516c2b0c306c6c02c6f008fd5"
+    },
+    {
+      "path": "work/video-r15-caption-player/index.template.html",
+      "sha256": "1efd88ba8338a0505e5bb3e0307e10dfb3e8d12e20a0dfab7a1249a5ea337662"
+    },
+    {
+      "path": "work/video-r15-caption-player/styles.css",
+      "sha256": "22eb453743972403dca6bd959aa62f88cea28e38fe1e0531c4f6f319cfbe7a4b"
+    },
+    {
+      "path": "work/video-r15-caption-player/test_static.py",
+      "sha256": "8ed7f7d7b139918482a09be08287f35cf72e663b48a7bbabeaea52335ef28bac"
+    }
+  ],
+  "limits": [
+    "Selected visual notes, not a complete descriptive transcript or audio-description track",
+    "Human listening and continuous playback UNKNOWN",
+    "Human assistive-technology use UNKNOWN",
+    "Public video hosting and final submission remain separately gated"
+  ],
+  "frozenManifestSha256": "b84fcec859ea49f5f5f7353a2ce2bba5a4384b636415052082298b6da2cddb74",
+  "sourceMovieSha256": "e93581d93bba85554da1a1eddcea26c0ff2fbd7236ad1c673886c33bfd20895c"
+}

@@ -193,3 +193,7 @@ Optional verification instructions may use native details when immediate recover
 ## Recording context — cycle15
 
 A standalone narration transcript can lose historical qualifiers that appear only in the picture. Preserve verbatim captions and frozen narration. Add clearly labeled context to a derived text download. Scope no-payment statements to the simulated example: real-site native events may trigger host logic. Automatic word timing is an estimate; a small partial-word discrepancy alone does not justify retiming approved audio.
+
+## Visual information in transcripts — cycle16
+
+A narration transcript can omit terms shown only on screen, such as a future renewal amount. Bind visual notes to exact retained frames and label them separately from speech. Carry historical-version qualifiers into the same note as historical counts. Verify keyboard anchor destinations and static text delivery; this does not establish human screen-reader usability.

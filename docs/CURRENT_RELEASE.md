@@ -15,3 +15,5 @@ Refresh the web page. The extension files are unchanged from cycle 13; its publi
 R15 remains the unchanged local film: 121.4 seconds, 1080p60 and Liam narration. Its local caption player provides fullscreen-error and transcript recovery. The native Chrome fullscreen cause remains UNKNOWN. Prior measured audio/decode evidence remains applicable; no new human listening or comprehension result is claimed. See [video verification](VIDEO_VERIFICATION.md). Cycle15 adds corrected local recording context and a contextual transcript download; it does not change the deployed app or movie.
 
 Human screen-reader use, native OS file-picker operation, docked-panel zoom, owner-installed final Apply/Restore and full WCAG conformance remain unverified. Kartikeya Lathi is the supplied participant name. Eligibility, public video hosting and final Devpost submission remain pending. The improvement goal stays active.
+
+Cycle16 adds a [source-checked visual walkthrough](VIDEO_VISUAL_WALKTHROUGH.md) to the local player and public documentation. The film and deployed runtime remain unchanged. [Verification scope](GOAL_CYCLE_16.md).
