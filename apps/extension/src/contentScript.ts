@@ -1,4 +1,4 @@
-import { applySafeMode, highlightElement, revertSafeMode, scanDocument } from '@clearview/analyzer';
+import { applySafeMode, highlightElement, resolvePriceChoice, revertSafeMode, scanDocument } from '@clearview/analyzer';
 import type { AuditReport, FinancialCommitment, RepairSnapshot } from '@clearview/analyzer';
 import { isGuardRequest } from './protocol';
 import type { GuardResponse, OperationResult } from './protocol';
@@ -40,9 +40,8 @@ function optionCandidates(report: AuditReport, findingIds: readonly string[]): O
     for (const item of report.financialCommitments.filter(price => price.includedInTotals && price.currency === 'USD' && price.amountKind === 'charge' && price.cadence === 'monthly')) {
       const source = uniqueSource(item.clearviewId);
       if (!source) continue;
-      const row = source.closest<HTMLElement>('label, [data-charge], [data-price-row], tr, li') ?? (['SPAN', 'STRONG', 'B', 'EM', 'SMALL'].includes(source.tagName) ? source.parentElement : source);
-      const boxes = row?.querySelectorAll('input[type="checkbox"]');
-      if (boxes?.length === 1 && boxes[0] === target || row instanceof HTMLLabelElement && row.control === target) candidates.push({ findingId: finding.id, item, source, checkbox: target, sourceText: sourceText(source) });
+      const choice = resolvePriceChoice(source);
+      if (choice.kind === 'unique' && choice.checkbox === target) candidates.push({ findingId: finding.id, item, source, checkbox: target, sourceText: sourceText(source) });
     }
   }
   return candidates;
@@ -52,6 +51,8 @@ function verifiedRemovedIds(report: AuditReport, snapshot: RepairSnapshot | null
   const applied = new Set(snapshot.outcomes.filter(item => item.status === 'applied').map(item => item.findingId));
   return [...new Set(candidates.filter(candidate => {
     if (!applied.has(candidate.findingId) || !document.contains(candidate.checkbox) || candidate.checkbox.checked || uniqueSource(candidate.item.clearviewId) !== candidate.source || sourceText(candidate.source) !== candidate.sourceText) return false;
+    const choice = resolvePriceChoice(candidate.source);
+    if (choice.kind !== 'unique' || choice.checkbox !== candidate.checkbox) return false;
     const current = report.financialCommitments.find(item => item.id === candidate.item.id);
     return current && !current.includedInTotals && !current.isPreselected && current.exclusionReason === 'Option is not selected or is only suggested.'
       && current.label === candidate.item.label && current.amountText === candidate.item.amountText && current.numericValue === candidate.item.numericValue

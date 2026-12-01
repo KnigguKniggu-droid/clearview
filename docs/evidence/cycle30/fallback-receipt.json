@@ -1,0 +1,529 @@
+{
+  "startedAt": "2026-12-01T12:01:34.130Z",
+  "status": "PASS",
+  "method": "Real unpacked extension in isolated Chromium. CDP Extensions.triggerAction grants normal toolbar activeTab access. No host-permission changes. chrome.sidePanel.open is deliberately rejected for the tab fallback; chrome.tabs.create is also deliberately rejected for the popup fallback. A separate sidePanel.open promise is held pending beyond the real opening deadline, then fulfilled late. All source pages are owned local fixtures.",
+  "limitations": [
+    "The side-panel and extension-created-tab capability rejections, stalled side-panel call, and late reply are simulated.",
+    "This does not establish compatibility with the Codex app shell or Google Chrome.",
+    "Public websites, user profiles, and external accounts are not used."
+  ],
+  "checks": [
+    {
+      "name": "Source access is denied before its toolbar gesture",
+      "passed": true,
+      "denied": true,
+      "error": "Cannot access contents of the page. Extension manifest must request permission to access the respective host."
+    },
+    {
+      "name": "A real fallback inspector tab carries the original medical source id",
+      "passed": true,
+      "sourceTabId": 816177660,
+      "sourceUrl": "http://127.0.0.1:4173/?standalone=medical",
+      "inspectorUrl": "chrome-extension://ffjjfnbpckekaldfpkkgklihocmlaifp/index.html?targetTabId=816177660"
+    },
+    {
+      "name": "Fallback was reached through the deliberately rejected side-panel call",
+      "passed": true
+    },
+    {
+      "name": "Scan works while the inspector itself is the active tab",
+      "passed": true,
+      "totals": [
+        "$334.00",
+        "$29.99"
+      ],
+      "activeTabId": 816177661
+    },
+    {
+      "name": "Opening review leaves the source unchanged and optional removal unchecked",
+      "passed": true
+    },
+    {
+      "name": "Default access changes preserve the selected monthly option",
+      "passed": true
+    },
+    {
+      "name": "Restore returns captured source properties after default changes",
+      "passed": true,
+      "comparedTargets": 13
+    },
+    {
+      "name": "Only explicit consent removes the monthly option and updates its real total",
+      "passed": true,
+      "totals": [
+        "$334.00",
+        "$0.00"
+      ]
+    },
+    {
+      "name": "Restore returns captured source properties after the explicit financial change",
+      "passed": true,
+      "comparedTargets": 13
+    },
+    {
+      "name": "Repeated toolbar actions reuse the same bound report and preserve its filter",
+      "passed": true,
+      "inspectorTabCount": 1
+    },
+    {
+      "name": "Another active tab does not retarget the fallback report",
+      "passed": true
+    },
+    {
+      "name": "Find on Page locates the bound source and leaves persistent return guidance",
+      "passed": true
+    },
+    {
+      "name": "Source navigation clears the old medical report",
+      "passed": true
+    },
+    {
+      "name": "Toolbar reopening after source navigation reuses the existing inspector without a duplicate tab",
+      "passed": true,
+      "expectedInspectorId": 816177661,
+      "sourceTabId": 816177660,
+      "inspectors": [
+        {
+          "id": 816177661,
+          "url": "chrome-extension://ffjjfnbpckekaldfpkkgklihocmlaifp/index.html?targetTabId=816177660"
+        }
+      ]
+    },
+    {
+      "name": "100 pointer-only items remain manual and native control children create no duplicate findings",
+      "passed": true,
+      "totalFindings": 100,
+      "keyboardFindings": 100,
+      "autoRepairable": 0
+    },
+    {
+      "name": "Large report starts with 12 findings and makes no automatic-repair promise",
+      "passed": true
+    },
+    {
+      "name": "Keyboard Enter reveals the next findings and scrolls focus to the first new item",
+      "passed": true,
+      "focused": true,
+      "top": 450.96875,
+      "bottom": 807.984375,
+      "viewportHeight": 900,
+      "fullyVisible": true
+    },
+    {
+      "name": "Show next reveals all 100 sources in bounded increments with keyboard focus",
+      "passed": true,
+      "pageCounts": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        84,
+        96,
+        100
+      ]
+    },
+    {
+      "name": "The last paginated item retains its correct source action",
+      "passed": true,
+      "lastEvidence": "Possible action 100",
+      "highlightEvidence": [
+        "Possible action 100"
+      ]
+    },
+    {
+      "name": "The 100-item fallback report reflows at 320px with 16px body and 44px actions",
+      "passed": true,
+      "viewport": 320,
+      "content": 320,
+      "bodyFont": "16px",
+      "buttonHeights": [
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625,
+        44.390625
+      ]
+    },
+    {
+      "name": "Rescan returns the large report to its first bounded set",
+      "passed": true
+    },
+    {
+      "name": "Every scan, locate, apply and restore request used the bound source tab",
+      "passed": true,
+      "sourceTabId": 816177660,
+      "requestCount": 10
+    },
+    {
+      "name": "Closing the source clears the report and disables scanning",
+      "passed": true
+    },
+    {
+      "name": "A dual capability rejection configures a bound action popup for the next toolbar click",
+      "passed": true,
+      "sourceTabId": 816177666,
+      "sourceUrl": "http://127.0.0.1:4173/?standalone=medical",
+      "popupUrl": "chrome-extension://ffjjfnbpckekaldfpkkgklihocmlaifp/index.html?targetTabId=816177666&presentation=popup",
+      "title": "Click ClearView again to open the inspector",
+      "attemptedTabs": 1
+    },
+    {
+      "name": "The next real toolbar action opens a Chrome popup target",
+      "passed": true,
+      "targetType": "page",
+      "url": "chrome-extension://ffjjfnbpckekaldfpkkgklihocmlaifp/index.html?targetTabId=816177666&presentation=popup"
+    },
+    {
+      "name": "Initial popup Scan fits entirely within the available viewport capped at 560px before harness scrolling",
+      "passed": true,
+      "focused": false,
+      "text": "Scan this page",
+      "top": 308.109375,
+      "bottom": 356.109375,
+      "left": 16,
+      "right": 404,
+      "height": 48,
+      "viewportWidth": 435,
+      "viewportHeight": 510,
+      "popupCssHeight": "560px",
+      "scrollY": 0,
+      "fullyVisible": true
+    },
+    {
+      "name": "Popup scanning reaches the correct medical source with real totals",
+      "passed": true,
+      "totals": [
+        "$334.00",
+        "$29.99"
+      ],
+      "boundId": 816177666
+    },
+    {
+      "name": "Popup review leaves source unchanged and preserves optional consent",
+      "passed": true
+    },
+    {
+      "name": "Popup applies explicitly selected changes to its bound source",
+      "passed": true,
+      "totals": [
+        "$334.00",
+        "$0.00"
+      ],
+      "focus": true
+    },
+    {
+      "name": "After popup Apply, Restore holds focus and is fully inside the available viewport capped at 560px without harness scrolling",
+      "passed": true,
+      "focused": true,
+      "text": "Restore Original Page",
+      "top": 229.046875,
+      "bottom": 281.046875,
+      "left": 33,
+      "right": 387,
+      "height": 52,
+      "viewportWidth": 435,
+      "viewportHeight": 510,
+      "popupCssHeight": "560px",
+      "scrollY": 758,
+      "fullyVisible": true
+    },
+    {
+      "name": "Dismissing the popup leaves its applied changes on the source",
+      "passed": true,
+      "dismissalMethod": "CDP Target.closeTarget closes the actual popup target"
+    },
+    {
+      "name": "Reopening and scanning the popup recovers restore and removed-option evidence",
+      "passed": true,
+      "summary": "Your selected changes were applied",
+      "totals": [
+        "$334.00",
+        "$0.00"
+      ],
+      "removed": "Selected extra unchecked on this pagePriority Telehealth Membership Enroll in on-demand care. Billed monthly. $29.99/mo Recommended$29.99/momonthlyOption is not selected or is only suggested."
+    },
+    {
+      "name": "Popup restore returns every captured source property",
+      "passed": true,
+      "comparedTargets": 13
+    },
+    {
+      "name": "Repeated real toolbar clicks share one still-pending side-panel attempt",
+      "passed": true,
+      "calls": 1,
+      "createCalls": 0,
+      "sourceTabId": 816177667,
+      "elapsedMs": 118,
+      "popupUrl": ""
+    },
+    {
+      "name": "A timed-out side-panel call arms a source-bound popup without automatically creating a tab",
+      "passed": true,
+      "calls": 1,
+      "createCalls": 0,
+      "sourceTabId": 816177667,
+      "elapsedMs": 5026,
+      "popupUrl": "chrome-extension://ffjjfnbpckekaldfpkkgklihocmlaifp/index.html?targetTabId=816177667&presentation=popup",
+      "title": "Click ClearView again to open the inspector",
+      "badge": "",
+      "inspectorTabIds": []
+    },
+    {
+      "name": "A late side-panel reply leaves the bound popup, title and badge unchanged",
+      "passed": true,
+      "calls": 1,
+      "createCalls": 0,
+      "lateResolved": true,
+      "popupUrl": "chrome-extension://ffjjfnbpckekaldfpkkgklihocmlaifp/index.html?targetTabId=816177667&presentation=popup",
+      "title": "Click ClearView again to open the inspector",
+      "badge": "",
+      "inspectorTabIds": []
+    },
+    {
+      "name": "After timeout and a late reply, the next real toolbar click opens a working source-bound popup",
+      "passed": true,
+      "url": "chrome-extension://ffjjfnbpckekaldfpkkgklihocmlaifp/index.html?targetTabId=816177667&presentation=popup",
+      "boundId": 816177667,
+      "totals": [
+        "$334.00",
+        "$29.99"
+      ]
+    },
+    {
+      "name": "No page runtime exceptions occurred",
+      "passed": true,
+      "pageErrors": []
+    },
+    {
+      "name": "The built extension assets stayed unchanged during this run",
+      "passed": true,
+      "changedAssets": []
+    }
+  ],
+  "screenshots": [
+    "work/extension-fallback/2026-12-01T12-01-34.130Z/medical-fallback-applied.png",
+    "work/extension-fallback/2026-12-01T12-01-34.130Z/stress-fallback-320.png",
+    "work/extension-fallback/2026-12-01T12-01-34.130Z/source-closed-message.png",
+    "work/extension-fallback/2026-12-01T12-01-34.130Z/medical-popup-initial.png",
+    "work/extension-fallback/2026-12-01T12-01-34.130Z/medical-popup-applied.png",
+    "work/extension-fallback/2026-12-01T12-01-34.130Z/medical-popup-after-stalled-opening.png"
+  ],
+  "pageErrors": [],
+  "requests": [
+    {
+      "tabId": 816177660,
+      "action": "scan",
+      "ok": true
+    },
+    {
+      "tabId": 816177660,
+      "action": "apply",
+      "ok": true,
+      "operation": {
+        "action": "apply",
+        "applied": 9,
+        "appliedNodes": 6,
+        "skipped": 0,
+        "conflicted": 0
+      }
+    },
+    {
+      "tabId": 816177660,
+      "action": "revert",
+      "ok": true,
+      "operation": {
+        "action": "revert",
+        "restored": 7,
+        "conflicted": 0,
+        "detached": 0
+      }
+    },
+    {
+      "tabId": 816177660,
+      "action": "apply",
+      "ok": true,
+      "operation": {
+        "action": "apply",
+        "applied": 10,
+        "appliedNodes": 7,
+        "skipped": 0,
+        "conflicted": 0
+      }
+    },
+    {
+      "tabId": 816177660,
+      "action": "revert",
+      "ok": true,
+      "operation": {
+        "action": "revert",
+        "restored": 8,
+        "conflicted": 0,
+        "detached": 0
+      }
+    },
+    {
+      "tabId": 816177660,
+      "action": "scan",
+      "ok": true
+    },
+    {
+      "tabId": 816177660,
+      "action": "locate",
+      "ok": true
+    },
+    {
+      "tabId": 816177660,
+      "action": "scan",
+      "ok": true
+    },
+    {
+      "tabId": 816177660,
+      "action": "locate",
+      "ok": true
+    },
+    {
+      "tabId": 816177660,
+      "action": "scan",
+      "ok": true
+    }
+  ],
+  "artifacts": {
+    "directory": "work/extension-fallback/2026-12-01T12-01-34.130Z"
+  },
+  "artifactHashes": {
+    "assets/index-5rRErpam.js": "488b32a3a6c0f244bcc5a05310b6c367e06d9a67b82b5f3de398830437393e86",
+    "assets/index-BtniqTOm.css": "698045c884de45960b41233cd4bf22313d6eec8a7da56779c62096db9e205eeb",
+    "background.js": "0c32451e6a4551925578c22c774a615d17299486ae7da9a144bafd25491f530e",
+    "contentScript.js": "7322a8f4529ecbff3a952cf07b019344f7d8e6bf5240332839d155fed974136d",
+    "index.html": "a6d7e8d053410b823c2a44ded41214e7f686a6224061c46bf8859b227b971772",
+    "manifest.json": "c64f10d742d13cf5ce699b65d0f1f71ff6bb76548b8e22b2bcfa4aaa57396a09"
+  },
+  "browser": "Chrome/159.0.8154.6",
+  "extensionId": "ffjjfnbpckekaldfpkkgklihocmlaifp",
+  "simulatedCapabilityFailure": "chrome.sidePanel.open rejects with SIMULATED TEST CAPABILITY FAILURE: side panel unavailable",
+  "simulatedPopupCapabilityFailure": "chrome.tabs.create also rejects with SIMULATED TEST CAPABILITY FAILURE: extension-created tabs unavailable",
+  "appliedPopupCapture": "Captured the actual post-Apply scroll and focus position. The earlier harness window.scrollTo(0,0) reset was removed.",
+  "simulatedStalledOpening": {
+    "expectedDeadlineMs": 5000,
+    "observed": {
+      "calls": 1,
+      "createCalls": 0,
+      "sourceTabId": 816177667,
+      "elapsedMs": 5026,
+      "popupUrl": "chrome-extension://ffjjfnbpckekaldfpkkgklihocmlaifp/index.html?targetTabId=816177667&presentation=popup",
+      "title": "Click ClearView again to open the inspector",
+      "badge": "",
+      "inspectorTabIds": []
+    },
+    "method": "The isolated worker promise remains unresolved through the real timeout. No fake clock is used. chrome.tabs.create remains native but counted."
+  },
+  "finalArtifactHashes": {
+    "assets/index-5rRErpam.js": "488b32a3a6c0f244bcc5a05310b6c367e06d9a67b82b5f3de398830437393e86",
+    "assets/index-BtniqTOm.css": "698045c884de45960b41233cd4bf22313d6eec8a7da56779c62096db9e205eeb",
+    "background.js": "0c32451e6a4551925578c22c774a615d17299486ae7da9a144bafd25491f530e",
+    "contentScript.js": "7322a8f4529ecbff3a952cf07b019344f7d8e6bf5240332839d155fed974136d",
+    "index.html": "a6d7e8d053410b823c2a44ded41214e7f686a6224061c46bf8859b227b971772",
+    "manifest.json": "c64f10d742d13cf5ce699b65d0f1f71ff6bb76548b8e22b2bcfa4aaa57396a09"
+  },
+  "finishedAt": "2026-12-01T12:01:45.166Z"
+}

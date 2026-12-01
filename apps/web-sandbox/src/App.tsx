@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowDownToLine, ArrowRight, ChevronDown, FileJson, FileText, FolderOpen, LockKeyhole, PanelRight, RefreshCw, RotateCcw, ShieldCheck, X } from 'lucide-react';
-import { applySafeMode, highlightElement, revertSafeMode, scanDocument } from '@clearview/analyzer';
+import { applySafeMode, highlightElement, resolvePriceChoice, revertSafeMode, scanDocument } from '@clearview/analyzer';
 import type { AuditReport, FinancialCommitment, RepairSnapshot } from '@clearview/analyzer';
 import { AUDIT_EXPORT_LIMITS, createAuditExport, formatAuditMarkdown, parseAuditExport } from '@clearview/reporting';
 import type { AuditExport } from '@clearview/reporting';
@@ -32,11 +32,8 @@ function removalCandidates(root: HTMLElement, reviewed: AuditReport, selectedIds
     for (const item of reviewed.financialCommitments.filter(price => price.includedInTotals && price.currency === 'USD' && price.amountKind === 'charge' && price.cadence === 'monthly')) {
       const source = uniqueSource(root, item.clearviewId);
       if (!source) continue;
-      const row = source.closest<HTMLElement>('label, [data-charge], [data-price-row], tr, li') ?? (['SPAN', 'STRONG', 'B', 'EM', 'SMALL'].includes(source.tagName) ? source.parentElement : source);
-      const boxes = row?.querySelectorAll('input[type="checkbox"]');
-      const linked = boxes?.length === 1 && boxes[0] === target
-        || row instanceof HTMLLabelElement && row.control === target;
-      if (linked) candidates.push({ findingId: finding.id, item, source, checkbox: target });
+      const choice = resolvePriceChoice(source);
+      if (choice.kind === 'unique' && choice.checkbox === target) candidates.push({ findingId: finding.id, item, source, checkbox: target });
     }
   }
   return candidates;
@@ -46,6 +43,8 @@ function verifiedRemovals(root: HTMLElement | null, report: AuditReport | null, 
   const applied = new Set(snapshot.outcomes.filter(item => item.status === 'applied').map(item => item.findingId));
   return candidates.filter(candidate => {
     if (!applied.has(candidate.findingId) || !root.contains(candidate.checkbox) || candidate.checkbox.checked || uniqueSource(root, candidate.item.clearviewId) !== candidate.source) return false;
+    const choice = resolvePriceChoice(candidate.source);
+    if (choice.kind !== 'unique' || choice.checkbox !== candidate.checkbox) return false;
     const current = report.financialCommitments.find(item => item.id === candidate.item.id);
     return current && !current.includedInTotals && !current.isPreselected && current.exclusionReason === 'Option is not selected or is only suggested.'
       && current.label === candidate.item.label && current.amountText === candidate.item.amountText

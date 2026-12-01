@@ -903,6 +903,24 @@ it('shows selected and removed extra amounts only when the content response veri
   expect(document.querySelector('.removed-extras')?.closest('details')).toBeNull();
 });
 
+it('keeps an ambiguous price separate without implying it is free or removed', async () => {
+  const price = report.financialCommitments[0];
+  const reason = 'This price cannot be linked to one choice. Check the page before choosing.';
+  report = { ...report, financialCommitments: [{ ...price, isPreselected: false, includedInTotals: false, exclusionReason: reason }], summary: { ...report.summary, totalImmediateDue: 0, totalRecurringMonthly: 0 } };
+  await click('.scan-button');
+  expect(document.querySelector('.totals')).toBeNull();
+  expect(document.querySelector('.empty-line')?.textContent).toContain('This does not mean the page is free.');
+  expect(document.querySelector('.other-prices .exclusion')?.textContent).toBe(reason);
+  expect(document.querySelector('.receipt-association-note')?.textContent).toContain('1 price could not be linked to a choice.');
+  expect(document.querySelector('.receipt-association-note')?.textContent).toContain('not included in the totals');
+  expect(document.querySelector('.other-prices .receipt-meta strong')?.textContent).toBe(price.amountText);
+  expect(document.querySelector('.extra-summary')).toBeNull();
+  expect(document.querySelector('.receipt s')).toBeNull();
+  sendMessage.mockClear();
+  await click('.other-prices .source-link');
+  expect(sendMessage).toHaveBeenCalledWith(1, expect.objectContaining({ action: 'locate', clearviewId: price.clearviewId }));
+});
+
 it('explains the first step and distinguishes selected proposals from applied changes', async () => {
   expect(document.querySelector('.first-step')?.textContent).toContain('Start here');
   expect(document.querySelector('.first-step')?.textContent).toContain('No page changes');

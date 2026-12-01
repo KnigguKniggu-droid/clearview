@@ -2,10 +2,9 @@ import { Eye, CircleDollarSign, Accessibility } from 'lucide-react';
 import type { AuditFinding } from '@clearview/analyzer';
 function friendlyTitle(finding: AuditFinding): string {
   if (finding.ruleId === 'WCAG-2.1.1' && !finding.isAutoRepairable) return finding.title;
-  if (finding.ruleId === 'DP-001') {
-    const price = finding.evidenceText.match(/\$\s*\d[\d,.]*(?:\s*\/mo)?/)?.[0];
-    return price ? `A ${price} extra is already selected` : 'An extra option is already selected';
-  }
+  // The quoted context may contain prices for other controls. Only the receipt
+  // resolver can establish a price association; a quote is not that evidence.
+  if (finding.ruleId === 'DP-001') return 'An option is already selected';
   return ({'DP-002':'A price is easy to miss','DP-003':'This wording pressures your choice','DP-004':'A countdown may rush your decision','WCAG-3.3.2':'A form field needs a clear label','WCAG-2.1.1':'A button is hard to use with a keyboard','WCAG-2.4.3':'The keyboard order may be confusing','WCAG-1.4.3':'Text is difficult to read','WCAG-1.1.1':'An image needs a description'} as Record<string,string>)[finding.ruleId] ?? finding.title;
 }
 export function FindingItem({finding,onLocate}: {finding: AuditFinding; onLocate?: (id:string) => void}) {

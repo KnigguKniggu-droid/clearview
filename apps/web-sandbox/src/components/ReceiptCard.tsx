@@ -1,10 +1,12 @@
 import { ArrowDownRight, ArrowUpRight, ReceiptText, EyeOff, CircleCheck, CirclePlus } from 'lucide-react';
 import type { AuditReport, FinancialCommitment } from '@clearview/analyzer';
+import { AMBIGUOUS_PRICE_CHOICE_REASON } from '@clearview/analyzer';
 const dollars = (amount:number) => amount.toLocaleString('en-US',{style:'currency',currency:'USD'});
 export function ReceiptCard({report,baseline,verifiedRemovals=[],selectedOptions=[],onLocate}: {
   report:AuditReport; baseline:AuditReport|null; verifiedRemovals?:FinancialCommitment[]; selectedOptions?:FinancialCommitment[]; onLocate?:(id:string) => void;
 }) {
   const included = report.financialCommitments.filter(item => item.includedInTotals);
+  const unlinked = report.financialCommitments.filter(item => item.exclusionReason === AMBIGUOUS_PRICE_CHOICE_REASON).length;
   const disclosures = report.financialCommitments.filter(item => !item.includedInTotals && !item.exclusionReason?.startsWith('Displayed aggregate'));
   const previousMonthly = baseline?.summary.totalRecurringMonthly;
   const removed = report.safeModeActive ? verifiedRemovals : [];
@@ -19,6 +21,7 @@ export function ReceiptCard({report,baseline,verifiedRemovals=[],selectedOptions
   };
   return <section className="receipt-card" aria-labelledby="receipt-title">
     <div className="receipt-heading"><h3 id="receipt-title"><ReceiptText size={22} />Charges We Could Identify</h3></div>
+    {unlinked > 0 && <p className="receipt-association-note"><strong>{unlinked} {unlinked === 1 ? 'price' : 'prices'} could not be linked to a choice.</strong> {unlinked === 1 ? 'It is' : 'They are'} not included in the totals. Check {unlinked === 1 ? 'this price' : 'these prices'} below before paying.</p>}
     {included.length > 0 && <dl className="receipt-totals" aria-label="Identified charge totals"><div className="receipt-total-card"><dt>One-time · identified</dt><dd><strong data-cv-amount data-testid="receipt-due">{dollars(report.summary.totalImmediateDue)}</strong></dd></div><div className="receipt-total-card receipt-total-card-monthly"><dt>Monthly · identified</dt><dd><strong><span data-cv-amount data-testid="receipt-monthly">{dollars(report.summary.totalRecurringMonthly)}</span><small>/mo</small></strong></dd></div></dl>}
     <p className="receipt-scope">Amounts found, not a complete bill. Compare one-time and recurring charges with the site’s checkout or payment summary. If they differ, contact the provider before paying.</p>
     {removedMonthly > 0 && <div className="receipt-change" role="status"><span><ArrowDownRight size={20} />Monthly extras unchecked on this page</span><strong>−{dollars(removedMonthly)}<small>/mo</small></strong><p>{previousMonthly !== undefined && <><s>{dollars(previousMonthly)}/mo</s><span>→</span></>}{dollars(report.summary.totalRecurringMonthly)}/mo. Confirm the page’s own total.</p></div>}

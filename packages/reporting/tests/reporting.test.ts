@@ -57,6 +57,33 @@ describe('export contract', () => {
     expect(() => parseChanged(value => Reflect.set(value, 'rawDOM', '<form>private</form>'))).toThrow(/unsupported field/);
   });
 
+  it('preserves ambiguous option prices as excluded snapshot evidence through JSON and Markdown', () => {
+    document.body.innerHTML = '<label data-charge><input type="checkbox" checked> A monthly membership <span>$10.00/mo</span><input type="checkbox" checked> B monthly membership <span>$20.00/mo</span></label>';
+    const original = scanDocument(document);
+    expect(original.financialCommitments).toHaveLength(2);
+    expect(original.summary.totalRecurringMonthly).toBe(0);
+    for (const item of original.financialCommitments) {
+      expect(item.includedInTotals).toBe(false);
+      expect(item.exclusionReason).toBeTruthy();
+    }
+    const saved = createAuditExport(original, metadata);
+    const reopened = parseAuditExport(JSON.stringify(saved));
+    expect(reopened.report).toEqual(original);
+    expect(reopened.report.summary.totalRecurringMonthly).toBe(0);
+    const markdown = formatAuditMarkdown(reopened);
+    const readableMarkdown = markdown.replaceAll('\\.', '.');
+    for (const item of original.financialCommitments) {
+      expect(readableMarkdown).toContain(item.amountText);
+      expect(readableMarkdown).toContain(`Excluded: ${item.exclusionReason}`);
+    }
+    expect(markdown).toContain('Read-only snapshot. Imported data does not authorize source navigation or page repairs.');
+    expect(reopened).not.toHaveProperty('selectedMonthlyOptionIds');
+    expect(reopened).not.toHaveProperty('removedMonthlyOptionIds');
+    expect(reopened.report).not.toHaveProperty('selectedMonthlyOptionIds');
+    expect(reopened.report).not.toHaveProperty('removedMonthlyOptionIds');
+    expect(Array.from(document.querySelectorAll<HTMLInputElement>('input'), checkbox => checkbox.checked)).toEqual([true, true]);
+  });
+
   it('accepts live analyzer output before repair, after repair, and after exact revert', () => {
     document.body.innerHTML = '<p>Setup fee $149.00</p><label><input type="checkbox" checked>Membership $29.99/mo</label><p>CA$20.00/month</p><p>Credit -$10.00</p>';
     const original = scanDocument(document);

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AlertTriangle, Check, Download, Info, LocateFixed, LockKeyhole, Receipt, RefreshCw, RotateCcw, ScanLine, ShieldCheck, ShieldAlert } from 'lucide-react';
 import type { AuditFinding, AuditReport, FinancialCommitment } from '@clearview/analyzer';
+import { AMBIGUOUS_PRICE_CHOICE_REASON } from '@clearview/analyzer';
 import { createAuditExport } from '@clearview/reporting';
 import { ClearViewMark } from '../../../../packages/brand/ClearViewBrand';
 import type { GuardAction, GuardRequest, GuardResponse, OperationResult } from '../protocol';
@@ -463,6 +464,7 @@ export function SidePanelApp() {
   const nextCount = Math.min(PAGE_SIZE, matching.length - shownCount);
   const repairable = report?.findings.filter(item => item.isAutoRepairable) ?? [];
   const included = report?.financialCommitments.filter(item => item.includedInTotals) ?? [];
+  const unlinked = report?.financialCommitments.filter(item => item.exclusionReason === AMBIGUOUS_PRICE_CHOICE_REASON).length ?? 0;
   const excluded = report?.financialCommitments.filter(item => !item.includedInTotals && !removedExtras.some(removed => removed.id === item.id)) ?? [];
 
   const moneyTraps = report?.findings.filter(item => item.category !== 'accessibility').length ?? 0;
@@ -504,7 +506,7 @@ export function SidePanelApp() {
         <section className={`summary-card card ${report.safeModeActive && !stale ? 'applied' : ''}`} aria-labelledby="summary-title">
           <div className="summary-heading">{stale ? <AlertTriangle size={26} aria-hidden="true" /> : report.safeModeActive ? <Check size={26} aria-hidden="true" /> : <ShieldCheck size={26} aria-hidden="true" />}
           <h2 ref={summaryTitle} id="summary-title" tabIndex={-1}>{stale ? 'Previous scan — rescan needed' : fullApply ? 'Your selected changes were applied' : report.safeModeActive ? 'Some selected changes were applied' : report.findings.length ? `${report.findings.length} ${report.findings.length === 1 ? 'item' : 'items'} to review` : 'No matching items found'}</h2></div>
-          {stale ? <p>Last scan recorded {report.repairSummary.nodes} repaired page items. Their current state is unknown. Scan again before relying on this report. These changes do not make the entire page safe or certified.</p> : report.safeModeActive ? <p>At the last scan, {report.repairSummary.nodes} page items had ClearView changes. These changes do not make the entire page safe or certified.</p> : <p>{report.findings.length ? 'These checks identify possible issues. Review the source before deciding. Optional choices stay selected unless you choose to change them.' : 'These limited checks did not identify an issue. Other issues may still be present. ClearView cannot certify that a page is safe or accessible.'}</p>}
+          {stale ? <p>Last scan recorded {report.repairSummary.nodes} repaired page {report.repairSummary.nodes === 1 ? 'item' : 'items'}. Their current state is unknown. Scan again before relying on this report. These changes do not make the entire page safe or certified.</p> : report.safeModeActive ? <p>At the last scan, {report.repairSummary.nodes} page {report.repairSummary.nodes === 1 ? 'item had' : 'items had'} ClearView changes. These changes do not make the entire page safe or certified.</p> : <p>{report.findings.length ? 'These checks identify possible issues. Review the source before deciding. Optional choices stay selected unless you choose to change them.' : 'These limited checks did not identify an issue. Other issues may still be present. ClearView cannot certify that a page is safe or accessible.'}</p>}
           {report.findings.length > 0 && <dl className="review-summary"><div><dt>Charges &amp; choices</dt><dd>{moneyTraps}</dd></div><div><dt>Reading &amp; controls</dt><dd>{accessBarriers}</dd></div></dl>}
           {!report.safeModeActive && currentExtras.length > 0 && <p className="extra-summary"><strong>{money(extraMonthly)}/month</strong>{stale ? ' in extras recorded as selected at the last scan. Included in the last-scanned monthly total below.' : ' in extras selected on the website. Included in the monthly total below.'}</p>}
           {removedExtras.length > 0 && <p className="extra-summary"><strong>{money(removedMonthly)}/month</strong>{stale ? ' in extras recorded as unchecked at the last scan.' : ' in selected extras unchecked on this page.'} Check the site’s final checkout summary for the amount due now and recurring charges. This does not cancel a subscription.</p>}
@@ -520,6 +522,7 @@ export function SidePanelApp() {
         {operation && !completeApplyResult && <p className="operation-result">{stale && <><strong>Previous operation.</strong> These counts describe an earlier operation. Scan again to check the page’s current state. </>}{operationNotice(operation)}</p>}
         <section className="receipt card" aria-labelledby="receipt-title">
           <div className="section-title"><Receipt size={23} aria-hidden="true" /><h2 id="receipt-title">{stale ? 'Last-Scanned Amounts' : 'Charges We Could Identify'}</h2></div>
+          {unlinked > 0 && <p className="receipt-association-note"><strong>{unlinked} {unlinked === 1 ? 'price' : 'prices'} could not be linked to a choice{stale ? ' at the last scan' : ''}.</strong> {unlinked === 1 ? 'It is' : 'They are'} not included in the totals. {stale ? 'Scan again before relying on these amounts.' : `Check ${unlinked === 1 ? 'this price' : 'these prices'} below before paying.`}</p>}
           <p className="receipt-scope">{stale ? 'These amounts and option states come from the last scan, not a current or verified bill. Totals include only fixed USD charges identified then.' : 'Amounts found on this page, not a verified bill. Only current fixed USD charges enter the totals.'} {checkoutCheck}</p>
           <p className="locate-help">{locateExplanation}</p>
           {included.length > 0 && <dl className="totals"><div><dt>{stale ? 'Due now · last scan' : 'Due now · identified'}</dt><dd><strong>{money(report.summary.totalImmediateDue)}</strong></dd></div><div><dt>{stale ? 'Monthly · last scan' : 'Monthly · identified'}</dt><dd><strong>{money(report.summary.totalRecurringMonthly)}</strong></dd></div></dl>}

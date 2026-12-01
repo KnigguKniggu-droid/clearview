@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "scope": "Local cycle30 verification; publication recorded separately",
+  "tests": 602,
+  "localWebTests": 100,
+  "extensionRuntimeChecks": 53,
+  "extensionFallbackChecks": 39,
+  "changingPageChecks": 35,
+  "priceAssociationChecks": 30,
+  "coverage": {
+    "lines": 98.06,
+    "branches": 95.43
+  },
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-c02e8584a8d001c0",
+    "payloadSha256": "c02e8584a8d001c04e1e1f0b7b1dcce6bd49dfe661df833e9b11fa91f4729d42",
+    "sha256": "a8d4d10109d68908e05f23e092f51b705e9bdf92b918853a5a800d59434d63f9",
+    "bytes": 457596,
+    "file": "clearview-extension-c02e8584a8d001c04e1e1f0b7b1dcce6bd49dfe661df833e9b11fa91f4729d42.zip"
+  },
+  "evidence": [
+    {
+      "path": "work/goal-cycle-30/verify-final.log",
+      "sha256": "a450855d6f8fed15852009cda3cce7b929d80222dcc1d466e7aea5f234843d13"
+    },
+    {
+      "path": "work/goal-cycle-30/analyzer-frozen-coverage.log",
+      "sha256": "82ea055877b90eea09df1486f3d026baa6f5a1a7396ccdca30cfdf1494f36785"
+    },
+    {
+      "path": "work/goal-cycle-30/web-e2e-final.log",
+      "sha256": "65bde113a450bce987e3eb176835aae5b8cadeb0fdc5c7fec609450a710277d5"
+    },
+    {
+      "path": "work/goal-cycle-30/extension-runtime.log",
+      "sha256": "3fd4430db2c3f5ab30a62ceee416cd25920c25024818fe2f726712a640b3e628"
+    },
+    {
+      "path": "work/goal-cycle-30/extension-fallback.log",
+      "sha256": "d59d7825ee9437e8a9dca5462c7a88ca49f6b0c70d9af9c8637a06053c0ad35f"
+    },
+    {
+      "path": "work/goal-cycle-30/extension-stale.log",
+      "sha256": "986a6258c2135f25f73c0f1937b69bf4d3ea6cfcef3c9a4c3565c30846ab0c8f"
+    },
+    {
+      "path": "work/goal-cycle-30/title-baseline.log",
+      "sha256": "9e271848b9a1e9032fe214e5ca5a0526a76988c9cdc952392aaa5a55d4bcd88d"
+    },
+    {
+      "path": "work/goal-cycle-30/notice-baseline.log",
+      "sha256": "b3c3fcea9a8b2cae329780f054ec14e50aef7e80b2e61c6dfc75fdab6e23c52f"
+    },
+    {
+      "path": "work/goal-cycle-30/native-report-final.json",
+      "sha256": "1af70417291228736be7f6630d28b51fd8888a0e63324439e4c3856d33a9e2f2"
+    },
+    {
+      "path": "docs/evidence/cycle30/association-receipt.json",
+      "sha256": "e68e97e1760db6566044dd6238d34e38d1e6dab446784c56144fdd3a6c5eb658"
+    },
+    {
+      "path": "docs/evidence/cycle30/implicit-notice-360.png",
+      "sha256": "5c49d85fc63e9451181beba41c9bd8d0afeeacef5e3b763cfbb8bd063b83ab9e"
+    },
+    {
+      "path": "docs/evidence/cycle30/narrower-removed-a.png",
+      "sha256": "02fb60d00e921c9adf8270f0ad0c08fe7e26d4e7f653b37fd1e620444028c07f"
+    },
+    {
+      "path": "docs/evidence/cycle30/stale-receipt.json",
+      "sha256": "d2ce9ed04b597800d6267e9fc7dcf111cb0ce457b93a6e85fde75634285ff960"
+    },
+    {
+      "path": "docs/evidence/cycle30/fallback-receipt.json",
+      "sha256": "12c8192aa0529f1551118b3024d973fc9dd4b8de40598f7a0559948c8b8b1684"
+    },
+    {
+      "path": "docs/evidence/cycle30/native-report-final.json",
+      "sha256": "1af70417291228736be7f6630d28b51fd8888a0e63324439e4c3856d33a9e2f2"
+    },
+    {
+      "path": "docs/evidence/cycle30/native-report-final.png",
+      "sha256": "dc74e43c9e854336d3223de908881e6d02d73ed199391e7dadac3d4943bf1847"
+    }
+  ],
+  "limits": [
+    "Controlled fixtures do not establish all-site correctness.",
+    "Human listening, comprehension, AT speech and owner-installed final operation remain UNKNOWN.",
+    "No whole-WCAG certification.",
+    "Liam1080p60 unchanged. Public video hosting and final submission remain pending."
+  ]
+}

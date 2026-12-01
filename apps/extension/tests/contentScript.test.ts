@@ -182,6 +182,79 @@ describe('extension boundary', () => {
     expect(apply.removedMonthlyOptionIds).toEqual([]);
   });
 
+  it('does not attribute a broad multi-checkbox label price to the first changed option', async () => {
+    document.body.innerHTML = '<label data-charge><input id="option-a" type="checkbox" checked> Option A monthly membership <span>$10.00/mo</span><input id="option-b" type="checkbox" checked> Option B monthly membership <span>$20.00/mo</span></label>';
+    const first = document.querySelector<HTMLInputElement>('#option-a')!;
+    const second = document.querySelector<HTMLInputElement>('#option-b')!;
+    const scan = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!scan.ok) throw new Error(scan.error);
+    expect(scan.report.financialCommitments).toHaveLength(2);
+    expect.soft(scan.selectedMonthlyOptionIds).toEqual([]);
+    const choice = scan.report.findings.find(item => item.ruleId === 'DP-001' && item.clearviewId === first.dataset.clearviewId)!;
+    expect(choice).toBeDefined();
+    const apply = await request({ source: 'clearview-panel', action: 'apply', documentToken: scan.documentToken, reportId: scan.reportId, findingIds: [choice.id] });
+    if (!apply.ok) throw new Error(apply.error);
+    expect(first.checked).toBe(false);
+    expect(second.checked).toBe(true);
+    expect.soft(apply.removedMonthlyOptionIds).toEqual([]);
+    expect(apply.selectedMonthlyOptionIds).toEqual([]);
+    const restored = await request({ source: 'clearview-panel', action: 'revert', documentToken: apply.documentToken });
+    if (!restored.ok) throw new Error(restored.error);
+    expect(first.checked).toBe(true);
+    expect(second.checked).toBe(true);
+    expect(restored.removedMonthlyOptionIds).toEqual([]);
+  });
+
+  it('keeps a neighboring price out of selected and removed extras when the checkbox has its own priced label', async () => {
+    document.body.innerHTML = '<div data-price-row><span id="base-price">Base plan $50/mo</span><label><input id="addon" type="checkbox" checked>Device membership <span>$10/mo</span></label></div>';
+    const checkbox = document.querySelector<HTMLInputElement>('#addon')!;
+    const scan = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!scan.ok) throw new Error(scan.error);
+    const outside = scan.report.financialCommitments.find(item => item.numericValue === 50)!;
+    const option = scan.report.financialCommitments.find(item => item.numericValue === 10)!;
+    expect.soft(scan.selectedMonthlyOptionIds).toEqual([option.id]);
+    expect.soft(outside).toMatchObject({ includedInTotals: false, isPreselected: false, exclusionReason: 'This price cannot be linked to one choice. Check the page before choosing.' });
+    const choice = scan.report.findings.find(item => item.ruleId === 'DP-001' && item.clearviewId === checkbox.dataset.clearviewId)!;
+    const apply = await request({ source: 'clearview-panel', action: 'apply', documentToken: scan.documentToken, reportId: scan.reportId, findingIds: [choice.id] });
+    if (!apply.ok) throw new Error(apply.error);
+    expect(checkbox.checked).toBe(false);
+    expect.soft(apply.removedMonthlyOptionIds).toEqual([option.id]);
+    expect(apply.selectedMonthlyOptionIds).toEqual([]);
+    expect.soft(apply.report.financialCommitments.find(item => item.id === outside.id)).toMatchObject({ includedInTotals: false, isPreselected: false, exclusionReason: 'This price cannot be linked to one choice. Check the page before choosing.' });
+    const restored = await request({ source: 'clearview-panel', action: 'revert', documentToken: apply.documentToken });
+    if (!restored.ok) throw new Error(restored.error);
+    expect(checkbox.checked).toBe(true);
+    expect.soft(restored.selectedMonthlyOptionIds).toEqual([option.id]);
+    expect(restored.removedMonthlyOptionIds).toEqual([]);
+  });
+
+  it.each(['nested', 'external'] as const)('keeps selected and removed price IDs bound to distinct %s option labels', async layout => {
+    document.body.innerHTML = layout === 'nested'
+      ? '<div data-charge><label><input id="option-a" type="checkbox" checked> A monthly membership <span>$10.00/mo</span></label><label><input id="option-b" type="checkbox" checked> B monthly membership <span>$20.00/mo</span></label></div>'
+      : '<div data-charge><input id="option-a" type="checkbox" checked><label for="option-a">A monthly membership <span>$10.00/mo</span></label><input id="option-b" type="checkbox" checked><label for="option-b">B monthly membership <span>$20.00/mo</span></label></div>';
+    const first = document.querySelector<HTMLInputElement>('#option-a')!;
+    const second = document.querySelector<HTMLInputElement>('#option-b')!;
+    const scan = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!scan.ok) throw new Error(scan.error);
+    const firstPrice = scan.report.financialCommitments.find(item => item.numericValue === 10)!;
+    const secondPrice = scan.report.financialCommitments.find(item => item.numericValue === 20)!;
+    expect(scan.selectedMonthlyOptionIds).toEqual([firstPrice.id, secondPrice.id]);
+    const choice = scan.report.findings.find(item => item.ruleId === 'DP-001' && item.clearviewId === first.dataset.clearviewId)!;
+    const apply = await request({ source: 'clearview-panel', action: 'apply', documentToken: scan.documentToken, reportId: scan.reportId, findingIds: [choice.id] });
+    if (!apply.ok) throw new Error(apply.error);
+    expect(first.checked).toBe(false);
+    expect(second.checked).toBe(true);
+    expect(apply.selectedMonthlyOptionIds).toEqual([secondPrice.id]);
+    expect(apply.removedMonthlyOptionIds).toEqual([firstPrice.id]);
+    expect(apply.report.summary.totalRecurringMonthly).toBe(20);
+    const restored = await request({ source: 'clearview-panel', action: 'revert', documentToken: apply.documentToken });
+    if (!restored.ok) throw new Error(restored.error);
+    expect(first.checked).toBe(true);
+    expect(second.checked).toBe(true);
+    expect(restored.selectedMonthlyOptionIds).toEqual([firstPrice.id, secondPrice.id]);
+    expect(restored.removedMonthlyOptionIds).toEqual([]);
+  });
+
   it('rejects stale Locate when the original price source changes after applying, then recovers on rescan', async () => {
     const scan = await request({ source: 'clearview-panel', action: 'scan' });
     if (!scan.ok) throw new Error(scan.error);

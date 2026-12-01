@@ -20,6 +20,7 @@ jobs:
       - run: npm run test:e2e
       - run: npm run test:contrast-extension
       - run: npm run test:extension-stale
+      - run: npm run test:extension-association
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -29,3 +30,6 @@ jobs:
             work/goal-cycle-29/extension-stale-*/receipt.json
             work/goal-cycle-29/extension-stale-*/*.png
             work/goal-cycle-29/extension-stale-*/run.log
+            work/goal-cycle-30/extension-association-*/receipt.json
+            work/goal-cycle-30/extension-association-*/*.png
+            work/goal-cycle-30/extension-association-*/run.log

@@ -1,4 +1,4 @@
-import { readFile, readdir } from 'node:fs/promises';
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { inflateRawSync } from 'node:zlib';
@@ -285,6 +285,46 @@ test('explicit add-on consent updates medical host and receipt totals, then rest
   await expect(portal.getByTestId('portal-monthly')).toHaveText('$29.99/mo');
   await expect(page.locator('.session-notice')).toContainText('Original page state restored.');
   await expect(page.locator('.protection-card>p').first()).not.toContainText('unchecked on this page');
+});
+
+test('ambiguous checkbox prices stay visible without false totals or removal claims', async ({ page }) => {
+  const portal = page.getByTestId('portal-root');
+  await portal.evaluate(node => {
+    const fixture = document.createElement('section');
+    fixture.style.cssText = 'color:#111827;background:#fff;font-size:16px;padding:24px';
+    fixture.innerHTML = '<h2>Fictional choice association check</h2><label data-price-row><input id="association-a" aria-label="Membership A" type="checkbox" checked>Membership A <span id="association-price-a">$10/mo</span><input id="association-b" aria-label="Membership B" type="checkbox" checked>Membership B <span id="association-price-b">$20/mo</span></label>';
+    node.replaceChildren(fixture);
+  });
+  await expect(page.locator('.other-price-reason')).toHaveCount(2);
+  await expect(page.locator('.receipt-association-note')).toContainText('2 prices could not be linked to a choice.');
+  await expect(page.getByRole('heading', { name: 'An option is already selected', exact: true })).toHaveCount(2);
+  await expect(page.locator('.receipt-empty')).toContainText('This does not mean the page is free.');
+  await expect(page.getByTestId('receipt-monthly')).toHaveCount(0);
+  for (const reason of await page.locator('.other-price-reason').all()) await expect(reason).toContainText('cannot be linked to one choice');
+  const source = page.locator('.other-prices button').first();
+  await source.click();
+  await expect(portal.locator('#association-price-a')).toHaveCSS('outline-style', 'solid');
+  const dialog = await review(page);
+  for (const choice of await dialog.getByRole('checkbox').all()) await choice.uncheck();
+  await dialog.locator('.choice-financial input').first().check();
+  await dialog.getByRole('button', { name: 'Apply Selected Changes' }).click();
+  await expect(portal.locator('#association-a')).not.toBeChecked();
+  await expect(portal.locator('#association-b')).toBeChecked();
+  await expect(page.locator('.receipt-change, .removed-charges')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'An option is already selected', exact: true })).toHaveCount(1);
+  await expect(page.locator('.other-price-reason')).toHaveCount(2);
+  const saved = parseAuditExport((await exportFile(page)).text);
+  expect(saved.report.summary.totalRecurringMonthly).toBe(0);
+  expect(saved.report.financialCommitments.every(item => !item.includedInTotals && item.exclusionReason?.includes('cannot be linked to one choice'))).toBe(true);
+  await mkdir('work/goal-cycle-30', { recursive: true });
+  await writeFile('work/goal-cycle-30/web-ambiguous-report.json', JSON.stringify(saved, null, 2));
+  await page.getByTestId('safe-toggle').click();
+  await expect(portal.locator('#association-a')).toBeChecked();
+  await expect(portal.locator('#association-b')).toBeChecked();
+  await importFile(page, JSON.stringify(saved));
+  await expect(page.locator('.other-price-reason')).toHaveCount(2);
+  await expect(page.locator('.other-prices button')).toHaveCount(0);
+  await expect(page.locator('.receipt-empty')).toContainText('This does not mean the page is free.');
 });
 
 test('repair review can be cancelled and cannot apply an empty selection', async ({ page }) => {

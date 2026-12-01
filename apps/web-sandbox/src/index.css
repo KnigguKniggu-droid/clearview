@@ -151,6 +151,7 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .receipt-heading h3 { display: flex; align-items: start; gap: 9px; font-size: 20px; line-height: 1.4; font-weight: 650; letter-spacing: -.35px; }
 .receipt-heading svg { color: var(--cv-action); margin-top: 2px; }
 .receipt-scope { color: var(--cv-muted); font-size: 16px; margin-top: 10px; }
+.receipt-association-note { margin: 12px 0; padding: 12px 16px; border-left: 4px solid #92400e; background: #fffbeb; color: #56300b; font-size: 16px; line-height: 1.6; }
 .receipt-totals { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: 16px; margin: 20px 0; }
 .receipt-total-card { min-width: 0; padding: 16px; border: 1.5px solid var(--cv-border); border-radius: 12px; background: var(--cv-section-tint); }
 .receipt-total-card-monthly { border-color: var(--cv-assistant-border); background: var(--cv-assistant-tint); }

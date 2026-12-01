@@ -1,0 +1,625 @@
+{
+  "checkedAt": "2026-12-01T12:01:07.476Z",
+  "status": "PASS",
+  "browser": "Chrome/159.0.8154.6",
+  "method": "Real unpacked Chromium extension; CDP Extensions.triggerAction invokes the toolbar action. No host permission changes.",
+  "checks": [
+    {
+      "name": "No page access before toolbar action",
+      "denied": true,
+      "error": "Cannot access contents of the page. Extension manifest must request permission to access the respective host."
+    },
+    {
+      "name": "Contrast threshold validated by normal/large 5.74:1 failures and a high-contrast control",
+      "controls": [
+        {
+          "label": "normal below7",
+          "violations": 1,
+          "incomplete": 0,
+          "data": [
+            {
+              "fgColor": "#666666",
+              "bgColor": "#ffffff",
+              "contrastRatio": 5.74,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "7:1"
+            }
+          ]
+        },
+        {
+          "label": "large below7",
+          "violations": 1,
+          "incomplete": 0,
+          "data": [
+            {
+              "fgColor": "#666666",
+              "bgColor": "#ffffff",
+              "contrastRatio": 5.74,
+              "fontSize": "21.0pt (28px)",
+              "fontWeight": "bold",
+              "messageKey": null,
+              "expectedContrastRatio": "7:1"
+            }
+          ]
+        },
+        {
+          "label": "high contrast",
+          "violations": 0,
+          "incomplete": 0,
+          "data": [
+            {
+              "fgColor": "#111827",
+              "bgColor": "#ffffff",
+              "contrastRatio": 17.73,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "7:1"
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "Initial instructions text contrast at 7:1 threshold",
+      "violations": [],
+      "incomplete": [],
+      "thresholds": [
+        "7:1"
+      ],
+      "measuredPasses": 14
+    },
+    {
+      "name": "Installed build matches the running manifest and stays together at 320px",
+      "text": "cv-c02e8584a8d001c0",
+      "versionName": "1.0.0 (cv-c02e8584a8d001c0)",
+      "font": 14,
+      "lines": 1,
+      "inside": true,
+      "passed": true
+    },
+    {
+      "name": "Expanded first-use help at 320px fits, uses16px text, passes7:1 and does not scan",
+      "open": true,
+      "viewport": 320,
+      "content": 320,
+      "font": 16,
+      "report": false,
+      "violations": [],
+      "incomplete": [],
+      "thresholds": [
+        "7:1"
+      ],
+      "measuredPasses": 26,
+      "passed": true
+    },
+    {
+      "name": "Installed build matches the running manifest and stays together at 420px",
+      "text": "cv-c02e8584a8d001c0",
+      "versionName": "1.0.0 (cv-c02e8584a8d001c0)",
+      "font": 14,
+      "lines": 1,
+      "inside": true,
+      "passed": true
+    },
+    {
+      "name": "Expanded first-use help at 420px fits, uses16px text, passes7:1 and does not scan",
+      "open": true,
+      "viewport": 420,
+      "content": 420,
+      "font": 16,
+      "report": false,
+      "violations": [],
+      "incomplete": [],
+      "thresholds": [
+        "7:1"
+      ],
+      "measuredPasses": 26,
+      "passed": true
+    },
+    {
+      "name": "Installed build matches the running manifest and stays together at 620px",
+      "text": "cv-c02e8584a8d001c0",
+      "versionName": "1.0.0 (cv-c02e8584a8d001c0)",
+      "font": 14,
+      "lines": 1,
+      "inside": true,
+      "passed": true
+    },
+    {
+      "name": "Expanded first-use help at 620px fits, uses16px text, passes7:1 and does not scan",
+      "open": true,
+      "viewport": 620,
+      "content": 620,
+      "font": 16,
+      "report": false,
+      "violations": [],
+      "incomplete": [],
+      "thresholds": [
+        "7:1"
+      ],
+      "measuredPasses": 26,
+      "passed": true
+    },
+    {
+      "name": "Local medical report through real sidepanel",
+      "totals": [
+        "$334.00",
+        "$29.99"
+      ],
+      "findings": "10"
+    },
+    {
+      "name": "Keyboard help disclosure preserves the source page and scan",
+      "passed": true
+    },
+    {
+      "name": "Native Tab and Enter open the focused review without changing the page",
+      "id": "change-review",
+      "outline": "3px",
+      "hidden": false,
+      "applyText": "Apply Selected Changes",
+      "sourceBeforeReview": {
+        "badges": 0,
+        "checked": true,
+        "label": null
+      },
+      "sourceAfterReview": {
+        "badges": 0,
+        "checked": true,
+        "label": null
+      },
+      "passed": true
+    },
+    {
+      "name": "Cancel Review returns focus without applying or changing the page",
+      "passed": true
+    },
+    {
+      "name": "Sidepanel 320px has no horizontal overflow",
+      "viewport": 320,
+      "content": 320
+    },
+    {
+      "name": "Sidepanel 420px has no horizontal overflow",
+      "viewport": 420,
+      "content": 420
+    },
+    {
+      "name": "Sidepanel 620px has no horizontal overflow",
+      "viewport": 620,
+      "content": 620
+    },
+    {
+      "name": "Warm review and all expanded disclosures text contrast at 7:1 threshold",
+      "violations": [],
+      "incomplete": [],
+      "thresholds": [
+        "7:1"
+      ],
+      "measuredPasses": 224
+    },
+    {
+      "name": "Rendered extension review automated WCAG A/AA rules",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "name": "Visible review action targets meet 44 by 44 CSS pixels",
+      "measured": 46,
+      "smallTargets": []
+    },
+    {
+      "name": "Self-hosted Inter font loaded",
+      "ui": true,
+      "data": true,
+      "faces": [
+        {
+          "family": "Inter",
+          "status": "loaded",
+          "weight": "100 900"
+        }
+      ],
+      "computed": "Inter, sans-serif"
+    },
+    {
+      "name": "Current monthly extra is linked to its real option source",
+      "text": "$29.99/month in extras selected on the website. Included in the monthly total below.",
+      "passed": true
+    },
+    {
+      "name": "Selected issue filter remains visually distinct in forced colors",
+      "filters": [
+        {
+          "selected": true,
+          "appearance": {
+            "decoration": "underline",
+            "weight": "400",
+            "borderStyle": "solid",
+            "borderWidth": "1px",
+            "background": "rgb(0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "marker": "none"
+          }
+        },
+        {
+          "selected": false,
+          "appearance": {
+            "decoration": "none",
+            "weight": "400",
+            "borderStyle": "solid",
+            "borderWidth": "1px",
+            "background": "rgb(0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "marker": "none"
+          }
+        },
+        {
+          "selected": false,
+          "appearance": {
+            "decoration": "none",
+            "weight": "400",
+            "borderStyle": "solid",
+            "borderWidth": "1px",
+            "background": "rgb(0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "marker": "none"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "Reduced motion disables amount settlement",
+      "reduced": true,
+      "animation": "none"
+    },
+    {
+      "name": "Changed page blocks Apply before any unreviewed selection changes",
+      "passed": true
+    },
+    {
+      "name": "Apply Selected Changes returns focus to Restore Original Page",
+      "passed": true
+    },
+    {
+      "name": "Actual unrelated-window tab activation preserves applied report and Restore",
+      "originalWindow": 419909953,
+      "otherWindow": 419909955,
+      "passed": true
+    },
+    {
+      "name": "Default selection repairs access while preserving chosen subscription",
+      "passed": true
+    },
+    {
+      "name": "Score count-up settles to actual report values",
+      "during": [
+        88,
+        75
+      ],
+      "settled": [
+        {
+          "label": "Trust checks: 100 out of 100",
+          "displayed": 100
+        },
+        {
+          "label": "Access checks: 100 out of 100",
+          "displayed": 100
+        }
+      ]
+    },
+    {
+      "name": "Active repair panel text contrast at 7:1 threshold",
+      "violations": [],
+      "incomplete": [],
+      "thresholds": [
+        "7:1"
+      ],
+      "measuredPasses": 66
+    },
+    {
+      "name": "Explicitly selected local repair and live receipt",
+      "totals": [
+        "$334.00",
+        "$0.00"
+      ],
+      "findings": "0",
+      "checkboxChecked": false
+    },
+    {
+      "name": "Successful Apply retains one full polite operation message",
+      "text": "7 page targets changed for 10 findings. 0 skipped. 0 could not be applied. Before you pay or agree, check the site’s final checkout or payment summary for the amount due now and each recurring charge, including its billing period.",
+      "role": "status",
+      "live": "polite",
+      "copies": 1,
+      "passed": true
+    },
+    {
+      "name": "Real page badges use 14px civic colors and repaired text is at least16px",
+      "measurements": [
+        {
+          "symbol": "✓",
+          "title": "ClearView · adjusted",
+          "badgeSize": "14px",
+          "badgeColor": "rgb(6, 95, 70)",
+          "badgeBackground": "rgb(236, 253, 245)",
+          "targetSize": "16px"
+        },
+        {
+          "symbol": "✓",
+          "title": "ClearView · adjusted",
+          "badgeSize": "14px",
+          "badgeColor": "rgb(6, 95, 70)",
+          "badgeBackground": "rgb(236, 253, 245)",
+          "targetSize": "16px"
+        },
+        {
+          "symbol": "✓",
+          "title": "ClearView · adjusted",
+          "badgeSize": "14px",
+          "badgeColor": "rgb(6, 95, 70)",
+          "badgeBackground": "rgb(236, 253, 245)",
+          "targetSize": null
+        },
+        {
+          "symbol": "✓",
+          "title": "ClearView · adjusted",
+          "badgeSize": "14px",
+          "badgeColor": "rgb(6, 95, 70)",
+          "badgeBackground": "rgb(236, 253, 245)",
+          "targetSize": null
+        },
+        {
+          "symbol": "✓",
+          "title": "ClearView · adjusted",
+          "badgeSize": "14px",
+          "badgeColor": "rgb(6, 95, 70)",
+          "badgeBackground": "rgb(236, 253, 245)",
+          "targetSize": "16px"
+        },
+        {
+          "symbol": "✓",
+          "title": "ClearView · option cleared",
+          "badgeSize": "14px",
+          "badgeColor": "rgb(6, 95, 70)",
+          "badgeBackground": "rgb(236, 253, 245)",
+          "targetSize": null
+        },
+        {
+          "symbol": "✓",
+          "title": "ClearView · adjusted",
+          "badgeSize": "14px",
+          "badgeColor": "rgb(6, 95, 70)",
+          "badgeBackground": "rgb(236, 253, 245)",
+          "targetSize": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "Compact repair badges preserve the medical progress row bounds",
+      "left": 321,
+      "right": 1119,
+      "minimumChildLeft": 353,
+      "maximumChildRight": 1084,
+      "passed": true
+    },
+    {
+      "name": "Only the verified selected monthly extra is struck from the receipt",
+      "summary": "$29.99/month in selected extras unchecked on this page. Check the site’s final checkout summary for the amount due now and recurring charges. This does not cancel a subscription.",
+      "strike": "$29.99/mo",
+      "collapsed": false,
+      "passed": true
+    },
+    {
+      "name": "Expanded verification guidance text contrast at 7:1 threshold",
+      "violations": [],
+      "incomplete": [],
+      "thresholds": [
+        "7:1"
+      ],
+      "measuredPasses": 67
+    },
+    {
+      "name": "Optional verification guidance opens and closes by keyboard while financial warnings stay visible",
+      "exists": true,
+      "open": false,
+      "label": "How to check label and keyboard changes",
+      "height": 68,
+      "financialWarningVisible": true,
+      "passed": true
+    },
+    {
+      "name": "Applied-state Restore reach from the top of the whole panel",
+      "measurements": [
+        {
+          "width": 320,
+          "height": 568,
+          "buttonTop": 1118.015625,
+          "buttonBottom": 1170.015625,
+          "buttonHeight": 52,
+          "summaryTop": 717.265625,
+          "scrollNeeded": 602.015625
+        },
+        {
+          "width": 320,
+          "height": 640,
+          "buttonTop": 1118.015625,
+          "buttonBottom": 1170.015625,
+          "buttonHeight": 52,
+          "summaryTop": 717.265625,
+          "scrollNeeded": 530.015625
+        },
+        {
+          "width": 420,
+          "height": 640,
+          "buttonTop": 896.65625,
+          "buttonBottom": 948.65625,
+          "buttonHeight": 52,
+          "summaryTop": 574.09375,
+          "scrollNeeded": 308.65625
+        }
+      ]
+    },
+    {
+      "name": "Injected stale Restore preserves historical evidence without claiming current repair state",
+      "method": "One PAGE_CHANGED response injected in isolated panel; no source revert performed",
+      "heading": "Previous scan — rescan needed",
+      "receiptHeading": "Last-Scanned Amounts",
+      "history": "Previous operation. These counts describe an earlier operation. Scan again to check the page’s current state. 7 page targets changed for 10 findings. 0 skipped. 0 could not be applied. Before you pay or agree, check the site’s final checkout or payment summary for the amount due now and each recurring charge, including its billing period.",
+      "mutationDisabled": true,
+      "recoveryEnabled": true,
+      "summary": "Previous scan — rescan neededLast scan recorded 7 repaired page items. Their current state is unknown. Scan again before relying on this report. These changes do not make the entire page safe or certified.$29.99/month in extras recorded as unchecked at the last scan. Check the site’s final checkout summary for the amount due now and recurring charges. This does not cancel a subscription.Scan this page againScan again before applying or restoring changes. Later conflicting changes are preserved.Some earlier changes may not be visible. Scan again before checking keyboard access and screen-reader field names.How to check label and keyboard changesUse Tab to check that you can reach the changed controls. Read the field names with your screen reader and check that each name describes the field correctly. Activate a control only when you intend to perform its action.",
+      "extraSummary": "$29.99/month in extras recorded as unchecked at the last scan. Check the site’s final checkout summary for the amount due now and recurring charges. This does not cancel a subscription.",
+      "passed": true
+    },
+    {
+      "name": "Stale recovery action fits at 320px",
+      "width": 320,
+      "content": 320,
+      "height": 52,
+      "top": 421.828125,
+      "bottom": 473.828125,
+      "label": "Scan this page again",
+      "disabled": false,
+      "passed": true
+    },
+    {
+      "name": "Stale recovery action fits at 420px",
+      "width": 420,
+      "content": 420,
+      "height": 52,
+      "top": 347.0625,
+      "bottom": 399.0625,
+      "label": "Scan this page again",
+      "disabled": false,
+      "passed": true
+    },
+    {
+      "name": "Stale repair panel text contrast at 7:1 threshold",
+      "violations": [],
+      "incomplete": [],
+      "thresholds": [
+        "7:1"
+      ],
+      "measuredPasses": 63
+    },
+    {
+      "name": "Keyboard rescan clears stale history and focuses the refreshed summary",
+      "focused": true,
+      "top": 20.703125,
+      "bottom": 77.890625,
+      "viewportHeight": 900,
+      "outlineWidth": "3px",
+      "outlineStyle": "solid",
+      "recoveryRemoved": true,
+      "passed": true
+    },
+    {
+      "name": "Completed rescan preserves focus after the user tabs to another control",
+      "method": "Real scan response paused in isolated panel; real Tab navigation before release",
+      "label": "Charges & choices",
+      "isFilter": true,
+      "focusKept": true,
+      "passed": true
+    },
+    {
+      "name": "Keyboard Restore at 320x568 restores the explicitly changed checkbox",
+      "tabsFromScan": 2,
+      "focused": true,
+      "top": 258.03125,
+      "bottom": 310.03125,
+      "height": 52,
+      "viewportHeight": 568,
+      "passed": true
+    },
+    {
+      "name": "Detached repair session expires and a newly reviewed set can be applied",
+      "passed": true
+    },
+    {
+      "name": "Navigation clears the old report",
+      "passed": true
+    },
+    {
+      "name": "Live W3C educational page audit",
+      "url": "https://www.w3.org/WAI/demos/bad/before/home.html",
+      "findings": 44,
+      "scores": [
+        100,
+        0
+      ]
+    },
+    {
+      "name": "Public source locate highlights a real page element",
+      "highlighted": 1,
+      "passed": true
+    },
+    {
+      "name": "Locate-only confirmation survives the temporary page pulse",
+      "text": "Source located. The page scrolled to it and briefly outlined it. No fees or choices changed. You can use Find on Page again.",
+      "notice": "Source located: Free Penguins (3.88:1). No fees or choices changed. The location confirmation stays beside this source in the report.",
+      "passed": true
+    },
+    {
+      "name": "Live W3C local repairs",
+      "findings": 41,
+      "scores": [
+        100,
+        0
+      ],
+      "badges": 3
+    },
+    {
+      "name": "Live W3C exact captured attributes restored",
+      "exactRollback": true,
+      "remainingBadges": 0
+    },
+    {
+      "name": "Cross-tab change clears report and requires its own toolbar grant",
+      "passed": true,
+      "message": "Page access is not available. Select the page and click its ClearView toolbar icon, then scan again."
+    },
+    {
+      "name": "Restricted chrome:// page reports unsupported access",
+      "passed": true,
+      "message": "Page access is not available. Select the page and click its ClearView toolbar icon, then scan again."
+    }
+  ],
+  "screenshots": [
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-panel-initial-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-help-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-panel-initial-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-help-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-panel-initial-620.png",
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-help-620.png",
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-panel-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-panel-preview-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-panel-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-panel-preview-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-panel-620.png",
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-panel-preview-620.png",
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-forced-colors.png",
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-panel-reduced-motion.png",
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-medical-panel-before.png",
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-verification-guidance-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-panel-active-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-panel-active-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-panel-active-620.png",
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-panel-verified-removal.png",
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-medical-panel-after.png",
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-stale-restore-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-stale-restore-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-w3c-panel-before.png",
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-w3c-panel-after.png",
+    "docs/evidence/extension-runtime-2026-12-01T12-00-55.747Z/extension-restricted-page-message.png"
+  ]
+}

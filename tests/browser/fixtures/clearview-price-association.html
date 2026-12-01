@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ClearView fictional price association fixture</title>
+  <style>
+    body { margin: 24px; color: #111827; background: white; font: 18px/1.6 system-ui,sans-serif; }
+    main { max-width: 900px; margin: auto; }
+    form { border: 1px solid #374151; padding: 24px; }
+    label,[data-price-row] { display: block; padding: 16px; }
+    input { width: 20px; height: 20px; }
+    .price { white-space: nowrap; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Fictional price association test</h1>
+  <p>Local sample only. No real payment or personal data.</p>
+  <h2 id="case-title"></h2>
+  <form id="choices" action="/never-submit" method="post"></form>
+</main>
+<script>
+  const layouts = {
+    implicit: '<label data-charge><input id="a" type="checkbox" checked> Option A monthly membership <span class="price" id="price-a">$10.00/mo</span><br><input id="b" type="checkbox" checked> Option B monthly membership <span class="price" id="price-b">$20.00/mo</span></label>',
+    mixed: '<div data-price-row><input id="a" type="checkbox" checked> Option A monthly membership <span class="price" id="price-a">$10.00/mo</span><br><input id="b" type="checkbox"> Option B monthly membership <span class="price" id="price-b">$20.00/mo</span></div>',
+    distinct: '<label data-charge><input id="a" type="checkbox" checked> Option A monthly membership <span class="price" id="price-a">$10.00/mo</span></label><label data-charge><input id="b" type="checkbox" checked> Option B monthly membership <span class="price" id="price-b">$20.00/mo</span></label>',
+    external: '<input id="a" type="checkbox" checked><label for="a" data-charge>Option A monthly membership <span class="price" id="price-a">$10.00/mo</span></label><input id="b" type="checkbox" checked><label for="b" data-charge>Option B monthly membership <span class="price" id="price-b">$20.00/mo</span></label>',
+    narrower: '<div data-price-row>Base service <span class="price" id="price-b">$50.00/mo</span><label><input id="a" type="checkbox" checked> Optional monthly membership <span class="price" id="price-a">$10.00/mo</span></label></div>',
+  };
+  const kind = new URLSearchParams(location.search).get('case') || 'implicit';
+  document.querySelector('#case-title').textContent = kind;
+  document.querySelector('#choices').innerHTML = layouts[kind] || layouts.implicit;
+  window.fixtureEvents = [];
+  window.fixtureSubmissions = 0;
+  window.originalPriceA = document.querySelector('#price-a');
+  window.originalPriceB = document.querySelector('#price-b');
+  for (const input of document.querySelectorAll('input')) for (const type of ['input', 'change']) input.addEventListener(type, event => window.fixtureEvents.push({ id: event.target.id, type: event.type, checked: event.target.checked }));
+  document.querySelector('form').addEventListener('submit', event => { event.preventDefault(); window.fixtureSubmissions++; });
+</script>
+</body>
+</html>
