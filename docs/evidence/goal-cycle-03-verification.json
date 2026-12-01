@@ -1,0 +1,77 @@
+{
+  "checkedAt": "2026-11-30T23:59:56.004448+00:00",
+  "status": "PASS",
+  "sourceParent": "f33caf685aef300d8ddcf7376e6bb6b01a817d36",
+  "unitIntegration": {
+    "total": 284,
+    "analyzer": 128,
+    "reporting": 52,
+    "extension": 104
+  },
+  "lint": "PASS",
+  "typecheck": "PASS",
+  "build": "PASS",
+  "webBrowser": {
+    "passed": 43,
+    "seconds": 52.9,
+    "base": "http://127.0.0.1:4181"
+  },
+  "reflowRegression": {
+    "viewports": [
+      320,
+      375
+    ],
+    "cases": 4,
+    "baselineDocumentWidth": 483,
+    "afterFix": "Fits before Apply, after Apply and after Restore",
+    "financialOptIn": [
+      false,
+      true
+    ],
+    "exactSourceRestore": "PASS"
+  },
+  "extension": {
+    "unchangedFilesVerified": 25,
+    "runtimeReceiptReuse": "Cycle02 side-panel39 and fallback39; identical built files, not fresh runtime runs"
+  },
+  "download": {
+    "sha256": "0aee7bf1e6245d6418ccc23b009d69366cb0d258e20f77b305a43503ef809f96",
+    "bytes": 450764
+  },
+  "assets": [
+    "index-BwlYXbi2.css",
+    "index-XmuTZF5w.js"
+  ],
+  "evidenceHashes": [
+    {
+      "path": "work/goal-cycle-03/verify.log",
+      "sha256": "469e44b4af82c17d3d9292cde507c8dfa66f81dff7c897d210c3f77e7e968cee"
+    },
+    {
+      "path": "work/goal-cycle-03/web.log",
+      "sha256": "06a0b732ed3e1de4edf209f2be306217cadaee07d58e91e1614b1596729d7c54"
+    },
+    {
+      "path": "work/goal-cycle-03/reflow-baseline.log",
+      "sha256": "ef44ff27c87567a1098edf286c54ab4277ef9e1ef5a94b61f1f28b0d4226aaa2"
+    },
+    {
+      "path": "work/goal-cycle-03/reflow-fixed.log",
+      "sha256": "2ed4edfcbb6b7f66f847e457f52639876a1710619ca8f0fb02c1f0fb3d891eef"
+    },
+    {
+      "path": "work/goal-cycle-03/visual/receipt-320.png",
+      "sha256": "21be0713b9fb81126fea05b0c094ccccdd792b66282dccc702c0e25a531a6a9f"
+    },
+    {
+      "path": "work/goal-cycle-03/visual/receipt-375.png",
+      "sha256": "1b07004c12ba8591aed2662a0e3d001d4a1da2fc59f6d4417a8746483ec689d8"
+    }
+  ],
+  "limits": [
+    "Source portal text can still require horizontal scrolling; containment is not full reflow conformance.",
+    "Native owner-installed final Apply/Restore UNKNOWN",
+    "Human screen-reader use and actual browser zoom UNKNOWN",
+    "Participant comprehension and continuous audio listening UNKNOWN"
+  ]
+}

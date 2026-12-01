@@ -1,6 +1,6 @@
 # Improvement cycle 02 — November 30, 2026
 
-Status: verified locally; publication verification pending.
+Status: published and verified. Runtime `f33caf685aef300d8ddcf7376e6bb6b01a817d36` is on GitHub and live at https://clearview-brown.vercel.app/.
 
 ## Repair marker accuracy
 
@@ -21,11 +21,15 @@ The focused unit and browser regressions failed before the fix and pass afterwar
 
 Machine evidence: [verification receipt](evidence/goal-cycle-02-verification.json). Failed intermediate runs remain local. The old failed extension screenshot directory is deliberately not included in this release.
 
+## Production verification
+
+Vercel deployment `dpl_ANdRS2Vpjr6yWeuaZggsS4LB6wqF` is Ready. All 34 static files and five route/header checks pass. All 39 production browser tests pass in 54.5 seconds. See [file identity](evidence/goal-cycle-02-deployment.json) and [production results](evidence/goal-cycle-02-production.json). GitHub Actions run [46539934957](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46539934957) completed successfully for the exact runtime commit. See the [CI receipt](evidence/goal-cycle-02-ci.json).
+
 ## Same-session visual and media audit
 
 The existing **Audit Clearview Accessibility Copy** Google AI conversation received the actual corrected product screenshot and a separate older-runtime fee-framing proof. It recognized the single progress markers and the visible fee. It did not establish motion, audio timing, or WCAG conformance. Its remaining suggestions concern clipped peripheral text in the fee-specific shot and whether the receipt's removal wording could imply subscription cancellation. These are hypotheses for the next bounded review, not reasons to silently change the frozen capture source.
 
-The media worker reproduced the fee being covered by a sticky header. Actual scrolling moved the fee text from CSS y92.25–112.25 to y350.25–370.25. All three text hit-test samples then reached the fee. The immutable rehearsal passed 53 checks, verified 18 screenshot hashes and 28 built asset hashes, and received native1920 and640px visual review. This proves that particular fee view; separate source and receipt shots are still needed. Two six-second native1080p60 motion proofs are prepared but not yet recorded at this checkpoint. Liam and R14 remain unchanged.
+The media worker reproduced the fee being covered by a sticky header. Actual scrolling moved the fee text from CSS y92.25–112.25 to y350.25–370.25. All three text hit-test samples then reached the fee. The immutable rehearsal passed 53 checks, verified 18 screenshot hashes and 28 built asset hashes, and received native1920 and640px visual review. This proves that particular fee view; separate source and receipt shots are still needed. Two six-second native 1080p60 motion proofs are now recorded on runtime f33caf. Each decodes all360 frames. Root verified all116 frozen-manifest files and reviewed13 encoded samples per clip plus native frames. The medical choice/Apply and internet$55 result pass this bounded review. Final composition remains on hold: the fee is hidden during Liam�s36.30�37.32second phrase; caveat framing and the extension count mismatch also remain. Liam and R14 remain unchanged.
 
 ## Limits
 

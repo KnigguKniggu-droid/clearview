@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-11-30T23:50:26.4899102Z",
+  "status": "PASS",
+  "sourceRevision": "f33caf685aef300d8ddcf7376e6bb6b01a817d36",
+  "base": "https://clearview-brown.vercel.app",
+  "passed": 39,
+  "seconds": 54.5,
+  "deploymentId": "dpl_ANdRS2Vpjr6yWeuaZggsS4LB6wqF",
+  "deploymentStatus": "Ready",
+  "logSha256": "5b91877c837447ee8208f0c89a94396fe925d5fb2ed17fddedd78060a76ba8b9"
+}

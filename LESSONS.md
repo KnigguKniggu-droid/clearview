@@ -1,5 +1,10 @@
 # Verified lessons
 
+## Responsive state coverage — November 30
+
+- Recheck layout after mutations. Baseline, review, saved-report, and installation checks missed a post-Apply483px document at320/375px. An automatic minimum width on one grid item widened both columns when source text grew. Give the source grid item `min-width:0` and verify both financial-selection paths through Apply and Restore.
+- Containing a source viewport's overflow protects the assistant layout but does not make non-reflowing source text conformant. Keep that distinction in reports and avoid broad WCAG claims.
+
 ## Owned repair markers — November 30
 
 - An applied finding does not always mean its target received a DOM mutation. A child can inherit a parent's repaired style. Show a repair marker only for a record with an owned patch. Preserve the child's outcome and separate controls' identities. Unit and real-browser regressions reproduce duplicate markers and verify conflict-aware cleanup.

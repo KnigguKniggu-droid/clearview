@@ -110,7 +110,7 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .charge-source-action { display: block; font-size: 16px; color: var(--cv-action); margin-top: 8px; }
 .portal-viewport { max-height: calc(100vh - 370px); min-height: 430px; overflow: auto; overscroll-behavior: contain; scrollbar-color: #6B7280 #E5E7EB; scrollbar-width: thin; }
 .portal-caption { display: block; padding: 12px 0 0; color: var(--cv-muted); font-size: 14px; line-height: 1.6; }
-.guard-column { min-width: 0; }
+.portal-column,.guard-column { min-width: 0; }
 .guard-column>.pane-heading { min-height: 64px; padding: 16px 20px; border: 1.5px solid var(--cv-assistant-border); border-radius: 12px; background: var(--cv-assistant-tint); color: var(--cv-action); }
 .guard-column>.pane-heading h2 { font-size: 20px; }
 .review-state { color: var(--cv-muted); font-size: 14px; white-space: nowrap; }
