@@ -1,3 +1,15 @@
+## Active continuous-improvement goal — cycle 07, November 30
+
+This section supersedes older release summaries below. Runtime `036753b1a58583db9eb03feebd87cc90965b37a4` is pushed and live. Vercel `dpl_Hbt5Q9sxD2sof25ki3mEPSDfv8vB` is Ready. After a failed or timed-out page change, retained counts, amounts, scores and result text now explicitly describe the previous scan. Rescan is required. Fully successful nonempty Apply keeps one complete polite status message, with the redundant lower copy removed. Partial/skipped/conflicted/Restore outcomes remain available. Financial opt-in, source binding and conflict-aware Restore are unchanged.
+
+Verified:327 tests/lint/types/build;44 real unpacked extension checks;39 fallback checks;46 local browser tests44.0s. Production34 exact files,8 routes/headers,3 missing404s; actual download matches all25 tested files; previous/current documents pass explicit opt-in/Apply/exactRestore. Public ZIP454087bytes SHA5e2b177c14a596fed475c371871e26a2ad9b462ad3ef9a35c41faf7181f9d6d6. Only ZIP changed;33 web files match cycle06. Next staging predecessor is parentwork/vercel-goal-cycle-07. Runtime CI46555120227 completed successfully.
+
+The original Google audit conversation was recovered through history, same identity, and received actual320/420 screenshots. Next bounded recommendations: a nearby explicit Rescan control and less dense supporting guidance. Root checked W3C cognitive guidance and GOV.UK details advice; essential warnings and consent must stay visible. These recommendations are not participant-test findings.
+
+Video: new parentwork/video-v14 pipeline preserves frozen painters/map/quality and monitors exact owned processes at requested100ms.40 fault tests and2 tiny Windows child tests passed.46 pixel regressions/7 archived anchors and36-frame exit encode passed; longer profiles are in progress. Fullfilm remains unapproved pending profile review. R14 is still the complete delivered film. No memory-saving or human listening claim.
+
+The goal remains active. Human AT, actual zoom, comprehension, listening and native owner-installed final Apply/Restore remain UNKNOWN. Public video hosting/final Devpost still need separate authorization and eligibility confirmation.
+
 ## Active continuous-improvement goal — cycle 06, November 30
 
 This section supersedes older release summaries below. Runtime `1a87fd8ea7c7496af264ff5ae665de31d03070ab` is pushed and live. Vercel `dpl_854CDBb7RuCVkzP4ZNA8YCJmMKej` is Ready. Restore now precedes the long accessibility guidance; financial caveats remain above it. Whole-panel reach improves 261.97 px at320 and187.58 px at420. Two Tabs from Scan focus the complete52 px Restore button at320x568; Enter restores the selected checkbox. No above-the-fold or human AT claim.

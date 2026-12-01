@@ -126,3 +126,12 @@
 - Validate model-supplied primary citations. SC3.2.4 does not demand identical prose, and a clear-label URL does not substantiate a chunking claim.
 - Inspect edit-boundary state, not just settled movie frames. Two valid shots can create a false consent reset when spliced. Preserve the actual chronological choice and disclose any held frame.
 - Static typography/contrast proofs do not establish motion, listening quality, comprehension or full-film readiness. A small screenshot crop cannot prove above-fold placement in the whole browser.
+
+
+## Cycle07 verified lessons
+
+- A failed or timed-out mutation can leave useful prior evidence visible. Label every dependent summary as historical, not only the error paragraph. Keep mutation disabled until explicit rescan; do not replace evidence with invented current values.
+- Deduplicate only a proven complete, nonempty successful Apply copy. Keep the mounted polite status and partial/conflict/Restore details. One visible paragraph is not proof of one screen-reader announcement.
+- Export tests must keep object-URL stubs alive until their owned delayed revocations complete. Fast standalone tests concealed the timer leak; the integrated suite exposed it. Preserve the original failing log.
+- Record monitored process activity, not just startup samples. Earlier short video proofs had no encoder/decoder samples. OS per-process peak memory cannot be summed into a simultaneous peak, but an individual measured peak exceeding the budget must fail.
+- Monitoring/logging errors must never skip cleanup of exact owned child handles. Independent fault tests found this before the new media pipeline was approved.
