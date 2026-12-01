@@ -1,3 +1,11 @@
+## Cycles43–44 local candidate — December 1, 2026 UTC
+
+The local candidate is cv-b7ccd4161985d657. It corrects bounded image/associated-label naming, excludes plaintext-only editable text (including case variants) from findings and prices, and rejects finding Locate when the accepted source element/name has changed. Full verify passed745 unit/deployment tests, lint, types and builds. Actual browser AX matched26 naming and6 form-label cases; helper bytes remain identical in the final build. Local web E2E passed102. Actual extension candidate passed25 integrated checks; the indirect referenced-label probe passed38 after Google proposed that edge. Additional native stale35, association30, reference37 and fragmented70 checks passed. No deployment or new CI success is claimed by this entry.
+
+Both Cycle42 CI attempts failed and remain recorded: obsolete screenshot expectation, then first-reference-panel timeout with unknown cause. The harness now waits for the installed toolbar listener and preserves the unchanged assertions. Prior static brief remains published. See docs/GOAL_CYCLE_43.md and docs/GOAL_CYCLE_44.md for bounded evidence. Next staging predecessor is W/work/vercel-goal-cycle-42. Root owns source commit, public release verification and complete exact-head CI.
+
+The existing Google audit conversation is retained. Warm Civic Daylight, opt-in, source binding, Restore, and accepted Liam1080p60 film remain. Owner-browser denials remain binding. Human AT/listening/comprehension and whole-WCAG conformance remain UNKNOWN; public film hosting and final submission/eligibility remain pending. Goal ACTIVE.
+
 ## Cycle 39 presentation audit — December 1, 2026 UTC
 
 Eight encoded medical-handoff samples retain the necessary no-payment context. No film edit is justified. Native caption16 is readable; initial blank video presentation recovered after reload, with cause UNKNOWN. Same Google image critique corrected for one frame-boundary and one text-source error. Movie, Liam and 26 player/media/caption files unchanged. See docs/GOAL_CYCLE_39.md. Full goal remains ACTIVE. Next evidence-led lead: distinguish repeatable private-player presentation loss from a one-off recovered state before any player change. Exact Cycle38 runtime/CI/publication below remain current.

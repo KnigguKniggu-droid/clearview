@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 1,
+  "kind": "curated synthetic fixture evidence",
+  "publication": "pending",
+  "rawLogsIncluded": false,
+  "method": "Exact Chromium AX nodes matched to local fixture DOM targets, then compared with compiled analyzer output. No repair calls.",
+  "candidate": "cv-de3869f14f0fdb15",
+  "browser": "Chrome/159.0.8154.6",
+  "controlNames": {
+    "capturedAt": "2026-12-01T15:45:05.368Z",
+    "status": "CANDIDATE_26_CASE_AX_PARITY_PASSED",
+    "cases": [
+      {
+        "id": "image-alt-link",
+        "newCandidateOnlyCase": false,
+        "browserRole": "link",
+        "browserName": "Read the guide",
+        "analyzerName": "Read the guide",
+        "unnamedFinding": false,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      },
+      {
+        "id": "empty-alt-link",
+        "newCandidateOnlyCase": false,
+        "browserRole": "link",
+        "browserName": "",
+        "analyzerName": "",
+        "unnamedFinding": true,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      },
+      {
+        "id": "descendant-aria-link",
+        "newCandidateOnlyCase": false,
+        "browserRole": "link",
+        "browserName": "Read the guide",
+        "analyzerName": "Read the guide",
+        "unnamedFinding": false,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      },
+      {
+        "id": "direct-text-link",
+        "newCandidateOnlyCase": false,
+        "browserRole": "link",
+        "browserName": "Read the guide",
+        "analyzerName": "Read the guide",
+        "unnamedFinding": false,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      },
+      {
+        "id": "own-aria-link",
+        "newCandidateOnlyCase": false,
+        "browserRole": "link",
+        "browserName": "Read the guide",
+        "analyzerName": "Read the guide",
+        "unnamedFinding": false,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      },
+      {
+        "id": "image-alt-button",
+        "newCandidateOnlyCase": false,
+        "browserRole": "button",
+        "browserName": "Open the guide",
+        "analyzerName": "Open the guide",
+        "unnamedFinding": false,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      },
+      {
+        "id": "direct-text-button",
+        "newCandidateOnlyCase": false,
+        "browserRole": "button",
+        "browserName": "Open the guide",
+        "analyzerName": "Open the guide",
+        "unnamedFinding": false,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      },
+      {
+        "id": "own-aria-button",
+        "newCandidateOnlyCase": false,
+        "browserRole": "button",
+        "browserName": "Open the guide",
+        "analyzerName": "Open the guide",
+        "unnamedFinding": false,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      },
+      {
+        "id": "text-decorative-link",
+        "newCandidateOnlyCase": false,
+        "browserRole": "link",
+        "browserName": "Read the guide",
+        "analyzerName": "Read the guide",
+        "unnamedFinding": false,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      },
+      {
+        "id": "named-anchor",
+        "newCandidateOnlyCase": false,
+        "browserRole": "generic",
+        "browserName": "",
+        "analyzerName": "",
+        "unnamedFinding": false,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      },
+      {
+        "id": "hidden-img",
+        "newCandidateOnlyCase": false,
+        "browserRole": "link",
+        "browserName": "",
+        "analyzerName": "",
+        "unnamedFinding": true,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      },
+      {
+        "id": "aria-hidden-img",
+        "newCandidateOnlyCase": false,
+        "browserRole": "link",
+        "browserName": "",
+        "analyzerName": "",
+        "unnamedFinding": true,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      },
+      {
+        "id": "presentation-img",
+        "newCandidateOnlyCase": false,
+        "browserRole": "link",
+        "browserName": "",
+        "analyzerName": "",
+        "unnamedFinding": true,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      },
+      {
+        "id": "display-none-img",
+        "newCandidateOnlyCase": false,
+        "browserRole": "link",
+        "browserName": "",
+        "analyzerName": "",
+        "unnamedFinding": true,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      },
+      {
+        "id": "opacity-zero-img",
+        "newCandidateOnlyCase": false,
+        "browserRole": "link",
+        "browserName": "Transparent guide",
+        "analyzerName": "Transparent guide",
+        "unnamedFinding": false,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      },
+      {
+        "id": "mixed-text-img",
+        "newCandidateOnlyCase": false,
+        "browserRole": "link",
+        "browserName": "Read the guide",
+        "analyzerName": "Read the guide",
+        "unnamedFinding": false,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      },
+      {
+        "id": "own-aria-overrides",
+        "newCandidateOnlyCase": false,
+        "browserRole": "link",
+        "browserName": "Visit the guide",
+        "analyzerName": "Visit the guide",
+        "unnamedFinding": false,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      },
+      {
+        "id": "missing-ref-text",
+        "newCandidateOnlyCase": false,
+        "browserRole": "link",
+        "browserName": "Read the guide",
+        "analyzerName": "Read the guide",
+        "unnamedFinding": false,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      },
+      {
+        "id": "missing-ref-img",
+        "newCandidateOnlyCase": false,
+        "browserRole": "link",
+        "browserName": "Read the guide",
+        "analyzerName": "Read the guide",
+        "unnamedFinding": false,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      },
+      {
+        "id": "cyclic-ref",
+        "newCandidateOnlyCase": false,
+        "browserRole": "link",
+        "browserName": "First reference",
+        "analyzerName": "First reference",
+        "unnamedFinding": false,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      },
+      {
+        "id": "self-ref",
+        "newCandidateOnlyCase": false,
+        "browserRole": "link",
+        "browserName": "Read the guide",
+        "analyzerName": "Read the guide",
+        "unnamedFinding": false,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      },
+      {
+        "id": "ref-img",
+        "newCandidateOnlyCase": false,
+        "browserRole": "link",
+        "browserName": "Referenced guide",
+        "analyzerName": "Referenced guide",
+        "unnamedFinding": false,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      },
+      {
+        "id": "hidden-ref-text",
+        "newCandidateOnlyCase": false,
+        "browserRole": "link",
+        "browserName": "Hidden referenced guide",
+        "analyzerName": "Hidden referenced guide",
+        "unnamedFinding": false,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      },
+      {
+        "id": "hidden-ref-img",
+        "newCandidateOnlyCase": false,
+        "browserRole": "link",
+        "browserName": "Hidden referenced guide",
+        "analyzerName": "Hidden referenced guide",
+        "unnamedFinding": false,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      },
+      {
+        "id": "labelledby-overrides-aria",
+        "newCandidateOnlyCase": false,
+        "browserRole": "link",
+        "browserName": "Referenced priority name",
+        "analyzerName": "Referenced priority name",
+        "unnamedFinding": false,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      },
+      {
+        "id": "closed-details-button",
+        "newCandidateOnlyCase": true,
+        "browserRole": "button",
+        "browserName": "Open guide details",
+        "analyzerName": "Open guide details",
+        "unnamedFinding": false,
+        "nameMatchesBrowser": true,
+        "findingMatchesBrowser": true
+      }
+    ],
+    "baselineCases": 10,
+    "edgeCases": 15,
+    "addedCandidateCases": 1,
+    "namesMatchingBrowser": 26,
+    "findingsMatchingBrowser": 26,
+    "unnamedFindings": 5,
+    "falsePositiveIds": [],
+    "falseNegativeIds": [],
+    "nameMismatchIds": []
+  },
+  "formLabels": {
+    "capturedAt": "2026-12-01T15:45:09.239Z",
+    "status": "CANDIDATE_6_FORM_LABEL_CASE_PARITY_PASSED",
+    "cases": [
+      {
+        "id": "text-image-label",
+        "browserRole": "textbox",
+        "browserName": "Account name",
+        "analyzerName": "Account name",
+        "hasControlLabel": true,
+        "missingLabelFindings": []
+      },
+      {
+        "id": "checkbox-image-label",
+        "browserRole": "checkbox",
+        "browserName": "Receive reminders",
+        "analyzerName": "Receive reminders",
+        "hasControlLabel": true,
+        "missingLabelFindings": []
+      },
+      {
+        "id": "text-text-label",
+        "browserRole": "textbox",
+        "browserName": "Account name",
+        "analyzerName": "Account name",
+        "hasControlLabel": true,
+        "missingLabelFindings": []
+      },
+      {
+        "id": "checkbox-text-label",
+        "browserRole": "checkbox",
+        "browserName": "Receive reminders",
+        "analyzerName": "Receive reminders",
+        "hasControlLabel": true,
+        "missingLabelFindings": []
+      },
+      {
+        "id": "text-empty-alt-label",
+        "browserRole": "textbox",
+        "browserName": "",
+        "analyzerName": "",
+        "hasControlLabel": false,
+        "missingLabelFindings": [
+          {
+            "ruleId": "WCAG-3.3.2",
+            "isAutoRepairable": true
+          }
+        ]
+      },
+      {
+        "id": "checkbox-empty-alt-label",
+        "browserRole": "checkbox",
+        "browserName": "",
+        "analyzerName": "",
+        "hasControlLabel": false,
+        "missingLabelFindings": [
+          {
+            "ruleId": "WCAG-3.3.2",
+            "isAutoRepairable": true
+          }
+        ]
+      }
+    ],
+    "namesMatchingBrowser": 6,
+    "labelPresenceMatchingBrowser": 6,
+    "findingsMatchingBrowser": 6,
+    "missingLabelFindings": 2,
+    "repairCalls": 0
+  },
+  "analyzerDomSha256": "9e952217bd3d51c67d82359eb03dcf2eb985311568be07497d92b831567fd3a2",
+  "artifactUnchanged": true,
+  "ownedBrowsersClosed": true,
+  "limits": [
+    "Bounded authored fixtures, not full AccName or WCAG conformance.",
+    "Not an owner-installed browser or screen-reader speech test.",
+    "No private entered values were used to waive parity mismatches.",
+    "The 92 earlier Wikipedia findings remain unclassified.",
+    "This component run predates the final stale-Locate extension fix."
+  ],
+  "finalLocalCandidate": "cv-b7ccd4161985d657",
+  "finalAnalyzerDomSha256": "9e952217bd3d51c67d82359eb03dcf2eb985311568be07497d92b831567fd3a2",
+  "analyzerDomUnchangedInFinalBuild": true
+}

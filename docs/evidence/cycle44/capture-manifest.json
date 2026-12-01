@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "publication": "pending",
+  "captures": [
+    {
+      "file": "extension-scan-panel.png",
+      "bytes": 75532,
+      "sha256": "d694904a6cafacfbaa94e37640de95ad225c03722f0bc55a4565a1488ce2d4a4",
+      "width": 360,
+      "height": 957,
+      "build": "cv-b7ccd4161985d657",
+      "caption": "Actual docked extension panel on synthetic fixture showing 12 dollars monthly and five issues; image alone does not prove privacy.",
+      "synthetic": true,
+      "visuallyInspected": true,
+      "unaltered": true
+    }
+  ],
+  "limits": "Unaltered synthetic screenshots; no owner data. Screenshots show visible states, not full accessibility, privacy, usability, or listening verification."
+}

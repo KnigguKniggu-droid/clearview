@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "kind": "curated actual-extension synthetic fixture evidence",
+  "publication": "pending",
+  "rawLogsIncluded": false,
+  "method": "Owned isolated Chromium loaded the real unpacked extension, waited for the actual service worker and toolbar listener, opened its actual docked panel, and sent Scan and Locate. No Apply or Restore.",
+  "before": {
+    "capturedAt": "2026-12-01T15:45:05.487Z",
+    "finishedAt": "2026-12-01T15:45:06.898Z",
+    "build": "1.0.0 (cv-de3869f14f0fdb15)",
+    "status": "FAIL",
+    "passed": 23,
+    "failed": 2,
+    "exitCode": 1,
+    "contentScriptSha256": "5e2f80c23b6c2228bea49bba7bfac5677ea40f14429f97ada26fd1b43e7dbf47",
+    "distributionFileCount": 25,
+    "checks": [
+      {
+        "name": "All 25 distribution files recorded before run",
+        "passed": true
+      },
+      {
+        "name": "Frozen candidate build matches root signal",
+        "passed": true
+      },
+      {
+        "name": "Extension permissions unchanged",
+        "passed": true
+      },
+      {
+        "name": "Actual Scan response belongs to the exact owned document",
+        "passed": true
+      },
+      {
+        "name": "alt-link: no false WCAG-4.1.2",
+        "passed": true
+      },
+      {
+        "name": "alt-button: no false WCAG-4.1.2",
+        "passed": true
+      },
+      {
+        "name": "role-link: no false WCAG-4.1.2",
+        "passed": true
+      },
+      {
+        "name": "role-button: no false WCAG-4.1.2",
+        "passed": true
+      },
+      {
+        "name": "ordered-button: no false WCAG-4.1.2",
+        "passed": true
+      },
+      {
+        "name": "labelled-input: no false WCAG-3.3.2",
+        "passed": true
+      },
+      {
+        "name": "labelled-checkbox: no false WCAG-3.3.2",
+        "passed": true
+      },
+      {
+        "name": "empty-link: genuinely unnamed control still warns",
+        "passed": true
+      },
+      {
+        "name": "empty-button: genuinely unnamed control still warns",
+        "passed": true
+      },
+      {
+        "name": "empty-input: genuinely unlabelled field still warns",
+        "passed": true
+      },
+      {
+        "name": "empty-checkbox: genuinely unlabelled field still warns",
+        "passed": true
+      },
+      {
+        "name": "Complete actual Scan response excludes every private sentinel",
+        "passed": true
+      },
+      {
+        "name": "Public price and monthly total remain exactly 12",
+        "passed": true
+      },
+      {
+        "name": "Scan leaves entered contents, checkbox states and source nodes unchanged",
+        "passed": true
+      },
+      {
+        "name": "Named image button retains its real repairable tabindex finding",
+        "passed": true
+      },
+      {
+        "name": "Actual Locate request keeps the original document/report/source identity",
+        "passed": true
+      },
+      {
+        "name": "Changing only IMG alt causes actual stale rejection",
+        "passed": false
+      },
+      {
+        "name": "Panel visibly marks the previous report stale and offers Rescan",
+        "passed": false
+      },
+      {
+        "name": "Rejected Locate leaves entered contents, checkbox states and tabindex unchanged",
+        "passed": true
+      },
+      {
+        "name": "Only actual Scan and Locate requests were sent",
+        "passed": true
+      },
+      {
+        "name": "All 25 distribution files remain byte-identical",
+        "passed": true
+      }
+    ],
+    "staleUI": {
+      "summary": "5 possible issues to review",
+      "recoveryEnabled": false,
+      "sourceButtonsDisabled": false
+    }
+  },
+  "after": {
+    "capturedAt": "2026-12-01T15:53:19.579Z",
+    "finishedAt": "2026-12-01T15:53:20.987Z",
+    "build": "1.0.0 (cv-b7ccd4161985d657)",
+    "status": "PASS",
+    "passed": 25,
+    "failed": 0,
+    "exitCode": 0,
+    "contentScriptSha256": "35d3d873afc60bac54b5536f6f359a2cf8939da561e1816e80f3ef9a70b9fb1f",
+    "distributionFileCount": 25,
+    "checks": [
+      {
+        "name": "All 25 distribution files recorded before run",
+        "passed": true
+      },
+      {
+        "name": "Frozen candidate build matches root signal",
+        "passed": true
+      },
+      {
+        "name": "Extension permissions unchanged",
+        "passed": true
+      },
+      {
+        "name": "Actual Scan response belongs to the exact owned document",
+        "passed": true
+      },
+      {
+        "name": "alt-link: no false WCAG-4.1.2",
+        "passed": true
+      },
+      {
+        "name": "alt-button: no false WCAG-4.1.2",
+        "passed": true
+      },
+      {
+        "name": "role-link: no false WCAG-4.1.2",
+        "passed": true
+      },
+      {
+        "name": "role-button: no false WCAG-4.1.2",
+        "passed": true
+      },
+      {
+        "name": "ordered-button: no false WCAG-4.1.2",
+        "passed": true
+      },
+      {
+        "name": "labelled-input: no false WCAG-3.3.2",
+        "passed": true
+      },
+      {
+        "name": "labelled-checkbox: no false WCAG-3.3.2",
+        "passed": true
+      },
+      {
+        "name": "empty-link: genuinely unnamed control still warns",
+        "passed": true
+      },
+      {
+        "name": "empty-button: genuinely unnamed control still warns",
+        "passed": true
+      },
+      {
+        "name": "empty-input: genuinely unlabelled field still warns",
+        "passed": true
+      },
+      {
+        "name": "empty-checkbox: genuinely unlabelled field still warns",
+        "passed": true
+      },
+      {
+        "name": "Complete actual Scan response excludes every private sentinel",
+        "passed": true
+      },
+      {
+        "name": "Public price and monthly total remain exactly 12",
+        "passed": true
+      },
+      {
+        "name": "Scan leaves entered contents, checkbox states and source nodes unchanged",
+        "passed": true
+      },
+      {
+        "name": "Named image button retains its real repairable tabindex finding",
+        "passed": true
+      },
+      {
+        "name": "Actual Locate request keeps the original document/report/source identity",
+        "passed": true
+      },
+      {
+        "name": "Changing only IMG alt causes actual stale rejection",
+        "passed": true
+      },
+      {
+        "name": "Panel visibly marks the previous report stale and offers Rescan",
+        "passed": true
+      },
+      {
+        "name": "Rejected Locate leaves entered contents, checkbox states and tabindex unchanged",
+        "passed": true
+      },
+      {
+        "name": "Only actual Scan and Locate requests were sent",
+        "passed": true
+      },
+      {
+        "name": "All 25 distribution files remain byte-identical",
+        "passed": true
+      }
+    ],
+    "staleUI": {
+      "summary": "Previous scan — rescan needed",
+      "recoveryEnabled": true,
+      "sourceButtonsDisabled": true
+    }
+  },
+  "change": "Only the descendant image alt changed after Scan. The first candidate accepted stale Locate; the final candidate returned STALE_REPORT and showed recovery.",
+  "omitted": [
+    "Document tokens",
+    "Report UUIDs",
+    "Source tab and target identifiers",
+    "Absolute local paths",
+    "Raw responses and logs"
+  ],
+  "limits": [
+    "Synthetic local page only.",
+    "No owner-installed extension or live merchant session verified.",
+    "No broad privacy or accessibility certification."
+  ]
+}

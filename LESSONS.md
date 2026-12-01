@@ -1,3 +1,12 @@
+## Verified cycles43–44 lessons
+
+- Browser naming and visible price text need different rules. Image alternatives and opacity-zero descendants can name a control. Explicit hidden label references also need a distinct boundary. Compare bounded cases to actual browser accessibility nodes before changing the collector.
+- A valid associated form label can consist of an image alternative. Share authored-label resolution with the control-name helper while retaining the stricter form-label requirement.
+- An unchanged finding tuple does not prove its source name is unchanged. Keep original element/name bindings private to the accepted report. Check the requested finding before and after highlighting; do not refresh authority during Locate.
+- Do not use a full style signature for repeated Locate. The extension's own highlight style would invalidate an unchanged source.
+- Exclude editable text from the complete report, not only monetary totals. HTML contenteditable keywords are case-insensitive. The uppercase plaintext-only counterexample put private text into a total until both collection paths were corrected.
+- A passing replacement test cannot erase the prior failure. Keep the stale-Locate 23/2 baseline and the two failed Cycle42 CI runs alongside their bounded corrections. Startup-listener evidence does not establish an earlier CI timeout's cause.
+
 ## Verified cycle38 lessons
 
 - Count labels need the correct subject. Zero findings can coexist with identified charges; an ambiguous “items” label can obscure this distinction without losing any data.

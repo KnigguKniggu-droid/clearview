@@ -10,7 +10,7 @@ export interface PriceCandidate {
   ranges: TextRange[];
   idOffset: string;
 }
-const editable = 'input, textarea, [contenteditable="true"], [contenteditable=""], [contenteditable="plaintext-only"]';
+const editable = 'input, textarea, [contenteditable="true" i], [contenteditable=""], [contenteditable="plaintext-only" i]';
 const inlineTags = /^(?:SPAN|STRONG|B|EM|SMALL|SUP|SUB|S|DEL|STRIKE|I|U|INS|MARK|ABBR)$/;
 const maxFragments = 64;
 const maxCharacters = 256;

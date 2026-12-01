@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "publication": "pending",
+  "captures": [
+    {
+      "file": "ax-name-fixture.png",
+      "bytes": 75748,
+      "sha256": "f0c719838155a8f9cd726864e9caa523842a00262c0fc64cc27f997c3f767ab6",
+      "width": 1280,
+      "height": 1806,
+      "build": "cv-de3869f14f0fdb15",
+      "caption": "Synthetic 26-case naming fixture; headings are separate from test controls.",
+      "synthetic": true,
+      "visuallyInspected": true,
+      "unaltered": true
+    },
+    {
+      "file": "form-label-fixture.png",
+      "bytes": 24901,
+      "sha256": "d3efe0680b5beda5deb2b6cf090fe9d4b8ddda421b882e3ddcc14b1e187c625e",
+      "width": 1280,
+      "height": 900,
+      "build": "cv-de3869f14f0fdb15",
+      "caption": "Six synthetic label controls; text fields blank and checkboxes unchecked.",
+      "synthetic": true,
+      "visuallyInspected": true,
+      "unaltered": true
+    },
+    {
+      "file": "extension-stale-panel.png",
+      "bytes": 76003,
+      "sha256": "46d3a80585bc7f67bb63cdd50a501d9000a9455b395d53881aedad6f294a7004",
+      "width": 360,
+      "height": 957,
+      "build": "cv-b7ccd4161985d657",
+      "caption": "Actual docked extension panel after rejected stale Locate; visible rescan action.",
+      "synthetic": true,
+      "visuallyInspected": true,
+      "unaltered": true
+    }
+  ],
+  "limits": "Unaltered synthetic screenshots; no owner data. Screenshots show visible states, not full accessibility, privacy, usability, or listening verification."
+}

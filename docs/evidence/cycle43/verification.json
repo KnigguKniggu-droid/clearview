@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "status": "local verification passed; publication and new CI pending",
+  "candidate": "cv-b7ccd4161985d657",
+  "unitAndDeployment": {
+    "analyzer": 420,
+    "reporting": 53,
+    "extension": 243,
+    "deployment": 29,
+    "total": 745
+  },
+  "webEndToEnd": {
+    "passed": 102,
+    "failed": 0,
+    "scope": "local web build",
+    "assets": [
+      "index-DW_MwuJ-.js",
+      "index-BNVZPu0S.css"
+    ],
+    "note": "These named web assets were unchanged by the later index re-export and stale-Locate extension fix."
+  },
+  "lint": "passed",
+  "typechecks": "passed",
+  "build": "passed",
+  "historicalCI": [
+    {
+      "runId": 46678255838,
+      "head": "314d3e06a2e66db2740557167a0366dab0511164",
+      "status": "failure",
+      "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46678255838",
+      "observedCause": "Obsolete screenshot width assertion expected 1440; declared image decoded 1265. Corrected source also updated the unreached PNG-only assertion."
+    },
+    {
+      "runId": 46680600730,
+      "head": "9e4d198db017a81959020fc88f257008c9de8aa7",
+      "status": "failure",
+      "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46680600730",
+      "observedFailure": "Web E2E passed. First reference-price fixture timed out waiting for actual side panel before Scan. Later five fixtures completed.",
+      "cause": "UNKNOWN"
+    }
+  ],
+  "testSetupCorrection": {
+    "file": "tests/browser/receipt-reference-price.mjs",
+    "change": "Await the installed background worker and chrome.action.onClicked.hasListeners() before each normal toolbar action; record readiness diagnostics.",
+    "localPassed": 37,
+    "localFailed": 0,
+    "localExitCode": 0,
+    "fixtureCount": 6,
+    "toolbarRequests": 6,
+    "build": "1.0.0 (cv-861638a01939fd3a)",
+    "limits": "The local readiness observation does not prove the unknown cause of the prior CI timeout. Assertions, timeout, action count and no-retry policy were preserved."
+  },
+  "additionalActualExtensionFixtures": [
+    {
+      "name": "price association",
+      "capturedAt": "2026-12-01T15:54:29.287Z",
+      "status": "PASS",
+      "passed": 30,
+      "failed": 0,
+      "exitCode": 0,
+      "exitCodeSource": "root-observed command exit",
+      "scope": "owned isolated Chromium synthetic fixtures"
+    },
+    {
+      "name": "fragmented prices",
+      "capturedAt": "2026-12-01T15:54:33.455Z",
+      "status": "PASS",
+      "passed": 70,
+      "failed": 0,
+      "exitCode": 0,
+      "exitCodeSource": "receipt",
+      "scope": "owned isolated Chromium synthetic fixtures"
+    },
+    {
+      "name": "stale evidence",
+      "capturedAt": "2026-12-01T15:54:42.664Z",
+      "status": "PASS",
+      "passed": 35,
+      "failed": 0,
+      "exitCode": 0,
+      "exitCodeSource": "root-observed command exit",
+      "scope": "owned isolated Chromium synthetic fixtures"
+    },
+    {
+      "name": "reference prices",
+      "capturedAt": "2026-12-01T15:55:09.586Z",
+      "status": "PASS",
+      "passed": 37,
+      "failed": 0,
+      "exitCode": 0,
+      "exitCodeSource": "receipt",
+      "scope": "owned isolated Chromium synthetic fixtures"
+    },
+    {
+      "name": "external referenced names",
+      "capturedAt": "2026-12-01T15:55:51.927Z",
+      "status": "PASS",
+      "passed": 38,
+      "failed": 0,
+      "exitCode": 0,
+      "exitCodeSource": "receipt",
+      "scope": "owned isolated Chromium synthetic fixtures",
+      "observed": "External aria-labelledby text and IMG alt changes rejected with STALE_REPORT while button outerHTML stayed unchanged. Explicit rescan then Locate succeeded with a new report ID on the original button. All 25 distribution files remained identical."
+    }
+  ],
+  "finalWebModuleHashes": {
+    "index-DW_MwuJ-.js": "68099d31fed7d11cc645e831dc9ab6f44933935bce60c893ea793950487c1f0d",
+    "index-BNVZPu0S.css": "f02a1305694644928acdf2c2dfa2f53cc27a5b35656455009f380b1394710b6d"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "curated synthetic report-data privacy evidence",
+  "publication": "pending",
+  "rawLogsIncluded": false,
+  "baseline": {
+    "method": "Existing compiled analyzer imported into JSDOM; 15 synthetic fixtures; no repairs or external resource loading.",
+    "result": "Plaintext-only editable text appeared in DP-002 and WCAG-1.4.3 finding evidence. Lowercase fixture financial entries excluded it; adjacent public monthly price remained12.",
+    "transmissionTested": false
+  },
+  "tests": {
+    "initial": {
+      "passed": 8,
+      "failed": 13,
+      "exitCode": 1
+    },
+    "genericTextGuardOnly": {
+      "passed": 12,
+      "failed": 9,
+      "exitCode": 1,
+      "remainingCaseVariantFailure": {
+        "publicMonthlyAmount": 12,
+        "syntheticPrivateMonthlyAmount": 317,
+        "incorrectMonthlyTotal": 329
+      }
+    },
+    "final": {
+      "dedicatedReportPrivacyTests": 21,
+      "relatedFocusedTestsPassed": 127,
+      "allAnalyzerTestsPassed": 420,
+      "exitCode": 0,
+      "adjacentPublicMonthlyTotal": 12,
+      "syntheticMarkerAnywhereInReport": false
+    }
+  },
+  "fix": {
+    "sharedTextExclusion": "input, textarea, and true/empty/plaintext-only editable ancestors; case-insensitive enumerated keywords",
+    "priceCollectorChange": "Case-insensitive flags for existing true and plaintext-only editable exclusions only.",
+    "conservativePolicy": "A false child inside an editable ancestor remains excluded. Public false content outside an editor is still collectable."
+  },
+  "actualExtension": {
+    "build": "1.0.0 (cv-b7ccd4161985d657)",
+    "passed": 25,
+    "failed": 0,
+    "privacyMarkerCheck": true,
+    "publicMonthlyTotalCheck": true,
+    "sourceUnchangedCheck": true,
+    "actions": [
+      "scan",
+      "locate"
+    ],
+    "repairsApplied": false
+  },
+  "limits": [
+    "Synthetic markers only; no real user secrets tested.",
+    "No proof of exfiltration in the baseline.",
+    "Not a complete privacy certification, export-path audit, or editable-content conformance claim.",
+    "No owner browser, audio listening, or assistive-technology speech verification."
+  ],
+  "finalLocalModuleHashes": {
+    "dom.js": "9e952217bd3d51c67d82359eb03dcf2eb985311568be07497d92b831567fd3a2",
+    "priceFragments.js": "04be262b3e1c2eaf8982e845b978e413709111242f5e8374eef2991abd88deeb"
+  }
+}

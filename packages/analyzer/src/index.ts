@@ -8,6 +8,7 @@ import { registerReport } from './dom';
 import type { AuditReport, AuditRoot } from './types';
 
 export * from './types';
+export { accessibleName } from './dom';
 export { AMBIGUOUS_PRICE_CHOICE_REASON, resolvePriceChoice } from './priceChoice';
 export {applySafeMode,revertSafeMode,highlightElement} from './autoRepair';
 export {parseColor,relativeLuminance,contrastRatio,resolveBackground,getContrastRatio,composite} from './contrast';

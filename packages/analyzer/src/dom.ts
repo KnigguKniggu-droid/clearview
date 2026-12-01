@@ -111,13 +111,16 @@ export function isVisible(element: Element): boolean {
   return true;
 }
 export const normalize = (text: string | null | undefined): string => (text ?? '').replace(/\s+/g, ' ').trim();
+// Keep the existing conservative ancestor policy, including false child islands:
+// an editable ancestor is still a private text boundary for report collection.
+const privateTextContent = 'input, textarea, [contenteditable="true" i], [contenteditable=""], [contenteditable="plaintext-only" i]';
 export function ownText(element: Element): string {
-  if(element.closest('input, textarea, [contenteditable="true"], [contenteditable=""]'))return '';
+  if(element.closest(privateTextContent))return '';
   return normalize(Array.from(element.childNodes).filter(node => node.nodeType === 3).map(node => node.textContent).join(' '));
 }
 export function visibleText(element: Element, exclude?: (candidate: Element) => boolean): string {
   if (exclude?.(element)) return '';
-  if(element.closest('input, textarea, [contenteditable="true"], [contenteditable=""]'))return '';
+  if(element.closest(privateTextContent))return '';
   return normalize(Array.from(element.childNodes).map(node => node.nodeType === 3 ? node.textContent : node.nodeType === 1 && isVisible(node as Element) ? visibleText(node as Element, exclude) : '').join(' '));
 }
 export function labelText(element: Element): string {
@@ -125,14 +128,56 @@ export function labelText(element: Element): string {
   const labels = Array.from(element.ownerDocument.querySelectorAll('label')).filter(label => label.htmlFor === id && id || label.contains(element));
   return normalize(labels.map(label => visibleText(label)).join(' '));
 }
-export function accessibleName(element: Element): string {
+// Names and visible financial text have different semantics. In particular,
+// opacity-zero content can name a control, and image alternatives are not prices.
+function nameHidden(element: Element): boolean {
+  if (element.closest('[hidden], [aria-hidden="true"], [inert]')) return true;
+  for (let current: Element | null = element; current; current = current.parentElement) {
+    const style = styleOf(current);
+    if (style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse') return true;
+    if (current.tagName === 'DETAILS' && !current.hasAttribute('open') && element !== current && !current.querySelector('summary')?.contains(element)) return true;
+  }
+  return false;
+}
+function referencedName(element: Element): string {
   const references = element.getAttribute('aria-labelledby')?.trim().split(/\s+/) ?? [];
-  const referenced = normalize(references.map(id => {const target=element.ownerDocument.getElementById(id);return target ? visibleText(target) : '';}).join(' '));
-  return referenced || normalize(element.getAttribute('aria-label')) || labelText(element) || visibleText(element) || normalize(element.getAttribute('title')) || normalize(element.getAttribute('alt'));
+  return normalize(references.map(id => {
+    const target = element.ownerDocument.getElementById(id);
+    // A referenced hidden subtree can supply its authored alternative. Do not
+    // follow another labelledby chain: self/cyclic references use contents.
+    return target ? descendantName(target, true, nameHidden(target)) : '';
+  }).join(' '));
+}
+function descendantName(element: Element, inReference: boolean, includeHidden: boolean): string {
+  if (element.closest(privateTextContent) || element.closest('[data-clearview-badge], [data-clearview-ignore], script, style, template, noscript')) return '';
+  if (!includeHidden && nameHidden(element)) return '';
+  const role = element.getAttribute('role');
+  if (element.tagName === 'IMG' || role === 'img') {
+    if (role === 'presentation' || role === 'none') return '';
+    return (!inReference && referencedName(element)) || normalize(element.getAttribute('aria-label'))
+      || (element.tagName === 'IMG' ? normalize(element.getAttribute('alt')) : '');
+  }
+  return nameFromContent(element, inReference, includeHidden);
+}
+function nameFromContent(element: Element, inReference = false, includeHidden = false): string {
+  if (element.closest(privateTextContent)) return '';
+  return normalize(Array.from(element.childNodes).map(node => node.nodeType === 3 ? node.textContent
+    : node.nodeType === 1 ? descendantName(node as Element, inReference, includeHidden) : '').join(' '));
+}
+function authoredLabelName(element: Element): string {
+  const authoredName = referencedName(element) || normalize(element.getAttribute('aria-label'));
+  if (authoredName) return authoredName;
+  const id = element.id;
+  const labels = Array.from(element.ownerDocument.querySelectorAll('label')).filter(label => label.htmlFor === id && id || label.contains(element));
+  return normalize(labels.map(label => nameFromContent(label)).join(' '));
+}
+export function accessibleName(element: Element): string {
+  return authoredLabelName(element) || nameFromContent(element)
+    || normalize(element.getAttribute('title')) || normalize(element.getAttribute('alt'));
 }
 export function hasControlLabel(element: Element): boolean {
-  const references = element.getAttribute('aria-labelledby')?.trim().split(/\s+/) ?? [];
-  return Boolean(normalize(element.getAttribute('aria-label')) || labelText(element) || references.some(id => {const target=element.ownerDocument.getElementById(id);return target ? visibleText(target) : '';}));
+  // Persistent form labels exclude title/placeholder/value and arbitrary contents.
+  return Boolean(authoredLabelName(element));
 }
 export function finding(element: Element, ruleId: string, category: FindingCategory, severity: FindingSeverity, title: string, explanation: string, action: string, repairable: boolean, evidence?: string): AuditFinding {
   const clearviewId = elementId(element);

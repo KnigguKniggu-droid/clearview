@@ -1,4 +1,4 @@
-import { applySafeMode, highlightElement, resolvePriceChoice, revertSafeMode, scanDocument } from '@clearview/analyzer';
+import { accessibleName, applySafeMode, highlightElement, resolvePriceChoice, revertSafeMode, scanDocument } from '@clearview/analyzer';
 import type { AuditReport, FinancialCommitment, RepairSnapshot } from '@clearview/analyzer';
 import { isGuardRequest } from './protocol';
 import type { GuardResponse, OperationResult } from './protocol';
@@ -68,6 +68,8 @@ if (!guardWindow.__clearviewGuardInstalled) {
   let removalEvidence: OptionEvidence[] = [];
   const documentToken = crypto.randomUUID();
   let lastReport: AuditReport | null = null;
+  // Names and element identities stay private and belong to the accepted report.
+  const findingSources = new Map<string, { element: HTMLElement; name: string }>();
   let reportId = '';
   let reportUrl = '';
   let operationPending = false;
@@ -109,7 +111,11 @@ if (!guardWindow.__clearviewGuardInstalled) {
           // old totals/repair state with current source or removal evidence.
           // The preflight only detects drift; it never adopts new review authority
           // or drops the snapshot needed for conflict-aware Restore after Rescan.
-          const changed = () => location.href !== reportUrl || locateSignature(scanDocument(document)) !== locateSignature(lastReport!);
+          const sourceId = message.clearviewId!;
+          const findingSource = lastReport!.findings.some(item => item.clearviewId === sourceId);
+          const binding = findingSources.get(sourceId);
+          const sourceChanged = () => findingSource && (!binding || uniqueSource(sourceId) !== binding.element || accessibleName(binding.element) !== binding.name);
+          const changed = () => sourceChanged() || location.href !== reportUrl || locateSignature(scanDocument(document)) !== locateSignature(lastReport!);
           const staleResponse = { ok: false, code: 'STALE_REPORT', error: 'The page changed after this scan. Scan page again before locating a source or using these results.' } as const;
           if (changed()) {
             sendResponse(staleResponse);
@@ -132,6 +138,11 @@ if (!guardWindow.__clearviewGuardInstalled) {
           lastReport = scanDocument(document);
           reportId = crypto.randomUUID();
           reportUrl = location.href;
+          findingSources.clear();
+          for (const sourceId of new Set(lastReport.findings.map(item => item.clearviewId))) {
+            const element = uniqueSource(sourceId);
+            if (element) findingSources.set(sourceId, { element, name: accessibleName(element) });
+          }
         }
         if (operation?.action === 'apply') operation.appliedNodes = lastReport.repairSummary.nodes;
         const selectedMonthlyOptionIds = [...new Set(optionCandidates(lastReport, lastReport.findings.map(item => item.id)).map(candidate => candidate.item.id))];

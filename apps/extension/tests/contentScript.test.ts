@@ -348,6 +348,90 @@ describe('extension boundary', () => {
     expect(form.getAttribute('action')).toBe('/changed-checkout');
   });
 
+  it('rejects Locate after a finding image name changes without adopting new review authority', async () => {
+    document.body.innerHTML = '<button tabindex="2"><img alt="Original help destination"></button>';
+    const scan = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!scan.ok) throw new Error(scan.error);
+    const finding = scan.report.findings.find(item => item.ruleId === 'WCAG-2.4.3')!;
+    const button = document.querySelector('button')!;
+    document.querySelector('img')!.alt = 'Changed help destination';
+    const message = { source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, reportId: scan.reportId, clearviewId: finding.clearviewId } as const;
+    expect(await request(message)).toMatchObject({ ok: false, code: 'STALE_REPORT' });
+    expect(await request(message)).toMatchObject({ ok: false, code: 'STALE_REPORT' });
+    expect(button.style.outline).toBe('');
+    expect(button.tabIndex).toBe(2);
+    expect(JSON.stringify(scan)).not.toContain('Original help destination');
+    expect(JSON.stringify(scan)).not.toContain('Changed help destination');
+  });
+
+  it('rejects Locate when a finding image name changes during its highlight reaction', async () => {
+    let armed = false;
+    const tag = 'cv-locate-image-name';
+    customElements.define(tag, class extends HTMLElement {
+      static observedAttributes = ['style'];
+      attributeChangedCallback() {
+        if (!armed || !this.style.outline) return;
+        armed = false;
+        this.querySelector('img')!.alt = 'Changed during highlight';
+      }
+    });
+    document.body.innerHTML = `<${tag} role="button" tabindex="2"><img alt="Original help destination"></${tag}>`;
+    const scan = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!scan.ok) throw new Error(scan.error);
+    const finding = scan.report.findings.find(item => item.ruleId === 'WCAG-2.4.3')!;
+    armed = true;
+    const result = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, reportId: scan.reportId, clearviewId: finding.clearviewId });
+    expect(armed).toBe(false);
+    expect(result).toMatchObject({ ok: false, code: 'STALE_REPORT' });
+    expect(document.querySelector<HTMLElement>(tag)!.tabIndex).toBe(2);
+  });
+
+  it('keeps repeated unchanged image-name Locate on the original report despite highlight styles', async () => {
+    document.body.innerHTML = '<button tabindex="2"><img alt="Original help destination"></button>';
+    const scan = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!scan.ok) throw new Error(scan.error);
+    const finding = scan.report.findings.find(item => item.ruleId === 'WCAG-2.4.3')!;
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      const located = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, reportId: scan.reportId, clearviewId: finding.clearviewId });
+      if (!located.ok) throw new Error(located.error);
+      expect(located.report).toBe(scan.report);
+      expect(located.reportId).toBe(scan.reportId);
+      expect(document.querySelector('button')!.style.outline).toContain('3px');
+    }
+    document.querySelector('img')!.alt = 'Changed after repeated Locate';
+    expect(await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, reportId: scan.reportId, clearviewId: finding.clearviewId })).toMatchObject({ ok: false, code: 'STALE_REPORT' });
+  });
+
+  it('recovers finding image-name Locate only after an explicit fresh scan', async () => {
+    document.body.innerHTML = '<button tabindex="2"><img alt="Original help destination"></button>';
+    const scan = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!scan.ok) throw new Error(scan.error);
+    const finding = scan.report.findings.find(item => item.ruleId === 'WCAG-2.4.3')!;
+    document.querySelector('img')!.alt = 'Changed help destination';
+    expect(await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, reportId: scan.reportId, clearviewId: finding.clearviewId })).toMatchObject({ ok: false, code: 'STALE_REPORT' });
+    const current = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!current.ok) throw new Error(current.error);
+    expect(current.reportId).not.toBe(scan.reportId);
+    const located = await request({ source: 'clearview-panel', action: 'locate', documentToken: current.documentToken, reportId: current.reportId, clearviewId: finding.clearviewId });
+    if (!located.ok) throw new Error(located.error);
+    expect(located.report).toBe(current.report);
+    expect(located.reportId).toBe(current.reportId);
+    expect(document.querySelector('button')!.tabIndex).toBe(2);
+  });
+
+  it('rejects finding Locate when an identical named source is replaced', async () => {
+    document.body.innerHTML = '<button tabindex="2"><img alt="Original help destination"></button>';
+    const scan = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!scan.ok) throw new Error(scan.error);
+    const finding = scan.report.findings.find(item => item.ruleId === 'WCAG-2.4.3')!;
+    const original = document.querySelector('button')!;
+    const replacement = original.cloneNode(true) as HTMLButtonElement;
+    original.replaceWith(replacement);
+    const located = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, reportId: scan.reportId, clearviewId: finding.clearviewId });
+    expect(located).toMatchObject({ ok: false, code: 'STALE_REPORT' });
+    expect(replacement.style.outline).toBe('');
+  });
+
   it('keeps an unchanged applied Locate on the same report and removal evidence', async () => {
     const scan = await request({ source: 'clearview-panel', action: 'scan' });
     if (!scan.ok) throw new Error(scan.error);
