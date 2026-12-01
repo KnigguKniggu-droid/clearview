@@ -5,6 +5,7 @@ import { AMBIGUOUS_PRICE_CHOICE_REASON } from '@clearview/analyzer';
 import { createAuditExport } from '@clearview/reporting';
 import { ClearViewMark } from '../../../../packages/brand/ClearViewBrand';
 import type { GuardAction, GuardRequest, GuardResponse, OperationResult } from '../protocol';
+import { PAGE_LOADING_NOTE } from '../protocol';
 import { inspectionTab as activeTab, type TabInfo } from './targetTab';
 import { beforeDeadline, PageRequestTimeout } from './requestDeadline';
 import { installedBuild } from './installedBuild';
@@ -13,7 +14,7 @@ type Filter = 'all' | 'money' | 'readability';
 type PendingFocus = { requestEpoch: number; trigger: HTMLButtonElement; cancelled: boolean };
 type PendingLocate = PendingFocus & { targetTabId: number; activating: boolean };
 type LocateSource = (id: string, trigger: HTMLButtonElement) => void;
-type ReportState = { tabId: number; documentToken: string; reportId: string; url: string; report: AuditReport; selectedMonthlyOptionIds: string[] };
+type ReportState = { tabId: number; documentToken: string; reportId: string; url: string; report: AuditReport; pageLoading: boolean; selectedMonthlyOptionIds: string[] };
 const filters: { value: Filter; label: string }[] = [
   { value: 'all', label: 'All issues' }, { value: 'money', label: 'Charges & choices' },
   { value: 'readability', label: 'Reading & controls' }
@@ -360,7 +361,7 @@ export function SidePanelApp() {
       tabWindowId.current = current.windowId ?? null;
       setTab(current);
       if (action === 'scan') {
-        await beforeDeadline(chrome.scripting.executeScript({ target: { tabId: current.id }, files: ['contentScript.js'] }), deadline);
+        await beforeDeadline(chrome.scripting.executeScript({ target: { tabId: current.id }, files: ['contentScript.js'], injectImmediately: true }), deadline);
       }
       if (requestEpoch !== epoch.current) return;
       const message: GuardRequest = { source: 'clearview-panel', action, documentToken: result?.documentToken, reportId: result?.reportId, clearviewId, ...(action === 'apply' ? { findingIds: selection } : {}) };
@@ -373,7 +374,7 @@ export function SidePanelApp() {
       }
       if (!response || typeof response !== 'object' || typeof response.ok !== 'boolean') throw new Error('ClearView received an invalid page response. Scan again.');
       if (!response.ok) {
-        if (response.code === 'STALE_REPORT' || response.code === 'PAGE_CHANGED') {
+        if (response.code === 'STALE_REPORT' || response.code === 'PAGE_CHANGED' || response.code === 'PAGE_NOT_READY') {
           setStale(true);
           // The stale source action becomes disabled. Carry only its existing,
           // cancellable focus intent to the explicit recovery action.
@@ -390,7 +391,7 @@ export function SidePanelApp() {
       if (action === 'apply' && report && response.operation?.action === 'apply' && response.operation.applied > 0) setBefore(report.summary);
       setRemovedExtras(response.report.financialCommitments.filter(item => response.removedMonthlyOptionIds?.includes(item.id)));
       if (action === 'revert' || !response.report.safeModeActive) setBefore(null);
-      setResult({ tabId: current.id, documentToken: response.documentToken, reportId: response.reportId, url: response.url, report: response.report, selectedMonthlyOptionIds: response.selectedMonthlyOptionIds ?? [] });
+      setResult({ tabId: current.id, documentToken: response.documentToken, reportId: response.reportId, url: response.url, report: response.report, pageLoading: response.pageLoading === true, selectedMonthlyOptionIds: response.selectedMonthlyOptionIds ?? [] });
       if (action !== 'locate') {
         setVisibleCount(PAGE_SIZE);
         setVisiblePriceCount(PRICE_PAGE_SIZE);
@@ -433,7 +434,10 @@ export function SidePanelApp() {
             }
           }
         }
-      } else setNotice(operationNotice(response.operation) || `${response.report.findings.length} possible ${response.report.findings.length === 1 ? 'issue' : 'issues'} identified in this scan. Scanning did not apply changes.`);
+      } else {
+        const completedNotice = operationNotice(response.operation) || `${response.report.findings.length} possible ${response.report.findings.length === 1 ? 'issue' : 'issues'} identified in this scan. Scanning did not apply changes.`;
+        setNotice(action === 'scan' && response.pageLoading === true ? `${completedNotice} ${PAGE_LOADING_NOTE}` : completedNotice);
+      }
     } catch (failure) {
       if (requestEpoch === epoch.current) {
         if (failure instanceof PageRequestTimeout) {
@@ -489,6 +493,8 @@ export function SidePanelApp() {
   const fullApply = report?.repairState === 'active' && report.repairSummary.skipped === 0 && report.repairSummary.conflicted === 0;
   const completeApplyResult = !stale && operation?.action === 'apply' && fullApply && operation.applied > 0 && operation.appliedNodes > 0 && operation.skipped === 0 && operation.conflicted === 0;
   const sourceHint = boundToPage ? `Select the ${hostname(tab?.url)} tab if it does not open automatically.` : undefined;
+  const hasLoadingAnnouncement = notice.endsWith(` ${PAGE_LOADING_NOTE}`);
+  const visibleNotice = hasLoadingAnnouncement ? notice.slice(0, -(PAGE_LOADING_NOTE.length + 1)) : notice;
 
   return <div className="panel">
     <header className="brand"><div className="brand-mark"><ClearViewMark /></div><div><h1>ClearView Assistant</h1><p>Understand this page. Keep your choice.</p><p className="installed-build">Installed build <span data-testid="installed-build-id">{installedBuild() ?? 'unavailable'}</span></p></div></header>
@@ -498,9 +504,10 @@ export function SidePanelApp() {
       {popup && <p className="popup-help">This inspector closes when you return to the page. Reopen ClearView and scan to continue or restore changes.</p>}
       <button ref={scanAction} className="scan-button" disabled={busy || !tab} onClick={() => { void run('scan'); }}><ScanLine size={20} aria-hidden="true" />{busy ? 'Checking this page…' : stale ? 'Rescan changed page' : report ? 'Scan page again' : boundToPage ? 'Scan this page' : 'Scan active tab'}{report && !busy && <RefreshCw size={16} aria-hidden="true" />}</button>
       {report && <p className="scan-snapshot"><strong>Scanned at <time dateTime={report.timestamp}>{new Date(report.timestamp).toLocaleTimeString()}</time>.</strong> {stale ? 'Scan again before using these results. The page’s current state is unknown.' : 'This report does not update automatically. Scan again after the page changes.'}</p>}
+      {report && result?.pageLoading && <p className="scan-snapshot loading-snapshot">{PAGE_LOADING_NOTE}</p>}
       {error && <div className="error" role="alert" aria-atomic="true"><AlertTriangle size={21} aria-hidden="true" /><div><p>{error}</p>{!tab && <button ref={retryAction} className="retry-page" onClick={() => { focusAfterLookup.current = true; setLookupRetry(current => current + 1); }}>Try finding page again</button>}</div></div>}
       {exportError && <div className="error export-error" role="alert" aria-atomic="true"><AlertTriangle size={21} aria-hidden="true" /><div><p>{exportError}</p></div></div>}
-      <p className="notice" role="status" aria-live="polite" aria-atomic="true">{notice}</p>
+      <p className="notice" role="status" aria-live="polite" aria-atomic="true">{visibleNotice}{hasLoadingAnnouncement && <span className="sr-only"> {PAGE_LOADING_NOTE}</span>}</p>
       {!report && <section className="intro card"><ShieldCheck size={30} aria-hidden="true" /><h2>Start with a scan.</h2><p>Select <strong>{boundToPage ? 'Scan this page' : 'Scan active tab'}</strong> above to check identified charges, selected extras, and possible reading or control issues.</p><p>Scanning does not apply suggested changes. You review the source and choose what to apply.</p><p>Page analysis runs on your device.</p></section>}
       <details className="how-to-help">
         <summary>How to use ClearView</summary>

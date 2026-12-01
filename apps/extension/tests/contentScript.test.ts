@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { isGuardRequest } from '../src/protocol';
 import type { GuardRequest, GuardResponse } from '../src/protocol';
+import { createAuditExport } from '@clearview/reporting';
 
 type Listener = (request: unknown, sender: { id: string }, callback: (response: GuardResponse) => void) => boolean;
 let listener: Listener;
@@ -21,6 +22,136 @@ beforeEach(async () => {
 function request(message: GuardRequest): Promise<GuardResponse> {
   return new Promise(resolve => listener(message, { id: extensionId }, resolve));
 }
+
+describe('loading readiness', () => {
+  async function withState(state: DocumentReadyState, run: () => Promise<void>) {
+    const ready = vi.spyOn(document, 'readyState', 'get').mockReturnValue(state);
+    try { await run(); } finally { ready.mockRestore(); }
+  }
+
+  it('declines a missing body without accepting a report, then permits an explicit scan', async () => {
+    const body = document.body;
+    body.remove();
+    try {
+      const result = await request({ source: 'clearview-panel', action: 'scan' });
+      expect(result).toMatchObject({ ok: false, code: 'PAGE_NOT_READY' });
+      expect(result).not.toHaveProperty('report');
+      expect(result).not.toHaveProperty('reportId');
+    } finally { document.documentElement.append(body); }
+    expect((await request({ source: 'clearview-panel', action: 'scan' })).ok).toBe(true);
+  });
+
+  it.each(['loading', 'interactive'] as const)('declines an unfinished empty shell immediately (%s)', async state => {
+    document.body.innerHTML = '<main><div id="app"><div></div></div></main>';
+    await withState(state, async () => {
+      const result = await request({ source: 'clearview-panel', action: 'scan' });
+      expect(result).toMatchObject({ ok: false, code: 'PAGE_NOT_READY' });
+      expect(result).not.toHaveProperty('report');
+      if (result.ok) throw new Error('An unfinished empty shell must not produce a report');
+      expect(result.error).toContain('select the scan button');
+    });
+  });
+
+  it('conservatively declines clean visible content until loading completes', async () => {
+    document.body.innerHTML = '<p>Welcome to this page.</p>';
+    await withState('interactive', async () => {
+      expect(await request({ source: 'clearview-panel', action: 'scan' })).toMatchObject({ ok: false, code: 'PAGE_NOT_READY' });
+    });
+    await withState('complete', async () => {
+      const result = await request({ source: 'clearview-panel', action: 'scan' });
+      expect(result).toMatchObject({ ok: true, pageLoading: false });
+      if (!result.ok) throw new Error(result.error);
+      expect(result.report.findings).toHaveLength(0);
+      expect(result.report.financialCommitments).toHaveLength(0);
+    });
+  });
+
+  it('retains the bounded zero-result behavior for a completed empty document', async () => {
+    document.body.innerHTML = '';
+    await withState('complete', async () => {
+      const result = await request({ source: 'clearview-panel', action: 'scan' });
+      expect(result).toMatchObject({ ok: true, pageLoading: false });
+      if (!result.ok) throw new Error(result.error);
+      expect(result.report.findings).toHaveLength(0);
+      expect(result.report.financialCommitments).toHaveLength(0);
+    });
+  });
+
+  it('returns an explicitly caveated loading snapshot without changing choices and exports the caveat', async () => {
+    await withState('interactive', async () => {
+      const result = await request({ source: 'clearview-panel', action: 'scan' });
+      expect(result).toMatchObject({ ok: true, pageLoading: true });
+      if (!result.ok) throw new Error(result.error);
+      expect(result.report.findings.length).toBeGreaterThan(0);
+      expect(document.querySelector<HTMLInputElement>('input[type="checkbox"]')!.checked).toBe(true);
+      expect(document.querySelector('input[placeholder]')!.hasAttribute('aria-label')).toBe(false);
+      const exported = createAuditExport(result.report, { sourceLabel: 'Synthetic fixture', sourceKind: 'extension', origin: 'https://example.test/' });
+      expect(exported.report.limitations).toContain('The page was still loading when scanned. These results cover the content available then. After loading finishes, select the scan button to start a new scan.');
+    });
+  });
+
+  it('accepts identifiable charges during loading even when no issue is found', async () => {
+    document.body.innerHTML = '<p data-charge>Monthly service $55/mo</p>';
+    await withState('interactive', async () => {
+      const result = await request({ source: 'clearview-panel', action: 'scan' });
+      expect(result).toMatchObject({ ok: true, pageLoading: true });
+      if (!result.ok) throw new Error(result.error);
+      expect(result.report.findings).toHaveLength(0);
+      expect(result.report.financialCommitments).toHaveLength(1);
+    });
+  });
+
+  it('keeps loading metadata with the accepted report through Locate until an explicit completed scan', async () => {
+    await withState('interactive', async () => {
+      const scan = await request({ source: 'clearview-panel', action: 'scan' });
+      if (!scan.ok) throw new Error(scan.error);
+      await withState('complete', async () => {
+        const locate = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, clearviewId: scan.report.findings[0].clearviewId });
+        expect(locate).toMatchObject({ ok: true, pageLoading: true, reportId: scan.reportId });
+        if (!locate.ok) throw new Error(locate.error);
+        expect(locate.report).toBe(scan.report);
+        const next = await request({ source: 'clearview-panel', action: 'scan' });
+        expect(next).toMatchObject({ ok: true, pageLoading: false, documentToken: scan.documentToken });
+        if (!next.ok) throw new Error(next.error);
+        expect(next.reportId).not.toBe(scan.reportId);
+        expect(next.report.limitations.some(line => line.includes('page was still loading'))).toBe(false);
+      });
+    });
+  });
+
+  it('does not replace an accepted review after a failed readiness check', async () => {
+    const scan = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!scan.ok) throw new Error(scan.error);
+    const body = document.body;
+    body.remove();
+    try { expect(await request({ source: 'clearview-panel', action: 'scan' })).toMatchObject({ ok: false, code: 'PAGE_NOT_READY' }); }
+    finally { document.documentElement.append(body); }
+    const locate = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, clearviewId: scan.report.findings[0].clearviewId });
+    expect(locate).toMatchObject({ ok: true, reportId: scan.reportId });
+    if (!locate.ok) throw new Error(locate.error);
+    expect(locate.report).toBe(scan.report);
+  });
+
+  it('preserves repair history through failed readiness and a fresh scan before Restore', async () => {
+    const scan = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!scan.ok) throw new Error(scan.error);
+    const apply = await request({ source: 'clearview-panel', action: 'apply', documentToken: scan.documentToken, reportId: scan.reportId, findingIds: scan.report.findings.filter(f => f.ruleId === 'WCAG-3.3.2').map(f => f.id) });
+    if (!apply.ok) throw new Error(apply.error);
+    const field = document.querySelector('input[placeholder]')!;
+    expect(field.hasAttribute('aria-label')).toBe(true);
+    const body = document.body;
+    body.remove();
+    try { expect(await request({ source: 'clearview-panel', action: 'scan' })).toMatchObject({ ok: false, code: 'PAGE_NOT_READY' }); }
+    finally { document.documentElement.append(body); }
+    const next = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!next.ok) throw new Error(next.error);
+    expect(next.report.safeModeActive).toBe(true);
+    const restored = await request({ source: 'clearview-panel', action: 'revert', documentToken: next.documentToken });
+    expect(restored.ok).toBe(true);
+    expect(field.hasAttribute('aria-label')).toBe(false);
+    expect(document.querySelector<HTMLInputElement>('input[type="checkbox"]')!.checked).toBe(true);
+  });
+});
 
 describe('extension boundary', () => {
   it('rejects unexpected senders and malformed page commands', () => {

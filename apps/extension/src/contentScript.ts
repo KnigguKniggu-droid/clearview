@@ -1,6 +1,6 @@
 import { accessibleName, applySafeMode, highlightElement, resolvePriceChoice, revertSafeMode, scanDocument } from '@clearview/analyzer';
 import type { AuditReport, FinancialCommitment, RepairSnapshot } from '@clearview/analyzer';
-import { isGuardRequest } from './protocol';
+import { isGuardRequest, PAGE_LOADING_NOTE } from './protocol';
 import type { GuardResponse, OperationResult } from './protocol';
 
 // Compare the evidence the user reviewed, not volatile countdown copy or scores.
@@ -68,6 +68,7 @@ if (!guardWindow.__clearviewGuardInstalled) {
   let removalEvidence: OptionEvidence[] = [];
   const documentToken = crypto.randomUUID();
   let lastReport: AuditReport | null = null;
+  let reportPageLoading = false;
   // Names and element identities stay private and belong to the accepted report.
   const findingSources = new Map<string, { element: HTMLElement; name: string }>();
   let reportId = '';
@@ -87,6 +88,10 @@ if (!guardWindow.__clearviewGuardInstalled) {
     operationPending = true;
     void (async () => {
       try {
+        if (message.action === 'scan' && !document.body) {
+          sendResponse({ ok: false, code: 'PAGE_NOT_READY', error: 'This page has not provided content to check yet. Wait until content appears. Then select the scan button to start a new scan.' });
+          return;
+        }
         let operation: OperationResult | undefined;
         if (message.action === 'apply') {
           if (!lastReport || message.reportId !== reportId || location.href !== reportUrl || reviewSignature(scanDocument(document)) !== reviewSignature(lastReport)) {
@@ -135,7 +140,18 @@ if (!guardWindow.__clearviewGuardInstalled) {
         if (message.action === 'apply' || message.action === 'revert') await new Promise<void>(resolve => setTimeout(resolve, 80));
         // Locate does not silently refresh the receipt or the selected change set.
         if (message.action !== 'locate' || !lastReport) {
-          lastReport = scanDocument(document);
+          const pageLoading = document.readyState !== 'complete';
+          const candidate = scanDocument(document);
+          // A loading shell must not become a reassuring zero-result snapshot.
+          // Reject promptly; only an explicit later Scan retries this check.
+          if (message.action === 'scan' && pageLoading && candidate.findings.length === 0 && candidate.financialCommitments.length === 0) {
+            sendResponse({ ok: false, code: 'PAGE_NOT_READY', error: 'This page is still loading. ClearView cannot confirm a result yet. Wait for loading to finish. Then select the scan button to start a new scan.' });
+            return;
+          }
+          // Keep the registered report object and its private target bindings.
+          if (pageLoading) candidate.limitations.push(PAGE_LOADING_NOTE);
+          lastReport = candidate;
+          reportPageLoading = pageLoading;
           reportId = crypto.randomUUID();
           reportUrl = location.href;
           findingSources.clear();
@@ -147,7 +163,7 @@ if (!guardWindow.__clearviewGuardInstalled) {
         if (operation?.action === 'apply') operation.appliedNodes = lastReport.repairSummary.nodes;
         const selectedMonthlyOptionIds = [...new Set(optionCandidates(lastReport, lastReport.findings.map(item => item.id)).map(candidate => candidate.item.id))];
         const removedMonthlyOptionIds = verifiedRemovedIds(lastReport, snapshot, removalEvidence);
-        sendResponse({ ok: true, documentToken, reportId, url: location.href, title: document.title, report: lastReport, operation, selectedMonthlyOptionIds, removedMonthlyOptionIds });
+        sendResponse({ ok: true, documentToken, reportId, url: location.href, title: document.title, report: lastReport, pageLoading: reportPageLoading, operation, selectedMonthlyOptionIds, removedMonthlyOptionIds });
       } catch (error) {
         sendResponse({ ok: false, error: error instanceof Error ? error.message : 'The page could not be inspected.' });
       } finally {

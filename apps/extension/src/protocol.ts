@@ -1,5 +1,7 @@
 import type { AuditReport } from '@clearview/analyzer';
 
+export const PAGE_LOADING_NOTE = 'The page was still loading when scanned. These results cover the content available then. After loading finishes, select the scan button to start a new scan.';
+
 export type GuardAction = 'scan' | 'apply' | 'revert' | 'locate';
 export type OperationResult = { action: 'apply'; applied: number; appliedNodes: number; skipped: number; conflicted: number } | { action: 'revert'; restored: number; conflicted: number; detached: number };
 export interface GuardRequest {
@@ -17,10 +19,11 @@ export type GuardResponse = {
   url: string;
   title: string;
   report: AuditReport;
+  pageLoading?: boolean;
   operation?: OperationResult;
   selectedMonthlyOptionIds: string[];
   removedMonthlyOptionIds: string[];
-} | { ok: false; error: string; code?: 'STALE_REPORT' | 'PAGE_CHANGED' };
+} | { ok: false; error: string; code?: 'STALE_REPORT' | 'PAGE_CHANGED' | 'PAGE_NOT_READY' };
 
 export function isGuardRequest(value: unknown): value is GuardRequest {
   if (typeof value !== 'object' || value === null) return false;

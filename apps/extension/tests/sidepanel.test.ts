@@ -44,6 +44,111 @@ afterEach(async () => {
 });
 async function click(selector: string) { await act(async () => { (document.querySelector(selector) as HTMLElement).click(); }); }
 
+it('loading scan injects immediately into the exact source only for an explicit scan', async () => {
+  expect(chrome.scripting.executeScript).toHaveBeenLastCalledWith({ target: { tabId: 1 }, files: ['contentScript.js'], injectImmediately: true });
+  vi.mocked(chrome.scripting.executeScript).mockClear();
+  await click('.source-link');
+  await click('.safe-button');
+  await click('.apply-button');
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+});
+
+it('loading scan bounds pending injection and ignores its late completion before explicit recovery', async () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  let finish!: (value: chrome.scripting.InjectionResult[]) => void;
+  vi.mocked(chrome.scripting.executeScript).mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+  sendMessage.mockClear();
+  await click('.scan-button');
+  await act(async () => { await vi.advanceTimersByTimeAsync(15001); });
+  expect(document.querySelector('.error')?.textContent).toContain('within 15 seconds');
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')!.disabled).toBe(false);
+  expect(sendMessage).not.toHaveBeenCalled();
+  await act(async () => { finish([]); });
+  expect(sendMessage).not.toHaveBeenCalled();
+  await click('.scan-button');
+  expect(sendMessage).toHaveBeenCalledOnce();
+  expect(document.querySelector('.error')).toBeNull();
+});
+
+it.each([false, true])('loading scan readiness failure requires a fresh scan (previous report=%s)', async previous => {
+  if (!previous) await act(async () => { root.render(createElement(SidePanelApp, { key: 'unscanned-readiness' })); });
+  sendMessage.mockClear();
+  sendMessage.mockResolvedValueOnce({ ok: false, code: 'PAGE_NOT_READY', error: 'This page is still loading. Then select the scan button to start a new scan.' });
+  await click('.scan-button');
+  expect(document.querySelector('.error')?.getAttribute('role')).toBe('alert');
+  expect(document.querySelector('.error')?.textContent).toContain('select the scan button');
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')!.disabled).toBe(false);
+  expect(document.querySelector('.safe-button')).toBeNull();
+  if (previous) {
+    expect(document.querySelector('#summary-title')?.textContent).toBe('Previous scan — rescan needed');
+    expect(document.querySelector<HTMLButtonElement>('.source-link')!.disabled).toBe(true);
+  } else {
+    expect(document.querySelector('#summary-title')).toBeNull();
+    expect(document.querySelector('.totals')).toBeNull();
+  }
+  expect(sendMessage.mock.calls.map(([, message]) => message.action)).toEqual(['scan']);
+  await click('.scan-button');
+  expect(document.querySelector('.error')).toBeNull();
+  expect(document.querySelector('#summary-title')?.textContent).not.toContain('Previous scan');
+});
+
+it('loading scan caveat stays visible across title updates and Locate until a new scan', async () => {
+  const loadingNote = 'The page was still loading when scanned. These results cover the content available then. After loading finishes, select the scan button to start a new scan.';
+  expect(document.querySelector('.notice')?.textContent).not.toContain(loadingNote);
+  sendMessage.mockResolvedValue({ ...response(), pageLoading: true });
+  await click('.scan-button');
+  expect(document.querySelector('.loading-snapshot')?.textContent).toContain('After loading finishes, select the scan button to start a new scan.');
+  const status = document.querySelector('.notice[role="status"][aria-live="polite"][aria-atomic="true"]');
+  expect(status?.textContent).toBe(`${report.findings.length} possible issues identified in this scan. Scanning did not apply changes. ${loadingNote}`);
+  const qualifier = status?.querySelector('.sr-only');
+  expect(qualifier?.textContent).toBe(` ${loadingNote}`);
+  expect(qualifier?.hasAttribute('aria-hidden')).toBe(false);
+  expect(status?.firstChild?.textContent).toBe(`${report.findings.length} possible issues identified in this scan. Scanning did not apply changes.`);
+  expect(document.querySelector('.loading-snapshot')?.closest('[role="status"],[aria-live]')).toBeNull();
+  const updated = vi.mocked(chrome.tabs.onUpdated.addListener).mock.calls.at(-1)![0];
+  await act(async () => { updated(1, { status: 'complete', title: 'Finished page' }, { id: 1 } as chrome.tabs.Tab); });
+  expect(document.querySelector('.loading-snapshot')).not.toBeNull();
+  await click('.source-link');
+  expect(document.querySelector('.loading-snapshot')).not.toBeNull();
+  expect(status?.textContent).toContain('Source located:');
+  expect(status?.textContent).not.toContain(loadingNote);
+  sendMessage.mockResolvedValue(response());
+  await click('.scan-button');
+  expect(document.querySelector('.loading-snapshot')).toBeNull();
+  expect(status?.textContent).toContain('Scanning did not apply changes.');
+  expect(status?.textContent).not.toContain(loadingNote);
+});
+
+it.each([
+  { bound: false, sameUrl: false }, { bound: false, sameUrl: true },
+  { bound: true, sameUrl: false }, { bound: true, sameUrl: true },
+])('loading scan invalidates pending injection on navigation (bound=$bound sameUrl=$sameUrl)', async ({ bound, sameUrl }) => {
+  const id = bound ? 17 : 1;
+  const original = { id, windowId: 1, url: 'https://example.test/checkout', title: 'Original page' } as chrome.tabs.Tab;
+  if (bound) window.history.replaceState(null, '', '/?targetTabId=17');
+  chrome.tabs.get = vi.fn().mockResolvedValue(original);
+  vi.mocked(chrome.tabs.query).mockResolvedValue([original]);
+  await act(async () => { root.render(createElement(SidePanelApp, { key: `injection-race-${bound}-${sameUrl}` })); });
+  let finish!: (value: chrome.scripting.InjectionResult[]) => void;
+  vi.mocked(chrome.scripting.executeScript).mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+  sendMessage.mockClear();
+  await click('.scan-button');
+  const next = { ...original, url: sameUrl ? original.url : 'https://example.test/next', title: 'New document' };
+  vi.mocked(chrome.tabs.query).mockResolvedValue([next]);
+  vi.mocked(chrome.tabs.get).mockResolvedValue(next);
+  const updated = vi.mocked(chrome.tabs.onUpdated.addListener).mock.calls.at(-1)![0];
+  await act(async () => { updated(id, { status: 'loading', ...(sameUrl ? {} : { url: next.url }) }, next); });
+  await act(async () => { finish([]); });
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(document.querySelector('#summary-title')).toBeNull();
+  sendMessage.mockResolvedValue({ ...response(), url: next.url, title: next.title, documentToken: 'new-document', reportId: 'new-report' });
+  await click('.scan-button');
+  expect(sendMessage).toHaveBeenCalledOnce();
+  expect(document.querySelector('.page-context strong')?.textContent).toBe('New document');
+  await click('.source-link');
+  expect(sendMessage.mock.calls.at(-1)).toEqual([id, expect.objectContaining({ action: 'locate', documentToken: 'new-document', reportId: 'new-report' })]);
+});
+
 it.each([false, true])('distinguishes zero findings from identified charges without changing the report (charge=%s)', async hasCharge => {
   const source = document.createElement('section');
   source.style.cssText = 'color:#111827;background:#fff;font-size:16px';
@@ -356,7 +461,7 @@ it('keeps fallback scan and repair requests attached to the toolbar source page'
   await act(async () => { root.render(createElement(SidePanelApp, { key: 'fallback' })); });
   expect(document.querySelector('.scan-button')?.textContent).toBe('Scan this page');
   await click('.scan-button');
-  expect(chrome.scripting.executeScript).toHaveBeenLastCalledWith({ target: { tabId: 17 }, files: ['contentScript.js'] });
+  expect(chrome.scripting.executeScript).toHaveBeenLastCalledWith({ target: { tabId: 17 }, files: ['contentScript.js'], injectImmediately: true });
   const activated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls.at(-1)![0];
   await act(async () => { activated({ tabId: 99, windowId: 90 }); });
   expect(document.querySelector('#summary-title')).not.toBeNull();
