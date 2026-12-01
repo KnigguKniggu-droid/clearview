@@ -1,0 +1,55 @@
+{
+  "cycle": 27,
+  "runtimeRevision": "04f6edff9173fe13e3e178e5b7ec338b0490d352",
+  "deploymentId": "dpl_ArTvgRSoWitDavXDikuCwfqF9YWQ",
+  "deploymentUrl": "https://clearview-l4iebfpda-kartikeya-lathi.vercel.app/",
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-2f52989d0ec56da2",
+    "payloadSha256": "2f52989d0ec56da2248b1381d578a4f5b3e77b230d65341500a55639cf4a5b95",
+    "sha256": "ae88f277067962f96b00056044d91e721bb8c53774849a822acd09f5de6c3fbf",
+    "bytes": 456855,
+    "file": "clearview-extension-2f52989d0ec56da2248b1381d578a4f5b3e77b230d65341500a55639cf4a5b95.zip"
+  },
+  "verification": {
+    "unitAndDeployment": 522,
+    "lintTypesBuild": "PASS",
+    "localBrowser": 99,
+    "productionBrowser": 99,
+    "newReceiptTests": 4,
+    "runtimeCI": {
+      "id": 46632130419,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "04f6edff9173fe13e3e178e5b7ec338b0490d352",
+      "html_url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46632130419",
+      "updated_at": "2026-12-01T11:04:29Z"
+    },
+    "servedFiles": 38,
+    "routes": 8,
+    "missing404s": 3,
+    "oldCurrentFlows": 2,
+    "localDocumentationLinks": 28
+  },
+  "evidenceSha256": {
+    "verify.log": "6586dc45966b924915dea17b1bda1fb2c6d86dede58ea9e7f37e75b13fb8c0d6",
+    "browser-local.log": "2e1a4a76e349be162d6edc9ab885007e642729d4741273aa6700f8d7f16cf8b7",
+    "browser-production.log": "da9027006f35fff23840fe5803c755aee1805e8c9511bcb92df304bea306bed5",
+    "runtime-ci-terminal.json": "d16fb9e365f6c44632e62b2caa410f09952cffe1458e027526c74ab5a2b63b09",
+    "missing-labels-before.json": "997de3ba4cc9a72068f2c9ac21d52f2759f79697c4bfc4c8ab700bacb3e6cadf",
+    "native-fixed-narrow.json": "3150fba98bc40261cd3812d200e528471c982c3d619be5503ae8967d947337fd",
+    "native-live-locate.json": "66e5ff7ecd88f757a28d4ba0f962dad049fdd0417cf37bb3bffb260a1e5df100",
+    "native-public-fixed.json": "644a5c703fe7f227fda539032f9a4d1bb128956853274c981fbc1eea5de8de60",
+    "INDEPENDENT_REVIEW.md": "b406a30972681ae703aff72463754b49e57683d74a1ab19c99de6bfc0f725eca",
+    "GOOGLE_REVIEW.md": "ae02fb53568c1e6467f69a2d519b0771e32562bcef99b3bbcf29162f16612973",
+    "DOC_FIXES.md": "3eb5b18e6469b2b7388359df9d6d29a971f95f52cfc2b34fdb8e997095f3f185"
+  },
+  "mediaChanged": false,
+  "limits": [
+    "Doubled component text is not native browser zoom",
+    "Human comprehension, AT speech and listening UNKNOWN",
+    "Owner-installed final extension behavior UNKNOWN",
+    "Public video hosting/final submission/eligibility pending"
+  ]
+}

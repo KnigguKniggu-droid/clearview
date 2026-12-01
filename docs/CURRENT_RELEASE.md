@@ -2,17 +2,19 @@
 
 Updated December 1, 2026 UTC. This supersedes earlier release summaries.
 
-- Runtime: [9db5a4b0045f5b6c901c89183c901491dea36877](https://github.com/KnigguKniggu-droid/clearview/commit/9db5a4b0045f5b6c901c89183c901491dea36877).
-- [Live app](https://clearview-brown.vercel.app/). Vercel `dpl_ESsTuXxBz7isuAzmKwNnvThnhg3N` is Ready.
-- [Installation guide](https://clearview-brown.vercel.app/?view=install) now survives Reload and direct links. Back/Forward follows workspace, setup and report views. Same-view fragment history preserves feedback, focus and repair state.
-- Verification: 522 unit/deployment tests; final lint, types and build; 95 local and 95 production browser tests. Eleven new navigation regressions are included.
-- Local and public release checks: 37 files, eight routes, three missing-resource 404s and two previous/current explicit-opt-in Apply/exact-captured-Restore flows passed.
-- [Runtime CI 46629046500](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46629046500) completed SUCCESS for this exact runtime.
+The active [continuous audit plan](CONTINUOUS_AUDIT_PLAN.md) covers interface, visual, audio, functional, accessibility, research and delivery reviews.
 
-Reports remain in memory. Reloading a report link opens the existing local file-picker recovery screen. No report contents, user fields or financial choices are persisted by this change. Unknown views fall back to the workspace; recognized standalone samples retain precedence. See [cycle26](GOAL_CYCLE_26.md) and [bound evidence](evidence/cycle26.json).
+- Runtime: [04f6edff9173fe13e3e178e5b7ec338b0490d352](https://github.com/KnigguKniggu-droid/clearview/commit/04f6edff9173fe13e3e178e5b7ec338b0490d352).
+- [Live app](https://clearview-brown.vercel.app/). Vercel `dpl_ArTvgRSoWitDavXDikuCwfqF9YWQ` is Ready.
+- Separate prices now show their charge names, amounts and reasons in live and saved receipts. Live Find on Page remains source-bound; saved reports remain read-only. Totals and report contents are unchanged.
+- Verification: 522 unit/deployment tests, lint, types, build; 99 local and 99 production browser tests. Four new receipt regressions failed before the fix and pass afterward.
+- Local/public release checks: 38 files, eight routes, three missing-resource 404s and two previous/current explicit-opt-in Apply/exact-captured-Restore flows passed.
+- [Runtime CI 46632130419](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46632130419) completed SUCCESS for the exact runtime.
 
-The extension payload is unchanged from cycle24: build `cv-2f52989d0ec56da2`, SHA-256 `2f52989d0ec56da2248b1381d578a4f5b3e77b230d65341500a55639cf4a5b95`. Its existing 53 runtime, 39 fallback and 23 headed window-movement checks remain recorded in [cycle24](GOAL_CYCLE_24.md); they were not rerun as new cycle26 results. Public ZIP: 456855 bytes, SHA-256 `ae88f277067962f96b00056044d91e721bb8c53774849a822acd09f5de6c3fbf`. No extension reinstall is needed solely for this web navigation update. Use `work/vercel-goal-cycle-26` as the next staging predecessor.
+The native public app also displayed both named annual rows from the validated fictional report with totals unchanged. Local native 320px checks found no horizontal overflow in the changed rows; text remained 16px. Keyboard Locate and return preserved selected add-ons and monthly totals. These are scoped observations, not human usability or complete accessibility certification. See [cycle27](GOAL_CYCLE_27.md) and [bound evidence](evidence/cycle27.json).
 
-The accepted [cycle22 film](GOAL_CYCLE_22.md) remains 121.4 seconds,1080p60, with Liam unchanged. Cycle25's private caption comparison passed native loading/recovery checks and remains separate. Cycle26's source/waveform inspection did not justify delaying the Review cut. Human listening and comprehension remain UNKNOWN.
+README and submission drafts now resolve all 28 local file links. They identify the accepted cycle22 movie and direct current runtime/build questions to this record and the [installation guide](https://clearview-brown.vercel.app/?view=install). Historical evidence remains labeled. Cycle26 Reload/Back/Forward recovery remains in place.
 
-Owner-installed final behavior, human screen-reader use, unassisted installation, docked-panel zoom and full WCAG conformance remain UNKNOWN. The owner Chrome access denial was not bypassed. Kartikeya Lathi is the supplied participant name. Eligibility, public video hosting and final Devpost submission remain pending. The improvement goal stays active.
+The extension payload is unchanged: build `cv-2f52989d0ec56da2`, payload SHA-256 `2f52989d0ec56da2248b1381d578a4f5b3e77b230d65341500a55639cf4a5b95`. Its cycle24 runtime/fallback/headed-window checks remain recorded; no duplicate rerun is claimed. Public ZIP: 456855 bytes, SHA-256 `ae88f277067962f96b00056044d91e721bb8c53774849a822acd09f5de6c3fbf`. This web-only update does not require an extension reinstall. Next staging predecessor: `work/vercel-goal-cycle-27`.
+
+The accepted cycle22 film remains 121.4 seconds at 1080p60 with Liam and 37 caption cues. Cycle25's private caption comparison remains separate. No media changed in this cycle. Human listening, comprehension, AT speech, owner-installed final behavior, docked-panel zoom and full WCAG conformance remain UNKNOWN. Owner Chrome access denial remains binding. Public movie hosting and final Devpost submission need separate authorization and eligibility confirmation. The goal remains active.

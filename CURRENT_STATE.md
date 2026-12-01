@@ -1,3 +1,9 @@
+## Cycle 27 authoritative update — December 1, 2026 UTC
+
+Runtime `04f6edff9173fe13e3e178e5b7ec338b0490d352` is deployed Ready at `dpl_ArTvgRSoWitDavXDikuCwfqF9YWQ`. Separate-price rows now retain visible names, amounts and reasons. Saved reports remain read-only; live source actions preserve binding and financial state. Verification passed 522 tests, lint/types/build, 99 local/99 production browser tests, 38 served files/8 routes/3 missing404s/2 previous-current Apply/Restore flows. Runtime CI 46632130419 SUCCESS. Submission links and current artifact references corrected. See docs/CURRENT_RELEASE.md and docs/GOAL_CYCLE_27.md. Next predecessor: work/vercel-goal-cycle-27.
+
+Extension build `cv-2f52989d0ec56da2`, Liam and the 1080p60 film are unchanged. Cycle25 private caption comparison remains separate. Human listening/comprehension/AT/owner-installed final behavior UNKNOWN. Public video hosting, eligibility and final submission remain pending. Goal ACTIVE. Earlier entries below are historical.
+
 ## Cycle 26 authoritative update — December 1, 2026 UTC
 
 Runtime `9db5a4b0045f5b6c901c89183c901491dea36877` is deployed Ready at `dpl_ESsTuXxBz7isuAzmKwNnvThnhg3N`. Setup/report views now follow browser history; installation Reload stays in setup. Same-view fragment Back preserves feedback/repair state and cancels stale imports. Verification:522 tests, final lint/types/build,95 local/95 production browser tests,37 served files/8 routes/3 missing404s/2 previous-current Apply/Restore flows. Exact runtime CI46629046500 SUCCESS. Extension build remains `cv-2f52989d0ec56da2`. Next staging predecessor:work/vercel-goal-cycle-26. See docs/CURRENT_RELEASE.md and docs/GOAL_CYCLE_26.md.
