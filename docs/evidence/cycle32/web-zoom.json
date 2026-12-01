@@ -1,0 +1,741 @@
+{
+  "status": "PASS",
+  "startedAt": "2026-12-01T13:04:26.674Z",
+  "finishedAt": "2026-12-01T13:04:29.727Z",
+  "pageErrors": [],
+  "pageAssets": [
+    "http://127.0.0.1:58643/assets/index-C-0W38ti.js",
+    "http://127.0.0.1:58643/assets/index-BNVZPu0S.css"
+  ],
+  "limitations": [
+    "Web receipt totals only; not a full app or extension interaction audit.",
+    "Headless Chromium, not owner-installed Chrome, OS magnification or assistive-technology certification.",
+    "Text-spacing overrides allow wrapping; exact text and visible characters must remain intact.",
+    "Vertical scrolling is expected and is not treated as a layout failure."
+  ],
+  "method": {
+    "headless": true,
+    "viewport": null,
+    "launchWindowSize": "1280,1047",
+    "zoom": "chrome.tabs.setZoom/getZoom; automatic/per-tab after each navigation",
+    "capture": "Page.captureScreenshot without clip; captureBeyondViewport:false"
+  },
+  "checks": {
+    "passed": 152,
+    "total": 152
+  },
+  "cases": [
+    {
+      "kind": "normal",
+      "zoomPercent": 100,
+      "spacing": "natural",
+      "geometry": {
+        "innerWidth": 1264,
+        "innerHeight": 952,
+        "outerWidth": 1280,
+        "outerHeight": 1047,
+        "devicePixelRatio": 1,
+        "visualViewport": {
+          "width": 1264,
+          "height": 952,
+          "scale": 1
+        },
+        "scrollWidth": 1264,
+        "clientWidth": 1264
+      },
+      "zoom": {
+        "factor": 1,
+        "settings": {
+          "defaultZoomFactor": 1,
+          "mode": "automatic",
+          "scope": "per-tab"
+        }
+      },
+      "amounts": [
+        {
+          "id": "receipt-due",
+          "text": "$334.00",
+          "fontSize": "32px",
+          "letterSpacing": "-1.2px",
+          "renderedLines": [
+            "$334.00"
+          ]
+        },
+        {
+          "id": "receipt-monthly",
+          "text": "$29.99",
+          "fontSize": "32px",
+          "letterSpacing": "-1.2px",
+          "renderedLines": [
+            "$29.99"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "large",
+      "zoomPercent": 100,
+      "spacing": "natural",
+      "geometry": {
+        "innerWidth": 1264,
+        "innerHeight": 952,
+        "outerWidth": 1280,
+        "outerHeight": 1047,
+        "devicePixelRatio": 1,
+        "visualViewport": {
+          "width": 1264,
+          "height": 952,
+          "scale": 1
+        },
+        "scrollWidth": 1264,
+        "clientWidth": 1264
+      },
+      "zoom": {
+        "factor": 1,
+        "settings": {
+          "defaultZoomFactor": 1,
+          "mode": "automatic",
+          "scope": "per-tab"
+        }
+      },
+      "amounts": [
+        {
+          "id": "receipt-due",
+          "text": "$19,999,999.98",
+          "fontSize": "22px",
+          "letterSpacing": "-0.55px",
+          "renderedLines": [
+            "$19,999,999.98"
+          ]
+        },
+        {
+          "id": "receipt-monthly",
+          "text": "$9,999,999.99",
+          "fontSize": "22px",
+          "letterSpacing": "-0.55px",
+          "renderedLines": [
+            "$9,999,999.99"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "large",
+      "zoomPercent": 100,
+      "spacing": "text-spacing",
+      "geometry": {
+        "innerWidth": 1264,
+        "innerHeight": 952,
+        "outerWidth": 1280,
+        "outerHeight": 1047,
+        "devicePixelRatio": 1,
+        "visualViewport": {
+          "width": 1264,
+          "height": 952,
+          "scale": 1
+        },
+        "scrollWidth": 1264,
+        "clientWidth": 1264
+      },
+      "zoom": {
+        "factor": 1,
+        "settings": {
+          "defaultZoomFactor": 1,
+          "mode": "automatic",
+          "scope": "per-tab"
+        }
+      },
+      "amounts": [
+        {
+          "id": "receipt-due",
+          "text": "$19,999,999.98",
+          "fontSize": "22px",
+          "letterSpacing": "2.64px",
+          "renderedLines": [
+            "$19,999,",
+            "999.98"
+          ]
+        },
+        {
+          "id": "receipt-monthly",
+          "text": "$9,999,999.99",
+          "fontSize": "22px",
+          "letterSpacing": "2.64px",
+          "renderedLines": [
+            "$9,999,999.99"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "maximum",
+      "zoomPercent": 100,
+      "spacing": "natural",
+      "geometry": {
+        "innerWidth": 1264,
+        "innerHeight": 952,
+        "outerWidth": 1280,
+        "outerHeight": 1047,
+        "devicePixelRatio": 1,
+        "visualViewport": {
+          "width": 1264,
+          "height": 952,
+          "scale": 1
+        },
+        "scrollWidth": 1264,
+        "clientWidth": 1264
+      },
+      "zoom": {
+        "factor": 1,
+        "settings": {
+          "defaultZoomFactor": 1,
+          "mode": "automatic",
+          "scope": "per-tab"
+        }
+      },
+      "amounts": [
+        {
+          "id": "receipt-due",
+          "text": "$1,000,000,000,000.00",
+          "fontSize": "18px",
+          "letterSpacing": "-0.45px",
+          "renderedLines": [
+            "$1,000,000,000,000.00"
+          ]
+        },
+        {
+          "id": "receipt-monthly",
+          "text": "$1,000,000,000,000.00",
+          "fontSize": "18px",
+          "letterSpacing": "-0.45px",
+          "renderedLines": [
+            "$1,000,000,000,000.00"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "maximum",
+      "zoomPercent": 100,
+      "spacing": "text-spacing",
+      "geometry": {
+        "innerWidth": 1264,
+        "innerHeight": 952,
+        "outerWidth": 1280,
+        "outerHeight": 1047,
+        "devicePixelRatio": 1,
+        "visualViewport": {
+          "width": 1264,
+          "height": 952,
+          "scale": 1
+        },
+        "scrollWidth": 1264,
+        "clientWidth": 1264
+      },
+      "zoom": {
+        "factor": 1,
+        "settings": {
+          "defaultZoomFactor": 1,
+          "mode": "automatic",
+          "scope": "per-tab"
+        }
+      },
+      "amounts": [
+        {
+          "id": "receipt-due",
+          "text": "$1,000,000,000,000.00",
+          "fontSize": "18px",
+          "letterSpacing": "2.16px",
+          "renderedLines": [
+            "$1,000,000,000,",
+            "000.00"
+          ]
+        },
+        {
+          "id": "receipt-monthly",
+          "text": "$1,000,000,000,000.00",
+          "fontSize": "18px",
+          "letterSpacing": "2.16px",
+          "renderedLines": [
+            "$1,000,000,000,",
+            "000.00"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "normal",
+      "zoomPercent": 200,
+      "spacing": "natural",
+      "geometry": {
+        "innerWidth": 632,
+        "innerHeight": 476,
+        "outerWidth": 1280,
+        "outerHeight": 1047,
+        "devicePixelRatio": 2,
+        "visualViewport": {
+          "width": 632,
+          "height": 476,
+          "scale": 1
+        },
+        "scrollWidth": 632,
+        "clientWidth": 632
+      },
+      "zoom": {
+        "factor": 2,
+        "settings": {
+          "defaultZoomFactor": 1,
+          "mode": "automatic",
+          "scope": "per-tab"
+        }
+      },
+      "amounts": [
+        {
+          "id": "receipt-due",
+          "text": "$334.00",
+          "fontSize": "32px",
+          "letterSpacing": "-1.2px",
+          "renderedLines": [
+            "$334.00"
+          ]
+        },
+        {
+          "id": "receipt-monthly",
+          "text": "$29.99",
+          "fontSize": "32px",
+          "letterSpacing": "-1.2px",
+          "renderedLines": [
+            "$29.99"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "large",
+      "zoomPercent": 200,
+      "spacing": "natural",
+      "geometry": {
+        "innerWidth": 632,
+        "innerHeight": 476,
+        "outerWidth": 1280,
+        "outerHeight": 1047,
+        "devicePixelRatio": 2,
+        "visualViewport": {
+          "width": 632,
+          "height": 476,
+          "scale": 1
+        },
+        "scrollWidth": 632,
+        "clientWidth": 632
+      },
+      "zoom": {
+        "factor": 2,
+        "settings": {
+          "defaultZoomFactor": 1,
+          "mode": "automatic",
+          "scope": "per-tab"
+        }
+      },
+      "amounts": [
+        {
+          "id": "receipt-due",
+          "text": "$19,999,999.98",
+          "fontSize": "22px",
+          "letterSpacing": "-0.55px",
+          "renderedLines": [
+            "$19,999,999.98"
+          ]
+        },
+        {
+          "id": "receipt-monthly",
+          "text": "$9,999,999.99",
+          "fontSize": "22px",
+          "letterSpacing": "-0.55px",
+          "renderedLines": [
+            "$9,999,999.99"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "large",
+      "zoomPercent": 200,
+      "spacing": "text-spacing",
+      "geometry": {
+        "innerWidth": 632,
+        "innerHeight": 476,
+        "outerWidth": 1280,
+        "outerHeight": 1047,
+        "devicePixelRatio": 2,
+        "visualViewport": {
+          "width": 632,
+          "height": 476,
+          "scale": 1
+        },
+        "scrollWidth": 632,
+        "clientWidth": 632
+      },
+      "zoom": {
+        "factor": 2,
+        "settings": {
+          "defaultZoomFactor": 1,
+          "mode": "automatic",
+          "scope": "per-tab"
+        }
+      },
+      "amounts": [
+        {
+          "id": "receipt-due",
+          "text": "$19,999,999.98",
+          "fontSize": "22px",
+          "letterSpacing": "2.64px",
+          "renderedLines": [
+            "$19,999,999.98"
+          ]
+        },
+        {
+          "id": "receipt-monthly",
+          "text": "$9,999,999.99",
+          "fontSize": "22px",
+          "letterSpacing": "2.64px",
+          "renderedLines": [
+            "$9,999,999.99"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "maximum",
+      "zoomPercent": 200,
+      "spacing": "natural",
+      "geometry": {
+        "innerWidth": 632,
+        "innerHeight": 476,
+        "outerWidth": 1280,
+        "outerHeight": 1047,
+        "devicePixelRatio": 2,
+        "visualViewport": {
+          "width": 632,
+          "height": 476,
+          "scale": 1
+        },
+        "scrollWidth": 632,
+        "clientWidth": 632
+      },
+      "zoom": {
+        "factor": 2,
+        "settings": {
+          "defaultZoomFactor": 1,
+          "mode": "automatic",
+          "scope": "per-tab"
+        }
+      },
+      "amounts": [
+        {
+          "id": "receipt-due",
+          "text": "$1,000,000,000,000.00",
+          "fontSize": "18px",
+          "letterSpacing": "-0.45px",
+          "renderedLines": [
+            "$1,000,000,000,000.00"
+          ]
+        },
+        {
+          "id": "receipt-monthly",
+          "text": "$1,000,000,000,000.00",
+          "fontSize": "18px",
+          "letterSpacing": "-0.45px",
+          "renderedLines": [
+            "$1,000,000,000,000.00"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "maximum",
+      "zoomPercent": 200,
+      "spacing": "text-spacing",
+      "geometry": {
+        "innerWidth": 632,
+        "innerHeight": 476,
+        "outerWidth": 1280,
+        "outerHeight": 1047,
+        "devicePixelRatio": 2,
+        "visualViewport": {
+          "width": 632,
+          "height": 476,
+          "scale": 1
+        },
+        "scrollWidth": 632,
+        "clientWidth": 632
+      },
+      "zoom": {
+        "factor": 2,
+        "settings": {
+          "defaultZoomFactor": 1,
+          "mode": "automatic",
+          "scope": "per-tab"
+        }
+      },
+      "amounts": [
+        {
+          "id": "receipt-due",
+          "text": "$1,000,000,000,000.00",
+          "fontSize": "18px",
+          "letterSpacing": "2.16px",
+          "renderedLines": [
+            "$1,000,000,000,",
+            "000.00"
+          ]
+        },
+        {
+          "id": "receipt-monthly",
+          "text": "$1,000,000,000,000.00",
+          "fontSize": "18px",
+          "letterSpacing": "2.16px",
+          "renderedLines": [
+            "$1,000,000,000,",
+            "000.00"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "normal",
+      "zoomPercent": 400,
+      "spacing": "natural",
+      "geometry": {
+        "innerWidth": 316,
+        "innerHeight": 238,
+        "outerWidth": 1280,
+        "outerHeight": 1047,
+        "devicePixelRatio": 4,
+        "visualViewport": {
+          "width": 316,
+          "height": 238,
+          "scale": 1
+        },
+        "scrollWidth": 316,
+        "clientWidth": 316
+      },
+      "zoom": {
+        "factor": 3.9999999999999996,
+        "settings": {
+          "defaultZoomFactor": 1,
+          "mode": "automatic",
+          "scope": "per-tab"
+        }
+      },
+      "amounts": [
+        {
+          "id": "receipt-due",
+          "text": "$334.00",
+          "fontSize": "32px",
+          "letterSpacing": "-1.2px",
+          "renderedLines": [
+            "$334.00"
+          ]
+        },
+        {
+          "id": "receipt-monthly",
+          "text": "$29.99",
+          "fontSize": "32px",
+          "letterSpacing": "-1.2px",
+          "renderedLines": [
+            "$29.99"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "large",
+      "zoomPercent": 400,
+      "spacing": "natural",
+      "geometry": {
+        "innerWidth": 316,
+        "innerHeight": 238,
+        "outerWidth": 1280,
+        "outerHeight": 1047,
+        "devicePixelRatio": 4,
+        "visualViewport": {
+          "width": 316,
+          "height": 238,
+          "scale": 1
+        },
+        "scrollWidth": 316,
+        "clientWidth": 316
+      },
+      "zoom": {
+        "factor": 3.9999999999999996,
+        "settings": {
+          "defaultZoomFactor": 1,
+          "mode": "automatic",
+          "scope": "per-tab"
+        }
+      },
+      "amounts": [
+        {
+          "id": "receipt-due",
+          "text": "$19,999,999.98",
+          "fontSize": "22px",
+          "letterSpacing": "-0.55px",
+          "renderedLines": [
+            "$19,999,999.98"
+          ]
+        },
+        {
+          "id": "receipt-monthly",
+          "text": "$9,999,999.99",
+          "fontSize": "22px",
+          "letterSpacing": "-0.55px",
+          "renderedLines": [
+            "$9,999,999.99"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "large",
+      "zoomPercent": 400,
+      "spacing": "text-spacing",
+      "geometry": {
+        "innerWidth": 316,
+        "innerHeight": 238,
+        "outerWidth": 1280,
+        "outerHeight": 1047,
+        "devicePixelRatio": 4,
+        "visualViewport": {
+          "width": 316,
+          "height": 238,
+          "scale": 1
+        },
+        "scrollWidth": 316,
+        "clientWidth": 316
+      },
+      "zoom": {
+        "factor": 3.9999999999999996,
+        "settings": {
+          "defaultZoomFactor": 1,
+          "mode": "automatic",
+          "scope": "per-tab"
+        }
+      },
+      "amounts": [
+        {
+          "id": "receipt-due",
+          "text": "$19,999,999.98",
+          "fontSize": "22px",
+          "letterSpacing": "2.64px",
+          "renderedLines": [
+            "$19,999,999.98"
+          ]
+        },
+        {
+          "id": "receipt-monthly",
+          "text": "$9,999,999.99",
+          "fontSize": "22px",
+          "letterSpacing": "2.64px",
+          "renderedLines": [
+            "$9,999,999.99"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "maximum",
+      "zoomPercent": 400,
+      "spacing": "natural",
+      "geometry": {
+        "innerWidth": 316,
+        "innerHeight": 238,
+        "outerWidth": 1280,
+        "outerHeight": 1047,
+        "devicePixelRatio": 4,
+        "visualViewport": {
+          "width": 316,
+          "height": 238,
+          "scale": 1
+        },
+        "scrollWidth": 316,
+        "clientWidth": 316
+      },
+      "zoom": {
+        "factor": 3.9999999999999996,
+        "settings": {
+          "defaultZoomFactor": 1,
+          "mode": "automatic",
+          "scope": "per-tab"
+        }
+      },
+      "amounts": [
+        {
+          "id": "receipt-due",
+          "text": "$1,000,000,000,000.00",
+          "fontSize": "18px",
+          "letterSpacing": "-0.45px",
+          "renderedLines": [
+            "$1,000,000,000,000.00"
+          ]
+        },
+        {
+          "id": "receipt-monthly",
+          "text": "$1,000,000,000,000.00",
+          "fontSize": "18px",
+          "letterSpacing": "-0.45px",
+          "renderedLines": [
+            "$1,000,000,000,000.00"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "maximum",
+      "zoomPercent": 400,
+      "spacing": "text-spacing",
+      "geometry": {
+        "innerWidth": 316,
+        "innerHeight": 238,
+        "outerWidth": 1280,
+        "outerHeight": 1047,
+        "devicePixelRatio": 4,
+        "visualViewport": {
+          "width": 316,
+          "height": 238,
+          "scale": 1
+        },
+        "scrollWidth": 316,
+        "clientWidth": 316
+      },
+      "zoom": {
+        "factor": 3.9999999999999996,
+        "settings": {
+          "defaultZoomFactor": 1,
+          "mode": "automatic",
+          "scope": "per-tab"
+        }
+      },
+      "amounts": [
+        {
+          "id": "receipt-due",
+          "text": "$1,000,000,000,000.00",
+          "fontSize": "18px",
+          "letterSpacing": "2.16px",
+          "renderedLines": [
+            "$1,000,000,000,",
+            "000.00"
+          ]
+        },
+        {
+          "id": "receipt-monthly",
+          "text": "$1,000,000,000,000.00",
+          "fontSize": "18px",
+          "letterSpacing": "2.16px",
+          "renderedLines": [
+            "$1,000,000,000,",
+            "000.00"
+          ]
+        }
+      ]
+    }
+  ]
+}

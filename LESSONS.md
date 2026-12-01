@@ -1,3 +1,11 @@
+## Cycle 32 — verified zoom and monetary wrapping
+
+- Actual browser zoom needs measured `tabs.getZoom`, per-tab scope, effective viewport and DPR. Reapply scope after navigation. A source tab factor does not establish docked-panel zoom.
+- Playwright screenshot viewport adjustment produced invalid clipped/blank images in these actual-zoom runs. Direct own-target CDP captures without a clip showed valid content. Preserve the invalid captures and inspect the replacement images.
+- No horizontal overflow does not prove money is readable. Per-character line checks found isolated cents and a split `/mo`. Constrained comma groups preserve exact text and keep cents/cadence together under spacing. The final extension regression checks real nested character font sizes, since broad metadata span selectors can accidentally reduce them.
+- The valid Internet Checkout route is `?standalone=subscription`. Assert fixture identity before attributing a stale response to that portal; `standalone=telecom` renders the workspace.
+- Native fullscreen failure at100/200/400 and a clipped native menu are bounded player-host observations. Do not infer a media-content defect, change Liam, or claim listening quality from those controls.
+
 ## Verified cycle29 lessons
 
 - Bind reviewed financial choices to the actual form, ancestor and row-control identities. Equal text and copied attributes do not transfer approval to replacement context.

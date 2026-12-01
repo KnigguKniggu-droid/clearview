@@ -1,3 +1,13 @@
+## Cycle 32 authoritative update — December 1, 2026 UTC
+
+Runtime `8e56a9d138856d925d9c9f535ed90ce64f6b489c` is deployed Ready at `dpl_NnPzwHgm2vnCY6bcKL2toHc73E68`. Actual zoom testing reproduced split cents and a split monthly suffix. Amount-length typography and comma-group wrapping preserve exact values. Extension quoted amounts also wrap within their row without splitting the final cents/cadence group. Source binding, opt-in and conflict-aware Restore remain intact.
+
+Verification:604 unit/deployment tests, lint/types/build;100 local/100 production web tests;152 local/152 production amount-zoom checks;49 final extension zoom checks.39 served files/8 routes/3 missing404s/2 previous-current flows pass.67 full extension zoom journeys passed the intermediate typography build and are not relabeled as final-build tests. Runtime CI46653446026 is pending terminal observation; API follow-ups returned504. See docs/CURRENT_RELEASE.md and docs/GOAL_CYCLE_32.md.
+
+Build `cv-a5280861959aeb4b` requires updated unpacked files, extension Reload and inspected-page refresh. Native public guide matches. Next predecessor:work/vercel-goal-cycle-32. Actual tab zoom is measured; docked/popup zoom remain UNKNOWN. Same Google conversation retained; static viewport cropping was separated from actual inaccessibility.
+
+Liam1080p60 and private caption comparison unchanged. Actual200/400 player control checks passed their scope. Nativefullscreen fails100/200/400 withunknowncause; native400menu partlyclips. Human listening/comprehension/AT/owner-installed final operation andfullWCAG UNKNOWN. Video hosting/finalsubmission/eligibility pending. GoalACTIVE. Currentprivateclosure inwork/goal-cycle-32. Earlierentriesbelowarehistorical.
+
 ## Cycle 31 authoritative update — December 1, 2026 UTC
 
 Runtime `5f3add67e260ac465811892eb8617c6a27432072` is deployed Ready at `dpl_2TNg8P3zoUP5TqxiC4bNxq7vDH8K`. Receipt reading order improves without smaller text or lost local reasons. Stale/pending final paging focuses the new static row when Locate is disabled. Removed web extras keep one full-quote source row; saved receipt scope is historical. Explicit financial opt-in, source binding and conflict-aware Restore remain intact.

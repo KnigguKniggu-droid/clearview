@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "runtime": "8e56a9d138856d925d9c9f535ed90ce64f6b489c",
+  "deployment": "dpl_NnPzwHgm2vnCY6bcKL2toHc73E68",
+  "readyState": "READY",
+  "url": "https://clearview-brown.vercel.app/",
+  "immutableUrl": "https://clearview-invfnyzen-kartikeya-lathi.vercel.app",
+  "productionTests": 100,
+  "productionZoomChecks": 152,
+  "servedFiles": 39,
+  "routes": 8,
+  "missing404s": 3,
+  "applyRestoreCases": 2,
+  "runtimeCI": {
+    "id": 46653446026,
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "8e56a9d138856d925d9c9f535ed90ce64f6b489c",
+    "html_url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46653446026",
+    "updated_at": "2026-12-01T13:13:39Z"
+  },
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-a5280861959aeb4b",
+    "payloadSha256": "a5280861959aeb4b4bcee86e1470421e54c132c7bf3bb0a5e3741869c7c25d11",
+    "sha256": "d558dcbf09dc3b25f8fbb3e24bacdce798bce6f4c001142b616717bc6ab38efe",
+    "bytes": 457821,
+    "file": "clearview-extension-a5280861959aeb4b4bcee86e1470421e54c132c7bf3bb0a5e3741869c7c25d11.zip"
+  },
+  "nativePublicGuide": "Observed matching cv-a5280861959aeb4b and addressed ZIP through Codex browser."
+}

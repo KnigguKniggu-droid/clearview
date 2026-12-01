@@ -1,0 +1,176 @@
+{
+  "cycle": 32,
+  "scope": "BOUNDED_PRIVATE_PLAYER_ACTUAL_BROWSER_ZOOM_AUDIT",
+  "observedAt": "2026-12-01T13:00:34.249Z",
+  "browser": "Chromium 159.0.8154.6",
+  "method": {
+    "isolatedFreshProfile": true,
+    "headed": true,
+    "viewport": null,
+    "requestedOuterWindow": [
+      1280,
+      960
+    ],
+    "zoomAPI": "chrome.tabs.setZoom/getZoom",
+    "confirmedMode": "automatic",
+    "confirmedScope": "per-tab",
+    "scopeReappliedAfterNavigation": true,
+    "extensionRole": "Unchanged ClearView extension used only as zoom API host.",
+    "screenshots": "Direct CDP Page.captureScreenshot with captureBeyondViewport:false. Ordinary Playwright zoom screenshots were blank and excluded.",
+    "focusMethod": "Seed named control focus, then keyboard keys and native Tab sequence; inspect CDP accessibility focus."
+  },
+  "geometry": [
+    {
+      "requested": 2,
+      "actualFactor": 2,
+      "innerCSS": [
+        632,
+        432
+      ],
+      "outerPixels": [
+        1280,
+        960
+      ],
+      "dpr": 2,
+      "scrollWidth": 624,
+      "clientWidth": 624,
+      "visualScale": 1
+    },
+    {
+      "requested": 4,
+      "actualFactor": 3.9999999999999996,
+      "innerCSS": [
+        316,
+        216
+      ],
+      "outerPixels": [
+        1280,
+        960
+      ],
+      "dpr": 4,
+      "scrollWidth": 312,
+      "clientWidth": 312,
+      "visualScale": 1
+    }
+  ],
+  "boundedPasses": [
+    "At200% and400%: known65.2s caption visible and wrapped without horizontal overflow.",
+    "Keyboard Off -> Original -> On -> Candidate preserves exact paused65.2s, volume, mute and speed;37 real cues loaded; cue30 end changes98.18s ->98.58s.",
+    "Manual Enter seek65.2s; invalid999s preserves playback and shows error; valid entry clears invalid state.",
+    "Cue22 Enter pauses/seeks68.1s; manual entry returns65.2s.",
+    "Native Tab, Play/Pause, volume1 ->0.99, mute roundtrip, ArrowRight time scrub and overflow open/Escape work.",
+    "Transcript/return anchors focus their targets and preserve paused playback; transcript text wraps."
+  ],
+  "fullscreen": {
+    "result": "FAILED_ALL_TESTED_FACTORS_CAUSE_UNKNOWN",
+    "attempts": [
+      {
+        "factor": 1,
+        "documentFocused": true,
+        "fullscreenEnabled": true,
+        "entered": false,
+        "trustedFullscreenError": true,
+        "preservedPausedTime": true
+      },
+      {
+        "factor": 2,
+        "documentFocused": true,
+        "fullscreenEnabled": true,
+        "entered": false,
+        "trustedFullscreenError": true,
+        "preservedPausedTime": true
+      },
+      {
+        "factor": 3.9999999999999996,
+        "documentFocused": true,
+        "fullscreenEnabled": true,
+        "entered": false,
+        "trustedFullscreenError": true,
+        "preservedPausedTime": true
+      }
+    ],
+    "applicationFallback": "Fullscreen could not open. You can keep watching here or read the full transcript below.",
+    "technicalRejectionReason": "UNKNOWN; native fullscreenerror carries no reason and no specific console exception was captured. Application fallback is not an exception message.",
+    "classification": "Uniform100%,200%,400% failure in this isolated browser. No evidence that zoom caused it."
+  },
+  "nativeMenu": {
+    "at200": "Settled menu fits viewport.",
+    "at400": "First Download row partly above viewport at the keyboard-generated scroll position; remaining rows readable; caption subtitle ellipsized.",
+    "alternateCaptionControl": "Separate page caption selector remains readable and operable.",
+    "recoveryByPageRepositioning": "UNKNOWN",
+    "allMenuItemsActivated": false
+  },
+  "preservation": {
+    "movieSha256": "07842858f84020ad8b3746f1fcb4d54852dcb49069858b5306e78cb592ce811c",
+    "movieDimensions": [
+      1920,
+      1080
+    ],
+    "movieFps": 60,
+    "movieDurationSeconds": 121.4,
+    "narration": "Existing approved Liam timeline retained.",
+    "voiceTimelineSha256": "fd7f488353eb8a2ca67dc28e6280c0c0111888f94b90fd87d516d90129c2ff67",
+    "originalSrtSha256": "f34b66dddd2122186b4c18aaf0f0836bdac7c604747c921e1a9c33818125d366",
+    "candidateSrtSha256": "e51e4cf16269de651bbda5529f1c3e61ce44f578efa3fc6c9cfef20f524650b5",
+    "candidateVttSha256": "4de8d5097d72614b1c7c4cf80906f1a704874449e60ad907e84cbc6148fe94b7",
+    "measuredTopLevelPlayerFilesUnchanged": 19,
+    "measuredTopLevelExtensionFilesUnchanged": 5,
+    "sourceOrMediaChanged": false
+  },
+  "execution": {
+    "zoomProbeExit": 0,
+    "finalFunctionalAuditExit": 0,
+    "nativeFollowupExit": 0,
+    "evidenceVerificationExit": 0,
+    "priorHarnessFailure": "Awaited nonexistent ready-status wording; corrected to actual source status and track state.",
+    "priorFullscreenWaitFailure": "Preserved as failed fullscreen observation; final audit continues other checks without claiming fullscreen pass.",
+    "exitZeroMeaning": "Audit and assertions completed; does not mean fullscreen or every native control passed."
+  },
+  "unknowns": [
+    "Human listening and audio quality",
+    "Continuous playback and all37 cue readability",
+    "User comprehension",
+    "Screen-reader user testing",
+    "Full WCAG conformance",
+    "Successful fullscreen on owner Chrome",
+    "Recovery of all400% native menu content by page repositioning"
+  ],
+  "evidenceBindings": {
+    "AUDIT.md": "371d1520ebf13ba698f30013ba6f3fd1b52638b4663efc6b806788a69d28274d",
+    "audit-results.json": "c22465adc87dd24ec4514c27ee3e0680f3e3fcfd5e111b66eb16313596b10271",
+    "native-followup-results.json": "ec81c1c7b8424e521eb8e7f23b7537ace5aea5fad489b74d89d476f35f0ef49a",
+    "verification.json": "61826bae4b21e7139c50bdc8400666f8fcbe7ff8577c1d821ba5f401c04dba79"
+  },
+  "images": [
+    {
+      "file": "400-caption.jpg",
+      "sha256": "037c372db204f50e3840433a67b8a1f5c448878d63c7418a81b2b653ec787fab",
+      "originalSha256": "d347040f7f0a6aea0f0dc0214d1dd2035c98ecce1188a8771b3c214e7ccd55ef",
+      "originalPixels": [
+        1264,
+        865
+      ],
+      "publishedPixels": [
+        640,
+        438
+      ],
+      "purpose": "Known caption at65.2s wraps at actual400% zoom.",
+      "transform": "Full-frame Lanczos scaling only; no crop, no UI edits."
+    },
+    {
+      "file": "400-native-menu.jpg",
+      "sha256": "52ef4c1ddba6507cdda2d60d3893a08d43e302bba9cdeed9daf7699da0eb6fc5",
+      "originalSha256": "af52de4f28ad485431217102753e06a224854ae96c7d651cdceb2987029004d9",
+      "originalPixels": [
+        1264,
+        865
+      ],
+      "publishedPixels": [
+        640,
+        438
+      ],
+      "purpose": "Settled native menu at actual400% zoom; first Download row is partly above viewport.",
+      "transform": "Full-frame Lanczos scaling only; no crop, no UI edits."
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "result": "PASS",
+  "build": "1.0.0 (cv-a5280861959aeb4b)",
+  "manifestSha256": "0ddceec3ee193aed52c5034bb9d98b548435c6d839f8c97eef7300ae658639f5",
+  "checksPassed": 49,
+  "checksTotal": 49,
+  "exitCode": 0,
+  "completedAt": "2026-12-01T13:09:05.292Z",
+  "browser": "Chrome/159.0.8154.6",
+  "command": "node tests/browser/extension-receipt-zoom.mjs",
+  "receiptSha256": "97e7eea87d7437237d33a11fd0177c279f1387da7a3c045fcb98a38ab1624061",
+  "method": "Actual Chrome tabs.setZoom/getZoom with automatic per-tab scope on source-bound extension fallback tabs. Fresh isolated Chromium profile, viewport:null. The side-panel capability rejection selects the existing fallback; no viewport emulation, CSS zoom or permission expansion. Static fictional financial fixtures.",
+  "textSpacing": {
+    "lineHeightMultiplier": 1.5,
+    "letterSpacingEm": 0.12,
+    "wordSpacingEm": 0.16,
+    "paragraphSpacingEm": 2
+  },
+  "cases": [
+    {
+      "case": "large-200percent",
+      "actualZoom": 2,
+      "sourceZoom": 1,
+      "zoomScope": "per-tab",
+      "viewportCssPixels": {
+        "width": 632,
+        "height": 452
+      },
+      "devicePixelRatio": 2,
+      "documentWidth": 632,
+      "exactImmediateTotal": 19999999.98,
+      "exactMonthlyTotal": 9999999.99,
+      "summaryFontSizes": [
+        "22px",
+        "22px"
+      ],
+      "minimumSourceGroupFontPixels": 18,
+      "summaryAndSourceGroupsIntact": true,
+      "horizontalOverflowElements": 0
+    },
+    {
+      "case": "large-400percent",
+      "actualZoom": 3.9999999999999996,
+      "sourceZoom": 1,
+      "zoomScope": "per-tab",
+      "viewportCssPixels": {
+        "width": 316,
+        "height": 226
+      },
+      "devicePixelRatio": 4,
+      "documentWidth": 316,
+      "exactImmediateTotal": 19999999.98,
+      "exactMonthlyTotal": 9999999.99,
+      "summaryFontSizes": [
+        "22px",
+        "22px"
+      ],
+      "minimumSourceGroupFontPixels": 18,
+      "summaryAndSourceGroupsIntact": true,
+      "horizontalOverflowElements": 0
+    },
+    {
+      "case": "large-200percent-spacing",
+      "actualZoom": 2,
+      "sourceZoom": 1,
+      "zoomScope": "per-tab",
+      "viewportCssPixels": {
+        "width": 632,
+        "height": 452
+      },
+      "devicePixelRatio": 2,
+      "documentWidth": 632,
+      "exactImmediateTotal": 19999999.98,
+      "exactMonthlyTotal": 9999999.99,
+      "summaryFontSizes": [
+        "22px",
+        "22px"
+      ],
+      "minimumSourceGroupFontPixels": 18,
+      "summaryAndSourceGroupsIntact": true,
+      "horizontalOverflowElements": 0
+    },
+    {
+      "case": "large-400percent-spacing",
+      "actualZoom": 3.9999999999999996,
+      "sourceZoom": 1,
+      "zoomScope": "per-tab",
+      "viewportCssPixels": {
+        "width": 316,
+        "height": 226
+      },
+      "devicePixelRatio": 4,
+      "documentWidth": 316,
+      "exactImmediateTotal": 19999999.98,
+      "exactMonthlyTotal": 9999999.99,
+      "summaryFontSizes": [
+        "22px",
+        "22px"
+      ],
+      "minimumSourceGroupFontPixels": 18,
+      "summaryAndSourceGroupsIntact": true,
+      "horizontalOverflowElements": 0
+    },
+    {
+      "case": "boundary-200percent",
+      "actualZoom": 2,
+      "sourceZoom": 1,
+      "zoomScope": "per-tab",
+      "viewportCssPixels": {
+        "width": 632,
+        "height": 452
+      },
+      "devicePixelRatio": 2,
+      "documentWidth": 632,
+      "exactImmediateTotal": 1000000000000,
+      "exactMonthlyTotal": 1000000000000,
+      "summaryFontSizes": [
+        "18px",
+        "18px"
+      ],
+      "minimumSourceGroupFontPixels": 18,
+      "summaryAndSourceGroupsIntact": true,
+      "horizontalOverflowElements": 0
+    },
+    {
+      "case": "boundary-400percent",
+      "actualZoom": 3.9999999999999996,
+      "sourceZoom": 1,
+      "zoomScope": "per-tab",
+      "viewportCssPixels": {
+        "width": 316,
+        "height": 226
+      },
+      "devicePixelRatio": 4,
+      "documentWidth": 316,
+      "exactImmediateTotal": 1000000000000,
+      "exactMonthlyTotal": 1000000000000,
+      "summaryFontSizes": [
+        "18px",
+        "18px"
+      ],
+      "minimumSourceGroupFontPixels": 18,
+      "summaryAndSourceGroupsIntact": true,
+      "horizontalOverflowElements": 0
+    },
+    {
+      "case": "boundary-200percent-spacing",
+      "actualZoom": 2,
+      "sourceZoom": 1,
+      "zoomScope": "per-tab",
+      "viewportCssPixels": {
+        "width": 632,
+        "height": 452
+      },
+      "devicePixelRatio": 2,
+      "documentWidth": 632,
+      "exactImmediateTotal": 1000000000000,
+      "exactMonthlyTotal": 1000000000000,
+      "summaryFontSizes": [
+        "18px",
+        "18px"
+      ],
+      "minimumSourceGroupFontPixels": 18,
+      "summaryAndSourceGroupsIntact": true,
+      "horizontalOverflowElements": 0
+    },
+    {
+      "case": "boundary-400percent-spacing",
+      "actualZoom": 3.9999999999999996,
+      "sourceZoom": 1,
+      "zoomScope": "per-tab",
+      "viewportCssPixels": {
+        "width": 316,
+        "height": 226
+      },
+      "devicePixelRatio": 4,
+      "documentWidth": 316,
+      "exactImmediateTotal": 1000000000000,
+      "exactMonthlyTotal": 1000000000000,
+      "summaryFontSizes": [
+        "18px",
+        "18px"
+      ],
+      "minimumSourceGroupFontPixels": 18,
+      "summaryAndSourceGroupsIntact": true,
+      "horizontalOverflowElements": 0
+    }
+  ],
+  "image": {
+    "file": "extension-zoom-400-spacing.jpg",
+    "width": 1264,
+    "height": 905,
+    "sha256": "4510e190765ac7be8051d0c164b6899328576d70229db6e44c44008b6b0a8b5a",
+    "description": "Final raw monthly source amount at actual 400% tab zoom with increased text spacing. Wrapping preserves the complete final 000.00/mo group."
+  },
+  "workflowVerification": {
+    "build": "cv-50adf42f3e0eb9bd",
+    "checksPassed": 67,
+    "exitCode": 0,
+    "scope": "Medical and Internet Checkout Scan, Review, Locate, default Apply, explicit financial Apply and Restore at actual 200%/400% zoom. This was an intermediate build before the final source-metadata group styling; it is not claimed as final-build workflow execution."
+  },
+  "limitations": [
+    "Docked-panel and popup zoom are UNKNOWN.",
+    "This is isolated headless Chromium, not owner-installed Chrome or the Codex browser shell.",
+    "Human assistive-technology behavior and comprehension are UNKNOWN.",
+    "No full WCAG compliance claim; the evidence covers these controlled fixtures and measured zoom/spacing combinations."
+  ]
+}

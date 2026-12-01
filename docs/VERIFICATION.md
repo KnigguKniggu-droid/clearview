@@ -2,7 +2,9 @@
 
 Checks began November 26, 2026. Each section identifies its revision or stage. Later evidence supersedes earlier measurements only for the stated check.
 
-## Latest onboarding release — November 29, 2026
+Use [the current verified release](CURRENT_RELEASE.md) for the current runtime and checks. [Cycle 32](GOAL_CYCLE_32.md) adds actual browser-zoom evidence with explicit surface and media limits. Earlier dated statements below remain historical; they do not override later scoped evidence.
+
+## Historical onboarding release — November 29, 2026
 
 Runtime `aad848bcef575d4e42d9f0b555b3a4c69dcff5d6` is published. Integrated verification passes 240 tests, lint, types, and builds. The final web suites pass 34 tests locally and 34 against production. Actual unpacked Chromium checks pass 38 side-panel checks and 39 fallback checks. All 34 deployed files match the build, and all 25 extension ZIP entries match the extension build. GitHub CI run 46350052799 passed. See [the release report](ONBOARDING_RELEASE_2026-11-29.md), [deployment evidence](evidence/onboarding-deployment-2026-11-29.json), and [CI evidence](evidence/onboarding-ci-2026-11-29.json). These results supersede the earlier counts below for this release. Native Apply/Restore and human accessibility testing remain unverified.
 

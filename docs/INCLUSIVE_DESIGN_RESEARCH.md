@@ -95,4 +95,6 @@ This note updates implementation status after the research baseline above. It pr
 
 The public [project review page](https://clearview-brown.vercel.app/review/) now provides the project brief, actual screenshots, and hackathon context. The first CI attempt failed because the development server treated `/review/` as an SPA fallback. The lead fixed that route and confirmed two targeted development-server tests passed. The final CI result is tracked separately in the project’s [GitHub Actions runs](https://github.com/KnigguKniggu-droid/clearview/actions).
 
-**Still UNKNOWN:** outcomes from the proposed user study, human screen-reader operation, and actual browser-zoom testing. The isolated Chromium checks do not substitute for those evaluations. Benefits, sustained financial outcomes, and expert endorsement remain unestablished.
+**Later scoped evidence:** [Cycle 32](GOAL_CYCLE_32.md) measures actual Chrome tab zoom for the web app, fallback extension inspector and private caption player. It records effective geometry, complete sample workflows, amount rendering and explicit player failures. This supersedes only the absence of actual tab-zoom evidence above.
+
+**Still UNKNOWN:** outcomes from the proposed user study, human screen-reader operation, owner-installed behavior, and docked-panel/popup zoom. The isolated Chromium checks do not substitute for human evaluations. Benefits, sustained financial outcomes, and expert endorsement remain unestablished.
