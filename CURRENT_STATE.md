@@ -1,3 +1,13 @@
+## Cycle64 broader audit — December 1, 2026 UTC
+
+Runtime remains 13ae7c3117efc570a728ed39e2a4ddf342a180c8, build cv-0cb53bc30e1db86c. The connected native keyboard path passed 42 observations, including 37 interactive observations with visible 3px focus. Only two Scans ran; source and distribution hashes stayed unchanged. No product edit followed. See docs/GOAL_CYCLE_64.md.
+
+The current-build six-site run remains INCOMPLETE: three PASS, two PAGE_NOT_READY failures and Wikipedia HTTP429. NHS recovered after actual complete loading and one explicit rescan. W3C accessible-page follow-ups could not expose the source URL/title after a real toolbar callback. Instrumentation ruled out URL drift and a missing callback, but the underlying cause remains UNKNOWN. No permission or source-identity guard changed. All owned contexts and fixture servers closed.
+
+The demo audit identified a current-footage gap at75.4–94.8 seconds and an unmet full-screen product-shot target. Accepted Liam1080p60 is unchanged. Current W3C loading43/repairable3 does not prove the frozen six-element narration. Next: controlled toolbar/loading diagnosis, then current extension/medical framing proof with truthful outcome/narration. Private exact brief: work/goal-cycle-64/media-audit/REPLACEMENT_BRIEF.md. Do not rerun closed label/cursor checks.
+
+The same Google connector update and separate Vercel account-refresh approval remain pending. NO CUA until owner reports connector ready; no alternate Google session. PublicC49, candidate stage/archiveC63, CI terminal states unobserved. Public film hosting, final Devpost and eligibility remain separate. Goal ACTIVE; this cycle made verified progress. Documentation-only source publication follows; no new runtime stage/archive is needed. Earlier entries are historical.
+
 ## Cycle63 disabled review cursor candidate — December 1, 2026 UTC
 
 Locally verified build `cv-0cb53bc30e1db86c` changes only the cursor on disabled extension review labels and inputs. Actual baseline stale protection worked; labels still used pointer. Candidate uses not-allowed at all12 sampled disabled hit targets, preserves selection and command count, and returns to baseline enabled cursors after actual Close/Scan/reopen. A deliberately stale nonfinancial Apply is rejected; financial proposal remains unchecked. Reports match baseline with timestamp-only differences, IDs exact; measured geometry and both screenshot bytes match. See `docs/GOAL_CYCLE_63.md`.

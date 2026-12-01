@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "runtimeRevision": "13ae7c3117efc570a728ed39e2a4ddf342a180c8",
+  "build": "cv-0cb53bc30e1db86c",
+  "runtimeChanged": false,
+  "newDeployment": false,
+  "nativeKeyboard": {
+    "status": "PASS",
+    "cssViewport": {
+      "width": 320,
+      "height": 900
+    },
+    "focusObservations": 42,
+    "interactiveObservations": 37,
+    "interactiveAllFocusVisible": true,
+    "interactiveAllOutline3px": true,
+    "interactiveAllWithinViewport": true,
+    "horizontalOverflowObserved": false,
+    "commands": [
+      "scan",
+      "scan"
+    ],
+    "reportParityTimestampOnly": true,
+    "sourceUnchangedAfterScan": true,
+    "beforeAfter25HashesEqual": true,
+    "contextClosed": true,
+    "serverClosed": true,
+    "exitCode": 0
+  },
+  "sixSiteRun": {
+    "status": "INCOMPLETE",
+    "counts": {
+      "PASS": 3,
+      "UNAVAILABLE": 1,
+      "NOT_VERIFIED": 0,
+      "FAIL": 2,
+      "NOT_ATTEMPTED": 0
+    },
+    "exitCode": 1,
+    "distUnchanged": true,
+    "sites": [
+      {
+        "url": "https://www.nhs.uk/",
+        "status": "FAIL",
+        "httpStatus": 200,
+        "counts": null,
+        "actions": [
+          "scan"
+        ],
+        "locate": null,
+        "error": "This page is still loading. ClearView cannot confirm a result yet. Wait for loading to finish. Then select the scan button to start a new scan."
+      },
+      {
+        "url": "https://www.gov.uk/",
+        "status": "PASS",
+        "httpStatus": 200,
+        "counts": {
+          "findings": 1,
+          "financialCommitments": 0,
+          "immediate": 0,
+          "monthly": 0
+        },
+        "actions": [
+          "scan",
+          "locate"
+        ],
+        "locate": "PASS",
+        "error": null
+      },
+      {
+        "url": "https://www.bestbuy.com/",
+        "status": "PASS",
+        "httpStatus": 200,
+        "counts": {
+          "findings": 1,
+          "financialCommitments": 0,
+          "immediate": 0,
+          "monthly": 0
+        },
+        "actions": [
+          "scan"
+        ],
+        "locate": "N/A",
+        "error": null
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Web_accessibility",
+        "status": "UNAVAILABLE",
+        "httpStatus": 429,
+        "counts": null,
+        "actions": [],
+        "locate": null,
+        "error": "Source HTTP 429"
+      },
+      {
+        "url": "https://www.w3.org/WAI/demos/bad/after/home.html",
+        "status": "FAIL",
+        "httpStatus": 200,
+        "counts": null,
+        "actions": [
+          "scan"
+        ],
+        "locate": null,
+        "error": "This page is still loading. ClearView cannot confirm a result yet. Wait for loading to finish. Then select the scan button to start a new scan."
+      },
+      {
+        "url": "https://www.w3.org/WAI/demos/bad/before/home.html",
+        "status": "PASS",
+        "httpStatus": 200,
+        "counts": {
+          "findings": 43,
+          "financialCommitments": 0,
+          "immediate": 0,
+          "monthly": 0
+        },
+        "actions": [
+          "scan",
+          "locate"
+        ],
+        "locate": "PASS",
+        "error": null
+      }
+    ]
+  },
+  "nhsRecovery": {
+    "initialCode": "PAGE_NOT_READY",
+    "stateBeforeRetry": "complete",
+    "explicitRetryCount": 1,
+    "accepted": true,
+    "counts": {
+      "findings": 0,
+      "financialCommitments": 0,
+      "immediate": 0,
+      "monthly": 0
+    },
+    "actions": [
+      "scan",
+      "scan"
+    ]
+  },
+  "w3cAfterDiagnostic": {
+    "status": "DIAGNOSTIC_FAILURE",
+    "cause": "UNKNOWN",
+    "sourceURLChanged": false,
+    "toolbarCallbackCount": 1,
+    "callbackHasURL": false,
+    "finalWorkerTabHasURL": false,
+    "navigationAttempts": 1,
+    "toolbarActions": 1,
+    "scanActions": 0,
+    "contextClosed": true,
+    "distUnchanged": true,
+    "exitCode": 1
+  },
+  "image": {
+    "file": "keyboard-review-320.png",
+    "bytes": 70817,
+    "sha256": "ba3150ec3276fcc4d5d91e8b8e57851ef2ac5a512a13f1ad4ad244c76eef2761"
+  },
+  "acceptedFilm": {
+    "changed": false,
+    "sha256": "07842858f84020ad8b3746f1fcb4d54852dcb49069858b5306e78cb592ce811c",
+    "currentExtensionReplacementPlannedSeconds": [
+      75.4,
+      94.8
+    ],
+    "appliedNodeCountOnCurrentBuild": "UNKNOWN"
+  },
+  "limits": [
+    "No owner-Chrome or assistive-technology speech claim.",
+    "Six-site result remains INCOMPLETE. Recovery does not rewrite the first run.",
+    "Current W3C before report was loading; its findings and repairable proposals do not prove completed scan or applied-node counts.",
+    "No repairs or financial actions in this cycle.",
+    "No new Google review, media encode, listening result or public deployment."
+  ],
+  "privateEvidenceBindings": [
+    {
+      "label": "keyboard",
+      "sha256": "268151b0bec3b28057ccbef311d95d29acfb8374e8f6636b97ad098c6ce728c5",
+      "bytes": 126301
+    },
+    {
+      "label": "six-sites",
+      "sha256": "7b98e6fc3a5f2e62d7a7c7ca0d06366682dda657ff10d221374316e286f066ba",
+      "bytes": 28462
+    },
+    {
+      "label": "nhs-recovery",
+      "sha256": "00de3517a399683a3183285b1cbd403ba4c2d732270cd40bc682eface58d1d5e",
+      "bytes": 16309
+    },
+    {
+      "label": "w3c-diagnostic",
+      "sha256": "9368ae562d8d7ff59f4f217f9c77be5a750074f17144f6c074b256cfc1a39b53",
+      "bytes": 42341
+    },
+    {
+      "label": "media-audit",
+      "sha256": "df23fd20a49dd1c069fe37266f1c56a5fa16d0c188eaa095913fa4fa51bd4d13",
+      "bytes": 13769
+    }
+  ]
+}

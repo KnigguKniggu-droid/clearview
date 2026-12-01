@@ -1,3 +1,9 @@
+## Verified cycle64 lessons
+
+- A collection of control-level tests does not establish a connected keyboard path. C64 traversed the current extension with actual Tab/Enter/Space, then Cancel and rescan; report exact observations and preserve the initial input-helper failure. The passing fresh-report path does not prove the separate stale-review path or AT speech.
+- Keep initial loading failures and explicit recovery distinct. NHS returned PAGE_NOT_READY, then accepted a user-initiated Scan after complete loading. Do not rewrite the original matrix as a pass. W3C's real callback with missing URL/title rules out two hypotheses but does not identify the browser permission cause.
+- Frame metadata can reveal a concrete craft gap without another render. The accepted film's product rectangles do not satisfy the literal full-screen shot target. Current product changes also invalidate assumptions about old spoken counts. Verify a settled real outcome or change the authorized Liam sentence; never manufacture actions to preserve a number.
+
 ## Verified cycle63 lessons
 
 - Separate enforcement from its visual cue. The stale fieldset blocked all sampled clicks while its labels retained pointer. A cursor-only correction improved consistency without changing the working safety mechanism. Test genuine stale rejection and recovery; do not fake a disabled state in the panel.

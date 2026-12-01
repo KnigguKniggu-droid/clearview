@@ -1,3 +1,7 @@
+# Cycle64 audit update
+
+[Cycle64](GOAL_CYCLE_64.md) adds current-build connected keyboard evidence and a six-site run. The keyboard path passed; the six-site matrix remains INCOMPLETE. NHS loading recovery passed separately. W3C's missing source URL access remains unexplained. No runtime or media change occurred. The audit identified a current-extension video replacement and an unmet full-screen framing target. The latest local runtime remains Cycle63, and the public runtime remains Cycle49 as recorded below.
+
 # Current verified release — December 1, 2026
 
 [Cycle62](GOAL_CYCLE_62.md) adds actual pointer verification on the unchanged Cycle59 runtime: 42 web and 48 extension point-and-restore pairs passed through the large review labels. Source choices stayed unchanged after Close/Cancel. Both initial method failures and their isolated corrections are recorded. This is documentation of a bounded audit; no new runtime, build, deployment or media was produced.
