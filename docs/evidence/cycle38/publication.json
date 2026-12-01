@@ -1,0 +1,59 @@
+{
+  "status": "PASS_LOCAL_PUBLIC_AND_RUNTIME_CI",
+  "runtime": "7b22280cab45bd620cfdd0e891f3ac1c99b10fa4",
+  "deployment": {
+    "id": "dpl_3nQiBsa7EzaoMUvbgiskr6ZXRiMY",
+    "url": "https://clearview-5wwhriy9q-kartikeya-lathi.vercel.app",
+    "readyState": "READY",
+    "target": "production"
+  },
+  "alias": "https://clearview-brown.vercel.app/",
+  "release": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-861638a01939fd3a",
+    "payloadSha256": "861638a01939fd3a3016ff47069c3e1366f9adfd7f9b6dd045375637d406bc13",
+    "sha256": "9fdb6d0e4e997dd1c1d3321cf855e5cd1bb41d716961d0a73963b8d50b4cd2e7",
+    "bytes": 460070,
+    "file": "clearview-extension-861638a01939fd3a3016ff47069c3e1366f9adfd7f9b6dd045375637d406bc13.zip"
+  },
+  "verification": {
+    "unitAndDeploymentTests": 685,
+    "lintTypesBuild": "PASS",
+    "localWebTests": 102,
+    "productionWebTests": 102,
+    "extensionChecks": 166,
+    "localRelease": {
+      "files": 38,
+      "routes": 8,
+      "missing": 3,
+      "cases": 2
+    },
+    "publicRelease": {
+      "files": 38,
+      "routes": 8,
+      "missing": 3,
+      "cases": 2
+    }
+  },
+  "runtimeCI": {
+    "id": 46673379332,
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "7b22280cab45bd620cfdd0e891f3ac1c99b10fa4",
+    "html_url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46673379332"
+  },
+  "nativePublicGuide": {
+    "build": "cv-861638a01939fd3a",
+    "addressedDownloadMatches": true
+  },
+  "sameGoogleConversation": "etcMa4HAC72mmtkPnLLmiAQ",
+  "review": "Root and same Google conversation reviewed the actual before/after; no visible contradiction or clipping identified. Model advice is not proof.",
+  "media": "Accepted Liam 1080p60 film unchanged; no new audio-quality claim",
+  "limits": [
+    "Controlled browser checks do not establish owner-installed operation",
+    "Human comprehension, listening, AT speech and whole-WCAG conformance UNKNOWN",
+    "Native access denials remain binding",
+    "Public film hosting and final submission require separate authorization and eligibility"
+  ]
+}

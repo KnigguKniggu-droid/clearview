@@ -1,3 +1,17 @@
+## Cycle 39 presentation audit — December 1, 2026 UTC
+
+Eight encoded medical-handoff samples retain the necessary no-payment context. No film edit is justified. Native caption16 is readable; initial blank video presentation recovered after reload, with cause UNKNOWN. Same Google image critique corrected for one frame-boundary and one text-source error. Movie, Liam and 26 player/media/caption files unchanged. See docs/GOAL_CYCLE_39.md. Full goal remains ACTIVE. Next evidence-led lead: distinguish repeatable private-player presentation loss from a one-off recovered state before any player change. Exact Cycle38 runtime/CI/publication below remain current.
+
+## Cycle 38 authoritative update — December 1, 2026 UTC
+
+Runtime `7b22280cab45bd620cfdd0e891f3ac1c99b10fa4` is Ready at `dpl_3nQiBsa7EzaoMUvbgiskr6ZXRiMY`. Runtime CI 46673379332 completed SUCCESS. Possible issue labels now distinguish findings from identified charges. Source identities, amounts, explicit financial opt-in and conflict-aware Restore remain unchanged.
+
+Verification: 685 unit/deployment tests plus lint/types/build; 102 local and 102 production web tests; 166 actual extension checks. All four native reports match baseline except timestamps. Local/public 38 files, eight routes, three missing 404s and two previous/current flows pass. Build `cv-861638a01939fd3a` requires updated unpacked files, extension Reload and inspected-page refresh. Public guide matches. Next staging predecessor: work/vercel-goal-cycle-38.
+
+Root and the same Google conversation reviewed actual before/after pixels. Earlier reading/control-only narrowing was rejected. Cycle37 pending-feedback evidence remains bounded compositor evidence, not human-perception proof. No scheduling change. See docs/GOAL_CYCLE_38.md and docs/CURRENT_RELEASE.md.
+
+Liam 1080p60 remains unchanged. Listening, comprehension, AT speech, owner-installed behavior and whole-WCAG conformance UNKNOWN. Native denials remain binding. Public film/final submission/eligibility pending. Full goal ACTIVE. Final source/archive closure is private work/goal-cycle-38. Earlier entries are historical.
+
 ## Cycle 36 authoritative update — December 1, 2026 UTC
 
 Runtime `2e151bf6cfbd76c358e4100b420bfbc89558b0f8` is Ready at `dpl_GedkATdMx1Hx5s8QNrwnvTJyXKPr`. Runtime CI46668715152 completed SUCCESS. Collector-local exact-element visibility/clipping memoization preserves later live classification and fresh scans. Financial opt-in, source binding and conflict-aware Restore remain intact.

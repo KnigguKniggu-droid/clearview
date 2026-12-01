@@ -1,0 +1,233 @@
+{
+  "status": "PASS_FOR_BOUNDED_EXTRACTION_AND_PRESERVATION",
+  "movieSha256": "07842858f84020ad8b3746f1fcb4d54852dcb49069858b5306e78cb592ce811c",
+  "movieUnchanged": true,
+  "playerFiles": [
+    {
+      "player": "original4199",
+      "file": "index.html",
+      "unchanged": true
+    },
+    {
+      "player": "original4199",
+      "file": "player.js",
+      "unchanged": true
+    },
+    {
+      "player": "original4199",
+      "file": "styles.css",
+      "unchanged": true
+    },
+    {
+      "player": "original4199",
+      "file": "ClearView-Cycle22-Candidate-1080p60.mp4",
+      "unchanged": true
+    },
+    {
+      "player": "original4199",
+      "file": "ClearView-Cycle22-Candidate.srt",
+      "unchanged": true
+    },
+    {
+      "player": "original4199",
+      "file": "captions.vtt",
+      "unchanged": true
+    },
+    {
+      "player": "comparison4202",
+      "file": "index.html",
+      "unchanged": true
+    },
+    {
+      "player": "comparison4202",
+      "file": "player.js",
+      "unchanged": true
+    },
+    {
+      "player": "comparison4202",
+      "file": "styles.css",
+      "unchanged": true
+    },
+    {
+      "player": "comparison4202",
+      "file": "ClearView-Cycle22-Candidate-1080p60.mp4",
+      "unchanged": true
+    },
+    {
+      "player": "comparison4202",
+      "file": "ClearView-Cycle22-Candidate.srt",
+      "unchanged": true
+    },
+    {
+      "player": "comparison4202",
+      "file": "captions.vtt",
+      "unchanged": true
+    },
+    {
+      "player": "comparison4202",
+      "file": "ClearView-Cycle25-Caption-Candidate.srt",
+      "unchanged": true
+    },
+    {
+      "player": "comparison4202",
+      "file": "captions-original.vtt",
+      "unchanged": true
+    },
+    {
+      "player": "comparison4202",
+      "file": "review-controls.js",
+      "unchanged": true
+    },
+    {
+      "player": "comparison4202",
+      "file": "review-controls.css",
+      "unchanged": true
+    },
+    {
+      "player": "recoveryCandidate4203",
+      "file": "index.html",
+      "unchanged": true
+    },
+    {
+      "player": "recoveryCandidate4203",
+      "file": "player.js",
+      "unchanged": true
+    },
+    {
+      "player": "recoveryCandidate4203",
+      "file": "styles.css",
+      "unchanged": true
+    },
+    {
+      "player": "recoveryCandidate4203",
+      "file": "ClearView-Cycle22-Candidate-1080p60.mp4",
+      "unchanged": true
+    },
+    {
+      "player": "recoveryCandidate4203",
+      "file": "ClearView-Cycle22-Candidate.srt",
+      "unchanged": true
+    },
+    {
+      "player": "recoveryCandidate4203",
+      "file": "captions.vtt",
+      "unchanged": true
+    },
+    {
+      "player": "recoveryCandidate4203",
+      "file": "ClearView-Cycle25-Caption-Candidate.srt",
+      "unchanged": true
+    },
+    {
+      "player": "recoveryCandidate4203",
+      "file": "captions-original.vtt",
+      "unchanged": true
+    },
+    {
+      "player": "recoveryCandidate4203",
+      "file": "review-controls.js",
+      "unchanged": true
+    },
+    {
+      "player": "recoveryCandidate4203",
+      "file": "review-controls.css",
+      "unchanged": true
+    }
+  ],
+  "images": [
+    {
+      "frame": 2831,
+      "nativeSize": [
+        1920,
+        1080
+      ],
+      "reducedSize": [
+        640,
+        360
+      ]
+    },
+    {
+      "frame": 2832,
+      "nativeSize": [
+        1920,
+        1080
+      ],
+      "reducedSize": [
+        640,
+        360
+      ]
+    },
+    {
+      "frame": 2851,
+      "nativeSize": [
+        1920,
+        1080
+      ],
+      "reducedSize": [
+        640,
+        360
+      ]
+    },
+    {
+      "frame": 2852,
+      "nativeSize": [
+        1920,
+        1080
+      ],
+      "reducedSize": [
+        640,
+        360
+      ]
+    },
+    {
+      "frame": 2928,
+      "nativeSize": [
+        1920,
+        1080
+      ],
+      "reducedSize": [
+        640,
+        360
+      ]
+    },
+    {
+      "frame": 2931,
+      "nativeSize": [
+        1920,
+        1080
+      ],
+      "reducedSize": [
+        640,
+        360
+      ]
+    },
+    {
+      "frame": 3010,
+      "nativeSize": [
+        1920,
+        1080
+      ],
+      "reducedSize": [
+        640,
+        360
+      ]
+    },
+    {
+      "frame": 3011,
+      "nativeSize": [
+        1920,
+        1080
+      ],
+      "reducedSize": [
+        640,
+        360
+      ]
+    }
+  ],
+  "mainExtractExit": 0,
+  "additionalExtractExit": 0,
+  "contactSheet": "contact-sheet-8.png",
+  "rootNativeEvidence": "Root reports recovery after reload; initial discrepancy cause UNKNOWN. See ../native/.",
+  "humanListening": "UNKNOWN",
+  "captionRendering": "Root-owned check; not inferred from FFmpeg images."
+}

@@ -1,3 +1,11 @@
+## Verified cycle38 lessons
+
+- Count labels need the correct subject. Zero findings can coexist with identified charges; an ambiguous “items” label can obscure this distinction without losing any data.
+- Test zero findings with nonzero charges and with no charges. Preserve exact serialized reports, source actions, financial opt-in and saved-report restrictions during wording changes.
+- A category-specific rewrite can become inaccurate. Financial-choice and fee findings made the proposed reading/control-only label too narrow.
+- Verify actual rendered pending frames before changing scheduling. A DOM change alone is not bitmap evidence; a delivered bitmap alone is not human perception or physical display timing.
+- Keep original test-method failures. A mistaken locator or Enter dispatch is not evidence of an application defect.
+
 ## Verified cycle36 lessons
 
 - Use the complete correct parser as the speed baseline. Faster omission of split prices is not an equivalent result.

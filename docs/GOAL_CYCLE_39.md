@@ -1,0 +1,13 @@
+# Cycle 39 — medical handoff and caption context
+
+Eight exact encoded samples cover the scale transition at 47.20 seconds and the no-payment caption at 47.520–50.180 seconds. Native 1920×1080 frames and unsharpened 640×360 reductions preserve the sample qualification, submit control, principal amounts and large editorial explanation. These samples do not establish every-word readability or whole-film quality. They do not justify a new film edit.
+
+The larger medical view changes to an earlier prototype view. The label changes accordingly. The first transition frame has a faint entering editorial line; the samples immediately before and inside the caption show the settled line. At 48.800 seconds, the source confirmation says “Demo complete. No payment was submitted.” The separate editorial line says “This sample makes no payment or account change.” Fine source prose remains small at 640 pixels. The pointer partly covers a small disclaimer, and peripheral footer text reaches the embedded crop edge. The principal explanation remains available.
+
+Root inspected the actual contact sheet and native 48.800-second frame. The same Google AI conversation found no new loss of necessary context. It incorrectly called frame 2851 part of the caption and conflated the source confirmation with editorial text. Root corrected both: frame 2851 at 47.516667 seconds precedes the caption; the two text sources are distinct. Model review remains untrusted input.
+
+The private in-app player initially displayed a warm-white video surface at 48.800 seconds while the separate caption strip rendered correctly. Play/pause did not restore the picture. Reloading, selecting Original captions and seeking to the same time restored the actual medical frame. The encoded counterpart was never blank. No console warning or error was captured. The initial failure and recovery are both preserved; the cause is UNKNOWN. This does not prove an application, browser or GPU cause. The player was not changed.
+
+The accepted movie hash remains `07842858f84020ad8b3746f1fcb4d54852dcb49069858b5306e78cb592ce811c`. The 26 recorded player, media and caption files remain unchanged. Liam, 121.4 seconds, 1080p60 and all captions are retained. No new audio processing, listening-quality measurement, full-film render or public film upload occurred.
+
+Evidence: [eight-frame comparison](evidence/cycle39/contact-sheet.png), [extraction and preservation checks](evidence/cycle39/verification.json), [native recovered frame with caption](evidence/cycle39/player-recovered.jpg). Exact PTS and original logs remain in the private cycle folder. Human listening, vocal fluidity, comprehension and assistive-technology speech remain UNKNOWN.
