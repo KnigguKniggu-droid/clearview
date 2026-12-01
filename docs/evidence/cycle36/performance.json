@@ -1,0 +1,740 @@
+{
+  "baseline": "3de17e4c3051de0ac0a6b80bc75aa11d5ef68cee",
+  "source": {
+    "path": "packages/analyzer/src/priceFragments.ts",
+    "sha256": "152aac52fb0b278deb826309399682ee2bdc761218b797699ecdcc33bc558970"
+  },
+  "method": "Two batches; two warmups then five measured fresh-DOM invocations per version/corpus/method; alternating order; same correct baseline. One isolated Chromium159 session. No CPU throttling.",
+  "operations": 224,
+  "warmups": 64,
+  "measured": 160,
+  "allFinancialSourceDigestsMatch": true,
+  "comparisons": [
+    {
+      "batch": 1,
+      "corpus": "plain-100",
+      "method": "extractReceipt",
+      "baselineMedianMs": 6.600000023841858,
+      "candidateMedianMs": 5.800000011920929,
+      "deltaMs": -0.800000011920929,
+      "deltaPercent": -12.121212258045556,
+      "baselineRange": [
+        6.5,
+        6.699999988079071
+      ],
+      "candidateRange": [
+        5.5999999940395355,
+        6.0999999940395355
+      ],
+      "paired": [
+        {
+          "round": 0,
+          "baselineMs": 6.5999999940395355,
+          "candidateMs": 6
+        },
+        {
+          "round": 1,
+          "baselineMs": 6.600000023841858,
+          "candidateMs": 6.0999999940395355
+        },
+        {
+          "round": 2,
+          "baselineMs": 6.600000023841858,
+          "candidateMs": 5.5999999940395355
+        },
+        {
+          "round": 3,
+          "baselineMs": 6.699999988079071,
+          "candidateMs": 5.800000011920929
+        },
+        {
+          "round": 4,
+          "baselineMs": 6.5,
+          "candidateMs": 5.699999988079071
+        }
+      ]
+    },
+    {
+      "batch": 1,
+      "corpus": "plain-100",
+      "method": "scanDocument",
+      "baselineMedianMs": 14.399999976158142,
+      "candidateMedianMs": 13.899999976158142,
+      "deltaMs": -0.5,
+      "deltaPercent": -3.4722222279711272,
+      "baselineRange": [
+        14.200000017881393,
+        14.5
+      ],
+      "candidateRange": [
+        13.699999988079071,
+        21.599999994039536
+      ],
+      "paired": [
+        {
+          "round": 0,
+          "baselineMs": 14.399999976158142,
+          "candidateMs": 14.799999982118607
+        },
+        {
+          "round": 1,
+          "baselineMs": 14.200000017881393,
+          "candidateMs": 13.899999976158142
+        },
+        {
+          "round": 2,
+          "baselineMs": 14.5,
+          "candidateMs": 13.699999988079071
+        },
+        {
+          "round": 3,
+          "baselineMs": 14.200000017881393,
+          "candidateMs": 21.599999994039536
+        },
+        {
+          "round": 4,
+          "baselineMs": 14.5,
+          "candidateMs": 13.699999988079071
+        }
+      ]
+    },
+    {
+      "batch": 1,
+      "corpus": "split-100",
+      "method": "extractReceipt",
+      "baselineMedianMs": 28.5,
+      "candidateMedianMs": 25.5,
+      "deltaMs": -3,
+      "deltaPercent": -10.526315789473685,
+      "baselineRange": [
+        27.400000005960464,
+        31.80000001192093
+      ],
+      "candidateRange": [
+        24.799999982118607,
+        26.599999994039536
+      ],
+      "paired": [
+        {
+          "round": 0,
+          "baselineMs": 28.5,
+          "candidateMs": 25.599999994039536
+        },
+        {
+          "round": 1,
+          "baselineMs": 31.80000001192093,
+          "candidateMs": 24.799999982118607
+        },
+        {
+          "round": 2,
+          "baselineMs": 27.400000005960464,
+          "candidateMs": 26.599999994039536
+        },
+        {
+          "round": 3,
+          "baselineMs": 28.5,
+          "candidateMs": 24.80000001192093
+        },
+        {
+          "round": 4,
+          "baselineMs": 28.599999994039536,
+          "candidateMs": 25.5
+        }
+      ]
+    },
+    {
+      "batch": 1,
+      "corpus": "split-100",
+      "method": "scanDocument",
+      "baselineMedianMs": 47.60000002384186,
+      "candidateMedianMs": 45.19999998807907,
+      "deltaMs": -2.400000035762787,
+      "deltaPercent": -5.042016879329152,
+      "baselineRange": [
+        47,
+        48.79999998211861
+      ],
+      "candidateRange": [
+        44.30000001192093,
+        45.89999997615814
+      ],
+      "paired": [
+        {
+          "round": 0,
+          "baselineMs": 47,
+          "candidateMs": 45.89999997615814
+        },
+        {
+          "round": 1,
+          "baselineMs": 48.599999994039536,
+          "candidateMs": 44.30000001192093
+        },
+        {
+          "round": 2,
+          "baselineMs": 47.60000002384186,
+          "candidateMs": 45.19999998807907
+        },
+        {
+          "round": 3,
+          "baselineMs": 48.79999998211861,
+          "candidateMs": 45.69999998807907
+        },
+        {
+          "round": 4,
+          "baselineMs": 47.19999998807907,
+          "candidateMs": 44.69999998807907
+        }
+      ]
+    },
+    {
+      "batch": 1,
+      "corpus": "plain-1000",
+      "method": "extractReceipt",
+      "baselineMedianMs": 70.59999999403954,
+      "candidateMedianMs": 75.5,
+      "deltaMs": 4.9000000059604645,
+      "deltaPercent": 6.940509924042707,
+      "baselineRange": [
+        61.30000001192093,
+        101.40000000596046
+      ],
+      "candidateRange": [
+        57.69999998807907,
+        93.59999999403954
+      ],
+      "paired": [
+        {
+          "round": 0,
+          "baselineMs": 61.30000001192093,
+          "candidateMs": 57.69999998807907
+        },
+        {
+          "round": 1,
+          "baselineMs": 68.59999999403954,
+          "candidateMs": 59.099999994039536
+        },
+        {
+          "round": 2,
+          "baselineMs": 70.59999999403954,
+          "candidateMs": 88.90000000596046
+        },
+        {
+          "round": 3,
+          "baselineMs": 101.40000000596046,
+          "candidateMs": 75.5
+        },
+        {
+          "round": 4,
+          "baselineMs": 87.69999998807907,
+          "candidateMs": 93.59999999403954
+        }
+      ]
+    },
+    {
+      "batch": 1,
+      "corpus": "plain-1000",
+      "method": "scanDocument",
+      "baselineMedianMs": 225,
+      "candidateMedianMs": 212.7999999821186,
+      "deltaMs": -12.200000017881393,
+      "deltaPercent": -5.422222230169508,
+      "baselineRange": [
+        206.90000000596046,
+        245.30000001192093
+      ],
+      "candidateRange": [
+        161.19999998807907,
+        213.30000001192093
+      ],
+      "paired": [
+        {
+          "round": 0,
+          "baselineMs": 240.30000001192093,
+          "candidateMs": 212.90000000596046
+        },
+        {
+          "round": 1,
+          "baselineMs": 206.90000000596046,
+          "candidateMs": 161.19999998807907
+        },
+        {
+          "round": 2,
+          "baselineMs": 223.10000002384186,
+          "candidateMs": 213.30000001192093
+        },
+        {
+          "round": 3,
+          "baselineMs": 225,
+          "candidateMs": 200.40000000596046
+        },
+        {
+          "round": 4,
+          "baselineMs": 245.30000001192093,
+          "candidateMs": 212.7999999821186
+        }
+      ]
+    },
+    {
+      "batch": 1,
+      "corpus": "split-1000",
+      "method": "extractReceipt",
+      "baselineMedianMs": 446.09999999403954,
+      "candidateMedianMs": 423.90000000596046,
+      "deltaMs": -22.19999998807907,
+      "deltaPercent": -4.976462673924163,
+      "baselineRange": [
+        407.19999998807907,
+        494.60000002384186
+      ],
+      "candidateRange": [
+        379.2999999821186,
+        436.7999999821186
+      ],
+      "paired": [
+        {
+          "round": 0,
+          "baselineMs": 407.19999998807907,
+          "candidateMs": 436.7999999821186
+        },
+        {
+          "round": 1,
+          "baselineMs": 446.09999999403954,
+          "candidateMs": 389.7000000178814
+        },
+        {
+          "round": 2,
+          "baselineMs": 494.60000002384186,
+          "candidateMs": 379.2999999821186
+        },
+        {
+          "round": 3,
+          "baselineMs": 457,
+          "candidateMs": 426.30000001192093
+        },
+        {
+          "round": 4,
+          "baselineMs": 439.2000000178814,
+          "candidateMs": 423.90000000596046
+        }
+      ]
+    },
+    {
+      "batch": 1,
+      "corpus": "split-1000",
+      "method": "scanDocument",
+      "baselineMedianMs": 830.2999999821186,
+      "candidateMedianMs": 675.5,
+      "deltaMs": -154.7999999821186,
+      "deltaPercent": -18.643863661983907,
+      "baselineRange": [
+        791.8000000119209,
+        860.5999999940395
+      ],
+      "candidateRange": [
+        666.5,
+        820.4000000059605
+      ],
+      "paired": [
+        {
+          "round": 0,
+          "baselineMs": 838.7999999821186,
+          "candidateMs": 671.2000000178814
+        },
+        {
+          "round": 1,
+          "baselineMs": 830.2999999821186,
+          "candidateMs": 666.5
+        },
+        {
+          "round": 2,
+          "baselineMs": 810.1999999880791,
+          "candidateMs": 820.4000000059605
+        },
+        {
+          "round": 3,
+          "baselineMs": 860.5999999940395,
+          "candidateMs": 675.5
+        },
+        {
+          "round": 4,
+          "baselineMs": 791.8000000119209,
+          "candidateMs": 742.5
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "corpus": "plain-100",
+      "method": "extractReceipt",
+      "baselineMedianMs": 11,
+      "candidateMedianMs": 8.200000017881393,
+      "deltaMs": -2.7999999821186066,
+      "deltaPercent": -25.454545291987333,
+      "baselineRange": [
+        6.4000000059604645,
+        11.299999982118607
+      ],
+      "candidateRange": [
+        6.199999988079071,
+        11.699999988079071
+      ],
+      "paired": [
+        {
+          "round": 0,
+          "baselineMs": 11.299999982118607,
+          "candidateMs": 11.699999988079071
+        },
+        {
+          "round": 1,
+          "baselineMs": 11,
+          "candidateMs": 8.200000017881393
+        },
+        {
+          "round": 2,
+          "baselineMs": 6.4000000059604645,
+          "candidateMs": 6.199999988079071
+        },
+        {
+          "round": 3,
+          "baselineMs": 11.099999994039536,
+          "candidateMs": 6.199999988079071
+        },
+        {
+          "round": 4,
+          "baselineMs": 8,
+          "candidateMs": 11
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "corpus": "plain-100",
+      "method": "scanDocument",
+      "baselineMedianMs": 23.5,
+      "candidateMedianMs": 20.299999982118607,
+      "deltaMs": -3.2000000178813934,
+      "deltaPercent": -13.61702135268678,
+      "baselineRange": [
+        22.5,
+        25.5
+      ],
+      "candidateRange": [
+        14.399999976158142,
+        24.400000005960464
+      ],
+      "paired": [
+        {
+          "round": 0,
+          "baselineMs": 22.5,
+          "candidateMs": 14.399999976158142
+        },
+        {
+          "round": 1,
+          "baselineMs": 23.5,
+          "candidateMs": 20.299999982118607
+        },
+        {
+          "round": 2,
+          "baselineMs": 22.700000017881393,
+          "candidateMs": 24.400000005960464
+        },
+        {
+          "round": 3,
+          "baselineMs": 23.899999976158142,
+          "candidateMs": 22.5
+        },
+        {
+          "round": 4,
+          "baselineMs": 25.5,
+          "candidateMs": 14.800000011920929
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "corpus": "split-100",
+      "method": "extractReceipt",
+      "baselineMedianMs": 45.39999997615814,
+      "candidateMedianMs": 29.19999998807907,
+      "deltaMs": -16.19999998807907,
+      "deltaPercent": -35.68281937574123,
+      "baselineRange": [
+        29.900000005960464,
+        51.5
+      ],
+      "candidateRange": [
+        25.69999998807907,
+        44.30000001192093
+      ],
+      "paired": [
+        {
+          "round": 0,
+          "baselineMs": 29.900000005960464,
+          "candidateMs": 26.30000001192093
+        },
+        {
+          "round": 1,
+          "baselineMs": 51.5,
+          "candidateMs": 25.69999998807907
+        },
+        {
+          "round": 2,
+          "baselineMs": 50.70000001788139,
+          "candidateMs": 44.30000001192093
+        },
+        {
+          "round": 3,
+          "baselineMs": 44.099999994039536,
+          "candidateMs": 41.400000005960464
+        },
+        {
+          "round": 4,
+          "baselineMs": 45.39999997615814,
+          "candidateMs": 29.19999998807907
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "corpus": "split-100",
+      "method": "scanDocument",
+      "baselineMedianMs": 84.59999999403954,
+      "candidateMedianMs": 77.59999999403954,
+      "deltaMs": -7,
+      "deltaPercent": -8.274231679069956,
+      "baselineRange": [
+        58.30000001192093,
+        93.30000001192093
+      ],
+      "candidateRange": [
+        55.80000001192093,
+        80.5
+      ],
+      "paired": [
+        {
+          "round": 0,
+          "baselineMs": 58.30000001192093,
+          "candidateMs": 77.59999999403954
+        },
+        {
+          "round": 1,
+          "baselineMs": 90.5,
+          "candidateMs": 80.5
+        },
+        {
+          "round": 2,
+          "baselineMs": 61,
+          "candidateMs": 67
+        },
+        {
+          "round": 3,
+          "baselineMs": 93.30000001192093,
+          "candidateMs": 55.80000001192093
+        },
+        {
+          "round": 4,
+          "baselineMs": 84.59999999403954,
+          "candidateMs": 78.90000000596046
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "corpus": "plain-1000",
+      "method": "extractReceipt",
+      "baselineMedianMs": 110.69999998807907,
+      "candidateMedianMs": 81.5,
+      "deltaMs": -29.19999998807907,
+      "deltaPercent": -26.377597101376264,
+      "baselineRange": [
+        74.40000000596046,
+        121.5
+      ],
+      "candidateRange": [
+        65.40000000596046,
+        104.5
+      ],
+      "paired": [
+        {
+          "round": 0,
+          "baselineMs": 102.90000000596046,
+          "candidateMs": 104.5
+        },
+        {
+          "round": 1,
+          "baselineMs": 74.40000000596046,
+          "candidateMs": 81.5
+        },
+        {
+          "round": 2,
+          "baselineMs": 121.5,
+          "candidateMs": 65.40000000596046
+        },
+        {
+          "round": 3,
+          "baselineMs": 113.59999999403954,
+          "candidateMs": 100.80000001192093
+        },
+        {
+          "round": 4,
+          "baselineMs": 110.69999998807907,
+          "candidateMs": 74.69999998807907
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "corpus": "plain-1000",
+      "method": "scanDocument",
+      "baselineMedianMs": 225.90000000596046,
+      "candidateMedianMs": 224.2000000178814,
+      "deltaMs": -1.699999988079071,
+      "deltaPercent": -0.7525453687623798,
+      "baselineRange": [
+        193.2999999821186,
+        240.30000001192093
+      ],
+      "candidateRange": [
+        218.10000002384186,
+        248.90000000596046
+      ],
+      "paired": [
+        {
+          "round": 0,
+          "baselineMs": 221.5,
+          "candidateMs": 248.90000000596046
+        },
+        {
+          "round": 1,
+          "baselineMs": 240.30000001192093,
+          "candidateMs": 224.2000000178814
+        },
+        {
+          "round": 2,
+          "baselineMs": 233,
+          "candidateMs": 222.69999998807907
+        },
+        {
+          "round": 3,
+          "baselineMs": 225.90000000596046,
+          "candidateMs": 218.10000002384186
+        },
+        {
+          "round": 4,
+          "baselineMs": 193.2999999821186,
+          "candidateMs": 235.59999999403954
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "corpus": "split-1000",
+      "method": "extractReceipt",
+      "baselineMedianMs": 455.09999999403954,
+      "candidateMedianMs": 427.10000002384186,
+      "deltaMs": -27.999999970197678,
+      "deltaPercent": -6.152493950904064,
+      "baselineRange": [
+        437.7999999821186,
+        490.5
+      ],
+      "candidateRange": [
+        394.69999998807907,
+        472.09999999403954
+      ],
+      "paired": [
+        {
+          "round": 0,
+          "baselineMs": 455.09999999403954,
+          "candidateMs": 447.7000000178814
+        },
+        {
+          "round": 1,
+          "baselineMs": 437.7999999821186,
+          "candidateMs": 423
+        },
+        {
+          "round": 2,
+          "baselineMs": 490.5,
+          "candidateMs": 427.10000002384186
+        },
+        {
+          "round": 3,
+          "baselineMs": 489.09999999403954,
+          "candidateMs": 394.69999998807907
+        },
+        {
+          "round": 4,
+          "baselineMs": 444,
+          "candidateMs": 472.09999999403954
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "corpus": "split-1000",
+      "method": "scanDocument",
+      "baselineMedianMs": 780.7999999821186,
+      "candidateMedianMs": 702.0999999940395,
+      "deltaMs": -78.69999998807907,
+      "deltaPercent": -10.079405736408992,
+      "baselineRange": [
+        725.0999999940395,
+        834.0999999940395
+      ],
+      "candidateRange": [
+        677.3000000119209,
+        799
+      ],
+      "paired": [
+        {
+          "round": 0,
+          "baselineMs": 777.7999999821186,
+          "candidateMs": 693.7000000178814
+        },
+        {
+          "round": 1,
+          "baselineMs": 725.0999999940395,
+          "candidateMs": 774.3000000119209
+        },
+        {
+          "round": 2,
+          "baselineMs": 780.7999999821186,
+          "candidateMs": 702.0999999940395
+        },
+        {
+          "round": 3,
+          "baselineMs": 834.0999999940395,
+          "candidateMs": 677.3000000119209
+        },
+        {
+          "round": 4,
+          "baselineMs": 795.3000000119209,
+          "candidateMs": 799
+        }
+      ]
+    }
+  ],
+  "independentHoldout": {
+    "checks": 26,
+    "status": "PASS",
+    "exitCode": 0,
+    "stages": 5,
+    "fixtureSha256": "fc4e47590ac42182825f95194b48ec74209cf2bc0bb0c358d67af6c997077e91",
+    "scope": "Full semantic reports and original source nodes; host price/selection/visibility edits; explicit A-only Apply and Restore; no pre-Apply events."
+  },
+  "analyzer": {
+    "tests": 365,
+    "lines": 98.27,
+    "branches": 95.18,
+    "functions": 97.27,
+    "boundaryTests": 3
+  },
+  "limits": [
+    "Small synthetic corpus on one Windows machine, Chromium159; background load and JIT/GC uncontrolled.",
+    "Ranges overlap; plain1000 extraction batch1 median regressed4.9ms.",
+    "Full-scan improvements exceed extraction changes; not all saved time can be attributed to the cache.",
+    "No universal speed percentage, tail latency, INP, low-end-device or human perception claim.",
+    "Target large-page scan still takes roughly0.7seconds."
+  ]
+}

@@ -149,4 +149,40 @@ describe('bounded inline price fragments', () => {
     const prices = receipt(`<span><span>$</span><b>29<span data-clearview-badge>✓ $999/mo</span></b><sup>.99</sup><i>/mo</i></span>`);
     expect(prices.map(item => item.numericValue)).toEqual([29.99]);
   });
+  it('reads fresh hidden and clipping state on every extraction invocation', () => {
+    receipt(`<span id="price">${split('29')}</span>`);
+    const source = document.querySelector<HTMLElement>('#price')!;
+    source.hidden = true;
+    expect(extractReceipt(document.body)).toEqual([]);
+    source.hidden = false;
+    expect(receiptTotals(extractReceipt(document.body)).totalRecurringMonthly).toBe(29.99);
+    source.style.cssText = 'position:absolute;clip:rect(0px,0px,0px,0px)';
+    expect(extractReceipt(document.body)).toEqual([]);
+    source.style.cssText = '';
+    expect(receiptTotals(extractReceipt(document.body)).totalRecurringMonthly).toBe(29.99);
+  });
+  it('reads new ancestor visibility and clipping rules after a prior extraction', () => {
+    receipt(`<div id="row"><span>${split('29')}</span></div>`);
+    const row = document.querySelector<HTMLElement>('#row')!;
+    row.style.visibility = 'hidden';
+    expect(extractReceipt(document.body)).toEqual([]);
+    row.style.visibility = 'visible';
+    row.style.clipPath = 'inset(50%)';
+    expect(extractReceipt(document.body)).toEqual([]);
+    row.style.clipPath = 'inset(49%)';
+    expect(receiptTotals(extractReceipt(document.body)).totalRecurringMonthly).toBe(29.99);
+  });
+  it('keeps later price classification live after an observable source-ID write', () => {
+    if (!customElements.get('cv-test-price-source')) customElements.define('cv-test-price-source', class extends HTMLElement {
+      static get observedAttributes() { return ['data-clearview-id']; }
+      attributeChangedCallback() {
+        const later = this.ownerDocument.querySelector<HTMLElement>('#later-price');
+        if (later) later.style.opacity = '0.5';
+      }
+    });
+    const prices = receipt('<cv-test-price-source data-charge>$10/mo</cv-test-price-source><span id="later-price" data-charge>$20/mo</span>');
+    expect(prices.map(item => item.numericValue)).toEqual([10, 20]);
+    expect(prices.map(item => item.isHiddenOrLowContrast)).toEqual([false, true]);
+    expect(receiptTotals(prices).totalRecurringMonthly).toBe(30);
+  });
 });

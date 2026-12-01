@@ -58,11 +58,23 @@ export function collectPriceCandidates(root: AuditRoot): PriceCandidate[] {
   const composite: PriceCandidate[] = [];
   const compositeStarts = new Map<Text, Set<number>>();
   const wrappers = new Map<HTMLElement, Text[] | null>();
+  // This collector performs reads only. Discard these results before source-ID
+  // writes and later classification, which can observe changed host styles.
+  const visibility = new Map<HTMLElement, boolean>();
+  const clipping = new Map<HTMLElement, boolean>();
+  const visible = (element: HTMLElement): boolean => {
+    if (!visibility.has(element)) visibility.set(element, isVisible(element));
+    return visibility.get(element)!;
+  };
+  const clipped = (element: HTMLElement): boolean => {
+    if (!clipping.has(element)) clipping.set(element, fullyClipped(element));
+    return clipping.get(element)!;
+  };
   const all = elements(root);
   const parts = (element: HTMLElement): Text[] | null => {
     if (wrappers.has(element)) return wrappers.get(element)!;
-    if (!inlineTags.test(element.tagName) || !isVisible(element) || element.closest(editable)
-      || element.matches('[role="button"], [role="link"], [tabindex]') || fullyClipped(element)) {
+    if (!inlineTags.test(element.tagName) || !visible(element) || element.closest(editable)
+      || element.matches('[role="button"], [role="link"], [tabindex]') || clipped(element)) {
       wrappers.set(element, null); return null;
     }
     const style = styleOf(element);
@@ -138,7 +150,7 @@ export function collectPriceCandidates(root: AuditRoot): PriceCandidate[] {
     }
   };
   for (const element of all) {
-    if (!isVisible(element) || element.closest(editable) || fullyClipped(element)) continue;
+    if (!visible(element) || element.closest(editable) || clipped(element)) continue;
     let ownOffset = 0;
     let group: Text[] = [];
     const flush = () => { addGroup(group); group = []; };

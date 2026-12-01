@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "expectedBuild": "cv-91d9823c622474b7",
+  "rootProvidedPayloadSha256": "91d9823c622474b79ea96eba139dfa16ec7398e7bc0fcca79695c674ef9f7781",
+  "method": "Four assigned suites executed sequentially against unchanged root-built distribution. Exit codes recorded from actual process completions. No code or build changes.",
+  "suites": [
+    {
+      "name": "fragmented-prices",
+      "command": "npm run test:fragmented-prices",
+      "exitCode": 0,
+      "passed": 70,
+      "failed": 0,
+      "checks": 70,
+      "status": "PASS",
+      "build": "1.0.0 (cv-91d9823c622474b7)",
+      "log": "work/goal-cycle-36/extension/fragmented-prices.log",
+      "receipt": "work/goal-cycle-35/browser/fragmented-price-2026-12-01T14-31-10.439Z/receipt.json",
+      "receiptSha256": "1706e2fc6ef7e039c6926538fae687ce14d66cbec093591c2175f32214f5ffc5",
+      "allCasesCompleted": true
+    },
+    {
+      "name": "reference-prices",
+      "command": "npm run test:reference-prices",
+      "exitCode": 0,
+      "passed": 37,
+      "failed": 0,
+      "checks": 37,
+      "status": "PASS",
+      "build": "1.0.0 (cv-91d9823c622474b7)",
+      "log": "work/goal-cycle-36/extension/reference-prices.log",
+      "receipt": "work/goal-cycle-34/browser/reference-price-2026-12-01T14-31-20.776Z/receipt.json",
+      "receiptSha256": "85a5ee208b668e493a59cc5c255ee256d179ff6dc60b89a9890ca6020ee9bf83",
+      "allCasesCompleted": true
+    },
+    {
+      "name": "association",
+      "command": "npm run test:extension-association",
+      "exitCode": 0,
+      "passed": 30,
+      "failed": 0,
+      "checks": 30,
+      "status": "PASS",
+      "build": "1.0.0 (cv-91d9823c622474b7)",
+      "log": "work/goal-cycle-36/extension/association.log",
+      "receipt": "work/goal-cycle-30/extension-association-2026-12-01T14-31-28.142Z/receipt.json",
+      "receiptSha256": "16bbad40958449c5333f2aeef34b17310531875f8c65e53a6b0ce7fdf8c785e1",
+      "allCasesCompleted": true
+    },
+    {
+      "name": "stale",
+      "command": "npm run test:extension-stale",
+      "exitCode": 0,
+      "passed": 35,
+      "failed": 0,
+      "checks": 35,
+      "status": "PASS",
+      "build": "1.0.0 (cv-91d9823c622474b7)",
+      "log": "work/goal-cycle-36/extension/stale.log",
+      "receipt": "work/goal-cycle-29/extension-stale-2026-12-01T14-31-34.985Z/receipt.json",
+      "receiptSha256": "9ee7b939179d38dea507800a89bc7b231b0693ba5fb603490862a8c9fa385484",
+      "allCasesCompleted": true
+    }
+  ],
+  "passed": 172,
+  "checks": 172
+}
