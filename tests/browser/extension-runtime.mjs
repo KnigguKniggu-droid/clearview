@@ -296,6 +296,18 @@ try {
   const removedExtra = await panel.evaluate("({summary:document.querySelector('.extra-summary')?.textContent,strike:document.querySelector('.removed-extras s')?.textContent,collapsed:!!document.querySelector('.removed-extras')?.closest('details')})");
   if (!removedExtra.summary?.includes('$29.99/month') || !removedExtra.strike?.includes('29.99') || removedExtra.collapsed) throw new Error('Verified removal is not clearly shown in the actual receipt.');
   receipt.checks.push({ name: 'Only the verified selected monthly extra is struck from the receipt', ...removedExtra, passed: true });
+  const restoreGeometry = [];
+  for (const [width, height] of [[320, 568], [320, 640], [420, 640]]) {
+    await panel.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+    await panel.evaluate('scrollTo(0, 0)');
+    restoreGeometry.push(await panel.evaluate(`(()=>{
+      const button=document.querySelector('.safe-button');
+      const bounds=button.getBoundingClientRect();
+      const summary=document.querySelector('.summary-card').getBoundingClientRect();
+      return {width:innerWidth,height:innerHeight,buttonTop:bounds.top+scrollY,buttonBottom:bounds.bottom+scrollY,buttonHeight:bounds.height,summaryTop:summary.top+scrollY,scrollNeeded:Math.max(0,bounds.bottom-innerHeight)};
+    })()`));
+  }
+  receipt.checks.push({ name: 'Applied-state Restore reach from the top of the whole panel', measurements: restoreGeometry });
   for (const width of [320, 420, 620]) {
     await panel.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
     await panel.evaluate("document.querySelector('.summary-card').scrollIntoView({block:'start'})");
@@ -307,10 +319,24 @@ try {
   await panel.screenshot(resolve(evidence, 'extension-panel-verified-removal.png'));
   await panel.screenshot(resolve(evidence, 'extension-medical-panel-after.png'));
   await page.screenshot({ path: resolve(evidence, 'extension-medical-page-after.png') });
-  await click(panel, '.safe-button');
+  await panel.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 568, deviceScaleFactor: 1, mobile: false });
+  await panel.evaluate("document.querySelector('.scan-button').focus();scrollTo(0,0)");
+  let restoreTabs = 0;
+  while (!await panel.evaluate("document.activeElement === document.querySelector('.safe-button')") && restoreTabs < 16) {
+    await panel.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+    await panel.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+    restoreTabs++;
+  }
+  const restoreFocus = await panel.evaluate(`(()=>{
+    const button=document.querySelector('.safe-button');const r=button.getBoundingClientRect();
+    return {focused:document.activeElement===button,top:r.top,bottom:r.bottom,height:r.height,viewportHeight:innerHeight};
+  })()`);
+  if (!restoreFocus.focused || restoreFocus.top < 0 || restoreFocus.bottom > restoreFocus.viewportHeight || restoreFocus.height < 44) throw new Error('Keyboard Restore is not fully visible and reachable at 320x568.');
+  await panel.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r', unmodifiedText: '\r' });
+  await panel.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
   await until(() => panel.evaluate(`document.querySelector('.safe-button')?.classList.contains('active')===false`), 'local revert');
   if (!await page.locator('input[type=checkbox]').isChecked()) throw new Error('Local revert did not restore checkbox.');
-  receipt.checks.push({ name: 'Local revert restores the explicitly changed checkbox', passed: true });
+  receipt.checks.push({ name: 'Keyboard Restore at 320x568 restores the explicitly changed checkbox', tabsFromScan: restoreTabs, ...restoreFocus, passed: true });
 
   receipt.medicalFindingEvidence = await panel.evaluate(`(async()=>{
     const [tab]=await chrome.tabs.query({active:true,currentWindow:true});

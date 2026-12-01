@@ -1,0 +1,78 @@
+{
+  "before": {
+    "name": "Applied-state Restore reach from the top of the whole panel",
+    "measurements": [
+      {
+        "width": 320,
+        "height": 568,
+        "buttonTop": 1165.03125,
+        "buttonBottom": 1217.03125,
+        "buttonHeight": 52,
+        "summaryTop": 555.703125,
+        "scrollNeeded": 649.03125
+      },
+      {
+        "width": 320,
+        "height": 640,
+        "buttonTop": 1165.03125,
+        "buttonBottom": 1217.03125,
+        "buttonHeight": 52,
+        "summaryTop": 555.703125,
+        "scrollNeeded": 577.03125
+      },
+      {
+        "width": 420,
+        "height": 640,
+        "buttonTop": 969.15625,
+        "buttonBottom": 1021.15625,
+        "buttonHeight": 52,
+        "summaryTop": 459.015625,
+        "scrollNeeded": 381.15625
+      }
+    ]
+  },
+  "after": {
+    "name": "Applied-state Restore reach from the top of the whole panel",
+    "measurements": [
+      {
+        "width": 320,
+        "height": 568,
+        "buttonTop": 903.0625,
+        "buttonBottom": 955.0625,
+        "buttonHeight": 52,
+        "summaryTop": 555.703125,
+        "scrollNeeded": 387.0625
+      },
+      {
+        "width": 320,
+        "height": 640,
+        "buttonTop": 903.0625,
+        "buttonBottom": 955.0625,
+        "buttonHeight": 52,
+        "summaryTop": 555.703125,
+        "scrollNeeded": 315.0625
+      },
+      {
+        "width": 420,
+        "height": 640,
+        "buttonTop": 781.578125,
+        "buttonBottom": 833.578125,
+        "buttonHeight": 52,
+        "summaryTop": 459.015625,
+        "scrollNeeded": 193.578125
+      }
+    ]
+  },
+  "keyboard": {
+    "name": "Keyboard Restore at 320x568 restores the explicitly changed checkbox",
+    "tabsFromScan": 2,
+    "focused": true,
+    "top": 258.0625,
+    "bottom": 310.0625,
+    "height": 52,
+    "viewportHeight": 568,
+    "passed": true
+  },
+  "checks": 40,
+  "active320": "docs/evidence/extension-runtime-2026-12-01T01-06-40.785Z/extension-panel-active-320.png"
+}
