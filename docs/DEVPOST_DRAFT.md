@@ -1,6 +1,6 @@
 # ClearView — revised Devpost draft
 
-**Editorial status:** Not submitted. The onboarding release `aad848bcef575d4e42d9f0b555b3a4c69dcff5d6` is live. All 34 deployed files match, 34 production browser tests pass, and GitHub CI succeeds. The owner supplied the participant name Kartikeya Lathi. Eligibility and the final video still require review. Test counts are linked to dated evidence rather than frozen into marketing copy.
+**Editorial status:** Not submitted. The app and source are live; [current release evidence](CURRENT_RELEASE.md) records the exact runtime and verification. The owner supplied Kartikeya Lathi as the participant name. Eligibility and the final video still require review. Test counts are linked to dated evidence rather than frozen into marketing copy.
 
 ## Tagline
 

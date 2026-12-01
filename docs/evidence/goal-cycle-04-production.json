@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-12-01T00:28:21.549983+00:00",
+  "runtimeRevision": "428598fd85cef5505cf9ca950fe337696bf01abc",
+  "deploymentId": "dpl_HcfHe8eQNV8gmPFeWYLD4YdroB12",
+  "status": "PASS",
+  "productionBrowserTests": 46,
+  "failed": 0,
+  "seconds": 56.1,
+  "scope": "Settled production; controlled predecessor startup separately recorded",
+  "extensionRuntimeRerun": false,
+  "extensionBuildUnchanged": true
+}

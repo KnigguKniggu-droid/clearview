@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-12-01T00:28:21.549983+00:00",
+  "conversation": "Audit Clearview Accessibility Copy",
+  "sameConversationReused": true,
+  "source": "Untrusted model review input; independently verified where implemented",
+  "reliabilityAdviceImplemented": "Static loading/recovery shell; blocked script/CSS and disabled-JavaScript tests",
+  "corrections": [
+    "Platform skew plan/settings are UNKNOWN; manual integration exists",
+    "New HTML fallback cannot retrofit older received documents",
+    "Vite retained inline critical styles; bundle changes were Tailwind utilities"
+  ],
+  "visualInputs": [
+    "v11 decoded frame011 global36.50",
+    "v11 decoded frame024 global43.68"
+  ],
+  "nextActions": [
+    "Clean the peripheral footer crop",
+    "Align confirmation wording with unchecked on this page"
+  ],
+  "notEstablished": [
+    "Human listening",
+    "Continuous playback",
+    "Complete film approval",
+    "Participant comprehension",
+    "Full WCAG conformance"
+  ]
+}

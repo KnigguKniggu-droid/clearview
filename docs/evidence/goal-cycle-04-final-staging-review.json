@@ -1,0 +1,132 @@
+{
+  "status": "PASS",
+  "scope": "Independent local verification of final release stage; no deployment or public requests",
+  "sourceRevision": "428598fd85cef5505cf9ca950fe337696bf01abc",
+  "predecessorRevision": "9fb26142ea68f849014cb21f56caa894f6c84de0",
+  "stageScriptSha256": "13c1be3adf35b8286b40238ce531d9d6228d945df14f00a6badce242ece2082f",
+  "currentFiles": 34,
+  "retainedFiles": {
+    "assets/index-BwlYXbi2.css": {
+      "bytes": 42277,
+      "sha256": "e9ee083ef286160df72277da9f8d277d5e766f67e6e405c6c2eb7db9b68ed779"
+    },
+    "assets/index-XmuTZF5w.js": {
+      "bytes": 336032,
+      "sha256": "8b58ee7411f8fb21cd4b00766f981e4e2ce1ddc7736adaadc98ae1e08b25f603"
+    }
+  },
+  "stagedFiles": 36,
+  "currentFilesUnchanged": true,
+  "previousInputsUnchanged": true,
+  "routeSchemaValid": true,
+  "currentHtml": {
+    "bytes": 1872,
+    "sha256": "70597695dcec4996763fdf382f73bfb0d056dfb72d2c8ef188e7af71dcb35e14"
+  },
+  "previousHtml": {
+    "bytes": 655,
+    "sha256": "3cd48d71fd6350e60207514e7471495d040f1980fa9b6ad19a346e5d1bc2ae8e"
+  },
+  "criticalStyleInline": true,
+  "criticalStyleMatchesSource": true,
+  "browserVersion": "159.0.8154.6",
+  "browserCases": [
+    {
+      "name": "current-control",
+      "expectedBoot": true,
+      "observedBoot": true,
+      "financialFlow": null,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0
+    },
+    {
+      "name": "old-html-current-assets-original-fallback",
+      "expectedBoot": false,
+      "observedBoot": false,
+      "financialFlow": null,
+      "consoleErrorCount": 2,
+      "pageErrorCount": 0
+    },
+    {
+      "name": "trace-match-old-css-missing-entry",
+      "expectedBoot": false,
+      "observedBoot": false,
+      "financialFlow": null,
+      "consoleErrorCount": 1,
+      "pageErrorCount": 0
+    },
+    {
+      "name": "old-html-current-assets-actual-404-config",
+      "expectedBoot": false,
+      "observedBoot": false,
+      "financialFlow": null,
+      "consoleErrorCount": 2,
+      "pageErrorCount": 0
+    },
+    {
+      "name": "old-html-actual-staged-output",
+      "expectedBoot": true,
+      "observedBoot": true,
+      "financialFlow": {
+        "financialDefaultSelected": false,
+        "reviewMutatedSource": false,
+        "selectionMutatedSource": false,
+        "monthlyBefore": "$29.99",
+        "monthlyApplied": "$0.00",
+        "monthlyRestored": "$29.99",
+        "sourceRestoredExactly": true,
+        "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts."
+      },
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0
+    },
+    {
+      "name": "current-html-actual-staged-output",
+      "expectedBoot": true,
+      "observedBoot": true,
+      "financialFlow": {
+        "financialDefaultSelected": false,
+        "reviewMutatedSource": false,
+        "selectionMutatedSource": false,
+        "monthlyBefore": "$29.99",
+        "monthlyApplied": "$0.00",
+        "monthlyRestored": "$29.99",
+        "sourceRestoredExactly": true,
+        "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts."
+      },
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0
+    }
+  ],
+  "browserClosed": true,
+  "serverClosed": true,
+  "deploymentTests": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "scriptHashMatchesReviewedVersion": true
+  },
+  "parentReportedRecoveryTests": {
+    "passed": 3,
+    "viewports": [
+      320,
+      1440
+    ],
+    "conditions": [
+      "scripts and styles blocked",
+      "JavaScript disabled"
+    ],
+    "independentRerun": false
+  },
+  "parentReportedFullBrowserSuite": {
+    "passed": 46,
+    "seconds": 42,
+    "independentRerun": false
+  },
+  "publicVerification": "Prepared only; await Ready",
+  "limits": [
+    "Local route interpreter is not Vercel CDN execution.",
+    "One explicit predecessor; old documents execute old application code.",
+    "No computed-resource, backend compatibility, or universal zero-downtime claim."
+  ]
+}

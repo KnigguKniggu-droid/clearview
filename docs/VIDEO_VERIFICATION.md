@@ -1,5 +1,11 @@
 # Demo video verification
 
+## V11 medical proof � November 30, 2026
+
+This bounded proof is 14.4 seconds at native 1080p60. It shows the actual fee and unchecked membership during the matching Liam phrases, then both source and receipt totals with the full caveat. Root verified all 198 manifest files and inspected 29 encoded samples plus four native frames. The approved audio segment retains exact decoded PCM samples. No listening or full-film approval is implied. See [cycle04 media evidence](GOAL_CYCLE_04.md#video-proof) and [compact proof receipt](evidence/video-v11-bounded-proof.json).
+
+The same Google AI conversation inspected two actual decoded frames. It identified clipped footer letterforms and inconsistent confirmation wording as the next specific improvements. Those suggestions remain review input. Main reading targets are visible, but peripheral framing, the historical extension narration count, and continuous playback/listening remain open. R14 below is unchanged.
+
 ## R14 — current local revision, November 29, 2026
 
 `ClearView-R14-1080p60.mp4` is the latest rendered film. It is 121.4 seconds, 1920 × 1080, 60 fps, and 40,412,046 bytes. SHA-256: `61410de3fe809e071163c0257305f7ef03177ed07886c126a4c6051a6b181f7c`. The local delivery folder is `outputs/ClearView-Demo-R14` beside this repository. No public video upload or Devpost submission is implied.

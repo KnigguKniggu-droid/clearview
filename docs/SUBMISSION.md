@@ -1,8 +1,8 @@
 # Submission and release evidence
 
-## Latest onboarding release â€” November 29, 2026
+## Current release and submission state — November 30, 2026
 
-Runtime `aad848bcef575d4e42d9f0b555b3a4c69dcff5d6` is public. Integrated checks pass 240 tests. Local and production web suites pass 34 tests each. The isolated unpacked extension passes 38 checks. Fallback testing passes 39 checks. All 34 deployed files match the build. GitHub CI run 46350052799 passed. See [the onboarding release](ONBOARDING_RELEASE_2026-11-29.md). R14 passes complete technical verification and sampled final-frame review. It is 121.4 seconds at 1080p60 with Liam narration; see [video verification](VIDEO_VERIFICATION.md). The owner supplied Kartikeya Lathi as the participant name. Eligibility remains unconfirmed. No public video upload or Devpost submission has been made.
+The app and source are public. See [current release evidence](CURRENT_RELEASE.md) for the exact runtime, deployment, test counts, and limits; older dated tables below are historical. R14 remains the latest complete film at 121.4 seconds and 1080p60 with Liam narration. A newer medical proof passes bounded reading-target and audio-identity checks, but full composition and listening remain open. See [video verification](VIDEO_VERIFICATION.md). The owner supplied Kartikeya Lathi as the participant name. Eligibility remains unconfirmed. No public video upload or Devpost submission has been made.
 
 Primary event, rules, and schedule pages were rechecked on November 29. The deadline remains December 1 at 5 PM PST / 7 PM CST. A video or live demo is accepted. No fixed video duration, 60 fps requirement, or mandatory hosting platform was found. Student eligibility and the legal age of majority still require owner confirmation. The [schedule](https://code-for-change-global.devpost.com/details/dates) lists winners on December 5, while the rules retain November 21. The inconsistency is unresolved. Historical release sections below do not override this release.
 
