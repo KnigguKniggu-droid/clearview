@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "runtime": "6edddda064474fae95f66e3d52291531d0fdfb88",
+  "deployment": "dpl_EGgyiSYag1ripYoQ7CB51ADNt2WR",
+  "url": "https://clearview-brown.vercel.app/",
+  "productionTests": 100,
+  "servedFiles": 39,
+  "routes": 8,
+  "missing404s": 3,
+  "applyRestoreCases": 2,
+  "runtimeCI": {
+    "id": 46643267080,
+    "head_sha": "6edddda064474fae95f66e3d52291531d0fdfb88",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46643267080",
+    "updated_at": "2026-12-01T12:13:35Z"
+  },
+  "buildId": "cv-c02e8584a8d001c0"
+}

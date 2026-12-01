@@ -1,3 +1,13 @@
+## Cycle 30 authoritative update — December 1, 2026 UTC
+
+Runtime `6edddda064474fae95f66e3d52291531d0fdfb88` is deployed Ready at `dpl_EGgyiSYag1ripYoQ7CB51ADNt2WR`. Shared price-choice resolution prevents neighboring/multiple controls from assigning unrelated monetary totals or removal claims. The receipt explains ambiguity and keeps source citations. Native review found and corrected a separate web finding-title price inference. Financial opt-in, source binding and conflict-aware Restore remain intact.
+
+Verification:602 unit/deployment tests, lint/types/build,100 local/100 production web tests,53 extension runtime,39 fallback,35 changing-page and30 association checks. Analyzer98.06% lines/95.43% branches.39 served files/8 routes/3 missing404s/2 previous-current flows passed. Runtime CI46643267080 SUCCESS. See docs/CURRENT_RELEASE.md and docs/GOAL_CYCLE_30.md.
+
+Build `cv-c02e8584a8d001c0` requires updated unpacked files, extension Reload and inspected-page refresh. Native public guide confirms matching download. Next predecessor:work/vercel-goal-cycle-30. Same Google conversation retained. New notice16px/11.1065:1 at360px; model geometry claims are not substituted for measured evidence.
+
+Liam1080p60 and private caption comparison unchanged. Human listening/comprehension/AT and owner-installed final behavior UNKNOWN. Video hosting/final submission/eligibility pending. Goal ACTIVE across the full scope. Source/archive/CI closure is in work/goal-cycle-30/CLOSED.md. Earlier entries below are historical.
+
 ## Cycle 29 authoritative update — December 1, 2026 UTC
 
 Runtime `2cd18c2ef55c6484e53767ea311637618d100f06` is deployed Ready at `dpl_FYUREwG6fiAJiNcSBsSUUG8zsgco`. Reviewed financial changes bind form/row/control context, including resolved form actions. Locate detects stale price/choice/repair evidence before and after host highlight reactions. Stale keyboard recovery retains cancellable user intent and focuses Rescan directly. Financial opt-in and conflict-aware Restore remain intact.

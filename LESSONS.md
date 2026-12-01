@@ -283,3 +283,11 @@ For live report exports, compare the complete evidence separately from the inten
 - A valid export can retain information that its renderer omits. Test visible charge names alongside amount and reason, especially when two excluded prices share the same amount. Saved reports have no live Locate fallback.
 - Keep live source actions distinct from static report evidence. Use original source IDs and preserve imported data/financial totals. Render untrusted labels as text. Check parser invariants before adding invented fallback labels.
 - A passing local link check must resolve actual destinations. Two current media-evidence links contained an extra space and failed. Prefer a canonical current-release reference over duplicated build identifiers that drift across drafts.
+
+
+## Cycle 30: price-choice identity and uncertainty
+
+- Native label.control can return the first checkbox in an invalid multi-control label. It is not sufficient financial association evidence. Resolve no/unique/ambiguous association once and reuse it in extraction and monetary attribution.
+- A unique checkbox in a broad row can still belong to a separately priced narrower label. Preserve that narrower relationship and keep outside prices uncertain; preserve valid single-choice groups with multiple prices.
+- Correct analyzer values do not guarantee truthful UI headings. A native saved-report audit found a renderer extracting the first dollar token from a broad quote. Do not turn quoted context into structured financial authority.
+- Put exclusions beside the partial total and retain each amount/source/reason. An empty identified total does not mean a page is free. Saved reports retain context without live actions.
