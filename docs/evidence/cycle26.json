@@ -1,0 +1,63 @@
+{
+  "cycle": 26,
+  "runtimeRevision": "9db5a4b0045f5b6c901c89183c901491dea36877",
+  "deploymentId": "dpl_ESsTuXxBz7isuAzmKwNnvThnhg3N",
+  "deploymentUrl": "https://clearview-mn8iya2d0-kartikeya-lathi.vercel.app/",
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-2f52989d0ec56da2",
+    "payloadSha256": "2f52989d0ec56da2248b1381d578a4f5b3e77b230d65341500a55639cf4a5b95",
+    "sha256": "ae88f277067962f96b00056044d91e721bb8c53774849a822acd09f5de6c3fbf",
+    "bytes": 456855,
+    "file": "clearview-extension-2f52989d0ec56da2248b1381d578a4f5b3e77b230d65341500a55639cf4a5b95.zip"
+  },
+  "verification": {
+    "unitAndDeployment": 522,
+    "finalLintTypesBuild": "PASS",
+    "localBrowser": 95,
+    "productionBrowser": 95,
+    "newNavigationTests": 11,
+    "runtimeCI": {
+      "id": 46629046500,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "9db5a4b0045f5b6c901c89183c901491dea36877",
+      "html_url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46629046500",
+      "updated_at": "2026-12-01T10:44:23Z"
+    },
+    "publicFiles": 37,
+    "routes": 8,
+    "missing404s": 3,
+    "previousCurrentFlows": 2
+  },
+  "evidenceSha256": {
+    "verify.log": "b4c2f1a5f2f8b12535913c394892cff80ceee7aacef41ef3d5f62e2f02edb314",
+    "final-build.log": "64c599dbd60910094a2c91073a79058dd393ae9a5ce633cd2077c36c7ab1a21f",
+    "browser-local.log": "d9896ab74559d0a74aa00aec6f693736288e0d970b68c7f8744ffd09356e6c5c",
+    "browser-production.log": "39a2f957dddc80a353d1b8eb552d87a972c646ff5801cd433c717012cf099393",
+    "runtime-ci-terminal.json": "91ebe053d3aa67455db89522b7482ab2f327d4114c0896a2e68b8705868735eb",
+    "native-navigation.json": "42ac414a9545320adba1df253eeaf6501054cef3c3c6945f82cc36137a299d13",
+    "native-fragment.json": "e4504d5d8db6af06a561cd64f4b2bd58f7e18ca6669d29d364b437348abb3fba",
+    "native-repair-fragment.json": "889da19779385c82a1749fb3813323a4e98de64735fd6a09bb213f9edd3ea803",
+    "native-public-navigation.json": "7b09877b1e0777011a5e15e022968c0847914ed340faa84400a172c412b44067",
+    "INDEPENDENT_REVIEW.md": "b8bd3d45853cfd8ec4a839a233a36691b7e1cc4fcab3178bb8e1f2f19e5b49ee",
+    "MEDIA_DECISION.md": "ead44617ca847e44eda719d9ea402c5afbb56ae3ea41e0696b238f7e21df9866",
+    "GOOGLE_REVIEW.md": "b67b582d43d045ab921e5adc3339797b903113719d4d956cb1eee747cc56b2de"
+  },
+  "extensionRuntime": "Unchanged payload; cycle24 runtime/fallback/headed-window evidence remains applicable. No duplicate rerun claimed.",
+  "media": {
+    "movieSha256": "07842858f84020ad8b3746f1fcb4d54852dcb49069858b5306e78cb592ce811c",
+    "changed": false,
+    "liamPreserved": true,
+    "format": "1080p60",
+    "cutDecision": "Retain86.20; proposed delay not justified",
+    "captionCandidate": "Cycle25 private comparison remains separate",
+    "humanListening": "UNKNOWN"
+  },
+  "limits": [
+    "Human comprehension and AT speech UNKNOWN",
+    "Owner-installed final behavior UNKNOWN",
+    "Public video hosting and final submission pending separate authorization and eligibility confirmation"
+  ]
+}
