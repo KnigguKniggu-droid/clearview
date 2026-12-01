@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "command": "node tests/browser/receipt-fragmented-price.mjs",
+  "finalBuild": "1.0.0 (cv-e44d29409201eac2)",
+  "finalManifestSha256": "368058368065fbc661099cff6bdd687fa3c900b9e85f9596790c7ccf2aa53267",
+  "finalContentScriptSha256": "5638a2a96444d3b866857c576a748aebe5bbeac9fabc6b540df49ca1ab681d0b",
+  "finalFixtureSha256": "abb3a5ce492a5c8fa49c8d600776678bc2f23fc1a558090773c5586430ae29db",
+  "finalReceiptSha256": "95b58aac93d2471e8ac3b8e11035de7d593e5f8a80ea12e7e6a859308a5855e3",
+  "browser": "Chrome/159.0.8154.6",
+  "completedAt": "2026-12-01T14:00:32.503Z",
+  "final": {
+    "passed": 70,
+    "total": 70,
+    "exitCode": 0
+  },
+  "baseline": {
+    "build": "1.0.0 (cv-4c34b80f0193da67)",
+    "passed": 47,
+    "total": 59,
+    "exitCode": 1,
+    "allJourneysCompleted": true,
+    "behavior": "The plain price worked. Five fragmented positive fixtures omitted all prices. Four hard-boundary controls stayed empty."
+  },
+  "clippedBaseline": {
+    "build": "1.0.0 (cv-4c34b80f0193da67)",
+    "passed": 6,
+    "total": 7,
+    "exitCode": 1,
+    "behavior": "One 29.99 amount came only from the clipped full-token copy. Locate targeted the 1px clipped node rather than the visible price. Double-counting was not observed in this baseline."
+  },
+  "method": "Actual unpacked extension and docked side-panel target in a fresh isolated Chromium profile. Owned localhost fictional fixtures. Normal toolbar activeTab grant; real Scan, Locate, Save report JSON and Review controls. No fallback substitution or mocked scan reply.",
+  "scopeStatementVerifiedInExport": "These checks do not enter shadow roots or embedded frames. Pseudo-elements, background images, and unavailable content also require manual review.",
+  "cases": [
+    {
+      "name": "plain",
+      "completed": true,
+      "monthlyTotal": 29.99,
+      "amounts": [
+        {
+          "amountText": "$29.99/mo",
+          "numericValue": 29.99,
+          "includedInTotals": true,
+          "exclusionReason": null,
+          "sourceQuote": "Monthly service $29.99/mo"
+        }
+      ],
+      "locate": {
+        "tag": "SPAN",
+        "domId": "price-a",
+        "text": "$29.99/mo",
+        "outlined": true,
+        "original": true,
+        "correctScope": true
+      },
+      "financialReviewUnchecked": true,
+      "sourceChoiceUnchanged": true
+    },
+    {
+      "name": "split",
+      "completed": true,
+      "monthlyTotal": 29.99,
+      "amounts": [
+        {
+          "amountText": "$29.99/mo",
+          "numericValue": 29.99,
+          "includedInTotals": true,
+          "exclusionReason": null,
+          "sourceQuote": "Monthly service $ 29 .99 /mo"
+        }
+      ],
+      "locate": {
+        "tag": "SPAN",
+        "domId": "price-a",
+        "text": "$29.99/mo",
+        "outlined": true,
+        "original": true,
+        "correctScope": true
+      },
+      "financialReviewUnchecked": true,
+      "sourceChoiceUnchanged": true
+    },
+    {
+      "name": "split-nested",
+      "completed": true,
+      "monthlyTotal": 29.99,
+      "amounts": [
+        {
+          "amountText": "$29.99/mo",
+          "numericValue": 29.99,
+          "includedInTotals": true,
+          "exclusionReason": null,
+          "sourceQuote": "Monthly service $ 29 .99 /mo"
+        }
+      ],
+      "locate": {
+        "tag": "SPAN",
+        "domId": "price-a",
+        "text": "$29.99/mo",
+        "outlined": true,
+        "original": true,
+        "correctScope": true
+      },
+      "financialReviewUnchecked": true,
+      "sourceChoiceUnchanged": true
+    },
+    {
+      "name": "unrelated-text",
+      "completed": true,
+      "monthlyTotal": 0,
+      "amounts": [],
+      "locate": null,
+      "financialReviewUnchecked": true,
+      "sourceChoiceUnchanged": true
+    },
+    {
+      "name": "control-boundary",
+      "completed": true,
+      "monthlyTotal": 0,
+      "amounts": [],
+      "locate": null,
+      "financialReviewUnchecked": true,
+      "sourceChoiceUnchanged": true
+    },
+    {
+      "name": "two-current",
+      "completed": true,
+      "monthlyTotal": 49.98,
+      "amounts": [
+        {
+          "amountText": "$29.99/mo",
+          "numericValue": 29.99,
+          "includedInTotals": true,
+          "exclusionReason": null,
+          "sourceQuote": "Monthly service $ 29 .99 /mo plus separate service $ 19 .99 /mo"
+        },
+        {
+          "amountText": "$19.99/mo",
+          "numericValue": 19.99,
+          "includedInTotals": true,
+          "exclusionReason": null,
+          "sourceQuote": "Monthly service $ 29 .99 /mo plus separate service $ 19 .99 /mo"
+        }
+      ],
+      "locate": {
+        "tag": "SPAN",
+        "domId": "price-a",
+        "text": "$29.99/mo",
+        "outlined": true,
+        "original": true,
+        "correctScope": true
+      },
+      "financialReviewUnchecked": true,
+      "sourceChoiceUnchanged": true
+    },
+    {
+      "name": "current-future",
+      "completed": true,
+      "monthlyTotal": 29.99,
+      "amounts": [
+        {
+          "amountText": "$29.99/mo",
+          "numericValue": 29.99,
+          "includedInTotals": true,
+          "exclusionReason": null,
+          "sourceQuote": "Monthly service $ 29 .99 /mo then $ 49 .99 /mo"
+        },
+        {
+          "amountText": "$49.99/mo",
+          "numericValue": 49.99,
+          "includedInTotals": false,
+          "exclusionReason": "Future or promotional renewal rate.",
+          "sourceQuote": "Monthly service $ 29 .99 /mo then $ 49 .99 /mo"
+        }
+      ],
+      "locate": {
+        "tag": "SPAN",
+        "domId": "price-a",
+        "text": "$29.99/mo",
+        "outlined": true,
+        "original": true,
+        "correctScope": true
+      },
+      "financialReviewUnchecked": true,
+      "sourceChoiceUnchanged": true
+    },
+    {
+      "name": "hidden-boundary",
+      "completed": true,
+      "monthlyTotal": 0,
+      "amounts": [],
+      "locate": null,
+      "financialReviewUnchecked": true,
+      "sourceChoiceUnchanged": true
+    },
+    {
+      "name": "editable-boundary",
+      "completed": true,
+      "monthlyTotal": 0,
+      "amounts": [],
+      "locate": null,
+      "financialReviewUnchecked": true,
+      "sourceChoiceUnchanged": true
+    },
+    {
+      "name": "old-current",
+      "completed": true,
+      "monthlyTotal": 55,
+      "amounts": [
+        {
+          "amountText": "$99.00/mo",
+          "numericValue": 99,
+          "includedInTotals": false,
+          "exclusionReason": "Previous or crossed-out price; confirm the current charge.",
+          "sourceQuote": "Monthly service $ 99 .00 /mo $ 55 .00 /mo"
+        },
+        {
+          "amountText": "$55.00/mo",
+          "numericValue": 55,
+          "includedInTotals": true,
+          "exclusionReason": null,
+          "sourceQuote": "Monthly service $ 99 .00 /mo $ 55 .00 /mo"
+        }
+      ],
+      "locate": {
+        "tag": "SPAN",
+        "domId": "price-a",
+        "text": "$55.00/mo",
+        "outlined": true,
+        "original": true,
+        "correctScope": true
+      },
+      "financialReviewUnchecked": true,
+      "sourceChoiceUnchanged": true
+    },
+    {
+      "name": "clipped-duplicate",
+      "completed": true,
+      "monthlyTotal": 29.99,
+      "amounts": [
+        {
+          "amountText": "$29.99/mo",
+          "numericValue": 29.99,
+          "includedInTotals": true,
+          "exclusionReason": null,
+          "sourceQuote": "Monthly service $ 29 .99 /mo"
+        }
+      ],
+      "locate": {
+        "tag": "SPAN",
+        "domId": "price-a",
+        "text": "$29.99/mo",
+        "outlined": true,
+        "original": true,
+        "correctScope": true
+      },
+      "financialReviewUnchecked": true,
+      "sourceChoiceUnchanged": true
+    },
+    {
+      "name": "changed-fragment-recovery",
+      "completed": true,
+      "monthlyTotal": 29.99,
+      "staleLocateCode": "STALE_REPORT",
+      "staleRecovery": {
+        "title": "Last-Scanned Amounts",
+        "reviewAvailable": false,
+        "applyAvailable": false,
+        "sourceEnabled": 0,
+        "rescanEnabled": true
+      },
+      "sourceOutlineAfterRejectedLocate": "none",
+      "rescanMonthlyTotal": 39.99,
+      "sourceAnchorPreserved": true,
+      "financialReviewUnchecked": true,
+      "sourceEvents": [],
+      "formSubmissions": 0
+    }
+  ],
+  "clippedFixture": {
+    "text": "$29.99/mo",
+    "position": "absolute",
+    "width": "1px",
+    "height": "1px",
+    "overflow": "hidden",
+    "clip": "rect(0px, 0px, 0px, 0px)",
+    "rect": {
+      "width": 1,
+      "height": 1
+    },
+    "ariaHidden": null
+  },
+  "image": {
+    "file": "fragmented-price-before-after.jpg",
+    "sha256": "c117ed093a4a00da710e95d5be496f754f1b7eca4046800014294b0a1d196116",
+    "width": 756,
+    "height": 915,
+    "method": "Unscaled before and after docked-panel PNG captures placed side by side with labels; converted to JPEG."
+  },
+  "limits": [
+    "Final 70 checks add scope-export, clipped-copy and changed-fragment checks beyond the preserved 59-check baseline.",
+    "Source Locate was exercised where a price was expected; hard-boundary negative fixtures contain no source-price action.",
+    "No financial repair was applied. Review verified unchecked opt-in and unchanged host choices.",
+    "Clipped-copy handling is not equal-value deduplication.",
+    "Broad website compatibility, human assistive-technology and comprehension are UNKNOWN.",
+    "No owner profile, account access or permission expansion was used."
+  ]
+}

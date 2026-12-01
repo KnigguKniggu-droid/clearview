@@ -1,8 +1,9 @@
 import { isLowVisibility } from './contrast';
-import { elementId, elements, isVisible, ownText, visibleText } from './dom';
+import { elementId } from './dom';
 import { AMBIGUOUS_PRICE_CHOICE_REASON, resolvePriceChoice } from './priceChoice';
 import { priceToken as price } from './priceToken';
-import { isPreviousPrice, priceTextOffset } from './pricePresentation';
+import { isPreviousPrice } from './pricePresentation';
+import { collectPriceCandidates, priceContexts } from './priceFragments';
 import type { AuditRoot, BillingCadence, FinancialCommitment } from './types';
 
 const monthly = /\/mo(?:nth)?\b|per month|monthly|each month/i;
@@ -10,7 +11,7 @@ const annual = /\/yr\b|\/year\b|per year|annual|yearly/i;
 const unitRate = /\/\s*(?:kwh|gb|unit|minute|hour|seat|user|person|license)\b|per\s+(?:kwh|gb|unit|minute|hour|seat|user|person|license)\b|usage[- ]based/i;
 
 function currencyOf(token: string): FinancialCommitment['currency'] {
-  const code = token.match(/\b(USD|CAD|AUD|NZD|EUR|GBP)\b/i)?.[1]?.toUpperCase();
+  const code = token.match(/\b(USD|CAD|AUD|NZD|EUR|GBP)(?=\s*[$€£]?\s*[-+−]?\s*\d)/i)?.[1]?.toUpperCase();
   if (code) return code as Exclude<FinancialCommitment['currency'], 'unknown'>;
   const prefix = token.match(/([A-Z]{1,3})\s*\$/i)?.[1]?.toUpperCase();
   if (prefix) return ({ US: 'USD', CA: 'CAD', AU: 'AUD', NZ: 'NZD' } as const)[prefix as 'US' | 'CA' | 'AU' | 'NZ'] ?? 'unknown';
@@ -33,28 +34,29 @@ function amountContext(context: string, offset: number, token: string): { local:
 
 export function extractReceipt(root: AuditRoot): FinancialCommitment[] {
   const commitments: FinancialCommitment[] = [];
-  for (const element of elements(root)) {
-    if (!isVisible(element)) continue;
-    const text = ownText(element);
-    for (const match of text.matchAll(price)) {
+  const candidates = collectPriceCandidates(root);
+  const contextFor = priceContexts(candidates);
+  for (const candidate of candidates) {
+      const { element, token, ranges } = candidate;
       const choice = resolvePriceChoice(element);
       const row = choice.context;
-      const context = visibleText(row);
-      const offset = priceTextOffset(row, element, match.index) ?? context.indexOf(match[0]);
-      const { local, before, future } = amountContext(context, offset, match[0]);
-      const currency = currencyOf(match[0]);
-      const amount = Number(match[0].match(/\d[\d,]*(?:\.\d{1,2})?/)![0].replace(/,/g, ''));
-      const numericValue = /[-−]/.test(match[0]) ? -amount : amount;
+      const { quote, canonical: context, offsets } = contextFor(row);
+      if (!candidate.idOffset) contextFor(element);
+      const offset = offsets.get(candidate)!;
+      const { local, before, future } = amountContext(context, offset, token);
+      const currency = currencyOf(token);
+      const amount = Number(token.match(/\d[\d,]*(?:\.\d{1,2})?/)![0].replace(/,/g, ''));
+      const numericValue = /[-−]/.test(token) ? -amount : amount;
       const amountKind: FinancialCommitment['amountKind'] = /\brefund\b/i.test(local) ? 'refund'
         : numericValue < 0 || /\bcredit\b(?!\s+card)|\bdiscount\b|\bsaving[s]?\b/i.test(local) ? 'credit' : 'charge';
-      const cadence: BillingCadence = monthly.test(match[0]) ? 'monthly' : annual.test(match[0]) ? 'annual'
+      const cadence: BillingCadence = monthly.test(token) ? 'monthly' : annual.test(token) ? 'annual'
         : monthly.test(local) ? 'monthly' : annual.test(local) ? 'annual'
         : /one[- ]time|due today|copay|facility fee|administrative fee|installation fee|setup fee|activation fee|deposit|\bfee\b/i.test(local) ? 'one-time' : 'unknown';
       const isPreselected = choice.kind === 'ambiguous' ? false : choice.checkbox ? choice.checkbox.checked : !/optional|suggested|donation|starting at|from\s*[$€£]/i.test(context);
       const exclusionReason = choice.kind === 'ambiguous' ? AMBIGUOUS_PRICE_CHOICE_REASON
         : !isPreselected ? 'Option is not selected or is only suggested.'
         : amountKind !== 'charge' ? 'Credit or refund; application and timing require review.'
-        : isPreviousPrice(element, before) ? 'Previous or crossed-out price; confirm the current charge.'
+        : isPreviousPrice(element, before) || ranges.some(range => isPreviousPrice(range.node.parentElement!, '')) ? 'Previous or crossed-out price; confirm the current charge.'
         : unitRate.test(local) ? 'Usage-based or per-unit rate; payable quantity is not verified.'
         : /billed\s+annually|paid\s+annually|annual\s+billing|billed\s+(?:every|for)\s+12\s+months/i.test(context) && cadence === 'monthly' ? 'Monthly equivalent of an annual bill; not a separate monthly obligation.'
         : future || /after\s+(?:\d+\s*(?:month|day|year)|(?:the\s+)?trial)|following\s+(?:the\s+)?trial|renewal rate|future rate/i.test(local) ? 'Future or promotional renewal rate.'
@@ -64,10 +66,9 @@ export function extractReceipt(root: AuditRoot): FinancialCommitment[] {
         : cadence === 'annual' ? 'Annual commitment is listed separately, not converted to monthly.'
         : cadence === 'unknown' ? 'Billing cadence is unknown.' : undefined;
       const clearviewId = elementId(element);
-      commitments.push({ id: 'price-' + clearviewId + '-' + match.index, clearviewId, label: context.slice(0, 160), amountText: match[0], numericValue, cadence, isPreselected,
-        isHiddenOrLowContrast: isLowVisibility(element), currency, amountKind, includedInTotals: !exclusionReason,
+      commitments.push({ id: 'price-' + clearviewId + '-' + candidate.idOffset, clearviewId, label: quote.slice(0, 160), amountText: candidate.amountText, numericValue, cadence, isPreselected,
+        isHiddenOrLowContrast: ranges.some(range => isLowVisibility(range.node.parentElement!)), currency, amountKind, includedInTotals: !exclusionReason,
         ...(exclusionReason ? { exclusionReason } : {}) });
-    }
   }
   return commitments;
 }

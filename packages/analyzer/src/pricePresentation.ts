@@ -1,29 +1,4 @@
-import { isVisible, normalize, styleOf } from './dom';
-
-/** Resolve a token's position without borrowing an identical sibling price. */
-export function priceTextOffset(context: Element, element: Element, ownOffset: number): number | undefined {
-  const fragments: { node: Node; text: string }[] = [];
-  const collect = (parent: Element) => {
-    if (parent.closest('input, textarea, [contenteditable="true"], [contenteditable=""]')) return;
-    for (const node of parent.childNodes) {
-      if (node.nodeType === 3) {
-        const text = normalize(node.textContent);
-        if (text) fragments.push({ node, text });
-      } else if (node.nodeType === 1 && isVisible(node as Element)) collect(node as Element);
-    }
-  };
-  collect(context);
-  let contextOffset = 0;
-  let elementOffset = 0;
-  for (const fragment of fragments) {
-    if (fragment.node.parentElement === element) {
-      if (ownOffset < elementOffset + fragment.text.length) return contextOffset + ownOffset - elementOffset;
-      elementOffset += fragment.text.length + 1;
-    }
-    contextOffset += fragment.text.length + 1;
-  }
-  return undefined;
-}
+import { styleOf } from './dom';
 
 function hasLineThrough(element: HTMLElement): boolean {
   for (let current: HTMLElement | null = element; current; current = current.parentElement) {

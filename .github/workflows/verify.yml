@@ -22,6 +22,7 @@ jobs:
       - run: npm run test:extension-stale
       - run: npm run test:extension-association
       - run: npm run test:reference-prices
+      - run: npm run test:fragmented-prices
       - run: npm run test:receipt-readability
       - run: npm run test:receipt-zoom
       - run: npm run test:extension-receipt-zoom
@@ -49,3 +50,6 @@ jobs:
             work/goal-cycle-34/browser/reference-price-*/receipt.json
             work/goal-cycle-34/browser/reference-price-*/*.png
             work/goal-cycle-34/browser/reference-price-*/run.log
+            work/goal-cycle-35/browser/fragmented-price-*/receipt.json
+            work/goal-cycle-35/browser/fragmented-price-*/*.png
+            work/goal-cycle-35/browser/fragmented-price-*/run.log
