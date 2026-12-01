@@ -1,0 +1,122 @@
+{
+  "cycle": 19,
+  "checkedAt": "2026-12-01T06:30:01.034900+00:00",
+  "runtimeRevision": "bc06b889c90692d8f3b340cf524e892c21604c63",
+  "deployment": "dpl_DcCJqa2HpXCV5ASe84Sgmgxxwi7s",
+  "origin": "https://clearview-brown.vercel.app",
+  "runtimeCI": {
+    "id": 46589014038,
+    "head_sha": "bc06b889c90692d8f3b340cf524e892c21604c63",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46589014038"
+  },
+  "baseline": {
+    "fault": "One-shot URL.createObjectURL exception in isolated Chromium",
+    "exitCode": 1,
+    "confirmedFailures": [
+      "Old download notice survived failure",
+      "Old alert survived successful retry",
+      "Restore stayed disabled after successful retry"
+    ]
+  },
+  "fix": "Clear previous error and notice before an export attempt; preserve report guard and serialization.",
+  "verification": {
+    "verifyExitCode": 0,
+    "tests": 451,
+    "lint": "PASS",
+    "types": "PASS",
+    "build": "PASS",
+    "localBrowserTests": 71,
+    "finalFocusedTests": 8,
+    "productionBrowserTests": 71,
+    "postRetryKeyboardRestore": "PASS at 320 and 1440 CSS px",
+    "publicFiles": 37,
+    "htmlRoutes": 8,
+    "missing404s": 3,
+    "oldAndCurrentDocumentApplyRestore": "PASS",
+    "nativeInAppBrowser": "Export menu closes, success text appears, and focus returns to Export. No OS save confirmation measured."
+  },
+  "extension": {
+    "buildId": "cv-573256c1b903a6a5",
+    "bytes": 455709,
+    "sha256": "e58bc63a6a58866fd72176075428f35c89d09e2123229542b9afd78877c5440e",
+    "changed": false
+  },
+  "review": {
+    "independent": "ACCEPT narrow fix; added live checkbox and keyboard Restore checks passed.",
+    "google": "Reused existing conversation with three actual screenshots. Root corrected inferred enabled-state and banner-color claims.",
+    "nextCandidate": "Test repeated identical status messages and whether the status container exists before its message. No speech or ARIA22 pass claimed."
+  },
+  "limits": [
+    "Controlled fault injection is not a production incident or frequency estimate.",
+    "Browser cancellation and OS disk failure after initiation were not simulated.",
+    "Restore remains disabled during an active error until recovery; this release changes successful retry recovery.",
+    "Markup equality and checked-state/Restore checks do not establish every live form value; no typed-value claim.",
+    "Human screen-reader announcements, owner-installed Chrome, unassisted installation and full WCAG conformance remain UNKNOWN.",
+    "No new media render, listening or continuous-playback result. R15, Liam narration and 1080p60 are preserved."
+  ],
+  "screenshots": [
+    {
+      "path": "export-cycle19/baseline-retry-1440.png",
+      "bytes": 175828,
+      "sha256": "b18735d3f38d5a1e32a29504c44e1f92c8da3d6fdaba94baa4fc6d9819b01187"
+    },
+    {
+      "path": "export-cycle19/fixed-retry-1440.png",
+      "bytes": 177734,
+      "sha256": "673d867c437b097f005e4e35fdee1bea32dc3ed06f77a15f6476da83687e2df2"
+    },
+    {
+      "path": "export-cycle19/fixed-failure-320.png",
+      "bytes": 65091,
+      "sha256": "d0d557fde3431bd15b140bba6ea30d4426ae7934e07497082702735e83bd1517"
+    },
+    {
+      "path": "export-cycle19/fixed-retry-320.png",
+      "bytes": 68948,
+      "sha256": "c2f8a27ce6cba7765692de1a16119c7e93c50743a39eec40cd4352cda49e4b2e"
+    }
+  ],
+  "privateEvidenceBindings": [
+    {
+      "artifact": "baseline-confirmed.log",
+      "bytes": 5989,
+      "sha256": "d5623e3fe2077da95e4fa19b0bb7973da9660caccbb7e2a9037fcad6cbacc959"
+    },
+    {
+      "artifact": "final-report.log",
+      "bytes": 1377,
+      "sha256": "936f97b36fa7310e13cb3585d31616390d664900e3e55955d58d0877b1762647"
+    },
+    {
+      "artifact": "verify.log",
+      "bytes": 73545,
+      "sha256": "a74190133538e1ee6a0972a71cf0e7a5977d65e331f8e497e356f1e2dd6cd2a5"
+    },
+    {
+      "artifact": "local-browser.log",
+      "bytes": 10892,
+      "sha256": "b365f9af00bd93d184ee723b34d0bdedba42c8980254fc64e6c0f2b62af2d2ed"
+    },
+    {
+      "artifact": "production-browser.log",
+      "bytes": 10863,
+      "sha256": "4854fc6120f71fdcf722dca860068f8aba363bd217bdd622e179a1e65b0d2b35"
+    },
+    {
+      "artifact": "public-release-check/receipt.json",
+      "bytes": 23020,
+      "sha256": "5fd06d78ad32b2fb8cd42b096f5f6c9e9cb7d4886461814c24ca13140dffae8f"
+    },
+    {
+      "artifact": "INDEPENDENT_REVIEW.md",
+      "bytes": 8627,
+      "sha256": "9dcfb61a13c82f24037dafdd0afd50d282e8965236c4de569611be8d10e3779d"
+    }
+  ],
+  "primarySources": [
+    "https://www.w3.org/WAI/WCAG21/Understanding/status-messages.html",
+    "https://www.w3.org/WAI/WCAG21/Techniques/aria/ARIA22"
+  ]
+}

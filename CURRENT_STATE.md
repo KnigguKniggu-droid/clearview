@@ -1,3 +1,11 @@
+# Cycle 19 — report export recovery published
+
+Runtime `bc06b889c90692d8f3b340cf524e892c21604c63` is deployed Ready at `dpl_DcCJqa2HpXCV5ASe84Sgmgxxwi7s`. Exact runtime CI 46589014038 passed. Verification: 451 tests/lint/types/build; 71 local browser tests; final eight strengthened report tests; 71 final production browser tests; 37 public files, eight routes, three missing-resource 404s and two old/current Apply/Restore flows. See docs/GOAL_CYCLE_19.md and docs/CURRENT_RELEASE.md. The next staging predecessor is W/work/vercel-goal-cycle-19.
+
+The confirmed stale success/error feedback and disabled Restore after successful retry are fixed. Failure/retry preserves exported evidence, source markup and live checkbox state; keyboard Restore passes. Same Google conversation reviewed actual captures; unsupported enabled-state/color claims were corrected. Independent review accepted the narrow change and its final Restore coverage. Repeated identical live-message announcements and conditional status mounting remain a separate open test, not a proven speech defect or conformance result.
+
+Extension build/ZIP and R15/Liam/1080p60 are unchanged. Prior extension runtime/fallback checks are retained evidence. No new media or human listening claim. Owner Chrome access denial remains binding. Public film/final submission/eligibility remain separate gates. Full goal stays active. Final source/archive closure is recorded privately in work/goal-cycle-19/CLOSED.md when complete.
+
 # Cycle 18 — audio audit and rejected transition proof
 
 The current app remains on verified cycle17 runtime249538b970f6a1edf7c45671dacfa1475f1b1530. R15/Liam/SRT remain byte-identical. Cycle18 checked25audio bindings and reconstructed the recorded music envelope/stems; measured18.05dB minimum eligible premix separation and1.57LU short-term rise retain their scoped limits. No human listening or whole-mix opening-fade PASS is claimed.

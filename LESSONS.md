@@ -217,3 +217,9 @@ Keep speech/music measures tied to their stage and eligible windows. An18dB prem
 Figma MCP quota did not prevent ordinary existing-board editing. The normalUI supported versioned criteria, actual proof images and a recorded rejection. Do not infer an account upgrade or full storyboard completion. Preserve a local before/after decision record.
 
 When updating public Markdown from Windows scripts, write explicit UTF-8 and verify the characters. Cycle18 corrected three mojibake sequences in the cycle17 summary without changing its claims.
+
+## Cycle 19 — export recovery and test evidence
+
+A shared operation must replace feedback from its previous attempt. Separate error and success states otherwise permit contradictory banners and can leave unrelated controls disabled after recovery. The verified export fix resets both before attempting the save. Keep failure injection and retry in one flow, then activate the recovered Restore control rather than only checking enabled state.
+
+For live report exports, compare the complete evidence separately from the intentionally fresh envelope timestamp. Check live checkbox properties as well as markup. In this Playwright capture sequence, default caret hiding inserted empty style attributes on inputs; `caret: 'initial'` prevented that test artifact. A screenshot cannot establish enabled state, spoken announcements or an OS disk write. Primary ARIA22 guidance makes initial status-container presence a separate test; synchronous React clear/set calls do not establish repeated announcement behavior.
