@@ -1,0 +1,146 @@
+{
+  "status": "AUDIT_CLOSED_PROOF_REJECTED_R15_PRESERVED",
+  "goalStatus": "active",
+  "runtimeRevisionUnchanged": "249538b970f6a1edf7c45671dacfa1475f1b1530",
+  "masterSha256Unchanged": "e93581d93bba85554da1a1eddcea26c0ff2fbd7236ad1c673886c33bfd20895c",
+  "liamSha256Unchanged": "c70b9340c1373429fb0e4ddb678a098aeba7bb963f0d8873c78f3410f1f3dbbb",
+  "srtSha256Unchanged": "f34b66dddd2122186b4c18aaf0f0836bdac7c604747c921e1a9c33818125d366",
+  "audio": {
+    "boundFilesUnchanged": 25,
+    "integratedLufs": -14.17,
+    "truePeakDbtp": -1.37,
+    "minimumEligiblePremixVoiceOverMusicDb": 18.049999,
+    "eligibleOverlappingWindows": 847,
+    "shortTermRiseLu": 1.57,
+    "musicFadeSeconds": {
+      "in": 0.6,
+      "out": 1.5
+    },
+    "wholeMixOpeningFade": "NOT_ESTABLISHED",
+    "scope": "Recorded exact-mix metrics and new samplewise stem/envelope identity; not final separated AAC components or human listening."
+  },
+  "proof": {
+    "movieSha256": "fc842648bec6d494e7e9b7d797d9afbe085b70554c10dbaa70a0e4cd8e0b6268",
+    "frameIntervalExclusive": [
+      2796,
+      2857
+    ],
+    "frames": 61,
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "fps": 60,
+    "silent": true,
+    "pureChecks": 8,
+    "baselineHashesMatched": 61,
+    "unchangedPreEncodeFrames": 38,
+    "changedFramesInclusive": [
+      2809,
+      2831
+    ],
+    "technicalStatus": "PASS_TECHNICAL_PENDING_VISUAL_AND_MOTION_REVIEW",
+    "editorialDisposition": "REJECT",
+    "reason": "Smaller supporting copy; matching width still leaves a height/layout change. No demonstrated perceptual benefit.",
+    "fullRenderPerformed": false
+  },
+  "figma": {
+    "fileKey": "2FJPGxMNZ3biFW2hNAHpap",
+    "decisionNode": "59:2",
+    "criteriaNode": "59:6",
+    "proofImageNode": "59:10",
+    "method": "Existing board normal UI after connector quota; no account upgrade."
+  },
+  "google": {
+    "sameConversation": true,
+    "imagesReviewed": 3,
+    "role": "Untrusted research and still-image critique, independently checked."
+  },
+  "reference": {
+    "receiptHashesMatched": 10,
+    "contactSheetsViewed": 16,
+    "sampledPositions": 96,
+    "newContinuousRewatch": false,
+    "newListening": false
+  },
+  "evidence": {
+    "audioReceipt": {
+      "localEvidence": "outputs/clearview/work/goal-cycle-18/audio/receipt.json",
+      "bytes": 25619,
+      "sha256": "4d4431114bf4bd64c1a0d1032867f9991f65f622c77e5bceee3fb43b71a87a16"
+    },
+    "audioReport": {
+      "localEvidence": "outputs/clearview/work/goal-cycle-18/audio/REPORT.md",
+      "bytes": 6528,
+      "sha256": "575ec85c75d03c132d44ddc9395f83291b0b55fce7d894ac934f9c8beeb002c3"
+    },
+    "independentProofReview": {
+      "localEvidence": "outputs/clearview/work/goal-cycle-18/audio/PROOF_IDENTITY_REVIEW.md",
+      "bytes": 6151,
+      "sha256": "1e4b05bbbc77eb7f99ea7bd780415bda8d9dc124861891771626ae8b87f13de4"
+    },
+    "referenceReview": {
+      "localEvidence": "outputs/clearview/work/goal-cycle-18/reference/WORKFLOW_TRACEABILITY.md",
+      "bytes": 14743,
+      "sha256": "d0203591868cbe2ad162b074b2586d7b692af819bf0556828ee1f6d3df43284e"
+    },
+    "referenceBindings": {
+      "localEvidence": "outputs/clearview/work/goal-cycle-18/reference/BINDINGS.json",
+      "bytes": 48262,
+      "sha256": "dccd0055eb2e43fcb78c3f51b56e3b1fda8e433703177b9c62d529a366fd545c"
+    },
+    "researchDisposition": {
+      "localEvidence": "outputs/clearview/work/goal-cycle-18/reference/research-disposition.md",
+      "bytes": 8328,
+      "sha256": "4c624addc046e060db4cf7c66d7a37011090c14ab3f0c7fe2976deeb64405da2"
+    },
+    "proofGate": {
+      "localEvidence": "work/video-v15-cycle18/SOURCE_GATE.json",
+      "bytes": 42609,
+      "sha256": "d0b5246f47e558ade32e06855726d68f220b750041970f9bee3b4fd5a92203f3"
+    },
+    "proofReceipt": {
+      "localEvidence": "work/video-v15-cycle18/proof-2796-2857/receipt.json",
+      "bytes": 15731,
+      "sha256": "31697c356d00d4a9ada759a1e35f9fd1a623da3eab3a084c763067bbb642e1fc"
+    },
+    "proofStillReview": {
+      "localEvidence": "work/video-v15-cycle18/REVIEW.json",
+      "bytes": 5708,
+      "sha256": "3b22e15360dc705e4a90941b476733bfed0a25b193ec32f14af976871bb498cf"
+    },
+    "figmaPreProof": {
+      "localEvidence": "outputs/clearview/work/goal-cycle-18/figma/pre-proof-board.png",
+      "bytes": 256630,
+      "sha256": "e69c592ea61cbdc555e0b04c276a68be8f29ec3018e60ff0fb20d5d7a134dd89"
+    },
+    "figmaDecision": {
+      "localEvidence": "outputs/clearview/work/goal-cycle-18/figma/final-decision-board.png",
+      "bytes": 249379,
+      "sha256": "3fd882e59d89679cd645ef0fa542fc640e3ec7e376fbd648384c3355076ca0c3"
+    },
+    "googleResearch": {
+      "localEvidence": "outputs/clearview/work/goal-cycle-18/google/research-round.txt",
+      "bytes": 8556,
+      "sha256": "55f7bd2e1f246df83a4180154879b1d5f9efd6eeb02db9bc6b783bc49f5e5a37"
+    },
+    "googleImages": {
+      "localEvidence": "outputs/clearview/work/goal-cycle-18/google/proof-round.txt",
+      "bytes": 6802,
+      "sha256": "6c3983f30fe07a62f291f62c373b11e17d9854b60b36dbede183191eafa2a838"
+    },
+    "googleDisposition": {
+      "localEvidence": "outputs/clearview/work/goal-cycle-18/google/disposition.txt",
+      "bytes": 6508,
+      "sha256": "10a2394e19ce8ede12cfc0e444023d73d765feb335dd6b2d4a6b2846e3c63378"
+    }
+  },
+  "limits": [
+    "Human listening UNKNOWN",
+    "Continuous playback UNKNOWN",
+    "Audience comprehension UNKNOWN",
+    "Full WCAG conformance UNKNOWN",
+    "Owner-installed Chrome behavior UNKNOWN",
+    "Public film hosting and final submission require separate authorization and eligibility confirmation"
+  ]
+}

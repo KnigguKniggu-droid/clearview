@@ -206,3 +206,14 @@ A standalone narration transcript can lose historical qualifiers that appear onl
 ## Visual information in transcripts — cycle16
 
 A narration transcript can omit terms shown only on screen, such as a future renewal amount. Bind visual notes to exact retained frames and label them separately from speech. Carry historical-version qualifiers into the same note as historical counts. Verify keyboard anchor destinations and static text delivery; this does not establish human screen-reader usability.
+
+
+## Cycle 18: audio scope and transition evidence
+
+A matching scene width can conceal a new height discontinuity. Inspect both dimensions, source readability and the full cut before accepting a pullback. A technical encode pass does not approve the edit. The cycle18 proof was rejected and R15 was retained.
+
+Keep speech/music measures tied to their stage and eligible windows. An18dB premix house result is not a20dB accessibility result or a measurement of isolated post-master AAC components. Music-envelope reconstruction does not prove a whole-mix opening fade or subjective listening quality.
+
+Figma MCP quota did not prevent ordinary existing-board editing. The normalUI supported versioned criteria, actual proof images and a recorded rejection. Do not infer an account upgrade or full storyboard completion. Preserve a local before/after decision record.
+
+When updating public Markdown from Windows scripts, write explicit UTF-8 and verify the characters. Cycle18 corrected three mojibake sequences in the cycle17 summary without changing its claims.

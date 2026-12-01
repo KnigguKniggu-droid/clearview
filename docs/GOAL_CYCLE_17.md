@@ -1,4 +1,4 @@
-# Cycle 17 â€” identifiable extension updates
+# Cycle 17 — identifiable extension updates
 
 Users can now compare **Download build** in the installation guide with **Installed build** near the top of the inspector. The previous version number stayed at 1.0.0 across changes and could not identify the installed payload. The new identifier derives from the packaged files. It does not authenticate the publisher or let the website detect an installation.
 
@@ -15,7 +15,7 @@ The guide also distinguishes a simulated no-payment sample from real sites, whos
 - Both identifier tokens now prefer a single line while permitting reflow when space is insufficient. Root viewed the final guide and extension screenshots. The guide retained a 3-pixel keyboard focus outline and a download target above 44 pixels.
 - The same Google AI conversation reviewed three initial screenshots and two revised screenshots. It reported no visible blocker. Its proposed `nowrap` rule was not adopted: bounded inline blocks preserve emergency wrapping. Root corrected its character-count error. Its opinion is not conformance evidence.
 
-[Narrow guide](evidence/onboarding-build-320-cycle17.png) Â· [Desktop guide](evidence/onboarding-build-1440-cycle17.png) Â· [Controlled extension evidence](evidence/extension-browser-receipt.json).
+[Narrow guide](evidence/onboarding-build-320-cycle17.png) · [Desktop guide](evidence/onboarding-build-1440-cycle17.png) · [Controlled extension evidence](evidence/extension-browser-receipt.json).
 
 The early metadata regression failed as expected before implementation. A later attempt accidentally targeted the old compiled preview; it was corrected to the development server, then rerun against the final build. Those failed logs remain in private cycle evidence. Independent review also caught noncanonical manifest serialization that could give equivalent manifests the same identifier but different ZIP bytes; canonical stamping and collision checks address that defect.
 

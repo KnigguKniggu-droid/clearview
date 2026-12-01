@@ -62,6 +62,10 @@ Known presentation limits remain. The medical result is visually quiet across th
 
 Required source attribution and its limits are preserved in [R15 credits](VIDEO_R15_CREDITS.md), copied from the frozen package. The W3C teaching page, copyright notice, status and license remain identified. Reference-voice redistribution rights and applicable Limora output-rights scope remain UNKNOWN. The package is for local review; no public video upload or final submission is implied.
 
+## Cycle 18 audio and transition audit
+
+The [cycle 18 audit](GOAL_CYCLE_18.md) leaves this master unchanged. It verifies the recorded music envelope and stem composition, and scopes the retained loudness and speech/music measurements. A technically passing 61-frame outgoing pullback was rejected because it makes support text smaller while preserving a layout jump at the next shot. No full film was rendered. The existing FigJam board now has that bounded proof, its hash and the rejection. This supersedes only the earlier statement that no later board update was established; it does not make the board a complete R15 storyboard. Human listening and continuous playback remain UNKNOWN.
+
 ## Historical checkpoints
 
 The dated records below preserve the state and limitations of earlier revisions. Their statements that R14 was current or that a full render was pending are superseded by the R15 section above.
