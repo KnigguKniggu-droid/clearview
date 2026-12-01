@@ -1,0 +1,587 @@
+{
+  "status": "PASS_BOUNDED",
+  "recordedAt": "2026-12-01T04:46:57.860997+00:00",
+  "runtimeRevision": "4d0c15a8a23e03a474f77003a54e32d0fb6ff19a",
+  "scope": "Controlled medical sample across actual viewport resizing; exact source attributes/input values, original node continuity, focus and financial opt-in. Not owner-installed browser or assistive-technology certification.",
+  "cause": "At<=1200px the controlled sample hid Recommended. This changed the visible financial label and correctly triggered conservative Restore conflict. The sample now keeps this context visible. Analyzer guards were not relaxed.",
+  "analyzerUnchangedFrom": "42a66cdb23d27f14ef3e15a4c2781becccf5241d",
+  "source": [
+    {
+      "path": "apps/web-sandbox/src/portals/portals.css",
+      "sha256": "4cdc414299dc35829df7fe4b9dc89a07bd526ae42e32dcc0d78ddc56e6199d21"
+    },
+    {
+      "path": "tests/browser/workspace-resize.spec.ts",
+      "sha256": "fdf105016a29fb9dcd993e1255c9ffd20e0b1d014d1b46f74d10c9ca17989177"
+    }
+  ],
+  "red": {
+    "receipt": {
+      "path": "work/goal-cycle-14/financial-resize-2026-12-01T04-35-19-622Z/receipt.json",
+      "sha256": "a6f1c885a19706a8df26a071d4ae3833a08ce9b4cb339695fe324d2511e49aad"
+    },
+    "status": "CONFLICT_REPRODUCED",
+    "cases": [
+      {
+        "name": "no-resize",
+        "start": 1440,
+        "widths": [],
+        "focus": false,
+        "exactRestored": true,
+        "restoredSelected": true,
+        "notice": "ClearView changes reverted. Original page state restored."
+      },
+      {
+        "name": "focus-only",
+        "start": 1440,
+        "widths": [],
+        "focus": true,
+        "exactRestored": true,
+        "restoredSelected": true,
+        "notice": "ClearView changes reverted. Original page state restored."
+      },
+      {
+        "name": "desktop-to-mobile",
+        "start": 1440,
+        "widths": [
+          320
+        ],
+        "focus": false,
+        "exactRestored": false,
+        "restoredSelected": false,
+        "notice": "Reverted owned changes. 1 newer page changes were preserved."
+      },
+      {
+        "name": "desktop-mobile-desktop",
+        "start": 1440,
+        "widths": [
+          320,
+          1440
+        ],
+        "focus": false,
+        "exactRestored": true,
+        "restoredSelected": true,
+        "notice": "ClearView changes reverted. Original page state restored."
+      },
+      {
+        "name": "mobile-to-desktop",
+        "start": 320,
+        "widths": [
+          1440
+        ],
+        "focus": false,
+        "exactRestored": false,
+        "restoredSelected": false,
+        "notice": "Reverted owned changes. 1 newer page changes were preserved."
+      },
+      {
+        "name": "full-sequence-with-focus",
+        "start": 1440,
+        "widths": [
+          320,
+          768,
+          1440,
+          320
+        ],
+        "focus": true,
+        "exactRestored": false,
+        "restoredSelected": false,
+        "notice": "Reverted owned changes. 1 newer page changes were preserved."
+      }
+    ]
+  },
+  "greenFinal": {
+    "receipt": {
+      "path": "work/goal-cycle-14/financial-resize-2026-12-01T04-43-54-848Z/receipt.json",
+      "sha256": "61a3da19f004be517db7b77abbec05a388028e3b6f62881a77a16d07fe441ef5"
+    },
+    "status": "PASS_BOUNDED",
+    "cases": [
+      {
+        "name": "no-resize",
+        "start": 1440,
+        "widths": [],
+        "focus": false,
+        "exactRestored": true,
+        "restoredSelected": true,
+        "notice": "ClearView changes reverted. Original page state restored."
+      },
+      {
+        "name": "focus-only",
+        "start": 1440,
+        "widths": [],
+        "focus": true,
+        "exactRestored": true,
+        "restoredSelected": true,
+        "notice": "ClearView changes reverted. Original page state restored."
+      },
+      {
+        "name": "desktop-to-mobile",
+        "start": 1440,
+        "widths": [
+          320
+        ],
+        "focus": false,
+        "exactRestored": true,
+        "restoredSelected": true,
+        "notice": "ClearView changes reverted. Original page state restored."
+      },
+      {
+        "name": "desktop-mobile-desktop",
+        "start": 1440,
+        "widths": [
+          320,
+          1440
+        ],
+        "focus": false,
+        "exactRestored": true,
+        "restoredSelected": true,
+        "notice": "ClearView changes reverted. Original page state restored."
+      },
+      {
+        "name": "mobile-to-desktop",
+        "start": 320,
+        "widths": [
+          1440
+        ],
+        "focus": false,
+        "exactRestored": true,
+        "restoredSelected": true,
+        "notice": "ClearView changes reverted. Original page state restored."
+      },
+      {
+        "name": "full-sequence-with-focus",
+        "start": 1440,
+        "widths": [
+          320,
+          768,
+          1440,
+          320
+        ],
+        "focus": true,
+        "exactRestored": true,
+        "restoredSelected": true,
+        "notice": "ClearView changes reverted. Original page state restored."
+      }
+    ]
+  },
+  "permanentFinalChecks": [
+    {
+      "receipt": {
+        "path": "work/goal-cycle-14/responsive-local-false.json",
+        "sha256": "d62ee2800b7477de590874231cb0b1d426c4dea9771c7803c33d5f21c1ed1cde"
+      },
+      "optIn": false,
+      "observations": [
+        {
+          "applied": false,
+          "identity": {
+            "sameRoot": true,
+            "originalNodesStillConnected": true,
+            "originalNodeCount": 77
+          },
+          "layout": {
+            "width": 320,
+            "overflow": false,
+            "source": {
+              "x": 16,
+              "y": 6873.09375,
+              "width": 288
+            },
+            "assistant": {
+              "x": 16,
+              "y": 524.03125,
+              "width": 288
+            }
+          }
+        },
+        {
+          "applied": false,
+          "identity": {
+            "sameRoot": true,
+            "originalNodesStillConnected": true,
+            "originalNodeCount": 77
+          },
+          "layout": {
+            "width": 768,
+            "overflow": false,
+            "source": {
+              "x": 24,
+              "y": 5148.59375,
+              "width": 720
+            },
+            "assistant": {
+              "x": 24,
+              "y": 240.890625,
+              "width": 720
+            }
+          }
+        },
+        {
+          "applied": false,
+          "identity": {
+            "sameRoot": true,
+            "originalNodesStillConnected": true,
+            "originalNodeCount": 77
+          },
+          "layout": {
+            "width": 1440,
+            "overflow": false,
+            "source": {
+              "x": 32,
+              "y": 173.890625,
+              "width": 743.59375
+            },
+            "assistant": {
+              "x": 799.59375,
+              "y": 173.890625,
+              "width": 608.40625
+            }
+          }
+        },
+        {
+          "applied": true,
+          "identity": {
+            "sameRoot": true,
+            "originalNodesStillConnected": true,
+            "originalNodeCount": 77
+          },
+          "layout": {
+            "width": 320,
+            "overflow": false,
+            "source": {
+              "x": 16,
+              "y": 3439.421875,
+              "width": 288
+            },
+            "assistant": {
+              "x": 16,
+              "y": 575.8125,
+              "width": 288
+            }
+          }
+        },
+        {
+          "applied": true,
+          "identity": {
+            "sameRoot": true,
+            "originalNodesStillConnected": true,
+            "originalNodeCount": 77
+          },
+          "layout": {
+            "width": 768,
+            "overflow": false,
+            "source": {
+              "x": 24,
+              "y": 2126.515625,
+              "width": 720
+            },
+            "assistant": {
+              "x": 24,
+              "y": 265.28125,
+              "width": 720
+            }
+          }
+        },
+        {
+          "applied": true,
+          "identity": {
+            "sameRoot": true,
+            "originalNodesStillConnected": true,
+            "originalNodeCount": 77
+          },
+          "layout": {
+            "width": 1440,
+            "overflow": false,
+            "source": {
+              "x": 32,
+              "y": 198.28125,
+              "width": 743.59375
+            },
+            "assistant": {
+              "x": 799.59375,
+              "y": 198.28125,
+              "width": 608.40625
+            }
+          }
+        },
+        {
+          "applied": true,
+          "identity": {
+            "sameRoot": true,
+            "originalNodesStillConnected": true,
+            "originalNodeCount": 77
+          },
+          "layout": {
+            "width": 320,
+            "overflow": false,
+            "source": {
+              "x": 16,
+              "y": 3439.421875,
+              "width": 288
+            },
+            "assistant": {
+              "x": 16,
+              "y": 575.8125,
+              "width": 288
+            }
+          }
+        }
+      ],
+      "exactRestore": true
+    },
+    {
+      "receipt": {
+        "path": "work/goal-cycle-14/responsive-local-true.json",
+        "sha256": "10739691fe5e05a213a5ffc3179b784387d6ee1e28a08b0b4d11a88e84c9c5e9"
+      },
+      "optIn": true,
+      "observations": [
+        {
+          "applied": false,
+          "identity": {
+            "sameRoot": true,
+            "originalNodesStillConnected": true,
+            "originalNodeCount": 77
+          },
+          "layout": {
+            "width": 320,
+            "overflow": false,
+            "source": {
+              "x": 16,
+              "y": 6873.09375,
+              "width": 288
+            },
+            "assistant": {
+              "x": 16,
+              "y": 524.03125,
+              "width": 288
+            }
+          }
+        },
+        {
+          "applied": false,
+          "identity": {
+            "sameRoot": true,
+            "originalNodesStillConnected": true,
+            "originalNodeCount": 77
+          },
+          "layout": {
+            "width": 768,
+            "overflow": false,
+            "source": {
+              "x": 24,
+              "y": 5148.59375,
+              "width": 720
+            },
+            "assistant": {
+              "x": 24,
+              "y": 240.890625,
+              "width": 720
+            }
+          }
+        },
+        {
+          "applied": false,
+          "identity": {
+            "sameRoot": true,
+            "originalNodesStillConnected": true,
+            "originalNodeCount": 77
+          },
+          "layout": {
+            "width": 1440,
+            "overflow": false,
+            "source": {
+              "x": 32,
+              "y": 173.890625,
+              "width": 743.59375
+            },
+            "assistant": {
+              "x": 799.59375,
+              "y": 173.890625,
+              "width": 608.40625
+            }
+          }
+        },
+        {
+          "applied": true,
+          "identity": {
+            "sameRoot": true,
+            "originalNodesStillConnected": true,
+            "originalNodeCount": 77
+          },
+          "layout": {
+            "width": 320,
+            "overflow": false,
+            "source": {
+              "x": 16,
+              "y": 3522.828125,
+              "width": 288
+            },
+            "assistant": {
+              "x": 16,
+              "y": 575.8125,
+              "width": 288
+            }
+          },
+          "badge": {
+            "left": 36,
+            "right": 58.5,
+            "textLeft": 42,
+            "textRight": 52.5,
+            "recommendationLeft": 63,
+            "width": 22.5,
+            "clientWidth": 21,
+            "scrollWidth": 21
+          }
+        },
+        {
+          "applied": true,
+          "identity": {
+            "sameRoot": true,
+            "originalNodesStillConnected": true,
+            "originalNodeCount": 77
+          },
+          "layout": {
+            "width": 768,
+            "overflow": false,
+            "source": {
+              "x": 24,
+              "y": 2088.921875,
+              "width": 720
+            },
+            "assistant": {
+              "x": 24,
+              "y": 265.28125,
+              "width": 720
+            }
+          },
+          "badge": {
+            "left": 52,
+            "right": 74.5,
+            "textLeft": 58,
+            "textRight": 68.5,
+            "recommendationLeft": 79,
+            "width": 22.5,
+            "clientWidth": 21,
+            "scrollWidth": 21
+          }
+        },
+        {
+          "applied": true,
+          "identity": {
+            "sameRoot": true,
+            "originalNodesStillConnected": true,
+            "originalNodeCount": 77
+          },
+          "layout": {
+            "width": 1440,
+            "overflow": false,
+            "source": {
+              "x": 32,
+              "y": 198.28125,
+              "width": 743.59375
+            },
+            "assistant": {
+              "x": 799.59375,
+              "y": 198.28125,
+              "width": 608.40625
+            }
+          },
+          "badge": {
+            "left": 98,
+            "right": 120.5,
+            "textLeft": 104,
+            "textRight": 114.5,
+            "recommendationLeft": 661.421875,
+            "width": 22.5,
+            "clientWidth": 21,
+            "scrollWidth": 21
+          }
+        },
+        {
+          "applied": true,
+          "identity": {
+            "sameRoot": true,
+            "originalNodesStillConnected": true,
+            "originalNodeCount": 77
+          },
+          "layout": {
+            "width": 320,
+            "overflow": false,
+            "source": {
+              "x": 16,
+              "y": 3522.828125,
+              "width": 288
+            },
+            "assistant": {
+              "x": 16,
+              "y": 575.8125,
+              "width": 288
+            }
+          },
+          "badge": {
+            "left": 36,
+            "right": 58.5,
+            "textLeft": 42,
+            "textRight": 52.5,
+            "recommendationLeft": 63,
+            "width": 22.5,
+            "clientWidth": 21,
+            "scrollWidth": 21
+          }
+        }
+      ],
+      "exactRestore": true
+    }
+  ],
+  "attachmentProvenance": {
+    "exportedHtmlReportZip": {
+      "path": "work/goal-cycle-14/browser-report-export.zip",
+      "sha256": "abed1af9153ce1c74dbb7800ba9df80730ac15103274e6edca7725a7d532b338"
+    },
+    "localRunStarted": "2026-12-01T04:43:35.385Z",
+    "note": "Extracted existing JSON bodies from the Playwright HTML report; no test rerun."
+  },
+  "badgeRed": {
+    "log": {
+      "path": "work/goal-cycle-14/badge-red.log",
+      "sha256": "5b94f4cc304c0e156d108ed9254cef7375ebf0d46411a99e0c142ece6113517a"
+    },
+    "exitCode": 1,
+    "textRangeRight": 52.5,
+    "borderRight": 48,
+    "overflow": 4.5
+  },
+  "badgeGreen": "Final regression checks text Range containment, scrollWidth<=clientWidth and separation from Recommended after Apply at320/768/1440/320. Screenshot and separate geometry evidence live in workspace-order-cycle14.json.",
+  "releaseGates": {
+    "localBrowserTests": 64,
+    "duration": "1.1m",
+    "exitCode": 0,
+    "log": {
+      "path": "work/goal-cycle-14/e2e-release.log",
+      "sha256": "bd04418d7d0235ab2c97d04cbe8005e5f020716ad8b96aadba1adde8ab5e29d7"
+    },
+    "rootVerifyExitCode": 0,
+    "rootVerifyLog": {
+      "path": "work/goal-cycle-14/release-verify.log",
+      "sha256": "155cb831b9ce4c78205012d07f29b62f3952f345cb8f31d0efb3930e0b889526"
+    },
+    "extensionRuntimeChecks": 49,
+    "extensionRuntimeLog": {
+      "path": "work/goal-cycle-14/extension-runtime-release.log",
+      "sha256": "6b9e430e2731b3c96ba8206f79f75b486a68615c84dd3426d2a8304a30b98429"
+    }
+  },
+  "unchangedExtension": {
+    "reference": "docs/evidence/control-transition-extension-cycle13.json",
+    "exactFilesMatched": 25,
+    "fallback": "Cycle13 39-check result retained for identical extension files; not rerun in cycle14.",
+    "contrast": "Cycle13 local13 groups retained for identical extension files; exact cycle14 CI independently reruns the contrast test."
+  },
+  "limits": [
+    "Permanent source-identity/financial resize matrix uses medical; full browser suite includes telecom/senior financial flows and three-width UI checks.",
+    "Read-only traversal and resize do not establish human comprehension, screen-reader announcement or full WCAG conformance.",
+    "Initial marker grid compressed the badge; red evidence remains preserved. Final content-sized alignment fixes that measured defect."
+  ]
+}

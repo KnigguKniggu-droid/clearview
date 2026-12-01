@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-01T04:23:51.905Z",
+  "checkedAt": "2026-12-01T04:43:56.466Z",
   "status": "PASS",
   "browser": "Chrome/159.0.8154.6",
   "method": "Real unpacked Chromium extension; CDP Extensions.triggerAction invokes the toolbar action. No host permission changes.",
@@ -269,8 +269,8 @@
     {
       "name": "Score count-up settles to actual report values",
       "during": [
-        89,
-        77
+        68,
+        32
       ],
       "settled": [
         {
@@ -562,31 +562,31 @@
     }
   ],
   "screenshots": [
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-panel-initial-320.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-help-320.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-panel-initial-420.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-help-420.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-panel-initial-620.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-help-620.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-panel-320.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-panel-preview-320.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-panel-420.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-panel-preview-420.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-panel-620.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-panel-preview-620.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-forced-colors.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-panel-reduced-motion.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-medical-panel-before.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-verification-guidance-320.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-panel-active-320.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-panel-active-420.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-panel-active-620.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-panel-verified-removal.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-medical-panel-after.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-stale-restore-320.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-stale-restore-420.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-w3c-panel-before.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-w3c-panel-after.png",
-    "docs/evidence/extension-runtime-2026-12-01T04-23-40.938Z/extension-restricted-page-message.png"
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-initial-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-help-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-initial-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-help-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-initial-620.png",
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-help-620.png",
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-preview-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-preview-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-620.png",
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-preview-620.png",
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-forced-colors.png",
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-reduced-motion.png",
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-medical-panel-before.png",
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-verification-guidance-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-active-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-active-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-active-620.png",
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-panel-verified-removal.png",
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-medical-panel-after.png",
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-stale-restore-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-stale-restore-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-w3c-panel-before.png",
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-w3c-panel-after.png",
+    "docs/evidence/extension-runtime-2026-12-01T04-43-45.081Z/extension-restricted-page-message.png"
   ]
 }

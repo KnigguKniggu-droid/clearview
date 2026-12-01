@@ -1,0 +1,309 @@
+{
+  "status": "PASS_BOUNDED",
+  "scope": "Workspace keyboard order and native skip-link recovery at320,768,1440px; visible report-import controls; preserved source state; final built layout evidence.",
+  "implementation": [
+    "One stable assistant-first DOM; named CSS grid areas keep desktop source left and assistant right and stack assistant before source on narrow viewports.",
+    "Workspace Skip to sample page targets a focusable source section. Skip to inspector targets the actual assistant when present and main otherwise.",
+    "The clipped file input keeps its accessible label and programmatic activation but is excluded from sequential Tab order.",
+    "Parent separately scoped the responsive Recommended-label layout to medical samples so its visible financial terms remain stable across widths."
+  ],
+  "red": {
+    "environment": "Unchanged previous built sample",
+    "passed": 1,
+    "failed": 6,
+    "durationSeconds": 41.4,
+    "previousAssets": [
+      "index-DMILNeDX.js",
+      "index-BU-iaGro.css"
+    ],
+    "observed": [
+      "Tab entered source before assistant at all3 widths.",
+      "Shift+Tab entered a clipped file input at all3 widths.",
+      "Skip to inspector focused main instead of the rendered assistant in workspace/saved-report views."
+    ],
+    "log": {
+      "path": "work/goal-cycle-14/implementation/red.log",
+      "sha256": "4737361c7d724345896a18ccb3c89c0f6fb4bf3ce40cbcf1955ddd08167f3094"
+    }
+  },
+  "targetedGreen": {
+    "environment": "Owned source Vite before the final medical-only selector scoping; this phase is distinct from the final built probe.",
+    "passed": 14,
+    "groups": {
+      "newWorkspaceOrder": 7,
+      "existingReportFocus": 6,
+      "existingResizedFinancialConsent": 1
+    },
+    "observed": [
+      "Actual forward region order is assistant then source.",
+      "Reverse order from Export is Rescan then Reset Demo, without a file-input stop.",
+      "Native keyboard activation reaches both skip destinations and main fallback.",
+      "Visible import controls support Enter, Space, exact same malformed-file retry, and successful saved-report import.",
+      "Existing async no-focus-steal and invalid-import applied-state recovery still pass."
+    ],
+    "logs": [
+      {
+        "path": "work/goal-cycle-14/implementation/green.log",
+        "sha256": "5726a4336c77e0d46896d4d297f71dda990bbb68f6fce2383e0f85dc2d704632"
+      },
+      {
+        "path": "work/goal-cycle-14/implementation/resize.log",
+        "sha256": "70e2b64925fc235ae4b9c10d948c07715ce4085b34056b00b702968ee73d6921"
+      }
+    ],
+    "staticChecks": {
+      "scopedLintExit": 0,
+      "webTypecheckExit": 0,
+      "diffCheckExit": 0
+    }
+  },
+  "finalBuiltProbe": {
+    "status": "PASS_BOUNDED_KEYBOARD_AND_SOURCE_PARITY",
+    "receipt": {
+      "path": "work/goal-cycle-14/implementation/final-built-2026-12-01T04-43-38-673Z/receipt.json",
+      "sha256": "d4e0895466d6cf90634329c9419b29778cb00b42fd1bbea0a882907d90a9b31c"
+    },
+    "script": {
+      "path": "work/goal-cycle-14/implementation/final-built-probe.mjs",
+      "sha256": "5b6d60f71216ce8666015c732b1345ca8216db727a8031a3a69724ab6d42e9e9"
+    },
+    "sourceBindings": {
+      "apps/web-sandbox/src/App.tsx": "8deed946de0c915e7b85afa09c51feadb9a7f7ef53d1d1b8ebff0bfc1ea6d392",
+      "apps/web-sandbox/src/index.css": "ada8ee94c39a2fa3da9207a059bb25a1467dddea0246184e577905f40675b114",
+      "apps/web-sandbox/src/components/PortalFrame.tsx": "f465e4fbc8f0f2dac71d5a8f31ce16a714242db416e11b4c908c23640b2ffe10",
+      "apps/web-sandbox/src/portals/portals.css": "4cdc414299dc35829df7fe4b9dc89a07bd526ae42e32dcc0d78ddc56e6199d21",
+      "tests/browser/workspace-order.spec.ts": "bbb3852ec1e2878bc5e3eb35ad1f3a3c3d3592067c7f4752e7e27925fb5b7b0b"
+    },
+    "servedBuildBindings": {
+      "indexHtmlSha256": "8e00a5b4afeac19fc223c378d569ae63a93726c4d32b74db06560dd08c79fa68",
+      "assets": {
+        "/assets/index-BbZNlYXW.js": {
+          "sha256": "35c5a2a3f279bc0a66b82a21a60d530167d9d45e46cb631a394e650c6d64617a",
+          "bytes": 339953,
+          "servedMatchesDist": true
+        },
+        "/assets/index-D_7nB2kW.css": {
+          "sha256": "be0dbe3a2d1408ed97cf09ae22b56d78bc1bd5bd5b537699bdde817f89eaec99",
+          "bytes": 42866,
+          "servedMatchesDist": true
+        }
+      }
+    },
+    "unchangedBindingsThroughout": true,
+    "cases": [
+      {
+        "width": 320,
+        "firstTab": "Review Suggested Changes",
+        "first8ForwardRegions": [
+          "assistant",
+          "assistant",
+          "assistant",
+          "assistant",
+          "assistant",
+          "assistant",
+          "assistant",
+          "assistant"
+        ],
+        "first2Reverse": [
+          "Rescan portal",
+          "Reset Demo"
+        ],
+        "reviewFocus": {
+          "visible": true,
+          "computedOutline": {
+            "width": "3px",
+            "color": "rgb(15, 76, 129)",
+            "style": "solid",
+            "offset": "3px"
+          }
+        },
+        "sourceParity": {
+          "beforeCapture": true,
+          "afterCaptureAndTraversal": true,
+          "htmlSha256": "6496cde2ed7fefce06169d236d4ddcff7e9653aa80cf3e785cc876c54413b8b6",
+          "controlsSha256": "5aae83f2d9483e7d8881030598df3029032e7541191357e7d5ceb9d4cf99d9c8"
+        },
+        "noHorizontalOverflow": true
+      },
+      {
+        "width": 768,
+        "firstTab": "Review Suggested Changes",
+        "first8ForwardRegions": [
+          "assistant",
+          "assistant",
+          "assistant",
+          "assistant",
+          "assistant",
+          "assistant",
+          "assistant",
+          "assistant"
+        ],
+        "first2Reverse": [
+          "Rescan portal",
+          "Reset Demo"
+        ],
+        "reviewFocus": {
+          "visible": true,
+          "computedOutline": {
+            "width": "3px",
+            "color": "rgb(15, 76, 129)",
+            "style": "solid",
+            "offset": "3px"
+          }
+        },
+        "sourceParity": {
+          "beforeCapture": true,
+          "afterCaptureAndTraversal": true,
+          "htmlSha256": "6496cde2ed7fefce06169d236d4ddcff7e9653aa80cf3e785cc876c54413b8b6",
+          "controlsSha256": "5aae83f2d9483e7d8881030598df3029032e7541191357e7d5ceb9d4cf99d9c8"
+        },
+        "noHorizontalOverflow": true
+      },
+      {
+        "width": 1440,
+        "firstTab": "Review Suggested Changes",
+        "first8ForwardRegions": [
+          "assistant",
+          "assistant",
+          "assistant",
+          "assistant",
+          "assistant",
+          "assistant",
+          "assistant",
+          "assistant"
+        ],
+        "first2Reverse": [
+          "Rescan portal",
+          "Reset Demo"
+        ],
+        "reviewFocus": {
+          "visible": true,
+          "computedOutline": {
+            "width": "3px",
+            "color": "rgb(15, 76, 129)",
+            "style": "solid",
+            "offset": "3px"
+          }
+        },
+        "sourceParity": {
+          "beforeCapture": true,
+          "afterCaptureAndTraversal": true,
+          "htmlSha256": "6496cde2ed7fefce06169d236d4ddcff7e9653aa80cf3e785cc876c54413b8b6",
+          "controlsSha256": "5aae83f2d9483e7d8881030598df3029032e7541191357e7d5ceb9d4cf99d9c8"
+        },
+        "noHorizontalOverflow": true
+      }
+    ],
+    "medical320": {
+      "explicitFinancialOptIn": true,
+      "originalChecked": true,
+      "appliedChecked": false,
+      "recommendedVisibleBothStates": true,
+      "screenshotMutation": false,
+      "screenshots": [
+        {
+          "file": "medical-option-320-original.png",
+          "sha256": "8c02b018787f2caac64857328a8c41fc6ab72f69a82e8c05a5618c5c2d701e40"
+        },
+        {
+          "file": "medical-option-320-applied.png",
+          "sha256": "765e43f58223b8919bb636f9234eff70adb4d343dc7e933818604c5d829b6d95"
+        }
+      ]
+    },
+    "ownedBrowserClosed": true
+  },
+  "screenshots": [
+    {
+      "path": "docs/evidence/workspace-order-320-cycle14.png",
+      "sha256": "f54f46903542189e7b21c16bc0d8a250c8718b60a29044ac40e2248620b60610",
+      "source": "work/goal-cycle-14/implementation/final-built-2026-12-01T04-43-38-673Z/review-focus-320.png",
+      "capture": "Actual Chromium screenshot; caret:initial; parity checked before/after capture."
+    },
+    {
+      "path": "docs/evidence/workspace-order-1440-cycle14.png",
+      "sha256": "6d49b5e7156b721392e25ffff614cda2902c010d1adbf9b6c8c7f1b754e8656f",
+      "source": "work/goal-cycle-14/implementation/final-built-2026-12-01T04-43-38-673Z/review-focus-1440.png",
+      "capture": "Actual Chromium screenshot; caret:initial; parity checked before/after capture."
+    },
+    {
+      "path": "docs/evidence/workspace-order-320-applied-cycle14.png",
+      "sha256": "765e43f58223b8919bb636f9234eff70adb4d343dc7e933818604c5d829b6d95",
+      "source": "work/goal-cycle-14/implementation/final-built-2026-12-01T04-43-38-673Z/medical-option-320-applied.png",
+      "capture": "Actual Chromium screenshot; caret:initial; parity checked before/after capture."
+    }
+  ],
+  "visualReview": {
+    "status": "PASS_BOUNDED_IMPLEMENTER_REVIEW",
+    "reviewer": "Implementation agent",
+    "filesViewed": [
+      "workspace-order-320-cycle14.png",
+      "workspace-order-1440-cycle14.png",
+      "workspace-order-320-applied-cycle14.png"
+    ],
+    "observed": [
+      "Review button focus is visible and its text fits at 320px.",
+      "The 1440px source-left/assistant-right split remains clear.",
+      "The 320px applied option now shows the complete check glyph inside its marker, with a gap before Recommended."
+    ],
+    "parentReview": {
+      "status": "PASS_BOUNDED",
+      "observed": "Root inspected the corrected320px option crop: complete check glyph inside border, separation from Recommended, and unchecked source option. Root previously inspected the320px focus and1440px desktop captures; these two final files are byte-identical to those reviewed copies.",
+      "unchangedLayoutImages": {
+        "workspace-order-320-cycle14.png": true,
+        "workspace-order-1440-cycle14.png": true
+      },
+      "limits": "Cropped/scrolled samples do not establish complete-page visibility, human comprehension or full WCAG conformance."
+    }
+  },
+  "limits": [
+    "No full WCAG conformance or screen-reader claim.",
+    "The320px Review screenshot is the native scrolled focus view, not the page top.",
+    "The applied-source screenshot is an option-row crop, not a complete-page claim.",
+    "The final built probe is narrower than the full release suite, which the parent owns.",
+    "No media, narration, permission, source-repair algorithm or publication change was made by this agent.",
+    "Prior red and development-build receipts remain preserved."
+  ],
+  "cleanup": {
+    "ownedVite4179": "Stopped by Ctrl+C in session92357; no listening socket remained.",
+    "unrelatedProcesses": "Not changed."
+  },
+  "adjacentMarkerFinding": {
+    "status": "FIXED_AND_MEASURED",
+    "fix": "Parent added justify-self:start only to the medical add-on repair marker grid rule.",
+    "red": {
+      "badgeBorderBoxWidthPx": 12,
+      "badgeClientWidthPx": 10,
+      "badgeScrollWidthPx": 16,
+      "textOverflowRightPx": 4.5,
+      "justifySelf": "auto",
+      "evidence": {
+        "path": "work/goal-cycle-14/implementation/badge-measure-2026-12-01T04-41-24-955Z/receipt.json",
+        "sha256": "93ed785448f76ca6fb467d7961993a5c271b6278728de777d84f9ebfe5b4332d"
+      }
+    },
+    "green": {
+      "badgeBorderBoxWidthPx": 22.5,
+      "badgeClientWidthPx": 21,
+      "badgeScrollWidthPx": 21,
+      "textRangeWidthPx": 10.5,
+      "textWithinBorderBox": true,
+      "textOverflowRightPx": 0,
+      "gapBeforeRecommendedPx": 4.5,
+      "justifySelf": "start",
+      "evidence": {
+        "path": "work/goal-cycle-14/implementation/badge-measure-2026-12-01T04-43-37-513Z/receipt.json",
+        "sha256": "a0cd034f9c84382352363429f35b22f7b9cc9ed39ac12159b40fc166a3a64595"
+      }
+    },
+    "measurementScript": {
+      "path": "work/goal-cycle-14/implementation/badge-measure.mjs",
+      "sha256": "2b8a1b5ef97575263647c9a329a2f69157d5520598e274c26b1d681fd8942acb"
+    },
+    "scope": "Actual built medical sample at 320px after explicit financial opt-in Apply. The geometry probe made no DOM/style mutation. Parent owns the permanent resize regression."
+  },
+  "preservedPriorPublicEvidence": {
+    "path": "work/goal-cycle-14/implementation/public-before-marker-fix",
+    "receiptSha256": "bddfd4eb797238aaf2f62d46e20f522c79571e4ac523ac9fde7a4f9347182e07"
+  }
+}
