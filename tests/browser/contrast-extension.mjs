@@ -58,6 +58,34 @@ async function operation(panel,action,selector){
   await until(()=>panel.evaluate("!document.querySelector('.scan-button').disabled"),'panel operation settled');
   return call;
 }
+function recordPrimaryFrames(){
+  const state=globalThis.clearviewPrimaryFrames={running:true,phase:'apply',frames:[]};
+  function sample(timestamp){
+    if(!state.running)return;
+    const button=document.querySelector('.safe-button');
+    if(button){
+      const rect=button.getBoundingClientRect(),style=getComputedStyle(button),text=getComputedStyle(button.querySelector('span')??button);
+      state.frames.push({timestamp,phase:state.phase,label:button.textContent.trim(),disabled:button.disabled,visible:rect.width>0&&rect.height>0&&rect.right>0&&rect.x<innerWidth&&rect.bottom>0&&rect.y<innerHeight,foreground:text.color,background:style.backgroundColor,opacity:style.opacity,backgroundImage:style.backgroundImage,transition:style.transitionProperty});
+    }
+    requestAnimationFrame(sample);
+  }
+  requestAnimationFrame(sample);
+}
+async function waitForPrimaryFrames(panel,phase,label){
+  await until(()=>panel.evaluate(`(()=>{const frames=globalThis.clearviewPrimaryFrames.frames.filter(frame=>frame.phase===${JSON.stringify(phase)}&&frame.label===${JSON.stringify(label)}&&!frame.disabled&&frame.visible);return frames.length>=6&&frames.at(-1).timestamp-frames[0].timestamp>=220;})()`),`${phase} enabled visible primary frames`);
+}
+function primaryFrameContrast(frames){
+  const luminance=value=>{
+    const match=value.match(/^rgba?\(([^)]+)\)$/);assert(match,`Unmeasured color: ${value}`);
+    const channels=match[1].split(/[,\s/]+/).map(Number);assert(channels.length===3||(channels.length===4&&channels[3]===1),`Nonopaque color: ${value}`);
+    return channels.slice(0,3).map(channel=>{const s=channel/255;return s<=0.04045?s/12.92:((s+0.055)/1.055)**2.4;}).reduce((sum,value,index)=>sum+value*[0.2126,0.7152,0.0722][index],0);
+  };
+  return frames.map(frame=>{
+    assert.equal(frame.opacity,'1');assert.equal(frame.backgroundImage,'none');
+    const foreground=luminance(frame.foreground),background=luminance(frame.background);
+    return {...frame,ratio:(Math.max(foreground,background)+0.05)/(Math.min(foreground,background)+0.05)};
+  });
+}
 let context,panel,page;
 try{
   context=await chromium.launchPersistentContext(profile,{channel:'chromium',headless:true,viewport:{width:1200,height:1000},args:['--enable-unsafe-extension-debugging',`--disable-extensions-except=${extensionPath}`,`--load-extension=${extensionPath}`]});
@@ -78,6 +106,8 @@ try{
   await session.send('Extensions.triggerAction',{id:extension.id,targetId:source.targetId});
   const target=await until(async()=>(await session.send('Target.getTargets')).targetInfos.find(item=>item.url===`chrome-extension://${extension.id}/index.html`),'panel');
   panel=await attach(session,target.targetId);
+  await panel.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+  assert.equal(await panel.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches"),false);
   await until(()=>panel.evaluate("innerWidth>0&&innerHeight>0&&!!document.querySelector('.scan-button:not(:disabled)')"),'painted panel');
   await panel.evaluate('document.fonts.ready.then(()=>true)');
   // Observe actual messages without fabricating or replacing any browser response.
@@ -107,9 +137,12 @@ try{
   const rescanned=await operation(panel,'scan','.scan-button');assert.equal(rescanned.tabId,scanCall.tabId);assert(rescanned.response.ok);assert.notEqual(rescanned.response.reportId,scan.reportId);assert.equal(rescanned.response.url,origin);
   await until(()=>panel.evaluate("!document.querySelector('.error')"),'rescan after source recovery');
   await click(panel,'.safe-button:not(.active)');await until(()=>panel.evaluate("document.querySelector('#change-review')?.hidden===false"),'fresh explicit review');
+  await panel.evaluate(`(${recordPrimaryFrames.toString()})()`);
   const appliedCall=await operation(panel,'apply','.apply-button');assert.equal(appliedCall.tabId,scanCall.tabId);assert.equal(appliedCall.request.reportId,rescanned.response.reportId);assert.equal(appliedCall.request.documentToken,rescanned.response.documentToken);assert(appliedCall.response.ok,JSON.stringify(appliedCall.response));
   assert.equal(appliedCall.response.operation.applied,2);assert.equal(appliedCall.response.operation.skipped,0);assert.equal(appliedCall.response.operation.conflicted,0);
   await until(()=>panel.evaluate("!!document.querySelector('.safe-button.active:not(:disabled)')"),'selected known repairs');
+  await panel.evaluate("document.querySelector('.safe-button.active').scrollIntoView({block:'center',behavior:'instant'})");
+  await waitForPrimaryFrames(panel,'apply','Restore Original Page');
   const applied=await styles();
   for(const id of Object.keys(before).filter(id=>!['rgb-fail','opaque-cover'].includes(id)))assert.equal(applied[id],before[id],`Unselected or unknown sample changed: ${id}`);
   assert.notEqual(applied['rgb-fail'],before['rgb-fail']);assert.notEqual(applied['opaque-cover'],before['opaque-cover']);
@@ -117,10 +150,20 @@ try{
   await page.screenshot({path:resolve(output,'source-applied.png'),fullPage:true});
   const appliedFrame=await panel.send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await writeFile(resolve(output,'panel-applied.png'),Buffer.from(appliedFrame.data,'base64'));
   receipt.checks.push({name:'Explicit Apply changes only the two supported failing examples',passed:true});
+  await panel.evaluate("globalThis.clearviewPrimaryFrames.phase='restore'");
   const restored=await operation(panel,'revert','.safe-button.active');assert.equal(restored.tabId,scanCall.tabId);assert(restored.response.ok);assert.equal(restored.response.operation.restored,2);assert.equal(restored.response.operation.conflicted,0);assert.equal(restored.response.operation.detached,0);
   await until(()=>panel.evaluate("!!document.querySelector('.safe-button:not(.active):not(:disabled)')"),'Restore');
   assert.deepEqual(await styles(),before);receipt.restoredStyles=await styles();
   receipt.checks.push({name:'Restore returns every sample and the ancestor to exact original inline styles',passed:true});
+  await waitForPrimaryFrames(panel,'restore','Review Suggested Changes');
+  receipt.primaryActionFrames=primaryFrameContrast(await panel.evaluate('(globalThis.clearviewPrimaryFrames.running=false,globalThis.clearviewPrimaryFrames.frames)'));
+  for(const [phase,label] of [['apply','Restore Original Page'],['restore','Review Suggested Changes']]){
+    const frames=receipt.primaryActionFrames.filter(frame=>frame.phase===phase&&frame.label===label&&!frame.disabled&&frame.visible);
+    assert(frames.length>=6&&frames.at(-1).timestamp-frames[0].timestamp>=220,'Insufficient normal-motion primary frame coverage');
+    const minimum=Math.min(...frames.map(frame=>frame.ratio));
+    receipt.checks.push({name:`Enabled visible ${label} stays at7:1 through ${phase} render frames`,frames:frames.length,duration:frames.at(-1).timestamp-frames[0].timestamp,minimum,passed:minimum>=7});
+    assert(minimum>=7,`${phase} primary text contrast dipped to ${minimum}:1`);
+  }
   await panel.send('Emulation.setDeviceMetricsOverride',{width:320,height:900,deviceScaleFactor:1,mobile:false});
   await panel.evaluate("document.querySelector('.finding').scrollIntoView({block:'start',behavior:'instant'});new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))");
   receipt.narrowLayout=await panel.evaluate("({width:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth,sourceButtons:[...document.querySelectorAll('.finding button')].filter(e=>e.textContent.includes('Find on Page')).map(e=>({height:e.getBoundingClientRect().height,width:e.getBoundingClientRect().width}))})");

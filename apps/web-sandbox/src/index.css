@@ -273,7 +273,9 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .install-help p+p { margin-top: 12px; }
 .install-help ol { list-style: decimal; padding-left: 24px; margin: 16px 0; }
 .install-help li { padding-left: 4px; margin-bottom: 12px; }
-.brand-pill,.scenario-pills button,.secondary-button,.primary-button,.icon-button,.safe-toggle,.filter-tabs button,.show-source { transition: background 180ms var(--ease),border-color 180ms var(--ease),transform 180ms var(--ease); }
+.brand-pill,.scenario-pills button,.secondary-button,.primary-button,.icon-button,.filter-tabs button,.show-source { transition: background 180ms var(--ease),border-color 180ms var(--ease),transform 180ms var(--ease); }
+/* Text and background must change together when Review becomes Restore. */
+.safe-toggle { transition: border-color 180ms var(--ease),transform 180ms var(--ease); }
 @media (hover:hover) {
   .primary-button:hover:not(:disabled),.safe-toggle:not(.active):hover:not(:disabled) { background: var(--cv-action-hover); border-color: var(--cv-action-hover); }
   .secondary-button:hover,.icon-button:hover,.show-source:hover { background: #E8F0F7; border-color: var(--cv-action); }
