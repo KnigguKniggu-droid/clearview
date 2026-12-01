@@ -45,8 +45,8 @@ async function attach(session,targetId){
   await send('Runtime.enable');await send('Page.enable');
   return {send,async evaluate(expression){const result=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(result.exceptionDetails)throw Error(result.exceptionDetails.text);return result.result.value;}};
 }
-async function click(panel,selector){
-  const point=await panel.evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e||e.disabled)throw Error('Control unavailable');e.scrollIntoView({block:'center',behavior:'instant'});const r=e.getBoundingClientRect();if(r.height<1||r.width<1)throw Error('Control has no painted bounds');return{x:r.x+r.width/2,y:r.y+r.height/2}})()`);
+async function click(panel,selector,scroll=true){
+  const point=await panel.evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e||e.disabled)throw Error('Control unavailable');if(${scroll})e.scrollIntoView({block:'center',behavior:'instant'});const r=e.getBoundingClientRect();if(r.height<1||r.width<1)throw Error('Control has no painted bounds');return{x:r.x+r.width/2,y:r.y+r.height/2}})()`);
   await panel.send('Input.dispatchMouseEvent',{type:'mousePressed',...point,button:'left',clickCount:1});
   await panel.send('Input.dispatchMouseEvent',{type:'mouseReleased',...point,button:'left',clickCount:1});
 }
@@ -58,21 +58,20 @@ async function operation(panel,action,selector){
   await until(()=>panel.evaluate("!document.querySelector('.scan-button').disabled"),'panel operation settled');
   return call;
 }
-function recordPrimaryFrames(){
-  const state=globalThis.clearviewPrimaryFrames={running:true,phase:'apply',frames:[]};
+function recordPrimaryFrames(selector='.safe-button',phase='apply'){
+  const state=globalThis.clearviewPrimaryFrames={running:true,phase,frames:[]};
   function sample(timestamp){
     if(!state.running)return;
-    const button=document.querySelector('.safe-button');
-    if(button){
+    for(const button of document.querySelectorAll(selector)){
       const rect=button.getBoundingClientRect(),style=getComputedStyle(button),text=getComputedStyle(button.querySelector('span')??button);
-      state.frames.push({timestamp,phase:state.phase,label:button.textContent.trim(),disabled:button.disabled,visible:rect.width>0&&rect.height>0&&rect.right>0&&rect.x<innerWidth&&rect.bottom>0&&rect.y<innerHeight,foreground:text.color,background:style.backgroundColor,opacity:style.opacity,backgroundImage:style.backgroundImage,transition:style.transitionProperty});
+      state.frames.push({timestamp,phase:state.phase,label:button.textContent.trim(),pressed:button.getAttribute('aria-pressed'),disabled:button.disabled,visible:rect.width>0&&rect.height>0&&rect.right>0&&rect.x<innerWidth&&rect.bottom>0&&rect.y<innerHeight,fullyVisible:rect.width>0&&rect.height>0&&rect.x>=0&&rect.right<=innerWidth&&rect.y>=0&&rect.bottom<=innerHeight,foreground:text.color,background:style.backgroundColor,opacity:style.opacity,backgroundImage:style.backgroundImage,transition:style.transitionProperty});
     }
     requestAnimationFrame(sample);
   }
   requestAnimationFrame(sample);
 }
-async function waitForPrimaryFrames(panel,phase,label){
-  await until(()=>panel.evaluate(`(()=>{const frames=globalThis.clearviewPrimaryFrames.frames.filter(frame=>frame.phase===${JSON.stringify(phase)}&&frame.label===${JSON.stringify(label)}&&!frame.disabled&&frame.visible);return frames.length>=6&&frames.at(-1).timestamp-frames[0].timestamp>=220;})()`),`${phase} enabled visible primary frames`);
+async function waitForPrimaryFrames(panel,phase,label,{pressed,fullyVisible=false}={}){
+  await until(()=>panel.evaluate(`(()=>{const frames=globalThis.clearviewPrimaryFrames.frames.filter(frame=>frame.phase===${JSON.stringify(phase)}&&frame.label===${JSON.stringify(label)}&&!frame.disabled&&frame.${fullyVisible?'fullyVisible':'visible'}&&${pressed===undefined?'true':`frame.pressed===${JSON.stringify(pressed)}`});return frames.length>=6&&frames.at(-1).timestamp-frames[0].timestamp>=220;})()`),`${phase} enabled visible control frames`);
 }
 function primaryFrameContrast(frames){
   const luminance=value=>{
@@ -136,7 +135,42 @@ try{
   await page.locator('#rgb-fail').evaluate((e,style)=>e.setAttribute('style',style),before['rgb-fail']);
   const rescanned=await operation(panel,'scan','.scan-button');assert.equal(rescanned.tabId,scanCall.tabId);assert(rescanned.response.ok);assert.notEqual(rescanned.response.reportId,scan.reportId);assert.equal(rescanned.response.url,origin);
   await until(()=>panel.evaluate("!document.querySelector('.error')"),'rescan after source recovery');
+  await panel.evaluate(`(${recordPrimaryFrames.toString()})('.filters button','select-money')`);
+  for(const [phase,filter,label] of [['select-money','money','Charges & choices'],['select-all','all','All items']]){
+    await panel.evaluate(`globalThis.clearviewPrimaryFrames.phase=${JSON.stringify(phase)}`);
+    await click(panel,`.filters button[data-filter="${filter}"]`);
+    await waitForPrimaryFrames(panel,phase,label,{pressed:'true',fullyVisible:true});
+    assert.equal(await panel.evaluate(`document.querySelector('.filters button[data-filter="${filter}"]').getAttribute('aria-pressed')`),'true');
+  }
+  receipt.controlTransitionFrames=primaryFrameContrast(await panel.evaluate('(globalThis.clearviewPrimaryFrames.running=false,globalThis.clearviewPrimaryFrames.frames)'));
+  assert.deepEqual(await styles(),before);
   await click(panel,'.safe-button:not(.active)');await until(()=>panel.evaluate("document.querySelector('#change-review')?.hidden===false"),'fresh explicit review');
+  receipt.reviewSelections={before:await panel.evaluate('[...document.querySelectorAll(".repair-option input")].map(e=>e.checked)')};
+  while(await panel.evaluate('!!document.querySelector(".repair-option input:checked")'))await click(panel,'.repair-option input:checked');
+  assert.equal(await panel.evaluate('document.querySelector(".apply-button").disabled'),true);
+  receipt.reviewSelections.none=await panel.evaluate('[...document.querySelectorAll(".repair-option input")].map(e=>e.checked)');
+  assert(receipt.reviewSelections.none.every(checked=>!checked));
+  await wait(240);
+  const choiceSelector='.repair-option:not([data-rule="DP-001"]):last-child input';
+  receipt.applyEnableGeometry=await panel.evaluate(`(()=>{const input=document.querySelector(${JSON.stringify(choiceSelector)});if(!input||input.checked)throw Error('Nonfinancial choice unavailable');input.closest('label').scrollIntoView({block:'start',behavior:'instant'});const a=document.querySelector('.apply-button'),i=input.getBoundingClientRect(),r=a.getBoundingClientRect();return{inputVisible:i.x>=0&&i.right<=innerWidth&&i.y>=0&&i.bottom<=innerHeight,applyVisible:r.x>=0&&r.right<=innerWidth&&r.y>=0&&r.bottom<=innerHeight,rule:input.closest('label').dataset.rule,disabled:a.disabled,background:getComputedStyle(a).backgroundColor};})()`);
+  assert(receipt.applyEnableGeometry.inputVisible&&receipt.applyEnableGeometry.applyVisible&&receipt.applyEnableGeometry.disabled);
+  assert.notEqual(receipt.applyEnableGeometry.rule,'DP-001');
+  await panel.evaluate(`(${recordPrimaryFrames.toString()})('.apply-button','enable-apply')`);
+  await click(panel,choiceSelector,false);
+  await waitForPrimaryFrames(panel,'enable-apply','Apply Selected Changes',{fullyVisible:true});
+  receipt.controlTransitionFrames.push(...primaryFrameContrast(await panel.evaluate('(globalThis.clearviewPrimaryFrames.running=false,globalThis.clearviewPrimaryFrames.frames)')));
+  receipt.reviewSelections.one=await panel.evaluate('[...document.querySelectorAll(".repair-option input")].map(e=>e.checked)');
+  assert.equal(receipt.reviewSelections.one.filter(Boolean).length,1);assert.deepEqual(await styles(),before);
+  const controlChecks=[];
+  for(const [phase,label,pressed] of [['select-money','Charges & choices','true'],['select-money','All items','false'],['select-all','All items','true'],['select-all','Charges & choices','false'],['enable-apply','Apply Selected Changes',null]]){
+    const frames=receipt.controlTransitionFrames.filter(frame=>frame.phase===phase&&frame.label===label&&frame.pressed===pressed&&!frame.disabled&&frame.fullyVisible);
+    assert(frames.length>=6&&frames.at(-1).timestamp-frames[0].timestamp>=220,`Insufficient fully visible frame coverage: ${phase} ${label}`);
+    const minimum=Math.min(...frames.map(frame=>frame.ratio));
+    controlChecks.push({name:`Enabled fully visible ${label} stays at7:1 through ${phase}`,frames:frames.length,duration:frames.at(-1).timestamp-frames[0].timestamp,minimum,passed:minimum>=7});
+  }
+  receipt.checks.push(...controlChecks);
+  assert(controlChecks.every(check=>check.passed),JSON.stringify(controlChecks.filter(check=>!check.passed)));
+  while(await panel.evaluate('!!document.querySelector(".repair-option input:not(:checked)")'))await click(panel,'.repair-option input:not(:checked)');
   await panel.evaluate(`(${recordPrimaryFrames.toString()})()`);
   const appliedCall=await operation(panel,'apply','.apply-button');assert.equal(appliedCall.tabId,scanCall.tabId);assert.equal(appliedCall.request.reportId,rescanned.response.reportId);assert.equal(appliedCall.request.documentToken,rescanned.response.documentToken);assert(appliedCall.response.ok,JSON.stringify(appliedCall.response));
   assert.equal(appliedCall.response.operation.applied,2);assert.equal(appliedCall.response.operation.skipped,0);assert.equal(appliedCall.response.operation.conflicted,0);

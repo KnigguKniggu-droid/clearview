@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowDownToLine, ArrowRight, ChevronDown, FileJson, FileText, FolderOpen, LockKeyhole, PanelRight, RefreshCw, RotateCcw, ShieldCheck, X } from 'lucide-react';
 import { applySafeMode, highlightElement, revertSafeMode, scanDocument } from '@clearview/analyzer';
 import type { AuditReport, FinancialCommitment, RepairSnapshot } from '@clearview/analyzer';
@@ -95,6 +95,39 @@ function Workspace() {
   const removalEvidence = useRef<RemovalCandidate[]>([]);
   const upload = useRef<HTMLInputElement>(null);
   const importSequence = useRef(0);
+  const main = useRef<HTMLElement>(null);
+  const importOpener = useRef<HTMLElement | null>(null);
+  const errorOpener = useRef<HTMLElement | null>(null);
+  const focusIntent = useRef(0);
+  const pendingFocus = useRef<{ sequence: number; intent: number; target: () => HTMLElement | null } | null>(null);
+  useEffect(() => {
+    const moved = () => { focusIntent.current++; };
+    const focused = (event: FocusEvent) => {
+      // Disabling a file button can move focus to BODY without a user choice.
+      if (event.target instanceof HTMLElement && event.target !== document.body && event.target !== upload.current) moved();
+    };
+    document.addEventListener('keydown', moved, true);
+    document.addEventListener('pointerdown', moved, true);
+    document.addEventListener('focusin', focused, true);
+    return () => {
+      document.removeEventListener('keydown', moved, true);
+      document.removeEventListener('pointerdown', moved, true);
+      document.removeEventListener('focusin', focused, true);
+    };
+  }, []);
+  useLayoutEffect(() => {
+    const request = pendingFocus.current;
+    pendingFocus.current = null;
+    if (request && request.sequence === importSequence.current && request.intent === focusIntent.current) request.target()?.focus();
+  });
+  const contentStart = () => main.current?.querySelector<HTMLElement>('h1') ?? main.current;
+  const recoveryControl = (opener: HTMLElement | null) => opener?.isConnected && !opener.matches(':disabled') && opener.getClientRects().length
+    ? opener : main.current?.querySelector<HTMLElement>('.toolbar-actions > button:not(:disabled), .report-empty > .primary-button:not(:disabled)') ?? contentStart();
+  const queueFocus = (target: () => HTMLElement | null, sequence = importSequence.current, intent = focusIntent.current) => {
+    pendingFocus.current = { sequence, intent, target };
+  };
+  const openReport = (opener: HTMLElement) => { importOpener.current = opener; upload.current?.click(); };
+  const dismissError = () => { queueFocus(() => recoveryControl(errorOpener.current)); setError(''); };
   const selected = scenarios.find(item => item.id === scenario) ?? scenarios[0];
   const displayedReport = view === 'report' ? imported?.report ?? null : report;
   const removedOptions = view === 'workspace' ? verifiedRemovals(root.current, report, snapshot.current, removalEvidence.current) : [];
@@ -140,12 +173,18 @@ function Workspace() {
   };
   const navigate = (next: View) => {
     importSequence.current++;
+    importOpener.current = null; errorOpener.current = null;
+    if (next !== 'install') {
+      if (next === view) contentStart()?.focus();
+      else queueFocus(contentStart);
+    }
     if (upload.current) upload.current.value = '';
     if (next !== view) clearSession();
     setView(next); setError(''); setNotice(''); setLoadingFile(false);
   };
   const reset = (next = scenario) => {
     importSequence.current++; setLoadingFile(false);
+    importOpener.current = null; errorOpener.current = null;
     if (upload.current) upload.current.value = '';
     clearSession(); setScenario(next); setGeneration(value => value + 1);
     setView('workspace'); setError(''); setNotice(next === scenario ? 'Sample restored to its starting state.' : '');
@@ -212,16 +251,26 @@ function Workspace() {
   const importFile = async (file?: File) => {
     if (!file) return;
     const sequence = ++importSequence.current;
+    const intent = focusIntent.current;
+    const opener = importOpener.current;
+    importOpener.current = null;
+    let opened = false;
     setError(''); setNotice(''); setLoadingFile(true);
     try {
       if (file.size > AUDIT_EXPORT_LIMITS.maxBytes) throw new Error('This report is too large. Choose a ClearView JSON export smaller than 1 MB.');
       const value = parseAuditExport(await file.text());
       if (sequence !== importSequence.current) return;
       clearSession(); setImported(value); setView('report');
+      opened = true;
       setNotice('Report opened locally. This is a saved snapshot; it cannot change a live page.');
     } catch (cause) {
-      if (sequence === importSequence.current) setError(cause instanceof Error ? cause.message : 'This file could not be opened.');
-    } finally { if (sequence === importSequence.current) { setLoadingFile(false); if (upload.current) upload.current.value = ''; } }
+      if (sequence === importSequence.current) { errorOpener.current = opener; setError(cause instanceof Error ? cause.message : 'This file could not be opened.'); }
+    } finally {
+      if (sequence === importSequence.current) {
+        queueFocus(opened ? contentStart : () => recoveryControl(opener), sequence, intent);
+        setLoadingFile(false); if (upload.current) upload.current.value = '';
+      }
+    }
   };
 
   return <div className="app-shell">
@@ -231,17 +280,17 @@ function Workspace() {
       <nav className="scenario-pills" aria-label="Choose a sample scenario">{scenarios.map(item => <button key={item.id} data-testid={'scenario-' + item.id} aria-pressed={view === 'workspace' && scenario === item.id} className={view === 'workspace' && scenario === item.id ? 'selected' : ''} onClick={() => { if (scenario !== item.id || view !== 'workspace') reset(item.id); }}>{item.number}. {item.label}</button>)}</nav>
       <div className="header-actions"><button className="secondary-button header-get-extension" aria-current={view === 'install' ? 'page' : undefined} onClick={() => navigate('install')}><PanelRight size={18} aria-hidden="true" />Get extension</button><button data-testid="reset-portal" className="secondary-button reset-demo" onClick={() => reset()}><RotateCcw size={18} />Reset Demo</button></div>
     </header>
-    <main id="live-audit" tabIndex={-1}>
+    <main ref={main} id="live-audit" tabIndex={-1}>
       <input ref={upload} className="visually-hidden" type="file" accept=".json,application/json" aria-label="Open ClearView report file" onChange={event => { void importFile(event.target.files?.[0]); }} />
-      {error && <div className="global-message error-message" role="alert"><span>{error}</span><button className="icon-button" aria-label="Dismiss error" onClick={() => setError('')}><X size={17} /></button></div>}
+      {error && <div className="global-message error-message" role="alert"><span>{error}</span><button className="icon-button" aria-label="Dismiss error" onClick={dismissError}><X size={17} /></button></div>}
       {view === 'install' ? <InstallExtension /> : view === 'report' && !imported ? <section className="report-empty">
-        <div className="report-empty-icon"><FileJson size={32} /></div><span className="eyebrow">Your saved reports</span><h1>Keep the evidence in view.</h1><p>Export a JSON report from the ClearView extension, then open it here to review its findings and charges in a full workspace.</p>
-        <button className="primary-button" disabled={loadingFile} onClick={() => upload.current?.click()}><FolderOpen size={18} />{loadingFile ? 'Reading report…' : 'Open a ClearView report'}</button><span className="local-file-note"><LockKeyhole size={14} />The file is read on this device. Nothing is uploaded.</span>
+        <div className="report-empty-icon"><FileJson size={32} /></div><span className="eyebrow">Your saved reports</span><h1 tabIndex={-1}>Keep the evidence in view.</h1><p>Export a JSON report from the ClearView extension, then open it here to review its findings and charges in a full workspace.</p>
+        <button className="primary-button" disabled={loadingFile} onClick={event => openReport(event.currentTarget)}><FolderOpen size={18} />{loadingFile ? 'Reading report…' : 'Open a ClearView report'}</button><span className="local-file-note"><LockKeyhole size={14} />The file is read on this device. Nothing is uploaded.</span>
         <button className="text-link" onClick={() => navigate('install')}>Need the extension? <ArrowRight size={15} /></button>
       </section> : <>
-        <div className="workspace-toolbar"><div><h1>{view === 'report' ? imported?.source.label : selected.label}</h1><p>{view === 'report' ? 'Saved report · ' + new Date(imported!.createdAt).toLocaleString() : 'Sample page · ' + selected.detail}</p></div>
-          <div className="toolbar-actions">{view === 'workspace' ? <><button className="secondary-button" onClick={rescan} aria-label="Rescan portal"><RefreshCw size={16} /><span>Rescan</span></button></> : <button className="secondary-button" onClick={() => upload.current?.click()} disabled={loadingFile}><FolderOpen size={16} />Open another</button>}
-            <details className="export-menu"><summary className="secondary-button" aria-label="Export report"><ArrowDownToLine size={16} /><span>Export report</span><ChevronDown size={13} /></summary><div><button disabled={!displayedReport} onClick={event => { exportReport('json'); event.currentTarget.closest('details')?.removeAttribute('open'); }}><FileJson size={16} />JSON · Reopen in ClearView</button><button disabled={!displayedReport} onClick={event => { exportReport('markdown'); event.currentTarget.closest('details')?.removeAttribute('open'); }}><FileText size={16} />Markdown · Read and share</button></div></details>
+        <div className="workspace-toolbar"><div><h1 tabIndex={-1}>{view === 'report' ? imported?.source.label : selected.label}</h1><p>{view === 'report' ? 'Saved report · ' + new Date(imported!.createdAt).toLocaleString() : 'Sample page · ' + selected.detail}</p></div>
+          <div className="toolbar-actions">{view === 'workspace' ? <><button className="secondary-button" onClick={rescan} aria-label="Rescan portal"><RefreshCw size={16} /><span>Rescan</span></button></> : <button className="secondary-button" onClick={event => openReport(event.currentTarget)} disabled={loadingFile}><FolderOpen size={16} />Open another</button>}
+            <details className="export-menu"><summary className="secondary-button" aria-label="Export report"><ArrowDownToLine size={16} /><span>Export report</span><ChevronDown size={13} /></summary><div><button disabled={!displayedReport} onClick={event => { exportReport('json'); const menu = event.currentTarget.closest('details'); menu?.removeAttribute('open'); menu?.querySelector('summary')?.focus(); }}><FileJson size={16} />JSON · Reopen in ClearView</button><button disabled={!displayedReport} onClick={event => { exportReport('markdown'); const menu = event.currentTarget.closest('details'); menu?.removeAttribute('open'); menu?.querySelector('summary')?.focus(); }}><FileText size={16} />Markdown · Read and share</button></div></details>
           </div>
         </div>
         <div className="session-notice" role="status" aria-live="polite">{notice || (view === 'report' ? 'Read-only report. Open the original page with the extension to run a fresh scan.' : '')}</div>
