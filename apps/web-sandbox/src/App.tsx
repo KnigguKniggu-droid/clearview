@@ -297,7 +297,17 @@ function Workspace() {
         <button className="primary-button" disabled={loadingFile} onClick={event => openReport(event.currentTarget)}><FolderOpen size={18} />{loadingFile ? 'Reading report…' : 'Open a ClearView report'}</button><span className="local-file-note"><LockKeyhole size={14} />The file is read on this device. Nothing is uploaded.</span>
         <button className="text-link" onClick={() => navigate('install')}>Need the extension? <ArrowRight size={15} /></button>
       </section> : <>
-        <div className="workspace-toolbar"><div><h1 tabIndex={-1}>{view === 'report' ? imported?.source.label : selected.label}</h1><p>{view === 'report' ? 'Saved report · ' + new Date(imported!.createdAt).toLocaleString() : 'Sample page · ' + selected.detail}</p></div>
+        <div className="workspace-toolbar"><div className={view === 'report' ? 'saved-report-heading' : undefined}>
+          <h1 tabIndex={-1}>{view === 'report' ? imported?.source.label : selected.label}</h1>
+          {view === 'report' ? <>
+            <p className="saved-report-label">Saved report</p>
+            <dl className="saved-report-metadata" aria-label="Saved report context">
+              <div><dt>Scanned</dt><dd><time dateTime={imported!.report.timestamp}>{new Date(imported!.report.timestamp).toLocaleString()}</time></dd></div>
+              <div><dt>Exported</dt><dd><time dateTime={imported!.createdAt}>{new Date(imported!.createdAt).toLocaleString()}</time></dd></div>
+              <div className="saved-report-origin"><dt>Recorded source</dt><dd>{imported!.source.origin || 'Website address not recorded'}</dd></div>
+            </dl>
+          </> : <p>{'Sample page · ' + selected.detail}</p>}
+        </div>
           <div className="toolbar-actions">{view === 'workspace' ? <><button className="secondary-button" onClick={rescan} aria-label="Rescan portal"><RefreshCw size={16} /><span>Rescan</span></button></> : <button className="secondary-button" onClick={event => openReport(event.currentTarget)} disabled={loadingFile}><FolderOpen size={16} />Open another</button>}
             <details className="export-menu"><summary className="secondary-button" aria-label="Export report"><ArrowDownToLine size={16} /><span>Export report</span><ChevronDown size={13} /></summary><div><button disabled={!displayedReport} onClick={event => { exportReport('json'); const menu = event.currentTarget.closest('details'); menu?.removeAttribute('open'); menu?.querySelector('summary')?.focus(); }}><FileJson size={16} />JSON · Reopen in ClearView</button><button disabled={!displayedReport} onClick={event => { exportReport('markdown'); const menu = event.currentTarget.closest('details'); menu?.removeAttribute('open'); menu?.querySelector('summary')?.focus(); }}><FileText size={16} />Markdown · Read and share</button></div></details>
           </div>
@@ -306,7 +316,7 @@ function Workspace() {
         <div className={'split-view ' + (view === 'report' ? 'snapshot-view' : '')}>
           <GuardPanel key={view + scenario + generation} report={displayedReport} baseline={view === 'workspace' ? baseline : null} verifiedRemovals={removedOptions} selectedOptions={selectedOptions} onReview={() => { const current = scan(); if (current) setReview(current); }} onRevert={revert} onLocate={view === 'workspace' ? locate : undefined} readOnly={view === 'report'} error={error} />
           {view === 'workspace' ? <PortalFrame key={scenario + generation} portalRef={root} domain={selected.domain} scenario={scenario} report={report} selectedSource={selectedSource} onReturn={returnToFinding}><Portal scenario={scenario} /></PortalFrame> :
-            <section className="snapshot-context"><span className="eyebrow">Saved evidence</span><h2>{imported!.source.label}</h2><dl><div><dt>Source</dt><dd>{imported!.source.kind === 'extension' ? 'Chrome extension' : 'Simulated sample'}</dd></div><div><dt>Origin</dt><dd>{imported!.source.origin || 'Not included'}</dd></div><div><dt>Captured</dt><dd>{new Date(imported!.report.timestamp).toLocaleString()}</dd></div></dl><h3>What this report can tell you</h3><p>These findings describe the page when it was scanned. Prices, selections, and page content may have changed since then.</p><h3>Analysis limits</h3><ul>{imported!.report.limitations.map(item => <li key={item}>{item}</li>)}</ul><button className="secondary-button" onClick={() => navigate('install')}><PanelRight size={16} />Inspect a live page</button></section>}
+            <section className="snapshot-context"><span className="eyebrow">Saved evidence</span><h2>{imported!.source.label}</h2><dl><div><dt>Source</dt><dd>{imported!.source.kind === 'extension' ? 'Chrome extension' : 'Simulated sample'}</dd></div><div><dt>Origin</dt><dd>{imported!.source.origin || 'Not included'}</dd></div><div><dt>Scanned</dt><dd>{new Date(imported!.report.timestamp).toLocaleString()}</dd></div></dl><h3>What this report can tell you</h3><p>These findings describe the page when it was scanned. Prices, selections, and page content may have changed since then.</p><h3>Analysis limits</h3><ul>{imported!.report.limitations.map(item => <li key={item}>{item}</li>)}</ul><button className="secondary-button" onClick={() => navigate('install')}><PanelRight size={16} />Inspect a live page</button></section>}
         </div>
       </>}
     </main>

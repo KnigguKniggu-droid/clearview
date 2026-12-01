@@ -81,6 +81,13 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .workspace-toolbar>div:first-child { min-width: 0; }
 .workspace-toolbar h1 { font-size: 26px; font-weight: 700; line-height: 1.25; letter-spacing: -.6px; overflow-wrap: anywhere; }
 .workspace-toolbar p { color: var(--cv-muted); font-size: 14px; margin-top: 5px; }
+.saved-report-heading { flex: 1; }
+.workspace-toolbar .saved-report-label { font-size: 16px; }
+.saved-report-metadata { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 12px; color: var(--cv-muted); font-size: 16px; line-height: 1.5; }
+.saved-report-metadata>div { display: flex; flex-wrap: wrap; gap: 2px 8px; min-width: 0; max-width: 100%; }
+.saved-report-metadata dt { color: var(--cv-ink); font-weight: 600; }
+.saved-report-metadata dd { min-width: 0; max-width: 100%; margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.saved-report-metadata .saved-report-origin { flex-basis: 100%; }
 .toolbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .export-menu { position: relative; }
 .export-menu summary { list-style: none; cursor: pointer; }

@@ -134,6 +134,50 @@ for (const width of [320, 1440]) {
     await expect(page.getByTestId('portal-root')).toBeVisible();
     await expect(page.locator('.workspace-toolbar h1')).toBeFocused();
   });
+
+  test(`saved report context labels capture and export without changing the snapshot at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 }); await page.goto('/');
+    const fixture = JSON.parse(await exportJson(page));
+    fixture.report.timestamp = '2026-11-30T18:10:00.000Z';
+    fixture.createdAt = '2026-12-01T06:48:49.203Z';
+    fixture.source.label = 'Recorded billing report';
+    fixture.source.kind = 'extension';
+    const longOrigin = `https://${'a'.repeat(63)}.${'b'.repeat(63)}.example`;
+    await footer(page, 'Open report');
+
+    for (const [index, origin] of [longOrigin, undefined].entries()) {
+      if (origin) fixture.source.origin = origin;
+      else delete fixture.source.origin;
+      await chooseFile(page, index === 0 ? 'Open a ClearView report' : 'Open another', JSON.stringify(fixture));
+      await expect(page.locator('.workspace-toolbar h1')).toBeFocused();
+      const context = page.locator('.saved-report-metadata');
+      await expect(context).toBeVisible();
+      await expect(context.locator('dt')).toHaveText(['Scanned', 'Exported', 'Recorded source']);
+      await expect(context.locator('time').nth(0)).toHaveAttribute('datetime', fixture.report.timestamp);
+      await expect(context.locator('time').nth(1)).toHaveAttribute('datetime', fixture.createdAt);
+      const dates = await page.evaluate(({ scanned, exported }) => [new Date(scanned).toLocaleString(), new Date(exported).toLocaleString()], { scanned: fixture.report.timestamp, exported: fixture.createdAt });
+      await expect(context.locator('time')).toHaveText(dates);
+      await expect(context.locator('.saved-report-origin dd')).toHaveText(origin ?? 'Website address not recorded');
+      await expect(context.locator('a,button,input')).toHaveCount(0);
+      await expect(context).toHaveCSS('font-size', '16px');
+      await expect(page.locator('.saved-report-label')).toHaveCSS('font-size', '16px');
+      const layout = await context.evaluate(element => ({
+        bottom: element.getBoundingClientRect().bottom,
+        assistantTop: document.querySelector('#clearview-review')!.getBoundingClientRect().top,
+        overflow: element.scrollWidth > element.clientWidth,
+        pageOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+        cellOverflow: [...element.querySelectorAll('dd')].some(cell => cell.scrollWidth > cell.clientWidth)
+      }));
+      expect(layout.bottom).toBeLessThanOrEqual(layout.assistantTop);
+      expect(layout.overflow || layout.pageOverflow || layout.cellOverflow).toBe(false);
+      await expect(page.locator('.snapshot-context')).toContainText('Prices, selections, and page content may have changed since then.');
+      await expect(page.getByTestId('safe-toggle')).toHaveCount(0);
+      await expect(page.getByRole('button', { name: /^(Apply Selected Changes|Find on Page)/ })).toHaveCount(0);
+      await page.keyboard.press('Tab');
+      await expect(page.getByRole('button', { name: 'Open another', exact: true })).toBeFocused();
+      expect(JSON.parse(await exportJson(page))).toEqual(fixture);
+    }
+  });
 }
 
 test('a delayed import does not steal deliberate focus or override later navigation', async ({ page }) => {
