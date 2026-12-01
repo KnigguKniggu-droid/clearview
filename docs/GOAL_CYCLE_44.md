@@ -14,6 +14,6 @@ The final actual-extension fixture on `cv-b7ccd4161985d657` passed **25/25 check
 
 The screenshot shows the displayed synthetic receipt. It does not itself prove private-text exclusion; the response assertions provide that evidence. [Capture identity and caption](evidence/cycle44/capture-manifest.json)
 
-Combined local verification passed 745 unit/deployment tests, lint, type checks, builds, and a separate 102-test web E2E run. Historical CI failures, the listener-readiness test setup correction, and its limits remain explicit in the [verification summary](evidence/cycle43/verification.json). Publication and successful new CI are **pending**.
+Combined local verification passed 745 unit/deployment tests, lint, type checks, builds, and a separate 102-test web E2E run. Historical CI failures, the listener-readiness test setup correction, and its limits remain explicit in the [verification summary](evidence/cycle43/verification.json). Publication and the exact runtime CI now pass; see the [current release](CURRENT_RELEASE.md).
 
 Raw logs and complete synthetic reports remain private. This work does not certify all privacy/export paths or editable mechanisms, whole-WCAG AAA compliance, owner-installed behavior, assistive-technology speech, human comprehension, or audio listening quality. No real user secrets were used in these fixtures.

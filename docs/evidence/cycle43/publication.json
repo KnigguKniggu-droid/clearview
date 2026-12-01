@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "runtimeSource": "3077852ec9ef206d8c872a834adb31e360f62488",
+  "deployment": {
+    "id": "dpl_HmBgiVvPR51DjGwXfUd4PzNWdqqr",
+    "readyState": "READY",
+    "url": "https://clearview-g6ytd996f-kartikeya-lathi.vercel.app"
+  },
+  "alias": "https://clearview-brown.vercel.app/",
+  "extensionRelease": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-b7ccd4161985d657",
+    "payloadSha256": "b7ccd4161985d657c7166db8278c00410b6de2cf7017fe2baff1f791f380a305",
+    "sha256": "afdea5c223ca0206d425704aaa0d6fc1ff3344d1c6354b69c541af4c05d2fee3",
+    "bytes": 460360,
+    "file": "clearview-extension-b7ccd4161985d657c7166db8278c00410b6de2cf7017fe2baff1f791f380a305.zip"
+  },
+  "unitAndDeploymentTests": 745,
+  "localWebTests": 102,
+  "publicWebTests": 102,
+  "nativeChecks": {
+    "integrated": 25,
+    "stale": 35,
+    "reference": 37,
+    "association": 30,
+    "fragmented": 70,
+    "indirectName": 38
+  },
+  "componentAX": {
+    "names": 26,
+    "formLabels": 6,
+    "scope": "Controlled Chromium cases; unchanged tested dom.js in final runtime"
+  },
+  "releaseChecks": {
+    "local": {
+      "files": 41,
+      "routes": 8,
+      "missing404s": 3,
+      "cases": 2
+    },
+    "public": {
+      "files": 41,
+      "routes": 8,
+      "missing404s": 3,
+      "cases": 2
+    }
+  },
+  "runtimeCI": {
+    "observedAt": "2026-12-01T16:04:39.473361+00:00",
+    "runId": 46685301383,
+    "head": "3077852ec9ef206d8c872a834adb31e360f62488",
+    "status": "completed",
+    "conclusion": "success",
+    "htmlUrl": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46685301383",
+    "workflow": ".github/workflows/verify.yml",
+    "jobs": [
+      {
+        "id": 142777508689,
+        "name": "verify",
+        "status": "completed",
+        "conclusion": "success",
+        "activeSteps": [],
+        "failedSteps": []
+      }
+    ]
+  },
+  "historicalFailedCI": [
+    46678255838,
+    46680600730
+  ],
+  "sameGoogleConversation": "etcMa4HAC72mmtkPnLLmiAQ",
+  "publicSiteAudit": {
+    "cycle": 45,
+    "status": "INCOMPLETE",
+    "applicablePass": 5,
+    "notScanned": 1,
+    "remaining": "Best Buy rendered but timed out waiting for DOMContentLoaded; no extension scan attempted"
+  },
+  "media": "Accepted Liam 1080p60 movie unchanged; no new listening claim",
+  "limits": [
+    "Bounded naming and editable-text handling, not complete AccName or privacy certification.",
+    "Owner-installed operation, human AT speech, comprehension and listening quality are not established.",
+    "Shadow roots and frames remain unscanned; earlier public-site matrix remains incomplete."
+  ]
+}

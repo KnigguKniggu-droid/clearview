@@ -1,3 +1,7 @@
+## Cycles43–44 published verification — December 1, 2026 UTC
+
+Runtime 3077852ec9ef206d8c872a834adb31e360f62488, build cv-b7ccd4161985d657, deployment dpl_HmBgiVvPR51DjGwXfUd4PzNWdqqr READY. RuntimeCI46685301383 completedSUCCESS. Local/public41file checks and102productionwebtests pass;745units/deployment and235nativechecks pass. See docs/CURRENT_RELEASE.md and cycle43/44 evidence for exact scopes and previous failures. Existing unpacked installs need updatedfiles, Reload and pagerefresh. Next staging predecessor W/work/vercel-goal-cycle-43. Accepted Liam1080p60 unchanged. Same Google audit retained. Public video hosting/finalsubmission/eligibility remain pending; goalACTIVE. Source documentation/archive closure follows; previous entries below are historical.
+
 ## Cycles43–44 local candidate — December 1, 2026 UTC
 
 The local candidate is cv-b7ccd4161985d657. It corrects bounded image/associated-label naming, excludes plaintext-only editable text (including case variants) from findings and prices, and rejects finding Locate when the accepted source element/name has changed. Full verify passed745 unit/deployment tests, lint, types and builds. Actual browser AX matched26 naming and6 form-label cases; helper bytes remain identical in the final build. Local web E2E passed102. Actual extension candidate passed25 integrated checks; the indirect referenced-label probe passed38 after Google proposed that edge. Additional native stale35, association30, reference37 and fragmented70 checks passed. No deployment or new CI success is claimed by this entry.

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "kind": "curated bounded public-site extension observations",
+  "startedAt": "2026-12-01T16:00:05.065Z",
+  "finishedAt": "2026-12-01T16:00:42.199Z",
+  "expectedBuild": "cv-b7ccd4161985d657",
+  "observedBuild": "1.0.0 (cv-b7ccd4161985d657)",
+  "method": "One run of the existing public-site harness in an owned isolated Chromium profile with the actual unpacked extension, installed worker, toolbar action, and docked panel. No retries.",
+  "status": "INCOMPLETE",
+  "exitCode": 1,
+  "applicableChecks": {
+    "passed": 5,
+    "unavailable": 1,
+    "notVerified": 0,
+    "failed": 0,
+    "notAttempted": 0
+  },
+  "sites": [
+    {
+      "url": "https://www.nhs.uk/",
+      "status": "PASS",
+      "navigationAttempts": 1,
+      "httpStatus": 200,
+      "scanAttempted": true,
+      "findingCount": 0,
+      "extractedAmountEntries": 0,
+      "identifiedImmediateTotal": 0,
+      "identifiedMonthlyTotal": 0,
+      "locate": "N/A"
+    },
+    {
+      "url": "https://www.gov.uk/",
+      "status": "PASS",
+      "navigationAttempts": 1,
+      "httpStatus": 200,
+      "scanAttempted": true,
+      "findingCount": 1,
+      "extractedAmountEntries": 0,
+      "identifiedImmediateTotal": 0,
+      "identifiedMonthlyTotal": 0,
+      "locate": "PASS"
+    },
+    {
+      "url": "https://www.bestbuy.com/",
+      "status": "UNAVAILABLE",
+      "navigationAttempts": 1,
+      "httpStatus": null,
+      "scanAttempted": false,
+      "findingCount": null,
+      "extractedAmountEntries": null,
+      "identifiedImmediateTotal": null,
+      "identifiedMonthlyTotal": null,
+      "locate": "NOT_ATTEMPTED",
+      "reason": "DOMContentLoaded navigation readiness timed out after 30000ms. A saved screenshot showed a rendered storefront. No extension Scan was attempted; the underlying cause is unknown."
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Web_accessibility",
+      "status": "PASS",
+      "navigationAttempts": 1,
+      "httpStatus": 200,
+      "scanAttempted": true,
+      "findingCount": 17,
+      "extractedAmountEntries": 2,
+      "identifiedImmediateTotal": 0,
+      "identifiedMonthlyTotal": 0,
+      "locate": "PASS",
+      "unnamedControlFindings": 6,
+      "unnamedControlClassification": "UNCLASSIFIED",
+      "amountEntryTreatment": "Two amounts listed separately; neither included in current totals."
+    },
+    {
+      "url": "https://www.w3.org/WAI/demos/bad/after/home.html",
+      "status": "PASS",
+      "navigationAttempts": 1,
+      "httpStatus": 200,
+      "scanAttempted": true,
+      "findingCount": 0,
+      "extractedAmountEntries": 0,
+      "identifiedImmediateTotal": 0,
+      "identifiedMonthlyTotal": 0,
+      "locate": "N/A"
+    },
+    {
+      "url": "https://www.w3.org/WAI/demos/bad/before/home.html",
+      "status": "PASS",
+      "navigationAttempts": 1,
+      "httpStatus": 200,
+      "scanAttempted": true,
+      "findingCount": 43,
+      "extractedAmountEntries": 0,
+      "identifiedImmediateTotal": 0,
+      "identifiedMonthlyTotal": 0,
+      "locate": "PASS"
+    }
+  ],
+  "actions": {
+    "scan": 5,
+    "locate": 3,
+    "apply": 0,
+    "restore": 0,
+    "transactions": 0
+  },
+  "distribution": {
+    "filesCompared": 25,
+    "unchanged": true
+  },
+  "cleanup": {
+    "ownedContextClosed": true,
+    "closeErrorRecorded": false
+  },
+  "comparison": {
+    "cycle41WikipediaFindings": 103,
+    "cycle45WikipediaFindings": 17,
+    "cycle41WikipediaUnnamedControlFindings": 92,
+    "cycle45WikipediaUnnamedControlFindings": 6,
+    "cycle41WikipediaLocate": "NOT_VERIFIED: stale response; source delta not isolated",
+    "cycle45WikipediaLocate": "PASS",
+    "limit": "Public DOM content was not frozen identically. This does not establish 86 individually confirmed fixes or classify the earlier stale response as wrong."
+  },
+  "limits": [
+    "PASS describes only applicable harness checks, not certified violations or page safety.",
+    "Overall result remains INCOMPLETE because Best Buy was not scanned.",
+    "A rendered storefront does not establish completed navigation or extension operation.",
+    "The six remaining Wikipedia unnamed-control findings are unclassified.",
+    "Not full AccName or WCAG AAA conformance, privacy certification, owner-installed verification, or assistive-technology speech testing."
+  ],
+  "controlledFixEvidence": [
+    "../../GOAL_CYCLE_43.md",
+    "../../GOAL_CYCLE_44.md"
+  ]
+}
