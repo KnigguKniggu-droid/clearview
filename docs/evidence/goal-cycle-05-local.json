@@ -1,0 +1,85 @@
+{
+  "checkedAt": "2026-12-01T00:42:44.398997+00:00",
+  "status": "LOCAL_PASS",
+  "unitIntegrationDeployment": {
+    "passed": 293,
+    "analyzer": 128,
+    "reporting": 52,
+    "extension": 104,
+    "deployment": 9,
+    "lintTypesBuild": "PASS"
+  },
+  "webBrowser": {
+    "passed": 46,
+    "seconds": 41.9
+  },
+  "sidepanel": {
+    "passed": 39,
+    "failed": 0,
+    "receipt": "extension-browser-receipt.json"
+  },
+  "fallback": {
+    "passed": 39,
+    "failed": 0,
+    "receipt": "goal-cycle-05-fallback.json"
+  },
+  "extensionZip": {
+    "bytes": 450764,
+    "sha256": "dd93e13ee35ea62da01244be1c02819818000c3686ee1a7f838a7db53ef61154",
+    "entriesMatchBuiltFiles": 25
+  },
+  "extensionBuiltFiles": {
+    "background.js": "5642c75277c1dc31a210517fcf27e0b637fec2ec2afe04af69e82c4a776ac43f",
+    "contentScript.js": "6a3a4b94f14ce5e3bc61b9d2bc2406ac0faad579a68d1f99ef5bbf70de9f1eb5",
+    "index.html": "44918ae85bab174a789783b0309c8cd543e8283f5db147f74c9fe7de0347262d",
+    "manifest.json": "28975e44d1d56b2fc6d4229d22e8a361680efe4555543a6e67fe48ec2043d64c",
+    "THIRD_PARTY_NOTICES.txt": "719a0aab18279bc9e42090fa84fb7aae9f72c58fb501d6fb77a2f61fe26e91ff",
+    "assets/index-6kCL05Z5.css": "5189ffa3fe2699aa2311a3e9583dc73326bc6694ed15a5709ddce3b50ea98f83",
+    "assets/index-BWsOXyHz.js": "113f1e70bb1f652925daf3caf4daca6b0ca69a0fb23abf0fae279b02ca0b02c3",
+    "fonts/IBM-Plex-NOTICE.txt": "74f306d171ab67491ac007c09779ca6b19059368b1fab1a71ce2b01d15b80787",
+    "fonts/IBM-Plex-OFL.txt": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+    "fonts/ibm-plex.css": "ee78818f962ac88f7d4dd59ad4f72e874ba97c90f1c26602015229b4a2ff12d8",
+    "fonts/IBMPlexMono-400.woff2": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f",
+    "fonts/IBMPlexMono-500.woff2": "6e618344335cc436ffd25deba4f4cb5a60ca6c3a4832e67f236ca43922f74eea",
+    "fonts/IBMPlexMono-600.woff2": "cecb8f0bc58b996a828bc0a23e2814e4acec33f0f531adf565c0248e242061e1",
+    "fonts/IBMPlexSans-400.woff2": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470",
+    "fonts/IBMPlexSans-500.woff2": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470",
+    "fonts/IBMPlexSans-600.woff2": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470",
+    "fonts/IBMPlexSans-700.woff2": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470",
+    "fonts/Inter-latin.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+    "fonts/Inter-OFL.txt": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+    "fonts/Manrope-OFL.txt": "d6a309fcfb963d329a93baf9df66fa5f3c23a4be2b5f67edf24d6cafecde12ac",
+    "fonts/Manrope-Variable.woff2": "af9e02c20829b5559efe9ffe337ec3711e3034bab476759e2fa85528bdf21147",
+    "icons/icon-128.png": "1b822b3ea5446c494dbf1efbcd5a132265dacd65c280aa769abb985c0e31ce0f",
+    "icons/icon-16.png": "9f5f0df6730f85f8a6abe07e5fe5405bd6e4e1332bef9e72c947dd03f77ca12e",
+    "icons/icon-32.png": "a2a0907b78a6bbaa76cd0f91280333d6432dba604e908c60964a89dd412667db",
+    "icons/icon-48.png": "fa84b12d9b21e67c575737cbb4d88947fc7d8e02c4d9eac73529d9fd22716d42"
+  },
+  "logs": {
+    "verify.log": {
+      "bytes": 69676,
+      "sha256": "ee4626dc48e6b5da8d42ad03eb006ecf0940c54c92f250ee65043d56d1c86982"
+    },
+    "browser.log": {
+      "bytes": 7044,
+      "sha256": "1ba38ba2b57f19575cba30d020dd029c6e6cf38866e77bb939defdeb2422ccfd"
+    },
+    "extension-runtime.log": {
+      "bytes": 12423,
+      "sha256": "292fe4c29dd837feb2d1b604f3ccfc03e86104cca92ceabcd8b9e4cb520e10da"
+    },
+    "extension-fallback.log": {
+      "bytes": 3379,
+      "sha256": "40c55bf209abbfea320d288d16dc2c6ffd465b37a472487cb8b149e7c4a7c19c"
+    },
+    "web-with-zip.log": {
+      "bytes": 414,
+      "sha256": "faf18ed4334443b8fe2265f282c7ea3a2edabe0b25e9c826a45ce03735b60dc2"
+    }
+  },
+  "limits": [
+    "Isolated Chromium checks do not prove owner-installed Chrome or Codex shell compatibility.",
+    "Human screen-reader, actual browser zoom, comprehension and whole-product WCAG conformance remain UNKNOWN.",
+    "Google critique is untrusted review input; current product and historical video builds are distinct."
+  ]
+}

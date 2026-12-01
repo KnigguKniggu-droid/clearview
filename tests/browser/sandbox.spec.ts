@@ -262,11 +262,13 @@ test('explicit add-on consent updates medical host and receipt totals, then rest
   await expect(portal.getByTestId('portal-monthly')).toHaveText('$0.00/mo');
   await expect(page.getByTestId('receipt-due')).toHaveText('$334.00');
   await expect(page.locator('.removed-charges')).toContainText('$29.99/mo');
+  await expect(page.locator('.protection-card>p').first()).toContainText('$29.99/month in selected extras unchecked on this page.');
   await page.getByTestId('safe-toggle').click();
   await expect(portal.locator('input[type=checkbox]')).toBeChecked();
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
   await expect(portal.getByTestId('portal-monthly')).toHaveText('$29.99/mo');
   await expect(page.locator('.session-notice')).toContainText('Original page state restored.');
+  await expect(page.locator('.protection-card>p').first()).not.toContainText('unchecked on this page');
 });
 
 test('repair review can be cancelled and cannot apply an empty selection', async ({ page }) => {

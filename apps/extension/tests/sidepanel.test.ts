@@ -599,7 +599,9 @@ it('shows selected and removed extra amounts only when the content response veri
   await click('.scan-button');
   expect(document.querySelector('#summary-title')?.textContent).toBe('Your selected changes are applied');
   expect(document.querySelector('.safe-button')?.textContent).toBe('Restore Original Page');
-  expect(document.querySelector('.extra-summary')?.textContent).toContain('selected monthly extras removed from this page');
+  expect.soft(document.querySelector('.extra-summary')?.textContent).toContain('$29.00/month in selected extras unchecked on this page');
+  expect.soft(document.querySelector('.removed-extras .receipt-status')?.textContent).toBe('Selected extra unchecked on this page');
+  expect(document.querySelector('.extra-summary')?.textContent).toContain('Check the site’s final checkout summary for the amount due now and recurring charges. This does not cancel a subscription.');
   expect(document.querySelector('.removed-extras s')?.textContent).toBe(extra.amountText);
   expect(document.querySelector('.removed-extras')?.closest('details')).toBeNull();
 });
