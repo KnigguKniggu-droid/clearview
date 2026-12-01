@@ -1,5 +1,15 @@
 # Current state
 
+## Active continuous-improvement goal — cycle 04, November 30
+
+This section supersedes older state below. Cycle04 local gates pass:293 tests/lint/types/builds and46 built-page browser tests. Static recovery HTML survives blocked scripts/CSS, has keyboard reload preserving query strings, and explains JavaScript. A new staging script validates the complete predecessor inventory, physical output containment, and hashes; retains one explicit predecessor's own assets; and sends missing resources404 before SPA fallback. Independent review reproduced and verified fixes for junction and omitted-chunk gaps. See docs/GOAL_CYCLE_04.md and docs/DEPLOYMENT.md. Public release verification is pending at this source checkpoint.
+
+Final staging must select cycle03 runtime9fb261 and work/vercel-goal-cycle-03 as predecessor. Its34 files match the published receipt. Current web assets are index-DLAo-L-3.js/index-BADCmkJl.css. All25 extension build entries still match the published ZIP. The inline recovery CSS remains in built HTML; Tailwind added border/outline utilities, changing asset hashes. Keep cycle02→03 local reproduction evidence separate from final cycle03→04 deployment evidence.
+
+V11 medical proof at workspace work/video-v11 is complete as a bounded reading-target proof:864 native1080p60 frames,3211 checks,198 manifest files independently verified, exact Liam PCM slice and unchanged H.264 stream. Root reviewed29 encoded samples and four native frames. ManifestSHA fba1191ed8b46c3410c76b9e0b0d45fa977bb0d989efa9b8d2f3326ad8df89d8. Runtime9fb261 remains pinned in media evidence. Fee, unchecked membership and later totals/full caveat are visible during the matching phrases. Peripheral clipping, full-film composition, historical spoken-six/current-three extension count, continuous playback and listening remain open. R14 and approved Liam source are unchanged. The same Google AI audit received actual encoded fee/result frames; its final framing response is pending.
+
+The goal remains active. Preserve explicit financial opt-in, source binding and conflict-aware Restore. Native final Apply/Restore, human AT/zoom/comprehension remain UNKNOWN. Public video hosting and final Devpost require separate authorization and eligibility confirmation. Do not mark this goal complete while meaningful authorized work remains.
+
 ## Active continuous-improvement goal — cycle 03, November 30
 
 This section supersedes historical state below. The goal remains active. Runtime `9fb26142ea68f849014cb21f56caa894f6c84de0` is pushed to GitHub and published at https://clearview-brown.vercel.app/. Vercel `dpl_8k9AzyBSjiUTYDukDD8rwXo6dpLR` is Ready. All 34 static files and five route/header checks pass. All 43 settled-production browser tests pass in 56.2 seconds. Runtime CI46541496535 completed successfully. Final documentation packaging is the only remaining release step at this checkpoint.

@@ -89,7 +89,7 @@ The release ZIP is a distribution of the same built directory. Extract it before
 
 ## Deploy the sandbox to Vercel
 
-The owner's GitHub and signed-in Vercel publication authorization persists for this rebuild. Complete the current release checks before publishing. The existing `clearview-brown.vercel.app` project uses prebuilt static output: copy the verified web `dist` into `.vercel/output/static` in a fresh staging directory, retain the linked project's Build Output v3 routes and headers, and deploy with `vercel deploy --prebuilt --prod`. Refresh the extension download before the final web build. Record the exact source commit and verify deployed bytes afterward.
+The owner's GitHub and signed-in Vercel publication authorization persists for this rebuild. Complete the current release checks before publishing. Use the [verified staging workflow](docs/DEPLOYMENT.md) for the existing `clearview-brown.vercel.app` project. It keeps the selected predecessor's assets available during an alias switch, verifies hashes, and returns404 for missing assets. Refresh the extension download before the final web build. Record the exact source commit and verify both old and current asset URLs afterward.
 
 For a separate new Vercel project that builds directly from Git, import the full repository with these settings:
 

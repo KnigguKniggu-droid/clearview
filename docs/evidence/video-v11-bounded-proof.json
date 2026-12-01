@@ -1,0 +1,40 @@
+{
+  "status": "BOUNDED_READING_TARGETS_PASS",
+  "runtime": "9fb26142ea68f849014cb21f56caa894f6c84de0",
+  "manifestSha256": "fba1191ed8b46c3410c76b9e0b0d45fa977bb0d989efa9b8d2f3326ad8df89d8",
+  "independentlyVerifiedManifestFiles": 198,
+  "frozenArtifactsVerified": 4,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 60,
+  "frames": 864,
+  "duration": 14.4,
+  "globalRange": [
+    32.8,
+    47.2
+  ],
+  "captureChecks": 3211,
+  "rootInspectedEncodedSamples": 29,
+  "rootInspectedNativeFrames": [
+    11,
+    15,
+    24,
+    27
+  ],
+  "audioSamplesPerChannel": 691200,
+  "sampleRate": 48000,
+  "channels": 2,
+  "pcmIdentity": true,
+  "videoBitstreamIdentity": true,
+  "listening": "UNKNOWN",
+  "continuousPlayback": "UNKNOWN",
+  "fullFilmApproved": false,
+  "limits": [
+    "Peripheral clipping remains",
+    "Intentional reading dwell",
+    "Historical extension narration count remains separate",
+    "No public video upload"
+  ]
+}

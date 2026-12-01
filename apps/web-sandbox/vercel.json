@@ -1,1 +1,14 @@
-{"buildCommand":"cd ../.. && npm run build -w @clearview/web-sandbox","installCommand":"cd ../.. && npm ci","outputDirectory":"dist","framework":"vite","rewrites":[{"source":"/(.*)","destination":"/index.html"}],"headers":[{"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"no-referrer"}]}]}
+{
+  "buildCommand": "cd ../.. && npm run build -w @clearview/web-sandbox",
+  "installCommand": "cd ../.. && npm ci",
+  "outputDirectory": "dist",
+  "framework": "vite",
+  "routes": [
+    { "src": "/(.*)", "headers": { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer" }, "continue": true },
+    { "src": "/(?:index\\.html)?$", "headers": { "Cache-Control": "no-cache" }, "continue": true },
+    { "src": "/review(?:/|/index\\.html)?$", "headers": { "Cache-Control": "no-cache" }, "continue": true },
+    { "handle": "filesystem" },
+    { "src": "/(?:assets|fonts|downloads)/(.*)", "status": 404 },
+    { "src": "/(.*)", "dest": "/index.html", "headers": { "Cache-Control": "no-cache" } }
+  ]
+}

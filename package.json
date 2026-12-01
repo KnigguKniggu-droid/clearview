@@ -12,7 +12,8 @@
   },
   "scripts": {
     "dev": "npm run dev -w @clearview/web-sandbox --",
-    "test": "npm run test --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present && npm run test:deployment",
+    "test:deployment": "node --test tests/deployment/*.test.mjs",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "build": "npm run build --workspaces --if-present",
     "verify": "npm test && npm run lint && npm run typecheck && npm run build",

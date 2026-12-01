@@ -1,0 +1,32 @@
+{
+  "checkedAt": "2026-12-01T00:24:08.143753+00:00",
+  "status": "LOCAL_GATES_PASS_PUBLIC_PENDING",
+  "baseRuntime": "9fb26142ea68f849014cb21f56caa894f6c84de0",
+  "verify": {
+    "exitCode": 0,
+    "analyzer": 128,
+    "reporting": 52,
+    "extension": 104,
+    "deployment": 9,
+    "total": 293,
+    "lint": true,
+    "types": true,
+    "builds": true
+  },
+  "browser": {
+    "passed": 46,
+    "failed": 0,
+    "durationSeconds": 42.0,
+    "recoveryBaselineFailed": 3,
+    "builtRecoveryPassed": 3
+  },
+  "extensionDownloadBuildEntriesMatched": 25,
+  "previousStaticFilesMatchedToPublishedReceipt": 34,
+  "sourceHashes": {
+    "scripts/stage-vercel.mjs": "13c1be3adf35b8286b40238ce531d9d6228d945df14f00a6badce242ece2082f",
+    "tests/deployment/stage-vercel.test.mjs": "95b9e6418ef87c5ff95aae7d7a4a569ed30c88dcc9540f33561cb72bd9eb387d",
+    "tests/browser/startup.spec.ts": "be012f70cd37810be26b1f54b65b6464731c224e34a9b99e0a6ec497750684a8",
+    "apps/web-sandbox/index.html": "38804b29b422aa2877d9b2d11919ee11f533524a893ed0ac428596e03e7e2cae",
+    "apps/web-sandbox/vercel.json": "633cc105728a4d52851575b774eb71082d23d1bb7192ee0ebc79a61768e0058f"
+  }
+}

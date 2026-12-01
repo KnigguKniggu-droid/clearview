@@ -1,0 +1,45 @@
+{
+  "status": "BOUNDED_PASS_PENDING_NEW_HTML",
+  "sourceRevision": "9fb26142ea68f849014cb21f56caa894f6c84de0",
+  "predecessorRevision": "f33caf685aef300d8ddcf7376e6bb6b01a817d36",
+  "scriptSha256": "13c1be3adf35b8286b40238ce531d9d6228d945df14f00a6badce242ece2082f",
+  "currentFiles": 34,
+  "retainedFiles": 2,
+  "currentFilesUnchanged": true,
+  "previousInputsUnchanged": true,
+  "nodeTests": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0
+  },
+  "boundaryProbes": [
+    {
+      "case": "output-through-junction-into-current-input",
+      "rejected": true,
+      "inputWasMutated": false
+    },
+    {
+      "case": "omitted-predecessor-chunk-record",
+      "rejected": true
+    }
+  ],
+  "browser": {
+    "version": "159.0.8154.6",
+    "caseCount": 6,
+    "passed": 6,
+    "interaction": {
+      "financialDefaultSelected": false,
+      "reviewMutatedSource": false,
+      "selectionMutatedSource": false,
+      "monthlyBefore": "$29.99",
+      "monthlyApplied": "$0.00",
+      "monthlyRestored": "$29.99",
+      "sourceRestoredExactly": true,
+      "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts."
+    },
+    "closed": true
+  },
+  "publicVerifier": "prepared; syntax checked; no public requests",
+  "pending": "Parent new static loading/recovery HTML requires refreshed staging and browser check",
+  "limits": "Actual staged bytes and configuration, interpreted by a local ordered-route server. No Vercel CDN execution was tested."
+}

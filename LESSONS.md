@@ -1,5 +1,12 @@
 # Verified lessons
 
+## Deployment and startup — November 30
+
+- A settled production pass does not resolve an alias-switch failure. Preserve the old document and network trace. Test old HTML against new static files. A missing-resource404 prevents HTML masquerading as JavaScript, but only retaining the required old files restores that tested old document.
+- Validate the complete predecessor inventory, including retained records, while copying only its own release files. An omitted chunk otherwise passes superficial checks. Resolve physical output parents on Windows; a junction can bypass lexical path containment.
+- Keep a script-independent recovery shell in new HTML. Test blocked application scripts and styles, keyboard reload, preserved query strings, and disabled JavaScript against the built output. Inspect generated HTML before inferring behavior from changed bundle hashes. This Vite build preserved inline styles; Tailwind added two utilities that changed external asset names.
+- Audio sample identity and phrase-aligned frames are distinct from listening. Preserve exact source narration, inspect the encoded frames at the spoken claims, and retain listening/playback as UNKNOWN until actually reviewed.
+
 ## Responsive state coverage — November 30
 
 - Recheck layout after mutations. Baseline, review, saved-report, and installation checks missed a post-Apply483px document at320/375px. An automatic minimum width on one grid item widened both columns when source text grew. Give the source grid item `min-width:0` and verify both financial-selection paths through Apply and Restore.
