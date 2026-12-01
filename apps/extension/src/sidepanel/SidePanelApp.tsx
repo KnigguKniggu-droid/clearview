@@ -33,6 +33,15 @@ const findingGroups: Record<string, { title: string; order: number }> = {
   'WCAG-4.1.2': { title: 'Control names', order: 9 }
 };
 const money = (value: number) => value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+function AmountGroups({text}: {text:string}) {
+  const groups = text.split(',');
+  return <>{groups.map((group,index) => <span className="amount-group" key={index}>{group}{index < groups.length - 1 ? ',' : ''}</span>)}</>;
+}
+function TotalAmount({value}: {value:number}) {
+  const formatted = money(value);
+  const size = formatted.length > 16 ? ' total-amount-wide' : formatted.length > 11 ? ' total-amount-long' : '';
+  return <span className={'total-amount' + size}><AmountGroups text={formatted} /></span>;
+}
 const defaultSelection = (report: AuditReport) => report.findings.filter(item => item.isAutoRepairable && item.ruleId !== 'DP-001').map(item => item.id);
 const checkoutCheck = 'Before you pay or agree, check the site’s final checkout or payment summary for the amount due now and each recurring charge, including its billing period.';
 const locateExplanation = 'Find on Page locates the source only. It does not remove a fee, dispute a charge, or change a choice.';
@@ -98,7 +107,7 @@ function ReceiptLine({ item, busy, locate, located, sourceHint, removed = false,
     <div className="receipt-status">{removed && !historical ? <Check size={18} aria-hidden="true" /> : item.isHiddenOrLowContrast ? <AlertTriangle size={18} aria-hidden="true" /> : <Info size={18} aria-hidden="true" />}<span>{removed ? historical ? 'Recorded as unchecked at the last scan' : 'Selected extra unchecked on this page' : item.isHiddenOrLowContrast ? 'Hard-to-read amount' : item.includedInTotals ? 'Included in identified charges' : 'Listed separately'}</span></div>
     <button disabled={busy} onClick={event => locate(item.clearviewId, event.currentTarget)} className="source-link" aria-label={`Find on Page: ${item.label}`} title="Find this price on the page. This does not remove or dispute the charge."><span>{item.label}</span><LocateFixed size={18} aria-hidden="true" /></button>
     {located && <SourceConfirmation sourceHint={sourceHint} />}
-    <div className="receipt-meta"><strong>{removed ? <s>{item.amountText}</s> : item.amountText}</strong><span>{item.cadence === 'unknown' ? 'Timing unknown' : item.cadence}</span></div>
+    <div className="receipt-meta"><strong>{removed ? <s><AmountGroups text={item.amountText} /></s> : <AmountGroups text={item.amountText} />}</strong><span>{item.cadence === 'unknown' ? 'Timing unknown' : item.cadence}</span></div>
     {!item.includedInTotals && <p className="exclusion">{historical && 'Last-scan note: '}{item.exclusionReason || 'Not included in the displayed totals.'}</p>}
   </li>;
 }
@@ -530,7 +539,7 @@ export function SidePanelApp() {
           {unlinked > 0 && <p className="receipt-association-note"><strong>{unlinked} {unlinked === 1 ? 'price' : 'prices'} could not be linked to a choice{stale ? ' at the last scan' : ''}.</strong> {unlinked === 1 ? 'It is' : 'They are'} not included in the totals.</p>}
           <p className="receipt-scope">{stale ? 'Amounts and choices from the last scan, not a current or verified bill. Only fixed USD charges identified then are counted. Scan again before relying on these amounts.' : 'Amounts found on this page, not a verified bill. Only current fixed USD charges enter the totals.'}</p>
           <p className="locate-help">{locateExplanation}</p>
-          {included.length > 0 && <dl className="totals"><div><dt>{stale ? 'Due now · last scan' : 'Due now · identified'}</dt><dd><strong>{money(report.summary.totalImmediateDue)}</strong></dd></div><div><dt>{stale ? 'Monthly · last scan' : 'Monthly · identified'}</dt><dd><strong>{money(report.summary.totalRecurringMonthly)}</strong></dd></div></dl>}
+          {included.length > 0 && <dl className="totals"><div><dt>{stale ? 'Due now · last scan' : 'Due now · identified'}</dt><dd><strong><TotalAmount value={report.summary.totalImmediateDue} /></strong></dd></div><div><dt>{stale ? 'Monthly · last scan' : 'Monthly · identified'}</dt><dd><strong><TotalAmount value={report.summary.totalRecurringMonthly} /></strong></dd></div></dl>}
           {included.length ? <ul>{included.map(item => <ReceiptLine key={item.id} item={item} locate={locate} busy={busy || stale} located={locatedId === item.clearviewId} sourceHint={sourceHint} historical={stale} />)}</ul> : <p className="empty-line"><strong>{stale ? 'No fixed USD charges identified in the last scan.' : 'No current fixed USD charges identified.'}</strong> This does not mean the page is free.{excluded.length > 0 && ' Other amounts appear below with the reason they were left out of the totals.'}</p>}
           {removedExtras.length > 0 && <ul className="removed-extras">{removedExtras.map(item => <ReceiptLine key={item.id} item={item} locate={locate} busy={busy || stale} located={locatedId === item.clearviewId} sourceHint={sourceHint} historical={stale} removed />)}</ul>}
           {excluded.length > 0 && <section className="other-prices" aria-labelledby="other-prices-title">

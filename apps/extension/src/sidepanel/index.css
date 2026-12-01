@@ -102,6 +102,10 @@ h3 { font-size: 18px; line-height: 1.4; font-weight: 700; }
 .totals dt { display: block; font-size: 14px; color: var(--secondary); margin-bottom: 7px; }
 .totals dd { margin: 0; }
 .totals strong { display: block; font-size: clamp(22px,6vw,30px); line-height: 1.25; font-weight: 700; letter-spacing: -.8px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.total-amount { display: inline-block; max-width: 100%; vertical-align: baseline; }
+.total-amount-long { font-size: 22px; letter-spacing: -.025em; }
+.total-amount-wide { font-size: 18px; letter-spacing: -.025em; }
+.amount-group { display: inline-block; max-width: 100%; }
 .receipt ul { list-style: none; padding: 0; margin: 0; }
 .receipt-line { padding: 18px 0; border-bottom: 1.5px solid var(--border); }
 .receipt-line:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -111,8 +115,8 @@ h3 { font-size: 18px; line-height: 1.4; font-weight: 700; }
 .source-link span { overflow-wrap: anywhere; }
 .source-link svg { color: var(--primary); margin-top: 3px; }
 .receipt-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-top: 6px; }
-.receipt-meta strong { font-variant-numeric: tabular-nums; font-size: 18px; }
-.receipt-meta span { color: var(--secondary); font-size: 14px; }
+.receipt-meta strong { min-width: 0; max-width: 100%; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; font-size: 18px; }
+.receipt-meta>span { color: var(--secondary); font-size: 14px; }
 .receipt-meta s { color: var(--safe); }
 .exclusion { font-size: 16px; color: var(--secondary); margin-top: 7px; }
 .empty-line { margin-top: 16px; color: var(--secondary); }

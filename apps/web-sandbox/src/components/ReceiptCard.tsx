@@ -2,6 +2,12 @@ import { ArrowDownRight, ArrowUpRight, ReceiptText, EyeOff, CircleCheck, CircleP
 import type { AuditReport, FinancialCommitment } from '@clearview/analyzer';
 import { AMBIGUOUS_PRICE_CHOICE_REASON } from '@clearview/analyzer';
 const dollars = (amount:number) => amount.toLocaleString('en-US',{style:'currency',currency:'USD'});
+function TotalAmount({amount, testId}: {amount:number; testId:string}) {
+  const formatted = dollars(amount);
+  const size = formatted.length > 16 ? ' receipt-total-amount-wide' : formatted.length > 11 ? ' receipt-total-amount-long' : '';
+  const groups = formatted.split(',');
+  return <span className={'receipt-total-amount' + size} data-cv-amount data-testid={testId}>{groups.map((group,index) => <span className="receipt-amount-group" key={index}>{group}{index < groups.length - 1 ? ',' : ''}</span>)}</span>;
+}
 export function ReceiptCard({report,baseline,verifiedRemovals=[],selectedOptions=[],onLocate}: {
   report:AuditReport; baseline:AuditReport|null; verifiedRemovals?:FinancialCommitment[]; selectedOptions?:FinancialCommitment[]; onLocate?:(id:string) => void;
 }) {
@@ -22,7 +28,7 @@ export function ReceiptCard({report,baseline,verifiedRemovals=[],selectedOptions
   return <section className="receipt-card" aria-labelledby="receipt-title">
     <div className="receipt-heading"><h3 id="receipt-title"><ReceiptText size={22} />Charges We Could Identify</h3></div>
     {unlinked > 0 && <p className="receipt-association-note"><strong>{unlinked} {unlinked === 1 ? 'price' : 'prices'} could not be linked to a choice{onLocate ? '' : ' in this saved scan'}.</strong> {unlinked === 1 ? 'It is' : 'They are'} not included in the totals.</p>}
-    {included.length > 0 && <dl className="receipt-totals" aria-label="Identified charge totals"><div className="receipt-total-card"><dt>One-time · {onLocate ? 'identified' : 'saved scan'}</dt><dd><strong data-cv-amount data-testid="receipt-due">{dollars(report.summary.totalImmediateDue)}</strong></dd></div><div className="receipt-total-card receipt-total-card-monthly"><dt>Monthly · {onLocate ? 'identified' : 'saved scan'}</dt><dd><strong><span data-cv-amount data-testid="receipt-monthly">{dollars(report.summary.totalRecurringMonthly)}</span><small>/mo</small></strong></dd></div></dl>}
+    {included.length > 0 && <dl className="receipt-totals" aria-label="Identified charge totals"><div className="receipt-total-card"><dt>One-time · {onLocate ? 'identified' : 'saved scan'}</dt><dd><strong><TotalAmount amount={report.summary.totalImmediateDue} testId="receipt-due" /></strong></dd></div><div className="receipt-total-card receipt-total-card-monthly"><dt>Monthly · {onLocate ? 'identified' : 'saved scan'}</dt><dd><strong><TotalAmount amount={report.summary.totalRecurringMonthly} testId="receipt-monthly" /><small>/mo</small></strong></dd></div></dl>}
     <p className="receipt-scope">{onLocate ? 'Amounts found, not a complete bill. Only current fixed US-dollar charges enter the totals.' : 'Saved scan, not a complete bill. These amounts and choices may have changed. Only fixed US-dollar charges identified then enter the totals.'}</p>
     {removedMonthly > 0 && <div className="receipt-change" role="status"><span><ArrowDownRight size={20} />Monthly extras unchecked on this page</span><strong>−{dollars(removedMonthly)}<small>/mo</small></strong><p>{previousMonthly !== undefined && <><s>{dollars(previousMonthly)}/mo</s><span>→</span></>}{dollars(report.summary.totalRecurringMonthly)}/mo. Confirm the page’s own total.</p></div>}
     <div className="receipt-columns"><span>{included.length} included charge{included.length===1?'':'s'}</span>{onLocate && <span>Find on Page only locates a charge. It does not change it.</span>}</div>

@@ -22,6 +22,8 @@ jobs:
       - run: npm run test:extension-stale
       - run: npm run test:extension-association
       - run: npm run test:receipt-readability
+      - run: npm run test:receipt-zoom
+      - run: npm run test:extension-receipt-zoom
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -37,3 +39,9 @@ jobs:
             work/goal-cycle-31/interface/receipt-readability-*/receipt.json
             work/goal-cycle-31/interface/receipt-readability-*/*.png
             work/goal-cycle-31/interface/receipt-readability-*/run.log
+            work/browser-receipt-zoom/*/results.json
+            work/browser-receipt-zoom/*/*.png
+            work/browser-receipt-zoom/*/run.log
+            work/browser-extension-receipt-zoom/*/receipt.json
+            work/browser-extension-receipt-zoom/*/*.png
+            work/browser-extension-receipt-zoom/*/run.log
