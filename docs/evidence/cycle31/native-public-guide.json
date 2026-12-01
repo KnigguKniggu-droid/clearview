@@ -1,0 +1,11 @@
+{
+  "build": "cv-6fe7adde80fe3bce",
+  "download": [
+    {
+      "href": "https://clearview-brown.vercel.app/downloads/clearview-extension-6fe7adde80fe3bce67077599788deef31e2f3e3cfb4225f1fa8fc26635a7dcc8.zip",
+      "text": "Download extension ZIP"
+    }
+  ],
+  "loaded": true,
+  "url": "https://clearview-brown.vercel.app/?view=install"
+}

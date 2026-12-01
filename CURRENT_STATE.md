@@ -1,3 +1,13 @@
+## Cycle 31 authoritative update — December 1, 2026 UTC
+
+Runtime `5f3add67e260ac465811892eb8617c6a27432072` is deployed Ready at `dpl_2TNg8P3zoUP5TqxiC4bNxq7vDH8K`. Receipt reading order improves without smaller text or lost local reasons. Stale/pending final paging focuses the new static row when Locate is disabled. Removed web extras keep one full-quote source row; saved receipt scope is historical. Explicit financial opt-in, source binding and conflict-aware Restore remain intact.
+
+Verification:604 unit/deployment tests, lint/types/build,100 local/100 production web tests,44 interface checks,8 overlapping focused paging checks,35 changing-page and30 association checks.39 served files/8 routes/3 missing404s/2 previous-current flows pass. Verification CI46648767807 SUCCESS. See docs/CURRENT_RELEASE.md and docs/GOAL_CYCLE_31.md.
+
+Build `cv-6fe7adde80fe3bce` requires updated unpacked files, extension Reload and inspected-page refresh. Native public guide matches. Next predecessor:work/vercel-goal-cycle-31. Same Google conversation retained; visual hallucination corrected against actual encoded frame. First ambiguous price249.56px earlier at320; wide card18.39px taller. No comprehension claim.
+
+Liam1080p60 and private caption comparison unchanged. Bounded renewal frame/signal audit and media status/link correction completed. Human listening/comprehension/AT/owner-installed final operation UNKNOWN. Video hosting/final submission/eligibility pending. Goal ACTIVE. Source/archive/final-CI closure is in work/goal-cycle-31/CLOSED.md. Earlier entries below are historical.
+
 ## Cycle 30 authoritative update — December 1, 2026 UTC
 
 Runtime `6edddda064474fae95f66e3d52291531d0fdfb88` is deployed Ready at `dpl_EGgyiSYag1ripYoQ7CB51ADNt2WR`. Shared price-choice resolution prevents neighboring/multiple controls from assigning unrelated monetary totals or removal claims. The receipt explains ambiguity and keeps source citations. Native review found and corrected a separate web finding-title price inference. Financial opt-in, source binding and conflict-aware Restore remain intact.

@@ -291,3 +291,13 @@ For live report exports, compare the complete evidence separately from the inten
 - A unique checkbox in a broad row can still belong to a separately priced narrower label. Preserve that narrower relationship and keep outside prices uncertain; preserve valid single-choice groups with multiple prices.
 - Correct analyzer values do not guarantee truthful UI headings. A native saved-report audit found a renderer extracting the first dollar token from a broad quote. Do not turn quoted context into structured financial authority.
 - Put exclusions beside the partial total and retain each amount/source/reason. An empty identified total does not mean a page is free. Saved reports retain context without live actions.
+
+
+## Cycle 31: receipt hierarchy and final paging
+
+- Removing the final pager can drop keyboard focus to BODY when its intended source target is disabled. Focus the newly revealed static row with tabindex=-1 instead; retain historical disablement and a visible indicator without adding normal Tab stops.
+- Reduce repeated general guidance before evidence before removing local reasons. A summary can scroll offscreen; each ambiguous amount still needs its own explanation and exact quote.
+- Consolidating duplicate receipt rows must preserve their only source action and their full visible source wording. Accessible-name-only retention is insufficient for sighted reading.
+- Distinguish viewport scroll rounding from the reproduced offscreen failure. Preserve failing receipts and document the narrow tolerance; do not weaken semantic focus checks.
+- A reviewer can misread actual images. Google called the renewal rate struck through; the encoded frame shows it separately listed. Correct the model rather than using its approval as evidence.
+- Signal pauses do not establish narration fluidity, word boundaries or human listening. Preserve unchanged accepted media unless a timestamped defect justifies a short proof.
