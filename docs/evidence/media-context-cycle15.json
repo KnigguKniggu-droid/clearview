@@ -1,0 +1,92 @@
+{
+  "checkedAt": "2026-12-01T05:05:29.872056+00:00",
+  "status": "PASS_BOUNDED_CONTEXT_AND_TIMING_AUDIT_FRAMING_CANDIDATE_REJECTED",
+  "cycle14Runtime": "4d0c15a8a23e03a474f77003a54e32d0fb6ff19a",
+  "cycle14Source": "aafd0f0d05554bab7a0cd34b2b1cc0f6acd4a921",
+  "frozenMovieUnchanged": true,
+  "captionCuesPreserved": 37,
+  "staticChecks": 9,
+  "controllerServerChecks": 30,
+  "frozenFilesChecked": 17,
+  "playerFilesChecked": 11,
+  "buildInputsChecked": 5,
+  "browserDownloadEvent": "TIMEOUT_UNCONFIRMED",
+  "httpTranscript": {
+    "status": "PASS",
+    "httpStatus": 200,
+    "contentType": "text/plain; charset=utf-8",
+    "bytes": 2694,
+    "sha256": "a409c0171bee38680cd40003b3246cd04d73ba775884cdcbe6e1d0c4304369af",
+    "exactOutputMatch": true,
+    "browserDownloadEvent": "TIMED_OUT_UNCONFIRMED"
+  },
+  "bounds": "Sampled images and estimated word timings only. Human listening, continuous playback and full accessibility conformance UNKNOWN.",
+  "bindings": [
+    {
+      "pathRelativeToWorkspace": "outputs/clearview/work/goal-cycle-15/audio-audit/AUDIT.json",
+      "sha256": "1b0eba4d00f657cac3f65afb390ee0731b0a3d315bf359d342106a15b1f38b0c"
+    },
+    {
+      "pathRelativeToWorkspace": "outputs/clearview/work/goal-cycle-15/claims-audit/player-static-recheck.json",
+      "sha256": "d99751cade2da295087e26e5ffec368857580fa5ac38c1e2faf01b9e5252d935"
+    },
+    {
+      "pathRelativeToWorkspace": "outputs/clearview/work/goal-cycle-15/visual-audit/REVIEW.json",
+      "sha256": "09fd367e081cffbb88e193c86d72f2e23962d965980634ba37e04c053a7b953a"
+    },
+    {
+      "pathRelativeToWorkspace": "outputs/clearview/work/goal-cycle-15/transcript-http.json",
+      "sha256": "78c71fc9c6c31c26ffc628e2fe34d3b28e276463389e0e0addd04e19a482bef8"
+    },
+    {
+      "pathRelativeToWorkspace": "outputs/ClearView-Demo-Review/BUILD_MANIFEST.json",
+      "sha256": "14f74d122e4ddac215ae72a403ea48dfd2a49b3f763db9c8ba22b63ce9926236"
+    },
+    {
+      "pathRelativeToWorkspace": "work/video-r15-caption-player/build.py",
+      "sha256": "aa3658ac2c1c95cb5dffe2931ae6716735687848471c86d1d9ebd6a24592cad5"
+    },
+    {
+      "pathRelativeToWorkspace": "work/video-r15-caption-player/index.template.html",
+      "sha256": "f58a3810c6caf92e109b636df0214d59e6babac33a31b77944374346b1aae856"
+    },
+    {
+      "pathRelativeToWorkspace": "work/video-r15-caption-player/test_static.py",
+      "sha256": "e8eb391bb9f048bdaf928eb55b1d35b05b9f1f06ddd98001aeef456ef2979448"
+    }
+  ],
+  "framingProof": {
+    "status": "REJECT_PRODUCTION_CANDIDATE",
+    "scope": "Three static comparisons; no film or audio change",
+    "frames": [
+      2832,
+      3000,
+      3043
+    ],
+    "nativeBaselineIdentity": {
+      "pass": 3,
+      "tested": 3
+    },
+    "requiredRegionContainment": {
+      "pass": 19,
+      "tested": 19,
+      "excludes": "Cursor and separate footer navigation"
+    },
+    "failures": [
+      "Recorded pointer clipped at 47.2 seconds",
+      "Footer navigation removed from two shots"
+    ],
+    "sourceSpanContractionPercent": {
+      "original": 28.9352,
+      "candidate": 23.2639
+    },
+    "measurementLimit": "Horizontal source extent, not a glyph-size ratio or proof of prose readability",
+    "rootViewedComparisons": [
+      2832,
+      3043
+    ],
+    "googleSameConversationReview": "Agreed rejection is justified after viewing two comparisons; independent verification remains separate",
+    "privateReviewSha256": "a9d19ab62b3314fa6d62ac64ecc120f099feeef2d8596efbcfb2680789376a69",
+    "privateManifestSha256": "fd6ba75e4ab2a4a4f5ed008095d5dd0e47a4f707a2cce45ea31a2ede729b584d"
+  }
+}

@@ -188,3 +188,8 @@ Optional verification instructions may use native details when immediate recover
 - A financial label can change without a DOM mutation when responsive CSS hides a term. The medical sample hid Recommended below1200px, and the conservative Restore signature correctly rejected the changed label. Keeping controlled sample context visible fixed continuity without weakening the analyzer's changed-price/label protections.
 - Grid stretch can compress an inline repair badge after subtracting margins and padding. Root's visual review found the problem; a text Range extended4.5px beyond its12px border. Content-sized alignment produced22.5px width and zero Range overflow. Check rendered geometry and the actual image, not just page-level overflow.
 - Playwright body attachments can be embedded in its HTML report instead of written as separate files. Preserve the report ZIP and extract the existing attachment with its run timestamp. Do not rerun a passing test merely because an assumed attachment filename is absent.
+
+
+## Recording context — cycle15
+
+A standalone narration transcript can lose historical qualifiers that appear only in the picture. Preserve verbatim captions and frozen narration. Add clearly labeled context to a derived text download. Scope no-payment statements to the simulated example: real-site native events may trigger host logic. Automatic word timing is an estimate; a small partial-word discrepancy alone does not justify retiming approved audio.
