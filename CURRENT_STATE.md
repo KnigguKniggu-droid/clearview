@@ -1,3 +1,11 @@
+## Cycle62 review-label pointer audit — December 1, 2026 UTC
+
+No runtime change. The current C59 build passed 42 web and 48 installed-extension point-and-restore pairs through the larger labels around 22px checkboxes. Actual text/blank-area and sampled44px-region clicks changed only the intended review choice. Initial financial opt-in remained unchecked; all selections were restored before Close/Cancel. Source fields, choices and events stayed unchanged. The web technical disclosure did not toggle its sibling choice. See `docs/GOAL_CYCLE_62.md` for exact widths, finite-sample and state limits.
+
+Both initial method failures remain preserved. The native evaluator had an unserialized variable. The web's exact HTML comparison detected screenshot-induced empty style attributes on three source inputs; paired diagnostics isolated the capture effect. Changing only the private capture to caret:initial made the strict comparison pass. No product normalization or assertion relaxation occurred. All66web/25extension distribution files stayed unchanged, and owned contexts/servers closed. C59 runtime/source/stage/archive verification remains authoritative; there was no rebuild or deployment. This documentation audit does not replace the C59 frozen source archive.
+
+Google connector update, exact-source CI observation and separate Vercel refresh approval remain pending. Public app remainsC49. Disabled/stale pointer behavior, physical touch, human motor usability and full keyboard/AT remain unmeasured by this cycle. No media edit or new listening result. GoalACTIVE. Earlier entries are historical.
+
 ## Cycle59 locally verified clipped-text correction — December 1, 2026 UTC
 
 Candidate `cv-a27530581f7030e0` omits contrast warnings only for a proven tiny off-canvas clipping declaration. A current Best Buy snapshot identified the failure; a controlled installed-extension RED reproduced it. Final GREEN omits the two hidden targets, preserves seven controls and reports the skip link when focus reveals it. Actual Review/Apply after attribute-preserving blur returns STALE_REPORT without target style or badge changes. The full reports match after the specified omissions, timestamp, explicit authored-source ID remapping and derived scores. No current public-site fix or whole-site claim follows. See `docs/GOAL_CYCLE_59.md`.

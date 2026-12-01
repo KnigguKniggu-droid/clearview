@@ -1,0 +1,164 @@
+{
+  "cycle": 62,
+  "status": "BOUNDED_POINTER_AUDIT_PASS_NO_PRODUCT_CHANGE",
+  "runtimeSource": "54e2ecc0a3eadde982bbb6c10c4b8733c18f1da7",
+  "extensionBuild": "cv-a27530581f7030e0",
+  "web": {
+    "widthsCssPx": [
+      320,
+      768,
+      1440
+    ],
+    "heightCssPx": 900,
+    "deviceScaleFactor": 1,
+    "pointAndRestorePairs": 42,
+    "pointerClickActions": 84,
+    "visualCheckboxCssPx": [
+      22,
+      22
+    ],
+    "sampledAreaCssPx": [
+      44,
+      44
+    ],
+    "scope": "Two proposals per width; actual title/body and inset-corner/center clicks; native label.control association; only intended checkbox changes; complete initial selection restored",
+    "technicalDisclosureDidNotToggleChoice": true,
+    "sourceMarkupFieldsBadgesEventsUnchangedAfterClose": true,
+    "sourceActions": 0,
+    "applyOrRestore": 0,
+    "noHorizontalDocumentOrDialogOverflow": true,
+    "consoleErrors": 0,
+    "failedRequests": 0,
+    "distFiles": 66,
+    "distUnchanged": true,
+    "ownedBrowserClosed": true,
+    "exitCode": 0,
+    "receiptSha256": "b494dfb34aab79bb476b4f01a541ac469adfa97816322ded786a335da0d94582"
+  },
+  "extension": {
+    "widthsCssPx": [
+      320,
+      360,
+      420
+    ],
+    "heightCssPx": 900,
+    "deviceScaleFactor": 1,
+    "pointAndRestorePairs": 48,
+    "pointerClickActions": 96,
+    "visualCheckboxCssPx": [
+      22,
+      22
+    ],
+    "sampledAreaCssPx": [
+      44,
+      44
+    ],
+    "scope": "Two proposals per width; actual title/body/blank-padding clicks and corner/center clicks in a44px area outside visual input;5x5 hit-test grid; native label.control and input.labels association; initial selection restored",
+    "sourceMembershipCheckedAfterCancel": true,
+    "sourceEmailEmpty": true,
+    "sourceActions": 0,
+    "sourceInputChangeSubmitEvents": 0,
+    "scanMessages": 1,
+    "applyRestoreLocateExportMessages": 0,
+    "noHorizontalDocumentOverflow": true,
+    "distFiles": 25,
+    "distUnchanged": true,
+    "ownedContextAndServerClosed": true,
+    "exitCode": 0,
+    "receiptSha256": "901e41a9a092c321b5e149f84cb54b2a44f0943ea2e2480fdb8b5cbde5fc7522"
+  },
+  "preservedFailures": [
+    {
+      "surface": "extension",
+      "exitCode": 1,
+      "pointerSamplesBeforeFailure": 0,
+      "cause": "Private geometry evaluator referenced an unserialized variable; corrected binding only, no assertion relaxation"
+    },
+    {
+      "surface": "web",
+      "exitCode": 1,
+      "completedPointerPairsBeforeFailure": 14,
+      "cause": "Exact source HTML hash changed after default Playwright screenshot; two diagnostics isolated three added empty INPUT style attributes; corrected capture uses caret:initial and retains exact hash assertion"
+    }
+  ],
+  "diagnosticEvidence": {
+    "withoutCaptureReceiptSha256": "76ab3fe6f853f95fa46989e9317576d5107f155d04914c2f26a561218b7f0dc8",
+    "withDefaultCaptureReceiptSha256": "e3718f09ff1f450c938c64e44d884e425c4c1bc3fd1653bc02316fcfbbce6294",
+    "beforeMarkupSha256": "4895321d05a4daff29d3d226022a91e5f9837d93e07cb0c17402674e26e0a2ba",
+    "afterDefaultCaptureMarkupSha256": "7680f99ba6cdbee8788a46fb17e23c3ff00a4ec125a19265eade2eb303ebb1ca",
+    "changedElements": 3,
+    "onlyAttributeChange": "style=\"\" added to each INPUT"
+  },
+  "webLabelGeometry": [
+    {
+      "width": 320,
+      "labels": [
+        {
+          "type": "financial",
+          "width": 210,
+          "height": 281.515625
+        },
+        {
+          "type": "nonfinancial",
+          "width": 210,
+          "height": 214.34375
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "labels": [
+        {
+          "type": "financial",
+          "width": 642,
+          "height": 111.96875
+        },
+        {
+          "type": "nonfinancial",
+          "width": 642,
+          "height": 89.578125
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "labels": [
+        {
+          "type": "financial",
+          "width": 652,
+          "height": 111.96875
+        },
+        {
+          "type": "nonfinancial",
+          "width": 652,
+          "height": 89.578125
+        }
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "file": "web-review-320.png",
+      "sha256": "ab2440fdfe89cc8b7e4f75db309b355c9d257ede5f57295d6dcbd5e6608ee96d",
+      "method": "Actual unmodified scrolled viewport capture; not a full review image"
+    },
+    {
+      "file": "extension-review-320.png",
+      "sha256": "4ad28248c092e850cedb1b2acb2a422c563161f14f3574815920d113c65822ec",
+      "method": "Actual unmodified scrolled viewport capture; not a full review image"
+    }
+  ],
+  "research": [
+    "https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html",
+    "https://www.w3.org/WAI/tutorials/forms/labels/"
+  ],
+  "googleReview": "PENDING_EXISTING_CHROME_CONNECTOR_UPDATE; no replacement conversation",
+  "release": "Runtime, frozen stage and archives remain Cycle59; public app remains Cycle49; no build or deployment in this cycle",
+  "limits": [
+    "Finite coordinate samples, not every pixel or every review state",
+    "Not physical touch, owner-installed Chrome or full keyboard/AT speech",
+    "Large label is distinct from22px visual checkbox; web outer card padding is not part of its label",
+    "No zero-selection or disabled-fieldset pointer behavior tested",
+    "No new contrast, performance, listening or whole-WCAG conformance result"
+  ]
+}

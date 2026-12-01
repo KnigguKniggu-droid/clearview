@@ -1,3 +1,9 @@
+## Verified cycle62 lessons
+
+- A small checkbox can have a larger native label target, but geometry alone is not activation evidence. Verify label.control, actual hit coordinates, one intended state transition and reversal. Keep visual input size, label area and sampled coverage distinct. Web card padding outside the label is not part of its target; the sibling disclosure must not toggle it.
+- Screenshot capture can mutate source markup. Paired C62 diagnostics isolated default capture adding style="" to three inputs. Using caret:initial preserved exact source hashes without weakening the comparison or changing the app. Preserve the failed run and prove the cause before normalizing a mismatch away.
+- Review selection events are not source-page events. Record each separately and verify Cancel leaves the source choice unchanged. A passing enabled-label audit does not establish disabled/stale behavior or physical-touch usability.
+
 ## Verified cycles59–60 lessons
 
 - A raw text Range is not painted extent. In the observed navigation pattern, text rectangles extended into the viewport while their applicable tiny clipping owner ended at the document start edge. Keep visibility proof scoped to the consumer; do not remove accessible names or financial disclosures to fix a contrast finding.
