@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "scope": "Local cycle29 verification; publication recorded separately",
+  "tests": 569,
+  "localWebTests": 99,
+  "finalDownloadBrowserTests": 1,
+  "extensionRuntimeChecks": 53,
+  "extensionFallbackChecks": 39,
+  "changingPageChecks": 35,
+  "coverage": {
+    "lines": 98.22,
+    "branches": 95.23
+  },
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-6800f884cd8d0a56",
+    "payloadSha256": "6800f884cd8d0a5655b433532f97fa66d505cdd415244a5a8018c5a742a0b904",
+    "sha256": "0f8d71a45fd64b222689dbe1acf71de89c6b306227e903eec11eca7f1a1e2a0d",
+    "bytes": 457127,
+    "file": "clearview-extension-6800f884cd8d0a5655b433532f97fa66d505cdd415244a5a8018c5a742a0b904.zip"
+  },
+  "evidence": [
+    {
+      "path": "work/goal-cycle-29/verify-final.log",
+      "sha256": "24eadf7d0e38d931e3ebe0bdd32bf37d698f917769e9c7d4a23dfd6ea71e3bb9"
+    },
+    {
+      "path": "work/goal-cycle-29/coverage.log",
+      "sha256": "0576d908e21ec99e7fc210d7d04f00fd92a926f3ab1aa2e1f766fc551ea26979"
+    },
+    {
+      "path": "work/goal-cycle-29/local-browser-final.log",
+      "sha256": "caed53bea5a4e5b2cdf6af37fc1f8451b4c6b43d207e269cabb3431ae08b93e7"
+    },
+    {
+      "path": "work/goal-cycle-29/final-download-browser.log",
+      "sha256": "4d08f250a9298741c9cca8ba1539d737d6d7bcf0debb366a688d99bf4176b8fa"
+    },
+    {
+      "path": "work/goal-cycle-29/extension-runtime-final.log",
+      "sha256": "3dfdea22db817beae16208db90c0fc8930711d49d90f192ccdb2a833b641f046"
+    },
+    {
+      "path": "work/goal-cycle-29/extension-fallback-final.log",
+      "sha256": "9ad0c5718beaf96506abf07964f3caf2c5f90e8ba041962cc4c785a0df233190"
+    },
+    {
+      "path": "work/goal-cycle-29/ANALYZER_REVIEW.md",
+      "sha256": "5dd51a8b4daba6c0dbbdd6b84980713767ad0ed12beaa3b6c5d3e7cad8c1c95d"
+    },
+    {
+      "path": "work/goal-cycle-29/EXTENSION_REVIEW.md",
+      "sha256": "4615a0c8591f84fc4c4b96339a61b8a62ca37b2db242dbb29c720d3bdffc32af"
+    },
+    {
+      "path": "work/goal-cycle-29/native-singular-final.json",
+      "sha256": "62f44ad9d3207e4e778f282713d1859c3c923f3adf7ae68bdb2d75b566102b06"
+    },
+    {
+      "path": "docs/evidence/cycle29/stale-receipt.json",
+      "sha256": "14dd29bf36ecf35f166594158b6fcdf02d9bad45688914dee4befe739f223d71"
+    },
+    {
+      "path": "docs/evidence/cycle29/keyboard-recovery.png",
+      "sha256": "5bfb29759b2e030b99a3d3d0e1b1bf726104b3fa8997656cc29384944e80cb26"
+    },
+    {
+      "path": "docs/evidence/cycle29/fallback-receipt.json",
+      "sha256": "73e77d654b1b4f63be897f622972074f7759bc0691b827e616ee42de76f74558"
+    }
+  ],
+  "limitations": [
+    "Isolated Chromium is not owner-installed Chrome.",
+    "One microtask is not continuous monitoring.",
+    "Human listening, comprehension, AT speech and whole-WCAG conformance remain UNKNOWN."
+  ]
+}

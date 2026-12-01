@@ -12,6 +12,15 @@ function reviewSignature(report: AuditReport): string {
   });
 }
 
+function locateSignature(report: AuditReport): string {
+  return JSON.stringify({
+    evidence: reviewSignature(report),
+    safeModeActive: report.safeModeActive,
+    repairState: report.repairState,
+    repairSummary: report.repairSummary,
+  });
+}
+
 type OptionEvidence = { findingId: string; item: FinancialCommitment; source: HTMLElement; checkbox: HTMLInputElement; sourceText: string };
 function uniqueSource(id: string): HTMLElement | undefined {
   const matches = [...document.querySelectorAll<HTMLElement>('[data-clearview-id]')].filter(element => element.dataset.clearviewId === id);
@@ -95,7 +104,25 @@ if (!guardWindow.__clearviewGuardInstalled) {
           if (!lastReport?.findings.some(item => item.clearviewId === message.clearviewId) && !lastReport?.financialCommitments.some(item => item.clearviewId === message.clearviewId)) {
             throw new Error('That finding is no longer in this page report. Scan again.');
           }
+          // A successful Locate retains the reviewed report, so do not pair its
+          // old totals/repair state with current source or removal evidence.
+          // The preflight only detects drift; it never adopts new review authority
+          // or drops the snapshot needed for conflict-aware Restore after Rescan.
+          const changed = () => location.href !== reportUrl || locateSignature(scanDocument(document)) !== locateSignature(lastReport!);
+          const staleResponse = { ok: false, code: 'STALE_REPORT', error: 'The page changed after this scan. Scan page again before locating a source or using these results.' } as const;
+          if (changed()) {
+            sendResponse(staleResponse);
+            return;
+          }
           if (!highlightElement(document, message.clearviewId!)) throw new Error('That source element was removed from the page. Scan again.');
+          // Locator style writes can invoke host custom-element reactions. Let
+          // queued reactions settle before checking; keep the operation locked
+          // and the reviewed report unchanged through this microtask checkpoint.
+          await Promise.resolve();
+          if (changed()) {
+            sendResponse(staleResponse);
+            return;
+          }
         }
         // Let host framework state settle after native input/change events.
         if (message.action === 'apply' || message.action === 'revert') await new Promise<void>(resolve => setTimeout(resolve, 80));

@@ -358,7 +358,12 @@ export function SidePanelApp() {
       }
       if (!response || typeof response !== 'object' || typeof response.ok !== 'boolean') throw new Error('ClearView received an invalid page response. Scan again.');
       if (!response.ok) {
-        if (response.code === 'STALE_REPORT' || response.code === 'PAGE_CHANGED') setStale(true);
+        if (response.code === 'STALE_REPORT' || response.code === 'PAGE_CHANGED') {
+          setStale(true);
+          // The stale source action becomes disabled. Carry only its existing,
+          // cancellable focus intent to the explicit recovery action.
+          if (action === 'locate' && locateFocus.current?.requestEpoch === requestEpoch) recoveryFocus.current = locateFocus.current;
+        }
         throw new Error(response.error);
       }
       if (confirmed.url !== response.url) {
@@ -429,7 +434,7 @@ export function SidePanelApp() {
 
   const locate: LocateSource = (id, trigger) => {
     if (busy || !result) return;
-    if (boundToPage) locateFocus.current = { requestEpoch: epoch.current + 1, trigger, cancelled: document.activeElement !== trigger, targetTabId: result.tabId, activating: false };
+    locateFocus.current = { requestEpoch: epoch.current + 1, trigger, cancelled: document.activeElement !== trigger, targetTabId: result.tabId, activating: false };
     void run('locate', id);
   };
   function downloadReport() {

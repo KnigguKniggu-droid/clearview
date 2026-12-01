@@ -9,6 +9,7 @@ const extensionId = 'clearview-unit-test';
 
 beforeEach(async () => {
   vi.resetModules();
+  window.history.replaceState(null, '', '/');
   document.body.innerHTML = '<label><input type="checkbox" checked> Monthly membership $29.99/mo</label><input placeholder="Account number"><div data-clickable>Continue</div>';
   document.body.style.cssText = 'color:#111827;background:#ffffff;font-size:16px';
   delete (window as Window & { __clearviewGuardInstalled?: boolean }).__clearviewGuardInstalled;
@@ -89,7 +90,7 @@ describe('extension boundary', () => {
     replacement.textContent = 'Unrelated replacement';
     document.body.prepend(replacement);
     const result = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, clearviewId: id });
-    expect(result).toEqual({ ok: false, error: 'That source element was removed from the page. Scan again.' });
+    expect(result).toMatchObject({ ok: false, code: 'STALE_REPORT' });
     expect(replacement.style.outline).toBe('');
   });
 
@@ -181,7 +182,7 @@ describe('extension boundary', () => {
     expect(apply.removedMonthlyOptionIds).toEqual([]);
   });
 
-  it('drops removal proof when the original price source changes after applying', async () => {
+  it('rejects stale Locate when the original price source changes after applying, then recovers on rescan', async () => {
     const scan = await request({ source: 'clearview-panel', action: 'scan' });
     if (!scan.ok) throw new Error(scan.error);
     const apply = await request({ source: 'clearview-panel', action: 'apply', documentToken: scan.documentToken, reportId: scan.reportId, findingIds: scan.report.findings.filter(item => item.ruleId === 'DP-001').map(item => item.id) });
@@ -190,11 +191,152 @@ describe('extension boundary', () => {
     const label = document.querySelector('label')!;
     label.lastChild!.textContent = ' Monthly membership $59.99/mo';
     const located = await request({ source: 'clearview-panel', action: 'locate', documentToken: apply.documentToken, clearviewId: apply.report.financialCommitments[0].clearviewId });
-    if (!located.ok) throw new Error(located.error);
-    expect(located.removedMonthlyOptionIds).toEqual([]);
+    expect(located).toMatchObject({ ok: false, code: 'STALE_REPORT' });
+    expect(label.style.outline).toBe('');
     const current = await request({ source: 'clearview-panel', action: 'scan' });
     if (!current.ok) throw new Error(current.error);
     expect(current.removedMonthlyOptionIds).toEqual([]);
+    expect(current.report.financialCommitments[0].numericValue).toBe(59.99);
+    expect(current.reportId).not.toBe(apply.reportId);
+    const freshLocate = await request({ source: 'clearview-panel', action: 'locate', documentToken: current.documentToken, clearviewId: current.report.financialCommitments[0].clearviewId });
+    if (!freshLocate.ok) throw new Error(freshLocate.error);
+    expect(freshLocate.report).toBe(current.report);
+    expect(freshLocate.reportId).toBe(current.reportId);
+  });
+
+  it('rejects stale Locate after the host rechecks a removed monthly extra without returning the old zero total', async () => {
+    const scan = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!scan.ok) throw new Error(scan.error);
+    const apply = await request({ source: 'clearview-panel', action: 'apply', documentToken: scan.documentToken, reportId: scan.reportId, findingIds: scan.report.findings.filter(item => item.ruleId === 'DP-001').map(item => item.id) });
+    if (!apply.ok) throw new Error(apply.error);
+    expect(scan.report.summary.totalRecurringMonthly).toBe(29.99);
+    expect(apply.report.summary.totalRecurringMonthly).toBe(0);
+    expect(apply.report.repairState).toBe('active');
+    const checkbox = document.querySelector<HTMLInputElement>('input[type=checkbox]')!;
+    checkbox.checked = true;
+    checkbox.dispatchEvent(new Event('input', { bubbles: true }));
+    checkbox.dispatchEvent(new Event('change', { bubbles: true }));
+    const located = await request({ source: 'clearview-panel', action: 'locate', documentToken: apply.documentToken, clearviewId: apply.report.financialCommitments[0].clearviewId });
+    expect(located).toMatchObject({ ok: false, code: 'STALE_REPORT' });
+    expect(checkbox.checked).toBe(true);
+    expect(document.querySelector('label')!.style.outline).toBe('');
+    const current = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!current.ok) throw new Error(current.error);
+    expect(current.report.summary.totalRecurringMonthly).toBe(29.99);
+    expect(current.report.repairState).toBe('expired');
+    expect(current.removedMonthlyOptionIds).toEqual([]);
+    expect(current.selectedMonthlyOptionIds).toHaveLength(1);
+    expect(current.reportId).not.toBe(apply.reportId);
+    const reviewed = await request({ source: 'clearview-panel', action: 'apply', documentToken: current.documentToken, reportId: current.reportId, findingIds: current.report.findings.filter(item => item.ruleId === 'DP-001').map(item => item.id) });
+    if (!reviewed.ok) throw new Error(reviewed.error);
+    expect(reviewed.report.summary.totalRecurringMonthly).toBe(0);
+  });
+
+  it('rejects stale Locate after same-document URL drift even when the report evidence is unchanged', async () => {
+    const scan = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!scan.ok) throw new Error(scan.error);
+    window.history.pushState(null, '', '/different-checkout');
+    const located = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, clearviewId: scan.report.findings[0].clearviewId });
+    expect(located).toMatchObject({ ok: false, code: 'STALE_REPORT' });
+    expect(document.querySelector<HTMLInputElement>('input[type=checkbox]')!.checked).toBe(true);
+  });
+
+  it('rejects stale Locate for ownership-only drift and preserves conflict-aware Restore through rescan', async () => {
+    const form = document.createElement('form');
+    form.setAttribute('action', '/original-checkout');
+    document.body.prepend(form);
+    form.append(document.querySelector('label')!);
+    const scan = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!scan.ok) throw new Error(scan.error);
+    const apply = await request({ source: 'clearview-panel', action: 'apply', documentToken: scan.documentToken, reportId: scan.reportId, findingIds: scan.report.findings.filter(item => item.isAutoRepairable).map(item => item.id) });
+    if (!apply.ok) throw new Error(apply.error);
+    const checkbox = form.querySelector<HTMLInputElement>('input')!;
+    const field = document.querySelector<HTMLInputElement>('input[placeholder]')!;
+    expect(apply.report.repairState).toBe('active');
+    expect(field.getAttribute('aria-label')).toBe('Account number');
+    form.setAttribute('action', '/changed-checkout');
+    const located = await request({ source: 'clearview-panel', action: 'locate', documentToken: apply.documentToken, clearviewId: apply.report.financialCommitments[0].clearviewId });
+    expect(located).toMatchObject({ ok: false, code: 'STALE_REPORT' });
+    expect(checkbox.checked).toBe(false);
+    expect(field.getAttribute('aria-label')).toBe('Account number');
+    const current = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!current.ok) throw new Error(current.error);
+    expect(current.report.financialCommitments).toEqual(apply.report.financialCommitments);
+    expect(current.report.repairState).toBe('partial');
+    expect(current.report.repairSummary.nodes).toBeLessThan(apply.report.repairSummary.nodes);
+    const restored = await request({ source: 'clearview-panel', action: 'revert', documentToken: current.documentToken });
+    if (!restored.ok) throw new Error(restored.error);
+    expect(restored.operation?.action).toBe('revert');
+    if (restored.operation?.action !== 'revert') throw new Error('Expected Restore outcomes');
+    expect(restored.operation.restored).toBeGreaterThan(0);
+    expect(restored.operation.conflicted).toBeGreaterThan(0);
+    expect(field.hasAttribute('aria-label')).toBe(false);
+    expect(checkbox.checked).toBe(false);
+    expect(form.getAttribute('action')).toBe('/changed-checkout');
+  });
+
+  it('keeps an unchanged applied Locate on the same report and removal evidence', async () => {
+    const scan = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!scan.ok) throw new Error(scan.error);
+    const apply = await request({ source: 'clearview-panel', action: 'apply', documentToken: scan.documentToken, reportId: scan.reportId, findingIds: scan.report.findings.filter(item => item.ruleId === 'DP-001').map(item => item.id) });
+    if (!apply.ok) throw new Error(apply.error);
+    const located = await request({ source: 'clearview-panel', action: 'locate', documentToken: apply.documentToken, clearviewId: apply.report.financialCommitments[0].clearviewId });
+    if (!located.ok) throw new Error(located.error);
+    expect(located.report).toBe(apply.report);
+    expect(located.reportId).toBe(apply.reportId);
+    expect(located.removedMonthlyOptionIds).toEqual(apply.removedMonthlyOptionIds);
+    expect(located.report.repairState).toBe('active');
+    const repeated = await request({ source: 'clearview-panel', action: 'locate', documentToken: apply.documentToken, clearviewId: apply.report.financialCommitments[0].clearviewId });
+    if (!repeated.ok) throw new Error(repeated.error);
+    expect(repeated.report).toBe(apply.report);
+    expect(repeated.reportId).toBe(apply.reportId);
+    expect(repeated.removedMonthlyOptionIds).toEqual(apply.removedMonthlyOptionIds);
+  });
+
+  it.each(['recheck', 'price', 'url', 'form-action'] as const)('rejects stale Locate when its highlight triggers a host custom-element %s change', async change => {
+    let armed = false;
+    const name = `cv-locate-${change}`;
+    customElements.define(name, class extends HTMLElement {
+      static observedAttributes = ['style'];
+      attributeChangedCallback() {
+        if (!armed || !this.style.outline) return;
+        armed = false;
+        if (change === 'recheck') document.querySelector<HTMLInputElement>('input[type=checkbox]')!.checked = true;
+        if (change === 'price') this.textContent = '$59.99/mo';
+        if (change === 'url') window.history.pushState(null, '', '/changed-during-locate');
+        if (change === 'form-action') document.querySelector('form')!.setAttribute('action', '/changed-during-locate');
+      }
+    });
+    document.body.innerHTML = `<form action="/original-checkout"><label data-charge><input type="checkbox" checked> Monthly membership <${name}>$29.99/mo</${name}></label></form>`;
+    const scan = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!scan.ok) throw new Error(scan.error);
+    const apply = await request({ source: 'clearview-panel', action: 'apply', documentToken: scan.documentToken, reportId: scan.reportId, findingIds: scan.report.findings.filter(item => item.ruleId === 'DP-001').map(item => item.id) });
+    if (!apply.ok) throw new Error(apply.error);
+    const source = document.querySelector<HTMLElement>(name)!;
+    expect(source.dataset.clearviewId).toBe(apply.report.financialCommitments[0].clearviewId);
+    expect(apply.report.summary.totalRecurringMonthly).toBe(0);
+    armed = true;
+    const located = await request({ source: 'clearview-panel', action: 'locate', documentToken: apply.documentToken, clearviewId: source.dataset.clearviewId });
+    expect(armed).toBe(false);
+    expect(located).toMatchObject({ ok: false, code: 'STALE_REPORT' });
+    expect(apply.report.repairState).toBe('active');
+    expect(apply.report.summary.totalRecurringMonthly).toBe(0);
+  });
+
+  it('does not reject Locate or renew consent for volatile nonrepairable countdown copy', async () => {
+    document.querySelector('label')!.setAttribute('data-charge', '');
+    document.body.insertAdjacentHTML('beforeend', '<p data-countdown>Offer ends in 09:00</p>');
+    const scan = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!scan.ok) throw new Error(scan.error);
+    expect(scan.report.findings.some(item => item.ruleId === 'DP-004' && !item.isAutoRepairable)).toBe(true);
+    document.querySelector('[data-countdown]')!.textContent = 'Offer ends in 08:59';
+    const located = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, clearviewId: scan.report.financialCommitments[0].clearviewId });
+    if (!located.ok) throw new Error(located.error);
+    expect(located.report).toBe(scan.report);
+    expect(located.reportId).toBe(scan.reportId);
+    const apply = await request({ source: 'clearview-panel', action: 'apply', documentToken: scan.documentToken, reportId: scan.reportId, findingIds: scan.report.findings.filter(item => item.ruleId === 'DP-001').map(item => item.id) });
+    if (!apply.ok) throw new Error(apply.error);
+    expect(apply.report.summary.totalRecurringMonthly).toBe(0);
   });
 
 });

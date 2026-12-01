@@ -1,0 +1,832 @@
+{
+  "status": "PASS",
+  "startedAt": "2026-12-01T11:37:41.318Z",
+  "method": "Isolated unpacked Chromium; normal CDP Extensions.triggerAction toolbar activeTab grant; actual side-panel UI; local fictional forms; no permission expansion or API failure mocks.",
+  "checks": [
+    {
+      "name": "Extension uses only existing permissions",
+      "passed": true,
+      "permissions": [
+        "sidePanel",
+        "activeTab",
+        "scripting"
+      ]
+    },
+    {
+      "name": "Page access is denied before the toolbar grant",
+      "passed": true
+    },
+    {
+      "name": "Changed reviewed form action leaves choice selected and dispatches no events",
+      "passed": true,
+      "response": {
+        "ok": true,
+        "operation": {
+          "action": "apply",
+          "applied": 0,
+          "appliedNodes": 0,
+          "skipped": 1,
+          "conflicted": 0
+        }
+      },
+      "state": {
+        "first": true,
+        "second": true,
+        "label": null,
+        "price": "$29.99/mo",
+        "secondAction": "http://127.0.0.1:63773/second-order",
+        "events": [],
+        "submissions": 0,
+        "outlineCallbackCount": 0
+      }
+    },
+    {
+      "name": "Changed reviewed form action reports rejection or skipped repair",
+      "passed": true
+    },
+    {
+      "name": "Changed reviewed form method leaves choice selected and dispatches no events",
+      "passed": true,
+      "response": {
+        "ok": true,
+        "operation": {
+          "action": "apply",
+          "applied": 0,
+          "appliedNodes": 0,
+          "skipped": 1,
+          "conflicted": 0
+        }
+      },
+      "state": {
+        "first": true,
+        "second": true,
+        "label": null,
+        "price": "$29.99/mo",
+        "secondAction": "http://127.0.0.1:63773/second-order",
+        "events": [],
+        "submissions": 0,
+        "outlineCallbackCount": 0
+      }
+    },
+    {
+      "name": "Changed reviewed form method reports rejection or skipped repair",
+      "passed": true
+    },
+    {
+      "name": "First repair changes the next form context; later choice stays selected without events",
+      "passed": true,
+      "operation": {
+        "action": "apply",
+        "applied": 1,
+        "appliedNodes": 1,
+        "skipped": 1,
+        "conflicted": 0
+      },
+      "state": {
+        "first": false,
+        "second": true,
+        "label": null,
+        "price": "$29.99/mo",
+        "secondAction": "http://127.0.0.1:63773/changed-by-first-option",
+        "events": [
+          {
+            "type": "input",
+            "id": "first-extra",
+            "checked": false
+          },
+          {
+            "type": "change",
+            "id": "first-extra",
+            "checked": false
+          }
+        ],
+        "submissions": 0,
+        "outlineCallbackCount": 0
+      }
+    },
+    {
+      "name": "recheck: applied receipt records zero monthly and retains an owned label",
+      "passed": true
+    },
+    {
+      "name": "recheck: unchanged Locate preserves report ID and exact report data",
+      "passed": true
+    },
+    {
+      "name": "recheck: changed evidence is rejected by Locate",
+      "passed": true,
+      "response": {
+        "ok": false,
+        "code": "STALE_REPORT"
+      }
+    },
+    {
+      "name": "recheck: old zero receipt is visibly historical with Rescan recovery",
+      "passed": true,
+      "staleUI": {
+        "heading": "Previous scan — rescan needed",
+        "scope": "These amounts and option states come from the last scan, not a current or verified bill. Totals include only fixed USD charges identified then. Before you pay or agree, check the site’s final checkout or payment summary for the amount due now and each recurring charge, including its billing period.",
+        "totals": [
+          "Due now · last scan",
+          "$100.00",
+          "Monthly · last scan",
+          "$0.00"
+        ],
+        "recovery": true,
+        "error": "The page changed after this scan. Scan page again before locating a source or using these results."
+      }
+    },
+    {
+      "name": "recheck: stale Locate dispatches no option events or transaction",
+      "passed": true
+    },
+    {
+      "name": "recheck: explicit Rescan refreshes identity and keeps remaining Restore",
+      "passed": true
+    },
+    {
+      "name": "recheck: Rescan shows the host-rechecked monthly amount",
+      "passed": true
+    },
+    {
+      "name": "recheck: Restore keeps host choice/price while removing the remaining owned label",
+      "passed": true,
+      "hostState": {
+        "first": true,
+        "second": true,
+        "label": "Fictional reference",
+        "price": "$29.99/mo",
+        "secondAction": "http://127.0.0.1:63773/second-order",
+        "events": [
+          {
+            "type": "input",
+            "id": "first-extra",
+            "checked": false
+          },
+          {
+            "type": "change",
+            "id": "first-extra",
+            "checked": false
+          }
+        ],
+        "submissions": 0,
+        "outlineCallbackCount": 0
+      },
+      "after": {
+        "first": true,
+        "second": true,
+        "label": null,
+        "price": "$29.99/mo",
+        "secondAction": "http://127.0.0.1:63773/second-order",
+        "events": [
+          {
+            "type": "input",
+            "id": "first-extra",
+            "checked": false
+          },
+          {
+            "type": "change",
+            "id": "first-extra",
+            "checked": false
+          }
+        ],
+        "submissions": 0,
+        "outlineCallbackCount": 0
+      },
+      "operation": {
+        "action": "revert",
+        "restored": 1,
+        "conflicted": 1,
+        "detached": 0
+      }
+    },
+    {
+      "name": "price: applied receipt records zero monthly and retains an owned label",
+      "passed": true
+    },
+    {
+      "name": "price: unchanged Locate preserves report ID and exact report data",
+      "passed": true
+    },
+    {
+      "name": "price: changed evidence is rejected by Locate",
+      "passed": true,
+      "response": {
+        "ok": false,
+        "code": "STALE_REPORT"
+      }
+    },
+    {
+      "name": "price: old zero receipt is visibly historical with Rescan recovery",
+      "passed": true,
+      "staleUI": {
+        "heading": "Previous scan — rescan needed",
+        "scope": "These amounts and option states come from the last scan, not a current or verified bill. Totals include only fixed USD charges identified then. Before you pay or agree, check the site’s final checkout or payment summary for the amount due now and each recurring charge, including its billing period.",
+        "totals": [
+          "Due now · last scan",
+          "$100.00",
+          "Monthly · last scan",
+          "$0.00"
+        ],
+        "recovery": true,
+        "error": "The page changed after this scan. Scan page again before locating a source or using these results."
+      }
+    },
+    {
+      "name": "price: stale Locate dispatches no option events or transaction",
+      "passed": true
+    },
+    {
+      "name": "price: explicit Rescan refreshes identity and keeps remaining Restore",
+      "passed": true
+    },
+    {
+      "name": "Rescan retains the host price in excluded evidence",
+      "passed": true
+    },
+    {
+      "name": "price: Restore keeps host choice/price while removing the remaining owned label",
+      "passed": true,
+      "hostState": {
+        "first": false,
+        "second": true,
+        "label": "Fictional reference",
+        "price": "$39.99/mo",
+        "secondAction": "http://127.0.0.1:63773/second-order",
+        "events": [
+          {
+            "type": "input",
+            "id": "first-extra",
+            "checked": false
+          },
+          {
+            "type": "change",
+            "id": "first-extra",
+            "checked": false
+          }
+        ],
+        "submissions": 0,
+        "outlineCallbackCount": 0
+      },
+      "after": {
+        "first": false,
+        "second": true,
+        "label": null,
+        "price": "$39.99/mo",
+        "secondAction": "http://127.0.0.1:63773/second-order",
+        "events": [
+          {
+            "type": "input",
+            "id": "first-extra",
+            "checked": false
+          },
+          {
+            "type": "change",
+            "id": "first-extra",
+            "checked": false
+          }
+        ],
+        "submissions": 0,
+        "outlineCallbackCount": 0
+      },
+      "operation": {
+        "action": "revert",
+        "restored": 1,
+        "conflicted": 1,
+        "detached": 0
+      }
+    },
+    {
+      "name": "outline-callback: applied receipt records zero monthly and retains an owned label",
+      "passed": true
+    },
+    {
+      "name": "outline-callback: unchanged Locate preserves report ID and exact report data",
+      "passed": true
+    },
+    {
+      "name": "Real custom-element outline callback rechecks the option once",
+      "passed": true,
+      "hostState": {
+        "first": true,
+        "second": true,
+        "label": "Fictional reference",
+        "price": "$29.99/mo",
+        "secondAction": "http://127.0.0.1:63773/second-order",
+        "events": [
+          {
+            "type": "input",
+            "id": "first-extra",
+            "checked": false
+          },
+          {
+            "type": "change",
+            "id": "first-extra",
+            "checked": false
+          }
+        ],
+        "submissions": 0,
+        "outlineCallbackCount": 1
+      }
+    },
+    {
+      "name": "outline-callback: changed evidence is rejected by Locate",
+      "passed": true,
+      "response": {
+        "ok": false,
+        "code": "STALE_REPORT"
+      }
+    },
+    {
+      "name": "outline-callback: old zero receipt is visibly historical with Rescan recovery",
+      "passed": true,
+      "staleUI": {
+        "heading": "Previous scan — rescan needed",
+        "scope": "These amounts and option states come from the last scan, not a current or verified bill. Totals include only fixed USD charges identified then. Before you pay or agree, check the site’s final checkout or payment summary for the amount due now and each recurring charge, including its billing period.",
+        "totals": [
+          "Due now · last scan",
+          "$100.00",
+          "Monthly · last scan",
+          "$0.00"
+        ],
+        "recovery": true,
+        "error": "The page changed after this scan. Scan page again before locating a source or using these results."
+      }
+    },
+    {
+      "name": "outline-callback: stale Locate dispatches no option events or transaction",
+      "passed": true
+    },
+    {
+      "name": "Keyboard stale Locate retains a meaningful focus target",
+      "passed": true,
+      "before": {
+        "tag": "BUTTON",
+        "id": "",
+        "className": "source-link",
+        "text": "Optional support membership, billed monthly $29.99/mo",
+        "ariaLabel": "Find on Page: Optional support membership, billed monthly $29.99/mo",
+        "disabled": false,
+        "body": false,
+        "recoveryFocused": false,
+        "rect": {
+          "top": 397.90625,
+          "bottom": 456.6875,
+          "height": 58.78125
+        },
+        "outline": {
+          "style": "none",
+          "width": "3px"
+        },
+        "scrollY": 1597,
+        "viewportHeight": 857,
+        "busy": false,
+        "recovery": null
+      },
+      "busy": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "className": "source-link",
+          "text": "Optional support membership, billed monthly $29.99/mo",
+          "ariaLabel": "Find on Page: Optional support membership, billed monthly $29.99/mo",
+          "disabled": true,
+          "body": false,
+          "recoveryFocused": false,
+          "rect": {
+            "top": 397.921875,
+            "bottom": 456.703125,
+            "height": 58.78125
+          },
+          "outline": {
+            "style": "solid",
+            "width": "3px"
+          },
+          "scrollY": 1461,
+          "viewportHeight": 857,
+          "busy": true,
+          "recovery": null
+        }
+      ],
+      "after": {
+        "tag": "BUTTON",
+        "id": "",
+        "className": "scan-button recovery-scan",
+        "text": "Scan this page again",
+        "ariaLabel": null,
+        "disabled": false,
+        "body": false,
+        "recoveryFocused": true,
+        "rect": {
+          "top": 402.25,
+          "bottom": 454.25,
+          "height": 52
+        },
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        },
+        "scrollY": 578,
+        "viewportHeight": 857,
+        "busy": false,
+        "recovery": {
+          "top": 402.25,
+          "bottom": 454.25,
+          "height": 52,
+          "disabled": false
+        }
+      }
+    },
+    {
+      "name": "Keyboard Tab reaches the enabled Scan this page again recovery control",
+      "passed": true,
+      "firstTab": {
+        "tag": "SUMMARY",
+        "id": "",
+        "className": "",
+        "text": "How to check label and keyboard changes",
+        "ariaLabel": null,
+        "disabled": false,
+        "body": false,
+        "recoveryFocused": false,
+        "rect": {
+          "top": 667.828125,
+          "bottom": 735.828125,
+          "height": 68
+        },
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        },
+        "scrollY": 578,
+        "viewportHeight": 857,
+        "busy": false,
+        "recovery": {
+          "top": 402.25,
+          "bottom": 454.25,
+          "height": 52,
+          "disabled": false
+        }
+      },
+      "tabSteps": 2,
+      "reached": {
+        "tag": "BUTTON",
+        "id": "",
+        "className": "scan-button recovery-scan",
+        "text": "Scan this page again",
+        "ariaLabel": null,
+        "disabled": false,
+        "body": false,
+        "recoveryFocused": true,
+        "rect": {
+          "top": 402.25,
+          "bottom": 454.25,
+          "height": 52
+        },
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        },
+        "scrollY": 578,
+        "viewportHeight": 857,
+        "busy": false,
+        "recovery": {
+          "top": 402.25,
+          "bottom": 454.25,
+          "height": 52,
+          "disabled": false
+        }
+      }
+    },
+    {
+      "name": "Focused recovery scrolls into view with a 44px target and visible focus ring",
+      "passed": true,
+      "reached": {
+        "tag": "BUTTON",
+        "id": "",
+        "className": "scan-button recovery-scan",
+        "text": "Scan this page again",
+        "ariaLabel": null,
+        "disabled": false,
+        "body": false,
+        "recoveryFocused": true,
+        "rect": {
+          "top": 402.25,
+          "bottom": 454.25,
+          "height": 52
+        },
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        },
+        "scrollY": 578,
+        "viewportHeight": 857,
+        "busy": false,
+        "recovery": {
+          "top": 402.25,
+          "bottom": 454.25,
+          "height": 52,
+          "disabled": false
+        }
+      }
+    },
+    {
+      "name": "outline-callback: explicit Rescan refreshes identity and keeps remaining Restore",
+      "passed": true
+    },
+    {
+      "name": "outline-callback: Rescan shows the host-rechecked monthly amount",
+      "passed": true
+    },
+    {
+      "name": "outline-callback: Restore keeps host choice/price while removing the remaining owned label",
+      "passed": true,
+      "hostState": {
+        "first": true,
+        "second": true,
+        "label": "Fictional reference",
+        "price": "$29.99/mo",
+        "secondAction": "http://127.0.0.1:63773/second-order",
+        "events": [
+          {
+            "type": "input",
+            "id": "first-extra",
+            "checked": false
+          },
+          {
+            "type": "change",
+            "id": "first-extra",
+            "checked": false
+          }
+        ],
+        "submissions": 0,
+        "outlineCallbackCount": 1
+      },
+      "after": {
+        "first": true,
+        "second": true,
+        "label": null,
+        "price": "$29.99/mo",
+        "secondAction": "http://127.0.0.1:63773/second-order",
+        "events": [
+          {
+            "type": "input",
+            "id": "first-extra",
+            "checked": false
+          },
+          {
+            "type": "change",
+            "id": "first-extra",
+            "checked": false
+          }
+        ],
+        "submissions": 0,
+        "outlineCallbackCount": 1
+      },
+      "operation": {
+        "action": "revert",
+        "restored": 1,
+        "conflicted": 1,
+        "detached": 0
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "reviewed-form-action",
+      "completed": true
+    },
+    {
+      "name": "reviewed-form-method",
+      "completed": true
+    },
+    {
+      "name": "next-form-context",
+      "completed": true
+    },
+    {
+      "name": "applied-recheck-locate",
+      "completed": true
+    },
+    {
+      "name": "applied-price-locate",
+      "completed": true
+    },
+    {
+      "name": "applied-outline-callback-locate",
+      "completed": true
+    }
+  ],
+  "screenshots": [
+    "work/goal-cycle-29/extension-stale-2026-12-01T11-37-41.312Z/applied-recheck-locate.png",
+    "work/goal-cycle-29/extension-stale-2026-12-01T11-37-41.312Z/applied-price-locate.png",
+    "work/goal-cycle-29/extension-stale-2026-12-01T11-37-41.312Z/applied-outline-callback-locate.png",
+    "work/goal-cycle-29/extension-stale-2026-12-01T11-37-41.312Z/keyboard-stale-recovery-focused.png"
+  ],
+  "limitations": [
+    "Not an owner-installed Chrome or native Codex test.",
+    "Host mutations are controlled fixture buttons; no transaction or external account.",
+    "Profiles are closed and preserved, never deleted."
+  ],
+  "artifacts": {
+    "build": "1.0.0 (cv-6800f884cd8d0a56)",
+    "fixtureSha256": "16dea16b0a96c3af1bea76170a3dbea945a6d9f98594ca954bf37c3a27c39a0d",
+    "manifestSha256": "7cce851d22599efc9961fb7b6ca95d22713db41431a0dd0a07cdbcbb3c6a29f8",
+    "contentScriptSha256": "fe33a40ec24a48ce43c0495e2ebac7a5066b8dc27e27be1f893f9d75b63d9cde"
+  },
+  "browser": "Chrome/159.0.8154.6",
+  "extensionId": "ffjjfnbpckekaldfpkkgklihocmlaifp",
+  "keyboardRecovery": {
+    "before": {
+      "tag": "BUTTON",
+      "id": "",
+      "className": "source-link",
+      "text": "Optional support membership, billed monthly $29.99/mo",
+      "ariaLabel": "Find on Page: Optional support membership, billed monthly $29.99/mo",
+      "disabled": false,
+      "body": false,
+      "recoveryFocused": false,
+      "rect": {
+        "top": 397.90625,
+        "bottom": 456.6875,
+        "height": 58.78125
+      },
+      "outline": {
+        "style": "none",
+        "width": "3px"
+      },
+      "scrollY": 1597,
+      "viewportHeight": 857,
+      "busy": false,
+      "recovery": null
+    },
+    "busy": [
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "className": "source-link",
+        "text": "Optional support membership, billed monthly $29.99/mo",
+        "ariaLabel": "Find on Page: Optional support membership, billed monthly $29.99/mo",
+        "disabled": true,
+        "body": false,
+        "recoveryFocused": false,
+        "rect": {
+          "top": 397.921875,
+          "bottom": 456.703125,
+          "height": 58.78125
+        },
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        },
+        "scrollY": 1461,
+        "viewportHeight": 857,
+        "busy": true,
+        "recovery": null
+      }
+    ],
+    "after": {
+      "tag": "BUTTON",
+      "id": "",
+      "className": "scan-button recovery-scan",
+      "text": "Scan this page again",
+      "ariaLabel": null,
+      "disabled": false,
+      "body": false,
+      "recoveryFocused": true,
+      "rect": {
+        "top": 402.25,
+        "bottom": 454.25,
+        "height": 52
+      },
+      "outline": {
+        "style": "solid",
+        "width": "3px"
+      },
+      "scrollY": 578,
+      "viewportHeight": 857,
+      "busy": false,
+      "recovery": {
+        "top": 402.25,
+        "bottom": 454.25,
+        "height": 52,
+        "disabled": false
+      }
+    },
+    "firstTab": {
+      "tag": "SUMMARY",
+      "id": "",
+      "className": "",
+      "text": "How to check label and keyboard changes",
+      "ariaLabel": null,
+      "disabled": false,
+      "body": false,
+      "recoveryFocused": false,
+      "rect": {
+        "top": 667.828125,
+        "bottom": 735.828125,
+        "height": 68
+      },
+      "outline": {
+        "style": "solid",
+        "width": "3px"
+      },
+      "scrollY": 578,
+      "viewportHeight": 857,
+      "busy": false,
+      "recovery": {
+        "top": 402.25,
+        "bottom": 454.25,
+        "height": 52,
+        "disabled": false
+      }
+    },
+    "path": [
+      {
+        "tag": "SUMMARY",
+        "id": "",
+        "className": "",
+        "text": "How to check label and keyboard changes",
+        "ariaLabel": null,
+        "disabled": false,
+        "body": false,
+        "recoveryFocused": false,
+        "rect": {
+          "top": 667.828125,
+          "bottom": 735.828125,
+          "height": 68
+        },
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        },
+        "scrollY": 578,
+        "viewportHeight": 857,
+        "busy": false,
+        "recovery": {
+          "top": 402.25,
+          "bottom": 454.25,
+          "height": 52,
+          "disabled": false
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "className": "scan-button recovery-scan",
+        "text": "Scan this page again",
+        "ariaLabel": null,
+        "disabled": false,
+        "body": false,
+        "recoveryFocused": true,
+        "rect": {
+          "top": 402.25,
+          "bottom": 454.25,
+          "height": 52
+        },
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        },
+        "scrollY": 578,
+        "viewportHeight": 857,
+        "busy": false,
+        "recovery": {
+          "top": 402.25,
+          "bottom": 454.25,
+          "height": 52,
+          "disabled": false
+        }
+      }
+    ],
+    "reached": {
+      "tag": "BUTTON",
+      "id": "",
+      "className": "scan-button recovery-scan",
+      "text": "Scan this page again",
+      "ariaLabel": null,
+      "disabled": false,
+      "body": false,
+      "recoveryFocused": true,
+      "rect": {
+        "top": 402.25,
+        "bottom": 454.25,
+        "height": 52
+      },
+      "outline": {
+        "style": "solid",
+        "width": "3px"
+      },
+      "scrollY": 578,
+      "viewportHeight": 857,
+      "busy": false,
+      "recovery": {
+        "top": 402.25,
+        "bottom": 454.25,
+        "height": 52,
+        "disabled": false
+      }
+    }
+  },
+  "finishedAt": "2026-12-01T11:37:51.573Z"
+}

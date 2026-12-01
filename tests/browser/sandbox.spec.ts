@@ -27,7 +27,7 @@ async function apply(page: Page, removeAddons = false) {
   await dialog.getByRole('button', { name: 'Apply Selected Changes' }).click();
   await expect(dialog).not.toBeVisible();
   await expect(page.getByTestId('safe-toggle')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.protection-card>p').first()).toContainText(/[1-9]\d* page elements changed/);
+  await expect(page.locator('.protection-card>p').first()).toContainText(/[1-9]\d* page elements? changed/);
 }
 async function exportFile(page: Page, format: 'JSON' | 'Markdown' = 'JSON') {
   await page.getByLabel('Export report', { exact: true }).click();

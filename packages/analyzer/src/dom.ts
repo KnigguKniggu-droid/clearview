@@ -3,7 +3,7 @@ import type { AuditFinding, AuditReport, AuditRoot, FindingCategory, FindingSeve
 const ids = new WeakMap<Element, string>();
 const counters = new WeakMap<Document, number>();
 const reportRoots = new WeakMap<AuditReport, AuditRoot>();
-const reviewedTargets = new WeakMap<AuditReport, Map<string, { element: HTMLElement; signature: string }>>();
+const reviewedTargets = new WeakMap<AuditReport, Map<string, { element: HTMLElement; signature: string; checkbox?: CheckboxEvidence }>>();
 export function targetSignature(element: HTMLElement): string {
   const checkbox = element.tagName === 'INPUT' && (element as HTMLInputElement).type === 'checkbox';
   return JSON.stringify({
@@ -35,11 +35,39 @@ export function checkboxRowText(element: HTMLInputElement): string {
   return visibleText(checkboxRow(element), candidate => candidate.hasAttribute('data-receipt-total')
     || !candidate.querySelector('input[type="checkbox"]') && /^(?:subtotal|grand total|total due|total today|estimated total|order total|monthly total|total monthly|total\s*:)/i.test(visibleText(candidate)));
 }
+// Private reference evidence binds the reviewed choice to its actual form and
+// row controls. Equal text or copied DOM attributes do not transfer authority.
+export interface CheckboxEvidence { signature: string; ancestors: Element[]; controls: Element[]; form: HTMLFormElement | null }
+export function checkboxEvidence(element: HTMLInputElement): CheckboxEvidence {
+  const ancestors: Element[] = [];
+  for (let parent = element.parentElement; parent; parent = parent.parentElement) ancestors.push(parent);
+  const row = checkboxRow(element);
+  return {
+    form: element.form, ancestors, controls: Array.from(row.querySelectorAll('input, select, textarea, button')),
+    signature: JSON.stringify({
+      type: element.type, required: element.required, disabled: element.matches(':disabled'),
+      attributes: Object.fromEntries(['id', 'type', 'name', 'value', 'form', 'required', 'disabled', 'aria-disabled', 'aria-label', 'aria-labelledby', 'role'].map(name => [name, element.getAttribute(name)])),
+      label: labelText(element), accessibleName: accessibleName(element),
+      form: element.form ? ['id', 'action', 'method'].map(name => element.form!.getAttribute(name)) : null,
+      // A base change can redirect a relative action without changing its attribute.
+      resolvedFormAction: element.form?.action ?? null,
+      row: checkboxRowText(element),
+    }),
+  };
+}
+export function sameCheckboxEvidence(element: HTMLElement, evidence: CheckboxEvidence): boolean {
+  if (element.tagName !== 'INPUT' || (element as HTMLInputElement).type !== 'checkbox') return false;
+  const current = checkboxEvidence(element as HTMLInputElement);
+  return current.signature === evidence.signature && current.form === evidence.form
+    && current.ancestors.length === evidence.ancestors.length && current.ancestors.every((ancestor, index) => ancestor === evidence.ancestors[index])
+    && current.controls.length === evidence.controls.length && current.controls.every((control, index) => control === evidence.controls[index]);
+}
 export function registerReport(root: AuditRoot, report: AuditReport): AuditReport {
   reportRoots.set(report, root);
   reviewedTargets.set(report, new Map(report.findings.map(finding => {
     const element = findElement(root, finding.clearviewId)!;
-    return [finding.id, { element, signature: targetSignature(element) }];
+    return [finding.id, { element, signature: targetSignature(element),
+      ...(element.tagName === 'INPUT' && (element as HTMLInputElement).type === 'checkbox' ? { checkbox: checkboxEvidence(element as HTMLInputElement) } : {}) }];
   })));
   return report;
 }
@@ -47,7 +75,8 @@ export const isReportForRoot = (root: AuditRoot, report: AuditReport): boolean =
 export const reviewedFindingIds = (report: AuditReport): string[] => [...(reviewedTargets.get(report)?.keys() ?? [])];
 export function isFindingCurrent(root: AuditRoot, report: AuditReport, finding: AuditFinding): boolean {
   const target = reviewedTargets.get(report)?.get(finding.id);
-  return Boolean(target && target.element.isConnected && findElement(root, finding.clearviewId) === target.element && target.signature === targetSignature(target.element));
+  return Boolean(target && target.element.isConnected && findElement(root, finding.clearviewId) === target.element && target.signature === targetSignature(target.element)
+    && (!target.checkbox || sameCheckboxEvidence(target.element, target.checkbox)));
 }
 export const documentOf = (root: AuditRoot): Document => root.nodeType === 9 ? root as Document : root.ownerDocument!;
 export const elements = (root: AuditRoot): HTMLElement[] => [

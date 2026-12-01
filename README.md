@@ -12,7 +12,7 @@ The current direction is **Warm Civic Daylight**: readable Inter text, plain exp
 
 **Release status:** The app and source are published. See [the current verified release](docs/CURRENT_RELEASE.md) for the exact runtime, deployment, test results, and remaining limits. Select **Get extension** for installation, updates, and troubleshooting. The interface preserves explicit choices and explains local changes. Google AI critique informs the work; it is model advice, not a user study.
 
-The [cycle 24 extension update](docs/GOAL_CYCLE_24.md) reveals the source and inspector windows on explicit actions, preserves user attention during delayed requests and avoids duplicate inspectors after reveal failures. The extension build is `cv-2f52989d0ec56da2`; existing unpacked installations need an update and reload. Verification details are in the current release record.
+The [cycle 29 extension update](docs/GOAL_CYCLE_29.md) rejects changed financial-choice context and marks outdated Locate results as historical. Keyboard recovery returns to Rescan only when the user has not moved elsewhere. Existing unpacked installations need an update and reload. Use the installation guide and current release record to compare the running build with the available download. The earlier [window-reveal improvements](docs/GOAL_CYCLE_24.md) remain in place.
 
 The latest local review candidate is **cycle 22: 121.4 seconds at 1080p60**, with the original Liam soundtrack and all 37 caption cues. It keeps Review fully visible in the opening and retains the accepted closing improvement. All 300 opening pre-encode hashes match the accepted proof; all 6,984 retained hashes match cycle 21. Complete decode, audio preservation and final sampled visual review pass. The corrected captioned player passes its package, HTTP and short native playback/seek/caption checks.
 
@@ -36,6 +36,7 @@ npm run build
 npm run verify
 npx playwright install chromium
 npm run test:e2e
+npm run test:extension-stale
 npm run test:coverage -w @clearview/analyzer
 ```
 

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ClearView fictional stale-evidence fixture</title>
+  <style>
+    body { margin: 24px; color: #111827; background: white; font: 18px/1.6 system-ui,sans-serif; }
+    main { max-width: 900px; margin: auto; }
+    form { border: 1px solid #374151; padding: 20px; margin: 20px 0; }
+    label { display: block; margin: 14px 0; }
+    button,input { font: inherit; }
+    button { min-height: 44px; padding: 8px; margin: 5px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Fictional checkout for isolated extension tests</h1>
+  <p>No real transaction or personal data. Submissions are prevented.</p>
+  <form id="first-form" action="/original-order" method="post">
+    <p>Required setup fee: $100.00 one-time</p>
+    <label id="first-label"><input id="first-extra" name="extra" type="checkbox" checked> Optional support membership, billed monthly <cv-evidence-price id="first-price">$29.99/mo</cv-evidence-price></label>
+    <input id="unlabelled" name="fictional-note" placeholder="Fictional reference">
+  </form>
+  <form id="second-form" action="/second-order" method="post" hidden>
+    <label><input id="second-extra" name="second-extra" type="checkbox" checked> Optional equipment membership, billed monthly $9.99/mo</label>
+  </form>
+  <section aria-label="Host changes used by the test">
+    <button id="change-action" type="button">Change first form destination</button>
+    <button id="change-method" type="button">Change first form method</button>
+    <button id="host-recheck" type="button">Host reselects first option</button>
+    <button id="change-price" type="button">Host changes first price</button>
+    <button id="arm-next-form" type="button">Arm next form context change</button>
+    <button id="arm-outline-callback" type="button">Arm host outline response</button>
+  </section>
+</main>
+<script>
+  const first = document.querySelector('#first-extra');
+  const second = document.querySelector('#second-extra');
+  const firstForm = document.querySelector('#first-form');
+  const secondForm = document.querySelector('#second-form');
+  if (new URLSearchParams(location.search).has('two')) secondForm.hidden = false;
+  window.fixtureEvents = [];
+  window.fixtureSubmissions = 0;
+  window.nextFormArmed = false;
+  window.outlineCallbackArmed = false;
+  window.outlineCallbackCount = 0;
+  customElements.define('cv-evidence-price', class extends HTMLElement {
+    static get observedAttributes() { return ['style']; }
+    attributeChangedCallback() {
+      if (window.outlineCallbackArmed && this.style.outline) {
+        window.outlineCallbackArmed = false;
+        window.outlineCallbackCount++;
+        first.checked = true;
+      }
+    }
+  });
+  for (const box of [first, second]) for (const type of ['input', 'change']) box.addEventListener(type, event => {
+    window.fixtureEvents.push({ type: event.type, id: event.target.id, checked: event.target.checked });
+    if (window.nextFormArmed && event.target === first && !first.checked) secondForm.action = '/changed-by-first-option';
+  });
+  for (const form of [firstForm, secondForm]) form.addEventListener('submit', event => { event.preventDefault(); window.fixtureSubmissions++; });
+  document.querySelector('#change-action').onclick = () => { firstForm.action = '/changed-order'; };
+  document.querySelector('#change-method').onclick = () => { firstForm.method = 'get'; };
+  document.querySelector('#host-recheck').onclick = () => { first.checked = true; };
+  document.querySelector('#change-price').onclick = () => { document.querySelector('#first-price').textContent = '$39.99/mo'; };
+  document.querySelector('#arm-next-form').onclick = () => { window.nextFormArmed = true; };
+  document.querySelector('#arm-outline-callback').onclick = () => { window.outlineCallbackArmed = true; };
+</script>
+</body>
+</html>

@@ -1,3 +1,12 @@
+## Verified cycle29 lessons
+
+- Bind reviewed financial choices to the actual form, ancestor and row-control identities. Equal text and copied attributes do not transfer approval to replacement context.
+- Compare a form's resolved action as well as its literal attributes. A base URL can redirect a relative action without changing the action attribute. Do not invalidate an unchanged absolute action merely because baseURI changed.
+- A source highlight can trigger host custom-element reactions. Check evidence before and after those reactions before returning the retained report as current. A microtask checkpoint is bounded; it does not predict arbitrary future host changes.
+- Preserve the original review and repair snapshot when a Locate preflight detects drift. An explicit Rescan must refresh displayed evidence and retain conflict-aware Restore for still-owned changes.
+- Separate a harness setup timeout from demonstrated product failures. The first stale-evidence baseline had nine behavioral failures and one first-panel scan timeout; only the nine establish regressions.
+- When a stale response disables the initiating source control, carry its existing cancellable focus intent to the recovery action. A new focus request must not erase a user's intervening Tab, pointer, blur or navigation intent.
+
 ## Verified cycle24 lessons
 
 - An active tab and a focused browser window are separate states. Check the returned tab identity and current window before revealing it.

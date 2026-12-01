@@ -1165,6 +1165,22 @@ it('keeps pre-Apply consent visible and does not show post-change nonvisual guid
   expect(document.querySelector('.nonvisual-details')).toBeNull();
 });
 
+it('preserves an open review and explicit financial consent through unchanged Locate', async () => {
+  await click('.safe-button');
+  await click('[data-rule="DP-001"] input');
+  const selected = Array.from(document.querySelectorAll<HTMLInputElement>('#change-review input:checked')).map(input => input.closest('[data-rule]')?.getAttribute('data-rule'));
+  await click('.receipt .source-link');
+  expect(document.querySelector<HTMLElement>('#change-review')?.hidden).toBe(false);
+  expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')?.checked).toBe(true);
+  expect(Array.from(document.querySelectorAll<HTMLInputElement>('#change-review input:checked')).map(input => input.closest('[data-rule]')?.getAttribute('data-rule'))).toEqual(selected);
+  expect(document.querySelector('.error')).toBeNull();
+  await click('.apply-button');
+  const applied = sendMessage.mock.calls.at(-1)![1] as GuardRequest;
+  expect(applied.action).toBe('apply');
+  expect(applied.reportId).toBe('report-1');
+  expect(applied.findingIds).toContain(report.findings.find(item => item.ruleId === 'DP-001')!.id);
+});
+
 const completeApply: Extract<OperationResult, { action: 'apply' }> = { action: 'apply', applied: 10, appliedNodes: 7, skipped: 0, conflicted: 0 };
 async function applyResult(operation = completeApply, result: Partial<AuditReport> = {}) {
   await click('.safe-button');
@@ -1173,6 +1189,32 @@ async function applyResult(operation = completeApply, result: Partial<AuditRepor
   document.querySelector<HTMLButtonElement>('.apply-button')!.focus();
   await click('.apply-button');
 }
+
+it('marks stale Locate evidence historical and restores access to retained repairs after explicit Rescan', async () => {
+  await applyResult();
+  sendMessage.mockClear();
+  sendMessage.mockResolvedValueOnce({ ok: false, code: 'STALE_REPORT', error: 'The page changed after this scan. Scan page again before locating a source or using these results.' });
+  await click('.receipt .source-link');
+  expect(document.querySelector('#summary-title')?.textContent).toBe('Previous scan — rescan needed');
+  expect(document.querySelector('#receipt-title')?.textContent).toBe('Last-Scanned Amounts');
+  expect(document.querySelector('.operation-result')?.textContent).toContain('Previous operation.');
+  expect(document.querySelector('.summary-card')?.classList.contains('applied')).toBe(false);
+  expect(document.querySelector('.source-location-confirmation')).toBeNull();
+  expect(document.querySelector('.safe-button')).toBeNull();
+  expect((sendMessage.mock.calls[0][1] as GuardRequest).action).toBe('locate');
+  expect(sendMessage).toHaveBeenCalledTimes(1);
+  report = { ...report, repairState: 'partial', repairSummary: { ...report.repairSummary, nodes: 6 } };
+  await click('.recovery-scan');
+  expect(document.querySelector('.error')).toBeNull();
+  expect(document.querySelector('.safe-button')?.textContent).toBe('Restore Original Page');
+  expect(document.querySelector('#summary-title')?.textContent).toBe('Some selected changes were applied');
+  const restored = { ...report, safeModeActive: false, repairState: 'inactive' as const, repairSummary: { applied: 0, nodes: 0, skipped: 0, conflicted: 0 } };
+  sendMessage.mockResolvedValueOnce({ ...response({ action: 'revert', restored: 6, conflicted: 1, detached: 0 }), report: restored });
+  await click('.safe-button');
+  expect(sendMessage.mock.calls.map(call => (call[1] as GuardRequest).action)).toEqual(['locate', 'scan', 'revert']);
+  expect((sendMessage.mock.calls.at(-1)![1] as GuardRequest).documentToken).toBe('document-1');
+  expect(document.querySelector('.operation-result')?.textContent).toContain('1 later changes preserved');
+});
 
 it('shows a complete Apply result once while preserving its mounted polite announcement, limits, and Restore focus', async () => {
   const status = document.querySelector('.notice');
@@ -1381,6 +1423,72 @@ function focusDocumentBody() {
   if (previous === null) document.body.removeAttribute('tabindex');
   else document.body.setAttribute('tabindex', previous);
 }
+
+async function pendingStaleLocate(bound: boolean) {
+  if (bound) {
+    window.history.replaceState(null, '', '/?targetTabId=17');
+    chrome.tabs.get = vi.fn().mockResolvedValue({ id: 17, windowId: 1, title: 'Checkout', url: 'https://example.test/checkout' });
+    await act(async () => { root.render(createElement(SidePanelApp, { key: 'stale-locate-focus' })); });
+    await click('.scan-button');
+  }
+  await applyResult();
+  let finish: (value: GuardResponse) => void = () => {};
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  const trigger = document.querySelector<HTMLButtonElement>('.receipt .source-link')!;
+  trigger.focus();
+  await click('.receipt .source-link');
+  expect(trigger.disabled).toBe(true);
+  focusDocumentBody();
+  return { trigger, finish };
+}
+
+it.each([false, true])('restores recovery focus after stale Locate loses native focus (bound=%s)', async bound => {
+  const { finish } = await pendingStaleLocate(bound);
+  await act(async () => { finish({ ok: false, code: 'STALE_REPORT', error: 'The page changed. Scan again.' }); });
+  const recovery = document.querySelector<HTMLButtonElement>('.recovery-scan')!;
+  expect(recovery.disabled).toBe(false);
+  expect(document.activeElement).toBe(recovery);
+  expect(document.querySelector('#summary-title')?.textContent).toBe('Previous scan — rescan needed');
+  expect(document.querySelector('.source-location-confirmation')).toBeNull();
+});
+
+for (const bound of [false, true]) it.each(['help', 'filter', 'Tab', 'outside pointer', 'window blur', 'other tab'] as const)(`does not take stale Locate recovery focus after user attention moves via %s (bound=${bound})`, async movement => {
+  const { finish } = await pendingStaleLocate(bound);
+  const help = document.querySelector<HTMLElement>('.how-to-help summary')!;
+  const filter = document.querySelector<HTMLButtonElement>('.filters button[data-filter="money"]')!;
+  if (movement === 'help') help.focus();
+  else if (movement === 'filter') { filter.focus(); await act(async () => { filter.click(); }); }
+  else if (movement === 'Tab') document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+  else if (movement === 'outside pointer') help.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+  else if (movement === 'window blur') window.dispatchEvent(new Event('blur'));
+  else {
+    const activated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls.at(-1)![0];
+    await act(async () => { activated({ tabId: 99, windowId: 90 }); });
+  }
+  await act(async () => { finish({ ok: false, code: 'STALE_REPORT', error: 'The page changed. Scan again.' }); });
+  expect(document.querySelector('.recovery-scan')).not.toBeNull();
+  expect(document.activeElement).not.toBe(document.querySelector('.recovery-scan'));
+  if (movement === 'help') expect(document.activeElement).toBe(help);
+  if (movement === 'filter') { expect(document.activeElement).toBe(filter); expect(filter.getAttribute('aria-pressed')).toBe('true'); }
+});
+
+it.each([false, true])('discards stale Locate recovery intent after source navigation (bound=%s)', async bound => {
+  const { finish } = await pendingStaleLocate(bound);
+  const updated = vi.mocked(chrome.tabs.onUpdated.addListener).mock.calls.at(-1)![0];
+  await act(async () => { updated(bound ? 17 : 1, { status: 'loading' }, {} as chrome.tabs.Tab); });
+  await act(async () => { finish({ ok: false, code: 'STALE_REPORT', error: 'Old page reply' }); });
+  expect(document.querySelector('.recovery-scan')).toBeNull();
+  expect(document.querySelector('#summary-title')).toBeNull();
+  expect(document.querySelector('.error')).toBeNull();
+});
+
+it('does not move normal Locate focus on an unchanged successful response', async () => {
+  const { finish } = await pendingStaleLocate(false);
+  await act(async () => { finish(response()); });
+  expect(document.activeElement).toBe(document.body);
+  expect(document.querySelector('.recovery-scan')).toBeNull();
+  expect(document.querySelector('.source-location-confirmation')).not.toBeNull();
+});
 
 it.each([false, true])('offers an explicit in-card rescan and focuses its result without applying changes (empty=%s)', async empty => {
   expect(document.querySelector('.recovery-scan')).toBeNull();

@@ -1,4 +1,4 @@
-import { accessibleName, checkboxRow, checkboxRowText, documentOf, elementId, findElement, isFindingCurrent, isReportForRoot, isVisible, labelText, normalize, reviewedFindingIds, styleOf, targetSignature, visibleText } from './dom';
+import { checkboxEvidence, documentOf, elementId, findElement, isFindingCurrent, isReportForRoot, isVisible, normalize, reviewedFindingIds, sameCheckboxEvidence, styleOf, targetSignature, visibleText, type CheckboxEvidence } from './dom';
 import { auditDarkPatterns, canClearCheckbox } from './darkPatterns';
 import { auditAria, canRepairKeyboardControl } from './ariaAudit';
 import { auditContrast } from './contrast';
@@ -23,7 +23,6 @@ function signatureAfterWrite(signature: string, property: OwnedProperty, value: 
   }
   return JSON.stringify(evidence);
 }
-interface CheckboxEvidence { signature: string; ancestors: Element[]; controls: Element[]; form: HTMLFormElement | null }
 interface RuntimeRecord {
   element: HTMLElement;
   record: ElementRepairRecord;
@@ -35,30 +34,6 @@ interface RuntimeRecord {
 const active = new WeakMap<AuditRoot, RepairSnapshot>();
 const runtime = new WeakMap<RepairSnapshot, { root: AuditRoot; records: RuntimeRecord[] }>();
 const inScope = (root: AuditRoot, element: HTMLElement): boolean => element.isConnected && (root === element || root.contains(element));
-function checkboxEvidence(element: HTMLInputElement): CheckboxEvidence {
-  const ancestors: Element[] = [];
-  for (let parent = element.parentElement; parent; parent = parent.parentElement) ancestors.push(parent);
-  const row = checkboxRow(element);
-  const controls = Array.from(row.querySelectorAll('input, select, textarea, button'));
-  return {
-    form: element.form, ancestors, controls,
-    signature: JSON.stringify({
-      type: element.type, required: element.required, disabled: element.matches(':disabled'),
-      attributes: Object.fromEntries(['id', 'type', 'name', 'value', 'form', 'required', 'disabled', 'aria-disabled', 'aria-label', 'aria-labelledby', 'role'].map(name => [name, element.getAttribute(name)])),
-      label: labelText(element), accessibleName: accessibleName(element),
-      form: element.form ? ['id', 'action', 'method'].map(name => element.form!.getAttribute(name)) : null,
-      // Include a price beside a wrapping label, but do not borrow another choice's row.
-      row: checkboxRowText(element),
-    }),
-  };
-}
-function sameCheckboxEvidence(element: HTMLElement, evidence: CheckboxEvidence): boolean {
-  if (element.tagName !== 'INPUT' || (element as HTMLInputElement).type !== 'checkbox') return false;
-  const current = checkboxEvidence(element as HTMLInputElement);
-  return current.signature === evidence.signature && current.form === evidence.form
-    && current.ancestors.length === evidence.ancestors.length && current.ancestors.every((ancestor, index) => ancestor === evidence.ancestors[index])
-    && current.controls.length === evidence.controls.length && current.controls.every((control, index) => control === evidence.controls[index]);
-}
 function ownsChecked(entry: RuntimeRecord): boolean {
   return Boolean(entry.checked && (entry.element as HTMLInputElement).checked === entry.checked.after && sameCheckboxEvidence(entry.element, entry.checked.evidence));
 }
@@ -162,18 +137,25 @@ export function applySafeMode(root: AuditRoot, report: AuditReport, options: Rep
   const snapshot: RepairSnapshot = { appliedAt: Date.now(), records: [], outcomes: [], revertOutcomes: [] };
   const records: RuntimeRecord[] = [];
   const expected = new Map<HTMLElement, string>();
+  const expectedChoices = new Map<HTMLElement, CheckboxEvidence>();
+  const expectedCurrent = (element: HTMLElement): boolean => expected.get(element) === targetSignature(element)
+    && (!expectedChoices.has(element) || sameCheckboxEvidence(element, expectedChoices.get(element)!));
   active.set(root, snapshot);
   runtime.set(snapshot, { root, records });
   const ownedWrite = (element: HTMLElement, property: OwnedProperty, value: string | null | boolean, change: () => void): boolean => {
     const signature = expected.get(element);
     const choice = records.find(entry => entry.element === element && entry.checked && sameCheckboxEvidence(element, entry.checked.evidence));
-    const wasCurrent = signature !== undefined && targetSignature(element) === signature;
+    const wasCurrent = signature !== undefined && expectedCurrent(element);
     change();
     // Predict only the intended field delta. Attribute callbacks and checkbox
     // events may change other evidence, which must never acquire authorization.
-    if (wasCurrent) expected.set(element, signatureAfterWrite(signature, property, value));
+    if (wasCurrent) {
+      expected.set(element, signatureAfterWrite(signature, property, value));
+      const context = expectedChoices.get(element);
+      if (context) expectedChoices.set(element, { ...context, signature: signatureAfterWrite(context.signature, property, value) });
+    }
     if (choice?.checked) choice.checked.evidence.signature = signatureAfterWrite(choice.checked.evidence.signature, property, value);
-    return inScope(root, element) && (!wasCurrent || expected.get(element) === targetSignature(element));
+    return inScope(root, element) && (!wasCurrent || expectedCurrent(element));
   };
   const capture = (element: HTMLElement): RuntimeRecord => {
     const existing = records.find(entry => entry.element === element);
@@ -219,6 +201,7 @@ export function applySafeMode(root: AuditRoot, report: AuditReport, options: Rep
     });
     if (!element || !eligible.length) continue;
     expected.set(element, targetSignature(element));
+    if (element.tagName === 'INPUT' && (element as HTMLInputElement).type === 'checkbox') expectedChoices.set(element, checkboxEvidence(element as HTMLInputElement));
     planned.push({ id, element, findings: eligible });
   }
   for (const { id, element, findings } of planned) {
@@ -227,7 +210,7 @@ export function applySafeMode(root: AuditRoot, report: AuditReport, options: Rep
     for (const finding of findings) {
       const rule = finding.ruleId;
       let failure: string | undefined;
-      if (!inScope(root, element) || !isVisible(element) || expected.get(element) !== targetSignature(element)) {
+      if (!inScope(root, element) || !isVisible(element) || !expectedCurrent(element)) {
         snapshot.outcomes.push({ findingId: finding.id, clearviewId: id, status: 'skipped', reason: 'Page evidence changed. Rescan before choosing this repair.' });
         continue;
       }
@@ -245,6 +228,10 @@ export function applySafeMode(root: AuditRoot, report: AuditReport, options: Rep
         const checkbox = element as HTMLInputElement;
         if (element.tagName !== 'INPUT' || checkbox.type !== 'checkbox' || !canClearCheckbox(checkbox)) {
           snapshot.outcomes.push({ findingId: finding.id, clearviewId: id, status: 'skipped', reason: 'This choice is no longer eligible to clear.' });
+          continue;
+        }
+        if (!expectedCurrent(checkbox)) {
+          snapshot.outcomes.push({ findingId: finding.id, clearviewId: id, status: 'skipped', reason: 'Page evidence changed. Rescan before choosing this repair.' });
           continue;
         }
         const before = checkbox.checked;
