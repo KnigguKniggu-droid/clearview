@@ -1,3 +1,9 @@
+# Cycle 21 — verified local media candidate
+
+The full goal remains active. The app runtime below is unchanged. The complete local cycle 21 candidate fixes the closing Review-control obstruction and retains Liam, 1080p60 and all 37 caption cues. All 6,740 earlier pre-encode hashes and 544 accepted-proof hashes pass. Full decode, timestamps, BT.709 metadata, video/AAC packet identity and audio level checks pass. Root and independent sampled visual review accept the ending improvement. See docs/GOAL_CYCLE_21.md and docs/evidence/video-cycle21.json.
+
+The separate captioned player passes ten built static checks, 37-cue/transcript identity, all 11 output/eight input bindings and nine actual HTTP file identities. Its local preview runs at http://127.0.0.1:4197/; the app preview was queued for this chat. Existing R15 and its 4196 player remain intact. No media job remains. Opening clipping at frames 210/299, inherited fades, small source copy, listening and continuous playback remain unresolved. Same-conversation Google proposal review succeeded; candidate-image review is pending the browser URL-verification stop. Public video hosting, final submission and eligibility remain separate. Source publication closure is recorded in work/goal-cycle-21/CLOSED.md when complete.
+
 # Cycle 20 — repeated export feedback published
 
 Runtime `1db18fbe169fcb7e84ff789487cdb9286345e863` is deployed Ready at `dpl_DJ97hQQPXrdEiAETY2JdmJW1HK8t`. Runtime CI 46592723310 succeeded. 458 tests/lint/types/build,79 local and79 production browser tests,52 extension runtime,39 fallback,13 contrastgroups and34 focused extension checks pass.39publicfiles,8routes,3missing404s and2old/current opt-in/Apply/exactRestore flows pass. Next predecessor: W/work/vercel-goal-cycle-20. See docs/GOAL_CYCLE_20.md and docs/CURRENT_RELEASE.md.

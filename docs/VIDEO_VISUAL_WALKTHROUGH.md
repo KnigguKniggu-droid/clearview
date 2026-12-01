@@ -1,4 +1,4 @@
-# R15 visual walkthrough
+# Current local candidate visual walkthrough
 
 These notes describe selected visual details in the recorded ClearView prototype. They are separate from the spoken narration. Times are approximate scene ranges. They do not describe every visual detail or establish full accessibility conformance.
 
@@ -22,8 +22,8 @@ The scene is labeled Earlier prototype · W3C example. A W3C teaching page sits 
 
 ## 01:51–02:01 — Where to try ClearView
 
-The closing screen shows ClearView, the line Understand the page before you agree, and the demo address beside a recorded app preview. The film does not show how to install the extension.
+The closing screen shows ClearView, the line Understand the page before you agree, and the demo address beside a newer recording of the medical sample. The fictional portal scrolls to the membership, which stays selected. The complete Review Suggested Changes control remains visible. This closing scene invites viewers to try the demo; it does not apply changes or show extension installation.
 
 [Open the live demo](https://clearview-brown.vercel.app/)
 
-[Verification and limits](GOAL_CYCLE_16.md). The local captioned review player includes these notes alongside the original narration and in its text download. Public film hosting remains pending separate authorization.
+[Verification and limits](GOAL_CYCLE_21.md). The separate local captioned review player includes these notes alongside the original narration and in its text download. Public film hosting remains pending separate authorization. The preceding R15 walkthrough remains in its preserved local package.

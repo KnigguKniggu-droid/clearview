@@ -1,3 +1,9 @@
+## Cycle 21 — current complete local review candidate
+
+The new 121.4-second 1080p60 candidate repairs the closing Review-control obstruction. All 6,740 earlier pre-encode hashes match R15 and all 544 ending hashes match the accepted proof. Full decode, timestamps, color metadata, copy-mux packet identity and measured audio levels pass. Original Liam audio and 37 caption cues remain unchanged. The separate captioned player passes its package and local HTTP checks. See [cycle 21 results and remaining limits](GOAL_CYCLE_21.md) and [bound evidence](evidence/video-cycle21.json).
+
+Root and independent sampled review accept this ending-only improvement. Opening clipping at frames 210/299, inherited fades and fine source text at small size remain visual debt. Human listening and continuous playback remain UNKNOWN. The candidate is local; public hosting and final submission remain separate. Historical sections below describe R15 and its predecessors.
+
 ## Cycle 16 — selected visual walkthrough
 
 The local player and text download now include five source-checked visual notes, separate from verbatim narration. Ten static and30 controller/server checks pass. Native320/768/1440 layouts fit; keyboard links reach the walkthrough and transcript. All17 frozen files,11 outputs,6 inputs and37 cues are verified. This does not establish a complete descriptive transcript or audio-description track. See [walkthrough](VIDEO_VISUAL_WALKTHROUGH.md) and [cycle16 evidence](GOAL_CYCLE_16.md).
@@ -24,7 +30,7 @@ R15 is unchanged. Its MP4 has video and audio streams only. The complete SRT sid
 
 # Demo video verification
 
-## R15 — current local revision, December 1, 2026
+## R15 — preserved preceding local revision, December 1, 2026
 
 **R15 supersedes R14 as the latest complete local film.** Its frozen package is `outputs/ClearView-Demo-R15` beside this repository. The earlier pending-render and provisional-coverage notes below remain historical records; they do not describe the current R15 delivery. Public video hosting and final Devpost submission still require separate authorization and eligibility confirmation.
 

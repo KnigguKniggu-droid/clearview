@@ -1,10 +1,19 @@
 # Submission and release evidence
 
-## Current release and submission state — November 30, 2026
+## Current release and submission state — December 1, 2026
 
-The app and source are public. See [current release evidence](CURRENT_RELEASE.md) for the exact runtime, deployment, test counts, and limits; older dated tables below are historical. R15 is the latest complete local review film at 121.4 seconds and 1080p60 with unchanged Liam narration. Its revised medical sequence, complete decode, stream identity and bounded final visual checks pass. Human listening and continuous playback remain UNKNOWN. See [video verification](VIDEO_VERIFICATION.md). The owner supplied Kartikeya Lathi as the participant name. Eligibility remains unconfirmed. No public video upload or Devpost submission has been made.
+The app and source are public. See [current release evidence](CURRENT_RELEASE.md) for the exact runtime, deployment, test counts, and limits; older dated tables below are historical. The [cycle 21 local review candidate](GOAL_CYCLE_21.md) is complete at 121.4 seconds and 1080p60 with unchanged Liam narration. Full decode, frame comparisons, audio preservation and sampled ending review pass. Opening clipping and other visual limits remain explicit. R15 is preserved. Human listening and continuous playback remain UNKNOWN. See [video verification](VIDEO_VERIFICATION.md). The owner supplied Kartikeya Lathi as the participant name. Eligibility remains unconfirmed. No public video upload or Devpost submission has been made.
 
-Primary event, rules, and schedule pages were rechecked on November 29. The deadline remains December 1 at 5 PM PST / 7 PM CST. A video or live demo is accepted. No fixed video duration, 60 fps requirement, or mandatory hosting platform was found. Student eligibility and the legal age of majority still require owner confirmation. The [schedule](https://code-for-change-global.devpost.com/details/dates) lists winners on December 5, while the rules retain November 21. The inconsistency is unresolved. Historical release sections below do not override this release.
+The [event page](https://code-for-change-global.devpost.com/) and [schedule](https://code-for-change-global.devpost.com/details/dates) were rechecked on December 1 at 07:24 UTC. The deadline remains December 1 at 5 PM PST / 7 PM CST. The event accepts a video or live demo link. No fixed video duration, 60 fps requirement, or mandatory hosting platform was found on the event page. Student eligibility and the legal age of majority still require owner confirmation. The schedule lists winners on December 5; the rules last checked on November 29 listed November 21. That earlier inconsistency has not been resolved by a new rules-page check. Historical release sections below do not override this release.
+
+## Try the current demo
+
+1. Open the [live demo](https://clearview-brown.vercel.app/) and select **1. Medical Bill**.
+2. Select **Review Suggested Changes**. The option to remove the membership starts unchecked. Select that option explicitly if you want the local change, then select **Apply Selected Changes**.
+3. Compare the simulated amounts. The $149 fee remains included and the due-today amount stays $334. Removing the selected membership changes the identified monthly amount from $29.99 to $0. These are fictional page amounts, not a refund or a verified provider bill.
+4. Select **Restore Original Page** to revert recorded changes that still match. Later conflicting page changes are preserved.
+
+For Chrome testing, select **Get extension** and follow the installation guide. The website does not install or update the extension automatically. On real websites, changing a checkbox can trigger the site's own behavior. A local page change does not establish a real subscription cancellation.
 
 ## Verified event facts
 

@@ -1,0 +1,84 @@
+{
+  "status": "ACCEPTED_LOCAL_REVIEW_CANDIDATE_WITH_REMAINING_VISUAL_DEBT",
+  "runtimeChanged": false,
+  "movie": {
+    "filename": "ClearView-Cycle21-Candidate-1080p60.mp4",
+    "sha256": "60e71a27a646e41c2aad1f38986862cce642a2b8969aa09ee047102c86245b83",
+    "bytes": 40122019,
+    "frames": 7284,
+    "fps": 60,
+    "width": 1920,
+    "height": 1080,
+    "durationSeconds": 121.4
+  },
+  "technicalReportSha256": "94b831788d1d0729aec1f0e9db77ab5af47c04db714e7fbb78579e81ad19de47",
+  "independentVisualReviewSha256": "26b5382162af08d7fa65949b4535b09ae9f3ceaa5122340d256ee879f8836b42",
+  "preEncodeMatches": {
+    "archivedEarlierFrames": 6740,
+    "acceptedEndingFrames": 544
+  },
+  "decodeExit": 0,
+  "copyMuxPacketIdentity": {
+    "videoPackets": 7284,
+    "frozenAudioPackets": 5692,
+    "scope": "Packet data hashes, PTS/DTS/duration, sizes and flags checked by unmodified v14 helper"
+  },
+  "audio": {
+    "reencoded": false,
+    "integratedLufs": -14.17,
+    "truePeakDbtp": -1.37,
+    "loudnessRangeLu": 4.0,
+    "analysisOnly": true,
+    "humanListening": "UNKNOWN"
+  },
+  "captions": {
+    "cues": 37,
+    "srtSha256": "f34b66dddd2122186b4c18aaf0f0836bdac7c604747c921e1a9c33818125d366",
+    "regenerated": false
+  },
+  "visual": {
+    "independentContacts": 19,
+    "independentNativeAnchors": 8,
+    "classificationRetained": {
+      "includedFrames": 4443,
+      "totalFrames": 7284,
+      "newEndingCredit": 0
+    },
+    "closingHoldFrames": 64,
+    "remainingDebt": [
+      "Opening Review-control clipping at frames 210 and 299",
+      "Inherited text fades",
+      "Fine source text limited at 640px"
+    ],
+    "continuousPlayback": "UNKNOWN"
+  },
+  "player": {
+    "staticChecks": 10,
+    "unchangedMockedControllerServerChecks": 30,
+    "outputFilesVerified": 11,
+    "buildInputsVerified": 8,
+    "httpFilesVerified": 9,
+    "rangeChecks": 2,
+    "browserInteraction": "NOT_RETESTED_FOR_THIS_PACKAGE",
+    "manifestSha256": "e2653b0424a605710759b18f58269216fb1a7429332752a4bafedd1ba0af6f2d"
+  },
+  "closingSource": {
+    "runtime": "1db18fbe169fcb7e84ff789487cdb9286345e863",
+    "outputRangeEndExclusive": [
+      6740,
+      7284
+    ],
+    "financialChoice": "MEMBERSHIP_REMAINS_SELECTED_NO_APPLY",
+    "earlierSections": "Retain historical prototype revisions"
+  },
+  "googleReview": {
+    "proposalReviewedInExistingConversation": true,
+    "actualCandidateImages": "PENDING_BROWSER_URL_VERIFICATION"
+  },
+  "publicMovieHosted": false,
+  "finalSubmissionMade": false,
+  "image": {
+    "path": "video-cycle21-ending-6950.jpg",
+    "sha256": "2a2267878177ef733e7a960f20d4e012a8d52a43f3e331b4151b2a40d57dd10e"
+  }
+}
