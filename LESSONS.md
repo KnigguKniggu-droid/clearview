@@ -172,3 +172,11 @@ Optional verification instructions may use native details when immediate recover
 - Native browser zoom is distinct from CSS scale or viewport emulation. Record setZoom/getZoom, CSS viewport dimensions and devicePixelRatio. An inspector-tab zoom result does not establish docked side-panel zoom inheritance.
 - A fullscreen failure notice is recovery, not a diagnosis. A controlled Permissions Policy denial and an owner-browser TypeError can share an error event without sharing a cause. Keep native controls and the transcript available.
 - Google image review missed the transient contrast concern because its supplied samples did not show that web state. Treat AI critique as suggestions; retain independent rendered measurements and explicit scope corrections.
+
+
+## Focus recovery and enabled-control transitions — cycle13
+
+- Disabled-to-enabled and filter-selection transitions can fail contrast even after primary Apply/Restore transitions pass. Record actual frames in both filter directions and after re-enabling a choice-dependent action. Require enabled samples fully inside the viewport over a sufficient time span.
+- Closing an export disclosure hides its focused child. Return focus to the surviving summary. On async import, use both operation identity and later user intent; BODY alone does not prove the user stayed idle. A pointer click on nonfocusable content can leave BODY focused deliberately.
+- Immediate focus recovery and subsequent Tab order are different checks. Cycle13 fixed focus loss but exposed a separate narrow-screen DOM/visual-order jump. Test Tab and Shift+Tab by section; do not make noninteractive headings into Tab stops merely to match a suggested sequence.
+- Windows curation must read JSON explicitly as UTF-8. The raw focus evidence contained U+00B7 correctly; implicit decoding added U+00C2 in a summary. Preserve the original receipt and correct only the derived fields.

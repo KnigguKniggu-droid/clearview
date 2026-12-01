@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_FINAL_FROZEN_BUILD",
+  "recordedAt": "2026-12-01T04:24:22.804Z",
+  "browser": "Chrome/159.0.8154.6",
+  "change": "Keep background and foreground state changes synchronous for extension filter buttons and Apply. Preserve border-color180ms and transform100ms.",
+  "command": {
+    "value": "npm run test:contrast-extension",
+    "exitCode": 0,
+    "log": {
+      "path": "work/goal-cycle-13/control-transition-final-ci-2026-12-01T04-23-36.625Z.log",
+      "sha256": "2759e594b3f7f06f12bfdcadcdf4c678d8bf0dd16b511b054ea981279782dfd4"
+    }
+  },
+  "finalRun": {
+    "startedAt": "2026-12-01T04:23:37.386Z",
+    "finishedAt": "2026-12-01T04:23:41.078Z",
+    "actualGroups": 13,
+    "checks": [
+      {
+        "name": "UI scan shows only two supported failing examples",
+        "passed": true
+      },
+      {
+        "name": "Unknown backgrounds and foregrounds do not create contrast findings; opaque supported cover still does",
+        "passed": true
+      },
+      {
+        "name": "A reviewed known color becoming unknown rejects Apply without source style changes",
+        "passed": true
+      },
+      {
+        "name": "Enabled fully visible Charges & choices stays at7:1 through select-money",
+        "frames": 59,
+        "duration": 227.69999999999993,
+        "minimum": 12.388547124695814,
+        "passed": true
+      },
+      {
+        "name": "Enabled fully visible All items stays at7:1 through select-money",
+        "frames": 59,
+        "duration": 227.69999999999993,
+        "minimum": 17.73971700407407,
+        "passed": true
+      },
+      {
+        "name": "Enabled fully visible All items stays at7:1 through select-all",
+        "frames": 58,
+        "duration": 229.80000000000007,
+        "minimum": 12.388547124695814,
+        "passed": true
+      },
+      {
+        "name": "Enabled fully visible Charges & choices stays at7:1 through select-all",
+        "frames": 58,
+        "duration": 229.80000000000007,
+        "minimum": 17.73971700407407,
+        "passed": true
+      },
+      {
+        "name": "Enabled fully visible Apply Selected Changes stays at7:1 through enable-apply",
+        "frames": 83,
+        "duration": 321.9000000000001,
+        "minimum": 8.856708611655117,
+        "passed": true
+      },
+      {
+        "name": "Explicit Apply changes only the two supported failing examples",
+        "passed": true
+      },
+      {
+        "name": "Restore returns every sample and the ancestor to exact original inline styles",
+        "passed": true
+      },
+      {
+        "name": "Enabled visible Restore Original Page stays at7:1 through apply render frames",
+        "frames": 72,
+        "duration": 341.4000000000001,
+        "minimum": 11.3084004292945,
+        "passed": true
+      },
+      {
+        "name": "Enabled visible Review Suggested Changes stays at7:1 through restore render frames",
+        "frames": 60,
+        "duration": 231.5999999999999,
+        "minimum": 8.856708611655117,
+        "passed": true
+      },
+      {
+        "name": "Restore preserves the complete later host-edited style while exactly restoring the still-owned target",
+        "passed": true
+      }
+    ]
+  },
+  "sourceFiles": [
+    {
+      "path": "apps/extension/src/sidepanel/index.css",
+      "sha256": "731dd23c36bb1407fbc6823411e6e8508b2c68899e1532ff5bf885a3695f8545"
+    },
+    {
+      "path": "tests/browser/contrast-extension.mjs",
+      "sha256": "26f9de934449acb00cffa7a9dbd50efda588c4c47486653b178471e1ca825e18"
+    }
+  ],
+  "finalDistribution": {
+    "root": "apps/extension/dist",
+    "files": [
+      {
+        "path": "assets/index-BMEMc3kM.css",
+        "bytes": 20743,
+        "sha256": "8265cc07463ea353929a498ca6ce6a63818c40b2d91ad55055f8d94b4b61477d"
+      },
+      {
+        "path": "assets/index-DFzIz_sg.js",
+        "bytes": 275021,
+        "sha256": "5db88bb7432a2c5cd6c2f2b04a379e689031753a275ad81fc29249311c6272e7"
+      },
+      {
+        "path": "background.js",
+        "bytes": 3778,
+        "sha256": "5642c75277c1dc31a210517fcf27e0b637fec2ec2afe04af69e82c4a776ac43f"
+      },
+      {
+        "path": "contentScript.js",
+        "bytes": 36197,
+        "sha256": "604b766741043d4f6f4e1504da1f261b0e2699bc0fa43c7a5fc41e9e2974769c"
+      },
+      {
+        "path": "fonts/IBM-Plex-NOTICE.txt",
+        "bytes": 904,
+        "sha256": "74f306d171ab67491ac007c09779ca6b19059368b1fab1a71ce2b01d15b80787"
+      },
+      {
+        "path": "fonts/IBM-Plex-OFL.txt",
+        "bytes": 4456,
+        "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+      },
+      {
+        "path": "fonts/ibm-plex.css",
+        "bytes": 2654,
+        "sha256": "ee78818f962ac88f7d4dd59ad4f72e874ba97c90f1c26602015229b4a2ff12d8"
+      },
+      {
+        "path": "fonts/IBMPlexMono-400.woff2",
+        "bytes": 14648,
+        "sha256": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f"
+      },
+      {
+        "path": "fonts/IBMPlexMono-500.woff2",
+        "bytes": 14904,
+        "sha256": "6e618344335cc436ffd25deba4f4cb5a60ca6c3a4832e67f236ca43922f74eea"
+      },
+      {
+        "path": "fonts/IBMPlexMono-600.woff2",
+        "bytes": 15588,
+        "sha256": "cecb8f0bc58b996a828bc0a23e2814e4acec33f0f531adf565c0248e242061e1"
+      },
+      {
+        "path": "fonts/IBMPlexSans-400.woff2",
+        "bytes": 45712,
+        "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+      },
+      {
+        "path": "fonts/IBMPlexSans-500.woff2",
+        "bytes": 45712,
+        "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+      },
+      {
+        "path": "fonts/IBMPlexSans-600.woff2",
+        "bytes": 45712,
+        "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+      },
+      {
+        "path": "fonts/IBMPlexSans-700.woff2",
+        "bytes": 45712,
+        "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+      },
+      {
+        "path": "fonts/Inter-latin.woff2",
+        "bytes": 48256,
+        "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+      },
+      {
+        "path": "fonts/Inter-OFL.txt",
+        "bytes": 4377,
+        "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+      },
+      {
+        "path": "fonts/Manrope-OFL.txt",
+        "bytes": 4386,
+        "sha256": "d6a309fcfb963d329a93baf9df66fa5f3c23a4be2b5f67edf24d6cafecde12ac"
+      },
+      {
+        "path": "fonts/Manrope-Variable.woff2",
+        "bytes": 53824,
+        "sha256": "af9e02c20829b5559efe9ffe337ec3711e3034bab476759e2fa85528bdf21147"
+      },
+      {
+        "path": "icons/icon-128.png",
+        "bytes": 1732,
+        "sha256": "1b822b3ea5446c494dbf1efbcd5a132265dacd65c280aa769abb985c0e31ce0f"
+      },
+      {
+        "path": "icons/icon-16.png",
+        "bytes": 326,
+        "sha256": "9f5f0df6730f85f8a6abe07e5fe5405bd6e4e1332bef9e72c947dd03f77ca12e"
+      },
+      {
+        "path": "icons/icon-32.png",
+        "bytes": 539,
+        "sha256": "a2a0907b78a6bbaa76cd0f91280333d6432dba604e908c60964a89dd412667db"
+      },
+      {
+        "path": "icons/icon-48.png",
+        "bytes": 741,
+        "sha256": "fa84b12d9b21e67c575737cbb4d88947fc7d8e02c4d9eac73529d9fd22716d42"
+      },
+      {
+        "path": "index.html",
+        "bytes": 367,
+        "sha256": "ad7f71d38ea84c87c7607ead074f12717d55aaf8e2d0b3cee9a38f7acfa0e40e"
+      },
+      {
+        "path": "manifest.json",
+        "bytes": 826,
+        "sha256": "28975e44d1d56b2fc6d4229d22e8a361680efe4555543a6e67fe48ec2043d64c"
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.txt",
+        "bytes": 22393,
+        "sha256": "719a0aab18279bc9e42090fa84fb7aae9f72c58fb501d6fb77a2f61fe26e91ff"
+      }
+    ],
+    "currentHashesAndSizesVerified": true,
+    "matchesInitialGreenAndPrivateGreen": true
+  },
+  "provenance": {
+    "red": {
+      "path": "test-results/contrast-extension-2026-12-01T04-17-46.480Z/receipt.json",
+      "sha256": "b0d865c7286bf01bfa98bd48f1a5674061b3ac3dca2cc466042b987d5561c4b1"
+    },
+    "green": {
+      "path": "test-results/contrast-extension-2026-12-01T04-18-10.274Z/receipt.json",
+      "sha256": "6eedd44e899bf3dcc7cdcf6e3ea44f3e8dd8e4bc15406cce60e28b293b75f36a"
+    },
+    "final": {
+      "path": "test-results/contrast-extension-2026-12-01T04-23-37.384Z/receipt.json",
+      "sha256": "9ddce844030e887df1d2bcd04ec542003aefb07bf060c9d5fbb8d12b98ef783f"
+    },
+    "privateBefore": {
+      "path": "work/goal-cycle-13/control-transition-2026-12-01T04-15-11.296Z/receipt.json",
+      "sha256": "ebe9cf627e4b47c3a5eac5a5b6224a9ea342781ee0c15689e3ec158db3968e24"
+    },
+    "privateAfter": {
+      "path": "work/goal-cycle-13/control-transition-2026-12-01T04-18-14.554Z/receipt.json",
+      "sha256": "c1ec7f0fad0ecb3b795581a77cae399f74f56773211662d5b944cedff22adacb"
+    }
+  },
+  "red": {
+    "exitCode": 1,
+    "fullyVisibleEnabledStateFailures": [
+      {
+        "name": "Enabled fully visible Charges & choices stays at7:1 through select-money",
+        "minimum": 1,
+        "frames": 60,
+        "duration": 231.5
+      },
+      {
+        "name": "Enabled fully visible All items stays at7:1 through select-money",
+        "minimum": 2.0029694756728507,
+        "frames": 60,
+        "duration": 231.5
+      },
+      {
+        "name": "Enabled fully visible All items stays at7:1 through select-all",
+        "minimum": 1,
+        "frames": 58,
+        "duration": 225.89999999999998
+      },
+      {
+        "name": "Enabled fully visible Charges & choices stays at7:1 through select-all",
+        "minimum": 1.4319449105303903,
+        "frames": 58,
+        "duration": 225.89999999999998
+      },
+      {
+        "name": "Enabled fully visible Apply Selected Changes stays at7:1 through enable-apply",
+        "minimum": 1.238090749353873,
+        "frames": 83,
+        "duration": 321.89999999999986
+      }
+    ]
+  },
+  "privateMedicalProbe": {
+    "beforeFrames": 593,
+    "beforeEnabledVisibleFailures": 110,
+    "afterFrames": 613,
+    "afterEnabledVisibleFailures": 0,
+    "viewport": {
+      "width": 360,
+      "height": 1257,
+      "dpr": 1,
+      "reducedMotion": false
+    },
+    "sourceUnchangedDuringFiltersAndReview": true,
+    "buildFilesUnchanged": true,
+    "ownedBrowserClosed": true
+  },
+  "measurement": {
+    "normalMotionExplicit": true,
+    "newControlCoverage": "Both filter selection directions, including selected and deselected labels; disabled Apply re-enabled by one nonfinancial choice.",
+    "minimumSamplesPerNewState": 6,
+    "minimumStateSpanMs": 220,
+    "newSamplesFullyWithinViewport": true,
+    "disabledSamplesRetainedAndExcludedFromEnabledFailure": true,
+    "sourceStylesUnchangedDuringReview": true
+  },
+  "limitations": [
+    "Ratios use actual requestAnimationFrame computed CSS colors, not screenshot-pixel luminance.",
+    "New filter/Apply cases require full geometric containment in the viewport. Existing Review/Restore frame checks require viewport intersection. Geometry does not independently exclude every possible occluder.",
+    "Native mouse interactions under normal motion are covered. Keyboard-specific, reduced-motion and every error path are not established by the new cases.",
+    "The private medical probe verifies full source HTML and checkbox-state preservation; the controlled integration test verifies its captured target styles.",
+    "Owner-installed Chrome, assistive technology and full WCAG conformance remain outside this receipt.",
+    "Full workspace, runtime, fallback and broad E2E gates are separate root-owned evidence."
+  ]
+}

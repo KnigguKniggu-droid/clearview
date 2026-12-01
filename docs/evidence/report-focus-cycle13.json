@@ -1,0 +1,303 @@
+{
+  "status": "PASS_BOUNDED_FOCUS_RECOVERY",
+  "scope": "Keyboard export/import/error recovery and view navigation; Chromium, widths320/768/1440.",
+  "changes": [
+    "Export returns focus to its persistent summary.",
+    "Valid import focuses the report heading; failed reads and explicit error dismissal return to a connected logical recovery control.",
+    "Footer workspace/report navigation focuses the content heading.",
+    "An import-sequence and focus/key/pointer-intent guard prevents delayed reads from stealing deliberate focus or replacing newer navigation."
+  ],
+  "sourceFiles": [
+    {
+      "path": "apps/web-sandbox/src/App.tsx",
+      "sha256": "ef909f5f707a9411553d80afb620dddc81d15c83c75c2688d1f563321fd11418"
+    },
+    {
+      "path": "tests/browser/report-focus.spec.ts",
+      "sha256": "b43f256439aafea2755e0e86671f028692c530a3b3ac0d50c57d5a32d226ffe3"
+    }
+  ],
+  "red": {
+    "passed": 1,
+    "failed": 5,
+    "exitCode": 1,
+    "note": "Expected focus failures. The two multi-assertion journey tests also reached their30s timeout while waiting on missing focus destinations.",
+    "log": {
+      "path": "work/goal-cycle-13/report-onboarding-red/run.log",
+      "sha256": "9bd36ff23b7257fc6524334da3ccc474cba41ef2be9042b66364229ddbd837b5"
+    }
+  },
+  "green": {
+    "newTestsPassed": 6,
+    "existingTestsPassed": 8,
+    "exitCode": 0,
+    "eslintExitCode": 0,
+    "webTypecheckExitCode": 0,
+    "logs": [
+      {
+        "path": "work/goal-cycle-13/report-onboarding-green/run.log",
+        "sha256": "8242c7c909414da9a8a9bc31e0469e87a61de4bada71d56682b3565cd5f87b66"
+      },
+      {
+        "path": "work/goal-cycle-13/report-onboarding-green/existing.log",
+        "sha256": "0595ecfc960757fb1766fd3bf3cbbe6569f5d7bdfd9c51808477f25768cf569a"
+      },
+      {
+        "path": "work/goal-cycle-13/report-onboarding-green/eslint.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "work/goal-cycle-13/report-onboarding-green/typecheck.log",
+        "sha256": "0db7b2878285f53fba5b80d6cb44a91005ef1747ae33842db591ecfba23d6e13"
+      }
+    ]
+  },
+  "threeWidthObservedFocus": [
+    {
+      "width": 320,
+      "states": [
+        {
+          "event": "after-keyboard-json-export",
+          "tag": "SUMMARY",
+          "text": "Export report",
+          "focusVisible": true
+        },
+        {
+          "event": "after-Open-report-navigation",
+          "tag": "H1",
+          "text": "Keep the evidence in view.",
+          "focusVisible": true
+        },
+        {
+          "event": "after-invalid-import",
+          "tag": "BUTTON",
+          "text": "Open a ClearView report",
+          "focusVisible": true
+        },
+        {
+          "event": "after-error-dismissal",
+          "tag": "BUTTON",
+          "text": "Open a ClearView report",
+          "focusVisible": true
+        },
+        {
+          "event": "after-successful-import",
+          "tag": "H1",
+          "text": "Medical Bill · Simulated portal",
+          "focusVisible": true
+        },
+        {
+          "event": "after-Open-another-import",
+          "tag": "H1",
+          "text": "Cycle13 fixture B · Saved sample",
+          "focusVisible": true
+        },
+        {
+          "event": "after-keyboard-reset",
+          "tag": "BUTTON",
+          "text": "Reset Demo",
+          "focusVisible": true
+        },
+        {
+          "event": "after-Get-extension",
+          "tag": "H1",
+          "text": "Bring the inspectorto your own pages.",
+          "focusVisible": true
+        },
+        {
+          "event": "after-Live-workspace-navigation",
+          "tag": "H1",
+          "text": "Medical Bill",
+          "focusVisible": true
+        }
+      ],
+      "runtimeErrors": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 768,
+      "states": [
+        {
+          "event": "after-keyboard-json-export",
+          "tag": "SUMMARY",
+          "text": "Export report",
+          "focusVisible": true
+        },
+        {
+          "event": "after-Open-report-navigation",
+          "tag": "H1",
+          "text": "Keep the evidence in view.",
+          "focusVisible": true
+        },
+        {
+          "event": "after-invalid-import",
+          "tag": "BUTTON",
+          "text": "Open a ClearView report",
+          "focusVisible": true
+        },
+        {
+          "event": "after-error-dismissal",
+          "tag": "BUTTON",
+          "text": "Open a ClearView report",
+          "focusVisible": true
+        },
+        {
+          "event": "after-successful-import",
+          "tag": "H1",
+          "text": "Medical Bill · Simulated portal",
+          "focusVisible": true
+        },
+        {
+          "event": "after-Open-another-import",
+          "tag": "H1",
+          "text": "Cycle13 fixture B · Saved sample",
+          "focusVisible": true
+        },
+        {
+          "event": "after-keyboard-reset",
+          "tag": "BUTTON",
+          "text": "Reset Demo",
+          "focusVisible": true
+        },
+        {
+          "event": "after-Get-extension",
+          "tag": "H1",
+          "text": "Bring the inspectorto your own pages.",
+          "focusVisible": true
+        },
+        {
+          "event": "after-Live-workspace-navigation",
+          "tag": "H1",
+          "text": "Medical Bill",
+          "focusVisible": true
+        }
+      ],
+      "runtimeErrors": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 1440,
+      "states": [
+        {
+          "event": "after-keyboard-json-export",
+          "tag": "SUMMARY",
+          "text": "Export report",
+          "focusVisible": true
+        },
+        {
+          "event": "after-Open-report-navigation",
+          "tag": "H1",
+          "text": "Keep the evidence in view.",
+          "focusVisible": true
+        },
+        {
+          "event": "after-invalid-import",
+          "tag": "BUTTON",
+          "text": "Open a ClearView report",
+          "focusVisible": true
+        },
+        {
+          "event": "after-error-dismissal",
+          "tag": "BUTTON",
+          "text": "Open a ClearView report",
+          "focusVisible": true
+        },
+        {
+          "event": "after-successful-import",
+          "tag": "H1",
+          "text": "Medical Bill · Simulated portal",
+          "focusVisible": true
+        },
+        {
+          "event": "after-Open-another-import",
+          "tag": "H1",
+          "text": "Cycle13 fixture B · Saved sample",
+          "focusVisible": true
+        },
+        {
+          "event": "after-keyboard-reset",
+          "tag": "BUTTON",
+          "text": "Reset Demo",
+          "focusVisible": true
+        },
+        {
+          "event": "after-Get-extension",
+          "tag": "H1",
+          "text": "Bring the inspectorto your own pages.",
+          "focusVisible": true
+        },
+        {
+          "event": "after-Live-workspace-navigation",
+          "tag": "H1",
+          "text": "Medical Bill",
+          "focusVisible": true
+        }
+      ],
+      "runtimeErrors": 0,
+      "horizontalOverflow": false
+    }
+  ],
+  "dataSafety": [
+    "Invalid imports preserve existing saved evidence and applied repair state.",
+    "Financial opt-in/source/Restore logic was not changed.",
+    "Existing stale-import cancellation and same-file retry tests pass."
+  ],
+  "provenance": [
+    {
+      "path": "work/goal-cycle-13/report-onboarding-focus-plan.md",
+      "sha256": "9f7974dcf420ff4704324a3ab915dcbee0c5cb745fb4cb34c2b8ad6594e948d4"
+    },
+    {
+      "path": "work/goal-cycle-13/report-onboarding-2026-12-01T04-21-07-489Z/receipt.json",
+      "sha256": "4dc9c7b62a7e262ef4f322bc2aeb1dc54d6869bdd3605c0403b5d13b2540e66d"
+    },
+    {
+      "path": "work/goal-cycle-13/report-onboarding-probe.mjs",
+      "sha256": "7e608c385316252e575a19ae5d7c9e0934b7cf57d4ff59e776a5bc8c03bf36b4"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/evidence/report-focus-320-export-cycle13.png",
+      "sha256": "3af03801cd8538e95dc841586e5d6e66fe186288a09f8ee555146f9d72103377",
+      "source": {
+        "path": "work/goal-cycle-13/report-onboarding-2026-12-01T04-21-07-489Z/after-export-320.png",
+        "sha256": "3af03801cd8538e95dc841586e5d6e66fe186288a09f8ee555146f9d72103377"
+      },
+      "byteIdentical": true
+    },
+    {
+      "path": "docs/evidence/report-focus-320-import-cycle13.png",
+      "sha256": "e1b7496d0170166a07feff3685d3f233dd3d13f694efd74ca7cb72193cd98928",
+      "source": {
+        "path": "work/goal-cycle-13/report-onboarding-2026-12-01T04-21-07-489Z/after-import-320.png",
+        "sha256": "e1b7496d0170166a07feff3685d3f233dd3d13f694efd74ca7cb72193cd98928"
+      },
+      "byteIdentical": true
+    }
+  ],
+  "visualReview": "Worker and root inspected both actual320px screenshots. Root observed visible focus and no clipped text in those crops. This is bounded visual review, not whole-page or continuous interaction review.",
+  "limitations": [
+    "Native OS file dialog not tested; keyboard activation is followed by intercepted chooser file delivery.",
+    "An earlier Enter-activated retry timed out and remains preserved as an unresolved probe event. Space-activated paths complete.",
+    "The existing narrow-layout DOM order still sends the next Tab after Export to Open sample far down the page. This patch restores immediate focus; it does not claim to fix all visual/tab ordering.",
+    "No screen-reader announcement/comprehension or full WCAG AAA claim.",
+    "No app build, public deployment or media change was performed by this worker."
+  ],
+  "independentCodeReview": {
+    "status": "PASS_SCOPED",
+    "reportedBy": "Root",
+    "scope": "Independent review of the focus-recovery code. This is not an additional browser execution result."
+  },
+  "untestedPaths": [
+    "Pointer-only movement to non-focusable content during a pending file read.",
+    "Background tab/window focus changes during a pending read.",
+    "Background or programmatic focus changes beyond the tested keyboard movement and canceled navigation paths."
+  ],
+  "curationEncoding": {
+    "sourceEncoding": "UTF-8",
+    "correction": "Three imported-heading text fields previously had a curation-only U+00C2 before U+00B7 because the raw UTF-8 JSON used implicit Windows text decoding. These fields were restored from explicit UTF-8 decoding.",
+    "rawEvidenceUnchanged": true,
+    "rawSha256": "4dc9c7b62a7e262ef4f322bc2aeb1dc54d6869bdd3605c0403b5d13b2540e66d"
+  }
+}

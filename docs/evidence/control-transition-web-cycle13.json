@@ -1,0 +1,102 @@
+{
+  "status": "PASS_BOUNDED",
+  "recordedAt": "2026-12-01T04:25:45.802479+00:00",
+  "scope": "Web Apply and empty-report opener re-enabling. Actual RAF computed-color measurements, normal motion, Chromium. Fully inside viewport; occlusion not separately tested.",
+  "change": "Remove background interpolation from .primary-button; preserve border and movement transitions.",
+  "source": [
+    {
+      "path": "apps/web-sandbox/src/index.css",
+      "sha256": "ca13f946d8944688dbbfa6416c96b6d8545ed81fe61bbc1c10e5b54dd00b23e1"
+    },
+    {
+      "path": "tests/browser/primary-action-contrast.spec.ts",
+      "sha256": "ce790559aefb711aa87ce1c604cdcba24677ca41698d6c16636526dc271f2d33"
+    }
+  ],
+  "red": {
+    "receipt": {
+      "path": "work/goal-cycle-13/web-control-2026-12-01T04-17-24.412Z/receipt.json",
+      "sha256": "9a245581863b40e92d8f87ce3bb117e3413de5a4d13c40d8a3b09d727b80e2c3"
+    },
+    "status": "FINDING_REPRODUCED",
+    "cases": [
+      {
+        "name": "Apply re-enabled by one nonfinancial checkbox",
+        "frames": 56,
+        "enabledFullyVisibleFrames": 50,
+        "minimum": 1.238090749353873,
+        "enabledFullyVisibleBelow7": 4
+      },
+      {
+        "name": "Import enabled after malformed file with injected400ms read latency",
+        "frames": 73,
+        "enabledFullyVisibleFrames": 49,
+        "minimum": 1.238090749353873,
+        "enabledFullyVisibleBelow7": 4
+      }
+    ]
+  },
+  "green": {
+    "receipt": {
+      "path": "work/goal-cycle-13/web-control-2026-12-01T04-20-32.804Z/receipt.json",
+      "sha256": "451d28aba93f51b066e70fa8ee84a7a59484d58882dd1d5f410ab9d0328e3ccc"
+    },
+    "status": "PASS_BOUNDED",
+    "cases": [
+      {
+        "name": "Apply re-enabled by one nonfinancial checkbox",
+        "frames": 56,
+        "enabledFullyVisibleFrames": 50,
+        "minimum": 8.856708611655117,
+        "enabledFullyVisibleBelow7": 0
+      },
+      {
+        "name": "Import enabled after malformed file with injected400ms read latency",
+        "frames": 73,
+        "enabledFullyVisibleFrames": 48,
+        "minimum": 8.856708611655117,
+        "enabledFullyVisibleBelow7": 0
+      }
+    ]
+  },
+  "finalBuiltLocalSuite": {
+    "passed": 55,
+    "exitCode": 0,
+    "seconds": 60.0,
+    "log": {
+      "path": "work/goal-cycle-13/e2e-local.log",
+      "sha256": "6f5d89fb6e6dc868d0e76ab7bd0d649f86ae4a17d5209bd3dfb86917832ba964"
+    },
+    "transitionSamples": [
+      {
+        "receipt": {
+          "path": "work/goal-cycle-13/e2e-local/primary-action-contrast-Ap-5d055-ancial-choice-re-enables-it-chromium/apply-enabling-frames.json",
+          "sha256": "77a5a51cd1040d02377b7943a4b3a5fb8f67f89d2007af36e2d4d69edb01ca64"
+        },
+        "frames": 74,
+        "enabledFullyVisibleFrames": 68,
+        "minimum": 8.856708611655117,
+        "below7": 0,
+        "injectedReadDelayMs": null
+      },
+      {
+        "receipt": {
+          "path": "work/goal-cycle-13/e2e-local/primary-action-contrast-re-505d1-delayed-malformed-file-read-chromium/import-enabling-frames.json",
+          "sha256": "9038336dcc53723cfdad1d688db60ea1ec63b852b6d5998eebb91b6c70f8edad"
+        },
+        "frames": 73,
+        "enabledFullyVisibleFrames": 49,
+        "minimum": 8.856708611655117,
+        "below7": 0,
+        "injectedReadDelayMs": 400
+      }
+    ]
+  },
+  "sourceSafety": "Medical portal HTML and input state matched exactly before screenshot capture; only one nonfinancial repair choice was selected, never applied. Financial source checkbox stayed selected.",
+  "limitations": [
+    "Malformed import uses a controlled400ms File.text delay; not a native OS picker or file-performance measurement.",
+    "No whole-UI AAA or human assistive-technology claim.",
+    "Earlier failed private probes remain preserved. Screenshot default caret handling introduced empty style attributes; successful exact parity was taken before screenshot, and final screenshot uses caret:initial.",
+    "Three-width focus audit is recorded separately."
+  ]
+}
