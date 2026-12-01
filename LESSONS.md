@@ -1,3 +1,12 @@
+## Verified cycle 17 lessons
+
+- Compare content width with documentElement.clientWidth. A 320px body minimum can overflow a 320px Windows viewport when a classic scrollbar leaves 305px. Overlay-scrollbar tests alone missed this defect.
+- Canonical identity and deterministic archive bytes are separate requirements. Canonicalize the generated manifest too; reject an addressed filename collision before overwriting mutable aliases.
+- A website cannot confirm an unpacked extension update. Expose locally read installed identity and validated download identity, then explain the manual comparison and reload steps.
+- Check the browser's suggested download filename on production. A CDN Content-Disposition filename can override the anchor's download attribute even when the downloaded bytes match exactly.
+- Prefer bounded inline blocks over unconditional nowrap for comparable identifiers. Verify normal-width line count and keep emergency reflow available.
+- A browser security denial applies to the protected inspection outcome. Do not change tools or surfaces to inspect the denied owner extension page. Isolated software tests must be labeled separately.
+
 ## Snapshot and native-caption state — cycle 11
 
 - Distinguish an old displayed scan from an unsafe write. A controlled CSSOM or late-stylesheet change can leave the report old while existing Apply preflight safely rejects it. Record both observations. Do not claim a previous public-site count change has the same cause without evidence.

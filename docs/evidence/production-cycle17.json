@@ -1,0 +1,679 @@
+{
+  "status": "PASS",
+  "origin": "https://clearview-brown.vercel.app",
+  "generatedAt": "2026-12-01T05:36:36.648Z",
+  "mode": "explicit-existing-origin",
+  "scope": [
+    "Isolated automated Chromium; not owner-installed Chrome.",
+    "Caller establishes public deployment readiness; this verifier checks served bytes.",
+    "One selected predecessor document; arbitrary older sessions are not covered."
+  ],
+  "files": [
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "scope": "current",
+      "status": 200,
+      "bytes": 22393,
+      "sha256": "719a0aab18279bc9e42090fa84fb7aae9f72c58fb501d6fb77a2f61fe26e91ff",
+      "type": "text/plain; charset=utf-8",
+      "contentDisposition": "inline; filename=\"THIRD_PARTY_NOTICES.txt\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "art/electric-meter.webp",
+      "scope": "current",
+      "status": 200,
+      "bytes": 63052,
+      "sha256": "b31f944fe8927ab693a33ef4ebb5352071cc1ec87f83d8ea009baf56460baf3f",
+      "type": "image/webp",
+      "contentDisposition": "inline; filename=\"electric-meter.webp\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "art/folded-receipt.webp",
+      "scope": "current",
+      "status": 200,
+      "bytes": 36280,
+      "sha256": "e336f7a91d515cad0f09befa7d09750f972c535b89c094182903ca68d1f5b1a4",
+      "type": "image/webp",
+      "contentDisposition": "inline; filename=\"folded-receipt.webp\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "art/inspection-frame.webp",
+      "scope": "current",
+      "status": 200,
+      "bytes": 48390,
+      "sha256": "08de0ea533e1373c4cb260cdd6bb4be8bd18e786c463891e3ab568d1d5d06487",
+      "type": "image/webp",
+      "contentDisposition": "inline; filename=\"inspection-frame.webp\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "art/intro-background.webp",
+      "scope": "current",
+      "status": 200,
+      "bytes": 58150,
+      "sha256": "221715bb4ea6f7deedd7c6ce8b97a0e709e3e2496c1332355c645ac1bcc2a609",
+      "type": "image/webp",
+      "contentDisposition": "inline; filename=\"intro-background.webp\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "art/intro-frame.webp",
+      "scope": "current",
+      "status": 200,
+      "bytes": 52120,
+      "sha256": "e8b7ab316124e7716876d2c3dc111059c499072232ee97c88c6ca8666e096ea0",
+      "type": "image/webp",
+      "contentDisposition": "inline; filename=\"intro-frame.webp\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "art/intro-receipt.webp",
+      "scope": "current",
+      "status": 200,
+      "bytes": 45132,
+      "sha256": "2e3f640618ee6e219706ec7aee363451b8671cc6ea7115491c7f2b098fcdd68f",
+      "type": "image/webp",
+      "contentDisposition": "inline; filename=\"intro-receipt.webp\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "art/magnifier.webp",
+      "scope": "current",
+      "status": 200,
+      "bytes": 55930,
+      "sha256": "a45fdfe125790c367e2bbcd56af435fb42bebcd5cf42abb81df0ea2840b52f68",
+      "type": "image/webp",
+      "contentDisposition": "inline; filename=\"magnifier.webp\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "art/medical-clipboard.webp",
+      "scope": "current",
+      "status": 200,
+      "bytes": 36172,
+      "sha256": "8d21f6f92338cac1761ea976aad18071f402f26e6bac37937fb3911852419e54",
+      "type": "image/webp",
+      "contentDisposition": "inline; filename=\"medical-clipboard.webp\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "art/router.webp",
+      "scope": "current",
+      "status": 200,
+      "bytes": 46034,
+      "sha256": "7be3ecddb1f5a051f603c4b2aee9aea5581c5869fbf66c260ec8efde7c25543c",
+      "type": "image/webp",
+      "contentDisposition": "inline; filename=\"router.webp\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "assets/index-BbPKa5HC.js",
+      "scope": "current",
+      "status": 200,
+      "bytes": 342103,
+      "sha256": "85eb1df73c3d53bc5157b489d041831e6ab16647685c2ab429f705559a19be31",
+      "type": "application/javascript; charset=utf-8",
+      "contentDisposition": "inline; filename=\"index-BbPKa5HC.js\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "assets/index-hT37dCW4.css",
+      "scope": "current",
+      "status": 200,
+      "bytes": 43236,
+      "sha256": "26ed255b853a7913543baaefceefe925d434c74ef57aef7601a0ef93410568b0",
+      "type": "text/css; charset=utf-8",
+      "contentDisposition": "inline; filename=\"index-hT37dCW4.css\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "downloads/clearview-extension-573256c1b903a6a520e7010d245079afb67309f9d22ebbca9515ed4b9c1cee63.zip",
+      "scope": "current",
+      "status": 200,
+      "bytes": 455709,
+      "sha256": "e58bc63a6a58866fd72176075428f35c89d09e2123229542b9afd78877c5440e",
+      "type": "application/zip",
+      "contentDisposition": "attachment; filename=\"clearview-extension.zip\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "downloads/clearview-extension-release.json",
+      "scope": "current",
+      "status": 200,
+      "bytes": 371,
+      "sha256": "56f32e30d86fd3e46ed327dfcb8e7bb861018512c167c8eba2331c03e810a20c",
+      "type": "application/json; charset=utf-8",
+      "contentDisposition": "inline; filename=\"clearview-extension-release.json\"",
+      "cacheControl": "no-cache",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "downloads/clearview-extension.zip",
+      "scope": "current",
+      "status": 200,
+      "bytes": 455709,
+      "sha256": "e58bc63a6a58866fd72176075428f35c89d09e2123229542b9afd78877c5440e",
+      "type": "application/zip",
+      "contentDisposition": "attachment; filename=\"clearview-extension.zip\"",
+      "cacheControl": "no-cache",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "favicon.svg",
+      "scope": "current",
+      "status": 200,
+      "bytes": 348,
+      "sha256": "dbb2919b270109d1e66057da62a7c678e239e54b94d953ff2ed3c85910e05a71",
+      "type": "image/svg+xml",
+      "contentDisposition": "inline; filename=\"favicon.svg\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "fonts/IBM-Plex-OFL.txt",
+      "scope": "current",
+      "status": 200,
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+      "type": "text/plain; charset=utf-8",
+      "contentDisposition": "inline; filename=\"IBM-Plex-OFL.txt\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "fonts/IBMPlexMono-400.woff2",
+      "scope": "current",
+      "status": 200,
+      "bytes": 14648,
+      "sha256": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f",
+      "type": "font/woff2",
+      "contentDisposition": "inline; filename=\"IBMPlexMono-400.woff2\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "fonts/IBMPlexMono-500.woff2",
+      "scope": "current",
+      "status": 200,
+      "bytes": 14904,
+      "sha256": "6e618344335cc436ffd25deba4f4cb5a60ca6c3a4832e67f236ca43922f74eea",
+      "type": "font/woff2",
+      "contentDisposition": "inline; filename=\"IBMPlexMono-500.woff2\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "fonts/IBMPlexMono-600.woff2",
+      "scope": "current",
+      "status": 200,
+      "bytes": 15588,
+      "sha256": "cecb8f0bc58b996a828bc0a23e2814e4acec33f0f531adf565c0248e242061e1",
+      "type": "font/woff2",
+      "contentDisposition": "inline; filename=\"IBMPlexMono-600.woff2\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "fonts/IBMPlexSans-400.woff2",
+      "scope": "current",
+      "status": 200,
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470",
+      "type": "font/woff2",
+      "contentDisposition": "inline; filename=\"IBMPlexSans-400.woff2\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "fonts/IBMPlexSans-500.woff2",
+      "scope": "current",
+      "status": 200,
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470",
+      "type": "font/woff2",
+      "contentDisposition": "inline; filename=\"IBMPlexSans-500.woff2\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "fonts/IBMPlexSans-600.woff2",
+      "scope": "current",
+      "status": 200,
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470",
+      "type": "font/woff2",
+      "contentDisposition": "inline; filename=\"IBMPlexSans-600.woff2\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "fonts/IBMPlexSans-700.woff2",
+      "scope": "current",
+      "status": 200,
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470",
+      "type": "font/woff2",
+      "contentDisposition": "inline; filename=\"IBMPlexSans-700.woff2\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "fonts/Inter-OFL.txt",
+      "scope": "current",
+      "status": 200,
+      "bytes": 4377,
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+      "type": "text/plain; charset=utf-8",
+      "contentDisposition": "inline; filename=\"Inter-OFL.txt\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "fonts/Inter-latin.woff2",
+      "scope": "current",
+      "status": 200,
+      "bytes": 48256,
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+      "type": "font/woff2",
+      "contentDisposition": "inline; filename=\"Inter-latin.woff2\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "fonts/Manrope-OFL.txt",
+      "scope": "current",
+      "status": 200,
+      "bytes": 4386,
+      "sha256": "d6a309fcfb963d329a93baf9df66fa5f3c23a4be2b5f67edf24d6cafecde12ac",
+      "type": "text/plain; charset=utf-8",
+      "contentDisposition": "inline; filename=\"Manrope-OFL.txt\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "fonts/Manrope-Variable.ttf",
+      "scope": "current",
+      "status": 200,
+      "bytes": 164700,
+      "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+      "type": "font/ttf",
+      "contentDisposition": "inline; filename=\"Manrope-Variable.ttf\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "fonts/Manrope-Variable.woff2",
+      "scope": "current",
+      "status": 200,
+      "bytes": 53824,
+      "sha256": "af9e02c20829b5559efe9ffe337ec3711e3034bab476759e2fa85528bdf21147",
+      "type": "font/woff2",
+      "contentDisposition": "inline; filename=\"Manrope-Variable.woff2\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "fonts/ibm-plex.css",
+      "scope": "current",
+      "status": 200,
+      "bytes": 2654,
+      "sha256": "ee78818f962ac88f7d4dd59ad4f72e874ba97c90f1c26602015229b4a2ff12d8",
+      "type": "text/css; charset=utf-8",
+      "contentDisposition": "inline; filename=\"ibm-plex.css\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "index.html",
+      "scope": "current",
+      "status": 200,
+      "bytes": 1872,
+      "sha256": "f881fc6078badc2183efb78eed97755b322f7a8c91772c47d527dfe17cda1052",
+      "type": "text/html; charset=utf-8",
+      "contentDisposition": "inline; filename=\"index.html\"",
+      "cacheControl": "no-cache",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "review/applied.png",
+      "scope": "current",
+      "status": 200,
+      "bytes": 214408,
+      "sha256": "d7a2b09acf1ecae1688f8465b7434eec5267d36005a10ec8238a640f3578e66b",
+      "type": "image/png",
+      "contentDisposition": "inline; filename=\"applied.png\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "review/capture.json",
+      "scope": "current",
+      "status": 200,
+      "bytes": 1311,
+      "sha256": "ab537d3d469fc1dfee4250a2de1ff92293f4e5d9f021ab96a6820255f60cedfe",
+      "type": "application/json; charset=utf-8",
+      "contentDisposition": "inline; filename=\"capture.json\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "review/index.html",
+      "scope": "current",
+      "status": 200,
+      "bytes": 11856,
+      "sha256": "58c9f050378a6385d87064a4bbaf8ee1fc95ce01ff1b6261a8421ba3e86a1a38",
+      "type": "text/html; charset=utf-8",
+      "contentDisposition": "inline; filename=\"index.html\"",
+      "cacheControl": "no-cache",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "review/review.png",
+      "scope": "current",
+      "status": 200,
+      "bytes": 244380,
+      "sha256": "9b5efe892f2cd8cc1de088bf632c7113bccf256001aae2193720309739616f5a",
+      "type": "image/png",
+      "contentDisposition": "inline; filename=\"review.png\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "review/workspace.png",
+      "scope": "current",
+      "status": 200,
+      "bytes": 207642,
+      "sha256": "a4d0832c5575a168b3cdda19c4b9ebd6748f4f856cfaa8768157b8de5891a63e",
+      "type": "image/png",
+      "contentDisposition": "inline; filename=\"workspace.png\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "assets/index-BbZNlYXW.js",
+      "scope": "retained",
+      "status": 200,
+      "bytes": 339953,
+      "sha256": "35c5a2a3f279bc0a66b82a21a60d530167d9d45e46cb631a394e650c6d64617a",
+      "type": "application/javascript; charset=utf-8",
+      "contentDisposition": "inline; filename=\"index-BbZNlYXW.js\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "assets/index-D_7nB2kW.css",
+      "scope": "retained",
+      "status": 200,
+      "bytes": 42866,
+      "sha256": "be0dbe3a2d1408ed97cf09ae22b56d78bc1bd5bd5b537699bdde817f89eaec99",
+      "type": "text/css; charset=utf-8",
+      "contentDisposition": "inline; filename=\"index-D_7nB2kW.css\"",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    }
+  ],
+  "routes": [
+    {
+      "path": "/",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "cacheControl": "no-cache",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "/index.html",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "cacheControl": "no-cache",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "/?standalone=medical",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "cacheControl": "no-cache",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "/?standalone=telecom",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "cacheControl": "no-cache",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "/?standalone=senior",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "cacheControl": "no-cache",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "/review/",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "cacheControl": "no-cache",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "/review/index.html",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "cacheControl": "no-cache",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "/unmatched-application-route",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "cacheControl": "no-cache",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    }
+  ],
+  "missing": [
+    {
+      "path": "/assets/clearview-release-sentinel-missing.js",
+      "status": 404,
+      "type": "text/plain; charset=utf-8",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "/fonts/clearview-release-sentinel-missing.woff2",
+      "status": 404,
+      "type": "text/plain; charset=utf-8",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "path": "/downloads/clearview-release-sentinel-missing.zip",
+      "status": 404,
+      "type": "text/plain; charset=utf-8",
+      "nosniff": "nosniff",
+      "referrerPolicy": "no-referrer"
+    }
+  ],
+  "cases": [
+    {
+      "name": "current-document",
+      "status": "PASS",
+      "interceptedDocuments": 0,
+      "blocked": [],
+      "errors": [],
+      "failures": [],
+      "resources": [
+        {
+          "url": "https://clearview-brown.vercel.app/",
+          "status": 200,
+          "type": "text/html; charset=utf-8"
+        },
+        {
+          "url": "https://clearview-brown.vercel.app/assets/index-hT37dCW4.css",
+          "status": 200,
+          "type": "text/css; charset=utf-8"
+        },
+        {
+          "url": "https://clearview-brown.vercel.app/assets/index-BbPKa5HC.js",
+          "status": 200,
+          "type": "application/javascript; charset=utf-8"
+        },
+        {
+          "url": "https://clearview-brown.vercel.app/fonts/Inter-latin.woff2",
+          "status": 200,
+          "type": "font/woff2"
+        }
+      ],
+      "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+      "defaultFinancialOptIn": false,
+      "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+      "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+      "restoreNotice": "ClearView changes reverted. Original page state restored.",
+      "exactCapturedSourceRestore": true,
+      "entryAssets": [
+        "/assets/index-BbPKa5HC.js",
+        "/assets/index-hT37dCW4.css"
+      ]
+    },
+    {
+      "name": "previous-document",
+      "status": "PASS",
+      "interceptedDocuments": 1,
+      "blocked": [],
+      "errors": [],
+      "failures": [],
+      "resources": [
+        {
+          "url": "https://clearview-brown.vercel.app/",
+          "status": 200,
+          "type": "text/html; charset=utf-8"
+        },
+        {
+          "url": "https://clearview-brown.vercel.app/assets/index-D_7nB2kW.css",
+          "status": 200,
+          "type": "text/css; charset=utf-8"
+        },
+        {
+          "url": "https://clearview-brown.vercel.app/assets/index-BbZNlYXW.js",
+          "status": 200,
+          "type": "application/javascript; charset=utf-8"
+        },
+        {
+          "url": "https://clearview-brown.vercel.app/fonts/Inter-latin.woff2",
+          "status": 200,
+          "type": "font/woff2"
+        }
+      ],
+      "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+      "defaultFinancialOptIn": false,
+      "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+      "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+      "restoreNotice": "ClearView changes reverted. Original page state restored.",
+      "exactCapturedSourceRestore": true,
+      "entryAssets": [
+        "/assets/index-BbZNlYXW.js",
+        "/assets/index-D_7nB2kW.css"
+      ]
+    }
+  ],
+  "sourceRevision": "249538b970f6a1edf7c45671dacfa1475f1b1530",
+  "predecessorRevision": "4d0c15a8a23e03a474f77003a54e32d0fb6ff19a",
+  "oldHtmlSha256": "8e00a5b4afeac19fc223c378d569ae63a93726c4d32b74db06560dd08c79fa68",
+  "localFilesVerified": 38,
+  "predecessorFilesVerified": 36,
+  "extensionRelease": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-573256c1b903a6a5",
+    "payloadSha256": "573256c1b903a6a520e7010d245079afb67309f9d22ebbca9515ed4b9c1cee63",
+    "sha256": "e58bc63a6a58866fd72176075428f35c89d09e2123229542b9afd78877c5440e",
+    "bytes": 455709,
+    "file": "clearview-extension-573256c1b903a6a520e7010d245079afb67309f9d22ebbca9515ed4b9c1cee63.zip"
+  },
+  "browserVersion": "159.0.8154.6",
+  "browserClosed": true,
+  "ownedServerClosed": false,
+  "completedAt": "2026-12-01T05:36:46.198Z",
+  "deployment": {
+    "id": "dpl_AV6S2EsTRkDHeXV3U8tB2yctZLBa",
+    "status": "Ready",
+    "url": "https://clearview-gumihev9j-kartikeya-lathi.vercel.app"
+  },
+  "productionBrowserSuite": {
+    "passed": 69,
+    "exitCode": 0,
+    "logSha256": "6ada9ca283bcfda5870ea948f414f8ae459f344b66d47d07251f6ab67da423bb"
+  },
+  "runtimeCI": {
+    "id": 46584128978,
+    "head_sha": "249538b970f6a1edf7c45671dacfa1475f1b1530",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46584128978"
+  },
+  "nativePublicGuide": {
+    "buildId": "cv-573256c1b903a6a5",
+    "addressedLinkObserved": true
+  }
+}
