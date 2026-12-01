@@ -23,7 +23,8 @@
     "test:extension-fallback": "node tests/browser/extension-fallback-runtime.mjs",
     "test:contrast-extension": "node tests/browser/contrast-extension.mjs",
     "test:extension-sites": "node tests/browser/extension-sites.mjs",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test:extension-windows": "node tests/browser/extension-window-movement.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

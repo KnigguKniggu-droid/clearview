@@ -752,6 +752,7 @@ it('explains how to return to the source when the host keeps the inspector tab o
   chrome.tabs.update = vi.fn().mockResolvedValue({ id: 17 });
   await act(async () => { root.render(createElement(SidePanelApp, { key: 'fallback' })); });
   await click('.scan-button');
+  document.querySelector<HTMLButtonElement>('.receipt .source-link')!.focus();
   await click('.receipt .source-link');
   expect(document.querySelector('.notice')?.textContent).toContain('Select the example.test tab');
   expect(document.querySelector('.notice')?.textContent).not.toContain('Returned to');
@@ -937,6 +938,152 @@ it('does not retain a successful source confirmation after a failed locate', asy
   await click('.receipt .source-link');
   expect(document.querySelector('.source-location-confirmation')).toBeNull();
   expect(document.querySelector('.error')?.textContent).toContain('source changed');
+});
+
+async function boundLocateSetup() {
+  window.history.replaceState(null, '', '/?targetTabId=17');
+  const source = { id: 17, windowId: 5, url: 'https://example.test/checkout', title: 'Original checkout' };
+  chrome.tabs.get = vi.fn().mockResolvedValue(source);
+  chrome.tabs.update = vi.fn().mockResolvedValue({ ...source, windowId: 8, active: true });
+  chrome.windows = { update: vi.fn().mockResolvedValue({ id: 8, focused: true }) } as unknown as typeof chrome.windows;
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'bound-locate-reveal' })); });
+  await click('.scan-button');
+  const trigger = document.querySelector<HTMLButtonElement>('.receipt .source-link')!;
+  trigger.focus();
+  sendMessage.mockClear();
+  return { source, trigger };
+}
+
+it('reveals the bound source in the window returned by tab activation after it moves', async () => {
+  await boundLocateSetup();
+  await click('.receipt .source-link');
+  expect(chrome.tabs.update).toHaveBeenCalledWith(17, { active: true });
+  expect(chrome.windows.update).toHaveBeenCalledWith(8, { focused: true });
+  expect(chrome.windows.update).toHaveBeenCalledOnce();
+  expect(sendMessage.mock.calls.map(([, message]) => message.action)).toEqual(['locate']);
+  expect(document.querySelector('.receipt .source-location-confirmation')?.textContent).toContain('Source located');
+  expect(document.querySelector('.error')).toBeNull();
+});
+
+it.each(['tab rejected', 'window rejected', 'window missing'] as const)('preserves a successful Locate and Restore when reveal fails: %s', async failure => {
+  await boundLocateSetup();
+  report = { ...report, safeModeActive: true, repairState: 'active', repairSummary: { applied: 1, nodes: 1, skipped: 0, conflicted: 0 } };
+  await click('.scan-button');
+  if (failure === 'tab rejected') vi.mocked(chrome.tabs.update).mockRejectedValueOnce(new Error('No tab'));
+  else if (failure === 'window rejected') vi.mocked(chrome.windows.update).mockRejectedValueOnce(new Error('No window'));
+  else chrome.windows = undefined as unknown as typeof chrome.windows;
+  document.querySelector<HTMLButtonElement>('.receipt .source-link')!.focus();
+  await click('.receipt .source-link');
+  expect(document.querySelector('.error')).toBeNull();
+  expect(document.querySelector('.safe-button')?.textContent).toBe('Restore Original Page');
+  expect(document.querySelector('.source-location-confirmation')?.textContent).toContain('Source located');
+  expect(document.querySelector('.notice')?.textContent).toContain('could not bring its window forward');
+});
+
+it.each(['help', 'Tab', 'outside pointer', 'window blur', 'other tab'] as const)('does not reveal a bound source after attention moves during Locate via %s', async movement => {
+  const { trigger } = await boundLocateSetup();
+  let finish!: (value: GuardResponse) => void;
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  await click('.receipt .source-link');
+  if (movement === 'help') document.querySelector<HTMLElement>('.how-to-help summary')!.focus();
+  else if (movement === 'Tab') trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+  else if (movement === 'outside pointer') document.querySelector('.how-to-help')!.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+  else if (movement === 'window blur') window.dispatchEvent(new Event('blur'));
+  else {
+    const activated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls.at(-1)![0];
+    await act(async () => { activated({ tabId: 99, windowId: 90 }); });
+  }
+  await act(async () => { finish(response()); });
+  expect(chrome.tabs.update).not.toHaveBeenCalled();
+  expect(chrome.windows.update).not.toHaveBeenCalled();
+  expect(document.querySelector('.source-location-confirmation')?.textContent).toContain('Source located');
+});
+
+it('does not change window focus from a normal side-panel Locate', async () => {
+  chrome.tabs.update = vi.fn();
+  chrome.windows = { update: vi.fn() } as unknown as typeof chrome.windows;
+  document.querySelector<HTMLButtonElement>('.receipt .source-link')!.focus();
+  await click('.receipt .source-link');
+  expect(chrome.tabs.update).not.toHaveBeenCalled();
+  expect(chrome.windows.update).not.toHaveBeenCalled();
+});
+
+it('does not cancel the window reveal because of its own source-tab activation event', async () => {
+  const { source } = await boundLocateSetup();
+  const activated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls.at(-1)![0];
+  vi.mocked(chrome.tabs.update).mockImplementationOnce(async () => {
+    activated({ tabId: source.id, windowId: 8 });
+    return { ...source, windowId: 8, active: true } as chrome.tabs.Tab;
+  });
+  await click('.receipt .source-link');
+  expect(chrome.windows.update).toHaveBeenCalledWith(8, { focused: true });
+});
+
+it('does not focus a source window after attention moves while tab activation is pending', async () => {
+  const { source } = await boundLocateSetup();
+  let finish!: (value: chrome.tabs.Tab) => void;
+  vi.mocked(chrome.tabs.update).mockImplementationOnce(() => new Promise<chrome.tabs.Tab>(resolve => { finish = resolve; }));
+  await click('.receipt .source-link');
+  const help = document.querySelector<HTMLElement>('.how-to-help summary')!;
+  help.focus();
+  await act(async () => { finish({ ...source, windowId: 8, active: true } as chrome.tabs.Tab); });
+  expect(chrome.windows.update).not.toHaveBeenCalled();
+  expect(document.activeElement).toBe(help);
+  expect(document.querySelector('.source-location-confirmation')?.textContent).toContain('Source located');
+});
+
+it('does not focus or repopulate a located report after source navigation invalidates a pending activation', async () => {
+  const { source } = await boundLocateSetup();
+  let finish!: (value: chrome.tabs.Tab) => void;
+  vi.mocked(chrome.tabs.update).mockImplementationOnce(() => new Promise<chrome.tabs.Tab>(resolve => { finish = resolve; }));
+  await click('.receipt .source-link');
+  const updated = vi.mocked(chrome.tabs.onUpdated.addListener).mock.calls.at(-1)![0];
+  vi.mocked(chrome.tabs.get).mockResolvedValue({ ...source, url: 'https://example.test/new-page' } as chrome.tabs.Tab);
+  await act(async () => { updated(17, { status: 'loading' }, source as chrome.tabs.Tab); });
+  await act(async () => { finish({ ...source, windowId: 8, active: true } as chrome.tabs.Tab); });
+  expect(chrome.windows.update).not.toHaveBeenCalled();
+  expect(document.querySelector('.source-location-confirmation')).toBeNull();
+  expect(document.querySelector('#summary-title')).toBeNull();
+  expect(document.querySelector('.notice')?.textContent).toBe('');
+});
+
+it.each([
+  { id: 99, windowId: 8, url: 'https://example.test/checkout' },
+  { id: 17, url: 'https://example.test/checkout' },
+])('does not focus an unverified tab activation result %j', async activated => {
+  await boundLocateSetup();
+  vi.mocked(chrome.tabs.update).mockResolvedValueOnce(activated as chrome.tabs.Tab);
+  await click('.receipt .source-link');
+  expect(chrome.windows.update).not.toHaveBeenCalled();
+  expect(document.querySelector('.notice')?.textContent).toContain('could not bring its window forward');
+  expect(document.querySelector('.error')).toBeNull();
+});
+
+it('marks the report stale when activation discovers navigation before its event arrives', async () => {
+  const { source } = await boundLocateSetup();
+  vi.mocked(chrome.tabs.update).mockResolvedValueOnce({ ...source, windowId: 8, url: 'https://example.test/new-page' } as chrome.tabs.Tab);
+  await click('.receipt .source-link');
+  expect(chrome.windows.update).not.toHaveBeenCalled();
+  expect(document.querySelector('.notice')?.textContent).toContain('source page changed after it was located');
+  expect(document.querySelector('.source-location-confirmation')).toBeNull();
+  expect(document.querySelector('#summary-title')?.textContent).toBe('Previous scan — rescan needed');
+  expect(document.querySelector<HTMLButtonElement>('.recovery-scan')?.disabled).toBe(false);
+});
+
+it('keeps successful Locate and repair state when bringing the source window forward times out', async () => {
+  await boundLocateSetup();
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  report = { ...report, safeModeActive: true, repairState: 'active', repairSummary: { applied: 1, nodes: 1, skipped: 0, conflicted: 0 } };
+  await click('.scan-button');
+  vi.mocked(chrome.windows.update).mockImplementationOnce(() => new Promise<chrome.windows.Window>(() => {}));
+  document.querySelector<HTMLButtonElement>('.receipt .source-link')!.focus();
+  await click('.receipt .source-link');
+  await act(async () => { await vi.advanceTimersByTimeAsync(15001); });
+  expect(document.querySelector('.safe-button')?.textContent).toBe('Restore Original Page');
+  expect(document.querySelector<HTMLButtonElement>('.safe-button')?.disabled).toBe(false);
+  expect(document.querySelector('.source-location-confirmation')?.textContent).toContain('Source located');
+  expect(document.querySelector('.notice')?.textContent).toContain('could not bring its window forward');
+  expect(document.querySelector('.error')).toBeNull();
 });
 
 it('gives concrete checkout checks and nonvisual repair expectations without promising a payment change', async () => {

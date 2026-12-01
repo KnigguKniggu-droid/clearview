@@ -1,0 +1,1122 @@
+{
+  "startedAt": "2026-12-01T09:55:04.158Z",
+  "finishedAt": "2026-12-01T09:55:18.740Z",
+  "status": "PASS",
+  "headed": true,
+  "method": "Isolated unpacked Chromium extension with actual toolbar grants and real tabs.move. Fallback sidePanel.open capability rejection is simulated. Local fictional source pages only. Focus means Chrome API window state, not owner OS foreground or human perception.",
+  "checks": [
+    {
+      "name": "sidepanel: moved scanned source keeps the intended report binding",
+      "passed": true
+    },
+    {
+      "name": "sidepanel: moving a scanned source sends no page command",
+      "passed": true
+    },
+    {
+      "name": "sidepanel: movement after Scan does not change the source",
+      "passed": true
+    },
+    {
+      "name": "sidepanel: default repairs preserve the financial choice",
+      "passed": true
+    },
+    {
+      "name": "sidepanel: moved repaired source keeps the intended Restore binding",
+      "passed": true
+    },
+    {
+      "name": "sidepanel: moving a repaired source sends no page command",
+      "passed": true
+    },
+    {
+      "name": "sidepanel: movement alone preserves applied source properties",
+      "passed": true
+    },
+    {
+      "name": "sidepanel: rescan recovers Restore after source returns",
+      "passed": true
+    },
+    {
+      "name": "sidepanel: final source properties match the original scan",
+      "passed": true
+    },
+    {
+      "name": "sidepanel: all issued mutations target the medical source",
+      "passed": true
+    },
+    {
+      "name": "fallback: moved scanned source keeps the intended report binding",
+      "passed": true
+    },
+    {
+      "name": "fallback: moving a scanned source sends no page command",
+      "passed": true
+    },
+    {
+      "name": "fallback: movement after Scan does not change the source",
+      "passed": true
+    },
+    {
+      "name": "fallback: default repairs preserve the financial choice",
+      "passed": true
+    },
+    {
+      "name": "fallback: moved repaired source keeps the intended Restore binding",
+      "passed": true
+    },
+    {
+      "name": "fallback: moving a repaired source sends no page command",
+      "passed": true
+    },
+    {
+      "name": "fallback: movement alone preserves applied source properties",
+      "passed": true
+    },
+    {
+      "name": "fallback: Locate focuses the source window",
+      "passed": true,
+      "windows": [
+        {
+          "id": 67220312,
+          "focused": false
+        },
+        {
+          "id": 67220315,
+          "focused": true
+        }
+      ]
+    },
+    {
+      "name": "fallback: Locate targets the bound source",
+      "passed": true,
+      "last": {
+        "at": 1796118914508,
+        "tabId": 67220313,
+        "action": "locate",
+        "ok": true
+      }
+    },
+    {
+      "name": "fallback: reopening focuses the existing inspector window",
+      "passed": true,
+      "windows": [
+        {
+          "id": 67220312,
+          "focused": true
+        },
+        {
+          "id": 67220315,
+          "focused": false
+        }
+      ]
+    },
+    {
+      "name": "fallback: Restore on moved source restores captured properties",
+      "passed": true
+    },
+    {
+      "name": "fallback: final source properties match the original scan",
+      "passed": true
+    },
+    {
+      "name": "fallback: all issued mutations target the medical source",
+      "passed": true
+    }
+  ],
+  "rawReceiptSha256": "6da8b7e116d861ee9e3a0af3e8d2cb7657bfebd63a8424fc9e7f78280162676b",
+  "modes": [
+    {
+      "mode": "sidepanel",
+      "browser": "Chrome/159.0.8154.6",
+      "source": {
+        "id": 421016055,
+        "windowId": 421016054
+      },
+      "other": {
+        "id": 421016057
+      },
+      "events": [
+        {
+          "at": 1796118904835,
+          "name": "onActivated",
+          "args": [
+            {
+              "tabId": 421016058,
+              "windowId": 421016057
+            }
+          ]
+        },
+        {
+          "at": 1796118905658,
+          "name": "onDetached",
+          "args": [
+            421016055,
+            {
+              "oldPosition": 0,
+              "oldWindowId": 421016054
+            }
+          ]
+        },
+        {
+          "at": 1796118905658,
+          "name": "onActivated",
+          "args": [
+            {
+              "tabId": 421016056,
+              "windowId": 421016054
+            }
+          ]
+        },
+        {
+          "at": 1796118905659,
+          "name": "onAttached",
+          "args": [
+            421016055,
+            {
+              "newPosition": 1,
+              "newWindowId": 421016057
+            }
+          ]
+        },
+        {
+          "at": 1796118905667,
+          "name": "onActivated",
+          "args": [
+            {
+              "tabId": 421016055,
+              "windowId": 421016057
+            }
+          ]
+        },
+        {
+          "at": 1796118906352,
+          "name": "onDetached",
+          "args": [
+            421016055,
+            {
+              "oldPosition": 1,
+              "oldWindowId": 421016057
+            }
+          ]
+        },
+        {
+          "at": 1796118906352,
+          "name": "onActivated",
+          "args": [
+            {
+              "tabId": 421016058,
+              "windowId": 421016057
+            }
+          ]
+        },
+        {
+          "at": 1796118906353,
+          "name": "onAttached",
+          "args": [
+            421016055,
+            {
+              "newPosition": 1,
+              "newWindowId": 421016054
+            }
+          ]
+        },
+        {
+          "at": 1796118906365,
+          "name": "onActivated",
+          "args": [
+            {
+              "tabId": 421016055,
+              "windowId": 421016054
+            }
+          ]
+        },
+        {
+          "at": 1796118907903,
+          "name": "onDetached",
+          "args": [
+            421016055,
+            {
+              "oldPosition": 1,
+              "oldWindowId": 421016054
+            }
+          ]
+        },
+        {
+          "at": 1796118907903,
+          "name": "onActivated",
+          "args": [
+            {
+              "tabId": 421016056,
+              "windowId": 421016054
+            }
+          ]
+        },
+        {
+          "at": 1796118907904,
+          "name": "onAttached",
+          "args": [
+            421016055,
+            {
+              "newPosition": 1,
+              "newWindowId": 421016057
+            }
+          ]
+        },
+        {
+          "at": 1796118907915,
+          "name": "onActivated",
+          "args": [
+            {
+              "tabId": 421016055,
+              "windowId": 421016057
+            }
+          ]
+        },
+        {
+          "at": 1796118908586,
+          "name": "onDetached",
+          "args": [
+            421016055,
+            {
+              "oldPosition": 1,
+              "oldWindowId": 421016057
+            }
+          ]
+        },
+        {
+          "at": 1796118908586,
+          "name": "onActivated",
+          "args": [
+            {
+              "tabId": 421016058,
+              "windowId": 421016057
+            }
+          ]
+        },
+        {
+          "at": 1796118908588,
+          "name": "onAttached",
+          "args": [
+            421016055,
+            {
+              "newPosition": 1,
+              "newWindowId": 421016054
+            }
+          ]
+        },
+        {
+          "at": 1796118908596,
+          "name": "onActivated",
+          "args": [
+            {
+              "tabId": 421016055,
+              "windowId": 421016054
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "label": "scanned-original",
+          "windows": [
+            {
+              "id": 421016054,
+              "focused": true
+            },
+            {
+              "id": 421016057,
+              "focused": false
+            }
+          ],
+          "restore": "Review Suggested Changes",
+          "requests": [
+            {
+              "at": 1796118905536,
+              "tabId": 421016055,
+              "action": "scan",
+              "ok": true
+            }
+          ],
+          "sourceStateSha256": "2d849dcef5afb38d18f028f909a8104d3f15c1b7380eb5e26358c38f499a92bd"
+        },
+        {
+          "label": "scanned-source-moved-out",
+          "windows": [
+            {
+              "id": 421016054,
+              "focused": true
+            },
+            {
+              "id": 421016057,
+              "focused": false
+            }
+          ],
+          "restore": null,
+          "requests": [
+            {
+              "at": 1796118905536,
+              "tabId": 421016055,
+              "action": "scan",
+              "ok": true
+            }
+          ],
+          "sourceStateSha256": "2d849dcef5afb38d18f028f909a8104d3f15c1b7380eb5e26358c38f499a92bd"
+        },
+        {
+          "label": "applied-original",
+          "windows": [
+            {
+              "id": 421016054,
+              "focused": true
+            },
+            {
+              "id": 421016057,
+              "focused": false
+            }
+          ],
+          "restore": "Restore Original Page",
+          "requests": [
+            {
+              "at": 1796118905536,
+              "tabId": 421016055,
+              "action": "scan",
+              "ok": true
+            },
+            {
+              "at": 1796118907648,
+              "tabId": 421016055,
+              "action": "scan",
+              "ok": true
+            },
+            {
+              "at": 1796118907875,
+              "tabId": 421016055,
+              "action": "apply",
+              "ok": true,
+              "operation": {
+                "action": "apply",
+                "applied": 9,
+                "appliedNodes": 6,
+                "skipped": 0,
+                "conflicted": 0
+              }
+            }
+          ],
+          "sourceStateSha256": "0fca02fdcac9009d625b65470dff31ae3445d6a315bf75dbb92b2c52e9a00649"
+        },
+        {
+          "label": "applied-source-moved-out",
+          "windows": [
+            {
+              "id": 421016054,
+              "focused": true
+            },
+            {
+              "id": 421016057,
+              "focused": false
+            }
+          ],
+          "restore": null,
+          "requests": [
+            {
+              "at": 1796118905536,
+              "tabId": 421016055,
+              "action": "scan",
+              "ok": true
+            },
+            {
+              "at": 1796118907648,
+              "tabId": 421016055,
+              "action": "scan",
+              "ok": true
+            },
+            {
+              "at": 1796118907875,
+              "tabId": 421016055,
+              "action": "apply",
+              "ok": true,
+              "operation": {
+                "action": "apply",
+                "applied": 9,
+                "appliedNodes": 6,
+                "skipped": 0,
+                "conflicted": 0
+              }
+            }
+          ],
+          "sourceStateSha256": "0fca02fdcac9009d625b65470dff31ae3445d6a315bf75dbb92b2c52e9a00649"
+        },
+        {
+          "label": "source-returned-and-rescanned",
+          "windows": [
+            {
+              "id": 421016054,
+              "focused": true
+            },
+            {
+              "id": 421016057,
+              "focused": false
+            }
+          ],
+          "restore": "Restore Original Page",
+          "requests": [
+            {
+              "at": 1796118905536,
+              "tabId": 421016055,
+              "action": "scan",
+              "ok": true
+            },
+            {
+              "at": 1796118907648,
+              "tabId": 421016055,
+              "action": "scan",
+              "ok": true
+            },
+            {
+              "at": 1796118907875,
+              "tabId": 421016055,
+              "action": "apply",
+              "ok": true,
+              "operation": {
+                "action": "apply",
+                "applied": 9,
+                "appliedNodes": 6,
+                "skipped": 0,
+                "conflicted": 0
+              }
+            },
+            {
+              "at": 1796118909890,
+              "tabId": 421016055,
+              "action": "scan",
+              "ok": true
+            }
+          ],
+          "sourceStateSha256": "0fca02fdcac9009d625b65470dff31ae3445d6a315bf75dbb92b2c52e9a00649"
+        },
+        {
+          "label": "final",
+          "windows": [
+            {
+              "id": 421016054,
+              "focused": true
+            },
+            {
+              "id": 421016057,
+              "focused": false
+            }
+          ],
+          "restore": "Review Suggested Changes",
+          "requests": [
+            {
+              "at": 1796118905536,
+              "tabId": 421016055,
+              "action": "scan",
+              "ok": true
+            },
+            {
+              "at": 1796118907648,
+              "tabId": 421016055,
+              "action": "scan",
+              "ok": true
+            },
+            {
+              "at": 1796118907875,
+              "tabId": 421016055,
+              "action": "apply",
+              "ok": true,
+              "operation": {
+                "action": "apply",
+                "applied": 9,
+                "appliedNodes": 6,
+                "skipped": 0,
+                "conflicted": 0
+              }
+            },
+            {
+              "at": 1796118909890,
+              "tabId": 421016055,
+              "action": "scan",
+              "ok": true
+            },
+            {
+              "at": 1796118910096,
+              "tabId": 421016055,
+              "action": "revert",
+              "ok": true,
+              "operation": {
+                "action": "revert",
+                "restored": 7,
+                "conflicted": 0,
+                "detached": 0
+              }
+            }
+          ],
+          "sourceStateSha256": "2d849dcef5afb38d18f028f909a8104d3f15c1b7380eb5e26358c38f499a92bd"
+        }
+      ]
+    },
+    {
+      "mode": "fallback",
+      "browser": "Chrome/159.0.8154.6",
+      "source": {
+        "id": 67220313,
+        "windowId": 67220312
+      },
+      "other": {
+        "id": 67220315
+      },
+      "events": [
+        {
+          "at": 1796118910796,
+          "name": "onActivated",
+          "args": [
+            {
+              "tabId": 67220316,
+              "windowId": 67220315
+            }
+          ]
+        },
+        {
+          "at": 1796118910861,
+          "name": "onActivated",
+          "args": [
+            {
+              "tabId": 67220317,
+              "windowId": 67220312
+            }
+          ]
+        },
+        {
+          "at": 1796118911602,
+          "name": "onDetached",
+          "args": [
+            67220313,
+            {
+              "oldPosition": 0,
+              "oldWindowId": 67220312
+            }
+          ]
+        },
+        {
+          "at": 1796118911603,
+          "name": "onAttached",
+          "args": [
+            67220313,
+            {
+              "newPosition": 1,
+              "newWindowId": 67220315
+            }
+          ]
+        },
+        {
+          "at": 1796118911611,
+          "name": "onActivated",
+          "args": [
+            {
+              "tabId": 67220313,
+              "windowId": 67220315
+            }
+          ]
+        },
+        {
+          "at": 1796118912283,
+          "name": "onDetached",
+          "args": [
+            67220313,
+            {
+              "oldPosition": 1,
+              "oldWindowId": 67220315
+            }
+          ]
+        },
+        {
+          "at": 1796118912283,
+          "name": "onActivated",
+          "args": [
+            {
+              "tabId": 67220316,
+              "windowId": 67220315
+            }
+          ]
+        },
+        {
+          "at": 1796118912284,
+          "name": "onAttached",
+          "args": [
+            67220313,
+            {
+              "newPosition": 2,
+              "newWindowId": 67220312
+            }
+          ]
+        },
+        {
+          "at": 1796118912290,
+          "name": "onActivated",
+          "args": [
+            {
+              "tabId": 67220313,
+              "windowId": 67220312
+            }
+          ]
+        },
+        {
+          "at": 1796118912957,
+          "name": "onActivated",
+          "args": [
+            {
+              "tabId": 67220317,
+              "windowId": 67220312
+            }
+          ]
+        },
+        {
+          "at": 1796118913819,
+          "name": "onDetached",
+          "args": [
+            67220313,
+            {
+              "oldPosition": 2,
+              "oldWindowId": 67220312
+            }
+          ]
+        },
+        {
+          "at": 1796118913821,
+          "name": "onAttached",
+          "args": [
+            67220313,
+            {
+              "newPosition": 1,
+              "newWindowId": 67220315
+            }
+          ]
+        },
+        {
+          "at": 1796118913828,
+          "name": "onActivated",
+          "args": [
+            {
+              "tabId": 67220313,
+              "windowId": 67220315
+            }
+          ]
+        },
+        {
+          "at": 1796118917150,
+          "name": "onDetached",
+          "args": [
+            67220313,
+            {
+              "oldPosition": 1,
+              "oldWindowId": 67220315
+            }
+          ]
+        },
+        {
+          "at": 1796118917150,
+          "name": "onActivated",
+          "args": [
+            {
+              "tabId": 67220316,
+              "windowId": 67220315
+            }
+          ]
+        },
+        {
+          "at": 1796118917151,
+          "name": "onAttached",
+          "args": [
+            67220313,
+            {
+              "newPosition": 2,
+              "newWindowId": 67220312
+            }
+          ]
+        },
+        {
+          "at": 1796118917159,
+          "name": "onActivated",
+          "args": [
+            {
+              "tabId": 67220313,
+              "windowId": 67220312
+            }
+          ]
+        },
+        {
+          "at": 1796118917839,
+          "name": "onActivated",
+          "args": [
+            {
+              "tabId": 67220317,
+              "windowId": 67220312
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "label": "scanned-original",
+          "windows": [
+            {
+              "id": 67220312,
+              "focused": true
+            },
+            {
+              "id": 67220315,
+              "focused": false
+            }
+          ],
+          "restore": "Review Suggested Changes",
+          "requests": [
+            {
+              "at": 1796118911482,
+              "tabId": 67220313,
+              "action": "scan",
+              "ok": true
+            }
+          ],
+          "sourceStateSha256": "2d849dcef5afb38d18f028f909a8104d3f15c1b7380eb5e26358c38f499a92bd"
+        },
+        {
+          "label": "scanned-source-moved-out",
+          "windows": [
+            {
+              "id": 67220312,
+              "focused": true
+            },
+            {
+              "id": 67220315,
+              "focused": false
+            }
+          ],
+          "restore": "Review Suggested Changes",
+          "requests": [
+            {
+              "at": 1796118911482,
+              "tabId": 67220313,
+              "action": "scan",
+              "ok": true
+            }
+          ],
+          "sourceStateSha256": "2d849dcef5afb38d18f028f909a8104d3f15c1b7380eb5e26358c38f499a92bd"
+        },
+        {
+          "label": "applied-original",
+          "windows": [
+            {
+              "id": 67220312,
+              "focused": true
+            },
+            {
+              "id": 67220315,
+              "focused": false
+            }
+          ],
+          "restore": "Restore Original Page",
+          "requests": [
+            {
+              "at": 1796118911482,
+              "tabId": 67220313,
+              "action": "scan",
+              "ok": true
+            },
+            {
+              "at": 1796118913575,
+              "tabId": 67220313,
+              "action": "scan",
+              "ok": true
+            },
+            {
+              "at": 1796118913797,
+              "tabId": 67220313,
+              "action": "apply",
+              "ok": true,
+              "operation": {
+                "action": "apply",
+                "applied": 9,
+                "appliedNodes": 6,
+                "skipped": 0,
+                "conflicted": 0
+              }
+            }
+          ],
+          "sourceStateSha256": "0fca02fdcac9009d625b65470dff31ae3445d6a315bf75dbb92b2c52e9a00649"
+        },
+        {
+          "label": "applied-source-moved-out",
+          "windows": [
+            {
+              "id": 67220312,
+              "focused": true
+            },
+            {
+              "id": 67220315,
+              "focused": false
+            }
+          ],
+          "restore": "Restore Original Page",
+          "requests": [
+            {
+              "at": 1796118911482,
+              "tabId": 67220313,
+              "action": "scan",
+              "ok": true
+            },
+            {
+              "at": 1796118913575,
+              "tabId": 67220313,
+              "action": "scan",
+              "ok": true
+            },
+            {
+              "at": 1796118913797,
+              "tabId": 67220313,
+              "action": "apply",
+              "ok": true,
+              "operation": {
+                "action": "apply",
+                "applied": 9,
+                "appliedNodes": 6,
+                "skipped": 0,
+                "conflicted": 0
+              }
+            }
+          ],
+          "sourceStateSha256": "0fca02fdcac9009d625b65470dff31ae3445d6a315bf75dbb92b2c52e9a00649"
+        },
+        {
+          "label": "locate-moved-source",
+          "windows": [
+            {
+              "id": 67220312,
+              "focused": false
+            },
+            {
+              "id": 67220315,
+              "focused": true
+            }
+          ],
+          "restore": "Restore Original Page",
+          "requests": [
+            {
+              "at": 1796118911482,
+              "tabId": 67220313,
+              "action": "scan",
+              "ok": true
+            },
+            {
+              "at": 1796118913575,
+              "tabId": 67220313,
+              "action": "scan",
+              "ok": true
+            },
+            {
+              "at": 1796118913797,
+              "tabId": 67220313,
+              "action": "apply",
+              "ok": true,
+              "operation": {
+                "action": "apply",
+                "applied": 9,
+                "appliedNodes": 6,
+                "skipped": 0,
+                "conflicted": 0
+              }
+            },
+            {
+              "at": 1796118914508,
+              "tabId": 67220313,
+              "action": "locate",
+              "ok": true
+            }
+          ],
+          "sourceStateSha256": "175f58f7d6d4fdd5a3250d0d2af1b4c39fdf399bfef6c2223dc00479a2c748aa"
+        },
+        {
+          "label": "toolbar-reopens-existing-inspector",
+          "windows": [
+            {
+              "id": 67220312,
+              "focused": true
+            },
+            {
+              "id": 67220315,
+              "focused": false
+            }
+          ],
+          "restore": "Restore Original Page",
+          "requests": [
+            {
+              "at": 1796118911482,
+              "tabId": 67220313,
+              "action": "scan",
+              "ok": true
+            },
+            {
+              "at": 1796118913575,
+              "tabId": 67220313,
+              "action": "scan",
+              "ok": true
+            },
+            {
+              "at": 1796118913797,
+              "tabId": 67220313,
+              "action": "apply",
+              "ok": true,
+              "operation": {
+                "action": "apply",
+                "applied": 9,
+                "appliedNodes": 6,
+                "skipped": 0,
+                "conflicted": 0
+              }
+            },
+            {
+              "at": 1796118914508,
+              "tabId": 67220313,
+              "action": "locate",
+              "ok": true
+            }
+          ],
+          "sourceStateSha256": "0fca02fdcac9009d625b65470dff31ae3445d6a315bf75dbb92b2c52e9a00649"
+        },
+        {
+          "label": "source-returned-and-rescanned",
+          "windows": [
+            {
+              "id": 67220312,
+              "focused": true
+            },
+            {
+              "id": 67220315,
+              "focused": false
+            }
+          ],
+          "restore": "Review Suggested Changes",
+          "requests": [
+            {
+              "at": 1796118911482,
+              "tabId": 67220313,
+              "action": "scan",
+              "ok": true
+            },
+            {
+              "at": 1796118913575,
+              "tabId": 67220313,
+              "action": "scan",
+              "ok": true
+            },
+            {
+              "at": 1796118913797,
+              "tabId": 67220313,
+              "action": "apply",
+              "ok": true,
+              "operation": {
+                "action": "apply",
+                "applied": 9,
+                "appliedNodes": 6,
+                "skipped": 0,
+                "conflicted": 0
+              }
+            },
+            {
+              "at": 1796118914508,
+              "tabId": 67220313,
+              "action": "locate",
+              "ok": true
+            },
+            {
+              "at": 1796118917114,
+              "tabId": 67220313,
+              "action": "revert",
+              "ok": true,
+              "operation": {
+                "action": "revert",
+                "restored": 7,
+                "conflicted": 0,
+                "detached": 0
+              }
+            },
+            {
+              "at": 1796118918456,
+              "tabId": 67220313,
+              "action": "scan",
+              "ok": true
+            }
+          ],
+          "sourceStateSha256": "2d849dcef5afb38d18f028f909a8104d3f15c1b7380eb5e26358c38f499a92bd"
+        },
+        {
+          "label": "final",
+          "windows": [
+            {
+              "id": 67220312,
+              "focused": true
+            },
+            {
+              "id": 67220315,
+              "focused": false
+            }
+          ],
+          "restore": "Review Suggested Changes",
+          "requests": [
+            {
+              "at": 1796118911482,
+              "tabId": 67220313,
+              "action": "scan",
+              "ok": true
+            },
+            {
+              "at": 1796118913575,
+              "tabId": 67220313,
+              "action": "scan",
+              "ok": true
+            },
+            {
+              "at": 1796118913797,
+              "tabId": 67220313,
+              "action": "apply",
+              "ok": true,
+              "operation": {
+                "action": "apply",
+                "applied": 9,
+                "appliedNodes": 6,
+                "skipped": 0,
+                "conflicted": 0
+              }
+            },
+            {
+              "at": 1796118914508,
+              "tabId": 67220313,
+              "action": "locate",
+              "ok": true
+            },
+            {
+              "at": 1796118917114,
+              "tabId": 67220313,
+              "action": "revert",
+              "ok": true,
+              "operation": {
+                "action": "revert",
+                "restored": 7,
+                "conflicted": 0,
+                "detached": 0
+              }
+            },
+            {
+              "at": 1796118918456,
+              "tabId": 67220313,
+              "action": "scan",
+              "ok": true
+            }
+          ],
+          "sourceStateSha256": "2d849dcef5afb38d18f028f909a8104d3f15c1b7380eb5e26358c38f499a92bd"
+        }
+      ]
+    }
+  ]
+}

@@ -10,6 +10,8 @@ import { installedBuild } from './installedBuild';
 
 type Filter = 'all' | 'money' | 'readability';
 type PendingFocus = { requestEpoch: number; trigger: HTMLButtonElement; cancelled: boolean };
+type PendingLocate = PendingFocus & { targetTabId: number; activating: boolean };
+type LocateSource = (id: string, trigger: HTMLButtonElement) => void;
 type ReportState = { tabId: number; documentToken: string; reportId: string; url: string; report: AuditReport; selectedMonthlyOptionIds: string[] };
 const filters: { value: Filter; label: string }[] = [
   { value: 'all', label: 'All items' }, { value: 'money', label: 'Charges & choices' },
@@ -90,23 +92,23 @@ function Score({ label, value, before }: { label: string; value: number; before?
   </div>;
 }
 
-function ReceiptLine({ item, busy, locate, located, sourceHint, removed = false, historical = false }: { item: FinancialCommitment; busy: boolean; locate: (id: string) => void; located: boolean; sourceHint?: string; removed?: boolean; historical?: boolean }) {
+function ReceiptLine({ item, busy, locate, located, sourceHint, removed = false, historical = false }: { item: FinancialCommitment; busy: boolean; locate: LocateSource; located: boolean; sourceHint?: string; removed?: boolean; historical?: boolean }) {
   return <li className="receipt-line">
     <div className="receipt-status">{removed && !historical ? <Check size={18} aria-hidden="true" /> : item.isHiddenOrLowContrast ? <AlertTriangle size={18} aria-hidden="true" /> : <Info size={18} aria-hidden="true" />}<span>{removed ? historical ? 'Recorded as unchecked at the last scan' : 'Selected extra unchecked on this page' : item.isHiddenOrLowContrast ? 'Hard-to-read amount' : item.includedInTotals ? 'Included in identified charges' : 'Listed separately'}</span></div>
-    <button disabled={busy} onClick={() => locate(item.clearviewId)} className="source-link" aria-label={`Find on Page: ${item.label}`} title="Find this price on the page. This does not remove or dispute the charge."><span>{item.label}</span><LocateFixed size={18} aria-hidden="true" /></button>
+    <button disabled={busy} onClick={event => locate(item.clearviewId, event.currentTarget)} className="source-link" aria-label={`Find on Page: ${item.label}`} title="Find this price on the page. This does not remove or dispute the charge."><span>{item.label}</span><LocateFixed size={18} aria-hidden="true" /></button>
     {located && <SourceConfirmation sourceHint={sourceHint} />}
     <div className="receipt-meta"><strong>{removed ? <s>{item.amountText}</s> : item.amountText}</strong><span>{item.cadence === 'unknown' ? 'Timing unknown' : item.cadence}</span></div>
     {!item.includedInTotals && <p className="exclusion">{historical && 'Last-scan note: '}{item.exclusionReason || 'Not included in the displayed totals.'}</p>}
   </li>;
 }
 
-function Finding({ finding, locate, busy, located, sourceHint, historical = false }: { finding: AuditFinding; locate: (id: string) => void; busy: boolean; located: boolean; sourceHint?: string; historical?: boolean }) {
+function Finding({ finding, locate, busy, located, sourceHint, historical = false }: { finding: AuditFinding; locate: LocateSource; busy: boolean; located: boolean; sourceHint?: string; historical?: boolean }) {
   return <article className={`finding ${finding.severity}`} tabIndex={-1}>
     <div className="finding-heading"><Info size={20} aria-hidden="true" /><h4>{finding.title}</h4></div>
     <p>{finding.plainLanguageExplanation}</p>
     {finding.evidenceText && <blockquote>{finding.evidenceText}</blockquote>}
     <p className="recommendation">{repairOutcome(finding)}</p>
-    <div className="finding-bottom"><span>{historical ? 'Rescan before choosing a change' : finding.isAutoRepairable ? 'A local change is available' : 'Needs a manual check'}</span><button disabled={busy} aria-label={`Find on Page: ${finding.title}`} onClick={() => locate(finding.clearviewId)}><LocateFixed size={18} aria-hidden="true" /> Find on Page</button></div>
+    <div className="finding-bottom"><span>{historical ? 'Rescan before choosing a change' : finding.isAutoRepairable ? 'A local change is available' : 'Needs a manual check'}</span><button disabled={busy} aria-label={`Find on Page: ${finding.title}`} onClick={event => locate(finding.clearviewId, event.currentTarget)}><LocateFixed size={18} aria-hidden="true" /> Find on Page</button></div>
     {located && <SourceConfirmation sourceHint={sourceHint} />}
     <details className="technical-reference"><summary>Rule ID &amp; WCAG Reference</summary><p>{finding.ruleId}{finding.ruleId.startsWith('WCAG-') ? ' — a limited automated check, not a compliance finding.' : ' — a ClearView heuristic, not proof of deception.'}</p></details>
   </article>;
@@ -143,6 +145,7 @@ export function SidePanelApp() {
   const summaryTitle = useRef<HTMLHeadingElement>(null);
   const recoveryFocus = useRef<PendingFocus | null>(null);
   const applyFocus = useRef<PendingFocus | null>(null);
+  const locateFocus = useRef<PendingLocate | null>(null);
   const retryAction = useRef<HTMLButtonElement>(null);
   const focusAfterLookup = useRef(false);
   const focusAfterApply = useRef(false);
@@ -183,7 +186,7 @@ export function SidePanelApp() {
     void run('scan');
   }
   useEffect(() => {
-    const pendingFocus = () => [recoveryFocus.current, applyFocus.current];
+    const pendingFocus = () => [recoveryFocus.current, applyFocus.current, locateFocus.current];
     const cancelFocus = () => { for (const pending of pendingFocus()) if (pending) pending.cancelled = true; };
     const onFocus = (event: FocusEvent) => {
       // Disabling or removing the initiating button can send native focus to the body.
@@ -206,6 +209,7 @@ export function SidePanelApp() {
     return () => {
       recoveryFocus.current = null;
       applyFocus.current = null;
+      locateFocus.current = null;
       document.removeEventListener('focusin', onFocus, true);
       document.removeEventListener('pointerdown', onPointer, true);
       document.removeEventListener('keydown', onKey, true);
@@ -263,6 +267,7 @@ export function SidePanelApp() {
       focusAfterApply.current = false;
       applyFocus.current = null;
       recoveryFocus.current = null;
+      locateFocus.current = null;
       setStale(false);
       setOperation(undefined);
       setRemovedExtras([]);
@@ -282,6 +287,8 @@ export function SidePanelApp() {
     const onActivated = (activeInfo: chrome.tabs.TabActiveInfo) => {
       if (recoveryFocus.current) recoveryFocus.current.cancelled = true;
       if (applyFocus.current) applyFocus.current.cancelled = true;
+      const locating = locateFocus.current;
+      if (locating && (!locating.activating || activeInfo.tabId !== locating.targetTabId)) locating.cancelled = true;
       if (boundToPage) return;
       if (tabWindowId.current !== null && (activeInfo.windowId !== tabWindowId.current || activeInfo.tabId === tabId.current)) return;
       // Invalidate synchronously before any outstanding source lookup can
@@ -379,8 +386,33 @@ export function SidePanelApp() {
         const source = response.report.financialCommitments.find(item => item.clearviewId === clearviewId)?.label
           || response.report.findings.find(item => item.clearviewId === clearviewId)?.evidenceText
           || 'the selected finding';
-        setNotice(`Source located: ${source}. No fees or choices changed. ${boundToPage ? `Select the ${hostname(current.url)} tab if it does not open automatically. ` : ''}The location confirmation stays beside this source in the report.`);
-        if (boundToPage) await beforeDeadline(chrome.tabs.update(current.id, { active: true }), deadline);
+        const locatedNotice = `Source located: ${source}. No fees or choices changed. ${boundToPage ? `Select the ${hostname(current.url)} tab if it does not open automatically. ` : ''}The location confirmation stays beside this source in the report.`;
+        setNotice(locatedNotice);
+        if (boundToPage) {
+          const pending = locateFocus.current;
+          const mayReveal = () => pending !== null && locateFocus.current === pending && !pending.cancelled && requestEpoch === epoch.current;
+          if (pending && mayReveal()) {
+            pending.activating = true;
+            try {
+              const activated = await beforeDeadline(chrome.tabs.update(current.id, { active: true }), deadline);
+              if (!mayReveal()) return;
+              if (activated?.id === current.id && typeof activated.url === 'string' && activated.url !== response.url) {
+                setStale(true);
+                setLocatedId(null);
+                setNotice('The source page changed after it was located. Scan this page again before using this report.');
+                return;
+              }
+              // Use the activation result, since the source may have moved to
+              // another window after the earlier page lookup.
+              if (activated?.id !== current.id || activated.url !== response.url || !Number.isInteger(activated.windowId) || activated.windowId < 0 || typeof chrome.windows?.update !== 'function') throw new Error('Source window is unavailable.');
+              await beforeDeadline(chrome.windows.update(activated.windowId, { focused: true }), deadline);
+            } catch {
+              // Finding the source succeeded. A reveal failure must not turn
+              // that result or the existing repair state into a page failure.
+              if (mayReveal()) setNotice(`${locatedNotice} ClearView could not bring its window forward. Select the ${hostname(current.url)} tab in its Chrome window.`);
+            }
+          }
+        }
       } else setNotice(operationNotice(response.operation) || `${response.report.findings.length} items identified in this scan. Scanning did not apply changes.`);
     } catch (failure) {
       if (requestEpoch === epoch.current) {
@@ -390,11 +422,16 @@ export function SidePanelApp() {
         } else setError(friendlyError(failure));
       }
     } finally {
+      if (locateFocus.current?.requestEpoch === requestEpoch) locateFocus.current = null;
       if (requestEpoch === epoch.current) setBusy(false);
     }
   }
 
-  const locate = (id: string) => { void run('locate', id); };
+  const locate: LocateSource = (id, trigger) => {
+    if (busy || !result) return;
+    if (boundToPage) locateFocus.current = { requestEpoch: epoch.current + 1, trigger, cancelled: document.activeElement !== trigger, targetTabId: result.tabId, activating: false };
+    void run('locate', id);
+  };
   function downloadReport() {
     if (!result) return;
     const attempt = ++exportAttempt.current;
@@ -436,7 +473,7 @@ export function SidePanelApp() {
     <header className="brand"><div className="brand-mark"><ClearViewMark /></div><div><h1>ClearView Assistant</h1><p>Understand this page. Keep your choice.</p><p className="installed-build">Installed build <span data-testid="installed-build-id">{installedBuild() ?? 'unavailable'}</span></p></div></header>
     <main>
       <section className="page-context" aria-label="Current page"><strong title={tab?.title}>{tab?.title || (error ? 'Page unavailable' : boundToPage ? 'Finding the original page…' : 'Finding your active tab…')}</strong><span className="host"><LockKeyhole size={16} aria-hidden="true" />{hostname(tab?.url)}</span></section>
-      {boundToPage && !popup && <p className="source-return-help">This inspector stays with {tab?.url ? hostname(tab.url) : 'the page where you opened ClearView'}. After Find on Page, select that tab to see the source. To inspect another page, click its ClearView toolbar icon.</p>}
+      {boundToPage && !popup && <p className="source-return-help">This inspector stays with {tab?.url ? hostname(tab.url) : 'the page where you opened ClearView'}. Find on Page brings its tab forward when possible. To inspect another page, click its ClearView toolbar icon.</p>}
       {popup && <p className="popup-help">This inspector closes when you return to the page. Reopen ClearView and scan to continue or restore changes.</p>}
       <button ref={scanAction} className="scan-button" disabled={busy || !tab} onClick={() => { void run('scan'); }}><ScanLine size={20} aria-hidden="true" />{busy ? 'Checking this page…' : stale ? 'Rescan changed page' : report ? 'Scan page again' : boundToPage ? 'Scan this page' : 'Scan active tab'}{report && !busy && <RefreshCw size={16} aria-hidden="true" />}</button>
       {report && <p className="scan-snapshot"><strong>Scanned at <time dateTime={report.timestamp}>{new Date(report.timestamp).toLocaleTimeString()}</time>.</strong> {stale ? 'Scan again before using these results. The page’s current state is unknown.' : 'This report does not update automatically. Scan again after the page changes.'}</p>}

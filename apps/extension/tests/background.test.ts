@@ -2,7 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 let openPanel: ReturnType<typeof vi.fn>;
 let createTab: ReturnType<typeof vi.fn>;
-let clicked: (tab: { id?: number }) => void;
+let clicked: (tab: { id?: number; windowId?: number }) => void;
+let activated: (info: { tabId: number; windowId: number }) => void;
+let windowFocused: (windowId: number) => void;
 let removed: (tabId: number) => void;
 let updated: (tabId: number, change: { status?: string; url?: string }) => void;
 
@@ -15,9 +17,10 @@ beforeEach(async () => {
   const event = () => ({ addListener: vi.fn() });
   vi.stubGlobal('chrome', {
     runtime: { onInstalled: event(), onStartup: event(), getURL: (path: string) => `chrome-extension://test/${path}` },
+    windows: { update: vi.fn().mockResolvedValue({ id: 5, focused: true }), onFocusChanged: { addListener: (listener: typeof windowFocused) => { windowFocused = listener; } } },
     sidePanel: { setPanelBehavior: vi.fn().mockResolvedValue(undefined), open: openPanel },
     action: { onClicked: { addListener: (listener: typeof clicked) => { clicked = listener; } }, setBadgeText: vi.fn().mockResolvedValue(undefined), setTitle: vi.fn().mockResolvedValue(undefined), setPopup: vi.fn().mockResolvedValue(undefined) },
-    tabs: { create: createTab, get: vi.fn().mockResolvedValue({ id: 90, url: 'chrome-extension://test/index.html?targetTabId=17' }), update: vi.fn().mockResolvedValue({ id: 90 }), onRemoved: { addListener: (listener: typeof removed) => { removed = listener; } }, onUpdated: { addListener: (listener: typeof updated) => { updated = listener; } } }
+    tabs: { onActivated: { addListener: (listener: typeof activated) => { activated = listener; } }, create: createTab, get: vi.fn().mockResolvedValue({ id: 90, windowId: 5, url: 'chrome-extension://test/index.html?targetTabId=17' }), update: vi.fn().mockResolvedValue({ id: 90, windowId: 5, url: 'chrome-extension://test/index.html?targetTabId=17' }), onRemoved: { addListener: (listener: typeof removed) => { removed = listener; } }, onUpdated: { addListener: (listener: typeof updated) => { updated = listener; } } }
   });
   await import('../src/background');
 });
@@ -57,6 +60,96 @@ it('focuses the existing fallback inspector for repeated clicks on the same page
   await vi.waitFor(() => expect(createTab).toHaveBeenCalledTimes(1));
   clicked({ id: 17 });
   await vi.waitFor(() => expect(chrome.tabs.update).toHaveBeenCalledWith(90, { active: true }));
+  expect(createTab).toHaveBeenCalledTimes(1);
+});
+
+it('reveals the existing inspector in the window returned by activation', async () => {
+  openPanel.mockRejectedValue(new Error('No side panel'));
+  clicked({ id: 17 });
+  await vi.waitFor(() => expect(chrome.action.setTitle).toHaveBeenCalledWith({ tabId: 17, title: 'Open ClearView for this page' }));
+  vi.mocked(chrome.tabs.update).mockResolvedValue({ id: 90, windowId: 8, url: 'chrome-extension://test/index.html?targetTabId=17' } as chrome.tabs.Tab);
+  clicked({ id: 17 });
+  await vi.waitFor(() => expect(chrome.windows.update).toHaveBeenCalledWith(8, { focused: true }));
+  expect(createTab).toHaveBeenCalledTimes(1);
+});
+
+it('keeps a verified inspector when window reveal fails and supports a later retry', async () => {
+  openPanel.mockRejectedValue(new Error('No side panel'));
+  clicked({ id: 17 });
+  await vi.waitFor(() => expect(chrome.action.setTitle).toHaveBeenCalledWith({ tabId: 17, title: 'Open ClearView for this page' }));
+  vi.mocked(chrome.windows.update).mockRejectedValueOnce(new Error('Window unavailable'));
+  clicked({ id: 17 });
+  await vi.waitFor(() => expect(chrome.action.setTitle).toHaveBeenCalledWith({ tabId: 17, title: 'ClearView could not show its inspector. Click again to retry.' }));
+  expect(createTab).toHaveBeenCalledTimes(1);
+  expect(chrome.action.setPopup).not.toHaveBeenCalledWith(expect.objectContaining({ popup: expect.stringContaining('presentation=popup') }));
+  clicked({ id: 17 });
+  await vi.waitFor(() => expect(chrome.windows.update).toHaveBeenCalledTimes(2));
+  expect(createTab).toHaveBeenCalledTimes(1);
+});
+
+it('does not reveal a cached inspector that navigated during activation', async () => {
+  openPanel.mockRejectedValue(new Error('No side panel'));
+  clicked({ id: 17 });
+  await vi.waitFor(() => expect(chrome.action.setTitle).toHaveBeenCalledWith({ tabId: 17, title: 'Open ClearView for this page' }));
+  vi.mocked(chrome.tabs.update).mockResolvedValue({ id: 90, windowId: 5, url: 'https://different.test/' } as chrome.tabs.Tab);
+  clicked({ id: 17 });
+  await vi.waitFor(() => expect(chrome.action.setTitle).toHaveBeenCalledWith({ tabId: 17, title: 'ClearView could not show its inspector. Click again to retry.' }));
+  expect(chrome.windows.update).not.toHaveBeenCalled();
+  expect(createTab).toHaveBeenCalledTimes(1);
+});
+
+it.each(['tab', 'window', 'navigation'])('does not send a late window reveal after %s changes during activation', async change => {
+  openPanel.mockRejectedValue(new Error('No side panel'));
+  clicked({ id: 17, windowId: 1 });
+  await vi.waitFor(() => expect(chrome.action.setTitle).toHaveBeenCalledWith({ tabId: 17, title: 'Open ClearView for this page' }));
+  const activation = deferred<chrome.tabs.Tab>();
+  vi.mocked(chrome.tabs.update).mockReturnValueOnce(activation.promise);
+  clicked({ id: 17, windowId: 1 });
+  await vi.waitFor(() => expect(chrome.tabs.update).toHaveBeenCalled());
+  if (change === 'tab') activated({ tabId: 99, windowId: 1 });
+  if (change === 'window') windowFocused(12);
+  if (change === 'navigation') updated(17, { status: 'loading' });
+  activation.resolve({ id: 90, windowId: 5, url: 'chrome-extension://test/index.html?targetTabId=17' } as chrome.tabs.Tab);
+  await new Promise(resolve => setTimeout(resolve, 10));
+  expect(chrome.windows.update).not.toHaveBeenCalled();
+  expect(createTab).toHaveBeenCalledTimes(1);
+});
+
+it('does not cancel its own inspector activation event before window reveal', async () => {
+  openPanel.mockRejectedValue(new Error('No side panel'));
+  clicked({ id: 17, windowId: 1 });
+  await vi.waitFor(() => expect(chrome.action.setTitle).toHaveBeenCalledWith({ tabId: 17, title: 'Open ClearView for this page' }));
+  vi.mocked(chrome.tabs.update).mockImplementation(async () => {
+    activated({ tabId: 90, windowId: 5 });
+    return { id: 90, windowId: 5, url: 'chrome-extension://test/index.html?targetTabId=17' } as chrome.tabs.Tab;
+  });
+  clicked({ id: 17, windowId: 1 });
+  await vi.waitFor(() => expect(chrome.windows.update).toHaveBeenCalledWith(5, { focused: true }));
+});
+
+it('does not create a duplicate when a verified cached inspector cannot be activated', async () => {
+  openPanel.mockRejectedValue(new Error('No side panel'));
+  clicked({ id: 17 });
+  await vi.waitFor(() => expect(chrome.action.setTitle).toHaveBeenCalledWith({ tabId: 17, title: 'Open ClearView for this page' }));
+  vi.mocked(chrome.tabs.update).mockRejectedValueOnce(new Error('Activation unavailable'));
+  clicked({ id: 17 });
+  await vi.waitFor(() => expect(chrome.action.setTitle).toHaveBeenLastCalledWith({ tabId: 17, title: 'ClearView could not show its inspector. Click again to retry.' }));
+  expect(createTab).toHaveBeenCalledTimes(1);
+});
+
+it.each(['tab', 'window'])('remembers moved %s attention while sidePanel.open is pending before fallback', async change => {
+  openPanel.mockRejectedValue(new Error('No side panel'));
+  clicked({ id: 17, windowId: 1 });
+  await vi.waitFor(() => expect(chrome.action.setTitle).toHaveBeenCalledWith({ tabId: 17, title: 'Open ClearView for this page' }));
+  const panel = deferred<void>();
+  openPanel.mockReturnValueOnce(panel.promise);
+  clicked({ id: 17, windowId: 1 });
+  if (change === 'tab') activated({ tabId: 99, windowId: 1 });
+  else windowFocused(12);
+  panel.reject(new Error('No side panel'));
+  await vi.waitFor(() => expect(chrome.action.setTitle).toHaveBeenLastCalledWith({ tabId: 17, title: 'ClearView could not show its inspector. Click again to retry.' }));
+  expect(chrome.tabs.update).not.toHaveBeenCalled();
+  expect(chrome.windows.update).not.toHaveBeenCalled();
   expect(createTab).toHaveBeenCalledTimes(1);
 });
 
@@ -279,6 +372,23 @@ describe('bounded toolbar opening attempts', () => {
     expect(chrome.tabs.update).toHaveBeenCalledWith(90, { active: true });
   });
 
+  it('does not duplicate the inspector or configure a popup after window reveal times out', async () => {
+    openPanel.mockRejectedValue(new Error('No side panel'));
+    clicked({ id: 17 });
+    await vi.advanceTimersByTimeAsync(10);
+    const reveal = deferred<chrome.windows.Window>();
+    vi.mocked(chrome.windows.update).mockReturnValueOnce(reveal.promise);
+    clicked({ id: 17 });
+    await vi.advanceTimersByTimeAsync(6000);
+    expect(chrome.action.setTitle).toHaveBeenLastCalledWith({ tabId: 17, title: 'ClearView could not show its inspector. Click again to retry.' });
+    expect(createTab).toHaveBeenCalledTimes(1);
+    expect(chrome.action.setPopup).not.toHaveBeenCalledWith(expect.objectContaining({ popup: expect.stringContaining('presentation=popup') }));
+    const statusCalls = vi.mocked(chrome.action.setTitle).mock.calls.length;
+    reveal.resolve({ id: 5, focused: true } as chrome.windows.Window);
+    await vi.advanceTimersByTimeAsync(10);
+    expect(chrome.action.setTitle).toHaveBeenCalledTimes(statusCalls);
+  });
+
   it.each(['get', 'update'])('does not create another tab after an uncertain existing-inspector %s timeout', async method => {
     openPanel.mockRejectedValue(new Error('Side panels unavailable'));
     clicked({ id: 17 });
@@ -287,7 +397,11 @@ describe('bounded toolbar opening attempts', () => {
     clicked({ id: 17 });
     await vi.advanceTimersByTimeAsync(5000);
     expect(createTab).toHaveBeenCalledTimes(1);
-    expect(chrome.action.setPopup).toHaveBeenLastCalledWith({ tabId: 17, popup: 'index.html?targetTabId=17&presentation=popup' });
+    if (method === 'get') expect(chrome.action.setPopup).toHaveBeenLastCalledWith({ tabId: 17, popup: 'index.html?targetTabId=17&presentation=popup' });
+    else {
+      expect(chrome.action.setPopup).toHaveBeenLastCalledWith({ tabId: 17, popup: '' });
+      expect(chrome.action.setTitle).toHaveBeenLastCalledWith({ tabId: 17, title: 'ClearView could not show its inspector. Click again to retry.' });
+    }
   });
 
   it.each(['setBadgeText', 'setTitle'])('bounds hanging %s independently and releases the source for a retry', async method => {

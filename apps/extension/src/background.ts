@@ -5,8 +5,9 @@ class OpeningTimeoutError extends Error {
   constructor() { super('The browser did not answer the opening request before its deadline.'); }
 }
 class SupersededAttemptError extends Error {}
+class InspectorRevealError extends Error {}
 
-interface OpeningAttempt { tabId: number; pending: boolean }
+interface OpeningAttempt { tabId: number; pending: boolean; sourceWindowId?: number; revealTarget?: number; revealWindowId?: number; revealCancelled?: boolean }
 const attempts = new Map<number, OpeningAttempt>();
 const isCurrent = (attempt: OpeningAttempt): boolean => attempts.get(attempt.tabId) === attempt;
 function assertCurrent(attempt: OpeningAttempt): void {
@@ -98,15 +99,31 @@ async function openInspectorTab(attempt: OpeningAttempt): Promise<void> {
   const existing = inspectorTabs.get(tabId);
   if (existing) {
     try {
+      attempt.revealTarget = -1;
       const inspectorId = await currentRequest(attempt, existing);
+      attempt.revealTarget = inspectorId;
       const inspector = await currentRequest(attempt, chrome.tabs.get(inspectorId));
       if (inspector.url === url) {
-        await currentRequest(attempt, chrome.tabs.update(inspector.id!, { active: true }));
+        attempt.revealWindowId = inspector.windowId;
+        if (attempt.revealCancelled) throw new InspectorRevealError();
+        try {
+          const activated = await currentRequest(attempt, chrome.tabs.update(inspector.id!, { active: true }));
+          if (attempt.revealCancelled || activated?.id !== inspectorId || activated.url !== url
+            || !Number.isSafeInteger(activated.windowId) || activated.windowId < 0 || !chrome.windows?.update) throw new InspectorRevealError();
+          attempt.revealWindowId = activated.windowId;
+          // Selecting a tab does not bring its window forward. Only this explicit
+          // toolbar request reveals it, while the request and attention are current.
+          await currentRequest(attempt, chrome.windows.update(activated.windowId, { focused: true }));
+        } catch (error) {
+          if (error instanceof SupersededAttemptError) throw error;
+          // The inspector exists. A failed/uncertain reveal must not open duplicates.
+          throw new InspectorRevealError();
+        }
         return;
       }
     } catch (error) {
       // An uncertain response must not cause a duplicate inspector to open.
-      if (error instanceof OpeningTimeoutError || error instanceof SupersededAttemptError) throw error;
+      if (error instanceof OpeningTimeoutError || error instanceof SupersededAttemptError || error instanceof InspectorRevealError) throw error;
       // A closed inspector can be opened again from the original toolbar gesture.
     }
     if (inspectorTabs.get(tabId) === existing) inspectorTabs.delete(tabId);
@@ -154,6 +171,11 @@ async function openInspector(attempt: OpeningAttempt): Promise<void> {
     await clearOpeningError(attempt);
   } catch (error) {
     if (error instanceof SupersededAttemptError || !isCurrent(attempt)) return;
+    if (error instanceof InspectorRevealError) {
+      await writeToolbarStatus(attempt, () => chrome.action.setPopup({ tabId, popup: '' }), 'clear its toolbar popup');
+      await setToolbarStatus(attempt, 'ClearView could not show its inspector. Click again to retry.');
+      return;
+    }
     console.info(error instanceof OpeningTimeoutError
       ? '[ClearView] Opening response timed out; preparing a compact inspector for the next click.'
       : '[ClearView] Inspector tab unavailable; preparing a compact inspector.', error);
@@ -180,11 +202,21 @@ chrome.tabs.onRemoved.addListener(tabId => { invalidateSource(tabId, true); });
 chrome.tabs.onUpdated.addListener((tabId, change) => {
   if (change.status === 'loading' || change.url !== undefined) invalidateSource(tabId, false);
 });
+chrome.tabs.onActivated?.addListener(({ tabId }) => {
+  for (const attempt of attempts.values()) {
+    if (attempt.pending && tabId !== attempt.tabId && tabId !== attempt.revealTarget) attempt.revealCancelled = true;
+  }
+});
+chrome.windows?.onFocusChanged?.addListener(windowId => {
+  for (const attempt of attempts.values()) {
+    if (attempt.pending && windowId !== attempt.sourceWindowId && windowId !== attempt.revealWindowId) attempt.revealCancelled = true;
+  }
+});
 chrome.action.onClicked.addListener(tab => {
   console.info('[ClearView] Toolbar action received.');
   if (typeof tab.id !== 'number' || !Number.isSafeInteger(tab.id) || tab.id < 0) return;
   if (attempts.get(tab.id)?.pending) return;
-  const attempt: OpeningAttempt = { tabId: tab.id, pending: true };
+  const attempt: OpeningAttempt = { tabId: tab.id, pending: true, sourceWindowId: tab.windowId };
   attempts.set(tab.id, attempt);
   // Start synchronously. Deferring this call would lose the toolbar user gesture.
   void openInspector(attempt).catch(error => {
