@@ -131,7 +131,8 @@ it('returns a stale review to Scan without removing the stale guard', async () =
   expect(document.querySelector<HTMLElement>('#change-review')?.hidden).toBe(true);
   expect(document.querySelector('.error')?.textContent).toBe(error);
   expect(document.activeElement).toBe(document.querySelector('.scan-button'));
-  expect(document.querySelector<HTMLButtonElement>('.safe-button')?.disabled).toBe(true);
+  expect(document.querySelector('.safe-button')).toBeNull();
+  expect(document.querySelector<HTMLButtonElement>('.recovery-scan')?.disabled).toBe(false);
   expect(sendMessage).not.toHaveBeenCalled();
 });
 
@@ -262,7 +263,8 @@ it('ends a stalled scan and ignores its late response until a fresh scan succeed
   await act(async () => { await vi.advanceTimersByTimeAsync(15001); });
   expect(document.querySelector('.error')?.textContent).toContain('did not respond');
   expect(document.querySelector<HTMLButtonElement>('.scan-button')?.disabled).toBe(false);
-  expect(document.querySelector<HTMLButtonElement>('.safe-button')?.disabled).toBe(true);
+  expect(document.querySelector('.safe-button')).toBeNull();
+  expect(document.querySelector<HTMLButtonElement>('.recovery-scan')?.disabled).toBe(false);
   await act(async () => { finish(response()); });
   expect(document.querySelector('.error')?.textContent).toContain('did not respond');
   await click('.scan-button');
@@ -367,7 +369,8 @@ it('blocks a stale Apply until the user rescans and reviews the refreshed select
   await click('.safe-button');
   await click('.apply-button');
   expect(document.querySelector('.error')!.textContent).toContain('page changed');
-  expect(document.querySelector<HTMLButtonElement>('.safe-button')!.disabled).toBe(true);
+  expect(document.querySelector('.safe-button')).toBeNull();
+  expect(document.querySelector<HTMLButtonElement>('.recovery-scan')?.disabled).toBe(false);
   expect(document.querySelector<HTMLButtonElement>('.apply-button')!.disabled).toBe(true);
   expect(document.querySelector<HTMLElement>('#change-review')!.hidden).toBe(false);
   expect(document.querySelector('.scan-button')!.textContent).toContain('Rescan changed page');
@@ -648,9 +651,78 @@ it('gives concrete checkout checks and nonvisual repair expectations without pro
   expect(document.querySelector('.receipt-scope')?.textContent).toContain('amount due now and each recurring charge');
   report = { ...report, safeModeActive: true, repairState: 'active', repairSummary: { applied: 1, nodes: 1, skipped: 0, conflicted: 0 } };
   await click('.scan-button');
-  expect(document.querySelector('.nonvisual-outcome')?.textContent).toContain('may not change visible text');
-  expect(document.querySelector('.nonvisual-outcome')?.textContent).toContain('Use Tab to check');
-  expect(document.querySelector('.nonvisual-outcome')?.textContent).not.toMatch(/Enter|Space/);
+  const cue = document.querySelector('.nonvisual-outcome');
+  expect(cue?.textContent).toBe('Some changes may not be visible. Check keyboard access and screen-reader field names before relying on them.');
+  expect(cue?.closest('details')).toBeNull();
+  const details = document.querySelector<HTMLDetailsElement>('.nonvisual-details');
+  expect(details?.tagName).toBe('DETAILS');
+  expect(details?.open).toBe(false);
+  expect(details?.querySelector('summary')?.textContent).toBe('How to check label and keyboard changes');
+  expect(details?.querySelector('p')?.textContent).toBe('Use Tab to check that you can reach the changed controls. Read the field names with your screen reader and check that each name describes the field correctly. Activate a control only when you intend to perform its action.');
+  expect(cue?.textContent).not.toContain('Use Tab');
+  expect(details?.textContent).not.toMatch(/Enter|Space/);
+});
+
+it('opens optional nonvisual instructions without a page request or a change to the visible cue', async () => {
+  await applyResult();
+  const details = document.querySelector<HTMLDetailsElement>('.nonvisual-details');
+  const cue = document.querySelector('.nonvisual-outcome')?.textContent;
+  sendMessage.mockClear();
+  vi.mocked(chrome.scripting.executeScript).mockClear();
+  expect(details?.open).toBe(false);
+  await click('.nonvisual-details summary');
+  expect(details?.open).toBe(true);
+  expect(document.querySelector('.nonvisual-outcome')?.textContent).toBe(cue);
+  expect(document.querySelector('.safe-button')?.textContent).toBe('Restore Original Page');
+  await click('.nonvisual-details summary');
+  expect(details?.open).toBe(false);
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+});
+
+it.each(['active', 'partial', 'stale'] as const)('keeps financial and state warnings outside optional nonvisual guidance (%s)', async state => {
+  const extra = report.financialCommitments.find(item => item.cadence === 'monthly')!;
+  removedMonthlyOptionIds = [extra.id];
+  await applyResult({ ...completeApply, skipped: state === 'partial' ? 1 : 0 }, {
+    repairState: state === 'partial' ? 'partial' : 'active',
+    financialCommitments: report.financialCommitments.map(item => item.id === extra.id ? { ...item, includedInTotals: false, isPreselected: false, exclusionReason: 'Option is not selected.' } : item),
+    summary: { ...report.summary, totalRecurringMonthly: 0 },
+  });
+  if (state === 'stale') {
+    sendMessage.mockResolvedValueOnce({ ok: false, code: 'PAGE_CHANGED', error: 'The page changed. Scan again.' });
+    await click('.safe-button');
+  }
+  expect(document.querySelector<HTMLDetailsElement>('.nonvisual-details')?.open).toBe(false);
+  for (const selector of ['#summary-title', '.summary-card > p', '.extra-summary', '.action-scope', '.receipt-scope', '.nonvisual-outcome']) {
+    const element = document.querySelector(selector);
+    expect(element, selector).not.toBeNull();
+    expect(element?.closest('details'), selector).toBeNull();
+  }
+  expect(document.querySelector('.extra-summary')?.textContent).toContain('This does not cancel a subscription.');
+  expect(document.querySelector('.extra-summary')?.textContent).toContain('final checkout summary');
+  expect(document.querySelector('.action-scope')?.textContent).toContain('Later conflicting changes are preserved.');
+  expect(document.querySelector('.receipt-scope')?.textContent).toContain('Before you pay or agree');
+  if (state === 'stale') {
+    expect(document.querySelector('.nonvisual-outcome')?.textContent).toBe('Some earlier changes may not be visible. Scan again before checking keyboard access and screen-reader field names.');
+    expect(document.querySelector('.summary-card > p')?.textContent).toContain('Their current state is unknown.');
+    expect(document.querySelector('.action-scope')?.textContent).toContain('Scan again before applying or restoring changes.');
+    expect(document.querySelector('.operation-result')?.closest('details')).toBeNull();
+    expect(document.querySelector<HTMLButtonElement>('.recovery-scan')?.disabled).toBe(false);
+  }
+  if (state === 'partial') {
+    expect(document.querySelector('.session-warning')?.closest('details')).toBeNull();
+    expect(document.querySelector('.operation-result')?.closest('details')).toBeNull();
+  }
+});
+
+it('keeps pre-Apply consent visible and does not show post-change nonvisual guidance before a repair', async () => {
+  expect(document.querySelector('.nonvisual-outcome')).toBeNull();
+  expect(document.querySelector('.nonvisual-details')).toBeNull();
+  await click('.safe-button');
+  expect(document.querySelector('.selection-explanation')?.closest('details')).toBeNull();
+  expect(document.querySelector('.selection-explanation')?.textContent).toContain('Nothing applied yet');
+  expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')?.checked).toBe(false);
+  expect(document.querySelector('.nonvisual-details')).toBeNull();
 });
 
 const completeApply: Extract<OperationResult, { action: 'apply' }> = { action: 'apply', applied: 10, appliedNodes: 7, skipped: 0, conflicted: 0 };
@@ -776,7 +848,8 @@ it.each([
   expect(document.querySelector('.score-details summary')?.textContent).toBe('View last-scanned check scores');
   expect(document.querySelector('.export-button')?.textContent).toContain('Save last-scanned report JSON');
   if (partial) expect(document.querySelector('.session-warning')?.textContent).toContain('At the last scan, some recorded repairs had changed or disappeared.');
-  expect(document.querySelector<HTMLButtonElement>('.safe-button')?.disabled).toBe(true);
+  expect(document.querySelector('.safe-button')).toBeNull();
+  expect(document.querySelector<HTMLButtonElement>('.recovery-scan')?.disabled).toBe(false);
   expect(document.querySelector<HTMLButtonElement>('.scan-button')?.disabled).toBe(false);
   await click('.scan-button');
   expect(document.querySelector('.error')).toBeNull();
@@ -846,4 +919,160 @@ it.each(['locate', 'export'] as const)('does not relabel a retained operation be
   expect(document.querySelector('.operation-result')?.textContent).toBe(previousResult);
   expect(document.querySelector('.operation-result')?.textContent).not.toContain('Previous operation');
   expect(document.querySelector<HTMLButtonElement>('.safe-button')?.disabled).toBe(false);
+});
+
+async function staleRecovery() {
+  await click('.safe-button');
+  sendMessage.mockResolvedValueOnce({ ok: false, code: 'STALE_REPORT', error: 'The page changed. Scan again.' });
+  await click('.apply-button');
+  const recovery = document.querySelector<HTMLButtonElement>('.recovery-scan');
+  expect(recovery).not.toBeNull();
+  return recovery!;
+}
+
+function focusDocumentBody() {
+  // Model native focus loss after disabling/removing a button; jsdom's disabled .blur() is a no-op.
+  const previous = document.body.getAttribute('tabindex');
+  document.body.tabIndex = -1;
+  document.body.focus();
+  if (previous === null) document.body.removeAttribute('tabindex');
+  else document.body.setAttribute('tabindex', previous);
+}
+
+it.each([false, true])('offers an explicit in-card rescan and focuses its result without applying changes (empty=%s)', async empty => {
+  expect(document.querySelector('.recovery-scan')).toBeNull();
+  const recovery = await staleRecovery();
+  expect(recovery.closest('.summary-card')).not.toBeNull();
+  expect(recovery.textContent).toBe('Scan this page again');
+  expect(recovery.disabled).toBe(false);
+  expect(document.querySelectorAll('.scan-button')).toHaveLength(2);
+  sendMessage.mockClear();
+  vi.mocked(chrome.scripting.executeScript).mockClear();
+  expect(sendMessage).not.toHaveBeenCalled();
+  if (empty) report = { ...report, findings: [] };
+  recovery.focus();
+  await click('.recovery-scan');
+  expect(sendMessage).toHaveBeenCalledOnce();
+  expect(sendMessage.mock.calls[0][0]).toBe(1);
+  expect(sendMessage.mock.calls[0][1]).toMatchObject({ source: 'clearview-panel', action: 'scan' });
+  expect(sendMessage.mock.calls[0][1].findingIds).toBeUndefined();
+  expect(chrome.scripting.executeScript).toHaveBeenCalledOnce();
+  expect(document.querySelector('.recovery-scan')).toBeNull();
+  expect(document.querySelector('.notice')?.textContent).toContain('No changes applied by scanning.');
+  expect(document.activeElement).toBe(document.querySelector('#summary-title'));
+  expect(document.activeElement?.getAttribute('tabindex')).toBe('-1');
+  expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')?.checked).not.toBe(true);
+});
+
+it('restores focus after the recovery control loses native focus while its scan is pending', async () => {
+  const recovery = await staleRecovery();
+  let finish: (value: GuardResponse) => void = () => {};
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  recovery.focus();
+  await click('.recovery-scan');
+  expect(recovery.disabled).toBe(true);
+  focusDocumentBody();
+  expect(document.activeElement).toBe(document.body);
+  await act(async () => { finish(response()); });
+  expect(document.activeElement).toBe(document.querySelector('#summary-title'));
+});
+
+it('does not steal focus when the user moves to help during a pending in-card rescan', async () => {
+  const recovery = await staleRecovery();
+  let finish: (value: GuardResponse) => void = () => {};
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  recovery.focus();
+  await click('.recovery-scan');
+  const help = document.querySelector<HTMLElement>('.how-to-help summary')!;
+  help.focus();
+  await act(async () => { finish(response()); });
+  expect(document.querySelector('.recovery-scan')).toBeNull();
+  expect(document.activeElement).toBe(help);
+});
+
+it.each(['Tab', 'window blur', 'outside pointer'] as const)('cancels pending recovery focus after user attention moves via %s', async movement => {
+  const recovery = await staleRecovery();
+  let finish: (value: GuardResponse) => void = () => {};
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  recovery.focus();
+  await click('.recovery-scan');
+  if (movement === 'Tab') recovery.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+  else if (movement === 'window blur') window.dispatchEvent(new Event('blur'));
+  else document.querySelector('.how-to-help')!.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+  recovery.blur();
+  await act(async () => { finish(response()); });
+  expect(document.activeElement).not.toBe(document.querySelector('#summary-title'));
+  expect(document.querySelector('.recovery-scan')).toBeNull();
+});
+
+it('discards recovery focus and the old reply when the active source tab changes', async () => {
+  const recovery = await staleRecovery();
+  let finish: (value: GuardResponse) => void = () => {};
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  recovery.focus();
+  await click('.recovery-scan');
+  vi.mocked(chrome.tabs.query).mockResolvedValue([{ id: 99, url: 'https://other.test/', title: 'Other page' }]);
+  const activated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls.at(-1)![0];
+  await act(async () => { activated({ tabId: 99, windowId: 1 }); });
+  await act(async () => { finish(response()); });
+  expect(document.querySelector('#summary-title')).toBeNull();
+  expect(document.querySelector('.page-context strong')?.textContent).toBe('Other page');
+  expect(document.querySelector('.intro')).not.toBeNull();
+});
+
+it('does not move focus when source confirmation changes before the tab activation event arrives', async () => {
+  const recovery = await staleRecovery();
+  let finish: (value: GuardResponse) => void = () => {};
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  vi.mocked(chrome.tabs.query)
+    .mockResolvedValueOnce([{ id: 1, url: 'https://example.test/checkout', title: 'Checkout' } as chrome.tabs.Tab])
+    .mockResolvedValueOnce([{ id: 99, url: 'https://other.test/', title: 'Other page' } as chrome.tabs.Tab]);
+  recovery.focus();
+  await click('.recovery-scan');
+  focusDocumentBody();
+  await act(async () => { finish(response()); });
+  expect(document.activeElement).toBe(document.body);
+  expect(document.querySelector('#summary-title')?.textContent).toBe('Previous scan — rescan needed');
+});
+
+it('keeps a bound recovery scan on its source but does not take focus after a different tab is activated', async () => {
+  window.history.replaceState(null, '', '/?targetTabId=17');
+  chrome.tabs.get = vi.fn().mockResolvedValue({ id: 17, title: 'Original checkout', url: 'https://example.test/checkout' });
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'bound-recovery' })); });
+  await click('.scan-button');
+  const recovery = await staleRecovery();
+  let finish: (value: GuardResponse) => void = () => {};
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  recovery.focus();
+  await click('.recovery-scan');
+  expect(sendMessage.mock.calls.at(-1)![0]).toBe(17);
+  const activated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls.at(-1)![0];
+  await act(async () => { activated({ tabId: 99, windowId: 1 }); });
+  await act(async () => { finish(response()); });
+  expect(document.querySelector('#summary-title')).not.toBeNull();
+  expect(document.activeElement).not.toBe(document.querySelector('#summary-title'));
+  expect(document.querySelector('.recovery-scan')).toBeNull();
+});
+
+it('keeps failed recovery retryable and ignores its late result until another explicit scan', async () => {
+  const recovery = await staleRecovery();
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  let finish: (value: GuardResponse) => void = () => {};
+  sendMessage.mockClear();
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  recovery.focus();
+  await click('.recovery-scan');
+  await act(async () => { await vi.advanceTimersByTimeAsync(15001); });
+  expect(document.querySelector('.error')?.textContent).toContain('did not respond');
+  expect(recovery.disabled).toBe(false);
+  expect(document.activeElement).toBe(recovery);
+  expect(document.querySelector('.safe-button')).toBeNull();
+  await act(async () => { finish(response()); });
+  expect(document.querySelector('#summary-title')?.textContent).toBe('Previous scan — rescan needed');
+  expect(sendMessage).toHaveBeenCalledOnce();
+  await click('.recovery-scan');
+  expect(sendMessage).toHaveBeenCalledTimes(2);
+  expect(sendMessage.mock.calls.every(call => call[1].action === 'scan')).toBe(true);
+  expect(document.querySelector('.error')).toBeNull();
+  expect(document.activeElement).toBe(document.querySelector('#summary-title'));
 });

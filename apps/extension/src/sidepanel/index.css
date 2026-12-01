@@ -76,6 +76,7 @@ h3 { font-size: 18px; line-height: 1.4; font-weight: 700; }
 .extra-summary strong { font-variant-numeric: tabular-nums; color: var(--ink); }
 .safe-button, .apply-button { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 52px; padding: 13px 12px; margin-top: 20px; background: var(--primary); color: white; border: 1.5px solid var(--primary); border-radius: 8px; font-weight: 700; }
 .safe-button.active { color: var(--primary); background: white; }
+.summary-card .recovery-scan { min-height: 52px; margin-top: 20px; }
 .summary-card .action-scope { margin-top: 10px; font-size: 16px; color: var(--secondary); }
 .first-step, .nonvisual-outcome { margin-top: 14px; }
 .selection-explanation, .source-location-confirmation { padding: 12px; border-left: 3px solid var(--primary); background: #F1F5F9; color: var(--ink); overflow-wrap: anywhere; }

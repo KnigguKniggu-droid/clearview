@@ -134,6 +134,9 @@ export function SidePanelApp() {
   const reviewRegion = useRef<HTMLElement>(null);
   const primaryAction = useRef<HTMLButtonElement>(null);
   const scanAction = useRef<HTMLButtonElement>(null);
+  const recoveryAction = useRef<HTMLButtonElement>(null);
+  const summaryTitle = useRef<HTMLHeadingElement>(null);
+  const recoveryFocus = useRef<{ requestEpoch: number; trigger: HTMLButtonElement; cancelled: boolean } | null>(null);
   const retryAction = useRef<HTMLButtonElement>(null);
   const focusAfterLookup = useRef(false);
   const focusAfterApply = useRef(false);
@@ -167,6 +170,48 @@ export function SidePanelApp() {
     setReviewOpen(false);
     (stale ? scanAction.current : primaryAction.current)?.focus();
   }
+  function rescanFromSummary() {
+    const trigger = recoveryAction.current;
+    if (busy || !trigger) return;
+    recoveryFocus.current = { requestEpoch: epoch.current + 1, trigger, cancelled: document.activeElement !== trigger };
+    void run('scan');
+  }
+  useEffect(() => {
+    const cancelFocus = () => { if (recoveryFocus.current) recoveryFocus.current.cancelled = true; };
+    const onFocus = (event: FocusEvent) => {
+      const pending = recoveryFocus.current;
+      // Disabling or removing the initiating button can send native focus to the body.
+      if (pending && event.target !== pending.trigger && event.target !== document.body && event.target !== document.documentElement) cancelFocus();
+    };
+    const onPointer = (event: PointerEvent) => {
+      const pending = recoveryFocus.current;
+      if (pending && (!(event.target instanceof Node) || !pending.trigger.contains(event.target))) cancelFocus();
+    };
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Tab') cancelFocus(); };
+    const onVisibility = () => { if (document.hidden) cancelFocus(); };
+    document.addEventListener('focusin', onFocus, true);
+    document.addEventListener('pointerdown', onPointer, true);
+    document.addEventListener('keydown', onKey, true);
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('blur', cancelFocus);
+    return () => {
+      recoveryFocus.current = null;
+      document.removeEventListener('focusin', onFocus, true);
+      document.removeEventListener('pointerdown', onPointer, true);
+      document.removeEventListener('keydown', onKey, true);
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('blur', cancelFocus);
+    };
+  }, []);
+  useEffect(() => {
+    const pending = recoveryFocus.current;
+    if (!pending || busy) return;
+    recoveryFocus.current = null;
+    if (pending.cancelled || pending.requestEpoch !== epoch.current) return;
+    const focused = document.activeElement;
+    if (focused !== pending.trigger && focused !== document.body && focused !== document.documentElement) return;
+    (stale ? recoveryAction.current : summaryTitle.current)?.focus();
+  }, [busy, result, stale]);
   useEffect(() => { if (reviewOpen) focusReview(); }, [reviewOpen]);
   useEffect(() => {
     if (!busy && focusAfterApply.current) {
@@ -199,6 +244,7 @@ export function SidePanelApp() {
       setSelection([]);
       setReviewOpen(false);
       focusAfterApply.current = false;
+      recoveryFocus.current = null;
       setStale(false);
       setOperation(undefined);
       setRemovedExtras([]);
@@ -214,7 +260,10 @@ export function SidePanelApp() {
         if (!disposed && request === epoch.current) setError(friendlyError(failure));
       }
     }
-    const onActivated = () => { if (!boundToPage) void updateTab(); };
+    const onActivated = () => {
+      if (recoveryFocus.current) recoveryFocus.current.cancelled = true;
+      if (!boundToPage) void updateTab();
+    };
     const onUpdated = (id: number, change: chrome.tabs.TabChangeInfo) => {
       if (id !== tabId.current) return;
       if (change.status === 'loading' || change.url) void updateTab();
@@ -270,7 +319,10 @@ export function SidePanelApp() {
       const response = await beforeDeadline(chrome.tabs.sendMessage<GuardRequest, GuardResponse>(current.id, message), deadline);
       if (requestEpoch !== epoch.current) return;
       const confirmed = await beforeDeadline(activeTab(), deadline);
-      if (requestEpoch !== epoch.current || confirmed.id !== current.id) return;
+      if (requestEpoch !== epoch.current || confirmed.id !== current.id) {
+        if (recoveryFocus.current?.requestEpoch === requestEpoch) recoveryFocus.current.cancelled = true;
+        return;
+      }
       if (!response || typeof response !== 'object' || typeof response.ok !== 'boolean') throw new Error('ClearView received an invalid page response. Scan again.');
       if (!response.ok) {
         if (response.code === 'STALE_REPORT' || response.code === 'PAGE_CHANGED') setStale(true);
@@ -378,15 +430,18 @@ export function SidePanelApp() {
       {report && <>
         <section className={`summary-card card ${report.safeModeActive && !stale ? 'applied' : ''}`} aria-labelledby="summary-title">
           <div className="summary-heading">{stale ? <AlertTriangle size={26} aria-hidden="true" /> : report.safeModeActive ? <Check size={26} aria-hidden="true" /> : <ShieldCheck size={26} aria-hidden="true" />}
-          <h2 id="summary-title">{stale ? 'Previous scan — rescan needed' : fullApply ? 'Your selected changes are applied' : report.safeModeActive ? 'Some selected changes are applied' : report.findings.length ? `${report.findings.length} ${report.findings.length === 1 ? 'item' : 'items'} to review` : 'No matching items found'}</h2></div>
+          <h2 ref={summaryTitle} id="summary-title" tabIndex={-1}>{stale ? 'Previous scan — rescan needed' : fullApply ? 'Your selected changes are applied' : report.safeModeActive ? 'Some selected changes are applied' : report.findings.length ? `${report.findings.length} ${report.findings.length === 1 ? 'item' : 'items'} to review` : 'No matching items found'}</h2></div>
           {stale ? <p>Last scan recorded {report.repairSummary.nodes} repaired page items. Their current state is unknown. Scan again before relying on this report. These changes do not make the entire page safe or certified.</p> : report.safeModeActive ? <p>{report.repairSummary.nodes} page items currently repaired. These changes do not make the entire page safe or certified.</p> : <p>{report.findings.length ? 'These checks identify possible issues. Review the source before deciding. Optional choices stay selected unless you choose to change them.' : 'These limited checks did not identify an issue. Other issues may still be present. ClearView cannot certify that a page is safe or accessible.'}</p>}
           {report.findings.length > 0 && <dl className="review-summary"><div><dt>Charges &amp; choices</dt><dd>{moneyTraps}</dd></div><div><dt>Reading &amp; controls</dt><dd>{accessBarriers}</dd></div></dl>}
           {!report.safeModeActive && currentExtras.length > 0 && <p className="extra-summary"><strong>{money(extraMonthly)}/month</strong>{stale ? ' in extras recorded as selected at the last scan. Included in the last-scanned monthly total below.' : ' in extras selected on the website. Included in the monthly total below.'}</p>}
           {removedExtras.length > 0 && <p className="extra-summary"><strong>{money(removedMonthly)}/month</strong>{stale ? ' in extras recorded as unchecked at the last scan.' : ' in selected extras unchecked on this page.'} Check the site’s final checkout summary for the amount due now and recurring charges. This does not cancel a subscription.</p>}
           {!report.safeModeActive && repairable.length > 0 && <p className="first-step">{stale ? <><strong>Next step:</strong> Scan again to refresh these findings before reviewing changes.</> : <><strong>Start here:</strong> review suggested changes, then choose what to apply. No page changes happen when you open the review.</>}</p>}
-          <button ref={primaryAction} className={`safe-button ${report.safeModeActive && !stale ? 'active' : ''}`} aria-expanded={report.safeModeActive ? undefined : reviewOpen} aria-controls={report.safeModeActive ? undefined : 'change-review'} disabled={busy || stale || (!report.safeModeActive && repairable.length === 0)} onClick={() => { if (report.safeModeActive) void run('revert'); else openReview(); }}>{report.safeModeActive ? <RotateCcw size={21} aria-hidden="true" /> : <ShieldCheck size={21} aria-hidden="true" />}<span>{report.safeModeActive ? 'Restore Original Page' : 'Review Suggested Changes'}</span></button>
+          {stale ? <button ref={recoveryAction} className="scan-button recovery-scan" disabled={busy || !tab} onClick={rescanFromSummary}><ScanLine size={20} aria-hidden="true" />{busy ? 'Checking this page…' : 'Scan this page again'}</button> : <button ref={primaryAction} className={`safe-button ${report.safeModeActive && !stale ? 'active' : ''}`} aria-expanded={report.safeModeActive ? undefined : reviewOpen} aria-controls={report.safeModeActive ? undefined : 'change-review'} disabled={busy || stale || (!report.safeModeActive && repairable.length === 0)} onClick={() => { if (report.safeModeActive) void run('revert'); else openReview(); }}>{report.safeModeActive ? <RotateCcw size={21} aria-hidden="true" /> : <ShieldCheck size={21} aria-hidden="true" />}<span>{report.safeModeActive ? 'Restore Original Page' : 'Review Suggested Changes'}</span></button>}
           <p className="action-scope">{stale ? 'Scan again before applying or restoring changes. Later conflicting changes are preserved.' : report.safeModeActive ? 'Restores recorded properties. Later conflicting changes are preserved.' : repairable.length === 0 ? 'No supported local changes in this report. Review the remaining issues on the page.' : 'Review the choices before applying. Opening the review does not change the page.'}</p>
-          {report.safeModeActive && <p className="nonvisual-outcome">{stale && 'Earlier-result guidance: '}Some label and keyboard changes may not change visible text. Use Tab to check that you can reach the changed controls. Read the field names with your screen reader and check that each name describes the field correctly. Activate a control only when you intend to perform its action.</p>}
+          {report.safeModeActive && <>
+            <p className="nonvisual-outcome">{stale ? 'Some earlier changes may not be visible. Scan again before checking keyboard access and screen-reader field names.' : 'Some changes may not be visible. Check keyboard access and screen-reader field names before relying on them.'}</p>
+            <details className="nonvisual-details"><summary>How to check label and keyboard changes</summary><p>Use Tab to check that you can reach the changed controls. Read the field names with your screen reader and check that each name describes the field correctly. Activate a control only when you intend to perform its action.</p></details>
+          </>}
         </section>
         {(report.repairState === 'expired' || report.repairState === 'partial') && <p className="session-warning" role="status">{stale ? `${report.repairState === 'expired' ? 'At the last scan, the site had changed the recorded repairs.' : 'At the last scan, some recorded repairs had changed or disappeared.'} Scan again before applying or restoring changes.` : report.repairState === 'expired' ? 'The site changed the recorded repairs. Review the current findings before choosing new changes.' : 'Some recorded repairs changed or disappeared. Restore the remaining changes before choosing a new set.'}</p>}
         {operation && !completeApplyResult && <p className="operation-result">{stale && <><strong>Previous operation.</strong> These counts describe an earlier operation. Scan again to check the page’s current state. </>}{operationNotice(operation)}</p>}

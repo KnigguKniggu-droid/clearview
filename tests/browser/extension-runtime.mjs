@@ -243,12 +243,12 @@ try {
   await click(panel, '.apply-button');
   await until(() => panel.evaluate(`Boolean(document.querySelector('.error'))`), 'stale review rejection');
   const staleChoicePreserved = await page.locator('#late-subscription input').isChecked();
-  const staleDisabled = await panel.evaluate(`document.querySelector('.safe-button').disabled`);
+  const staleDisabled = await panel.evaluate(`!document.querySelector('.safe-button:not(:disabled), .apply-button:not(:disabled)') && !!document.querySelector('.recovery-scan:not(:disabled)')`);
   if (!staleChoicePreserved || !staleDisabled) throw new Error('A stale review changed an unreviewed selection.');
   receipt.checks.push({ name: 'Changed page blocks Apply before any unreviewed selection changes', passed: true });
   await page.locator('#late-subscription').evaluate(element => element.remove());
   await click(panel, '.scan-button');
-  await until(() => panel.evaluate(`!document.querySelector('.error') && !document.querySelector('.safe-button').disabled`), 'fresh review');
+  await until(() => panel.evaluate(`!document.querySelector('.error') && !!document.querySelector('.safe-button:not(:disabled)')`), 'fresh review');
   const addonDefault = await panel.evaluate(`document.querySelector('[data-rule="DP-001"] input').checked`);
   if (addonDefault) throw new Error('Optional financial change was selected by default.');
   await applyReviewed(panel);
@@ -303,6 +303,27 @@ try {
   const removedExtra = await panel.evaluate("({summary:document.querySelector('.extra-summary')?.textContent,strike:document.querySelector('.removed-extras s')?.textContent,collapsed:!!document.querySelector('.removed-extras')?.closest('details')})");
   if (!removedExtra.summary?.includes('$29.99/month') || !removedExtra.strike?.includes('29.99') || removedExtra.collapsed) throw new Error('Verified removal is not clearly shown in the actual receipt.');
   receipt.checks.push({ name: 'Only the verified selected monthly extra is struck from the receipt', ...removedExtra, passed: true });
+  await panel.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 900, deviceScaleFactor: 1, mobile: false });
+  const guidanceInitial = await panel.evaluate(`(()=>{
+    const details=document.querySelector('.summary-card details');const summary=details?.querySelector('summary');
+    return {exists:!!details,open:details?.open,label:summary?.textContent,height:summary?.getBoundingClientRect().height,financialWarningVisible:!!document.querySelector('.extra-summary')&&!document.querySelector('.extra-summary').closest('details')};
+  })()`);
+  if (!guidanceInitial.exists || guidanceInitial.open || guidanceInitial.height < 44 || !guidanceInitial.financialWarningVisible) throw new Error('Detailed nonvisual guidance needs an optional reachable disclosure and visible financial warnings.');
+  await panel.evaluate("document.querySelector('.summary-card details summary').focus()");
+  for (const open of [true, false]) {
+    await panel.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r', unmodifiedText: '\r' });
+    await panel.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+    await until(() => panel.evaluate(`document.querySelector('.summary-card details').open===${open}`), 'keyboard verification guidance toggle');
+    if (open) {
+      await panel.evaluate("document.querySelector('.summary-card details').scrollIntoView({block:'start'})");
+      await panel.screenshot(resolve(evidence, 'extension-verification-guidance-320.png'));
+      const guidanceContrast=await panel.evaluate(contrastResultExpression);
+      if (guidanceContrast.violations.length || guidanceContrast.incomplete.length || guidanceContrast.thresholds.join()!=='7:1') throw new Error('Expanded verification guidance has a text contrast violation.');
+      receipt.checks.push({name:'Expanded verification guidance text contrast at 7:1 threshold',...guidanceContrast});
+    }
+  }
+  if (await page.locator('input[type=checkbox]').isChecked()) throw new Error('Disclosure navigation changed the source option.');
+  receipt.checks.push({name:'Optional verification guidance opens and closes by keyboard while financial warnings stay visible',...guidanceInitial,passed:true});
   const restoreGeometry = [];
   for (const [width, height] of [[320, 568], [320, 640], [420, 640]]) {
     await panel.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
@@ -344,23 +365,69 @@ try {
     heading:document.querySelector('#summary-title')?.textContent,
     receiptHeading:document.querySelector('#receipt-title')?.textContent,
     history:document.querySelector('.operation-result')?.textContent,
-    mutationDisabled:document.querySelector('.safe-button').disabled,
+    mutationDisabled:!document.querySelector('.safe-button:not(:disabled),.apply-button:not(:disabled)'),
+    recoveryEnabled:!!document.querySelector('.summary-card .recovery-scan:not(:disabled)'),
     summary:document.querySelector('.summary-card')?.textContent,
     extraSummary:document.querySelector('.extra-summary')?.textContent
   })`);
-  if (staleRestore.heading !== 'Previous scan — rescan needed' || staleRestore.receiptHeading !== 'Last-Scanned Amounts' || !staleRestore.history?.includes('Previous operation.') || !staleRestore.mutationDisabled || staleRestore.summary.includes('currently repaired')) throw new Error('Failed Restore does not clearly distinguish the earlier scan from current page state.');
+  if (staleRestore.heading !== 'Previous scan — rescan needed' || staleRestore.receiptHeading !== 'Last-Scanned Amounts' || !staleRestore.history?.includes('Previous operation.') || !staleRestore.mutationDisabled || !staleRestore.recoveryEnabled || staleRestore.summary.includes('currently repaired')) throw new Error('Failed Restore needs historical evidence, disabled mutation and an enabled nearby rescan.');
   if (await page.locator('input[type=checkbox]').isChecked()) throw new Error('Injected failed Restore unexpectedly changed the real selection.');
   receipt.checks.push({ name: 'Injected stale Restore preserves historical evidence without claiming current repair state', method: 'One PAGE_CHANGED response injected in isolated panel; no source revert performed', ...staleRestore, passed: true });
-  await panel.send('Emulation.setDeviceMetricsOverride', { width: 420, height: 900, deviceScaleFactor: 1, mobile: false });
-  await panel.evaluate("document.querySelector('.summary-card').scrollIntoView({block:'start'})");
-  await panel.screenshot(resolve(evidence, 'extension-stale-restore-420.png'));
+  for (const width of [320, 420]) {
+    await panel.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
+    await panel.evaluate("document.querySelector('.summary-card').scrollIntoView({block:'start'})");
+    await panel.screenshot(resolve(evidence, `extension-stale-restore-${width}.png`));
+    const recoveryLayout = await panel.evaluate(`(()=>{
+      const button=document.querySelector('.recovery-scan');const r=button.getBoundingClientRect();
+      return {width:innerWidth,content:document.documentElement.scrollWidth,height:r.height,top:r.top,bottom:r.bottom,label:button.textContent,disabled:button.disabled};
+    })()`);
+    if (recoveryLayout.content > recoveryLayout.width || recoveryLayout.height < 52 || recoveryLayout.disabled || recoveryLayout.label !== 'Scan this page again') throw new Error('Nearby recovery control does not fit or is unavailable.');
+    receipt.checks.push({ name: `Stale recovery action fits at ${width}px`, ...recoveryLayout, passed: true });
+  }
   const staleContrast = await panel.evaluate(contrastResultExpression);
   if (staleContrast.violations.length || staleContrast.incomplete.length || staleContrast.thresholds.join() !== '7:1') throw new Error('Stale repair panel has a text contrast violation.');
   receipt.checks.push({ name: 'Stale repair panel text contrast at 7:1 threshold', ...staleContrast });
-  await click(panel, '.scan-button');
-  await until(() => panel.evaluate("!document.querySelector('.error') && !document.querySelector('.safe-button').disabled && document.querySelector('.safe-button').classList.contains('active')"), 'real rescan after injected failure');
+  await panel.evaluate("document.querySelector('.recovery-scan').focus()");
+  await panel.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r', unmodifiedText: '\r' });
+  await panel.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+  await until(() => panel.evaluate("!document.querySelector('.error') && !!document.querySelector('.safe-button.active:not(:disabled)')"), 'real rescan after injected failure');
   if (await panel.evaluate("!!document.querySelector('.operation-result') || document.querySelector('#receipt-title').textContent!=='Charges We Could Identify'")) throw new Error('Fresh rescan did not clear historical operation presentation.');
-  receipt.checks.push({ name: 'Real rescan clears stale history and allows the remaining repair to be restored', passed: true });
+  const recoveryFocus = await panel.evaluate(`(()=>{
+    const heading=document.querySelector('#summary-title');const r=heading.getBoundingClientRect();const style=getComputedStyle(heading);
+    return {focused:document.activeElement===heading,top:r.top,bottom:r.bottom,viewportHeight:innerHeight,outlineWidth:style.outlineWidth,outlineStyle:style.outlineStyle,recoveryRemoved:!document.querySelector('.recovery-scan')};
+  })()`);
+  if (!recoveryFocus.focused || recoveryFocus.top<0 || recoveryFocus.bottom>recoveryFocus.viewportHeight || recoveryFocus.outlineWidth!=='3px' || recoveryFocus.outlineStyle!=='solid' || !recoveryFocus.recoveryRemoved) throw new Error('Completed recovery lost visible keyboard focus.');
+  receipt.checks.push({ name: 'Keyboard rescan clears stale history and focuses the refreshed summary', ...recoveryFocus, passed: true });
+  // Pause one real scan response so a user can move focus before it completes.
+  await panel.evaluate(`(()=>{
+    globalThis.clearviewOriginalSendMessage=chrome.tabs.sendMessage;
+    chrome.tabs.sendMessage=async function(...args){
+      if(args[1]?.action==='revert')return {ok:false,code:'PAGE_CHANGED',error:'Injected recovery-focus fixture. Scan this page again.'};
+      const response=await globalThis.clearviewOriginalSendMessage.apply(chrome.tabs,args);
+      if(args[1]?.action==='scan')return new Promise(resolve=>{globalThis.clearviewReleaseScan=()=>resolve(response)});
+      return response;
+    };
+  })()`);
+  try {
+    await click(panel, '.safe-button');
+    await until(() => panel.evaluate("!!document.querySelector('.recovery-scan:not(:disabled)')"), 'second explicit stale fixture');
+    await panel.evaluate("document.querySelector('.recovery-scan').focus()");
+    await panel.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r', unmodifiedText: '\r' });
+    await panel.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+    await until(() => panel.evaluate("typeof globalThis.clearviewReleaseScan==='function'"), 'paused real scan response');
+    await panel.evaluate("document.querySelector('.filters button').focus()");
+    await panel.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+    await panel.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+    const movedFocus = await panel.evaluate("(()=>{globalThis.clearviewMovedFocus=document.activeElement;return {label:document.activeElement.textContent,isFilter:document.activeElement.matches('.filters button')}})()");
+    if (!movedFocus.isFilter) throw new Error('Pending-scan focus fixture did not reach a stable filter control.');
+    await panel.evaluate('globalThis.clearviewReleaseScan()');
+    await until(() => panel.evaluate("!document.querySelector('.error') && !!document.querySelector('.safe-button.active:not(:disabled)')"), 'scan completion after focus moved');
+    const focusKept = await panel.evaluate('document.activeElement===globalThis.clearviewMovedFocus');
+    if (!focusKept || await page.locator('input[type=checkbox]').isChecked()) throw new Error('Recovery stole moved keyboard focus or changed the source option.');
+    receipt.checks.push({ name: 'Completed rescan preserves focus after the user tabs to another control', method: 'Real scan response paused in isolated panel; real Tab navigation before release', ...movedFocus, focusKept, passed: true });
+  } finally {
+    await panel.evaluate('chrome.tabs.sendMessage=globalThis.clearviewOriginalSendMessage;globalThis.clearviewReleaseScan?.();delete globalThis.clearviewOriginalSendMessage;delete globalThis.clearviewReleaseScan;delete globalThis.clearviewMovedFocus');
+  }
   await panel.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 568, deviceScaleFactor: 1, mobile: false });
   await panel.evaluate("document.querySelector('.scan-button').focus();scrollTo(0,0)");
   let restoreTabs = 0;

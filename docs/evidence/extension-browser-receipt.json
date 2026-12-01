@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-01T01:37:16.596Z",
+  "checkedAt": "2026-12-01T02:09:35.825Z",
   "status": "PASS",
   "browser": "Chrome/159.0.8154.6",
   "method": "Real unpacked Chromium extension; CDP Extensions.triggerAction invokes the toolbar action. No host permission changes.",
@@ -269,8 +269,8 @@
     {
       "name": "Score count-up settles to actual report values",
       "during": [
-        66,
-        27
+        67,
+        28
       ],
       "settled": [
         {
@@ -290,7 +290,7 @@
       "thresholds": [
         "7:1"
       ],
-      "measuredPasses": 60
+      "measuredPasses": 61
     },
     {
       "name": "Explicitly selected local repair and live receipt",
@@ -387,6 +387,24 @@
       "passed": true
     },
     {
+      "name": "Expanded verification guidance text contrast at 7:1 threshold",
+      "violations": [],
+      "incomplete": [],
+      "thresholds": [
+        "7:1"
+      ],
+      "measuredPasses": 62
+    },
+    {
+      "name": "Optional verification guidance opens and closes by keyboard while financial warnings stay visible",
+      "exists": true,
+      "open": false,
+      "label": "How to check label and keyboard changes",
+      "height": 68,
+      "financialWarningVisible": true,
+      "passed": true
+    },
+    {
       "name": "Applied-state Restore reach from the top of the whole panel",
       "measurements": [
         {
@@ -425,8 +443,31 @@
       "receiptHeading": "Last-Scanned Amounts",
       "history": "Previous operation. These counts describe an earlier operation. Scan again to check the page’s current state. 7 page targets changed for 10 findings. 0 skipped. 0 could not be applied. Before you pay or agree, check the site’s final checkout or payment summary for the amount due now and each recurring charge, including its billing period.",
       "mutationDisabled": true,
-      "summary": "Previous scan — rescan neededLast scan recorded 7 repaired page items. Their current state is unknown. Scan again before relying on this report. These changes do not make the entire page safe or certified.$29.99/month in extras recorded as unchecked at the last scan. Check the site’s final checkout summary for the amount due now and recurring charges. This does not cancel a subscription.Restore Original PageScan again before applying or restoring changes. Later conflicting changes are preserved.Earlier-result guidance: Some label and keyboard changes may not change visible text. Use Tab to check that you can reach the changed controls. Read the field names with your screen reader and check that each name describes the field correctly. Activate a control only when you intend to perform its action.",
+      "recoveryEnabled": true,
+      "summary": "Previous scan — rescan neededLast scan recorded 7 repaired page items. Their current state is unknown. Scan again before relying on this report. These changes do not make the entire page safe or certified.$29.99/month in extras recorded as unchecked at the last scan. Check the site’s final checkout summary for the amount due now and recurring charges. This does not cancel a subscription.Scan this page againScan again before applying or restoring changes. Later conflicting changes are preserved.Some earlier changes may not be visible. Scan again before checking keyboard access and screen-reader field names.How to check label and keyboard changesUse Tab to check that you can reach the changed controls. Read the field names with your screen reader and check that each name describes the field correctly. Activate a control only when you intend to perform its action.",
       "extraSummary": "$29.99/month in extras recorded as unchecked at the last scan. Check the site’s final checkout summary for the amount due now and recurring charges. This does not cancel a subscription.",
+      "passed": true
+    },
+    {
+      "name": "Stale recovery action fits at 320px",
+      "width": 320,
+      "content": 320,
+      "height": 52,
+      "top": 421.265625,
+      "bottom": 473.265625,
+      "label": "Scan this page again",
+      "disabled": false,
+      "passed": true
+    },
+    {
+      "name": "Stale recovery action fits at 420px",
+      "width": 420,
+      "content": 420,
+      "height": 52,
+      "top": 346.984375,
+      "bottom": 398.984375,
+      "label": "Scan this page again",
+      "disabled": false,
       "passed": true
     },
     {
@@ -436,10 +477,25 @@
       "thresholds": [
         "7:1"
       ],
-      "measuredPasses": 56
+      "measuredPasses": 58
     },
     {
-      "name": "Real rescan clears stale history and allows the remaining repair to be restored",
+      "name": "Keyboard rescan clears stale history and focuses the refreshed summary",
+      "focused": true,
+      "top": 20.625,
+      "bottom": 77.8125,
+      "viewportHeight": 900,
+      "outlineWidth": "3px",
+      "outlineStyle": "solid",
+      "recoveryRemoved": true,
+      "passed": true
+    },
+    {
+      "name": "Completed rescan preserves focus after the user tabs to another control",
+      "method": "Real scan response paused in isolated panel; real Tab navigation before release",
+      "label": "Charges & choices",
+      "isFilter": true,
+      "focusKept": true,
       "passed": true
     },
     {
@@ -506,29 +562,31 @@
     }
   ],
   "screenshots": [
-    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-initial-320.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-help-320.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-initial-420.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-help-420.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-initial-620.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-help-620.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-320.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-preview-320.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-420.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-preview-420.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-620.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-preview-620.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-forced-colors.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-reduced-motion.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-medical-panel-before.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-active-320.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-active-420.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-active-620.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-panel-verified-removal.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-medical-panel-after.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-stale-restore-420.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-w3c-panel-before.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-w3c-panel-after.png",
-    "docs/evidence/extension-runtime-2026-12-01T01-37-06.560Z/extension-restricted-page-message.png"
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-panel-initial-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-help-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-panel-initial-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-help-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-panel-initial-620.png",
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-help-620.png",
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-panel-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-panel-preview-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-panel-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-panel-preview-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-panel-620.png",
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-panel-preview-620.png",
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-forced-colors.png",
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-panel-reduced-motion.png",
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-medical-panel-before.png",
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-verification-guidance-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-panel-active-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-panel-active-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-panel-active-620.png",
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-panel-verified-removal.png",
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-medical-panel-after.png",
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-stale-restore-320.png",
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-stale-restore-420.png",
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-w3c-panel-before.png",
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-w3c-panel-after.png",
+    "docs/evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-restricted-page-message.png"
   ]
 }
