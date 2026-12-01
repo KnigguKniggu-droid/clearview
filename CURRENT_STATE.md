@@ -1,3 +1,7 @@
+## Cycle 24 authoritative update — December 1, 2026 UTC
+
+Runtime `210974ee144bbad6a433b9ba0069f7cb11fca291` is deployed. The extension build is `cv-2f52989d0ec56da2`. Cross-window Locate and cached-inspector reopen now reveal the intended window. Verification passed 522 tests, lint, types, build, 84 local browser tests, 53 runtime, 39 fallback and 23 headed window checks. Public release checks passed 37 files, eight routes, three missing-resource responses and two old/current Apply/Restore flows. All 84 production browser tests passed. Runtime CI 46621488612 completed SUCCESS. See docs/CURRENT_RELEASE.md. The private six-cue caption candidate awaits timed visual review; the accepted Liam 1080p60 film is unchanged. Goal ACTIVE. See docs/GOAL_CYCLE_24.md. Earlier entries below are historical.
+
 # Cycle 23 — current verified runtime
 
 This section supersedes the dated snapshots below. Runtime `08690aa46ff4d46753276763c61c0a5e93ba9d88` is deployed Ready at `dpl_2QNkSB1e35NmxBnjdjL3HHwSWqvS`. Exact runtime CI 46616792067 succeeded. Verification passed 494 tests, 84 local/84 production browser tests, 53 extension runtime/39 fallback/13 contrast groups and all staged/public release checks. See docs/GOAL_CYCLE_23.md and docs/CURRENT_RELEASE.md.

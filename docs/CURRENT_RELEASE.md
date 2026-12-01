@@ -2,19 +2,19 @@
 
 Updated December 1, 2026 UTC. This supersedes earlier release summaries.
 
-- Runtime: [08690aa46ff4d46753276763c61c0a5e93ba9d88](https://github.com/KnigguKniggu-droid/clearview/commit/08690aa46ff4d46753276763c61c0a5e93ba9d88).
-- [Live app](https://clearview-brown.vercel.app/). Vercel `dpl_2QNkSB1e35NmxBnjdjL3HHwSWqvS` is Ready.
-- Verification: 494 tests, lint, types and build; 84 local and 84 production browser tests; all exit 0.
-- Extension: 53 runtime, 39 fallback and 13 contrast check groups passed. Actual unrelated-window activation retained the report and Restore.
-- Local and public release checks: 38 files, eight routes, three missing-resource 404s and two old/current document flows passed explicit opt-in, Apply and exact captured-source Restore.
-- [Runtime CI 46616792067](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46616792067) completed SUCCESS for the exact runtime at 09:32:39 UTC.
+- Runtime: [210974ee144bbad6a433b9ba0069f7cb11fca291](https://github.com/KnigguKniggu-droid/clearview/commit/210974ee144bbad6a433b9ba0069f7cb11fca291).
+- [Live app](https://clearview-brown.vercel.app/). Vercel `dpl_3xWLL43F26Jv7Ggzuwgz8rfirSkd` is Ready.
+- Verification: 522 tests (240 analyzer, 52 reporting, 201 extension, 29 deployment), lint, types and build; 84 local browser tests; 53 extension runtime, 39 fallback and 23 headed window-movement checks; all exit 0.
+- Production browser suite: 84 passed, exit 0.
+- Local and public release checks: 37 files, eight routes, three missing-resource 404s and two old/current flows passed explicit opt-in, Apply and exact captured-source Restore.
+- [Runtime CI 46621488612](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46621488612) completed SUCCESS for the exact runtime at 09:59:05 UTC.
 
-The update preserves reports across unrelated-window tab changes, preserves deliberate focus movement during Apply, protects newer host focus styles during Locate, and retires obsolete keyboard repairs. See [cycle 23](GOAL_CYCLE_23.md) and its [bound evidence](evidence/cycle23.json). The previous saved-report dates/source and export feedback remain in place.
+The update reveals the correct source/inspector window on explicit actions, preserves deliberate attention movement and separates reveal failures from successful page inspection. See [cycle 24](GOAL_CYCLE_24.md) and its [bound evidence](evidence/cycle24.json). No new extension permission was added.
 
-Compare **Download build** and **Installed build**: `cv-6676b5259f88b1d5`. Public extension ZIP: 25 files, 456151 bytes, SHA-256 `791dc91a09e0ec36686e2594d75ae38d36d6b3f0a1fda3e49e8d9e8ea7c06377`. Payload digest: `6676b5259f88b1d5593ad91e7512374f724d2adc03cc3a96fe313353f03cf8a2`. These identify content; they are not publisher signatures. Use workspace `work/vercel-goal-cycle-23` as the next staging predecessor.
+Compare **Download build** and **Installed build**: `cv-2f52989d0ec56da2`. Public extension ZIP: 25 files, 456855 bytes, SHA-256 `ae88f277067962f96b00056044d91e721bb8c53774849a822acd09f5de6c3fbf`. Payload digest: `2f52989d0ec56da2248b1381d578a4f5b3e77b230d65341500a55639cf4a5b95`. These identify content; they are not publisher signatures. Use workspace `work/vercel-goal-cycle-24` as the next staging predecessor.
 
-This release changes both the app analyzer and extension. Follow **Already installed? Update ClearView**, reload the unpacked extension and refresh the inspected page. A website deployment does not update an installed copy.
+Follow **Already installed? Update ClearView**, reload the unpacked extension and refresh the inspected page. A website deployment does not update an installed copy. Native in-app browser inspection confirmed the current download identity and update instructions.
 
-The [cycle 22 local video](GOAL_CYCLE_22.md) remains unchanged: 121.4 seconds, 1080p60, Liam narration and 37 captions. Its technical checks, sampled visual review and native full played range pass. Human listening, continuous perceptual review and comprehension remain UNKNOWN. See [video verification](VIDEO_VERIFICATION.md).
+The accepted [cycle 22 local film](GOAL_CYCLE_22.md) remains unchanged: 121.4 seconds, 1080p60, Liam narration and 37 captions. Cycle 24's separate six-cue timing candidate is private and awaits timed visual review. Cue 4 remains pending. Human listening and comprehension remain UNKNOWN.
 
-Owner-installed final Apply/Restore, tab movement between windows, human screen-reader use, unassisted installation, docked-panel zoom and full WCAG conformance remain UNKNOWN. The owner Chrome access denial was not bypassed. Kartikeya Lathi is the supplied participant name. Eligibility, public video hosting and final Devpost submission remain pending. The full improvement goal stays active.
+Owner-installed final Apply/Restore, human screen-reader use, unassisted installation, docked-panel zoom and full WCAG conformance remain UNKNOWN. The owner Chrome access denial was not bypassed. Kartikeya Lathi is the supplied participant name. Eligibility, public video hosting and final Devpost submission remain pending. The full improvement goal stays active.

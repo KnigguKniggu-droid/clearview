@@ -1,0 +1,52 @@
+{
+  "cycle": 24,
+  "runtimeRevision": "210974ee144bbad6a433b9ba0069f7cb11fca291",
+  "deploymentId": "dpl_3xWLL43F26Jv7Ggzuwgz8rfirSkd",
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-2f52989d0ec56da2",
+    "payloadSha256": "2f52989d0ec56da2248b1381d578a4f5b3e77b230d65341500a55639cf4a5b95",
+    "sha256": "ae88f277067962f96b00056044d91e721bb8c53774849a822acd09f5de6c3fbf",
+    "bytes": 456855,
+    "file": "clearview-extension-2f52989d0ec56da2248b1381d578a4f5b3e77b230d65341500a55639cf4a5b95.zip"
+  },
+  "verification": {
+    "unitAndDeployment": 522,
+    "localBrowser": 84,
+    "extensionRuntime": 53,
+    "fallback": 39,
+    "headedWindowMovement": 23,
+    "productionBrowser": 84,
+    "runtimeCI": {
+      "id": 46621488612,
+      "status": "completed",
+      "conclusion": "success",
+      "updatedAt": "2026-12-01T09:59:05Z"
+    }
+  },
+  "logs": {
+    "verify-release.log": "9adaebc0a4ee36a076c40402bee9e357ac5ac8cfb4f20da607b1ed98d09b78c6",
+    "browser-local.log": "4458056b3ec27ce69bc1820aa67d416df94d9385ed531d2c239481262716bf4b",
+    "extension-runtime-final.log": "7c474290837bbdd97f62687dbbea4df68d14918719bd26feaa796a68158ca7ea",
+    "extension-fallback-final.log": "adfecbaf7a4df6a424e51647ee540dcb44f16bdde6385a0ed49a1640ebc389f0",
+    "movement-final-build.log": "93412860f013654cce350ca945417950c2be884d883753d2d374d18c4d4f5592",
+    "local-release-check.log": "9f2d79f2157abbb46aeb4f83e426749318ad77c65c75b41b9858593af3f66156",
+    "public-release-check.log": "76c7b0c30f8c9c069f1ab0af8783f3fdfc931dee666cecdc34d5d5067e81ec3a",
+    "browser-production.log": "6846413f83c6aafcba5df5c4cf01227bd8125b6641e2e0197936810278439ae5",
+    "runtime-ci-terminal.json": "20934bea6ab69abb0e826c6704002a681916974a13c6e5a3dbfcd0b3e4da26e3"
+  },
+  "windowReceiptSha256": "0f6ae80f0243e6b7fb42c34d2e19b18b1304a0732e6b3ae84d8678bcb55d6bd5",
+  "media": {
+    "acceptedMovieUnchanged": true,
+    "candidate": "Separate private six-cue timing candidate; not installed or accepted",
+    "remainingCue": 4,
+    "humanListening": "UNKNOWN",
+    "comprehension": "UNKNOWN"
+  },
+  "scope": [
+    "Isolated Chromium and public sandbox only; owner-installed final operation unknown",
+    "Google AI advice is untrusted critique",
+    "Public movie hosting and final submission pending separate authorization/eligibility"
+  ]
+}

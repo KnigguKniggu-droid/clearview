@@ -1,3 +1,12 @@
+## Verified cycle24 lessons
+
+- An active tab and a focused browser window are separate states. Check the returned tab identity and current window before revealing it.
+- Retain a verified cached inspector after activation/reveal failure. Do not create a duplicate merely because a reveal call rejected.
+- Track attention from the start of a pending opening request, including the earlier sidePanel attempt. Do not promise cancellation of already-sent browser commands.
+- This headless Chromium run reported multiple focused windows. Use a headed isolated test for the window-reveal contract.
+- Screenshot helpers can modify caret styles. This test's Playwright screenshot left empty style attributes on inputs; CDP capture preserved the exact-source Restore oracle.
+- Character-speed checks do not imply a separate word-exposure rule passes. Record house-policy caption gaps separately from comprehension and accessibility claims.
+
 ## Verified cycle 23 lessons
 
 - Filter browser activation by the inspector window before resetting reports. Invalidate same-window changes synchronously; a delayed confirmation query can let an older Apply lookup dispatch first.

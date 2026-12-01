@@ -1,6 +1,8 @@
 ## Cycle 22 — current local review candidate
 
-The 121.4-second 1080p60 candidate keeps the complete Review control visible in the opening and retains the accepted closing improvement. All 300 opening pre-encode hashes match the accepted proof; all 6,984 retained hashes match the cycle 21 baseline. Full decode, timestamps, BT.709 metadata and copy-mux packet identity pass. The original Liam audio and all 37 caption cues remain unchanged. See [cycle 22 results](GOAL_CYCLE_22.md) and [bound evidence](evidence/cycle22.json).
+Cycle 24additional audit: the accepted film/audio/player remain unchanged. Seven of 37 captions miss a separate 0.30s/displayed-word house guideline despite passing 20 cps / 42-character-line / no-overlap checks. A private candidate fixes six timing-only cases; cue 4 and timed visual review remain pending. This is not a new listening or conformance claim.
+
+The 121.4-second 1080p60 candidate keeps the complete Review control visible in the opening and retains the accepted closing improvement. All 300 opening pre-encode hashes match the accepted proof; all 6,984 retained hashes match the cycle 21 baseline. Full decode, timestamps, BT.709 metadata and copy-mux packet identity pass. The original Liam audio and all 37 caption cues remain unchanged. See [cycle 22 results](GOAL_CYCLE_22.md) and [bound evidence](evidence/cycle 22.json).
 
 Independent final sampled review accepted the scoped repair after viewing 21 contact sheets and 27 standalone native/640px images. Root also accepted its bounded final review. The same Google conversation reviewed actual final frame 299 at native and 640px sizes and reported no specific visible blocker. The sampled principal-information classification is 4,443/7,284 frames, or 60.9967%, with zero ending credit. This does not certify every frame, all source text, the separate full-bleed house target or accessibility conformance.
 
