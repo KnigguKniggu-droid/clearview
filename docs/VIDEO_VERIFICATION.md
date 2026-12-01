@@ -1,3 +1,9 @@
+## Caption-control correction — cycle 11
+
+This supersedes cycle10's native-caption-menu uncertainty. The local player's enabled track now remains showing, so Chrome's native English/Off menu agrees with the custom control. Conditional inline cue suppression keeps the separate strip readable while preserving native fullscreen and no-JavaScript fallbacks. Actual VTT404 handling clears stale text and retains the complete transcript.24 controller/server checks and independent17 frozen-file/11 output/5 input/37 cue checks pass. Root reviewed desktop, native-caption fullscreen API and a375px mobile crop. [Cycle11 evidence and limits](GOAL_CYCLE_11.md).
+
+The native fullscreen button produced no observed transition through computer use in Chrome and IAB; its cause remains UNKNOWN. Passing Fullscreen API behavior does not resolve that path. R15, Liam narration, cue text/timing and1080p60 are unchanged. Human listening, continuous playback and comprehension remain UNKNOWN. No public video upload occurred.
+
 ## Caption delivery update — cycle 10
 
 R15 is unchanged. Its MP4 has video and audio streams only. The complete SRT sidecar does not display automatically in every player. The separate local review player now loads all37 WebVTT cues, uses a caption strip below normal-view video and native captions in fullscreen. The first overlay layout obscured source content on mobile and was revised. Root checked four timed samples, click/Space toggling, seeking, muted playback, actual fullscreen API transitions,375px reflow, a44.39px caption control and a bounded axe scan. Five token contrast pairs exceed8.85:1. Independent file/cue preservation checks pass. Native fullscreen button, native CC menu and human listening remain UNKNOWN. See [cycle10](GOAL_CYCLE_10.md). No video/audio re-encode or public film upload occurred.

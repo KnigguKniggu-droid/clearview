@@ -1,0 +1,82 @@
+{
+  "scope": "Actual Chromium local-player functional and sampled visual evidence. Muted automated playback is not a listening or comprehension review.",
+  "checks": [
+    "All 37 English cues load with the separate caption strip enabled by default.",
+    "Caption toggle responds to click and keyboard Space, with mode and pressed state synchronized.",
+    "Muted playback advances the media clock and pauses successfully.",
+    "Actual fullscreen API removes inline cue suppression; exit restores the separate strip. Native menu was separately tested through CUA; native fullscreen clicks produced no observed transition there.",
+    "375-pixel layout has no horizontal overflow and a 44-pixel-or-taller caption button; bounded axe scan has no violations."
+  ],
+  "samples": [
+    {
+      "time": 7.462028,
+      "active": [
+        "Confusing bills and forms can make\ndecisions harder."
+      ],
+      "paused": true,
+      "strip": "Confusing bills and forms can make\ndecisions harder."
+    },
+    {
+      "time": 43.640031,
+      "active": [
+        "The identified monthly amount drops from\n$29.99 to zero."
+      ],
+      "paused": true,
+      "strip": "The identified monthly amount drops from\n$29.99 to zero."
+    },
+    {
+      "time": 89.460096,
+      "active": [
+        "Six page elements change, while other\nfindings remain."
+      ],
+      "paused": true,
+      "strip": "Six page elements change, while other\nfindings remain."
+    },
+    {
+      "time": 108.960058,
+      "active": [
+        "Changing a page doesn't cancel\na real subscription."
+      ],
+      "paused": true,
+      "strip": "Changing a page doesn't cancel\na real subscription."
+    }
+  ],
+  "playback": {
+    "start": 109.020181,
+    "end": 109.680245,
+    "paused": true
+  },
+  "mobile": {
+    "overflow": false,
+    "captionButton": 44.390625
+  },
+  "axe": {
+    "violations": [],
+    "incomplete": []
+  },
+  "automatedStatus": "PASS_PENDING_VISUAL_REVIEW",
+  "status": "PASS_BOUNDED_FUNCTIONAL_AND_SAMPLED_VISUAL_REVIEW",
+  "leadReview": {
+    "buildManifestSha256": "07ef7bf1078ddf5109de04a676d0a15559ef8c5ca1054c346f3f88f648058c1b",
+    "viewed": [
+      "Desktop at about 43.64 seconds: separate strip, no native overlay.",
+      "Fullscreen API sample at about 109.68 seconds: native caption visible.",
+      "375-pixel layout, top 1000 pixels of a full-page capture: strip visible without horizontal overflow."
+    ],
+    "nativeChromeMenu": "English checked agrees with custom On. Native Off sets disabled/false. Native English sets showing/true.",
+    "fallbacks": "Actual Chromium no-JavaScript and VTT404 checks pass; see caption-fallbacks-cycle11.json.",
+    "independentIdentityChecks": {
+      "frozenR15Files": 17,
+      "playerOutputFiles": 11,
+      "buildInputFiles": 5,
+      "exactCues": 37
+    },
+    "limits": [
+      "Native fullscreen button produced no observed transition through CUA in Chrome and IAB; cause UNKNOWN.",
+      "Fullscreen API testing is separate from native-button operation.",
+      "Muted short playback is not human listening or continuous playback.",
+      "Small source text, historical footage and comprehension limits remain.",
+      "No full accessibility or every-browser conformance claim."
+    ]
+  }
+}

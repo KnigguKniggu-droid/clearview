@@ -1,3 +1,13 @@
+## Active continuous-improvement goal — cycle 11, November 30
+
+This section supersedes earlier checkpoints. Runtime `6457e135d7b997faf684e32430e02c090edb1bb4` is live. Vercel `dpl_Bq6KtAdMT8ReDNvmEWofR3HwEjbY` is Ready. Runtime CI46569064600 completed SUCCESS. Explicit snapshot copy now appears below Scan; failed-change copy states current page state is unknown. Controlled CSSOM/late-CSS cases demonstrate stale display and safe Apply rejection, not an unsafe-write bypass. Earlier Wikipedia count-drift cause remains UNKNOWN.
+
+434 tests/lint/types/build,49 runtime,39 fallback,3 controlled readiness cases,46 local48.0s,46 production1.1m all pass. Public34files/8routes/3missing,25ZIPentries,2previous/currentdocumentflows pass. PublicZIP455489B SHA bbc5eb883393de7b6cb551d1e9611ce7a736f9562d9821d3dc4aec98f1d2f368. Next stage predecessor W/work/vercel-goal-cycle-11. See docs/GOAL_CYCLE_11.md and docs/CURRENT_RELEASE.md.
+
+The unchanged R15 player at127.0.0.1:4196 now agrees with Chrome's native caption menu. Enabled tracks stay showing; conditional inline cue suppression preserves native fallbacks.24 controller/server checks,17 frozen/11 output/5 input identities,37 exact cues,actual Chromium samples/toggles/fullscreen API/375px/axe and actual no-JS/VTT404 fallbacks pass. Root viewed desktop/fullscreen and mobile top1000px. Native fullscreen-button clicks caused no observed transition; cause UNKNOWN. No new listening or all-frame review is claimed. Build manifest07ef7bf1078ddf5109de04a676d0a15559ef8c5ca1054c346f3f88f648058c1b.
+
+The same Google conversation reviewed two actual captures and reported no new blocker within them. Fullfilm listening,continuous playback,humanAT,actualzoom,comprehension,ownerinstalledfinalApply/Restore remainUNKNOWN. Publicfilmhosting/finalDevpost require separateauthorization andeligibility. Goalactive. Next bounded work should investigate the native-button path or measure current-release extension rehearsal; do not rerun already-passing gates without a change or new concern.
+
 ## Active continuous-improvement goal — cycle 10, November 30
 
 This section supersedes earlier checkpoints. Runtime `15a58c8ff500cf32cfdf2b33963c5ba7df841327` is live. Vercel `dpl_Ef7qVnzj9GRtBg1oocZbsj2z4KBH` is Ready. Runtime CI46566222085 succeeded. Unsupported backgrounds propagate unknown instead of invented white. Stable normal/important grouping fixes connected CSSOM repair ownership without weakening raw source signatures or later host-edit preservation.

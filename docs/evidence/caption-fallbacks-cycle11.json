@@ -1,0 +1,21 @@
+{
+  "scope": "Actual Chromium fallback checks; no listening or full accessibility verdict.",
+  "checks": [
+    "No-JavaScript uses default native captions and controls without cue suppression; custom button remains disabled.",
+    "A real local VTT404 clears stale caption text and suppression, disables its toggle, and leaves the complete transcript available."
+  ],
+  "noJavaScript": {
+    "mode": "showing",
+    "suppressed": false,
+    "controls": true,
+    "cues": 37
+  },
+  "missingCaptions": {
+    "mode": "disabled",
+    "suppressed": false,
+    "text": "",
+    "status": "Captions could not load. Open this page through the local server, then reload. You can read the full transcript below.",
+    "pressed": "false"
+  },
+  "status": "PASS"
+}

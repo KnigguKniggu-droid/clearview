@@ -1,3 +1,10 @@
+## Snapshot and native-caption state — cycle 11
+
+- Distinguish an old displayed scan from an unsafe write. A controlled CSSOM or late-stylesheet change can leave the report old while existing Apply preflight safely rejects it. Record both observations. Do not claim a previous public-site count change has the same cause without evidence.
+- A timeout leaves current state unknown. Error copy must not assert that the page definitely changed or definitely remained unchanged.
+- Text tracks marked hidden can feed custom captions while the native menu reports Off. Keep enabled tracks showing when native-menu agreement is required. Suppress inline native painting only while a working separate strip exists. Test loading, failed captions, no JavaScript and fullscreen separately.
+- Native-button operation and Fullscreen API operation are separate observations. A passing API test cannot explain a button that produced no visible transition through computer use.
+
 ## Verified cycle 10 lessons
 
 - Unsupported color syntax is not transparency. Propagate an unknown contributing background; do not invent a white background or passing contrast result. Preserve later ancestor opacity even after an opaque layer. Actual Chromium fixtures and 25 focused tests bound this result.

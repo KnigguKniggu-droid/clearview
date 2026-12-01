@@ -1,0 +1,235 @@
+{
+  "startedAt": "2026-12-01T03:28:32.347Z",
+  "status": "PASS",
+  "method": "Actual unpacked Chromium extension, toolbar action and panel clicks, controlled local HTTP fixture. No public-site changes or host permission expansion.",
+  "fixtureSha256": "a460f1bee11a7fa40957d84e6735fbfe3dbe216044239c0f06bc475444bd48e6",
+  "extensionFiles": [
+    {
+      "path": "assets/index-BMMH2t7e.js",
+      "bytes": 275021,
+      "sha256": "5db88bb7432a2c5cd6c2f2b04a379e689031753a275ad81fc29249311c6272e7"
+    },
+    {
+      "path": "assets/index-CO91mxaH.css",
+      "bytes": 20647,
+      "sha256": "978642f2f3dc3e1840b44f126c33f5738b16a6087401286867f715d50d12dd3e"
+    },
+    {
+      "path": "background.js",
+      "bytes": 3778,
+      "sha256": "5642c75277c1dc31a210517fcf27e0b637fec2ec2afe04af69e82c4a776ac43f"
+    },
+    {
+      "path": "contentScript.js",
+      "bytes": 36197,
+      "sha256": "604b766741043d4f6f4e1504da1f261b0e2699bc0fa43c7a5fc41e9e2974769c"
+    },
+    {
+      "path": "fonts/IBM-Plex-NOTICE.txt",
+      "bytes": 904,
+      "sha256": "74f306d171ab67491ac007c09779ca6b19059368b1fab1a71ce2b01d15b80787"
+    },
+    {
+      "path": "fonts/IBM-Plex-OFL.txt",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+    },
+    {
+      "path": "fonts/ibm-plex.css",
+      "bytes": 2654,
+      "sha256": "ee78818f962ac88f7d4dd59ad4f72e874ba97c90f1c26602015229b4a2ff12d8"
+    },
+    {
+      "path": "fonts/IBMPlexMono-400.woff2",
+      "bytes": 14648,
+      "sha256": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f"
+    },
+    {
+      "path": "fonts/IBMPlexMono-500.woff2",
+      "bytes": 14904,
+      "sha256": "6e618344335cc436ffd25deba4f4cb5a60ca6c3a4832e67f236ca43922f74eea"
+    },
+    {
+      "path": "fonts/IBMPlexMono-600.woff2",
+      "bytes": 15588,
+      "sha256": "cecb8f0bc58b996a828bc0a23e2814e4acec33f0f531adf565c0248e242061e1"
+    },
+    {
+      "path": "fonts/IBMPlexSans-400.woff2",
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    {
+      "path": "fonts/IBMPlexSans-500.woff2",
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    {
+      "path": "fonts/IBMPlexSans-600.woff2",
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    {
+      "path": "fonts/IBMPlexSans-700.woff2",
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    {
+      "path": "fonts/Inter-latin.woff2",
+      "bytes": 48256,
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    },
+    {
+      "path": "fonts/Inter-OFL.txt",
+      "bytes": 4377,
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+    },
+    {
+      "path": "fonts/Manrope-OFL.txt",
+      "bytes": 4386,
+      "sha256": "d6a309fcfb963d329a93baf9df66fa5f3c23a4be2b5f67edf24d6cafecde12ac"
+    },
+    {
+      "path": "fonts/Manrope-Variable.woff2",
+      "bytes": 53824,
+      "sha256": "af9e02c20829b5559efe9ffe337ec3711e3034bab476759e2fa85528bdf21147"
+    },
+    {
+      "path": "icons/icon-128.png",
+      "bytes": 1732,
+      "sha256": "1b822b3ea5446c494dbf1efbcd5a132265dacd65c280aa769abb985c0e31ce0f"
+    },
+    {
+      "path": "icons/icon-16.png",
+      "bytes": 326,
+      "sha256": "9f5f0df6730f85f8a6abe07e5fe5405bd6e4e1332bef9e72c947dd03f77ca12e"
+    },
+    {
+      "path": "icons/icon-32.png",
+      "bytes": 539,
+      "sha256": "a2a0907b78a6bbaa76cd0f91280333d6432dba604e908c60964a89dd412667db"
+    },
+    {
+      "path": "icons/icon-48.png",
+      "bytes": 741,
+      "sha256": "fa84b12d9b21e67c575737cbb4d88947fc7d8e02c4d9eac73529d9fd22716d42"
+    },
+    {
+      "path": "index.html",
+      "bytes": 367,
+      "sha256": "ef230ad433176b01a13a48a378e3d1966869891e0922d7031a633d980b81c2bd"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 826,
+      "sha256": "28975e44d1d56b2fc6d4229d22e8a361680efe4555543a6e67fe48ec2043d64c"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "bytes": 22393,
+      "sha256": "719a0aab18279bc9e42090fa84fb7aae9f72c58fb501d6fb77a2f61fe26e91ff"
+    }
+  ],
+  "checks": [
+    {
+      "name": "CSSOM resolution leaves an open review but Apply rejects with STALE_REPORT and writes no inline style",
+      "passed": true
+    },
+    {
+      "name": "CSSOM deterioration leaves prior clean summary until explicit rescan finds the new contrast issue",
+      "passed": true
+    },
+    {
+      "name": "Late external CSS likewise leaves the previous clean summary until rescan",
+      "passed": true
+    }
+  ],
+  "browser": "Chrome/159.0.8154.6",
+  "beforeStyles": {
+    "target": null
+  },
+  "computed": {
+    "target": {
+      "color": "rgb(170, 170, 170)",
+      "background": "rgba(0, 0, 0, 0)",
+      "opacity": "1"
+    }
+  },
+  "resolved": {
+    "beforeApply": {
+      "heading": "1 item to review",
+      "body": "ClearView Assistant\n\nUnderstand this page. Keep your choice.\n\nControlled style readiness\n127.0.0.1\nScan page again\n\nScanned at 9:28:33 PM.\nThis report does not update automatically. Scan again after the page changes.\n\n1 items identified in this scan. Scanning did not apply changes.\n\nHow to use ClearView\n1 item to review\n\nThese checks identify possible issues. Review the source before deciding. Optional choices stay selected unless you choose to change them.\n\nCharges & choices\n0\nReading & controls\n1\n\nStart here: review suggested changes, then choose what to apply. No page changes happen when you open the review.\n\nReview Suggested Changes\n\nReview the choices before applying. Opening the review does not change the page.\n\nCharges We Could Identify\n\nAmounts found on this page, not a verified bill. Only current fixed USD charges enter the totals. Before you pay or agree, check the site’s final checkout or payment summary for the amount due now and each recurring charge, including its billing period.\n\nFind on Page locates the source only. It does not remove a fee, dispute a charge, or change a choice.\n\nNo current fixed USD charges identified.\nThis does not mean the page is free.\n\nReview suggested changes\n\nNothing applied yet from this review. A checked box selects a proposed change. It does not mean the change is already applied. Use Apply Selected Changes to make the selected changes.\n\nRead each choice before applying. Issue filters do not change this selection. Optional extras are not selected by default.\n\nMake the page easier to read and use\nText is difficult to read\nReview this sample sentence. (2.32:1)\nSafe Mode adds readable, high-contrast styling.\n\n1 change selected. Only the selected changes will be applied to this page.\n\nApply Selected Changes\nCancel Review\nItems to review\n1\nAll items\nCharges & choices\nReading & controls\n\nShowing 1 of 1 item\n\nFind on Page locates the source only. It does not remove a fee, dispute a charge, or change a choice.\n\nText contrast\n1\nText is difficult to read\n\nMeasured contrast is 2.32:1; this text needs at least 4.5:1.\n\nReview this sample sentence. (2.32:1)\n\nSafe Mode adds readable, high-contrast styling.\n\nA local change is available\nFind on Page\nRule ID & WCAG Reference\nView automated check scores\n\nRelevant page changes are checked again before applying.\n\nSave report JSON\nWhat this scan can tell you\nPrivate on this device. No account. No uploads.",
+      "applyDisabled": false,
+      "reviewHidden": false
+    },
+    "response": {
+      "ok": false,
+      "code": "STALE_REPORT",
+      "error": "The page changed after this review. Scan page again, review the updated choices, then apply selected changes."
+    },
+    "afterApply": {
+      "heading": "Previous scan — rescan needed",
+      "body": "ClearView Assistant\n\nUnderstand this page. Keep your choice.\n\nControlled style readiness\n127.0.0.1\nRescan changed page\n\nScanned at 9:28:33 PM.\nScan again before using these results. The page’s current state is unknown.\n\nThe page changed after this review. Scan page again, review the updated choices, then apply selected changes.\n\nHow to use ClearView\nPrevious scan — rescan needed\n\nLast scan recorded 0 repaired page items. Their current state is unknown. Scan again before relying on this report. These changes do not make the entire page safe or certified.\n\nCharges & choices\n0\nReading & controls\n1\n\nNext step: Scan again to refresh these findings before reviewing changes.\n\nScan this page again\n\nScan again before applying or restoring changes. Later conflicting changes are preserved.\n\nLast-Scanned Amounts\n\nThese amounts and option states come from the last scan, not a current or verified bill. Totals include only fixed USD charges identified then. Before you pay or agree, check the site’s final checkout or payment summary for the amount due now and each recurring charge, including its billing period.\n\nFind on Page locates the source only. It does not remove a fee, dispute a charge, or change a choice.\n\nNo fixed USD charges identified in the last scan.\nThis does not mean the page is free.\n\nPrevious review — rescan needed\n\nThis review is from the last scan. The earlier selection is shown below. It does not confirm which changes were applied. Scan again before choosing changes.\n\nRead each choice before applying. Issue filters do not change this selection. Optional extras are not selected by default.\n\nMake the page easier to read and use\nText is difficult to read\nReview this sample sentence. (2.32:1)\nSafe Mode adds readable, high-contrast styling.\n\nEarlier selection: 1 change selected. Scan again to confirm the page’s state.\n\nApply Selected Changes\nClose Review\nItems from the last scan\n1\nAll items\nCharges & choices\nReading & controls\n\nShowing 1 of 1 item\n\nFind on Page locates the source only. It does not remove a fee, dispute a charge, or change a choice.\n\nText contrast\n1\nText is difficult to read\n\nMeasured contrast is 2.32:1; this text needs at least 4.5:1.\n\nReview this sample sentence. (2.32:1)\n\nSafe Mode adds readable, high-contrast styling.\n\nRescan before choosing a change\nFind on Page\nRule ID & WCAG Reference\nView last-scanned check scores\n\nPlease rescan this changed page.\n\nSave last-scanned report JSON\nWhat this scan can tell you\nPrivate on this device. No account. No uploads.",
+      "applyDisabled": true,
+      "reviewHidden": false
+    },
+    "inlineStyles": {
+      "target": null
+    },
+    "computedColor": "rgb(17, 24, 39)"
+  },
+  "deteriorated": {
+    "heading": "No matching items found",
+    "body": "ClearView Assistant\n\nUnderstand this page. Keep your choice.\n\nControlled style readiness\n127.0.0.1\nScan page again\n\nScanned at 9:28:34 PM.\nThis report does not update automatically. Scan again after the page changes.\n\n0 items identified in this scan. Scanning did not apply changes.\n\nHow to use ClearView\nNo matching items found\n\nThese limited checks did not identify an issue. Other issues may still be present. ClearView cannot certify that a page is safe or accessible.\n\nReview Suggested Changes\n\nNo supported local changes in this report. Review the remaining issues on the page.\n\nCharges We Could Identify\n\nAmounts found on this page, not a verified bill. Only current fixed USD charges enter the totals. Before you pay or agree, check the site’s final checkout or payment summary for the amount due now and each recurring charge, including its billing period.\n\nFind on Page locates the source only. It does not remove a fee, dispute a charge, or change a choice.\n\nNo current fixed USD charges identified.\nThis does not mean the page is free.\n\nItems to review\n0\nAll items\nCharges & choices\nReading & controls\n\nShowing 0 of 0 items\n\nNo matching items in this view.\n\nOther issues may still be present on the page.\nView automated check scores\n\nRelevant page changes are checked again before applying.\n\nSave report JSON\nWhat this scan can tell you\nPrivate on this device. No account. No uploads.",
+    "applyDisabled": true,
+    "reviewHidden": true
+  },
+  "snapshotLayouts": [
+    {
+      "width": 320,
+      "overflow": false,
+      "text": "Scanned at 9:28:34 PM. This report does not update automatically. Scan again after the page changes.",
+      "dateTime": "2026-12-01T03:28:34.480Z",
+      "liveRegion": false,
+      "fontSize": "16px",
+      "buttonHeight": 48,
+      "noteAfterScan": true,
+      "noteBeforeSummary": true,
+      "noteTop": 271.328125,
+      "noteBottom": 370.515625
+    },
+    {
+      "width": 420,
+      "overflow": false,
+      "text": "Scanned at 9:28:34 PM. This report does not update automatically. Scan again after the page changes.",
+      "dateTime": "2026-12-01T03:28:34.480Z",
+      "liveRegion": false,
+      "fontSize": "16px",
+      "buttonHeight": 48,
+      "noteAfterScan": true,
+      "noteBeforeSummary": true,
+      "noteTop": 249.03125,
+      "noteBottom": 323.421875
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "text": "Scanned at 9:28:34 PM. This report does not update automatically. Scan again after the page changes.",
+      "dateTime": "2026-12-01T03:28:34.480Z",
+      "liveRegion": false,
+      "fontSize": "16px",
+      "buttonHeight": 48,
+      "noteAfterScan": true,
+      "noteBeforeSummary": true,
+      "noteTop": 249.03125,
+      "noteBottom": 323.421875
+    }
+  ],
+  "delayedStylesheet": {
+    "heading": "No matching items found",
+    "body": "ClearView Assistant\n\nUnderstand this page. Keep your choice.\n\nControlled style readiness\n127.0.0.1\nScan page again\n\nScanned at 9:28:35 PM.\nThis report does not update automatically. Scan again after the page changes.\n\n0 items identified in this scan. Scanning did not apply changes.\n\nHow to use ClearView\nNo matching items found\n\nThese limited checks did not identify an issue. Other issues may still be present. ClearView cannot certify that a page is safe or accessible.\n\nReview Suggested Changes\n\nNo supported local changes in this report. Review the remaining issues on the page.\n\nCharges We Could Identify\n\nAmounts found on this page, not a verified bill. Only current fixed USD charges enter the totals. Before you pay or agree, check the site’s final checkout or payment summary for the amount due now and each recurring charge, including its billing period.\n\nFind on Page locates the source only. It does not remove a fee, dispute a charge, or change a choice.\n\nNo current fixed USD charges identified.\nThis does not mean the page is free.\n\nItems to review\n0\nAll items\nCharges & choices\nReading & controls\n\nShowing 0 of 0 items\n\nNo matching items in this view.\n\nOther issues may still be present on the page.\nView automated check scores\n\nRelevant page changes are checked again before applying.\n\nSave report JSON\nWhat this scan can tell you\nPrivate on this device. No account. No uploads.",
+    "applyDisabled": true,
+    "reviewHidden": true
+  },
+  "finishedAt": "2026-12-01T03:28:37.450Z"
+}
