@@ -58,11 +58,130 @@ export function effectiveOpacity(element: Element): number {
   for (let current: Element|null=element;current;current=current.parentElement) opacity*=Number(styleOf(current).opacity || 1);
   return opacity;
 }
+
+type Box = Pick<DOMRect, 'left' | 'top' | 'right' | 'bottom'>;
+const positiveBox = (box: Box): boolean => [box.left, box.top, box.right, box.bottom].every(Number.isFinite)
+  && box.right > box.left && box.bottom > box.top;
+const intersection = (a: Box, b: Box): Box => ({ left: Math.max(a.left,b.left), top: Math.max(a.top,b.top), right: Math.min(a.right,b.right), bottom: Math.min(a.bottom,b.bottom) });
+const covers = (a: Box, b: Box): boolean => a.left <= b.left && a.top <= b.top && a.right >= b.right && a.bottom >= b.bottom;
+const none = (value: string | undefined): boolean => !value || value === 'none';
+
+// This is a conservative image-overlap guard, not an image color/paint engine.
+// All observations are invocation-local: a later Scan or repair revalidation
+// must see image, clipping, opacity and stacking changes immediately.
+function hasUnmeasuredImage(element: Element): boolean {
+  const images = element.ownerDocument.images;
+  if (!images.length) return false;
+  const styles = new Map<Element, CSSStyleDeclaration>();
+  const bounds = new Map<Element, DOMRect>();
+  const style = (node: Element): CSSStyleDeclaration => {
+    let result=styles.get(node); if (!result) {result=styleOf(node);styles.set(node,result);} return result;
+  };
+  const rect = (node: Element): DOMRect => {
+    let result=bounds.get(node); if (!result) {result=node.getBoundingClientRect();bounds.set(node,result);} return result;
+  };
+  const untransformed = (s: CSSStyleDeclaration): boolean => none(s.transform) && none(s.rotate) && none(s.scale) && none(s.translate) && none(s.perspective) && none(s.offsetPath);
+  const unmodified = (s: CSSStyleDeclaration): boolean => Number(s.opacity || 1) === 1 && none(s.filter)
+    && (!s.mixBlendMode || s.mixBlendMode === 'normal') && untransformed(s) && none(s.clipPath)
+    && (!s.clip || s.clip === 'auto') && none(s.maskImage) && none(s.backdropFilter);
+  function visibleBounds(image: Element): Box | null {
+    let area: Box=rect(image);
+    if (!positiveBox(area) || ['hidden','collapse'].includes(style(image).visibility)) return null;
+    // Top-layer descendants can escape ordinary ancestor clipping/stacking.
+    if (image.closest('dialog[open], [popover]')) return area;
+    // Only a proven containing block clips a positioned image. In particular,
+    // static overflow wrappers do not clip an absolute descendant whose CB is
+    // outside them, and ordinary overflow does not clip viewport-fixed images.
+    const position=style(image).position;
+    let clipOwner: Element|null=null;
+    if (position === 'absolute') {
+      for (let parent=image.parentElement;parent;parent=parent.parentElement) {
+        const s=style(parent);
+        if (!untransformed(s) || !none(s.filter) || /layout|paint|strict|content/.test(s.contain)
+          || /transform|perspective|filter|contain/.test(s.willChange) || s.contentVisibility === 'auto') break;
+        if (['relative','absolute','fixed','sticky'].includes(s.position)) {clipOwner=parent;break;}
+      }
+    } else if (position !== 'fixed') clipOwner=image.parentElement;
+    for (let node: Element|null=image;node;node=node.parentElement) {
+      const s=style(node);
+      if (s.display === 'none' || Number(s.opacity || 1) === 0) return null;
+      // A zero-area legacy clip cannot paint; other clip shapes stay uncertain.
+      const clip=/^rect\(\s*([\d.-]+)px\s*,?\s*([\d.-]+)px\s*,?\s*([\d.-]+)px\s*,?\s*([\d.-]+)px\s*\)$/.exec(s.clip);
+      if (clip && ['absolute','fixed'].includes(s.position) && (+clip[3] <= +clip[1] || +clip[2] <= +clip[4])) return null;
+      // The border box is an overestimate of the rectangular overflow clip.
+      // Disjoint boxes prove absence; remaining intersections do not prove paint.
+      const x=/^(hidden|clip|scroll|auto)$/.test(s.overflowX || s.overflow);
+      const y=/^(hidden|clip|scroll|auto)$/.test(s.overflowY || s.overflow);
+      // Root/body overflow can propagate to the viewport instead of clipping
+      // their own border box. That box cannot prove an image is absent.
+      if (node !== element.ownerDocument.body && node !== element.ownerDocument.documentElement
+        && (node === image || node === clipOwner) && (x || y) && s.display !== 'inline' && s.display !== 'contents') {
+        const clipBox=rect(node);
+        area={left:x ? Math.max(area.left,clipBox.left) : area.left,right:x ? Math.min(area.right,clipBox.right) : area.right,
+          top:y ? Math.max(area.top,clipBox.top) : area.top,bottom:y ? Math.min(area.bottom,clipBox.bottom) : area.bottom};
+        if (!positiveBox(area)) return null;
+      }
+    }
+    return area;
+  }
+  function opaqueCover(image: Element, text: Box[]): boolean {
+    let common: Element|null=element;
+    while (common && !common.contains(image)) common=common.parentElement;
+    if (!common || common === element) return false;
+    const branch = (node: Element): Element => {while(node.parentElement && node.parentElement !== common)node=node.parentElement;return node;};
+    const front=branch(element),back=branch(image),frontStyle=style(front),backStyle=style(back),commonStyle=style(common);
+    const stack = (s: CSSStyleDeclaration): number|null => ['relative','absolute'].includes(s.position) && /^\d+$/.test(s.zIndex) ? Number(s.zIndex) : null;
+    const frontZ=stack(frontStyle),backZ=stack(backStyle);
+    if (!(commonStyle.isolation === 'isolate' || stack(commonStyle) !== null) || frontZ === null || backZ === null || frontZ <= backZ) return false;
+    if (image.closest('dialog[open], [popover]') || element.closest('dialog[open], [popover]')) return false;
+    // Axis-aligned rectangles cannot prove polygon coverage after a shared or
+    // farther transform. Individual CSS transforms also bypass s.transform.
+    for (let ancestor: Element|null=common;ancestor;ancestor=ancestor.parentElement) if (!untransformed(style(ancestor))) return false;
+    // Only text-side backgrounds below the common ancestor can cover its image.
+    let cover=false;
+    for (let node: Element|null=element;node && node !== common;node=node.parentElement) {
+      const s=style(node);
+      if (!unmodified(s)) return false;
+      const background=parseColor(s.backgroundColor);
+      const square=!s.borderRadius || s.borderRadius.split(/[\s/]+/).every(value=>parseFloat(value) === 0);
+      if (background?.a === 1 && square && (!s.backgroundClip || s.backgroundClip === 'border-box') && text.every(box=>covers(rect(node),box))) cover=true;
+    }
+    return cover;
+  }
+  try {
+    let text: Box[]|undefined;
+    for (const image of images) {
+      const raw=rect(image);
+      if (!positiveBox(raw)) continue;
+      if (!text) {
+        text=[];
+        for (const node of Array.from(element.childNodes)) {
+          if (node.nodeType !== 3 || !node.textContent?.trim()) continue;
+          const range=element.ownerDocument.createRange();range.selectNodeContents(node);
+          if (typeof range.getClientRects !== 'function') return true;
+          text.push(...Array.from(range.getClientRects()).filter(positiveBox));
+        }
+        if (!text.length) return true;
+      }
+      // Most site images are elsewhere. Avoid style/ancestor work for them.
+      if (!text.some(box=>positiveBox(intersection(raw,box)))) continue;
+      const area=visibleBounds(image);
+      if (!area) continue;
+      const overlap=text.filter(box=>positiveBox(intersection(area,box)));
+      if (overlap.length && !opaqueCover(image,overlap)) return true;
+    }
+    return false;
+  } catch {
+    // Missing layout support is not a measured ratio (including non-browser DOMs).
+    return true;
+  }
+}
 export function getContrastRatio(element: Element): number | null {
   for (let current: Element|null=element;current;current=current.parentElement) {
     const style=styleOf(current);
     if (style.backgroundImage && style.backgroundImage !== 'none' || style.filter && style.filter !== 'none' || style.mixBlendMode && style.mixBlendMode !== 'normal') return null;
   }
+  if (hasUnmeasuredImage(element)) return null;
   const color=parseColor(styleOf(element).color || 'black');
   if (!color) return null;
   const foreground=pixel(element,color),background=resolveBackground(element);

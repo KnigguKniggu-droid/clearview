@@ -78,6 +78,8 @@ it.each([false, true])('loading scan readiness failure requires a fresh scan (pr
   expect(document.querySelector('.error')?.getAttribute('role')).toBe('alert');
   expect(document.querySelector('.error')?.textContent).toContain('select the scan button');
   expect(document.querySelector<HTMLButtonElement>('.scan-button')!.disabled).toBe(false);
+  expect(document.querySelector('.scan-button')?.textContent).toBe('Scan this page again');
+  expect(document.querySelector('.how-to-help li:first-child strong')?.textContent).toBe('Scan this page again.');
   expect(document.querySelector('.safe-button')).toBeNull();
   if (previous) {
     expect(document.querySelector('#summary-title')?.textContent).toBe('Previous scan — rescan needed');
@@ -90,6 +92,54 @@ it.each([false, true])('loading scan readiness failure requires a fresh scan (pr
   await click('.scan-button');
   expect(document.querySelector('.error')).toBeNull();
   expect(document.querySelector('#summary-title')?.textContent).not.toContain('Previous scan');
+});
+
+it.each(['active', 'bound', 'popup'] as const)('keeps first-scan recovery instructions aligned with the explicit action (%s)', async mode => {
+  const bound = mode !== 'active';
+  if (bound) {
+    window.history.replaceState(null, '', `/?targetTabId=17${mode === 'popup' ? '&presentation=popup' : ''}`);
+    chrome.tabs.get = vi.fn().mockResolvedValue({ id: 17, title: 'Original checkout', url: 'https://example.test/checkout' });
+  }
+  sendMessage.mockClear();
+  vi.mocked(chrome.scripting.executeScript).mockClear();
+  await act(async () => { root.render(createElement(SidePanelApp, { key: `first-scan-recovery-${mode}` })); });
+  const button = document.querySelector<HTMLButtonElement>('.scan-button')!;
+  const firstLabel = bound ? 'Scan this page' : 'Scan active tab';
+  expect(button.textContent).toBe(firstLabel);
+  expect(document.querySelector('.intro strong')?.textContent).toBe(firstLabel);
+  expect(document.querySelector('.how-to-help li:first-child strong')?.textContent).toBe(`${firstLabel}.`);
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+
+  let finish!: (value: GuardResponse) => void;
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  await click('.scan-button');
+  expect(button.disabled).toBe(true);
+  expect(button.textContent).toBe('Checking this page…');
+  expect(document.querySelector('.intro')?.textContent).toContain('Wait for the result before starting another scan.');
+  expect(document.querySelector('.intro')?.textContent).not.toContain(`Select ${firstLabel}`);
+  expect(document.querySelector('.how-to-help li:first-child')?.textContent).toBe('Checking this page… Wait for the result before starting another scan.');
+
+  await act(async () => { finish({ ok: false, code: 'PAGE_NOT_READY', error: 'This page is still loading. Then select the scan button to start a new scan.' }); });
+  expect(button.disabled).toBe(false);
+  expect(button.textContent).toBe('Scan this page again');
+  expect(document.querySelector('.intro strong')?.textContent).toBe(button.textContent);
+  expect(document.querySelector('.how-to-help li:first-child strong')?.textContent).toBe(`${button.textContent}.`);
+  expect(document.querySelector('#summary-title')).toBeNull();
+  expect(document.querySelector('.totals')).toBeNull();
+  expect(document.querySelector('.safe-button, .recovery-scan, .apply-button')).toBeNull();
+  const error = document.querySelector('.error')?.textContent;
+  await click('.how-to-help > summary');
+  expect(document.querySelector('.error')?.textContent).toBe(error);
+  expect(sendMessage.mock.calls.map(([id, message]) => [id, message.action])).toEqual([[bound ? 17 : 1, 'scan']]);
+
+  await click('.scan-button');
+  expect(document.querySelector('.error')).toBeNull();
+  expect(document.querySelector('.intro')).toBeNull();
+  expect(document.querySelector('#summary-title')?.textContent).not.toContain('Previous scan');
+  expect(document.querySelector('.scan-button')?.textContent).toBe('Scan this page again');
+  expect(document.querySelector('.how-to-help li:first-child strong')?.textContent).toBe('Scan this page again.');
+  expect(sendMessage.mock.calls.map(([id, message]) => [id, message.action])).toEqual([[bound ? 17 : 1, 'scan'], [bound ? 17 : 1, 'scan']]);
 });
 
 it('loading scan caveat stays visible across title updates and Locate until a new scan', async () => {
@@ -529,7 +579,9 @@ it('blocks a stale Apply until the user rescans and reviews the refreshed select
   expect(document.querySelector<HTMLButtonElement>('.recovery-scan')?.disabled).toBe(false);
   expect(document.querySelector<HTMLButtonElement>('.apply-button')!.disabled).toBe(true);
   expect(document.querySelector<HTMLElement>('#change-review')!.hidden).toBe(false);
-  expect(document.querySelector('.scan-button')!.textContent).toContain('Rescan changed page');
+  expect(document.querySelector('.scan-button')!.textContent).toBe('Scan this page again');
+  expect(document.querySelector('.recovery-scan')!.textContent).toBe('Scan this page again');
+  expect(document.querySelector('.how-to-help li:first-child strong')?.textContent).toBe('Scan this page again.');
   failedApply = false;
   await click('.scan-button');
   expect(document.querySelector<HTMLButtonElement>('.safe-button')!.disabled).toBe(false);

@@ -16,7 +16,7 @@ The [cycle 38 wording update](docs/GOAL_CYCLE_38.md) distinguishes possible issu
 
 The [cycle 36 scan update](docs/GOAL_CYCLE_36.md) reduces repeated price visibility checks within a bounded read-only pass. Synthetic timing limits and correctness evidence are recorded. The [cycle 35 update](docs/GOAL_CYCLE_35.md) identifies supported prices split across inline elements, retains their visible source, and states shadow/frame scan limits. The [cycle 34 reference-price safeguards](docs/GOAL_CYCLE_34.md) remain intact. The [cycle 32 amount readability improvements](docs/GOAL_CYCLE_32.md) and [price-choice safeguards](docs/GOAL_CYCLE_30.md) remain intact. Existing unpacked installations need an update and reload; compare the running build with the installation guide.
 
-The latest local review candidate is **cycle 22: 121.4 seconds at 1080p60**, with the original Liam soundtrack and all 37 caption cues. It keeps Review fully visible in the opening and retains the accepted closing improvement. All 300 opening pre-encode hashes match the accepted proof; all 6,984 retained hashes match cycle 21. Complete decode, audio preservation and final sampled visual review pass. The corrected captioned player passes its package, HTTP and short native playback/seek/caption checks.
+The latest local review candidate is **cycle 22: 121.4 seconds at 1080p60**, with the original Liam soundtrack and all 37 caption cues. It keeps Review fully visible in the opening and retains the accepted closing improvement. All 300 opening pre-encode hashes match the accepted proof; all 6,984 retained hashes match cycle 21. Complete decode, audio preservation and final sampled visual review passed for that candidate. Its corrected captioned player passed the recorded package, HTTP and short native playback/seek/caption checks. Later [cycle 39](docs/GOAL_CYCLE_39.md) and [cycle 50 observations](docs/CURRENT_RELEASE.md) found a blank picture in the private player. In cycle 50, the retained tab was blank while a fresh player and the exact decoded film frame were nonblank. The cause remains UNKNOWN.
 
 Fine source text, historical prototype sections and inherited transitions remain explicit limits. Human listening, continuous perceptual playback and full accessibility conformance remain UNKNOWN. Cycle 21 and R15 are preserved. See [cycle 22 results](docs/GOAL_CYCLE_22.md), [bound evidence](docs/evidence/cycle22.json) and [video verification](docs/VIDEO_VERIFICATION.md). No public video upload or Devpost submission has been made.
 
@@ -64,7 +64,7 @@ The current daylight workflow checks cover the expected fixture arithmetic below
 | Internet Checkout | $84.98/month from $55.00 + $19.99 + $9.99 | $55.00/month | $89.99/month future base-plan renewal after 12 months |
 | Senior Tax Form | $88.00 one-time; $14.99/month optional support | $88.00 one-time; $0.00/month optional support | Fictional service; no real filing or payment |
 
-These numbers describe the specified sample data. They are not measured savings or claims about a real bill. A fee remains payable when Safe Mode only makes it readable.
+These numbers describe the specified sample data. They are not measured savings or claims about a real bill. A fee remains payable when a readability change only makes it readable.
 
 The legacy utility fixture remains available at `?standalone=utility`. It separates the $0.28/kWh usage rate from its $19.50 monthly option.
 
@@ -111,7 +111,7 @@ For a separate new Vercel project that builds directly from Git, import the full
 
 Keep the root `package-lock.json` and workspace manifests in the repository. The web build imports `@clearview/analyzer` from the shared workspace. Configure the project from the full monorepo, not a copy of the app folder. See [Vercel's monorepo guidance](https://vercel.com/docs/monorepos) and [outside-root source setting](https://vercel.com/docs/monorepos/monorepo-faq).
 
-Validate the deployed URL with all three scenarios, Safe Mode, revert, a fresh page load, and a narrow viewport. Record the URL and source revision in the release evidence.
+Validate the deployed URL with all three scenarios, Review Suggested Changes, explicit opt-in, Apply Selected Changes, Restore Original Page, a fresh page load, and a narrow viewport. Record the URL and source revision in the release evidence.
 
 ## Project structure
 
@@ -131,6 +131,6 @@ Read `docs/DEPENDENCY_REVIEW.md` for the known development-tool advisories retai
 
 Scores summarize the implemented rules. They do not certify a page as safe, accessible, lawful, or free of hidden charges. A timer or selected checkbox is evidence to inspect, not proof of deceptive intent. The receipt summarizes visible DOM evidence; it cannot verify a merchant's contract, future tax, usage bill, or server-side checkout state.
 
-The daylight palette targets at least 7:1 for specified body-text pairs. The final calibrated web check found zero violations and zero incomplete checks across four views at 375/768/1440 px; native Tab checks also covered focused review choices at those widths. See [the web evidence](docs/evidence/daylight-ui-audit.json). This does not establish full AAA conformance. Automated axe checks cover only their measured states. Screen-reader behavior and actual browser zoom remain UNKNOWN. Finding counts can refer to the same element more than once. A selected-extras subtotal requires a live checkbox-to-price relationship; it is not money at risk or guaranteed savings.
+The daylight palette targets at least 7:1 for specified body-text pairs. The final calibrated web check found zero violations and zero incomplete checks across four views at 375/768/1440 px; native Tab checks also covered focused review choices at those widths. See [the web evidence](docs/evidence/daylight-ui-audit.json). This does not establish full AAA conformance. Automated axe checks cover only their measured states. Human screen-reader speech remains UNKNOWN. Recorded web and separate extension inspector-tab workflows include actual 200%/400% browser-zoom checks; docked-panel and popup zoom remain UNKNOWN. See [cycle 32 evidence and its build-specific limits](docs/GOAL_CYCLE_32.md). Finding counts can refer to the same element more than once. A selected-extras subtotal requires a live checkbox-to-price relationship; it is not money at risk or guaranteed savings.
 
-Safe Mode changes the current page in memory. The page may replace those elements, reject synthetic events, or recompute its own state. Always check the site's actual order summary before making a commitment. ClearView does not submit orders.
+Applying selected changes updates the current page in memory. The page may replace those elements, reject synthetic events, or recompute its own state. Always check the site's actual order summary before making a commitment. ClearView does not submit orders.
