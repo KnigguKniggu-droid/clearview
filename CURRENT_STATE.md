@@ -1,3 +1,13 @@
+## Cycle 35 authoritative update — December 1, 2026 UTC
+
+Runtime `ea55bac10006d17b842d940271ad281c5aff4e3c` is Ready at `dpl_C5eoTTYmAwfzHomKRVC2KxNYJ4yt`. Source/test CI46664757693 completed SUCCESS for 19bc7941ec446a4eab9c9237175ffb347d8719ac after correcting harness startup readiness; failed original CI46662982779 is preserved. Application files were unchanged by that correction. Supported split prices now retain visible source binding without partial-token duplicates. Fully clipped copies and plaintext-only editable content are excluded from price candidates. Scope warning now truthfully states all shadow roots and embedded frames are unscanned. Explicit financial opt-in, stale-source rejection and conflict-aware Restore remain intact.
+
+Verification:680 unit/deployment tests, lint/types/build;362 analyzer tests with98.25% lines95.14% branches;100 local100 production web;70 docked-panel fragment,37 reference,30 association,35 changing-page checks. Local/public38 files8 routes3 missing404s2 previous/current flows pass. Build `cv-e44d29409201eac2` requires updated unpacked files, Reload and inspected-page refresh. Current evidence:docs/GOAL_CYCLE_35.md and docs/CURRENT_RELEASE.md. Next staging predecessor:work/vercel-goal-cycle-35.
+
+Same Google conversation etcMa4HAC72mmtkPnLLmiAQ retained; rejected aria-hidden/phrasing-content overgeneralizations. Liam1080p60 and private player unchanged. Human listening/comprehension/AT/owner-installed behavior/fullWCAG UNKNOWN. Native fullscreen cause UNKNOWN; binding owner/native access denials remain. Public movie hosting/finalsubmission/eligibility pending. Goal ACTIVE. Final source/archive closure recorded privately under work/goal-cycle-35. Earlier entries below are historical.
+
+Next bounded lead: profile measured scan cost. Synthetic split1000 core scan median843.6ms/extractor492.6ms; old split omitted prices. Equal-outcome plain1000 median210.7→230.8ms with overlapping ranges. See work/goal-cycle-35/NEXT_CYCLE.md and performance-review.md. Media opening sample found no new actionable defect; timing offsets and human-listening limits retained.
+
 ## Cycles 33–34 authoritative update — December 1, 2026 UTC
 
 Runtime `c2037147ab37c2154457b7196d0d918999655468` is Ready at `dpl_AmeGjzCPkGSu6EJLLwezWfdUeXkh`. Runtime CI 46658708581 completed SUCCESS. Previous/crossed-out prices are kept as evidence and excluded from current totals. Exact quotes, financial opt-in, source binding and conflict-aware Restore remain intact. Build `cv-4c34b80f0193da67` needs updated unpacked files, extension Reload and inspected-page refresh.

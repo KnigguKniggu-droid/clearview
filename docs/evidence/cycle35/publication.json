@@ -1,0 +1,76 @@
+{
+  "status": "PASS_LOCAL_AND_PUBLIC_RELEASE_CHECKS",
+  "runtime": "ea55bac10006d17b842d940271ad281c5aff4e3c",
+  "verifiedSource": "19bc7941ec446a4eab9c9237175ffb347d8719ac",
+  "deployment": {
+    "id": "dpl_C5eoTTYmAwfzHomKRVC2KxNYJ4yt",
+    "url": "https://clearview-pl8rgv7r2-kartikeya-lathi.vercel.app",
+    "readyState": "READY",
+    "target": "production"
+  },
+  "alias": "https://clearview-brown.vercel.app/",
+  "release": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-e44d29409201eac2",
+    "payloadSha256": "e44d29409201eac213a77c2d92219d19f078c10d0d578d6eb4eccbdc246ee002",
+    "sha256": "9a7c9c2babd800262cc4eab5b5bcf58530711102af0964aac447b3a439da225c",
+    "bytes": 460012,
+    "file": "clearview-extension-e44d29409201eac213a77c2d92219d19f078c10d0d578d6eb4eccbdc246ee002.zip"
+  },
+  "verification": {
+    "unitAndDeploymentTests": 680,
+    "lintTypesBuild": "PASS",
+    "analyzerTests": 362,
+    "analyzerCoverage": {
+      "lines": 98.25,
+      "statements": 98.25,
+      "branches": 95.14,
+      "functions": 97.22
+    },
+    "localWebTests": 100,
+    "productionWebTests": 100,
+    "fragmentedPriceBrowserChecks": 70,
+    "fragmentedPriceJourneys": 12,
+    "referencePriceBrowserChecks": 37,
+    "priceAssociationChecks": 30,
+    "changingPageExtensionChecks": 35,
+    "localRelease": {
+      "files": 38,
+      "routes": 8,
+      "missing": 3,
+      "cases": 2
+    },
+    "publicRelease": {
+      "files": 38,
+      "routes": 8,
+      "missing": 3,
+      "cases": 2
+    }
+  },
+  "sourceVerificationCI": {
+    "id": 46664757693,
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "19bc7941ec446a4eab9c9237175ffb347d8719ac",
+    "html_url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46664757693"
+  },
+  "priorCI": {
+    "id": 46662982779,
+    "conclusion": "failure",
+    "reason": "First plain fixture timed out waiting for side panel before scan. All subsequent fragment cases passed. Harness startup had no worker/listener readiness precondition; corrected without application changes."
+  },
+  "nativePublicGuide": {
+    "build": "cv-e44d29409201eac2",
+    "addressedDownloadMatches": true
+  },
+  "sameGoogleConversation": "etcMa4HAC72mmtkPnLLmiAQ",
+  "media": "Accepted Liam 1080p60 movie unchanged; private player recovery remains separate",
+  "limits": [
+    "Controlled browser checks do not establish owner-installed behavior",
+    "Complex price layouts, painting and clipping remain outside this bounded collector",
+    "Shadow roots and frames remain unscanned; scope disclosure corrected",
+    "Fullscreen cause, human listening, comprehension and AT speech UNKNOWN",
+    "Public movie hosting and final submission await separate authorization and eligibility"
+  ]
+}

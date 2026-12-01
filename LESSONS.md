@@ -1,3 +1,12 @@
+## Verified cycle35 lessons
+
+- Match consumed text ranges, not equal monetary values, when suppressing partial or duplicate tokens. Keep source quote reconstruction separate from canonical classification.
+- A full-price accessibility copy can produce the correct number with the wrong visible source. Verify Locate against the actually rendered price, not totals alone. `aria-hidden` does not imply visual hiding.
+- Price-only clipping support must prove a painting boundary. Legacy rect requires applicable positioning; complex geometry remains unsupported. Do not broaden generic accessibility visibility from this one case.
+- Include plaintext-only when excluding editable price content. Also exclude entered text from adjacent-price classification context.
+- Scope disclosure must describe actual traversal. If neither open roots nor same-origin frames are scanned, warning only about closed roots and cross-origin frames is misleading.
+- Extension enumeration can precede its worker and toolbar listener. Gate a controlled test's first action on real readiness; retain side-panel assertions and report startup failures rather than retrying away the failed case.
+
 ## Cycle 32 — verified zoom and monetary wrapping
 
 - Actual browser zoom needs measured `tabs.getZoom`, per-tab scope, effective viewport and DPR. Reapply scope after navigation. A source tab factor does not establish docked-panel zoom.

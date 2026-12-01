@@ -17,14 +17,16 @@ The exported scope warning now says: **“These checks do not enter shadow roots
 ## Verification
 
 - **680 unit/deployment tests** pass with lint, types and production builds. All **362 analyzer tests** pass, including 42 new fragment tests and a separate scope test. Coverage is **98.25% lines** and **95.14% branches**.
-- All **100 local web tests** pass. The current-build reference-price, choice-association and changing-page suites pass **37**, **30** and **35** checks respectively.
+- All **100 local and 100 production web tests** pass. The current-build reference-price, choice-association and changing-page suites pass **37**, **30** and **35** checks respectively.
 - The actual unpacked extension and docked panel pass **70/70 checks across 12 journeys** in isolated Chromium. The unchanged baseline passed 47 and failed 12 checks. A separate clipped-copy baseline passed six and failed one; it established an incorrect source, not observed double-counting.
 - Split and nested amounts identify `$29.99/month`; two separate charges total `$49.98`. Current/future and previous/current exclusions stay separate. Four hard-boundary negative fixtures remain empty. Locate uses the visible original node.
 - Changing the source digits from 29 to 39 causes old Locate to return `STALE_REPORT`. Historical controls disable. Explicit Rescan yields `$39.99` with the stable original source. Save report preserves the new scope warning. Financial removal remains unchecked, and scanning, locating and opening review do not dispatch source choice or submission events.
 
-The [browser receipt](evidence/cycle35/receipt.json) binds the exact tested build, before/after image and completed cases. Run `npm run test:fragmented-prices` after building. CI runs this regression and retains compact receipts, logs and images without private profiles or downloads. Deployment and production results are recorded in [the current release](CURRENT_RELEASE.md) after verification.
+The [browser receipt](evidence/cycle35/receipt.json) binds the exact tested build, before/after image and completed cases. Run `npm run test:fragmented-prices` after building. CI runs this regression and retains compact receipts, logs and images without private profiles or downloads. The verified deployment and production results are recorded in [the current release](CURRENT_RELEASE.md) and [publication receipt](evidence/cycle35/publication.json).
 
 ## Review and limits
+
+A separate [controlled performance review](evidence/cycle35/performance-review.json) found a remaining responsiveness concern: the current core scan took a median843.6ms on1,000 split-price rows, with492.6ms in extraction. The previous scanner omitted those prices, so its lower timing is not an equal-functionality alternative. Plain1,000-row medians210.7→230.8ms have overlapping ranges. The experiment used a synthetic corpus and uncontrolled background load; it does not measure INP or participant latency. [Google's main-thread guidance](https://web.dev/articles/optimize-long-tasks/) supports profiling this work before changing the scan's consistency model. The next cycle will locate the dominant work while preserving all evidence and consent checks.
 
 The same Google AI Mode conversation, **Audit Clearview Accessibility Copy**, `etcMa4HAC72mmtkPnLLmiAQ`, reviewed the design and actual comparison. Its initial advice incorrectly grouped `aria-hidden` with visual hiding and relied too broadly on phrasing content. Those suggestions were rejected and corrected with primary sources. Its final screenshot review found no concrete visible blocker. Neither model review nor an image establishes user comprehension or owner-installed behavior.
 

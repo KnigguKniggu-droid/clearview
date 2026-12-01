@@ -1,0 +1,226 @@
+{
+  "status": "COMPLETE_CONTROLLED_MEASUREMENT",
+  "startedAt": "2026-12-01T14:14:30.261Z",
+  "baseline": "fa89c07b79c673d2bae91bcd051322dea9f1cf65",
+  "currentHead": "19bc7941ec446a4eab9c9237175ffb347d8719ac",
+  "corpora": [
+    {
+      "corpus": "plain-100",
+      "rows": 100,
+      "kind": "plain",
+      "sha256": "589f2f8a7fc1f92d162de6014635b463bfed529496edabfbecd6012caf4a1447",
+      "expectedCurrentCount": 100,
+      "expectedMonthly": 2999
+    },
+    {
+      "corpus": "split-100",
+      "rows": 100,
+      "kind": "split",
+      "sha256": "5f0c156998000abc70ce55812bb5170ad3cd363b9f50bb72ba17892d0bcdbf24",
+      "expectedCurrentCount": 100,
+      "expectedMonthly": 2999
+    },
+    {
+      "corpus": "plain-1000",
+      "rows": 1000,
+      "kind": "plain",
+      "sha256": "c0a4a9cd0c1335590d4e4285ff00b3cc5d43520a2ebd9cd5fd3687547a1360c7",
+      "expectedCurrentCount": 1000,
+      "expectedMonthly": 29990
+    },
+    {
+      "corpus": "split-1000",
+      "rows": 1000,
+      "kind": "split",
+      "sha256": "de67628904f7dbf32d46a7bfc859fbab8a8e706d5759872ba63a6978deb1695b",
+      "expectedCurrentCount": 1000,
+      "expectedMonthly": 29990
+    }
+  ],
+  "summaries": [
+    {
+      "corpus": "plain-100",
+      "method": "extractReceipt",
+      "version": "baseline",
+      "n": 5,
+      "minMs": 7.4000000059604645,
+      "medianMs": 9.5,
+      "maxMs": 9.900000005960464,
+      "allOutcomesMatch": true
+    },
+    {
+      "corpus": "plain-100",
+      "method": "extractReceipt",
+      "version": "current",
+      "n": 5,
+      "minMs": 11.100000023841858,
+      "medianMs": 11.599999994039536,
+      "maxMs": 12.599999994039536,
+      "allOutcomesMatch": true
+    },
+    {
+      "corpus": "plain-100",
+      "method": "scanDocument",
+      "version": "baseline",
+      "n": 5,
+      "minMs": 14.699999988079071,
+      "medianMs": 17.599999994039536,
+      "maxMs": 23,
+      "allOutcomesMatch": true
+    },
+    {
+      "corpus": "plain-100",
+      "method": "scanDocument",
+      "version": "current",
+      "n": 5,
+      "minMs": 24.700000017881393,
+      "medianMs": 26,
+      "maxMs": 27.299999982118607,
+      "allOutcomesMatch": true
+    },
+    {
+      "corpus": "split-100",
+      "method": "extractReceipt",
+      "version": "baseline",
+      "n": 5,
+      "minMs": 4.4000000059604645,
+      "medianMs": 5,
+      "maxMs": 5.200000017881393,
+      "allOutcomesMatch": true
+    },
+    {
+      "corpus": "split-100",
+      "method": "extractReceipt",
+      "version": "current",
+      "n": 5,
+      "minMs": 41.70000001788139,
+      "medianMs": 46,
+      "maxMs": 58.69999998807907,
+      "allOutcomesMatch": true
+    },
+    {
+      "corpus": "split-100",
+      "method": "scanDocument",
+      "version": "baseline",
+      "n": 5,
+      "minMs": 23.900000005960464,
+      "medianMs": 24.5,
+      "maxMs": 27.5,
+      "allOutcomesMatch": true
+    },
+    {
+      "corpus": "split-100",
+      "method": "scanDocument",
+      "version": "current",
+      "n": 5,
+      "minMs": 48.5,
+      "medianMs": 49,
+      "maxMs": 54.30000001192093,
+      "allOutcomesMatch": true
+    },
+    {
+      "corpus": "plain-1000",
+      "method": "extractReceipt",
+      "version": "baseline",
+      "n": 5,
+      "minMs": 42.79999998211861,
+      "medianMs": 45,
+      "maxMs": 47.29999998211861,
+      "allOutcomesMatch": true
+    },
+    {
+      "corpus": "plain-1000",
+      "method": "extractReceipt",
+      "version": "current",
+      "n": 5,
+      "minMs": 65.5,
+      "medianMs": 66.59999999403954,
+      "maxMs": 69.59999999403954,
+      "allOutcomesMatch": true
+    },
+    {
+      "corpus": "plain-1000",
+      "method": "scanDocument",
+      "version": "baseline",
+      "n": 5,
+      "minMs": 172,
+      "medianMs": 210.69999998807907,
+      "maxMs": 219.59999999403954,
+      "allOutcomesMatch": true
+    },
+    {
+      "corpus": "plain-1000",
+      "method": "scanDocument",
+      "version": "current",
+      "n": 5,
+      "minMs": 213.5,
+      "medianMs": 230.80000001192093,
+      "maxMs": 270.69999998807907,
+      "allOutcomesMatch": true
+    },
+    {
+      "corpus": "split-1000",
+      "method": "extractReceipt",
+      "version": "baseline",
+      "n": 5,
+      "minMs": 43.5,
+      "medianMs": 54.20000001788139,
+      "maxMs": 58.30000001192093,
+      "allOutcomesMatch": true
+    },
+    {
+      "corpus": "split-1000",
+      "method": "extractReceipt",
+      "version": "current",
+      "n": 5,
+      "minMs": 470.40000000596046,
+      "medianMs": 492.59999999403954,
+      "maxMs": 515,
+      "allOutcomesMatch": true
+    },
+    {
+      "corpus": "split-1000",
+      "method": "scanDocument",
+      "version": "baseline",
+      "n": 5,
+      "minMs": 356.2000000178814,
+      "medianMs": 384.30000001192093,
+      "maxMs": 393.90000000596046,
+      "allOutcomesMatch": true
+    },
+    {
+      "corpus": "split-1000",
+      "method": "scanDocument",
+      "version": "current",
+      "n": 5,
+      "minMs": 817,
+      "medianMs": 843.5999999940395,
+      "maxMs": 849.5,
+      "allOutcomesMatch": true
+    }
+  ],
+  "errors": [],
+  "sourceReceiptSha256": "dcacad4724bb0d1dd2e0f90736a6f5fc27056635ca3a8556346c07f98859e46c",
+  "method": "Isolated headless Chromium159; same synthetic DOM for each version, fresh nodes, two recorded warm-ups and five timed samples per cell, alternating version order. Fixture setup and layout flush occur before timing.",
+  "environment": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "cpu": "AMD Ryzen 9 7900X 12-Core Processor            ",
+    "logicalCpus": 24,
+    "totalMemoryBytes": 33444839424,
+    "freeMemoryBefore": 1672765440,
+    "freeMemoryAfter": 2225967104,
+    "throttle": "none requested",
+    "unrelatedLoad": "Not controlled; free-memory samples recorded.",
+    "browser": "159.0.8154.6"
+  },
+  "limits": [
+    "Old split-price behavior omits all prices; its speed is not an equal-functionality alternative.",
+    "Plain1000 full-scan ranges overlap; do not generalize an exact slowdown percentage.",
+    "Other process load and memory reclamation were uncontrolled.",
+    "These are core scan/extractor timings, not INP, extension UI latency, participant latency or low-end-device measurements.",
+    "No optimization or production change was made."
+  ],
+  "sameGoogleConversation": "etcMa4HAC72mmtkPnLLmiAQ",
+  "nextStep": "Profile grouping, context, visibility/contrast and source-choice resolution before changing source. Preserve report consistency and financial opt-in."
+}
