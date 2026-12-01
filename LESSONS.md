@@ -362,3 +362,7 @@ For live report exports, compare the complete evidence separately from the inten
 - Preserve the original automatic result when semantic review exposes an exception that is too broad. Record the corrected classification separately, then verify the actual rendered candidate at narrow widths.
 - Compare generated JavaScript by byte hash when a CSS rebuild changes asset filenames. In this bounded correction, all extension and web JavaScript bytes matched; that evidence supports the CSS-only behavior scope.
 - A model's approval of a screenshot is visual feedback. Use measured computed styles and geometry for exact size, contrast and overflow claims, and retain unknown paint and human-AT limits.
+
+## Cycle49: trace the blocked operation before changing a timeout
+
+- A visible page can still have an unfinished resource. In the controlled fixture, pass-through API timing isolated the delay to default script injection before the Scan message. Immediate injection resolved that measured wait, with missing-body and empty-loading guards, the existing deadline and source checks, and explicit keyboard recovery retained. Verify a partial snapshot's qualification in the visible guidance, status markup and exported report. Do not infer a public site's cause from the controlled reproduction, and do not treat status markup as proof of human screen-reader speech.

@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "cycle": 49,
+  "publication": {
+    "runtimeSource": "f9b09c7b3666870456aa8d191dbc974d058de1f5",
+    "deploymentId": "dpl_4Pu6dtYEL5a1ZFmn4YkCnQdWwBmu",
+    "deploymentStatus": "READY",
+    "url": "https://clearview-brown.vercel.app/",
+    "immutableUrl": "https://clearview-ct162rfha-kartikeya-lathi.vercel.app",
+    "extension": {
+      "schemaVersion": 1,
+      "version": "1.0.0",
+      "buildId": "cv-f6e5e8fcae4099ef",
+      "payloadSha256": "f6e5e8fcae4099ef1ca8970256f9c31154c4f44624bd9d84e4d21de5bea14b76",
+      "sha256": "2c5975539629fcd52b9c2f7c43e7324047034e45ca1273296b28db906a5e437c",
+      "bytes": 460790,
+      "file": "clearview-extension-f6e5e8fcae4099ef1ca8970256f9c31154c4f44624bd9d84e4d21de5bea14b76.zip"
+    },
+    "runtimeCi": {
+      "runId": 46694181977,
+      "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46694181977",
+      "status": "completed",
+      "conclusion": "success",
+      "note": "API monitor stopped on HTTP403 rate limit. Separate normal GitHub run page showed exact-commit Success and completed successfully: verify. Final-source documentation CI is tracked separately.",
+      "head": "f9b09c7b3666870456aa8d191dbc974d058de1f5",
+      "observedAt": "2026-12-01T16:51:11.901Z",
+      "evidenceSource": "GitHub normal run page DOM via native Chrome"
+    }
+  },
+  "verification": {
+    "fullLocalVerification": {
+      "status": "PASS",
+      "unitAndDeploymentTests": 764,
+      "analyzerTests": 420,
+      "reportingTests": 53,
+      "extensionTests": 262,
+      "deploymentTests": 29,
+      "lint": "PASS",
+      "typecheck": "PASS",
+      "build": "PASS"
+    },
+    "readinessRedGreen": {
+      "before": {
+        "failed": 13,
+        "passed": 6
+      },
+      "after": {
+        "passed": 19
+      }
+    },
+    "announcementRedGreen": {
+      "missingQualifierBaselineExit": 1,
+      "visibleDuplicationBaselineExit": 1,
+      "finalFocusedTestsPassed": 11
+    },
+    "releaseVerification": {
+      "local": {
+        "status": "PASS",
+        "byteMatchedFiles": 40,
+        "routes": 8,
+        "missing404s": 3,
+        "selectedPreviousAndCurrentExplicitApplyRestoreFlows": 2
+      },
+      "public": {
+        "status": "PASS",
+        "byteMatchedFiles": 40,
+        "routes": 8,
+        "missing404s": 3,
+        "selectedPreviousAndCurrentExplicitApplyRestoreFlows": 2,
+        "completedAt": "2026-12-01T16:41:55.010Z"
+      }
+    },
+    "publicExactDownloadTest": {
+      "status": "PASS",
+      "tests": 1
+    },
+    "webAssets": {
+      "unchangedNonDownloadFilesVersusCycle47": 36,
+      "scope": "Does not claim a fresh full web-suite rerun."
+    }
+  },
+  "native": {
+    "build": "cv-f6e5e8fcae4099ef",
+    "status": "PASS",
+    "completedAt": "2026-12-01T16:39:52.025Z",
+    "cases": [
+      {
+        "name": "loaded",
+        "status": "PASS"
+      },
+      {
+        "name": "delayed",
+        "status": "PASS"
+      },
+      {
+        "name": "missing",
+        "status": "PASS"
+      },
+      {
+        "name": "empty",
+        "status": "PASS"
+      }
+    ],
+    "messageCounts": {
+      "scan": 7,
+      "success": 5,
+      "notReady": 2,
+      "apply": 0,
+      "revert": 0,
+      "locate": 0
+    },
+    "heldResourceMillisecondsMinimum": 17500,
+    "completedRescan": {
+      "findingCountBefore": 1,
+      "findingCountAfter": 1,
+      "sameDocumentToken": true,
+      "newReportId": true,
+      "loadingCaveatRemoved": true,
+      "hiddenStatusSuffixRemoved": true,
+      "statusSemanticsRetained": true
+    },
+    "downloadedExport": {
+      "bytes": 1754,
+      "sha256": "bf15b64e5209f3f93880e0021189ed3d770082ecba1de9d4f455b693894eb39b",
+      "matchedLiveBlob": true,
+      "containsLoadingCaveat": true
+    },
+    "distributionFileCount": 25,
+    "allDistributionFilesUnchanged": true,
+    "ownedBrowserClosed": true,
+    "ownedLocalServerClosed": true,
+    "viewportMeasurements": [
+      {
+        "widthCssPixels": 320,
+        "heightCssPixels": 1000,
+        "bodyFontPixels": 16,
+        "caveatFontPixels": 16,
+        "minimumRenderedControlHeightPixels": 44,
+        "horizontalOverflow": false,
+        "caveatVisible": true,
+        "insideClosedDetails": false,
+        "scanFocusVisible": true,
+        "scanFocusOutlinePixels": 3,
+        "statusRole": "status",
+        "statusAriaLive": "polite",
+        "statusAriaAtomic": "true",
+        "statusIncludesLoadingQualification": true,
+        "statusSuffix": {
+          "text": "The page was still loading when scanned. These results cover the content available then. After loading finishes, select the scan button to start a new scan.",
+          "ariaHidden": null,
+          "position": "absolute",
+          "width": 1,
+          "height": 1,
+          "overflow": "hidden",
+          "clip": "rect(0px, 0px, 0px, 0px)",
+          "clipPath": "none",
+          "visibleNoteCount": 1
+        }
+      },
+      {
+        "widthCssPixels": 420,
+        "heightCssPixels": 1000,
+        "bodyFontPixels": 16,
+        "caveatFontPixels": 16,
+        "minimumRenderedControlHeightPixels": 44,
+        "horizontalOverflow": false,
+        "caveatVisible": true,
+        "insideClosedDetails": false,
+        "scanFocusVisible": true,
+        "scanFocusOutlinePixels": 3,
+        "statusRole": "status",
+        "statusAriaLive": "polite",
+        "statusAriaAtomic": "true",
+        "statusIncludesLoadingQualification": true,
+        "statusSuffix": {
+          "text": "The page was still loading when scanned. These results cover the content available then. After loading finishes, select the scan button to start a new scan.",
+          "ariaHidden": null,
+          "position": "absolute",
+          "width": 1,
+          "height": 1,
+          "overflow": "hidden",
+          "clip": "rect(0px, 0px, 0px, 0px)",
+          "clipPath": "none",
+          "visibleNoteCount": 1
+        }
+      }
+    ]
+  },
+  "earlierCandidateRegressionEvidence": {
+    "build": "cv-378f8bbfa009ec06",
+    "staleChecksPassed": 35,
+    "associationChecksPassed": 30,
+    "note": "These 65 checks belong to the first candidate. They are not relabeled as a final-build rerun."
+  },
+  "capture": {
+    "file": "extension-loading-320.png",
+    "width": 320,
+    "height": 1000,
+    "sha256": "a6db2b3c2ba09d9a508ae48cfb117bd71a55bc8c872772b67625c0ab05640fc4",
+    "build": "cv-f6e5e8fcae4099ef",
+    "source": "Actual owned installed-extension screenshot, copied without pixel modification."
+  },
+  "review": {
+    "sameGoogleConversation": "Reported NONE for a concrete new visible defect in the partial final 320px capture. Review input only; measurements come from browser evidence.",
+    "rawTracesAndLocalIdentitiesPublished": false
+  },
+  "primaryReferences": [
+    "https://developer.chrome.com/docs/extensions/reference/api/scripting#method-executeScript",
+    "https://www.w3.org/WAI/WCAG21/Understanding/status-messages.html"
+  ],
+  "limits": [
+    "Owned loopback fixtures and isolated Chromium; owner-installed profile not tested.",
+    "No public-site rerun in this cycle; Best Buy specific cause remains UNKNOWN.",
+    "Human assistive-technology speech, listening and comprehension remain UNKNOWN.",
+    "No whole-WCAG/AAA or privacy certification claim.",
+    "A still-loading zero-result page requires another explicit scan; SPA completeness is not inferred.",
+    "Accepted demo media unchanged; recurring private-player blank-picture cause remains UNKNOWN.",
+    "Public raw page reports, source IDs, browser history, profiles and traces are excluded."
+  ]
+}
