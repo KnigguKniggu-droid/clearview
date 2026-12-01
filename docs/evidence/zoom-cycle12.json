@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_BOUNDED_ACTUAL_ZOOM",
+  "recordedAt": "2026-12-01T04:04:49.758Z",
+  "browser": "Chrome/159.0.8154.6",
+  "method": "Owned isolated unpacked Chromium and localhost preview. chrome.tabs.setZoom/getZoom; native Tab/Space/Enter; viewport:null. No CSS zoom/scale, deviceScaleFactor, page scale or viewport-only emulation.",
+  "baseline": {
+    "outerWindow": {
+      "width": 1296,
+      "height": 1000
+    },
+    "content": {
+      "width": 1280,
+      "height": 905
+    },
+    "devicePixelRatio": 1,
+    "zoom": 1
+  },
+  "cases": [
+    {
+      "surface": "Extension inspector tab",
+      "zoomRequested": 1,
+      "zoomMeasured": 1,
+      "cssWidth": 1280,
+      "cssHeight": 905,
+      "devicePixelRatio": 1,
+      "financialOptIn": false,
+      "optionalStartsUnselected": true,
+      "reviewDoesNotMutateSource": true,
+      "appliedMonthly": "$29.99",
+      "exactSourceRestore": true,
+      "noHorizontalDocumentOverflow": true,
+      "keyboardControls": [
+        "Scan",
+        "Review",
+        "Apply",
+        "Restore"
+      ],
+      "status": "PASS"
+    },
+    {
+      "surface": "Extension inspector tab",
+      "zoomRequested": 1,
+      "zoomMeasured": 1,
+      "cssWidth": 1280,
+      "cssHeight": 905,
+      "devicePixelRatio": 1,
+      "financialOptIn": true,
+      "optionalStartsUnselected": true,
+      "reviewDoesNotMutateSource": true,
+      "appliedMonthly": "$0.00",
+      "exactSourceRestore": true,
+      "noHorizontalDocumentOverflow": true,
+      "keyboardControls": [
+        "Scan",
+        "Review",
+        "Optional financial choice",
+        "Apply",
+        "Restore"
+      ],
+      "status": "PASS"
+    },
+    {
+      "surface": "Extension inspector tab",
+      "zoomRequested": 2,
+      "zoomMeasured": 2,
+      "cssWidth": 640,
+      "cssHeight": 452,
+      "devicePixelRatio": 2,
+      "financialOptIn": false,
+      "optionalStartsUnselected": true,
+      "reviewDoesNotMutateSource": true,
+      "appliedMonthly": "$29.99",
+      "exactSourceRestore": true,
+      "noHorizontalDocumentOverflow": true,
+      "keyboardControls": [
+        "Scan",
+        "Review",
+        "Apply",
+        "Restore"
+      ],
+      "status": "PASS"
+    },
+    {
+      "surface": "Extension inspector tab",
+      "zoomRequested": 2,
+      "zoomMeasured": 2,
+      "cssWidth": 640,
+      "cssHeight": 452,
+      "devicePixelRatio": 2,
+      "financialOptIn": true,
+      "optionalStartsUnselected": true,
+      "reviewDoesNotMutateSource": true,
+      "appliedMonthly": "$0.00",
+      "exactSourceRestore": true,
+      "noHorizontalDocumentOverflow": true,
+      "keyboardControls": [
+        "Scan",
+        "Review",
+        "Optional financial choice",
+        "Apply",
+        "Restore"
+      ],
+      "status": "PASS"
+    },
+    {
+      "surface": "Extension inspector tab",
+      "zoomRequested": 4,
+      "zoomMeasured": 3.9999999999999996,
+      "cssWidth": 320,
+      "cssHeight": 226,
+      "devicePixelRatio": 4,
+      "financialOptIn": false,
+      "optionalStartsUnselected": true,
+      "reviewDoesNotMutateSource": true,
+      "appliedMonthly": "$29.99",
+      "exactSourceRestore": true,
+      "noHorizontalDocumentOverflow": true,
+      "keyboardControls": [
+        "Scan",
+        "Review",
+        "Apply",
+        "Restore"
+      ],
+      "status": "PASS"
+    },
+    {
+      "surface": "Extension inspector tab",
+      "zoomRequested": 4,
+      "zoomMeasured": 3.9999999999999996,
+      "cssWidth": 320,
+      "cssHeight": 226,
+      "devicePixelRatio": 4,
+      "financialOptIn": true,
+      "optionalStartsUnselected": true,
+      "reviewDoesNotMutateSource": true,
+      "appliedMonthly": "$0.00",
+      "exactSourceRestore": true,
+      "noHorizontalDocumentOverflow": true,
+      "keyboardControls": [
+        "Scan",
+        "Review",
+        "Optional financial choice",
+        "Apply",
+        "Restore"
+      ],
+      "status": "PASS"
+    },
+    {
+      "surface": "Web medical sandbox",
+      "zoomRequested": 2,
+      "zoomMeasured": 2,
+      "cssWidth": 640,
+      "cssHeight": 452,
+      "devicePixelRatio": 2,
+      "financialOptIn": true,
+      "optionalStartsUnselected": true,
+      "reviewDoesNotMutateSource": true,
+      "appliedMonthly": "$0.00",
+      "exactSourceRestore": true,
+      "noHorizontalDocumentOverflow": true,
+      "keyboardControls": [
+        "Rescan",
+        "Review",
+        "Optional financial choice",
+        "Apply",
+        "Restore"
+      ],
+      "status": "PASS"
+    },
+    {
+      "surface": "Web medical sandbox",
+      "zoomRequested": 4,
+      "zoomMeasured": 3.9999999999999996,
+      "cssWidth": 320,
+      "cssHeight": 226,
+      "devicePixelRatio": 4,
+      "financialOptIn": true,
+      "optionalStartsUnselected": true,
+      "reviewDoesNotMutateSource": true,
+      "appliedMonthly": "$0.00",
+      "exactSourceRestore": true,
+      "noHorizontalDocumentOverflow": true,
+      "keyboardControls": [
+        "Rescan",
+        "Review",
+        "Optional financial choice",
+        "Apply",
+        "Restore"
+      ],
+      "status": "PASS"
+    }
+  ],
+  "finalZip": {
+    "path": "downloads/clearview-extension.zip",
+    "bytes": 455502,
+    "sha256": "dd03707d1c2fe7ad40c6166b0d7cffeba0d5bac4ccbeb47e3777c0a39b34d9cb"
+  },
+  "provenance": {
+    "extension": {
+      "path": "work/goal-cycle-12/zoom-workflow-2026-12-01T04-03-46.656Z/receipt.json",
+      "sha256": "051d30a77665db98598f51e8d3be46e3ffcf910bcc14e79ca3884d91c40ccd9c",
+      "harnessSha256": "2b602bca153cc64e8ceb5003c4318b8ed83b52ed325773b25b5284b2c468d385"
+    },
+    "web": {
+      "path": "work/goal-cycle-12/zoom-web-2026-12-01T04-03-53.821Z/receipt.json",
+      "sha256": "bb8756e3ccadea798f8c2e66f2296f15d0af573c8458c4ea95b891f8080c8f30",
+      "harnessSha256": "0c1a162b8f2266c52082e783d8de18d350162dfe8555326a3ae1ba64990d66f3"
+    }
+  },
+  "buildPreservation": {
+    "extensionFiles": 25,
+    "webFiles": 34,
+    "allHashesAndSizesMatchAtStartEndAndAggregation": true
+  },
+  "servedWebBindings": [
+    {
+      "path": "index.html",
+      "sha256": "55a3d1751636bb125e5ae770d9a9d1aeefb63525e07b4bfe9a315863569717ed",
+      "status": 200
+    },
+    {
+      "path": "assets/index-D85dfxpq.css",
+      "sha256": "4822c6b3c29e7ef0a481663d20f0590b031b0cd1df0589c7cb9e7fece5a3a8b4",
+      "status": 200
+    },
+    {
+      "path": "assets/index-B8wI5H8R.js",
+      "sha256": "495e06a39438631afaaa37a307612f5bdc767874c2f408e32efbc8da2e79da1a",
+      "status": 200
+    }
+  ],
+  "visualReview": {
+    "reviewer": "contrast_rule_audit",
+    "files": [
+      "work/goal-cycle-12/zoom-workflow-2026-12-01T04-03-46.656Z/zoom-extension-4-optin-applied.png",
+      "work/goal-cycle-12/zoom-web-2026-12-01T04-03-53.821Z/zoom-web-4-apply.png",
+      "work/goal-cycle-12/zoom-web-2026-12-01T04-03-53.821Z/zoom-web-4-restore.png"
+    ],
+    "finding": "The inspected400% controls and focus outlines fit. Context requires normal vertical scrolling.",
+    "limits": "Bounded pixel inspection, not a screenshot-based contrast measurement or full visual regression."
+  },
+  "cleanup": {
+    "zoomResetTo1": true,
+    "ownedContextsClosedInFinally": true,
+    "postRunOwnedZoomProfileProcessCount": 0
+  },
+  "limitations": [
+    "Actual side-panel zoom remains UNKNOWN. This result tests the extension inspector tab, not the side panel.",
+    "The inspector used the production targetTabId route after a real toolbar grant. Automatic fallback-opening decisions were not retested.",
+    "Automated headless Chromium is not the owner-installed Chrome profile.",
+    "Only the medical scenario and stated zoom levels were exercised. Screen-reader behavior and full WCAG conformance remain UNKNOWN.",
+    "Transition contrast is a separate measured check in transition-extension-cycle12.json. These zoom results must not substitute for it.",
+    "Earlier receipts, blank screenshots and harness failures remain preserved; this summary binds only the final runs above."
+  ],
+  "buildRuntimeFiles": {
+    "extension": [
+      {
+        "path": "assets/index-0B4p2L8T.js",
+        "bytes": 275021,
+        "sha256": "5db88bb7432a2c5cd6c2f2b04a379e689031753a275ad81fc29249311c6272e7"
+      },
+      {
+        "path": "assets/index-I39mxbjd.css",
+        "bytes": 20713,
+        "sha256": "9238bdf8b0f0489644c1e15409aa10963424513ef6f1b77c031aaa083a8d81b9"
+      },
+      {
+        "path": "background.js",
+        "bytes": 3778,
+        "sha256": "5642c75277c1dc31a210517fcf27e0b637fec2ec2afe04af69e82c4a776ac43f"
+      },
+      {
+        "path": "contentScript.js",
+        "bytes": 36197,
+        "sha256": "604b766741043d4f6f4e1504da1f261b0e2699bc0fa43c7a5fc41e9e2974769c"
+      },
+      {
+        "path": "index.html",
+        "bytes": 367,
+        "sha256": "9a80ede88dc29509ccec1d6eb0c068b9a0f836685d9832e931110f92b15c5a5b"
+      }
+    ],
+    "web": [
+      {
+        "path": "index.html",
+        "sha256": "55a3d1751636bb125e5ae770d9a9d1aeefb63525e07b4bfe9a315863569717ed",
+        "status": 200
+      },
+      {
+        "path": "assets/index-D85dfxpq.css",
+        "sha256": "4822c6b3c29e7ef0a481663d20f0590b031b0cd1df0589c7cb9e7fece5a3a8b4",
+        "status": 200
+      },
+      {
+        "path": "assets/index-B8wI5H8R.js",
+        "sha256": "495e06a39438631afaaa37a307612f5bdc767874c2f408e32efbc8da2e79da1a",
+        "status": 200
+      }
+    ]
+  },
+  "screenshotBindings": [
+    {
+      "path": "work/goal-cycle-12/zoom-workflow-2026-12-01T04-03-46.656Z/zoom-extension-1-default-review.png",
+      "sha256": "c619b37055bd6676166d1ea58f5308923382f8d09285a4680a2cd5eb0b7698b7",
+      "width": 1280,
+      "height": 905
+    },
+    {
+      "path": "work/goal-cycle-12/zoom-workflow-2026-12-01T04-03-46.656Z/zoom-extension-1-default-applied.png",
+      "sha256": "16816b386231f16b91b11de0722b48fd2090cf585edb601cbd0a0ffe161e862b",
+      "width": 1280,
+      "height": 905
+    },
+    {
+      "path": "work/goal-cycle-12/zoom-workflow-2026-12-01T04-03-46.656Z/zoom-extension-1-optin-review.png",
+      "sha256": "51e9621589ac8b79c0d1c4f0319bc58d9d4f36c7dae4176b326cfd1e3c803949",
+      "width": 1280,
+      "height": 905
+    },
+    {
+      "path": "work/goal-cycle-12/zoom-workflow-2026-12-01T04-03-46.656Z/zoom-extension-1-optin-applied.png",
+      "sha256": "d1c604f1119fd8a24e7c60bfe7cb6b819a83d5943becb77e9270a59ff67d1377",
+      "width": 1280,
+      "height": 905
+    },
+    {
+      "path": "work/goal-cycle-12/zoom-workflow-2026-12-01T04-03-46.656Z/zoom-extension-2-default-review.png",
+      "sha256": "3e99c8f4eb3b301716d7b4ba0f4342346521bd3c8b6844b037c1f2e4a4675081",
+      "width": 1280,
+      "height": 905
+    },
+    {
+      "path": "work/goal-cycle-12/zoom-workflow-2026-12-01T04-03-46.656Z/zoom-extension-2-default-applied.png",
+      "sha256": "9c1fa7ac3af3476d3d31ee1b48f22999b9c8d33fc41812a1d127fadcb8281829",
+      "width": 1280,
+      "height": 905
+    },
+    {
+      "path": "work/goal-cycle-12/zoom-workflow-2026-12-01T04-03-46.656Z/zoom-extension-2-optin-review.png",
+      "sha256": "24da34348e23f0ddba3332c2d666b5838d8c2ccf04f7c68c6e74bb7b8eb50476",
+      "width": 1280,
+      "height": 905
+    },
+    {
+      "path": "work/goal-cycle-12/zoom-workflow-2026-12-01T04-03-46.656Z/zoom-extension-2-optin-applied.png",
+      "sha256": "3c422d5ef849cc002004b9b15144501c5eb7667f647a12dd63bb14b354cf15e6",
+      "width": 1280,
+      "height": 905
+    },
+    {
+      "path": "work/goal-cycle-12/zoom-workflow-2026-12-01T04-03-46.656Z/zoom-extension-4-default-review.png",
+      "sha256": "112746b6f602e64b7ca395b6a79ae34d1b2711b20e1416c07cb0ae6a19194de1",
+      "width": 1280,
+      "height": 905
+    },
+    {
+      "path": "work/goal-cycle-12/zoom-workflow-2026-12-01T04-03-46.656Z/zoom-extension-4-default-applied.png",
+      "sha256": "d24bc9d670d8c3f64af6b88c65ecb58dbede5a354238b5a26338a54f88f12330",
+      "width": 1280,
+      "height": 905
+    },
+    {
+      "path": "work/goal-cycle-12/zoom-workflow-2026-12-01T04-03-46.656Z/zoom-extension-4-optin-review.png",
+      "sha256": "124a500aac59f4821a17ee49e7593bf512711af236347b76b32c1917b9455df3",
+      "width": 1280,
+      "height": 905
+    },
+    {
+      "path": "work/goal-cycle-12/zoom-workflow-2026-12-01T04-03-46.656Z/zoom-extension-4-optin-applied.png",
+      "sha256": "4b0f8f1530e06c9d336c41833ccabe6c5e9d13fb76deb942dce635aac16afa62",
+      "width": 1280,
+      "height": 905
+    },
+    {
+      "path": "work/goal-cycle-12/zoom-web-2026-12-01T04-03-53.821Z/zoom-web-2-scan.png",
+      "sha256": "b275a82f79fd5dbdc7e171439874d3073afb92c38031197815292caaf4620988",
+      "width": 1280,
+      "height": 905
+    },
+    {
+      "path": "work/goal-cycle-12/zoom-web-2026-12-01T04-03-53.821Z/zoom-web-2-apply.png",
+      "sha256": "215912f55896f940cc9d4bf403b6481913340a8b08785c94018769a97928cd1c",
+      "width": 1280,
+      "height": 905
+    },
+    {
+      "path": "work/goal-cycle-12/zoom-web-2026-12-01T04-03-53.821Z/zoom-web-2-restore.png",
+      "sha256": "b8766aa477db14e17c3f45887c3e15a5c5938a01a52d900a433a6e678be3fe5a",
+      "width": 1280,
+      "height": 905
+    },
+    {
+      "path": "work/goal-cycle-12/zoom-web-2026-12-01T04-03-53.821Z/zoom-web-4-scan.png",
+      "sha256": "44399240114470195da190277fc8db50dd2d985572184c3e56ee4ae869859afe",
+      "width": 1280,
+      "height": 905
+    },
+    {
+      "path": "work/goal-cycle-12/zoom-web-2026-12-01T04-03-53.821Z/zoom-web-4-apply.png",
+      "sha256": "e44432636f7467a728e256e7a5cfdc38e6342b11b0bdfe32049e5c5983f838d8",
+      "width": 1280,
+      "height": 905
+    },
+    {
+      "path": "work/goal-cycle-12/zoom-web-2026-12-01T04-03-53.821Z/zoom-web-4-restore.png",
+      "sha256": "b6d29ef61c458af284ddfc48545b71547febea2b3f3e458a0f45861b1c488002",
+      "width": 1280,
+      "height": 905
+    }
+  ]
+}

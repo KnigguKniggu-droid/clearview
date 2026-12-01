@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_BOUNDED_RECOVERY_AND_SAMPLED_VISUAL_REVIEW",
+  "change": "A separate polite recovery notice appears after a fullscreenerror on the video or an ancestor containing it. Successful fullscreen entry clears the stale notice. Playback and caption settings are preserved.",
+  "notice": "Fullscreen could not open. You can keep watching here or read the full transcript below.",
+  "buildManifest": {
+    "base": "workspace",
+    "path": "outputs/ClearView-Demo-Review/BUILD_MANIFEST.json",
+    "sha256": "418000e83cb63dcf5a35dde85f6467c11b40f4c4cfe66a7d4248fc286467582c"
+  },
+  "buildInputs": [
+    {
+      "base": "workspace",
+      "path": "work/video-r15-caption-player/build.py",
+      "sha256": "32932480b4fdbfe9e7d0ddf7eb9acadff3daca63d216a684be3e68159174be3b"
+    },
+    {
+      "base": "workspace",
+      "path": "work/video-r15-caption-player/index.template.html",
+      "sha256": "a3b688d9c313260726f213ef3b0015a911f82429ced7918159ecf1fa14ffa0c8"
+    },
+    {
+      "base": "workspace",
+      "path": "work/video-r15-caption-player/styles.css",
+      "sha256": "192aaaaeded950ff0ceb0a7e9f2cf58ee1d73ebba632299733c8ba313356b53a"
+    },
+    {
+      "base": "workspace",
+      "path": "work/video-r15-caption-player/player.js",
+      "sha256": "54bec56c49cbe0bd8ac683b18727e9ddab1aa237803ebf30b954635e2b9484b2"
+    },
+    {
+      "base": "workspace",
+      "path": "work/video-r15-caption-player/serve.mjs",
+      "sha256": "17450f076bbcb012c9e53a949a8410e0885147306d21a1c131a02048efbecd9a"
+    }
+  ],
+  "tests": {
+    "controllerAndServerPassed": 30,
+    "staticPassed": 8,
+    "controlledFailure": {
+      "granted": false,
+      "name": "TypeError",
+      "message": "Disallowed by permissions policy",
+      "fullscreenEnabled": false
+    },
+    "preservedState": {
+      "time": 43.68,
+      "paused": true,
+      "muted": false,
+      "volume": 1,
+      "rate": 1,
+      "mode": "showing",
+      "pressed": "true"
+    },
+    "activeCueUnchanged": true,
+    "layoutWidthsCssPx": [
+      320,
+      768,
+      1440
+    ],
+    "horizontalOverflow": false,
+    "noticeFontSizeCssPx": 16,
+    "noticeRole": "status",
+    "noticeLive": "polite",
+    "keyboardTranscriptNavigationPassed": true,
+    "boundedAxeViolations": 0,
+    "boundedAxeIncomplete": 0,
+    "successfulFullscreenApiClearedSyntheticStaleNotice": true
+  },
+  "nativeBrowserObservation": {
+    "fullscreenButtonStillFailed": true,
+    "recoveryNoticeObservedAfterEventAndScroll": true,
+    "timeSeconds": 0,
+    "paused": true,
+    "muted": false,
+    "playbackRate": 1,
+    "captionMode": "showing",
+    "volumeParity": "NOT_RECORDED",
+    "rejectionCause": "UNKNOWN"
+  },
+  "visualReview": {
+    "reviewer": "Root",
+    "widthsCssPx": [
+      320,
+      1440
+    ],
+    "scope": "Recovery notice readability after normal scrolling. Not complete film or page review.",
+    "screenshots": [
+      {
+        "base": "repository",
+        "path": "docs/evidence/caption-recovery-320-cycle12.png",
+        "sha256": "32ff6053bfe8ab87707f48b995c5861b1ae4674f8c500c959b681e0b4da8ff05",
+        "source": {
+          "base": "repository",
+          "path": "work/goal-cycle-12/player-recovery-browser/recovery-320.png",
+          "sha256": "32ff6053bfe8ab87707f48b995c5861b1ae4674f8c500c959b681e0b4da8ff05"
+        },
+        "copyByteIdentical": true
+      },
+      {
+        "base": "repository",
+        "path": "docs/evidence/caption-recovery-1440-cycle12.png",
+        "sha256": "2ccf1f2baf036b288ba795c0af1c129ed1d84261ac9770dedef4ffe47cd26d2d",
+        "source": {
+          "base": "repository",
+          "path": "work/goal-cycle-12/player-recovery-browser/recovery-1440.png",
+          "sha256": "2ccf1f2baf036b288ba795c0af1c129ed1d84261ac9770dedef4ffe47cd26d2d"
+        },
+        "copyByteIdentical": true
+      }
+    ]
+  },
+  "mediaPreservation": {
+    "identityReceipt": {
+      "base": "repository",
+      "path": "work/goal-cycle-12/media-identity.json",
+      "sha256": "44b28f64f3c763451f5e476768b70fe71c9c6371cfeb646d98eab7e18861f7c2"
+    },
+    "frozenFilmFilesVerified": 17,
+    "playerFilesVerified": 11,
+    "filmManifestSha256": "b84fcec859ea49f5f5f7353a2ce2bba5a4384b636415052082298b6da2cddb74",
+    "playerManifestSha256": "418000e83cb63dcf5a35dde85f6467c11b40f4c4cfe66a7d4248fc286467582c",
+    "movieSha256": "e93581d93bba85554da1a1eddcea26c0ff2fbd7236ad1c673886c33bfd20895c",
+    "srtSha256": "f34b66dddd2122186b4c18aaf0f0836bdac7c604747c921e1a9c33818125d366",
+    "cueCount": 37,
+    "mediaReencoded": false,
+    "audioChanged": false
+  },
+  "provenance": [
+    {
+      "base": "repository",
+      "path": "work/goal-cycle-12/player-recovery-browser/receipt.json",
+      "sha256": "38c3b47b9c5c25f87dc2fe95da8ad4d24edd7e855485f37b782f4a2c628575f4"
+    },
+    {
+      "base": "repository",
+      "path": "work/goal-cycle-12/caption-recovery-checkpoint.md",
+      "sha256": "ddfd9ab4cca808aebd22580bdc35f6e9a3e5ca7b348c2de6bc6a2f4df3e7642c"
+    },
+    {
+      "base": "workspace",
+      "path": "work/video-r15-caption-player/cycle12/AUDIT.md",
+      "sha256": "8fb89d947d9aa21878924079ff05ec8e5c27677d0407f90754ae4f85d1f13a32"
+    }
+  ],
+  "limitations": [
+    "The Permissions Policy denial is a controlled test fixture, not a diagnosis of native-browser rejection.",
+    "Successful API behavior and native-button rejection are separate outcomes. Fullscreen is not claimed fixed.",
+    "The private browser receipt originally says visual review pending; the root audit addendum records the subsequent bounded visual review.",
+    "Historical rounding and asynchronous-event harness failures remain preserved.",
+    "Human screen-reader announcement, listening, continuous playback and comprehension remain UNKNOWN.",
+    "No full WCAG AAA certification or new media render."
+  ]
+}

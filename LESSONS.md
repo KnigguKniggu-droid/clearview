@@ -163,3 +163,12 @@ Optional verification instructions may use native details when immediate recover
 - Treat model critique as a test hypothesis. Google identified a truncation risk; independent probes reproduced it. Its final card-crop review establishes no human comprehension, listening, zoom, or WCAG result.
 - Record browser readiness and actual source evidence when comparing scan counts. The earlier104-to21Wikipedia count change still has no established cause. Passing contrast recomputation is evidence for its exact supported color pairs, not every paint condition.
 - A loaded panel DOM can precede its painted viewport. One private capture clicked while innerWidth/innerHeight were0. The capture harness now waits for a positive viewport and a real control rectangle. Keep this separate from observed product behavior and owner-installed Chrome testing.
+
+
+## Transition contrast and actual zoom — cycle 12
+
+- Settled text colors can pass while state transitions fail. A background-only transition combined with an immediate foreground switch produced actual enabled-frame ratios of 2.25:1 and 1:1 in the web app, and 1.0166:1 in the extension. Measure computed colors on animation frames through real interactions. Change foreground and background together on state-switching actions.
+- Keep a failing browser baseline. Require the old and new labels, enabled visible samples and a time span beyond the transition. A test that only asserts a CSS declaration does not verify rendered contrast.
+- Native browser zoom is distinct from CSS scale or viewport emulation. Record setZoom/getZoom, CSS viewport dimensions and devicePixelRatio. An inspector-tab zoom result does not establish docked side-panel zoom inheritance.
+- A fullscreen failure notice is recovery, not a diagnosis. A controlled Permissions Policy denial and an owner-browser TypeError can share an error event without sharing a cause. Keep native controls and the transcript available.
+- Google image review missed the transient contrast concern because its supplied samples did not show that web state. Treat AI critique as suggestions; retain independent rendered measurements and explicit scope corrections.

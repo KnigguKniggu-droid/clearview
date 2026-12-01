@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_BOUNDED_KEYBOARD_AND_PIXEL_SAMPLES",
+  "method": "Actual Tab and Enter, two consecutive Review/Apply/Restore cycles for each motion preference. Each transition sampled for 700ms.",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "builtCaptureBindings": [
+    {
+      "path": "index.html",
+      "sha256": "55a3d1751636bb125e5ae770d9a9d1aeefb63525e07b4bfe9a315863569717ed",
+      "status": 200
+    },
+    {
+      "path": "assets/index-D85dfxpq.css",
+      "sha256": "4822c6b3c29e7ef0a481663d20f0590b031b0cd1df0589c7cb9e7fece5a3a8b4",
+      "status": 200
+    },
+    {
+      "path": "assets/index-B8wI5H8R.js",
+      "sha256": "495e06a39438631afaaa37a307612f5bdc767874c2f408e32efbc8da2e79da1a",
+      "status": 200
+    }
+  ],
+  "results": [
+    {
+      "motionPreference": "no-preference",
+      "cycles": 2,
+      "sampledFrames": 172,
+      "minimumTextContrast": 7.683677009324036,
+      "focusVisibleSamples": 172,
+      "outline": {
+        "color": "#0F4C81",
+        "widthCssPx": 3,
+        "offsetCssPx": 3,
+        "style": "solid"
+      },
+      "pixelSamples": [
+        {
+          "source": {
+            "base": "repository",
+            "path": "work/goal-cycle-12/keyboard-transition-2026-12-01T04-00-06-440Z/no-preference-review.png",
+            "sha256": "2e42b7fea2a5b85fcc3ae7f8a8d2c80c0ec3fba88e5dc32f36bd87965f110efd"
+          },
+          "control": "Review Suggested Changes",
+          "ringPixelRgb": [
+            15,
+            76,
+            129
+          ],
+          "adjacentPixelRgb": [
+            255,
+            255,
+            255
+          ],
+          "contrastRatio": 8.856708611655117
+        },
+        {
+          "source": {
+            "base": "repository",
+            "path": "work/goal-cycle-12/keyboard-transition-2026-12-01T04-00-06-440Z/no-preference-apply.png",
+            "sha256": "5d03d140bde0b4e39ae75fa4cd916c868aff911a5e009ab74a41b1c1053c1538"
+          },
+          "control": "Apply Selected Changes",
+          "ringPixelRgb": [
+            15,
+            76,
+            129
+          ],
+          "adjacentPixelRgb": [
+            255,
+            255,
+            255
+          ],
+          "contrastRatio": 8.856708611655117
+        },
+        {
+          "source": {
+            "base": "repository",
+            "path": "work/goal-cycle-12/keyboard-transition-2026-12-01T04-00-06-440Z/no-preference-restore.png",
+            "sha256": "1a7a404660cc9f904e9ee7cc24ce657786cb39836a381155e38e13d9fc005f48"
+          },
+          "control": "Restore Original Page",
+          "ringPixelRgb": [
+            15,
+            76,
+            129
+          ],
+          "adjacentPixelRgb": [
+            236,
+            253,
+            245
+          ],
+          "contrastRatio": 8.407631193449237
+        }
+      ]
+    },
+    {
+      "motionPreference": "reduce",
+      "cycles": 2,
+      "sampledFrames": 172,
+      "minimumTextContrast": 7.683677009324036,
+      "focusVisibleSamples": 172,
+      "outline": {
+        "color": "#0F4C81",
+        "widthCssPx": 3,
+        "offsetCssPx": 3,
+        "style": "solid"
+      },
+      "pixelSamples": [
+        {
+          "source": {
+            "base": "repository",
+            "path": "work/goal-cycle-12/keyboard-transition-2026-12-01T04-00-06-440Z/reduce-review.png",
+            "sha256": "962678bc4efb00e34b1533ec0b426400c38de7a8074365ad6699aba7d8d9aa37"
+          },
+          "control": "Review Suggested Changes",
+          "ringPixelRgb": [
+            15,
+            76,
+            129
+          ],
+          "adjacentPixelRgb": [
+            255,
+            255,
+            255
+          ],
+          "contrastRatio": 8.856708611655117
+        },
+        {
+          "source": {
+            "base": "repository",
+            "path": "work/goal-cycle-12/keyboard-transition-2026-12-01T04-00-06-440Z/reduce-apply.png",
+            "sha256": "5d03d140bde0b4e39ae75fa4cd916c868aff911a5e009ab74a41b1c1053c1538"
+          },
+          "control": "Apply Selected Changes",
+          "ringPixelRgb": [
+            15,
+            76,
+            129
+          ],
+          "adjacentPixelRgb": [
+            255,
+            255,
+            255
+          ],
+          "contrastRatio": 8.856708611655117
+        },
+        {
+          "source": {
+            "base": "repository",
+            "path": "work/goal-cycle-12/keyboard-transition-2026-12-01T04-00-06-440Z/reduce-restore.png",
+            "sha256": "1a7a404660cc9f904e9ee7cc24ce657786cb39836a381155e38e13d9fc005f48"
+          },
+          "control": "Restore Original Page",
+          "ringPixelRgb": [
+            15,
+            76,
+            129
+          ],
+          "adjacentPixelRgb": [
+            236,
+            253,
+            245
+          ],
+          "contrastRatio": 8.407631193449237
+        }
+      ]
+    }
+  ],
+  "financialChoice": {
+    "optionalUncheckNeverSelected": true,
+    "sourceMembershipStayedChecked": true,
+    "monthlyAfterApplyAndRestore": "$29.99"
+  },
+  "focusReturnedAfterApplyAndRestore": true,
+  "focusAnimationObserved": false,
+  "provenance": [
+    {
+      "base": "repository",
+      "path": "work/goal-cycle-12/keyboard-transition-probe.mjs",
+      "sha256": "54bbe2b1ab477bdabfea16f3af6fc00a64f67e20c76139251368d48f5299349a"
+    },
+    {
+      "base": "repository",
+      "path": "work/goal-cycle-12/keyboard-transition-report.md",
+      "sha256": "8f0275d3bc5b3a4da2d3f5460fadece1828a7d1d84a0e2b2709bd5fd92fdd576"
+    },
+    {
+      "base": "repository",
+      "path": "work/goal-cycle-12/keyboard-transition-2026-12-01T04-00-06-440Z/receipt.json",
+      "sha256": "558e90d9b2c160b18ea952a26c2924886121446287bbf6b9b9da92815fdeb947"
+    },
+    {
+      "base": "repository",
+      "path": "work/goal-cycle-12/keyboard-transition-2026-12-01T04-00-06-440Z/pixel-summary.json",
+      "sha256": "c0a6aaa045c9207fa56b495d413dca23373ac35e1ddf92a4431c78773b86cdc9"
+    },
+    {
+      "base": "repository",
+      "path": "work/goal-cycle-12/keyboard-transition-2026-12-01T04-00-06-440Z/bindings.json",
+      "sha256": "30d359056721e52a995a4b5466dfa79222458468951217ad7aaba73d9cdb0f22"
+    }
+  ],
+  "limitations": [
+    "One isolated Chromium browser and medical sample.",
+    "Repeated bounded cycles, not a long rapid-input stress test.",
+    "Adjacent-color calculation covers opaque flat backgrounds. Six settled straight-edge pixel samples do not cover every antialiased edge pixel.",
+    "No screen-reader or whole-application AAA claim."
+  ]
+}

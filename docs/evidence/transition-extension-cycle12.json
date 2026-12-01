@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "status": "SCOPED_PASS",
+  "recordedAt": "2026-12-01T04:03:20.111Z",
+  "scope": "Actual unpacked Chromium159 side-panel primary-action contrast through successful Apply and Restore, normal motion.",
+  "change": "Remove background-color interpolation only from .safe-button. Preserve border-color180ms and transform100ms transitions.",
+  "sourceFiles": [
+    {
+      "path": "apps/extension/src/sidepanel/index.css",
+      "sha256": "7a1c554929d0e8ff558d52ceb040864cd568720307f6168df961d92a43c701a2"
+    },
+    {
+      "path": "tests/browser/contrast-extension.mjs",
+      "sha256": "18eb19dec1c1bc9f93411eecdb5cba3633bda7f73397d7699f9edfbeec030258"
+    }
+  ],
+  "provenance": {
+    "privateBefore": {
+      "path": "work/goal-cycle-12/extension-transition-2026-12-01T03-59-11.297Z/receipt.json",
+      "sha256": "004d414e03f71ecfc9f3652d3d3d15d8fb118b4acc993cd3630cd7889130eefd"
+    },
+    "ciRed": {
+      "path": "test-results/contrast-extension-2026-12-01T04-01-23.011Z/receipt.json",
+      "sha256": "ef78805b12bd6f62dd0314af8b0074067dacafb360e58ad269182934c54c8282"
+    },
+    "ciGreen": {
+      "path": "test-results/contrast-extension-2026-12-01T04-01-44.229Z/receipt.json",
+      "sha256": "46a248d3ed199f786a2481cd26e2d0ef2f791140b25e6e4075a0cd3952a0cdb0"
+    },
+    "privateAfter": {
+      "path": "work/goal-cycle-12/extension-transition-2026-12-01T04-01-47.327Z/receipt.json",
+      "sha256": "71626ba415b2013a5c5adbbe8300c62851cd504a5ccbeebd74026f22753873fe"
+    }
+  },
+  "red": {
+    "integrationExitCode": 1,
+    "phase": "Restore to Review",
+    "label": "Review Suggested Changes",
+    "enabled": true,
+    "intersectsViewport": true,
+    "foreground": "rgb(255, 255, 255)",
+    "background": "rgb(253, 253, 254)",
+    "minimumRatio": 1.0165655336824393,
+    "privateFrameCount": 632,
+    "privateEnabledVisibleSamplesBelow7": 31
+  },
+  "green": {
+    "integrationExitCode": 0,
+    "existingIntegrationGroups": 8,
+    "minimumRequiredFramesPerDirection": 6,
+    "minimumRequiredSpanMs": 220,
+    "directions": [
+      {
+        "name": "Enabled visible Restore Original Page stays at7:1 through apply render frames",
+        "frames": 76,
+        "duration": 349.30000000000007,
+        "minimum": 11.3084004292945,
+        "passed": true
+      },
+      {
+        "name": "Enabled visible Review Suggested Changes stays at7:1 through restore render frames",
+        "frames": 63,
+        "duration": 243.4000000000001,
+        "minimum": 8.856708611655117,
+        "passed": true
+      }
+    ],
+    "privateFrameCount": 626,
+    "privateEnabledVisibleSamplesBelow7": 0,
+    "privateMinimumSampledEnabledVisibleRatio": 7.294077894689702,
+    "exactSourceRestore": true,
+    "buildFilesUnchangedDuringProbe": true
+  },
+  "checks": {
+    "extensionOnlyBuildExitCode": 0,
+    "scopedEslintExitCode": 0,
+    "scopedDiffCheckExitCode": 0,
+    "ownedContextsClosed": true
+  },
+  "limitations": [
+    "Visible means a positive rectangle intersected the viewport. This does not assert that every text pixel was visible or unoccluded.",
+    "Ratios use actual requestAnimationFrame computed CSS colors. They are not screenshot-pixel luminance measurements.",
+    "Disabled busy states are retained in private evidence and excluded from enabled-control pass/fail.",
+    "Normal-motion successful Apply/Restore transitions are covered. Error/recovery, reduced-motion, screen-reader and owner-installed Chrome behavior are not established here.",
+    "The private body-text sample covers named selectors, not every text node. No full WCAG conformance claim follows.",
+    "Final workspace verification, packaging and final zoom receipts are separate gates owned by the root task."
+  ]
+}

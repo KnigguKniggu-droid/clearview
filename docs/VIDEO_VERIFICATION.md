@@ -1,3 +1,9 @@
+## Fullscreen recovery — cycle 12
+
+The local review player now explains a failed fullscreen attempt and points to the full transcript. This is recovery; the native Chrome rejection cause remains UNKNOWN. A controlled, actual Permissions Policy denial preserved paused time, volume, mute, playback rate and the enabled caption. A separate actual successful API entry cleared a synthetically seeded stale notice. The notice fits 320, 768 and 1440 pixels, and keyboard use reaches the transcript. Root viewed the 320/1440 samples. Thirty controller/server checks and eight static checks pass. [Recovery evidence](evidence/caption-recovery-cycle12.json), [320-pixel capture](evidence/caption-recovery-320-cycle12.png).
+
+All 17 frozen film files and 11 local-player outputs match their manifests. Player manifest SHA-256 is `418000e83cb63dcf5a35dde85f6467c11b40f4c4cfe66a7d4248fc286467582c`. The master, Liam narration, 37 cues and 1080p60 format are unchanged. Prior decode, packet-identity and loudness evidence remains applicable. Human listening, continuous perceptual review, screen-reader announcements and comprehension remain UNKNOWN. Public video hosting remains pending authorization.
+
 ## Caption-control correction — cycle 11
 
 This supersedes cycle10's native-caption-menu uncertainty. The local player's enabled track now remains showing, so Chrome's native English/Off menu agrees with the custom control. Conditional inline cue suppression keeps the separate strip readable while preserving native fullscreen and no-JavaScript fallbacks. Actual VTT404 handling clears stale text and retains the complete transcript.24 controller/server checks and independent17 frozen-file/11 output/5 input/37 cue checks pass. Root reviewed desktop, native-caption fullscreen API and a375px mobile crop. [Cycle11 evidence and limits](GOAL_CYCLE_11.md).

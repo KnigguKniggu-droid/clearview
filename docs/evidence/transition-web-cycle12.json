@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_BOUNDED_REAL_TRANSITION_RED_GREEN",
+  "scope": "Medical sample primary action, actual Apply and Restore; Chromium 1440x1000, normal motion.",
+  "method": "Computed foreground and background sampled on every requestAnimationFrame; real user-control clicks, labels and aria-pressed changes.",
+  "minimumTextContrastRequired": 7,
+  "beforeAfter": {
+    "red": {
+      "directions": [
+        {
+          "direction": "Apply to Restore",
+          "samples": 73,
+          "minimumContrast": 2.252617601510864,
+          "below7Samples": 4,
+          "labels": [
+            "Review Suggested Changes",
+            "Restore Original Page"
+          ],
+          "pressedStates": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "direction": "Restore to Review",
+          "samples": 74,
+          "minimumContrast": 1,
+          "below7Samples": 6,
+          "labels": [
+            "Restore Original Page",
+            "Review Suggested Changes"
+          ],
+          "pressedStates": [
+            "true",
+            "false"
+          ]
+        }
+      ],
+      "timeline": {
+        "base": "repository",
+        "path": "work/goal-cycle-12/transition-red/recorded-results/primary-action-contrast-pr-a8324-ply-and-Restore-transitions-chromium/primary-action-contrast-timelines.json",
+        "sha256": "3566678422d2b9688b8ddb8a7ec414a07895dd21e365aad58e77043e4e77c2af"
+      }
+    },
+    "green": {
+      "directions": [
+        {
+          "direction": "Apply to Restore",
+          "samples": 73,
+          "minimumContrast": 7.683677009324036,
+          "below7Samples": 0,
+          "labels": [
+            "Review Suggested Changes",
+            "Restore Original Page"
+          ],
+          "pressedStates": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "direction": "Restore to Review",
+          "samples": 73,
+          "minimumContrast": 7.683677009324036,
+          "below7Samples": 0,
+          "labels": [
+            "Restore Original Page",
+            "Review Suggested Changes"
+          ],
+          "pressedStates": [
+            "true",
+            "false"
+          ]
+        }
+      ],
+      "timeline": {
+        "base": "repository",
+        "path": "work/goal-cycle-12/transition-green/results/primary-action-contrast-pr-a8324-ply-and-Restore-transitions-chromium/primary-action-contrast-timelines.json",
+        "sha256": "62acb2b6275fd9b45b237e6964b7add7fe2ba012ea2d00dfece703dae4eeb24a"
+      }
+    }
+  },
+  "change": "Only the primary action background transition was removed. Border-color and transform transitions, settled text/background colors and hover colors remain.",
+  "checks": {
+    "browserTestsPassed": 3,
+    "browserExitCode": 0,
+    "eslintExitCode": 0,
+    "redExitCode": 1
+  },
+  "sourceFiles": [
+    {
+      "base": "repository",
+      "path": "apps/web-sandbox/src/index.css",
+      "sha256": "296ba4c8fa8296c761fac1f4e8ac84b14a4c66d12807723fbc8a6c40b4f249d7"
+    },
+    {
+      "base": "repository",
+      "path": "tests/browser/primary-action-contrast.spec.ts",
+      "sha256": "b6d6678faee7f8170b7db3124eef444a0b7547a28f8cbae254f31089961199e7"
+    }
+  ],
+  "builtCaptureBindings": [
+    {
+      "path": "index.html",
+      "sha256": "55a3d1751636bb125e5ae770d9a9d1aeefb63525e07b4bfe9a315863569717ed",
+      "status": 200
+    },
+    {
+      "path": "assets/index-D85dfxpq.css",
+      "sha256": "4822c6b3c29e7ef0a481663d20f0590b031b0cd1df0589c7cb9e7fece5a3a8b4",
+      "status": 200
+    },
+    {
+      "path": "assets/index-B8wI5H8R.js",
+      "sha256": "495e06a39438631afaaa37a307612f5bdc767874c2f408e32efbc8da2e79da1a",
+      "status": 200
+    }
+  ],
+  "correctedZoomCapture": {
+    "base": "repository",
+    "path": "docs/evidence/zoom-web-400-restore-cycle12.png",
+    "sha256": "b9ba56be0970f6fad55c1ffb7bf5d27c139ed3552aa28f237e580df57d5b0706",
+    "source": {
+      "base": "repository",
+      "path": "work/goal-cycle-12/zoom-web-2026-12-01T03-59-35.471Z/zoom-web-4-restore.png",
+      "sha256": "b9ba56be0970f6fad55c1ffb7bf5d27c139ed3552aa28f237e580df57d5b0706"
+    },
+    "copyByteIdentical": true,
+    "meaning": "Actual 400% browser zoom. The Restore action is visible in the applied state before restoration.",
+    "actualZoomFactor": 3.9999999999999996,
+    "cssViewportWidth": 320,
+    "devicePixelRatio": 4,
+    "scopeLimit": "Scrolled screenshot. The Restore control and adjacent caveat are visible; preceding text is partly outside the viewport."
+  },
+  "provenance": [
+    {
+      "base": "repository",
+      "path": "work/goal-cycle-12/transition-verification.json",
+      "sha256": "26b29be065902ca27b6d26ade123bcec9b0ab4fa53918ae3ed6ea02660f6fc49"
+    },
+    {
+      "base": "repository",
+      "path": "work/goal-cycle-12/transition-audit.md",
+      "sha256": "e83bc4257e43987c3c2e161ed32df0c5e43dc021c7d8b3b8efbefbbd55fff747"
+    },
+    {
+      "base": "repository",
+      "path": "work/goal-cycle-12/zoom-web-2026-12-01T03-59-35.471Z/receipt.json",
+      "sha256": "7aa6bde74ffacfb67d4d74b881eb704ee98e5f644ab8db190271c003d2139b93"
+    }
+  ],
+  "limitations": [
+    "Sampled primary-action behavior only; not full WCAG AAA certification.",
+    "The source-server regression and later built zoom capture are distinct checks.",
+    "Historical failed runs and screenshots remain intact."
+  ]
+}
