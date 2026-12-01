@@ -1,4 +1,5 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
+import { join } from 'node:path';
 import { inflateRawSync } from 'node:zlib';
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
@@ -91,7 +92,8 @@ async function checkDialogFocusVisibility(page: Page) {
   expect(covered, 'Native keyboard focus must not be hidden by the action bar').toEqual([]);
 }
 // Read a real ZIP central directory and inflate its manifest, rather than accepting an HTML fallback.
-function zipEntry(zip: Buffer, filename: string) {
+function zipEntries(zip: Buffer) {
+  const entries = new Map<string, Buffer>();
   const end = zip.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
   expect(end).toBeGreaterThanOrEqual(0);
   let position = zip.readUInt32LE(end + 16);
@@ -100,17 +102,30 @@ function zipEntry(zip: Buffer, filename: string) {
     const method = zip.readUInt16LE(position + 10), size = zip.readUInt32LE(position + 20);
     const nameLength = zip.readUInt16LE(position + 28);
     const name = zip.toString('utf8', position + 46, position + 46 + nameLength).replaceAll('\\', '/');
-    if (name === filename) {
+    if (!name.endsWith('/')) {
       const offset = zip.readUInt32LE(position + 42);
       expect(zip.readUInt32LE(offset)).toBe(0x04034b50);
       const start = offset + 30 + zip.readUInt16LE(offset + 26) + zip.readUInt16LE(offset + 28);
       const data = zip.subarray(start, start + size);
       expect([0, 8]).toContain(method);
-      return method === 8 ? inflateRawSync(data) : data;
+      expect(entries.has(name), 'Duplicate ZIP entry: ' + name).toBe(false);
+      entries.set(name, method === 8 ? inflateRawSync(data) : data);
     }
     position += 46 + nameLength + zip.readUInt16LE(position + 30) + zip.readUInt16LE(position + 32);
   }
-  throw new Error('Downloaded ZIP is missing ' + filename);
+  return entries;
+}
+
+async function extensionBuildFiles(directory = 'apps/extension/dist', prefix = ''): Promise<Map<string, Buffer>> {
+  const files = new Map<string, Buffer>();
+  for (const item of await readdir(directory, { withFileTypes: true })) {
+    const name = prefix + item.name;
+    expect(item.isSymbolicLink(), 'Unexpected extension symlink: ' + name).toBe(false);
+    if (item.isDirectory()) {
+      for (const [child, bytes] of await extensionBuildFiles(join(directory, item.name), name + '/')) files.set(child, bytes);
+    } else files.set(name, await readFile(join(directory, item.name)));
+  }
+  return files;
 }
 
 test('workspace opens on usable evidence and explains its limits', async ({ page }) => {
@@ -530,7 +545,7 @@ test('large imported totals remain exact and separate at 375px with doubled text
   expect(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top).toBe(true);
 });
 
-test('installation downloads a usable Manifest V3 extension archive', async ({ page }) => {
+test('installation downloads the exact tested Manifest V3 extension build', async ({ page }) => {
   await page.getByRole('button', { name: /Get extension/ }).click();
   await expect(page.getByRole('heading', { name: /Bring the inspector/ })).toBeVisible();
   await expect(page.locator('.install-steps')).toContainText('chrome://extensions');
@@ -542,11 +557,15 @@ test('installation downloads a usable Manifest V3 extension archive', async ({ p
   expect(download.suggestedFilename()).toBe('clearview-extension.zip');
   const path = await download.path(); expect(path).not.toBeNull();
   const zip = await readFile(path!);
-  const manifest = JSON.parse(zipEntry(zip, 'manifest.json').toString('utf8'));
+  const entries = zipEntries(zip);
+  const expected = await extensionBuildFiles();
+  expect([...entries.keys()].sort()).toEqual([...expected.keys()].sort());
+  for (const [name, bytes] of expected) expect(entries.get(name)?.equals(bytes), 'Downloaded build differs: ' + name).toBe(true);
+  const manifest = JSON.parse(entries.get('manifest.json')!.toString('utf8'));
   expect(manifest.manifest_version).toBe(3);
   expect(manifest.permissions).toEqual(expect.arrayContaining(['activeTab', 'sidePanel', 'scripting']));
-  expect(zipEntry(zip, manifest.background.service_worker).length).toBeGreaterThan(0);
-  expect(zipEntry(zip, manifest.side_panel.default_path).length).toBeGreaterThan(0);
+  expect(entries.get(manifest.background.service_worker)?.length).toBeGreaterThan(0);
+  expect(entries.get(manifest.side_panel.default_path)?.length).toBeGreaterThan(0);
 });
 
 test('reduced motion preserves receipt navigation, repair, and undo', async ({ page }) => {

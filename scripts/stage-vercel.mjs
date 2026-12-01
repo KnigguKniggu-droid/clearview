@@ -4,6 +4,7 @@ import { basename, dirname, isAbsolute, relative, resolve, sep } from 'node:path
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import assert from 'node:assert/strict';
+import { verifyExtensionZip } from './package-extension.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const revisionPattern = /^[a-f0-9]{40}$/;
@@ -71,7 +72,7 @@ export async function snapshot(staticRoot, sourceRevision) {
   return { version: 1, sourceRevision, currentFiles: fileRecords(await inventory(resolve(staticRoot))) };
 }
 
-export async function stage({ current, previousStatic, previousManifest, output, project, sourceRevision }) {
+export async function stage({ current, previousStatic, previousManifest, output, project, sourceRevision, extensionDist }) {
   assert(revisionPattern.test(sourceRevision), 'A full source revision is required');
   const currentRoot = resolve(current), previousRoot = resolve(previousStatic), stageRoot = resolve(output);
   assert(!inside(currentRoot, stageRoot) && !inside(previousRoot, stageRoot), 'Output must be outside both input directories');
@@ -81,6 +82,10 @@ export async function stage({ current, previousStatic, previousManifest, output,
   const physicalOutput = resolve(await realpath(dirname(stageRoot)), basename(stageRoot));
   assert(!inside(await realpath(currentRoot), physicalOutput) && !inside(await realpath(previousRoot), physicalOutput), 'Output must be outside both input directories');
   const currentFiles = await inventory(currentRoot);
+  if (extensionDist) {
+    assert(currentFiles.has(mutableDownload), 'The current extension download is missing');
+    await verifyExtensionZip(currentFiles.get(mutableDownload).bytes, extensionDist);
+  }
   const previousFiles = await inventory(previousRoot);
   const previous = JSON.parse(await readFile(previousManifest, 'utf8'));
   verifyPredecessor(previous, previousFiles);
@@ -131,7 +136,7 @@ export async function stage({ current, previousStatic, previousManifest, output,
 
 async function main() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: Object.fromEntries(
-    ['static', 'revision', 'manifest', 'current', 'previous-static', 'previous-manifest', 'output', 'project'].map(name => [name, { type: 'string' }]),
+    ['static', 'revision', 'manifest', 'current', 'previous-static', 'previous-manifest', 'output', 'project', 'extension-dist'].map(name => [name, { type: 'string' }]),
   ) });
   if (positionals[0] === 'snapshot') {
     assert(values.static && values.revision && values.manifest, 'snapshot requires --static --revision --manifest');
@@ -140,8 +145,8 @@ async function main() {
     console.log(JSON.stringify({ status: 'PASS', files: Object.keys(result.currentFiles).length, manifest: values.manifest }));
   } else {
     assert(positionals[0] === 'stage', 'Use snapshot or stage');
-    for (const name of ['current', 'previous-static', 'previous-manifest', 'output', 'project', 'revision']) assert(values[name], `Missing --${name}`);
-    const result = await stage({ current: values.current, previousStatic: values['previous-static'], previousManifest: values['previous-manifest'], output: values.output, project: values.project, sourceRevision: values.revision });
+    for (const name of ['current', 'previous-static', 'previous-manifest', 'output', 'project', 'revision', 'extension-dist']) assert(values[name], `Missing --${name}`);
+    const result = await stage({ current: values.current, previousStatic: values['previous-static'], previousManifest: values['previous-manifest'], output: values.output, project: values.project, sourceRevision: values.revision, extensionDist: values['extension-dist'] });
     console.log(JSON.stringify({ status: 'PASS', stageRoot: result.stageRoot, currentFiles: Object.keys(result.manifest.currentFiles).length, retainedFiles: Object.keys(result.manifest.retainedFiles).length }));
   }
 }

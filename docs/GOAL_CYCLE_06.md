@@ -16,8 +16,8 @@ The button is 52 px tall. It still requires scrolling from the document top. At 
 
 ## Verification
 
-- 293 tests, lint, type checks and builds passed.
-- 46 local browser tests passed in 41.4 seconds.
+- The initial Restore change passed 293 tests, lint, type checks and builds. The package correction passes 302 tests plus lint, type checks and builds.
+- 46 local browser tests passed in 41.4 seconds for Restore. After the package correction, all 46 passed again in 41.2 seconds, including exact download-to-build comparison.
 - 40 real unpacked extension checks passed, including measured Restore reach and keyboard undo.
 - 39 forced-fallback checks passed. The simulated missing capability is recorded separately from native browser support.
 - Existing calibrated 7:1 text checks passed in initial, review and active states. This does not establish full WCAG conformance.
@@ -25,11 +25,21 @@ The button is 52 px tall. It still requires scrolling from the document top. At 
 
 See [whole-panel measurements](evidence/restore-reach-cycle06.json) and [extension runtime receipt](evidence/extension-browser-receipt.json).
 
+## Download correction
+
+The first cycle06 deployment at source `3545662` still served the previous extension ZIP. Its static-file check passed because it compared the public response with the same stale staged archive. The previous browser test checked that the ZIP was usable, not that it matched the tested build. These checks did not establish delivery of the revised extension.
+
+An independent browser comparison reproduced the problem: the public archive contained `assets/index-BWsOXyHz.js`; the tested extension contained `assets/index-n6sC4d9q.js`. The failure and trace are preserved. The correction automates archive generation in the root build, checks every entry against the extension build during staging, and independently compares the browser download with the tested files. The real stale archive was rejected before a stage directory was created. All 25 rebuilt extension files match the interaction-tested build. The new deterministic ZIP is 453487 bytes, SHA-256 `d6547d957074fbf08a079493a81023b2b07093352b79bf5885eaab3ecc96c05f`. Final publication evidence will supersede the first deployment's limited [static-file receipt](evidence/production-cycle06.json).
+
 ## Ongoing review and media
 
-The existing Google AI Mode ClearView conversation received the real revised 320 px screenshot and measured before/after results. Advice remains untrusted review input. No replacement conversation was created.
+The existing Google AI Mode ClearView conversation received the real revised 320 px screenshot and measured before/after results. It identified repeated outcome text, which the code audit confirmed. Only the upper copy is a live status region; duplicate speech has not been observed. A future bounded change should preserve skipped, failed, conflicting and Restore outcomes. Advice remains untrusted review input. No replacement conversation was created.
 
-The new native film wrapper is being checked against the frozen R14 source bindings and approved v12 medical candidate. Full-film rendering and final media checks remain pending in this checkpoint. R14 remains the complete delivered film. Liam audio, subtitle timing, historical source labels and 1080p60 remain required.
+Source check: [W3C status-message guidance](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) addresses programmatic notification without receiving focus. [APG landmark guidance](https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/) addresses page structure and navigation. Neither establishes a blanket prohibition on repeated paragraphs. These limits were returned to the same Google conversation.
+
+The native wrapper passed 94 source bindings and 46 exact pixel comparisons, including seven archived R14 anchors. Three encoded boundary proofs total 144 frames. The editor inspected 41 encoded samples and three native frames; root and independent review accepted the sampled boundaries. The exit proof did not launch: available memory was 3.863 GiB, below the unchanged 4 GiB launch guard. No unrelated process was stopped. The two task-owned preview servers were paused; only the required test preview will be restarted for release verification.
+
+Full-film rendering, complete final audio verification and final readable-footage coverage remain pending. R14 remains the complete delivered film. Liam audio, subtitle timing, historical source labels and 1080p60 remain required. See [the bounded media checkpoint](evidence/video-v13-assembly-checkpoint.json).
 
 ## Open limits
 

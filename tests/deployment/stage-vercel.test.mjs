@@ -4,6 +4,7 @@ import { mkdtemp, mkdir, readFile, writeFile, access, symlink } from 'node:fs/pr
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { snapshot, stage, outputConfig } from '../../scripts/stage-vercel.mjs';
+import { zipSync } from 'fflate';
 
 const oldRevision = '1'.repeat(40), currentRevision = '2'.repeat(40);
 async function fixture() {
@@ -37,6 +38,35 @@ test('retains the predecessor dependency files, preserves current HTML/download,
   assert.equal(await readFile(join(dir, 'assets/chunk-old12345.js'), 'utf8'), 'export const old = true;');
   assert(!('assets/chunk-old12345.js' in result.manifest.currentFiles));
   assert.equal(JSON.parse(await readFile(join(f.output, '.vercel/project.json'), 'utf8')).privateUnusedField, undefined);
+});
+
+async function extensionFixture(f) {
+  const extensionDist = join(f.root, 'extension');
+  const files = {
+    'manifest.json': JSON.stringify({ manifest_version: 3, background: { service_worker: 'background.js' }, side_panel: { default_path: 'index.html' } }),
+    'index.html': '<!doctype html><title>ClearView fixture</title>',
+    'background.js': 'const currentBuild = true;',
+    'contentScript.js': 'const localInspection = true;',
+    'THIRD_PARTY_NOTICES.txt': 'Test fixture notices',
+  };
+  for (const [name, value] of Object.entries(files)) await f.write(extensionDist, name, value);
+  await f.write(f.current, 'downloads/clearview-extension.zip', zipSync(Object.fromEntries(Object.entries(files).map(([name, value]) => [name, Buffer.from(value)]))));
+  return extensionDist;
+}
+
+test('stages a download only when it matches the supplied tested extension build', async () => {
+  const f = await fixture();
+  const extensionDist = await extensionFixture(f);
+  await f.run({ extensionDist });
+  assert.deepEqual(await readFile(join(f.output, '.vercel/output/static/downloads/clearview-extension.zip')), await readFile(join(f.current, 'downloads/clearview-extension.zip')));
+});
+
+test('rejects a valid but stale extension download before creating output', async () => {
+  const f = await fixture();
+  const extensionDist = await extensionFixture(f);
+  await f.write(extensionDist, 'background.js', 'const newerBuild = true;');
+  await assert.rejects(f.run({ extensionDist }), /background\.js/);
+  await assert.rejects(access(f.output));
 });
 
 test('retention stops after the explicitly selected predecessor instead of inheriting older retained assets', async () => {

@@ -1,6 +1,6 @@
 # Verified static releases
 
-Use the complete monorepo and the existing GitHub/Vercel authorization. Build and test before staging. Refresh the public extension ZIP before the final web build. Do not upload environment files or copy an entire previous staging folder.
+Use the complete monorepo and the existing GitHub/Vercel authorization. Run `npm run verify` before staging. The root build regenerates the extension ZIP from `apps/extension/dist` and writes identical archives into both the web public directory and compiled web output. Do not upload environment files or copy an entire previous staging folder.
 
 ## Why retain assets
 
@@ -25,10 +25,12 @@ For a later release, reuse the prior stage's `.vercel/output/release-manifest.js
 Use the clean web build as `--current`. Use a fresh output directory whose parent exists. Pass only the exact existing `.vercel/project.json` file for project identity. The script copies its project and organization identifiers, not arbitrary extra fields.
 
 ```powershell
-node scripts/stage-vercel.mjs stage --current apps/web-sandbox/dist --previous-static <previous-static-directory> --previous-manifest <previous-release-manifest> --output <fresh-stage-directory> --project <existing-project.json> --revision <current-40-character-revision>
+node scripts/stage-vercel.mjs stage --current apps/web-sandbox/dist --extension-dist apps/extension/dist --previous-static <previous-static-directory> --previous-manifest <previous-release-manifest> --output <fresh-stage-directory> --project <existing-project.json> --revision <current-40-character-revision>
 ```
 
 The script reads and verifies inputs before creating the output. It requires the predecessor directory to match the complete union of its own and retained file records. It checks physical paths to catch output-parent junctions into an input. It rejects hidden files, symbolic links, path escapes, conflicting bytes, and an existing output directory. It never changes source files or previous releases. The manifest lives beside `config.json`, outside the public `static` directory.
+
+The staging CLI requires the tested extension build. It rejects a downloadable ZIP with missing, extra or changed files before creating a stage. The browser download test independently compares every archive entry against that build. A valid Manifest V3 archive or a match against staged bytes alone does not prove that users receive the tested extension.
 
 New HTML contains a static loading message and a native same-page reload link. It remains readable if application scripts and styles fail, or if JavaScript is disabled. React replaces it when the app mounts. It does not automatically reload, replay changes, or retrofit recovery into previously cached HTML. Test this shell separately from successful startup.
 
