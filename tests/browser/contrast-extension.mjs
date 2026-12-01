@@ -136,7 +136,7 @@ try{
   const rescanned=await operation(panel,'scan','.scan-button');assert.equal(rescanned.tabId,scanCall.tabId);assert(rescanned.response.ok);assert.notEqual(rescanned.response.reportId,scan.reportId);assert.equal(rescanned.response.url,origin);
   await until(()=>panel.evaluate("!document.querySelector('.error')"),'rescan after source recovery');
   await panel.evaluate(`(${recordPrimaryFrames.toString()})('.filters button','select-money')`);
-  for(const [phase,filter,label] of [['select-money','money','Charges & choices'],['select-all','all','All items']]){
+  for(const [phase,filter,label] of [['select-money','money','Charges & choices'],['select-all','all','All issues']]){
     await panel.evaluate(`globalThis.clearviewPrimaryFrames.phase=${JSON.stringify(phase)}`);
     await click(panel,`.filters button[data-filter="${filter}"]`);
     await waitForPrimaryFrames(panel,phase,label,{pressed:'true',fullyVisible:true});
@@ -162,7 +162,7 @@ try{
   receipt.reviewSelections.one=await panel.evaluate('[...document.querySelectorAll(".repair-option input")].map(e=>e.checked)');
   assert.equal(receipt.reviewSelections.one.filter(Boolean).length,1);assert.deepEqual(await styles(),before);
   const controlChecks=[];
-  for(const [phase,label,pressed] of [['select-money','Charges & choices','true'],['select-money','All items','false'],['select-all','All items','true'],['select-all','Charges & choices','false'],['enable-apply','Apply Selected Changes',null]]){
+  for(const [phase,label,pressed] of [['select-money','Charges & choices','true'],['select-money','All issues','false'],['select-all','All issues','true'],['select-all','Charges & choices','false'],['enable-apply','Apply Selected Changes',null]]){
     const frames=receipt.controlTransitionFrames.filter(frame=>frame.phase===phase&&frame.label===label&&frame.pressed===pressed&&!frame.disabled&&frame.fullyVisible);
     assert(frames.length>=6&&frames.at(-1).timestamp-frames[0].timestamp>=220,`Insufficient fully visible frame coverage: ${phase} ${label}`);
     const minimum=Math.min(...frames.map(frame=>frame.ratio));

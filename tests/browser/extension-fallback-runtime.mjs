@@ -265,7 +265,7 @@ try {
   const keyboard = report.findings.filter(item => item.ruleId === 'WCAG-2.1.1');
   check('100 pointer-only items remain manual and native control children create no duplicate findings', report.findings.length === 100 && keyboard.length === 100 && keyboard.every(item => !item.isAutoRepairable && item.evidenceText.startsWith('Possible action ')), { totalFindings: report.findings.length, keyboardFindings: keyboard.length, autoRepairable: keyboard.filter(item => item.isAutoRepairable).length });
   await expect(inspector.locator('.finding')).toHaveCount(12);
-  await expect(inspector.locator('.finding-count')).toHaveText('Showing 12 of 100 items');
+  await expect(inspector.locator('.finding-count')).toHaveText('Showing 12 of 100 issues');
   await expect(inspector.locator('.safe-button')).toBeDisabled();
   await expect(inspector.locator('.finding .recommendation').first()).toContainText('No automatic change is offered');
   check('Large report starts with 12 findings and makes no automatic-repair promise', await inspector.locator('.finding .recommendation').filter({ hasText: 'Proposed change:' }).count() === 0);

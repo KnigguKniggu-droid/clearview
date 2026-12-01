@@ -1,0 +1,1750 @@
+{
+  "status": "PASS",
+  "startedAt": "2026-12-01T14:52:33.399Z",
+  "method": "Actual unpacked extension and side-panel UI in fresh Playwright Chromium; normal Extensions.triggerAction activeTab grant; owned local fictional forms. No permission expansion, personal profiles or account access.",
+  "checks": [
+    {
+      "name": "No extension permission expansion",
+      "passed": true
+    },
+    {
+      "name": "zero-with-charge: findings and financial results retain distinct meanings",
+      "passed": true,
+      "summary": {
+        "totalFindings": 0,
+        "critical": 0,
+        "warning": 0,
+        "info": 0,
+        "trustScore": 100,
+        "accessibilityScore": 100,
+        "overallScore": 100,
+        "totalImmediateDue": 0,
+        "totalRecurringMonthly": 55
+      },
+      "findings": [],
+      "prices": [
+        {
+          "id": "price-cv-1-0",
+          "clearviewId": "cv-1",
+          "label": "Monthly service $55.00/mo",
+          "amountText": "$55.00/mo",
+          "numericValue": 55,
+          "cadence": "monthly",
+          "isPreselected": true,
+          "isHiddenOrLowContrast": false,
+          "currency": "USD",
+          "amountKind": "charge",
+          "includedInTotals": true
+        }
+      ]
+    },
+    {
+      "name": "zero-with-charge: Scan preserves original source and choices without events",
+      "passed": true,
+      "source": {
+        "sourceUrl": "http://127.0.0.1:65090/fixture?case=zero-with-charge",
+        "states": [],
+        "events": [],
+        "text": "Owned issue-count clarity fixtureNo transaction or personal data.Monthly service $55.00/mo",
+        "originalText": true,
+        "originalPrice": true
+      }
+    },
+    {
+      "name": "zero-with-charge: hero and scan status explicitly count possible issues",
+      "passed": true,
+      "copy": {
+        "hero": "No issues found in these checks",
+        "notice": "0 possible issues identified in this scan. Scanning did not apply changes.",
+        "section": "Issues to review",
+        "all": "All issues",
+        "count": "Showing 0 of 0 issues",
+        "empty": "No matching issues in this view.",
+        "scope": "No supported local changes in this report. Check the page and final terms yourself.",
+        "categoryLabels": [],
+        "categoryCounts": []
+      }
+    },
+    {
+      "name": "zero-with-charge: findings section and filter use issue labels",
+      "passed": true,
+      "copy": {
+        "hero": "No issues found in these checks",
+        "notice": "0 possible issues identified in this scan. Scanning did not apply changes.",
+        "section": "Issues to review",
+        "all": "All issues",
+        "count": "Showing 0 of 0 issues",
+        "empty": "No matching issues in this view.",
+        "scope": "No supported local changes in this report. Check the page and final terms yourself.",
+        "categoryLabels": [],
+        "categoryCounts": []
+      }
+    },
+    {
+      "name": "zero-with-charge: zero-result scope avoids asserting undetected remaining issues",
+      "passed": true,
+      "scope": "No supported local changes in this report. Check the page and final terms yourself."
+    },
+    {
+      "name": "zero-with-charge: narrow panel labels wrap and source/filter controls stay usable",
+      "passed": true,
+      "layout": {
+        "viewport": 360,
+        "documentWidth": 360,
+        "targets": [
+          {
+            "text": "Monthly service $55.00/mo",
+            "height": 44,
+            "left": 33,
+            "right": 327,
+            "clientWidth": 294,
+            "scrollWidth": 294
+          },
+          {
+            "text": "All issues",
+            "height": 44.390625,
+            "left": 16,
+            "right": 113.296875,
+            "clientWidth": 95,
+            "scrollWidth": 95
+          },
+          {
+            "text": "Charges & choices",
+            "height": 44.390625,
+            "left": 121.296875,
+            "right": 289.0625,
+            "clientWidth": 166,
+            "scrollWidth": 166
+          },
+          {
+            "text": "Reading & controls",
+            "height": 44.390625,
+            "left": 16,
+            "right": 183.875,
+            "clientWidth": 166,
+            "scrollWidth": 166
+          }
+        ],
+        "hero": {
+          "x": 71,
+          "y": 545.5,
+          "width": 256,
+          "height": 57.1875,
+          "top": 545.5,
+          "right": 327,
+          "bottom": 602.6875,
+          "left": 71
+        }
+      }
+    },
+    {
+      "name": "zero-with-charge: keyboard Locate keeps original charge source and report identity",
+      "passed": true,
+      "located": {
+        "id": "cv-1",
+        "original": true,
+        "outlined": true
+      }
+    },
+    {
+      "name": "zero-with-charge: review-only navigation preserves source state",
+      "passed": true,
+      "source": {
+        "sourceUrl": "http://127.0.0.1:65090/fixture?case=zero-with-charge",
+        "states": [],
+        "events": [],
+        "text": "Owned issue-count clarity fixtureNo transaction or personal data.Monthly service $55.00/mo",
+        "originalText": true,
+        "originalPrice": true
+      }
+    },
+    {
+      "name": "empty: findings and financial results retain distinct meanings",
+      "passed": true,
+      "summary": {
+        "totalFindings": 0,
+        "critical": 0,
+        "warning": 0,
+        "info": 0,
+        "trustScore": 100,
+        "accessibilityScore": 100,
+        "overallScore": 100,
+        "totalImmediateDue": 0,
+        "totalRecurringMonthly": 0
+      },
+      "findings": [],
+      "prices": []
+    },
+    {
+      "name": "empty: Scan preserves original source and choices without events",
+      "passed": true,
+      "source": {
+        "sourceUrl": "http://127.0.0.1:65090/fixture?case=empty",
+        "states": [],
+        "events": [],
+        "text": "Owned issue-count clarity fixtureNo transaction or personal data.This owned page has no charges or interactive controls.",
+        "originalText": true,
+        "originalPrice": true
+      }
+    },
+    {
+      "name": "empty: hero and scan status explicitly count possible issues",
+      "passed": true,
+      "copy": {
+        "hero": "No issues found in these checks",
+        "notice": "0 possible issues identified in this scan. Scanning did not apply changes.",
+        "section": "Issues to review",
+        "all": "All issues",
+        "count": "Showing 0 of 0 issues",
+        "empty": "No matching issues in this view.",
+        "scope": "No supported local changes in this report. Check the page and final terms yourself.",
+        "categoryLabels": [],
+        "categoryCounts": []
+      }
+    },
+    {
+      "name": "empty: findings section and filter use issue labels",
+      "passed": true,
+      "copy": {
+        "hero": "No issues found in these checks",
+        "notice": "0 possible issues identified in this scan. Scanning did not apply changes.",
+        "section": "Issues to review",
+        "all": "All issues",
+        "count": "Showing 0 of 0 issues",
+        "empty": "No matching issues in this view.",
+        "scope": "No supported local changes in this report. Check the page and final terms yourself.",
+        "categoryLabels": [],
+        "categoryCounts": []
+      }
+    },
+    {
+      "name": "empty: zero-result scope avoids asserting undetected remaining issues",
+      "passed": true,
+      "scope": "No supported local changes in this report. Check the page and final terms yourself."
+    },
+    {
+      "name": "empty: narrow panel labels wrap and source/filter controls stay usable",
+      "passed": true,
+      "layout": {
+        "viewport": 360,
+        "documentWidth": 360,
+        "targets": [
+          {
+            "text": "All issues",
+            "height": 44.390625,
+            "left": 16,
+            "right": 113.296875,
+            "clientWidth": 95,
+            "scrollWidth": 95
+          },
+          {
+            "text": "Charges & choices",
+            "height": 44.390625,
+            "left": 121.296875,
+            "right": 289.0625,
+            "clientWidth": 166,
+            "scrollWidth": 166
+          },
+          {
+            "text": "Reading & controls",
+            "height": 44.390625,
+            "left": 16,
+            "right": 183.875,
+            "clientWidth": 166,
+            "scrollWidth": 166
+          }
+        ],
+        "hero": {
+          "x": 71,
+          "y": 545.5,
+          "width": 256,
+          "height": 57.1875,
+          "top": 545.5,
+          "right": 327,
+          "bottom": 602.6875,
+          "left": 71
+        }
+      }
+    },
+    {
+      "name": "Genuinely empty receipt retains the not-free qualification",
+      "passed": true
+    },
+    {
+      "name": "empty: review-only navigation preserves source state",
+      "passed": true,
+      "source": {
+        "sourceUrl": "http://127.0.0.1:65090/fixture?case=empty",
+        "states": [],
+        "events": [],
+        "text": "Owned issue-count clarity fixtureNo transaction or personal data.This owned page has no charges or interactive controls.",
+        "originalText": true,
+        "originalPrice": true
+      }
+    },
+    {
+      "name": "single: findings and financial results retain distinct meanings",
+      "passed": true,
+      "summary": {
+        "totalFindings": 1,
+        "critical": 1,
+        "warning": 0,
+        "info": 0,
+        "trustScore": 82,
+        "accessibilityScore": 100,
+        "overallScore": 91,
+        "totalImmediateDue": 0,
+        "totalRecurringMonthly": 29.99
+      },
+      "findings": [
+        {
+          "id": "DP-001-cv-1",
+          "clearviewId": "cv-1",
+          "ruleId": "DP-001",
+          "category": "dark-pattern",
+          "severity": "critical",
+          "title": "Recurring or add-on option is selected",
+          "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+          "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+          "evidenceText": "Optional monthly membership $29.99/mo",
+          "isAutoRepairable": true
+        }
+      ],
+      "prices": [
+        {
+          "id": "price-cv-2-0",
+          "clearviewId": "cv-2",
+          "label": "Optional monthly membership $29.99/mo",
+          "amountText": "$29.99/mo",
+          "numericValue": 29.99,
+          "cadence": "monthly",
+          "isPreselected": true,
+          "isHiddenOrLowContrast": false,
+          "currency": "USD",
+          "amountKind": "charge",
+          "includedInTotals": true
+        }
+      ]
+    },
+    {
+      "name": "single: Scan preserves original source and choices without events",
+      "passed": true,
+      "source": {
+        "sourceUrl": "http://127.0.0.1:65090/fixture?case=single",
+        "states": [
+          {
+            "id": "a",
+            "checked": true
+          }
+        ],
+        "events": [],
+        "text": "Owned issue-count clarity fixtureNo transaction or personal data.Optional monthly membership $29.99/mo",
+        "originalText": true,
+        "originalPrice": true
+      }
+    },
+    {
+      "name": "single: hero and scan status explicitly count possible issues",
+      "passed": true,
+      "copy": {
+        "hero": "1 possible issue to review",
+        "notice": "1 possible issue identified in this scan. Scanning did not apply changes.",
+        "section": "Issues to review",
+        "all": "All issues",
+        "count": "Showing 1 of 1 issue",
+        "scope": "Review the choices before applying. Opening the review does not change the page.",
+        "categoryLabels": [
+          "Charges & choices",
+          "Reading & controls"
+        ],
+        "categoryCounts": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "name": "single: findings section and filter use issue labels",
+      "passed": true,
+      "copy": {
+        "hero": "1 possible issue to review",
+        "notice": "1 possible issue identified in this scan. Scanning did not apply changes.",
+        "section": "Issues to review",
+        "all": "All issues",
+        "count": "Showing 1 of 1 issue",
+        "scope": "Review the choices before applying. Opening the review does not change the page.",
+        "categoryLabels": [
+          "Charges & choices",
+          "Reading & controls"
+        ],
+        "categoryCounts": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "name": "single: category labels retain correct issue counts",
+      "passed": true,
+      "labels": [
+        "Charges & choices",
+        "Reading & controls"
+      ],
+      "counts": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "single: narrow panel labels wrap and source/filter controls stay usable",
+      "passed": true,
+      "layout": {
+        "viewport": 360,
+        "documentWidth": 360,
+        "targets": [
+          {
+            "text": "Optional monthly membership $29.99/mo",
+            "height": 58.78125,
+            "left": 33,
+            "right": 327,
+            "clientWidth": 294,
+            "scrollWidth": 294
+          },
+          {
+            "text": "All issues",
+            "height": 44.390625,
+            "left": 16,
+            "right": 113.296875,
+            "clientWidth": 95,
+            "scrollWidth": 95
+          },
+          {
+            "text": "Charges & choices",
+            "height": 44.390625,
+            "left": 121.296875,
+            "right": 289.0625,
+            "clientWidth": 166,
+            "scrollWidth": 166
+          },
+          {
+            "text": "Reading & controls",
+            "height": 44.390625,
+            "left": 16,
+            "right": 183.875,
+            "clientWidth": 166,
+            "scrollWidth": 166
+          }
+        ],
+        "hero": {
+          "x": 71,
+          "y": 545.5,
+          "width": 256,
+          "height": 57.1875,
+          "top": 545.5,
+          "right": 327,
+          "bottom": 602.6875,
+          "left": 71
+        }
+      }
+    },
+    {
+      "name": "single: keyboard Locate keeps original charge source and report identity",
+      "passed": true,
+      "located": {
+        "id": "cv-2",
+        "original": true,
+        "outlined": true
+      }
+    },
+    {
+      "name": "Empty filtered view stays distinct from the whole-report issue count",
+      "passed": true,
+      "filtered": {
+        "hero": "1 possible issue to review",
+        "empty": "No matching issues in this view.",
+        "explanation": "Choose All issues to return to the full review. Other issues may still be present on the page.",
+        "count": "Showing 0 of 0 issues",
+        "active": "readability",
+        "pressed": "true"
+      }
+    },
+    {
+      "name": "Keyboard All issues restores the complete issue list",
+      "passed": true,
+      "returned": {
+        "count": "Showing 1 of 1 issue",
+        "pressed": "true",
+        "active": "all"
+      }
+    },
+    {
+      "name": "single: review-only navigation preserves source state",
+      "passed": true,
+      "source": {
+        "sourceUrl": "http://127.0.0.1:65090/fixture?case=single",
+        "states": [
+          {
+            "id": "a",
+            "checked": true
+          }
+        ],
+        "events": [],
+        "text": "Owned issue-count clarity fixtureNo transaction or personal data.Optional monthly membership $29.99/mo",
+        "originalText": true,
+        "originalPrice": true
+      }
+    },
+    {
+      "name": "plural: findings and financial results retain distinct meanings",
+      "passed": true,
+      "summary": {
+        "totalFindings": 2,
+        "critical": 2,
+        "warning": 0,
+        "info": 0,
+        "trustScore": 64,
+        "accessibilityScore": 100,
+        "overallScore": 82,
+        "totalImmediateDue": 0,
+        "totalRecurringMonthly": 30
+      },
+      "findings": [
+        {
+          "id": "DP-001-cv-1",
+          "clearviewId": "cv-1",
+          "ruleId": "DP-001",
+          "category": "dark-pattern",
+          "severity": "critical",
+          "title": "Recurring or add-on option is selected",
+          "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+          "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+          "evidenceText": "Optional monthly membership A $10.00/mo",
+          "isAutoRepairable": true
+        },
+        {
+          "id": "DP-001-cv-2",
+          "clearviewId": "cv-2",
+          "ruleId": "DP-001",
+          "category": "dark-pattern",
+          "severity": "critical",
+          "title": "Recurring or add-on option is selected",
+          "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+          "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+          "evidenceText": "Optional monthly membership B $20.00/mo",
+          "isAutoRepairable": true
+        }
+      ],
+      "prices": [
+        {
+          "id": "price-cv-3-0",
+          "clearviewId": "cv-3",
+          "label": "Optional monthly membership A $10.00/mo",
+          "amountText": "$10.00/mo",
+          "numericValue": 10,
+          "cadence": "monthly",
+          "isPreselected": true,
+          "isHiddenOrLowContrast": false,
+          "currency": "USD",
+          "amountKind": "charge",
+          "includedInTotals": true
+        },
+        {
+          "id": "price-cv-4-0",
+          "clearviewId": "cv-4",
+          "label": "Optional monthly membership B $20.00/mo",
+          "amountText": "$20.00/mo",
+          "numericValue": 20,
+          "cadence": "monthly",
+          "isPreselected": true,
+          "isHiddenOrLowContrast": false,
+          "currency": "USD",
+          "amountKind": "charge",
+          "includedInTotals": true
+        }
+      ]
+    },
+    {
+      "name": "plural: Scan preserves original source and choices without events",
+      "passed": true,
+      "source": {
+        "sourceUrl": "http://127.0.0.1:65090/fixture?case=plural",
+        "states": [
+          {
+            "id": "a",
+            "checked": true
+          },
+          {
+            "id": "b",
+            "checked": true
+          }
+        ],
+        "events": [],
+        "text": "Owned issue-count clarity fixtureNo transaction or personal data.Optional monthly membership A $10.00/moOptional monthly membership B $20.00/mo",
+        "originalText": true,
+        "originalPrice": true
+      }
+    },
+    {
+      "name": "plural: hero and scan status explicitly count possible issues",
+      "passed": true,
+      "copy": {
+        "hero": "2 possible issues to review",
+        "notice": "2 possible issues identified in this scan. Scanning did not apply changes.",
+        "section": "Issues to review",
+        "all": "All issues",
+        "count": "Showing 2 of 2 issues",
+        "scope": "Review the choices before applying. Opening the review does not change the page.",
+        "categoryLabels": [
+          "Charges & choices",
+          "Reading & controls"
+        ],
+        "categoryCounts": [
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "name": "plural: findings section and filter use issue labels",
+      "passed": true,
+      "copy": {
+        "hero": "2 possible issues to review",
+        "notice": "2 possible issues identified in this scan. Scanning did not apply changes.",
+        "section": "Issues to review",
+        "all": "All issues",
+        "count": "Showing 2 of 2 issues",
+        "scope": "Review the choices before applying. Opening the review does not change the page.",
+        "categoryLabels": [
+          "Charges & choices",
+          "Reading & controls"
+        ],
+        "categoryCounts": [
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "name": "plural: category labels retain correct issue counts",
+      "passed": true,
+      "labels": [
+        "Charges & choices",
+        "Reading & controls"
+      ],
+      "counts": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "plural: narrow panel labels wrap and source/filter controls stay usable",
+      "passed": true,
+      "layout": {
+        "viewport": 360,
+        "documentWidth": 360,
+        "targets": [
+          {
+            "text": "Optional monthly membership A $10.00/mo",
+            "height": 58.78125,
+            "left": 33,
+            "right": 327,
+            "clientWidth": 294,
+            "scrollWidth": 294
+          },
+          {
+            "text": "Optional monthly membership B $20.00/mo",
+            "height": 58.78125,
+            "left": 33,
+            "right": 327,
+            "clientWidth": 294,
+            "scrollWidth": 294
+          },
+          {
+            "text": "All issues",
+            "height": 44.390625,
+            "left": 16,
+            "right": 113.296875,
+            "clientWidth": 95,
+            "scrollWidth": 95
+          },
+          {
+            "text": "Charges & choices",
+            "height": 44.390625,
+            "left": 121.296875,
+            "right": 289.0625,
+            "clientWidth": 166,
+            "scrollWidth": 166
+          },
+          {
+            "text": "Reading & controls",
+            "height": 44.390625,
+            "left": 16,
+            "right": 183.875,
+            "clientWidth": 166,
+            "scrollWidth": 166
+          }
+        ],
+        "hero": {
+          "x": 71,
+          "y": 545.5,
+          "width": 256,
+          "height": 57.1875,
+          "top": 545.5,
+          "right": 327,
+          "bottom": 602.6875,
+          "left": 71
+        }
+      }
+    },
+    {
+      "name": "plural: keyboard Locate keeps original charge source and report identity",
+      "passed": true,
+      "located": {
+        "id": "cv-3",
+        "original": true,
+        "outlined": true
+      }
+    },
+    {
+      "name": "plural: review-only navigation preserves source state",
+      "passed": true,
+      "source": {
+        "sourceUrl": "http://127.0.0.1:65090/fixture?case=plural",
+        "states": [
+          {
+            "id": "a",
+            "checked": true
+          },
+          {
+            "id": "b",
+            "checked": true
+          }
+        ],
+        "events": [],
+        "text": "Owned issue-count clarity fixtureNo transaction or personal data.Optional monthly membership A $10.00/moOptional monthly membership B $20.00/mo",
+        "originalText": true,
+        "originalPrice": true
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "zero-with-charge",
+      "scan": {
+        "ok": true,
+        "documentToken": "bbcece9d-c53a-45f9-bdde-50a215575740",
+        "reportId": "ffa8d1cd-f137-4afe-a52b-bd677ff359fe",
+        "url": "http://127.0.0.1:65090/fixture?case=zero-with-charge",
+        "title": "Owned issue-count clarity fixture",
+        "report": {
+          "timestamp": "2026-12-01T14:52:34.743Z",
+          "safeModeActive": false,
+          "repairState": "inactive",
+          "repairSummary": {
+            "applied": 0,
+            "skipped": 0,
+            "conflicted": 0,
+            "nodes": 0
+          },
+          "findings": [],
+          "financialCommitments": [
+            {
+              "id": "price-cv-1-0",
+              "clearviewId": "cv-1",
+              "label": "Monthly service $55.00/mo",
+              "amountText": "$55.00/mo",
+              "numericValue": 55,
+              "cadence": "monthly",
+              "isPreselected": true,
+              "isHiddenOrLowContrast": false,
+              "currency": "USD",
+              "amountKind": "charge",
+              "includedInTotals": true
+            }
+          ],
+          "summary": {
+            "totalFindings": 0,
+            "critical": 0,
+            "warning": 0,
+            "info": 0,
+            "trustScore": 100,
+            "accessibilityScore": 100,
+            "overallScore": 100,
+            "totalImmediateDue": 0,
+            "totalRecurringMonthly": 55
+          },
+          "limitations": [
+            "Heuristic DOM checks are not a full accessibility audit or a guarantee of safety.",
+            "Totals include identifiable current fixed USD charges only. Unknown, annual, per-unit, conditional, future, credits, refunds, and non-USD amounts remain listed separately. A bare dollar symbol assumes USD.",
+            "These checks do not enter shadow roots or embedded frames. Pseudo-elements, background images, and unavailable content also require manual review.",
+            "Contrast checks skip colors they cannot measure. Those colors need manual review, even when no contrast warning is listed.",
+            "Synthetic events may not update every site framework. Confirm the host page totals before proceeding."
+          ]
+        },
+        "selectedMonthlyOptionIds": [],
+        "removedMonthlyOptionIds": []
+      },
+      "source": {
+        "sourceUrl": "http://127.0.0.1:65090/fixture?case=zero-with-charge",
+        "states": [],
+        "events": [],
+        "text": "Owned issue-count clarity fixtureNo transaction or personal data.Monthly service $55.00/mo",
+        "originalText": true,
+        "originalPrice": true
+      },
+      "copy": {
+        "hero": "No issues found in these checks",
+        "notice": "0 possible issues identified in this scan. Scanning did not apply changes.",
+        "section": "Issues to review",
+        "all": "All issues",
+        "count": "Showing 0 of 0 issues",
+        "empty": "No matching issues in this view.",
+        "scope": "No supported local changes in this report. Check the page and final terms yourself.",
+        "categoryLabels": [],
+        "categoryCounts": []
+      },
+      "layout": {
+        "viewport": 360,
+        "documentWidth": 360,
+        "targets": [
+          {
+            "text": "Monthly service $55.00/mo",
+            "height": 44,
+            "left": 33,
+            "right": 327,
+            "clientWidth": 294,
+            "scrollWidth": 294
+          },
+          {
+            "text": "All issues",
+            "height": 44.390625,
+            "left": 16,
+            "right": 113.296875,
+            "clientWidth": 95,
+            "scrollWidth": 95
+          },
+          {
+            "text": "Charges & choices",
+            "height": 44.390625,
+            "left": 121.296875,
+            "right": 289.0625,
+            "clientWidth": 166,
+            "scrollWidth": 166
+          },
+          {
+            "text": "Reading & controls",
+            "height": 44.390625,
+            "left": 16,
+            "right": 183.875,
+            "clientWidth": 166,
+            "scrollWidth": 166
+          }
+        ],
+        "hero": {
+          "x": 71,
+          "y": 545.5,
+          "width": 256,
+          "height": 57.1875,
+          "top": 545.5,
+          "right": 327,
+          "bottom": 602.6875,
+          "left": 71
+        }
+      },
+      "locate": {
+        "ok": true,
+        "documentToken": "bbcece9d-c53a-45f9-bdde-50a215575740",
+        "reportId": "ffa8d1cd-f137-4afe-a52b-bd677ff359fe",
+        "url": "http://127.0.0.1:65090/fixture?case=zero-with-charge",
+        "title": "Owned issue-count clarity fixture",
+        "report": {
+          "timestamp": "2026-12-01T14:52:34.743Z",
+          "safeModeActive": false,
+          "repairState": "inactive",
+          "repairSummary": {
+            "applied": 0,
+            "skipped": 0,
+            "conflicted": 0,
+            "nodes": 0
+          },
+          "findings": [],
+          "financialCommitments": [
+            {
+              "id": "price-cv-1-0",
+              "clearviewId": "cv-1",
+              "label": "Monthly service $55.00/mo",
+              "amountText": "$55.00/mo",
+              "numericValue": 55,
+              "cadence": "monthly",
+              "isPreselected": true,
+              "isHiddenOrLowContrast": false,
+              "currency": "USD",
+              "amountKind": "charge",
+              "includedInTotals": true
+            }
+          ],
+          "summary": {
+            "totalFindings": 0,
+            "critical": 0,
+            "warning": 0,
+            "info": 0,
+            "trustScore": 100,
+            "accessibilityScore": 100,
+            "overallScore": 100,
+            "totalImmediateDue": 0,
+            "totalRecurringMonthly": 55
+          },
+          "limitations": [
+            "Heuristic DOM checks are not a full accessibility audit or a guarantee of safety.",
+            "Totals include identifiable current fixed USD charges only. Unknown, annual, per-unit, conditional, future, credits, refunds, and non-USD amounts remain listed separately. A bare dollar symbol assumes USD.",
+            "These checks do not enter shadow roots or embedded frames. Pseudo-elements, background images, and unavailable content also require manual review.",
+            "Contrast checks skip colors they cannot measure. Those colors need manual review, even when no contrast warning is listed.",
+            "Synthetic events may not update every site framework. Confirm the host page totals before proceeding."
+          ]
+        },
+        "selectedMonthlyOptionIds": [],
+        "removedMonthlyOptionIds": []
+      },
+      "located": {
+        "id": "cv-1",
+        "original": true,
+        "outlined": true
+      },
+      "after": {
+        "sourceUrl": "http://127.0.0.1:65090/fixture?case=zero-with-charge",
+        "states": [],
+        "events": [],
+        "text": "Owned issue-count clarity fixtureNo transaction or personal data.Monthly service $55.00/mo",
+        "originalText": true,
+        "originalPrice": true
+      },
+      "completed": true
+    },
+    {
+      "name": "empty",
+      "scan": {
+        "ok": true,
+        "documentToken": "20532511-94e4-4e4d-ab47-892c56a569cc",
+        "reportId": "f1feeea0-769a-47e9-b5f3-1d71614100ed",
+        "url": "http://127.0.0.1:65090/fixture?case=empty",
+        "title": "Owned issue-count clarity fixture",
+        "report": {
+          "timestamp": "2026-12-01T14:52:35.101Z",
+          "safeModeActive": false,
+          "repairState": "inactive",
+          "repairSummary": {
+            "applied": 0,
+            "skipped": 0,
+            "conflicted": 0,
+            "nodes": 0
+          },
+          "findings": [],
+          "financialCommitments": [],
+          "summary": {
+            "totalFindings": 0,
+            "critical": 0,
+            "warning": 0,
+            "info": 0,
+            "trustScore": 100,
+            "accessibilityScore": 100,
+            "overallScore": 100,
+            "totalImmediateDue": 0,
+            "totalRecurringMonthly": 0
+          },
+          "limitations": [
+            "Heuristic DOM checks are not a full accessibility audit or a guarantee of safety.",
+            "Totals include identifiable current fixed USD charges only. Unknown, annual, per-unit, conditional, future, credits, refunds, and non-USD amounts remain listed separately. A bare dollar symbol assumes USD.",
+            "These checks do not enter shadow roots or embedded frames. Pseudo-elements, background images, and unavailable content also require manual review.",
+            "Contrast checks skip colors they cannot measure. Those colors need manual review, even when no contrast warning is listed.",
+            "Synthetic events may not update every site framework. Confirm the host page totals before proceeding."
+          ]
+        },
+        "selectedMonthlyOptionIds": [],
+        "removedMonthlyOptionIds": []
+      },
+      "source": {
+        "sourceUrl": "http://127.0.0.1:65090/fixture?case=empty",
+        "states": [],
+        "events": [],
+        "text": "Owned issue-count clarity fixtureNo transaction or personal data.This owned page has no charges or interactive controls.",
+        "originalText": true,
+        "originalPrice": true
+      },
+      "copy": {
+        "hero": "No issues found in these checks",
+        "notice": "0 possible issues identified in this scan. Scanning did not apply changes.",
+        "section": "Issues to review",
+        "all": "All issues",
+        "count": "Showing 0 of 0 issues",
+        "empty": "No matching issues in this view.",
+        "scope": "No supported local changes in this report. Check the page and final terms yourself.",
+        "categoryLabels": [],
+        "categoryCounts": []
+      },
+      "layout": {
+        "viewport": 360,
+        "documentWidth": 360,
+        "targets": [
+          {
+            "text": "All issues",
+            "height": 44.390625,
+            "left": 16,
+            "right": 113.296875,
+            "clientWidth": 95,
+            "scrollWidth": 95
+          },
+          {
+            "text": "Charges & choices",
+            "height": 44.390625,
+            "left": 121.296875,
+            "right": 289.0625,
+            "clientWidth": 166,
+            "scrollWidth": 166
+          },
+          {
+            "text": "Reading & controls",
+            "height": 44.390625,
+            "left": 16,
+            "right": 183.875,
+            "clientWidth": 166,
+            "scrollWidth": 166
+          }
+        ],
+        "hero": {
+          "x": 71,
+          "y": 545.5,
+          "width": 256,
+          "height": 57.1875,
+          "top": 545.5,
+          "right": 327,
+          "bottom": 602.6875,
+          "left": 71
+        }
+      },
+      "after": {
+        "sourceUrl": "http://127.0.0.1:65090/fixture?case=empty",
+        "states": [],
+        "events": [],
+        "text": "Owned issue-count clarity fixtureNo transaction or personal data.This owned page has no charges or interactive controls.",
+        "originalText": true,
+        "originalPrice": true
+      },
+      "completed": true
+    },
+    {
+      "name": "single",
+      "scan": {
+        "ok": true,
+        "documentToken": "519ac0fe-0b1f-4fe8-a690-e15760dc7e38",
+        "reportId": "6b29cbb7-a665-40bd-bc00-ccc6b1599d14",
+        "url": "http://127.0.0.1:65090/fixture?case=single",
+        "title": "Owned issue-count clarity fixture",
+        "report": {
+          "timestamp": "2026-12-01T14:52:35.239Z",
+          "safeModeActive": false,
+          "repairState": "inactive",
+          "repairSummary": {
+            "applied": 0,
+            "skipped": 0,
+            "conflicted": 0,
+            "nodes": 0
+          },
+          "findings": [
+            {
+              "id": "DP-001-cv-1",
+              "clearviewId": "cv-1",
+              "ruleId": "DP-001",
+              "category": "dark-pattern",
+              "severity": "critical",
+              "title": "Recurring or add-on option is selected",
+              "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+              "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+              "evidenceText": "Optional monthly membership $29.99/mo",
+              "isAutoRepairable": true
+            }
+          ],
+          "financialCommitments": [
+            {
+              "id": "price-cv-2-0",
+              "clearviewId": "cv-2",
+              "label": "Optional monthly membership $29.99/mo",
+              "amountText": "$29.99/mo",
+              "numericValue": 29.99,
+              "cadence": "monthly",
+              "isPreselected": true,
+              "isHiddenOrLowContrast": false,
+              "currency": "USD",
+              "amountKind": "charge",
+              "includedInTotals": true
+            }
+          ],
+          "summary": {
+            "totalFindings": 1,
+            "critical": 1,
+            "warning": 0,
+            "info": 0,
+            "trustScore": 82,
+            "accessibilityScore": 100,
+            "overallScore": 91,
+            "totalImmediateDue": 0,
+            "totalRecurringMonthly": 29.99
+          },
+          "limitations": [
+            "Heuristic DOM checks are not a full accessibility audit or a guarantee of safety.",
+            "Totals include identifiable current fixed USD charges only. Unknown, annual, per-unit, conditional, future, credits, refunds, and non-USD amounts remain listed separately. A bare dollar symbol assumes USD.",
+            "These checks do not enter shadow roots or embedded frames. Pseudo-elements, background images, and unavailable content also require manual review.",
+            "Contrast checks skip colors they cannot measure. Those colors need manual review, even when no contrast warning is listed.",
+            "Synthetic events may not update every site framework. Confirm the host page totals before proceeding."
+          ]
+        },
+        "selectedMonthlyOptionIds": [
+          "price-cv-2-0"
+        ],
+        "removedMonthlyOptionIds": []
+      },
+      "source": {
+        "sourceUrl": "http://127.0.0.1:65090/fixture?case=single",
+        "states": [
+          {
+            "id": "a",
+            "checked": true
+          }
+        ],
+        "events": [],
+        "text": "Owned issue-count clarity fixtureNo transaction or personal data.Optional monthly membership $29.99/mo",
+        "originalText": true,
+        "originalPrice": true
+      },
+      "copy": {
+        "hero": "1 possible issue to review",
+        "notice": "1 possible issue identified in this scan. Scanning did not apply changes.",
+        "section": "Issues to review",
+        "all": "All issues",
+        "count": "Showing 1 of 1 issue",
+        "scope": "Review the choices before applying. Opening the review does not change the page.",
+        "categoryLabels": [
+          "Charges & choices",
+          "Reading & controls"
+        ],
+        "categoryCounts": [
+          1,
+          0
+        ]
+      },
+      "layout": {
+        "viewport": 360,
+        "documentWidth": 360,
+        "targets": [
+          {
+            "text": "Optional monthly membership $29.99/mo",
+            "height": 58.78125,
+            "left": 33,
+            "right": 327,
+            "clientWidth": 294,
+            "scrollWidth": 294
+          },
+          {
+            "text": "All issues",
+            "height": 44.390625,
+            "left": 16,
+            "right": 113.296875,
+            "clientWidth": 95,
+            "scrollWidth": 95
+          },
+          {
+            "text": "Charges & choices",
+            "height": 44.390625,
+            "left": 121.296875,
+            "right": 289.0625,
+            "clientWidth": 166,
+            "scrollWidth": 166
+          },
+          {
+            "text": "Reading & controls",
+            "height": 44.390625,
+            "left": 16,
+            "right": 183.875,
+            "clientWidth": 166,
+            "scrollWidth": 166
+          }
+        ],
+        "hero": {
+          "x": 71,
+          "y": 545.5,
+          "width": 256,
+          "height": 57.1875,
+          "top": 545.5,
+          "right": 327,
+          "bottom": 602.6875,
+          "left": 71
+        }
+      },
+      "locate": {
+        "ok": true,
+        "documentToken": "519ac0fe-0b1f-4fe8-a690-e15760dc7e38",
+        "reportId": "6b29cbb7-a665-40bd-bc00-ccc6b1599d14",
+        "url": "http://127.0.0.1:65090/fixture?case=single",
+        "title": "Owned issue-count clarity fixture",
+        "report": {
+          "timestamp": "2026-12-01T14:52:35.239Z",
+          "safeModeActive": false,
+          "repairState": "inactive",
+          "repairSummary": {
+            "applied": 0,
+            "skipped": 0,
+            "conflicted": 0,
+            "nodes": 0
+          },
+          "findings": [
+            {
+              "id": "DP-001-cv-1",
+              "clearviewId": "cv-1",
+              "ruleId": "DP-001",
+              "category": "dark-pattern",
+              "severity": "critical",
+              "title": "Recurring or add-on option is selected",
+              "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+              "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+              "evidenceText": "Optional monthly membership $29.99/mo",
+              "isAutoRepairable": true
+            }
+          ],
+          "financialCommitments": [
+            {
+              "id": "price-cv-2-0",
+              "clearviewId": "cv-2",
+              "label": "Optional monthly membership $29.99/mo",
+              "amountText": "$29.99/mo",
+              "numericValue": 29.99,
+              "cadence": "monthly",
+              "isPreselected": true,
+              "isHiddenOrLowContrast": false,
+              "currency": "USD",
+              "amountKind": "charge",
+              "includedInTotals": true
+            }
+          ],
+          "summary": {
+            "totalFindings": 1,
+            "critical": 1,
+            "warning": 0,
+            "info": 0,
+            "trustScore": 82,
+            "accessibilityScore": 100,
+            "overallScore": 91,
+            "totalImmediateDue": 0,
+            "totalRecurringMonthly": 29.99
+          },
+          "limitations": [
+            "Heuristic DOM checks are not a full accessibility audit or a guarantee of safety.",
+            "Totals include identifiable current fixed USD charges only. Unknown, annual, per-unit, conditional, future, credits, refunds, and non-USD amounts remain listed separately. A bare dollar symbol assumes USD.",
+            "These checks do not enter shadow roots or embedded frames. Pseudo-elements, background images, and unavailable content also require manual review.",
+            "Contrast checks skip colors they cannot measure. Those colors need manual review, even when no contrast warning is listed.",
+            "Synthetic events may not update every site framework. Confirm the host page totals before proceeding."
+          ]
+        },
+        "selectedMonthlyOptionIds": [
+          "price-cv-2-0"
+        ],
+        "removedMonthlyOptionIds": []
+      },
+      "located": {
+        "id": "cv-2",
+        "original": true,
+        "outlined": true
+      },
+      "filtered": {
+        "hero": "1 possible issue to review",
+        "empty": "No matching issues in this view.",
+        "explanation": "Choose All issues to return to the full review. Other issues may still be present on the page.",
+        "count": "Showing 0 of 0 issues",
+        "active": "readability",
+        "pressed": "true"
+      },
+      "returned": {
+        "count": "Showing 1 of 1 issue",
+        "pressed": "true",
+        "active": "all"
+      },
+      "after": {
+        "sourceUrl": "http://127.0.0.1:65090/fixture?case=single",
+        "states": [
+          {
+            "id": "a",
+            "checked": true
+          }
+        ],
+        "events": [],
+        "text": "Owned issue-count clarity fixtureNo transaction or personal data.Optional monthly membership $29.99/mo",
+        "originalText": true,
+        "originalPrice": true
+      },
+      "completed": true
+    },
+    {
+      "name": "plural",
+      "scan": {
+        "ok": true,
+        "documentToken": "e6a1bafb-ef7e-4f81-a0b9-c8e6f668d575",
+        "reportId": "5725357a-f7aa-4f70-9622-9d0cf950f590",
+        "url": "http://127.0.0.1:65090/fixture?case=plural",
+        "title": "Owned issue-count clarity fixture",
+        "report": {
+          "timestamp": "2026-12-01T14:52:35.574Z",
+          "safeModeActive": false,
+          "repairState": "inactive",
+          "repairSummary": {
+            "applied": 0,
+            "skipped": 0,
+            "conflicted": 0,
+            "nodes": 0
+          },
+          "findings": [
+            {
+              "id": "DP-001-cv-1",
+              "clearviewId": "cv-1",
+              "ruleId": "DP-001",
+              "category": "dark-pattern",
+              "severity": "critical",
+              "title": "Recurring or add-on option is selected",
+              "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+              "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+              "evidenceText": "Optional monthly membership A $10.00/mo",
+              "isAutoRepairable": true
+            },
+            {
+              "id": "DP-001-cv-2",
+              "clearviewId": "cv-2",
+              "ruleId": "DP-001",
+              "category": "dark-pattern",
+              "severity": "critical",
+              "title": "Recurring or add-on option is selected",
+              "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+              "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+              "evidenceText": "Optional monthly membership B $20.00/mo",
+              "isAutoRepairable": true
+            }
+          ],
+          "financialCommitments": [
+            {
+              "id": "price-cv-3-0",
+              "clearviewId": "cv-3",
+              "label": "Optional monthly membership A $10.00/mo",
+              "amountText": "$10.00/mo",
+              "numericValue": 10,
+              "cadence": "monthly",
+              "isPreselected": true,
+              "isHiddenOrLowContrast": false,
+              "currency": "USD",
+              "amountKind": "charge",
+              "includedInTotals": true
+            },
+            {
+              "id": "price-cv-4-0",
+              "clearviewId": "cv-4",
+              "label": "Optional monthly membership B $20.00/mo",
+              "amountText": "$20.00/mo",
+              "numericValue": 20,
+              "cadence": "monthly",
+              "isPreselected": true,
+              "isHiddenOrLowContrast": false,
+              "currency": "USD",
+              "amountKind": "charge",
+              "includedInTotals": true
+            }
+          ],
+          "summary": {
+            "totalFindings": 2,
+            "critical": 2,
+            "warning": 0,
+            "info": 0,
+            "trustScore": 64,
+            "accessibilityScore": 100,
+            "overallScore": 82,
+            "totalImmediateDue": 0,
+            "totalRecurringMonthly": 30
+          },
+          "limitations": [
+            "Heuristic DOM checks are not a full accessibility audit or a guarantee of safety.",
+            "Totals include identifiable current fixed USD charges only. Unknown, annual, per-unit, conditional, future, credits, refunds, and non-USD amounts remain listed separately. A bare dollar symbol assumes USD.",
+            "These checks do not enter shadow roots or embedded frames. Pseudo-elements, background images, and unavailable content also require manual review.",
+            "Contrast checks skip colors they cannot measure. Those colors need manual review, even when no contrast warning is listed.",
+            "Synthetic events may not update every site framework. Confirm the host page totals before proceeding."
+          ]
+        },
+        "selectedMonthlyOptionIds": [
+          "price-cv-3-0",
+          "price-cv-4-0"
+        ],
+        "removedMonthlyOptionIds": []
+      },
+      "source": {
+        "sourceUrl": "http://127.0.0.1:65090/fixture?case=plural",
+        "states": [
+          {
+            "id": "a",
+            "checked": true
+          },
+          {
+            "id": "b",
+            "checked": true
+          }
+        ],
+        "events": [],
+        "text": "Owned issue-count clarity fixtureNo transaction or personal data.Optional monthly membership A $10.00/moOptional monthly membership B $20.00/mo",
+        "originalText": true,
+        "originalPrice": true
+      },
+      "copy": {
+        "hero": "2 possible issues to review",
+        "notice": "2 possible issues identified in this scan. Scanning did not apply changes.",
+        "section": "Issues to review",
+        "all": "All issues",
+        "count": "Showing 2 of 2 issues",
+        "scope": "Review the choices before applying. Opening the review does not change the page.",
+        "categoryLabels": [
+          "Charges & choices",
+          "Reading & controls"
+        ],
+        "categoryCounts": [
+          2,
+          0
+        ]
+      },
+      "layout": {
+        "viewport": 360,
+        "documentWidth": 360,
+        "targets": [
+          {
+            "text": "Optional monthly membership A $10.00/mo",
+            "height": 58.78125,
+            "left": 33,
+            "right": 327,
+            "clientWidth": 294,
+            "scrollWidth": 294
+          },
+          {
+            "text": "Optional monthly membership B $20.00/mo",
+            "height": 58.78125,
+            "left": 33,
+            "right": 327,
+            "clientWidth": 294,
+            "scrollWidth": 294
+          },
+          {
+            "text": "All issues",
+            "height": 44.390625,
+            "left": 16,
+            "right": 113.296875,
+            "clientWidth": 95,
+            "scrollWidth": 95
+          },
+          {
+            "text": "Charges & choices",
+            "height": 44.390625,
+            "left": 121.296875,
+            "right": 289.0625,
+            "clientWidth": 166,
+            "scrollWidth": 166
+          },
+          {
+            "text": "Reading & controls",
+            "height": 44.390625,
+            "left": 16,
+            "right": 183.875,
+            "clientWidth": 166,
+            "scrollWidth": 166
+          }
+        ],
+        "hero": {
+          "x": 71,
+          "y": 545.5,
+          "width": 256,
+          "height": 57.1875,
+          "top": 545.5,
+          "right": 327,
+          "bottom": 602.6875,
+          "left": 71
+        }
+      },
+      "locate": {
+        "ok": true,
+        "documentToken": "e6a1bafb-ef7e-4f81-a0b9-c8e6f668d575",
+        "reportId": "5725357a-f7aa-4f70-9622-9d0cf950f590",
+        "url": "http://127.0.0.1:65090/fixture?case=plural",
+        "title": "Owned issue-count clarity fixture",
+        "report": {
+          "timestamp": "2026-12-01T14:52:35.574Z",
+          "safeModeActive": false,
+          "repairState": "inactive",
+          "repairSummary": {
+            "applied": 0,
+            "skipped": 0,
+            "conflicted": 0,
+            "nodes": 0
+          },
+          "findings": [
+            {
+              "id": "DP-001-cv-1",
+              "clearviewId": "cv-1",
+              "ruleId": "DP-001",
+              "category": "dark-pattern",
+              "severity": "critical",
+              "title": "Recurring or add-on option is selected",
+              "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+              "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+              "evidenceText": "Optional monthly membership A $10.00/mo",
+              "isAutoRepairable": true
+            },
+            {
+              "id": "DP-001-cv-2",
+              "clearviewId": "cv-2",
+              "ruleId": "DP-001",
+              "category": "dark-pattern",
+              "severity": "critical",
+              "title": "Recurring or add-on option is selected",
+              "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+              "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+              "evidenceText": "Optional monthly membership B $20.00/mo",
+              "isAutoRepairable": true
+            }
+          ],
+          "financialCommitments": [
+            {
+              "id": "price-cv-3-0",
+              "clearviewId": "cv-3",
+              "label": "Optional monthly membership A $10.00/mo",
+              "amountText": "$10.00/mo",
+              "numericValue": 10,
+              "cadence": "monthly",
+              "isPreselected": true,
+              "isHiddenOrLowContrast": false,
+              "currency": "USD",
+              "amountKind": "charge",
+              "includedInTotals": true
+            },
+            {
+              "id": "price-cv-4-0",
+              "clearviewId": "cv-4",
+              "label": "Optional monthly membership B $20.00/mo",
+              "amountText": "$20.00/mo",
+              "numericValue": 20,
+              "cadence": "monthly",
+              "isPreselected": true,
+              "isHiddenOrLowContrast": false,
+              "currency": "USD",
+              "amountKind": "charge",
+              "includedInTotals": true
+            }
+          ],
+          "summary": {
+            "totalFindings": 2,
+            "critical": 2,
+            "warning": 0,
+            "info": 0,
+            "trustScore": 64,
+            "accessibilityScore": 100,
+            "overallScore": 82,
+            "totalImmediateDue": 0,
+            "totalRecurringMonthly": 30
+          },
+          "limitations": [
+            "Heuristic DOM checks are not a full accessibility audit or a guarantee of safety.",
+            "Totals include identifiable current fixed USD charges only. Unknown, annual, per-unit, conditional, future, credits, refunds, and non-USD amounts remain listed separately. A bare dollar symbol assumes USD.",
+            "These checks do not enter shadow roots or embedded frames. Pseudo-elements, background images, and unavailable content also require manual review.",
+            "Contrast checks skip colors they cannot measure. Those colors need manual review, even when no contrast warning is listed.",
+            "Synthetic events may not update every site framework. Confirm the host page totals before proceeding."
+          ]
+        },
+        "selectedMonthlyOptionIds": [
+          "price-cv-3-0",
+          "price-cv-4-0"
+        ],
+        "removedMonthlyOptionIds": []
+      },
+      "located": {
+        "id": "cv-3",
+        "original": true,
+        "outlined": true
+      },
+      "after": {
+        "sourceUrl": "http://127.0.0.1:65090/fixture?case=plural",
+        "states": [
+          {
+            "id": "a",
+            "checked": true
+          },
+          {
+            "id": "b",
+            "checked": true
+          }
+        ],
+        "events": [],
+        "text": "Owned issue-count clarity fixtureNo transaction or personal data.Optional monthly membership A $10.00/moOptional monthly membership B $20.00/mo",
+        "originalText": true,
+        "originalPrice": true
+      },
+      "completed": true
+    }
+  ],
+  "screenshots": [
+    "work/goal-cycle-38/browser/issue-counts-2026-12-01T14-52-33.398Z/zero-with-charge-summary.png",
+    "work/goal-cycle-38/browser/issue-counts-2026-12-01T14-52-33.398Z/zero-with-charge-receipt.png",
+    "work/goal-cycle-38/browser/issue-counts-2026-12-01T14-52-33.398Z/single-summary.png",
+    "work/goal-cycle-38/browser/issue-counts-2026-12-01T14-52-33.398Z/single-empty-filter.png"
+  ],
+  "limitations": [
+    "Controlled local fixture, not broad website or owner-installed Chrome validation.",
+    "No human assistive-technology or comprehension claim.",
+    "Profiles and evidence are preserved, not deleted."
+  ],
+  "startup": {
+    "events": [
+      {
+        "stage": "context-returned",
+        "elapsedMs": 346,
+        "workers": []
+      },
+      {
+        "stage": "extension-listed",
+        "elapsedMs": 350,
+        "workers": []
+      },
+      {
+        "stage": "worker-created",
+        "elapsedMs": 396,
+        "url": "chrome-extension://ffjjfnbpckekaldfpkkgklihocmlaifp/background.js"
+      },
+      {
+        "stage": "extension-console",
+        "elapsedMs": 439,
+        "level": "info",
+        "text": "[ClearView] Opening controller ready."
+      },
+      {
+        "stage": "toolbar-listener-ready",
+        "elapsedMs": 444,
+        "url": "chrome-extension://ffjjfnbpckekaldfpkkgklihocmlaifp/background.js",
+        "hasToolbarListener": true,
+        "build": "1.0.0 (cv-861638a01939fd3a)",
+        "panelBehavior": {
+          "openPanelOnActionClick": false
+        }
+      },
+      {
+        "stage": "toolbar-request",
+        "elapsedMs": 476,
+        "fixture": "zero-with-charge",
+        "sourceTargetId": "8C7F6957580A76A723ACDF4B14AD7951"
+      },
+      {
+        "stage": "extension-console",
+        "elapsedMs": 478,
+        "level": "info",
+        "text": "[ClearView] Toolbar action received."
+      },
+      {
+        "stage": "extension-console",
+        "elapsedMs": 485,
+        "level": "info",
+        "text": "[ClearView] Side panel opening request accepted."
+      },
+      {
+        "stage": "actual-panel-observed",
+        "elapsedMs": 596,
+        "fixture": "zero-with-charge",
+        "targetId": "15766A8E3665BA03C07BE42EC8E1A8B0"
+      },
+      {
+        "stage": "toolbar-request",
+        "elapsedMs": 1694,
+        "fixture": "empty",
+        "sourceTargetId": "8C7F6957580A76A723ACDF4B14AD7951"
+      },
+      {
+        "stage": "extension-console",
+        "elapsedMs": 1695,
+        "level": "info",
+        "text": "[ClearView] Toolbar action received."
+      },
+      {
+        "stage": "actual-panel-observed",
+        "elapsedMs": 1695,
+        "fixture": "empty",
+        "targetId": "15766A8E3665BA03C07BE42EC8E1A8B0"
+      },
+      {
+        "stage": "extension-console",
+        "elapsedMs": 1696,
+        "level": "info",
+        "text": "[ClearView] Side panel opening request accepted."
+      },
+      {
+        "stage": "toolbar-request",
+        "elapsedMs": 1829,
+        "fixture": "single",
+        "sourceTargetId": "8C7F6957580A76A723ACDF4B14AD7951"
+      },
+      {
+        "stage": "extension-console",
+        "elapsedMs": 1829,
+        "level": "info",
+        "text": "[ClearView] Toolbar action received."
+      },
+      {
+        "stage": "actual-panel-observed",
+        "elapsedMs": 1830,
+        "fixture": "single",
+        "targetId": "15766A8E3665BA03C07BE42EC8E1A8B0"
+      },
+      {
+        "stage": "extension-console",
+        "elapsedMs": 1830,
+        "level": "info",
+        "text": "[ClearView] Side panel opening request accepted."
+      },
+      {
+        "stage": "toolbar-request",
+        "elapsedMs": 2162,
+        "fixture": "plural",
+        "sourceTargetId": "8C7F6957580A76A723ACDF4B14AD7951"
+      },
+      {
+        "stage": "extension-console",
+        "elapsedMs": 2163,
+        "level": "info",
+        "text": "[ClearView] Toolbar action received."
+      },
+      {
+        "stage": "actual-panel-observed",
+        "elapsedMs": 2163,
+        "fixture": "plural",
+        "targetId": "15766A8E3665BA03C07BE42EC8E1A8B0"
+      },
+      {
+        "stage": "extension-console",
+        "elapsedMs": 2163,
+        "level": "info",
+        "text": "[ClearView] Side panel opening request accepted."
+      }
+    ],
+    "readiness": {
+      "url": "chrome-extension://ffjjfnbpckekaldfpkkgklihocmlaifp/background.js",
+      "hasToolbarListener": true,
+      "build": "1.0.0 (cv-861638a01939fd3a)",
+      "panelBehavior": {
+        "openPanelOnActionClick": false
+      }
+    }
+  },
+  "artifacts": {
+    "build": "1.0.0 (cv-861638a01939fd3a)",
+    "manifestSha256": "b1166d750f8d1917aa134b279bfe431045ea5a98d972a15e7b51a0e7ef2fb081",
+    "contentScriptSha256": "a331a99bca0b10f612033d6e5156fe4cb1c7a66be03ef908983453ec320547ab",
+    "fixtureSha256": "2efc769c96d6a07fa611247b9739d21b784b6c925f7dd887571d00039168ad75"
+  },
+  "browser": "Chrome/159.0.8154.6",
+  "extensionId": "ffjjfnbpckekaldfpkkgklihocmlaifp",
+  "finishedAt": "2026-12-01T14:52:35.942Z",
+  "exitCode": 0
+}

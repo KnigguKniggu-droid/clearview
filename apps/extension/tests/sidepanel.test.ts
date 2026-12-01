@@ -44,6 +44,37 @@ afterEach(async () => {
 });
 async function click(selector: string) { await act(async () => { (document.querySelector(selector) as HTMLElement).click(); }); }
 
+it.each([false, true])('distinguishes zero findings from identified charges without changing the report (charge=%s)', async hasCharge => {
+  const source = document.createElement('section');
+  source.style.cssText = 'color:#111827;background:#fff;font-size:16px';
+  source.innerHTML = hasCharge ? '<p data-charge>Monthly service $55/mo</p>' : '<p>Welcome to this page.</p>';
+  document.body.append(source);
+  report = scanDocument(source);
+  source.remove();
+  expect(report.findings).toHaveLength(0);
+  expect(report.financialCommitments).toHaveLength(hasCharge ? 1 : 0);
+  const evidence = JSON.stringify(report);
+  sendMessage.mockClear();
+  await click('.scan-button');
+  expect(document.querySelector('#summary-title')?.textContent).toBe('No issues found in these checks');
+  expect(document.querySelector('.notice')?.textContent).toBe('0 possible issues identified in this scan. Scanning did not apply changes.');
+  expect(document.querySelector('.summary-card')?.textContent).toContain('Other issues may still be present.');
+  expect(document.querySelector<HTMLButtonElement>('.safe-button')?.disabled).toBe(true);
+  expect(JSON.stringify(report)).toBe(evidence);
+  expect(sendMessage).toHaveBeenCalledOnce();
+  expect(sendMessage.mock.calls[0][1]).toMatchObject({ action: 'scan' });
+  if (hasCharge) {
+    expect(document.querySelector('.receipt .totals')?.textContent).toContain('$55.00');
+    expect(document.querySelector('.receipt')?.textContent).toContain('Monthly service $55/mo');
+    await click('.receipt button');
+    expect(sendMessage.mock.calls.at(-1)![1]).toMatchObject({ action: 'locate', clearviewId: report.financialCommitments[0].clearviewId });
+  } else {
+    expect(document.querySelector('.receipt .totals')).toBeNull();
+    expect(document.querySelector('.receipt')?.textContent).toContain('This does not mean the page is free.');
+  }
+  expect(sendMessage.mock.calls.some(([, message]) => message.action === 'apply')).toBe(false);
+});
+
 it('states when the installed build identity is unavailable', () => {
   expect(document.querySelector('.installed-build')?.textContent).toBe('Installed build unavailable');
 });
@@ -657,7 +688,7 @@ it('does not let a late initial lookup replace a newer source activation', async
 
 it('shows the plain-language summary and keeps technical references collapsed', () => {
   expect(document.querySelector('h1')?.textContent).toBe('ClearView Assistant');
-  expect(document.querySelector('#summary-title')?.textContent).toMatch(/items? to review/);
+  expect(document.querySelector('#summary-title')?.textContent).toMatch(/possible issues? to review/);
   expect(document.querySelector('.safe-button')?.textContent).toBe('Review Suggested Changes');
   expect(document.querySelector('#receipt-title')?.textContent).toBe('Charges We Could Identify');
   expect(document.querySelector('.receipt-scope')?.textContent).toContain('not a verified bill');
@@ -697,12 +728,12 @@ it('groups a large report and reveals the next bounded set without losing source
   expect(document.querySelectorAll('.finding')).toHaveLength(12);
   expect(document.querySelector('.finding-group-heading')?.textContent).toContain('Keyboard access');
   expect(document.querySelector('.finding-group-heading')?.textContent).toContain('25');
-  expect(document.querySelector('.finding-count')?.textContent).toBe('Showing 12 of 25 items');
-  expect(document.querySelector('.show-more-findings')?.textContent).toBe('Show next 12 items');
+  expect(document.querySelector('.finding-count')?.textContent).toBe('Showing 12 of 25 issues');
+  expect(document.querySelector('.show-more-findings')?.textContent).toBe('Show next 12 issues');
   await click('.show-more-findings');
   expect(document.querySelectorAll('.finding')).toHaveLength(24);
   expect(document.activeElement).toBe(document.querySelectorAll('.finding')[12]);
-  expect(document.querySelector('.show-more-findings')?.textContent).toBe('Show next 1 item');
+  expect(document.querySelector('.show-more-findings')?.textContent).toBe('Show next 1 issue');
   await click('.show-more-findings');
   expect(document.querySelectorAll('.finding')).toHaveLength(25);
   expect(document.querySelector('.show-more-findings')).toBeNull();
@@ -726,7 +757,7 @@ it('resets the bounded list on filter changes and rescans without changing revie
   expect(document.querySelector('.show-more-findings')).toBeNull();
   await click('.filters button[data-filter="readability"]');
   expect(document.querySelectorAll('.finding')).toHaveLength(12);
-  expect(document.querySelector('.finding-count')?.textContent).toBe('Showing 12 of 25 items');
+  expect(document.querySelector('.finding-count')?.textContent).toBe('Showing 12 of 25 issues');
   expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')!.checked).toBe(true);
   await click('.show-more-findings');
   await click('.scan-button');
@@ -1376,7 +1407,7 @@ it.each([
   expect(document.querySelector('#receipt-title')?.textContent).toBe('Last-Scanned Amounts');
   expect(document.querySelector('.receipt-scope')?.textContent).toContain('Amounts and choices from the last scan, not a current or verified bill.');
   expect(document.querySelector('.receipt-checkout')?.textContent).toContain('Before you pay or agree');
-  expect(document.querySelector('#audit-title')?.textContent).toBe('Items from the last scan');
+  expect(document.querySelector('#audit-title')?.textContent).toBe('Issues from the last scan');
   expect(document.querySelector('.finding-bottom')?.textContent).not.toContain('A local change is available');
   expect(document.querySelector('.score-details summary')?.textContent).toBe('View last-scanned check scores');
   expect(document.querySelector('.export-button')?.textContent).toContain('Save last-scanned report JSON');

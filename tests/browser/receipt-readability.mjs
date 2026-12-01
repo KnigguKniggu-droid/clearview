@@ -150,7 +150,7 @@ async function stalePaging() {
   check('Final stale paging places visible focus on the newly revealed row',receipt.paging.revealed.focusedRow&&receipt.paging.revealed.rowTabIndex==='-1'&&parseFloat(receipt.paging.after.outline)>=3&&receipt.paging.after.outlineStyle!=='none'&&receipt.paging.revealed.top>=-1&&receipt.paging.revealed.bottom<=receipt.paging.revealed.viewportHeight+1,{focus:receipt.paging.after,revealed:receipt.paging.revealed});
   await screenshot('stale-five-after-paging','.show-more-prices');
   await key('Tab');receipt.paging.firstTab=await focusState();
-  check('After final stale paging, Tab reaches the next enabled control',receipt.paging.firstTab.tag==='BUTTON'&&receipt.paging.firstTab.text==='All items'&&!receipt.paging.firstTab.disabled&&receipt.paging.firstTab.height>=44,{firstTab:receipt.paging.firstTab});
+  check('After final stale paging, Tab reaches the next enabled control',receipt.paging.firstTab.tag==='BUTTON'&&receipt.paging.firstTab.text==='All issues'&&!receipt.paging.firstTab.disabled&&receipt.paging.firstTab.height>=44,{firstTab:receipt.paging.firstTab});
   note(`PAGING FOCUS ${receipt.paging.after.tag}; next Tab ${receipt.paging.firstTab.text}`);
   await panel.send('Emulation.clearDeviceMetricsOverride');
   receipt.cases.push({kind:'stale-five',completed:true});

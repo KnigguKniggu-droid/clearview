@@ -396,7 +396,7 @@ test('filters, Locate, return focus, and reset work together', async ({ page }) 
   await page.getByRole('button', { name: 'Back to the finding I opened' }).click();
   await expect(locate).toBeFocused();
   await page.getByTestId('reset-portal').click();
-  await expect(page.getByRole('button', { name: 'All items', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'All issues', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: 'Back to the finding I opened' })).toHaveCount(0);
   await expect(page.locator('[data-finding-category="dark-pattern"]').first()).toBeVisible();
 });
@@ -409,7 +409,7 @@ test('native choices rescan and scenario switches clear repairs and filters', as
   await page.getByTestId('scenario-subscription').click();
   await expect(page.getByTestId('safe-toggle')).toHaveAttribute('aria-pressed', 'false');
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$84.98');
-  await expect(page.getByRole('button', { name: 'All items', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'All issues', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByTestId('portal-root').locator('[data-clearview-badge]')).toHaveCount(0);
 });
 

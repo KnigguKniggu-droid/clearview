@@ -1,0 +1,139 @@
+{
+  "status": "PASS",
+  "build": "1.0.0 (cv-861638a01939fd3a)",
+  "rootProvidedPayloadSha256": "861638a01939fd3a3016ff47069c3e1366f9adfd7f9b6dd045375637d406bc13",
+  "manifestSha256": "b1166d750f8d1917aa134b279bfe431045ea5a98d972a15e7b51a0e7ef2fb081",
+  "suites": [
+    {
+      "name": "issue-counts",
+      "command": "node tests/browser/receipt-issue-counts.mjs",
+      "exitCode": 0,
+      "status": "PASS",
+      "passed": 35,
+      "checks": 35,
+      "observedBuild": "1.0.0 (cv-861638a01939fd3a)",
+      "hashedFilesMatchFrozenDist": null,
+      "hashedFileCount": 0,
+      "receipt": "work/goal-cycle-38/browser/issue-counts-2026-12-01T14-52-33.398Z/receipt.json",
+      "receiptSha256": "9418743a3a024d7846dce5269dc7c8acd9d80d81deab152048f645d6fb5935eb",
+      "log": "work/goal-cycle-38/extension/issue-counts.log"
+    },
+    {
+      "name": "contrast-extension",
+      "command": "npm run test:contrast-extension",
+      "exitCode": 0,
+      "status": "PASS",
+      "passed": 13,
+      "checks": 13,
+      "observedBuild": null,
+      "hashedFilesMatchFrozenDist": true,
+      "hashedFileCount": 25,
+      "receipt": "test-results/contrast-extension-2026-12-01T14-52-39.205Z/receipt.json",
+      "receiptSha256": "06b73caf63e34ac886c85967c36a094a6cd01a3910d7a8b76ca034073fd2e1a5",
+      "log": "work/goal-cycle-38/extension/contrast-extension.log"
+    },
+    {
+      "name": "receipt-readability",
+      "command": "npm run test:receipt-readability",
+      "exitCode": 0,
+      "status": "PASS",
+      "passed": 44,
+      "checks": 44,
+      "observedBuild": "1.0.0 (cv-861638a01939fd3a)",
+      "hashedFilesMatchFrozenDist": null,
+      "hashedFileCount": 0,
+      "receipt": "work/goal-cycle-31/interface/receipt-readability-2026-12-01T14-52-51.309Z/receipt.json",
+      "receiptSha256": "73167305836c0cfd2b696589dbc5f5184ad616aebfbdd411ace28ef41e856c78",
+      "log": "work/goal-cycle-38/extension/receipt-readability.log"
+    },
+    {
+      "name": "extension-fallback",
+      "command": "npm run test:extension-fallback",
+      "exitCode": 0,
+      "status": "PASS",
+      "passed": 39,
+      "checks": 39,
+      "observedBuild": null,
+      "hashedFilesMatchFrozenDist": true,
+      "hashedFileCount": 6,
+      "receipt": "work/extension-fallback/2026-12-01T14-52-58.959Z/receipt.json",
+      "receiptSha256": "ac863ecf0a875bf96043862ee03a26a672c1cb669c439ca31ba15b82ed2ef81b",
+      "log": "work/goal-cycle-38/extension/extension-fallback.log"
+    },
+    {
+      "name": "extension-stale",
+      "command": "npm run test:extension-stale",
+      "exitCode": 0,
+      "status": "PASS",
+      "passed": 35,
+      "checks": 35,
+      "observedBuild": "1.0.0 (cv-861638a01939fd3a)",
+      "hashedFilesMatchFrozenDist": null,
+      "hashedFileCount": 0,
+      "receipt": "work/goal-cycle-29/extension-stale-2026-12-01T14-53-15.541Z/receipt.json",
+      "receiptSha256": "914b8bf5e3c8f0aa1deee35728de6bd1e1de5b5555faa3a541f702b50b2afb91",
+      "log": "work/goal-cycle-38/extension/extension-stale.log"
+    }
+  ],
+  "passed": 166,
+  "checks": 166,
+  "copyComparison": [
+    {
+      "name": "zero-with-charge",
+      "semanticReportUnchangedExceptTimestamp": true,
+      "heroBefore": "No matching items found",
+      "heroAfter": "No issues found in these checks",
+      "monthly": 55,
+      "findings": 0,
+      "charges": 1,
+      "viewport": 360,
+      "documentWidth": 360,
+      "minTargetHeight": 44
+    },
+    {
+      "name": "empty",
+      "semanticReportUnchangedExceptTimestamp": true,
+      "heroBefore": "No matching items found",
+      "heroAfter": "No issues found in these checks",
+      "monthly": 0,
+      "findings": 0,
+      "charges": 0,
+      "viewport": 360,
+      "documentWidth": 360,
+      "minTargetHeight": 44.390625
+    },
+    {
+      "name": "single",
+      "semanticReportUnchangedExceptTimestamp": true,
+      "heroBefore": "1 item to review",
+      "heroAfter": "1 possible issue to review",
+      "monthly": 29.99,
+      "findings": 1,
+      "charges": 1,
+      "viewport": 360,
+      "documentWidth": 360,
+      "minTargetHeight": 44.390625
+    },
+    {
+      "name": "plural",
+      "semanticReportUnchangedExceptTimestamp": true,
+      "heroBefore": "2 items to review",
+      "heroAfter": "2 possible issues to review",
+      "monthly": 30,
+      "findings": 2,
+      "charges": 2,
+      "viewport": 360,
+      "documentWidth": 360,
+      "minTargetHeight": 44.390625
+    }
+  ],
+  "image": {
+    "path": "work/goal-cycle-38/browser/issue-counts-before-after.jpg",
+    "sha256": "694c56b0d1b726b6d8fca1d48a3dd131535d2df192d0679aa16b223eb2a09f81",
+    "method": "Unscaled before/after actual docked-panel screenshots; added labels; JPEG conversion."
+  },
+  "limits": [
+    "No human comprehension, assistive-technology or full WCAG conformance claim.",
+    "The fallback suite deliberately simulates browser capability failures in an isolated profile; it is not an owner-browser test."
+  ]
+}
