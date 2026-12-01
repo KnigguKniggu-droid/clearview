@@ -12,7 +12,7 @@ The current direction is **Warm Civic Daylight**: readable Inter text, plain exp
 
 **Release status:** The app and source are published. See [the current verified release](docs/CURRENT_RELEASE.md) for the exact runtime, deployment, test results, and remaining limits. Select **Get extension** for installation, updates, and troubleshooting. The interface preserves explicit choices and explains local changes. Google AI critique informs the work; it is model advice, not a user study.
 
-The latest local film is **R14: 121.4 seconds at 1080p60**, with Liam narration, a warm-ivory background, a clearer mechanism diagram, and opening/ending footage recorded for that revision. Earlier action scenes are explicitly labeled. Complete decode, caption checks, and two bounded final frame reviews pass. See [video verification and limits](docs/VIDEO_VERIFICATION.md). Previous films and test counts remain historical evidence. No video upload or Devpost submission has been made.
+The latest complete local review candidate is **cycle 21: 121.4 seconds at 1080p60**, with the original Liam soundtrack. Its revised closing scene keeps Review fully visible. Complete decode, frame comparisons, audio preservation, captions and sampled visual review pass. Opening clipping and small source text remain explicit limitations. Earlier scenes retain historical prototype footage; R15 is preserved. See [candidate evidence](docs/GOAL_CYCLE_21.md) and [video verification and limits](docs/VIDEO_VERIFICATION.md). No public video upload or Devpost submission has been made.
 
 ## Run locally
 

@@ -15,6 +15,6 @@ Compare **Download build** and **Installed build**: `cv-9b3334451a4cae16`. Publi
 
 This cycle changes the extension. Follow **Already installed? Update ClearView**: replace the unpacked files, reload the extension and refresh the inspected page. A website deployment does not update an installed copy.
 
-R15 remains the unchanged local film: 121.4 seconds, 1080p60 and Liam narration. The [cycle 18 audit](GOAL_CYCLE_18.md) retains scoped audio evidence and a rejected transition proof. See [video verification](VIDEO_VERIFICATION.md). No new listening or continuous-playback result is claimed.
+The app runtime is unchanged by the [cycle 21 local review candidate](GOAL_CYCLE_21.md). That complete 121.4-second 1080p60 film improves the closing scene and preserves the original Liam audio. Its technical checks and sampled visual review pass; opening clipping and other limits remain explicit. R15 remains preserved. The [cycle 18 audit](GOAL_CYCLE_18.md) retains earlier scoped audio evidence and a rejected transition proof. See [video verification](VIDEO_VERIFICATION.md). No human listening or continuous-playback result is claimed.
 
 Owner-installed final Apply/Restore, human screen-reader use, unassisted installation, docked-panel zoom and full WCAG conformance remain UNKNOWN. The owner Chrome access denial was not bypassed. Kartikeya Lathi is the supplied participant name. Eligibility, public video hosting and final Devpost submission remain pending. The full improvement goal stays active.
