@@ -1,3 +1,17 @@
+## Active continuous-improvement goal — cycle 06, November 30
+
+This section supersedes older release summaries below. Runtime `1a87fd8ea7c7496af264ff5ae665de31d03070ab` is pushed and live. Vercel `dpl_854CDBb7RuCVkzP4ZNA8YCJmMKej` is Ready. Restore now precedes the long accessibility guidance; financial caveats remain above it. Whole-panel reach improves 261.97 px at320 and187.58 px at420. Two Tabs from Scan focus the complete52 px Restore button at320x568; Enter restores the selected checkbox. No above-the-fold or human AT claim.
+
+The initial cycle06 deployment contained a stale extension ZIP. A new independent browser comparison reproduced the mismatch. Root builds now regenerate both download copies with pinned fflate0.8.3. Staging requires `--extension-dist` and rejects missing/extra/changed archive entries before output creation. The corrected public ZIP matches all25 tested files:453487bytes, SHA d6547d957074fbf08a079493a81023b2b07093352b79bf5885eaab3ecc96c05f. Do not reuse the initial cycle06 stage as the next predecessor; use parentwork/vercel-goal-cycle-06-package-fix manifest/static.
+
+Verified:302 tests/lint/types/build,46 local browser tests41.2s,40 unpacked side-panel checks,39 fallback checks. All25 extension build files stayed byte-identical after the packaging-only change. Corrected production:34 exact files,8 routes/headers,3 missing404s, exact browser download1.8s, and previous/current document opt-in/Apply/exactRestore. Runtime CI46552355838 is linked in CURRENT_RELEASE; final status is also recorded in delivery CI evidence.
+
+Same Google audit conversation reused. Source review confirmed duplicate visible operation text, with only one live status region. Next UI candidate: suppress only the lower fully successful non-empty Apply copy; preserve partial/skipped/conflicted/Restore/error outcomes. Human AT/duplicate speech remains UNKNOWN. W3C4.1.3 and APG landmark guidance do not prohibit all repeated paragraphs.
+
+Video: parentwork/video-v13/SESSION_HANDOFF.md is the resume point.94 bindings,46 exact pixel regressions including7 archived anchors,3 boundary proofs/144frames passed. Exit2820:2856 did not launch below4GiB; last3.863GiB. No fullrender approval or completed film. Full Liam/SRT unchanged. R14 remains delivered; fullfinalaudio/coverage/listening pending. The4173 built preview was restarted for packaging tests; source4181 remains stopped. No unrelated process was stopped.
+
+The goal stays active. No public video hosting or final Devpost authorization; eligibility remains unconfirmed. Human listening, AT, actual zoom, comprehension and native owner-installed final Apply/Restore remain UNKNOWN.
+
 ## Active continuous-improvement goal — cycle 05, November 30
 
 This section supersedes older release summaries below. Runtime `82a3b6147e952b4fd69899af67e8b59a86b9bf5f` is pushed and live at https://clearview-brown.vercel.app/. Vercel `dpl_Goe7ssWjpqRDV5TALjnM2ceMgmVL` is Ready. Runtime CI46547466668 succeeded. App/extension confirmation wording now describes selected extras as unchecked on this page. Financial opt-in, source binding, evidence gating and conflict-aware Restore remain unchanged.

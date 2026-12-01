@@ -1,5 +1,11 @@
 # Demo video verification
 
+## V13 native assembly checkpoint — November 30, 2026
+
+The wrapper verifies 94 dependencies and all7284 frame mappings.46 exact pre-encode comparisons pass, including seven archived R14 anchors. Three encoded transition proofs cover144 frames. The editor reviewed41 encoded samples and three native frames; parent and independent review accepted the sampled boundaries. The approved medical capture remains a recorded earlier revision, not current product footage.
+
+The exit proof did not launch below the unchanged4GiB available-memory guard; the last attempt had3.863GiB. No full film was rendered or approved. Complete final audio/packet verification, SRT packaging, final readable-footage coverage and continuous viewing/listening remain pending. The provisional60.9967% coverage calculation is not a final pass. R14 remains the complete delivered film. [Checkpoint hashes and limits](evidence/video-v13-assembly-checkpoint.json).
+
 ## V12 composition proofs — November 30, 2026
 
 Two revised static compositions use frozen v11 pixels at 0.94x without enlargement. Root reviewed native and 640px versions. They remove clipped footer letters and retain the149fee, unchecked membership, source/receipt totals and full result caveat. The first 1.7x fee layout was rejected as soft. The same Google conversation reviewed the revised images and suggested checking the transition at the flush crop edge.

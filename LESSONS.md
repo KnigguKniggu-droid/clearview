@@ -8,6 +8,12 @@
 - Audio sample identity and phrase-aligned frames are distinct from listening. Preserve exact source narration, inspect the encoded frames at the spoken claims, and retain listening/playback as UNKNOWN until actually reviewed.
 - Set UTF-8 explicitly when Python writes Markdown on this Windows host. A default-encoding write introduced curly-quote bytes that failed the UTF-8 link checker. Preserve valid UTF-8 sections while correcting those bytes, then recheck links before packaging.
 
+## Tested-build download identity — November 30
+
+- A public file can match its staging manifest and still be an old extension build. Generate the archive as part of the root build. Compare every file name and byte with the tested extension during staging and again through the actual browser download. A valid manifest alone is insufficient.
+- Measure recovery-action reach from the whole document. A screenshot scrolled to a card cannot establish above-the-fold placement. Test keyboard focus visibility and actual undo at the narrow viewport.
+- Native CDP Enter activation requires the character event data used by the existing harness. A keyDown with only the Enter key code reached focus but did not activate the button; including `text` and `unmodifiedText` as carriage return passed on both builds. Preserve the failed baseline and distinguish harness failures from product failures.
+
 ## Responsive state coverage — November 30
 
 - Recheck layout after mutations. Baseline, review, saved-report, and installation checks missed a post-Apply483px document at320/375px. An automatic minimum width on one grid item widened both columns when source text grew. Give the source grid item `min-width:0` and verify both financial-selection paths through Apply and Restore.
