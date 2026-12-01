@@ -1,6 +1,6 @@
 # Demo video verification
 
-## V11 medical proof — November 30, 2026
+## V11 medical proof â€” November 30, 2026
 
 This bounded proof is 14.4 seconds at native 1080p60. It shows the actual fee and unchecked membership during the matching Liam phrases, then both source and receipt totals with the full caveat. Root verified all 198 manifest files and inspected 29 encoded samples plus four native frames. The approved audio segment retains exact decoded PCM samples. No listening or full-film approval is implied. See [cycle04 media evidence](GOAL_CYCLE_04.md#video-proof) and [compact proof receipt](evidence/video-v11-bounded-proof.json).
 

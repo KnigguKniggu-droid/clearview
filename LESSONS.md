@@ -6,6 +6,7 @@
 - Validate the complete predecessor inventory, including retained records, while copying only its own release files. An omitted chunk otherwise passes superficial checks. Resolve physical output parents on Windows; a junction can bypass lexical path containment.
 - Keep a script-independent recovery shell in new HTML. Test blocked application scripts and styles, keyboard reload, preserved query strings, and disabled JavaScript against the built output. Inspect generated HTML before inferring behavior from changed bundle hashes. This Vite build preserved inline styles; Tailwind added two utilities that changed external asset names.
 - Audio sample identity and phrase-aligned frames are distinct from listening. Preserve exact source narration, inspect the encoded frames at the spoken claims, and retain listening/playback as UNKNOWN until actually reviewed.
+- Set UTF-8 explicitly when Python writes Markdown on this Windows host. A default-encoding write introduced curly-quote bytes that failed the UTF-8 link checker. Preserve valid UTF-8 sections while correcting those bytes, then recheck links before packaging.
 
 ## Responsive state coverage — November 30
 

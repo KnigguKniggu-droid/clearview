@@ -1,6 +1,6 @@
 # Submission and release evidence
 
-## Current release and submission state — November 30, 2026
+## Current release and submission state â€” November 30, 2026
 
 The app and source are public. See [current release evidence](CURRENT_RELEASE.md) for the exact runtime, deployment, test counts, and limits; older dated tables below are historical. R14 remains the latest complete film at 121.4 seconds and 1080p60 with Liam narration. A newer medical proof passes bounded reading-target and audio-identity checks, but full composition and listening remain open. See [video verification](VIDEO_VERIFICATION.md). The owner supplied Kartikeya Lathi as the participant name. Eligibility remains unconfirmed. No public video upload or Devpost submission has been made.
 
