@@ -12,7 +12,9 @@ async function exportJson(page: Page) {
   await tabTo(page, 'summary[aria-label="Export report"]'); await page.keyboard.press('Enter');
   await tabTo(page, '.export-menu button', 'JSON · Reopen in ClearView');
   const pending = page.waitForEvent('download'); await page.keyboard.press('Enter');
-  const file = await pending; return readFile((await file.path())!, 'utf8');
+  const file = await pending;
+  expect(await file.failure()).toBeNull();
+  return readFile((await file.path())!, 'utf8');
 }
 async function chooseFile(page: Page, label: string, text: string) {
   await tabTo(page, 'button', label);
@@ -40,6 +42,61 @@ async function releaseRead(page: Page, value: string) {
 }
 
 for (const width of [320, 1440]) {
+  test(`report export failure and retry replace stale feedback at ${width}px`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 1000 }); await page.goto('/');
+    await expect(page.getByTestId('safe-toggle')).toBeEnabled();
+    await page.getByTestId('safe-toggle').click();
+    const removal = page.getByRole('checkbox', { name: /^Uncheck selected add-on/ });
+    await expect(removal).not.toBeChecked(); await removal.check();
+    await page.getByRole('button', { name: 'Apply Selected Changes' }).click();
+    await expect(page.getByTestId('receipt-monthly')).toHaveText('$0.00');
+    const source = await page.getByTestId('portal-root').innerHTML();
+    const downloadEvents: string[] = [];
+    page.on('download', download => downloadEvents.push(download.suggestedFilename()));
+    const original = JSON.parse(await exportJson(page));
+    await expect(page.locator('.session-notice[role="status"]')).toContainText('JSON report downloaded.');
+
+    await page.evaluate(() => {
+      const create = URL.createObjectURL;
+      URL.createObjectURL = function () {
+        URL.createObjectURL = create;
+        throw new Error('Could not save this local report.');
+      };
+    });
+    await page.getByLabel('Export report', { exact: true }).press('Enter');
+    await tabTo(page, '.export-menu button', 'JSON · Reopen in ClearView');
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('alert')).toContainText('Could not save this local report.');
+    await expect.soft(page.locator('.session-notice[role="status"]')).not.toContainText('report downloaded.');
+    await expect(page.getByLabel('Export report', { exact: true })).toBeFocused();
+    expect(downloadEvents).toEqual(['clearview-audit.json']);
+    expect(await page.getByTestId('portal-root').innerHTML()).toBe(source);
+    await expect(page.getByTestId('portal-root').locator('input[type="checkbox"]')).not.toBeChecked();
+    await expect(page.getByTestId('receipt-monthly')).toHaveText('$0.00');
+    await page.screenshot({ path: testInfo.outputPath('export-failure.png'), fullPage: false, caret: 'initial' });
+
+    const retried = JSON.parse(await exportJson(page));
+    await expect.soft(page.getByRole('alert')).toHaveCount(0);
+    await expect(page.locator('.session-notice[role="status"]')).toContainText('JSON report downloaded.');
+    await expect(page.getByLabel('Export report', { exact: true })).toBeFocused();
+    // Each live export has a fresh envelope timestamp; its evidence must stay identical.
+    const { createdAt: originalCreatedAt, ...originalEvidence } = original;
+    const { createdAt: retryCreatedAt, ...retryEvidence } = retried;
+    expect(Number.isFinite(Date.parse(originalCreatedAt))).toBe(true);
+    expect(Date.parse(retryCreatedAt)).toBeGreaterThanOrEqual(Date.parse(originalCreatedAt));
+    expect(retryEvidence).toEqual(originalEvidence);
+    expect(downloadEvents).toEqual(['clearview-audit.json', 'clearview-audit.json']);
+    expect(await page.getByTestId('portal-root').innerHTML()).toBe(source);
+    await expect(page.getByTestId('portal-root').locator('input[type="checkbox"]')).not.toBeChecked();
+    await expect.soft(page.getByTestId('safe-toggle')).toBeEnabled();
+    await page.screenshot({ path: testInfo.outputPath('export-retry.png'), fullPage: false, caret: 'initial' });
+    await tabTo(page, '[data-testid="safe-toggle"]'); await page.keyboard.press('Enter');
+    await expect(page.getByTestId('safe-toggle')).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.getByTestId('portal-root').locator('input[type="checkbox"]')).toBeChecked();
+    await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
+    await expect(page.getByTestId('portal-root').locator('[data-clearview-badge]')).toHaveCount(0);
+  });
+
   test(`keyboard report export returns to its summary at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 }); await page.goto('/');
     await expect(page.getByTestId('safe-toggle')).toBeEnabled();

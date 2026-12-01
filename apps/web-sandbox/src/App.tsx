@@ -242,6 +242,7 @@ function Workspace() {
   };
   const exportReport = (format: 'json' | 'markdown') => {
     if (!displayedReport) return;
+    setError(''); setNotice('');
     try {
       const value = view === 'report' && imported ? imported : createAuditExport(displayedReport, {sourceLabel: selected.label + ' · Simulated portal', sourceKind: 'sample', origin: location.origin});
       saveFile('clearview-audit.' + (format === 'json' ? 'json' : 'md'), format === 'json' ? JSON.stringify(value, null, 2) : formatAuditMarkdown(value), format === 'json' ? 'application/json' : 'text/markdown;charset=utf-8');
