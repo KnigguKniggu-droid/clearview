@@ -13,11 +13,11 @@ import { GuardPanel } from './components/GuardPanel';
 import { RepairDialog } from './components/RepairDialog';
 import { InstallExtension } from './components/InstallExtension';
 import { useAuditMotion } from './hooks/useAuditMotion';
+import { readView, viewUrl, type View } from './viewUrl';
 import './hooks/auditMotion.css';
 import './portals/portals.css';
 
 type Scenario = 'medical' | 'subscription' | 'senior' | 'utility';
-type View = 'workspace' | 'report' | 'install';
 type RemovalCandidate = { findingId: string; item: FinancialCommitment; source: HTMLElement; checkbox: HTMLInputElement };
 function uniqueSource(root: HTMLElement, id: string): HTMLElement | undefined {
   const matches = Array.from(root.querySelectorAll<HTMLElement>('[data-clearview-id]')).filter(element => element.dataset.clearviewId === id);
@@ -78,7 +78,7 @@ export default function App() {
   return <Workspace />;
 }
 function Workspace() {
-  const [view, setView] = useState<View>('workspace');
+  const [view, setView] = useState<View>(() => readView(location.search));
   const [scenario, setScenario] = useState<Scenario>('medical');
   const [generation, setGeneration] = useState(0);
   const [report, setReport] = useState<AuditReport | null>(null);
@@ -121,12 +121,12 @@ function Workspace() {
     pendingFocus.current = null;
     if (request && request.sequence === importSequence.current && request.intent === focusIntent.current) request.target()?.focus();
   });
-  const contentStart = () => main.current?.querySelector<HTMLElement>('h1') ?? main.current;
+  const contentStart = useCallback(() => main.current?.querySelector<HTMLElement>('h1') ?? main.current, []);
   const recoveryControl = (opener: HTMLElement | null) => opener?.isConnected && !opener.matches(':disabled') && opener.getClientRects().length
     ? opener : main.current?.querySelector<HTMLElement>('.toolbar-actions > button:not(:disabled), .report-empty > .primary-button:not(:disabled)') ?? contentStart();
-  const queueFocus = (target: () => HTMLElement | null, sequence = importSequence.current, intent = focusIntent.current) => {
+  const queueFocus = useCallback((target: () => HTMLElement | null, sequence = importSequence.current, intent = focusIntent.current) => {
     pendingFocus.current = { sequence, intent, target };
-  };
+  }, []);
   const openReport = (opener: HTMLElement) => { importOpener.current = opener; upload.current?.click(); };
   const dismissError = () => { queueFocus(() => recoveryControl(errorOpener.current)); setError(''); };
   const selected = scenarios.find(item => item.id === scenario) ?? scenarios[0];
@@ -168,11 +168,15 @@ function Workspace() {
     };
   }, [view, scenario, generation, scan]);
 
-  const clearSession = () => {
+  const clearSession = useCallback(() => {
     if (root.current && snapshot.current) revertSafeMode(root.current, snapshot.current);
     snapshot.current = null; removalEvidence.current = []; setBaseline(null); setReport(null); setReview(null); setSelectedSource(null);
-  };
-  const navigate = (next: View) => {
+  }, []);
+  const changeView = useCallback((next: View, recordHistory = true) => {
+    if (recordHistory && next !== view) window.history.pushState(window.history.state, '', viewUrl(window.location.href, next));
+    setView(next);
+  }, [view]);
+  const navigate = useCallback((next: View, recordHistory = true) => {
     importSequence.current++;
     importOpener.current = null; errorOpener.current = null;
     if (next !== 'install') {
@@ -181,15 +185,29 @@ function Workspace() {
     }
     if (upload.current) upload.current.value = '';
     if (next !== view) clearSession();
-    setView(next); setError(''); setNotice(''); setLoadingFile(false);
-  };
+    changeView(next, recordHistory); setError(''); setNotice(''); setLoadingFile(false);
+  }, [view, clearSession, changeView, contentStart, queueFocus]);
+  useEffect(() => {
+    const onPopState = () => {
+      const next = readView(window.location.search);
+      if (next !== view) { navigate(next, false); return; }
+      // Native fragment history does not change the view. Cancel pending file
+      // work without clearing the current feedback or moving keyboard focus.
+      importSequence.current++;
+      importOpener.current = null; pendingFocus.current = null;
+      if (upload.current) upload.current.value = '';
+      setLoadingFile(false);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [navigate, view]);
   const reset = (next = scenario) => {
     exportAttempt.current = 0;
     importSequence.current++; setLoadingFile(false);
     importOpener.current = null; errorOpener.current = null;
     if (upload.current) upload.current.value = '';
     clearSession(); setScenario(next); setGeneration(value => value + 1);
-    setView('workspace'); setError(''); setNotice(next === scenario ? 'Sample restored to its starting state.' : '');
+    changeView('workspace'); setError(''); setNotice(next === scenario ? 'Sample restored to its starting state.' : '');
   };
   const rescan = () => {
     setSelectedSource(null);
@@ -268,7 +286,7 @@ function Workspace() {
       if (file.size > AUDIT_EXPORT_LIMITS.maxBytes) throw new Error('This report is too large. Choose a ClearView JSON export smaller than 1 MB.');
       const value = parseAuditExport(await file.text());
       if (sequence !== importSequence.current) return;
-      clearSession(); setImported(value); setView('report');
+      clearSession(); setImported(value); changeView('report');
       opened = true;
       setNotice('Report opened locally. This is a saved snapshot; it cannot change a live page.');
     } catch (cause) {

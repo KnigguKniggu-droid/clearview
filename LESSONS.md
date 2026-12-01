@@ -261,3 +261,10 @@ For live report exports, compare the complete evidence separately from the inten
 - A finished encode can fail at a later resource-admission check. Preserve the failed receipt. Recover only from a verified exact boundary with a separate output and unchanged admission policy. Cycle 22 reused the completed video for copy-mux and final QA; it did not rerender.
 - On this Windows host, Python Path.read_text() used the default code page and corrupted existing UTF-8 punctuation when the text was rewritten. Explicit encoding='utf-8' on both read and write fixed the reviewed documents. Check actual code points when terminal display and file encoding are uncertain.
 - A native player review caught a stale context sentence that static package checks missed. Verify the visible recording description after rebuilding the package. Audio levels and packet identity do not establish natural pacing or intelligibility.
+
+## Cycle 26: view history and evidence boundaries
+
+- Route every view writer through the same URL transition helper. Reset and successful asynchronous import matter as much as navigation buttons. Back/Forward must not create new history entries. Keep report contents and financial selections out of persistent URL/storage state.
+- A popstate event can represent native fragment history in the same view. Do not clear existing feedback, repair ownership or focus for that event. Invalidate pending imports without converting a skip-link Back action into a new-view reset.
+- A screenshot cannot establish Reload behavior or semantic selected state. Verify behavior natively and inspect the relevant accessible state. Google's guide-selection claim was contradicted by both the actual screenshot and aria-pressed values.
+- Available source frames do not prove a better edit. The proposed 18-frame Review delay added no new action and reduced the following view's exposure. ASR endpoints were not exact acoustic boundaries. Retain the current cut until a concrete benefit justifies a proof.
