@@ -9,6 +9,7 @@ import { beforeDeadline, PageRequestTimeout } from './requestDeadline';
 import { installedBuild } from './installedBuild';
 
 type Filter = 'all' | 'money' | 'readability';
+type PendingFocus = { requestEpoch: number; trigger: HTMLButtonElement; cancelled: boolean };
 type ReportState = { tabId: number; documentToken: string; reportId: string; url: string; report: AuditReport; selectedMonthlyOptionIds: string[] };
 const filters: { value: Filter; label: string }[] = [
   { value: 'all', label: 'All items' }, { value: 'money', label: 'Charges & choices' },
@@ -134,12 +135,14 @@ export function SidePanelApp() {
   const epoch = useRef(0);
   const exportAttempt = useRef(0);
   const tabId = useRef<number | null>(null);
+  const tabWindowId = useRef<number | null>(null);
   const reviewRegion = useRef<HTMLElement>(null);
   const primaryAction = useRef<HTMLButtonElement>(null);
   const scanAction = useRef<HTMLButtonElement>(null);
   const recoveryAction = useRef<HTMLButtonElement>(null);
   const summaryTitle = useRef<HTMLHeadingElement>(null);
-  const recoveryFocus = useRef<{ requestEpoch: number; trigger: HTMLButtonElement; cancelled: boolean } | null>(null);
+  const recoveryFocus = useRef<PendingFocus | null>(null);
+  const applyFocus = useRef<PendingFocus | null>(null);
   const retryAction = useRef<HTMLButtonElement>(null);
   const focusAfterLookup = useRef(false);
   const focusAfterApply = useRef(false);
@@ -180,15 +183,18 @@ export function SidePanelApp() {
     void run('scan');
   }
   useEffect(() => {
-    const cancelFocus = () => { if (recoveryFocus.current) recoveryFocus.current.cancelled = true; };
+    const pendingFocus = () => [recoveryFocus.current, applyFocus.current];
+    const cancelFocus = () => { for (const pending of pendingFocus()) if (pending) pending.cancelled = true; };
     const onFocus = (event: FocusEvent) => {
-      const pending = recoveryFocus.current;
       // Disabling or removing the initiating button can send native focus to the body.
-      if (pending && event.target !== pending.trigger && event.target !== document.body && event.target !== document.documentElement) cancelFocus();
+      for (const pending of pendingFocus()) {
+        if (pending && event.target !== pending.trigger && event.target !== document.body && event.target !== document.documentElement) pending.cancelled = true;
+      }
     };
     const onPointer = (event: PointerEvent) => {
-      const pending = recoveryFocus.current;
-      if (pending && (!(event.target instanceof Node) || !pending.trigger.contains(event.target))) cancelFocus();
+      for (const pending of pendingFocus()) {
+        if (pending && (!(event.target instanceof Node) || !pending.trigger.contains(event.target))) pending.cancelled = true;
+      }
     };
     const onKey = (event: KeyboardEvent) => { if (event.key === 'Tab') cancelFocus(); };
     const onVisibility = () => { if (document.hidden) cancelFocus(); };
@@ -199,6 +205,7 @@ export function SidePanelApp() {
     window.addEventListener('blur', cancelFocus);
     return () => {
       recoveryFocus.current = null;
+      applyFocus.current = null;
       document.removeEventListener('focusin', onFocus, true);
       document.removeEventListener('pointerdown', onPointer, true);
       document.removeEventListener('keydown', onKey, true);
@@ -217,10 +224,15 @@ export function SidePanelApp() {
   }, [busy, result, stale]);
   useEffect(() => { if (reviewOpen) focusReview(); }, [reviewOpen]);
   useEffect(() => {
-    if (!busy && focusAfterApply.current) {
-      focusAfterApply.current = false;
-      primaryAction.current?.focus();
-    }
+    if (busy) return;
+    const pending = applyFocus.current;
+    const succeeded = focusAfterApply.current;
+    applyFocus.current = null;
+    focusAfterApply.current = false;
+    if (!succeeded || !pending || pending.cancelled || pending.requestEpoch !== epoch.current) return;
+    const focused = document.activeElement;
+    if (focused !== pending.trigger && focused !== document.body && focused !== document.documentElement) return;
+    primaryAction.current?.focus();
   }, [busy, result]);
   useEffect(() => {
     if (!focusAfterLookup.current) return;
@@ -249,6 +261,7 @@ export function SidePanelApp() {
       setSelection([]);
       setReviewOpen(false);
       focusAfterApply.current = false;
+      applyFocus.current = null;
       recoveryFocus.current = null;
       setStale(false);
       setOperation(undefined);
@@ -259,15 +272,21 @@ export function SidePanelApp() {
         const next = await beforeDeadline(activeTab(), Date.now() + 15000);
         if (!disposed && request === epoch.current) {
           tabId.current = next.id;
+          tabWindowId.current = next.windowId ?? null;
           setTab(next);
         }
       } catch (failure) {
         if (!disposed && request === epoch.current) setError(friendlyError(failure));
       }
     }
-    const onActivated = () => {
+    const onActivated = (activeInfo: chrome.tabs.TabActiveInfo) => {
       if (recoveryFocus.current) recoveryFocus.current.cancelled = true;
-      if (!boundToPage) void updateTab();
+      if (applyFocus.current) applyFocus.current.cancelled = true;
+      if (boundToPage) return;
+      if (tabWindowId.current !== null && (activeInfo.windowId !== tabWindowId.current || activeInfo.tabId === tabId.current)) return;
+      // Invalidate synchronously before any outstanding source lookup can
+      // authorize a mutation. Unknown window identity must fail closed too.
+      void updateTab();
     };
     const onUpdated = (id: number, change: chrome.tabs.TabChangeInfo) => {
       if (id !== tabId.current) return;
@@ -316,6 +335,7 @@ export function SidePanelApp() {
         throw new Error('Open a regular http or https webpage and click the ClearView toolbar icon on that tab. Browser pages cannot be audited.');
       }
       tabId.current = current.id;
+      tabWindowId.current = current.windowId ?? null;
       setTab(current);
       if (action === 'scan') {
         await beforeDeadline(chrome.scripting.executeScript({ target: { tabId: current.id }, files: ['contentScript.js'] }), deadline);
@@ -353,7 +373,7 @@ export function SidePanelApp() {
         setStale(false);
         setOperation(response.operation);
       }
-      setTab({ id: current.id, title: response.title || current.title, url: response.url });
+      setTab({ ...current, title: response.title || current.title, url: response.url });
       if (action === 'locate') {
         setLocatedId(clearviewId ?? null);
         const source = response.report.financialCommitments.find(item => item.clearviewId === clearviewId)?.label
@@ -474,7 +494,7 @@ export function SidePanelApp() {
         {!report.safeModeActive && <section ref={reviewRegion} id="change-review" hidden={!reviewOpen} tabIndex={-1} className="repair-preview card" aria-labelledby="repair-title"><h2 id="repair-title">{stale ? 'Previous review — rescan needed' : 'Review suggested changes'}</h2><p className="selection-explanation">{stale ? <><strong>This review is from the last scan.</strong> The earlier selection is shown below. It does not confirm which changes were applied. Scan again before choosing changes.</> : <><strong>Nothing applied yet from this review.</strong> A checked box selects a proposed change. It does not mean the change is already applied. Use Apply Selected Changes to make the selected changes.</>}</p><p>Read each choice before applying. Issue filters do not change this selection. Optional extras are not selected by default.</p>{[{ financial: false, title: 'Make the page easier to read and use' }, { financial: true, title: 'Optional extras — your choice' }].map(group => {
           const choices = repairable.filter(item => (item.ruleId === 'DP-001') === group.financial);
           return choices.length > 0 && <fieldset key={group.title} disabled={busy || stale}><legend>{group.title}</legend>{group.financial && <p>Check a change only if you want to uncheck that option on the page.</p>}{choices.map(item => <label className="repair-option" data-rule={item.ruleId} key={item.id}><input type="checkbox" checked={selection.includes(item.id)} onChange={event => choose(item.id, event.target.checked)} /><span><strong>{group.financial ? 'Uncheck this option' : item.title}</strong><span>{item.evidenceText || item.recommendedAction}</span><span className="repair-outcome">{group.financial ? 'If applied, this unchecks the option on this page. Check the final checkout totals. It does not cancel a subscription.' : repairOutcome(item)}</span></span></label>)}</fieldset>;
-        })}<p>{stale && 'Earlier selection: '}{selection.length} {selection.length === 1 ? 'change selected' : 'changes selected'}.{stale ? ' Scan again to confirm the page’s state.' : ' Only the selected changes will be applied to this page.'}</p><button className="apply-button" disabled={busy || stale || selection.length === 0} onClick={() => { void run('apply'); }}><Check size={21} aria-hidden="true" />Apply Selected Changes</button><button className="cancel-review" disabled={busy} onClick={cancelReview}>{stale ? 'Close Review' : 'Cancel Review'}</button></section>}
+        })}<p>{stale && 'Earlier selection: '}{selection.length} {selection.length === 1 ? 'change selected' : 'changes selected'}.{stale ? ' Scan again to confirm the page’s state.' : ' Only the selected changes will be applied to this page.'}</p><button className="apply-button" disabled={busy || stale || selection.length === 0} onClick={event => { applyFocus.current = { requestEpoch: epoch.current + 1, trigger: event.currentTarget, cancelled: document.activeElement !== event.currentTarget }; void run('apply'); }}><Check size={21} aria-hidden="true" />Apply Selected Changes</button><button className="cancel-review" disabled={busy} onClick={cancelReview}>{stale ? 'Close Review' : 'Cancel Review'}</button></section>}
         <section className="audit" aria-labelledby="audit-title">
           <div className="section-title"><ShieldAlert size={23} aria-hidden="true" /><h2 id="audit-title">{stale ? 'Items from the last scan' : 'Items to review'}</h2><span className="count">{report.findings.length}</span></div>
           <div className="filters" aria-label="Filter issues">{filters.map(item => <button key={item.value} data-filter={item.value} aria-pressed={filter === item.value} onClick={() => { setFilter(item.value); setVisibleCount(PAGE_SIZE); }}>{item.label}</button>)}</div>

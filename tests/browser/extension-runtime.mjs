@@ -258,6 +258,20 @@ try {
   await until(() => panel.evaluate(`document.querySelector('.safe-button')?.classList.contains('active')===true`), 'selected readability repairs');
   await until(() => panel.evaluate(`document.activeElement === document.querySelector('.safe-button') && document.activeElement.textContent === 'Restore Original Page'`), 'focus returns to Restore');
   receipt.checks.push({ name: 'Apply Selected Changes returns focus to Restore Original Page', passed: true });
+  // Exercise a real browser activation from a different owned window. The
+  // inspected source and its Restore path must survive this unrelated event.
+  const originalWindow = await panel.evaluate('chrome.windows.getCurrent().then(window => window.id)');
+  const retainedReport = await panel.evaluate(`({source:document.querySelector('.page-title')?.textContent,summary:document.querySelector('.summary-card')?.textContent,restore:document.querySelector('.safe-button')?.textContent})`);
+  const otherWindow = await worker.evaluate(async () => {
+    const created = await chrome.windows.create({ url: 'http://127.0.0.1:4173/?standalone=medical', focused: false });
+    await chrome.tabs.create({ windowId: created.id, url: 'http://127.0.0.1:4173/?standalone=telecom', active: true });
+    return created.id;
+  });
+  await sleep(700);
+  const afterOtherActivation = await panel.evaluate(`({source:document.querySelector('.page-title')?.textContent,summary:document.querySelector('.summary-card')?.textContent,restore:document.querySelector('.safe-button')?.textContent})`);
+  if (JSON.stringify(afterOtherActivation) !== JSON.stringify(retainedReport) || afterOtherActivation.restore !== 'Restore Original Page') throw new Error('Another window activation discarded the inspected report or Restore.');
+  receipt.checks.push({name:'Actual unrelated-window tab activation preserves applied report and Restore',originalWindow,otherWindow,passed:true});
+  await worker.evaluate(windowId => chrome.windows.remove(windowId), otherWindow);
   const keptChoice = await page.locator('input[type=checkbox]').isChecked();
   if (!keptChoice || !await page.locator('input[placeholder]').first().getAttribute('aria-label')) throw new Error('Readability repair did not preserve the intended add-on.');
   receipt.checks.push({ name: 'Default selection repairs access while preserving chosen subscription', passed: true });

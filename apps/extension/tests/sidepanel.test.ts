@@ -26,7 +26,7 @@ beforeEach(async () => {
   removedMonthlyOptionIds = [];
   sendMessage = vi.fn(async (_id: number, message: GuardRequest): Promise<GuardResponse> => failedApply && message.action === 'apply' ? { ok: false, code: 'STALE_REPORT', error: 'The page changed after this review. Scan page again.' } : response());
   const event = () => ({ addListener: vi.fn(), removeListener: vi.fn() });
-  vi.stubGlobal('chrome', { tabs: { query: vi.fn(async () => [{ id: 1, url: 'https://example.test/checkout', title: 'Checkout' }]), sendMessage, onActivated: event(), onUpdated: event(), onRemoved: event() }, scripting: { executeScript: vi.fn(async () => []) } });
+  vi.stubGlobal('chrome', { tabs: { query: vi.fn(async () => [{ id: 1, windowId: 1, url: 'https://example.test/checkout', title: 'Checkout' }]), sendMessage, onActivated: event(), onUpdated: event(), onRemoved: event() }, scripting: { executeScript: vi.fn(async () => []) } });
   const container = document.createElement('div');
   document.body.append(container);
   root = createRoot(container);
@@ -543,6 +543,7 @@ it('keeps export attempt numbering across rescans and does not count a disabled 
 it('resets export attempts only when the existing tab-context reset runs', async () => {
   mockReportExport();
   await click('.export-button');
+  vi.mocked(chrome.tabs.query).mockResolvedValue([{ id: 2, windowId: 1, url: 'https://example.test/checkout', title: 'Second checkout' } as chrome.tabs.Tab]);
   const onActivated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls[0][0];
   await act(async () => { onActivated({ tabId: 2, windowId: 1 }); });
   expect(document.querySelector('.export-button')).toBeNull();
@@ -550,6 +551,108 @@ it('resets export attempts only when the existing tab-context reset runs', async
   await click('.scan-button');
   await click('.export-button');
   expect(document.querySelector('.notice')?.textContent).toContain('Export attempt 1.');
+});
+
+it('keeps an applied report and Restore when a different window activates a tab', async () => {
+  report = { ...report, safeModeActive: true, repairState: 'active', repairSummary: { applied: 1, nodes: 1, skipped: 0, conflicted: 0 } };
+  await click('.scan-button');
+  sendMessage.mockClear();
+  vi.mocked(chrome.scripting.executeScript).mockClear();
+  const activated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls.at(-1)![0];
+  await act(async () => { activated({ tabId: 99, windowId: 90 }); });
+  expect(document.querySelector('.safe-button')?.textContent).toBe('Restore Original Page');
+  expect(document.querySelector('#summary-title')?.textContent).toBe('Your selected changes were applied');
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+  await click('.safe-button');
+  expect(sendMessage.mock.calls.at(-1)![0]).toBe(1);
+  expect(sendMessage.mock.calls.at(-1)![1].action).toBe('revert');
+});
+
+it.each([1, 99])('keeps review consent and export history when activation does not change this inspector source (tab=%s)', async activatedTabId => {
+  mockReportExport();
+  await click('.export-button');
+  await click('.safe-button');
+  await click('[data-rule="DP-001"] input');
+  await click('.filters button[data-filter="money"]');
+  sendMessage.mockClear();
+  const activated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls.at(-1)![0];
+  await act(async () => { activated({ tabId: activatedTabId, windowId: activatedTabId === 1 ? 1 : 90 }); });
+  expect(document.querySelector<HTMLElement>('#change-review')?.hidden).toBe(false);
+  expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')?.checked).toBe(true);
+  expect(document.querySelector('.filters button[data-filter="money"]')?.getAttribute('aria-pressed')).toBe('true');
+  expect(sendMessage).not.toHaveBeenCalled();
+  await click('.export-button');
+  expect(document.querySelector('.notice')?.textContent).toContain('Export attempt 2.');
+});
+
+it('accepts a pending Apply reply when another window activates a tab', async () => {
+  await click('.safe-button');
+  let finish!: (value: GuardResponse) => void;
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  await click('.apply-button');
+  const activated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls.at(-1)![0];
+  await act(async () => { activated({ tabId: 99, windowId: 90 }); });
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')?.disabled).toBe(true);
+  report = { ...report, safeModeActive: true, repairState: 'active', repairSummary: { applied: 1, nodes: 1, skipped: 0, conflicted: 0 } };
+  await act(async () => { finish(response()); });
+  expect(document.querySelector('.safe-button')?.textContent).toBe('Restore Original Page');
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')?.disabled).toBe(false);
+});
+
+it.each([1, undefined])('invalidates a pending Apply before its stale initial lookup resolves after activation (window=%s)', async windowId => {
+  const original = { id: 1, windowId, url: 'https://example.test/checkout', title: 'Checkout' } as chrome.tabs.Tab;
+  const next = { id: 2, windowId: 1, url: 'https://other.test/', title: 'Other page' } as chrome.tabs.Tab;
+  vi.mocked(chrome.tabs.query).mockResolvedValue([original]);
+  await click('.scan-button');
+  await click('.safe-button');
+  sendMessage.mockClear();
+  let finishApplyLookup!: (value: chrome.tabs.Tab[]) => void;
+  let finishActivationLookup!: (value: chrome.tabs.Tab[]) => void;
+  vi.mocked(chrome.tabs.query)
+    .mockImplementationOnce(() => new Promise<chrome.tabs.Tab[]>(resolve => { finishApplyLookup = resolve; }))
+    .mockImplementationOnce(() => new Promise<chrome.tabs.Tab[]>(resolve => { finishActivationLookup = resolve; }))
+    .mockResolvedValue([next]);
+  await click('.apply-button');
+  const activated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls.at(-1)![0];
+  await act(async () => { activated({ tabId: 2, windowId: 1 }); });
+  await act(async () => { finishApplyLookup([original]); });
+  const mutationCalls = sendMessage.mock.calls.filter(([, message]) => message.action === 'apply');
+  await act(async () => { finishActivationLookup([next]); });
+  expect(mutationCalls).toEqual([]);
+  expect(document.querySelector('#summary-title')).toBeNull();
+  expect(document.querySelector('.page-context strong')?.textContent).toBe('Other page');
+});
+
+it('closes the old review immediately while the newly activated source lookup is pending', async () => {
+  await click('.safe-button');
+  let finish!: (value: chrome.tabs.Tab[]) => void;
+  vi.mocked(chrome.tabs.query)
+    .mockImplementationOnce(() => new Promise<chrome.tabs.Tab[]>(resolve => { finish = resolve; }))
+    .mockResolvedValue([{ id: 2, windowId: 1, url: 'https://other.test/', title: 'Other page' } as chrome.tabs.Tab]);
+  const activated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls.at(-1)![0];
+  sendMessage.mockClear();
+  await act(async () => { activated({ tabId: 2, windowId: 1 }); });
+  expect(document.querySelector('.apply-button')).toBeNull();
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')?.disabled).toBe(true);
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(document.querySelector('#summary-title')).toBeNull();
+  await act(async () => { finish([{ id: 2, windowId: 1, url: 'https://other.test/', title: 'Other page' } as chrome.tabs.Tab]); });
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(document.querySelector('#summary-title')).toBeNull();
+});
+
+it('does not let a late initial lookup replace a newer source activation', async () => {
+  let finish!: (value: chrome.tabs.Tab[]) => void;
+  vi.mocked(chrome.tabs.query)
+    .mockImplementationOnce(() => new Promise<chrome.tabs.Tab[]>(resolve => { finish = resolve; }))
+    .mockResolvedValue([{ id: 2, windowId: 1, url: 'https://other.test/', title: 'Other page' } as chrome.tabs.Tab]);
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'initial-activation-race' })); });
+  const activated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls.at(-1)![0];
+  await act(async () => { activated({ tabId: 2, windowId: 1 }); });
+  expect(document.querySelector('.page-context strong')?.textContent).toBe('Other page');
+  await act(async () => { finish([{ id: 1, windowId: 1, url: 'https://example.test/checkout', title: 'Old page' } as chrome.tabs.Tab]); });
+  expect(document.querySelector('.page-context strong')?.textContent).toBe('Other page');
 });
 
 it('shows the plain-language summary and keeps technical references collapsed', () => {
@@ -734,6 +837,49 @@ it('returns focus to Restore after Apply and preserves the rollback action', asy
   expect(document.querySelector<HTMLElement>('#change-review')!.hidden).toBe(true);
 });
 
+it.each(['.how-to-help summary', '.filters button[data-filter="money"]'])('preserves moved focus after a delayed Apply completes at %s', async selector => {
+  await click('.safe-button');
+  let finish!: (value: GuardResponse) => void;
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  document.querySelector<HTMLButtonElement>('.apply-button')!.focus();
+  await click('.apply-button');
+  const destination = document.querySelector<HTMLElement>(selector)!;
+  destination.focus();
+  report = { ...report, safeModeActive: true, repairState: 'active', repairSummary: { applied: 1, nodes: 1, skipped: 0, conflicted: 0 } };
+  await act(async () => { finish(response()); });
+  expect(document.querySelector('.safe-button')?.textContent).toBe('Restore Original Page');
+  expect(document.activeElement).toBe(destination);
+});
+
+it.each(['Tab', 'window blur', 'outside pointer'] as const)('does not return Apply focus after attention moves via %s', async movement => {
+  await click('.safe-button');
+  let finish!: (value: GuardResponse) => void;
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  const trigger = document.querySelector<HTMLButtonElement>('.apply-button')!;
+  trigger.focus();
+  await click('.apply-button');
+  if (movement === 'Tab') trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+  else if (movement === 'window blur') window.dispatchEvent(new Event('blur'));
+  else document.querySelector('.how-to-help')!.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+  focusDocumentBody();
+  report = { ...report, safeModeActive: true, repairState: 'active', repairSummary: { applied: 1, nodes: 1, skipped: 0, conflicted: 0 } };
+  await act(async () => { finish(response()); });
+  expect(document.activeElement).toBe(document.body);
+  expect(document.querySelector('.safe-button')?.textContent).toBe('Restore Original Page');
+});
+
+it('returns Apply focus after native disabling moves focus to the body without user movement', async () => {
+  await click('.safe-button');
+  let finish!: (value: GuardResponse) => void;
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  document.querySelector<HTMLButtonElement>('.apply-button')!.focus();
+  await click('.apply-button');
+  focusDocumentBody();
+  report = { ...report, safeModeActive: true, repairState: 'active', repairSummary: { applied: 1, nodes: 1, skipped: 0, conflicted: 0 } };
+  await act(async () => { finish(response()); });
+  expect(document.activeElement).toBe(document.querySelector('.safe-button'));
+});
+
 it('shows selected and removed extra amounts only when the content response verifies their identities', async () => {
   expect(document.querySelector('.extra-summary')).toBeNull();
   const extra = report.financialCommitments.find(item => item.cadence === 'monthly')!;
@@ -877,6 +1023,7 @@ async function applyResult(operation = completeApply, result: Partial<AuditRepor
   await click('.safe-button');
   report = { ...report, safeModeActive: true, repairState: 'active', repairSummary: { applied: operation.applied, nodes: operation.appliedNodes, skipped: 0, conflicted: 0 }, ...result };
   sendMessage.mockResolvedValueOnce(response(operation));
+  document.querySelector<HTMLButtonElement>('.apply-button')!.focus();
   await click('.apply-button');
 }
 

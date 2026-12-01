@@ -5,6 +5,13 @@ import { auditContrast } from './contrast';
 import type { AuditFinding, AuditReport, AuditRoot, ElementRepairRecord, RepairOptions, RepairSnapshot } from './types';
 
 interface AttributePatch { before: string | null; after: string | null }
+interface HighlightPropertyPatch { before: string; beforePriority: string; after: string; afterPriority: string }
+interface HighlightRecord {
+  timer: ReturnType<typeof setTimeout>;
+  animation?: Animation;
+  properties: Map<string, HighlightPropertyPatch>;
+  hadStyle: boolean;
+}
 type OwnedProperty = 'checked' | 'style' | 'aria-label' | 'role' | 'tabindex';
 function signatureAfterWrite(signature: string, property: OwnedProperty, value: string | null | boolean): string {
   const evidence = JSON.parse(signature) as { attributes: Record<string, string | null>; checked?: boolean; accessibleName: string };
@@ -55,15 +62,29 @@ function sameCheckboxEvidence(element: HTMLElement, evidence: CheckboxEvidence):
 function ownsChecked(entry: RuntimeRecord): boolean {
   return Boolean(entry.checked && (entry.element as HTMLInputElement).checked === entry.checked.after && sameCheckboxEvidence(entry.element, entry.checked.evidence));
 }
+function restoreOwnedHighlightProperties(style: CSSStyleDeclaration, highlight: HighlightRecord): void {
+  for (const [property, patch] of highlight.properties) {
+    if (style.getPropertyValue(property) !== patch.after || style.getPropertyPriority(property) !== patch.afterPriority) continue;
+    if (patch.before) style.setProperty(property, patch.before, patch.beforePriority);
+    else style.removeProperty(property);
+  }
+}
 function currentAttribute(element: HTMLElement, name: string): string | null {
   const highlight = highlights.get(element);
   if (name !== 'style') return element.getAttribute(name);
   if (!highlight) return element.style.cssText;
   const style = element.ownerDocument.createElement('div').style;
   style.cssText = element.style.cssText;
-  if (highlight.outline) style.setProperty('outline', highlight.outline, highlight.priority); else style.removeProperty('outline');
-  if (highlight.offset) style.setProperty('outline-offset', highlight.offset, highlight.offsetPriority); else style.removeProperty('outline-offset');
+  restoreOwnedHighlightProperties(style, highlight);
   return style.cssText;
+}
+function retireInvalidKeyboardRepair(root: AuditRoot, entry: RuntimeRecord): void {
+  if (!entry.keyListener) return;
+  const { element } = entry;
+  if (inScope(root, element) && element.getAttribute('role') === entry.patches.get('role')?.after
+    && element.getAttribute('tabindex') === '0' && canRepairKeyboardControl(root, element, true)) return;
+  element.removeEventListener('keydown', entry.keyListener);
+  delete entry.keyListener;
 }
 function plannedStyle(element: HTMLElement): string {
   const source=element.style;
@@ -89,6 +110,7 @@ export function getRepairStatus(root: AuditRoot): Pick<AuditReport, 'safeModeAct
   const data = snapshot && runtime.get(snapshot);
   const repairSummary = { applied: 0, skipped: 0, conflicted: 0, nodes: 0 };
   if (!snapshot || !data) return { safeModeActive: false, repairState: 'inactive', repairSummary };
+  for (const entry of data.records) retireInvalidKeyboardRepair(root, entry);
   for (const outcome of snapshot.outcomes) {
     if (outcome.status === 'applied') repairSummary.applied++;
     else if (outcome.status === 'skipped') repairSummary.skipped++;
@@ -99,6 +121,7 @@ export function getRepairStatus(root: AuditRoot): Pick<AuditReport, 'safeModeAct
   repairSummary.nodes = owned.length;
   const lostMutation = changed.some(entry => !inScope(root, entry.element)
     || entry.checked && !ownsChecked(entry)
+    || entry.record.addedKeyListener && !entry.keyListener
     || [...entry.patches].some(([name, patch]) => currentAttribute(entry.element, name) !== patch.after));
   // An obsolete badge must not continue to claim success after a host update.
   for (const entry of changed) if (!hasOwnedPatch(root, entry)) entry.badge?.remove();
@@ -254,8 +277,9 @@ export function applySafeMode(root: AuditRoot, report: AuditReport, options: Rep
           continue;
         }
         entry.keyListener = (event: Event) => {
+          retireInvalidKeyboardRepair(root, entry);
           const key = event as KeyboardEvent;
-          if (event.target === element && !key.repeat && !element.hasAttribute('disabled') && element.getAttribute('aria-disabled') !== 'true' && (key.key === 'Enter' || key.key === ' ')) {
+          if (entry.keyListener && !event.defaultPrevented && event.target === element && !key.repeat && !element.hasAttribute('disabled') && element.getAttribute('aria-disabled') !== 'true' && (key.key === 'Enter' || key.key === ' ')) {
             event.preventDefault(); element.click();
           }
         };
@@ -317,13 +341,12 @@ export function revertSafeMode(root: AuditRoot, snapshot: RepairSnapshot): void 
   }
   active.delete(root); runtime.delete(snapshot);
 }
-const highlights=new WeakMap<HTMLElement,{timer:ReturnType<typeof setTimeout>;animation?:Animation;outline:string;priority:string;offset:string;offsetPriority:string;hadStyle:boolean}>();
+const highlights=new WeakMap<HTMLElement,HighlightRecord>();
 function clearHighlight(element:HTMLElement):void {
   const initial=highlights.get(element);if(!initial)return;
   clearTimeout(initial.timer);
   initial.animation?.cancel();
-  if(initial.outline)element.style.setProperty('outline',initial.outline,initial.priority);else element.style.removeProperty('outline');
-  if(initial.offset)element.style.setProperty('outline-offset',initial.offset,initial.offsetPriority);else element.style.removeProperty('outline-offset');
+  restoreOwnedHighlightProperties(element.style,initial);
   if(!initial.hadStyle && !element.style.cssText){element.getAttribute('style');element.removeAttribute('style');}
   highlights.delete(element);
 }
@@ -331,15 +354,26 @@ export function highlightElement(root:AuditRoot,clearviewId:string):boolean {
   const element=findElement(root,clearviewId);if(!element)return false;
   const reducedMotion=element.ownerDocument.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
   element.scrollIntoView?.({behavior:reducedMotion ? 'auto' : 'smooth',block:'center',inline:'nearest'});
-  const existing=highlights.get(element);
-  if(existing){clearTimeout(existing.timer);existing.animation?.cancel();}
-  const initial=existing ?? {outline:element.style.getPropertyValue('outline'),priority:element.style.getPropertyPriority('outline'),offset:element.style.getPropertyValue('outline-offset'),offsetPriority:element.style.getPropertyPriority('outline-offset'),hadStyle:element.hasAttribute('style')};
-  element.style.setProperty('outline','3px solid #EF4444','important');element.style.setProperty('outline-offset','4px');
+  // Clear only still-owned locator values before starting another pulse. A host
+  // focus/validation update becomes the new baseline, never our old snapshot.
+  clearHighlight(element);
+  const hadStyle=element.hasAttribute('style');
+  // Canonicalize the intended values off-page. A synchronous host callback
+  // after a write must not become the value that ClearView claims to own.
+  const locatorStyle=element.ownerDocument.createElement('div').style;
+  locatorStyle.setProperty('outline','3px solid #EF4444','important');locatorStyle.setProperty('outline-offset','4px');
+  const properties=new Map<string,HighlightPropertyPatch>();
+  for(const property of ['outline','outline-offset']) properties.set(property,{before:element.style.getPropertyValue(property),beforePriority:element.style.getPropertyPriority(property),after:locatorStyle.getPropertyValue(property),afterPriority:locatorStyle.getPropertyPriority(property)});
+  for(const [property,patch] of properties){
+    // An earlier style write can synchronously change a later property.
+    if(element.style.getPropertyValue(property)!==patch.before || element.style.getPropertyPriority(property)!==patch.beforePriority){properties.delete(property);continue;}
+    element.style.setProperty(property,patch.after,patch.afterPriority);
+  }
   const animation=!reducedMotion && typeof element.animate==='function' ? element.animate(
     [{outlineOffset:'4px',boxShadow:'0 0 0 0 transparent'},{outlineOffset:'8px',boxShadow:'0 0 0 2px #090D16, 0 0 0 6px #38BDF8'},{outlineOffset:'4px',boxShadow:'0 0 0 0 transparent'}],
     {duration:750,iterations:2,easing:'ease-in-out'},
   ) : undefined;
   const timer=setTimeout(()=>clearHighlight(element),1500);
-  highlights.set(element,{...initial,timer,animation});
+  highlights.set(element,{properties,hadStyle,timer,animation});
   return true;
 }
