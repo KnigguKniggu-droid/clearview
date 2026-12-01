@@ -1,0 +1,98 @@
+{
+  "status": "PASS",
+  "scope": "Local cycle31 verification; publication recorded separately",
+  "unitDeploymentTests": 604,
+  "localWebTests": 100,
+  "interfaceChecks": 44,
+  "focusedPagingChecks": 8,
+  "changingPageChecks": 35,
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-6fe7adde80fe3bce",
+    "payloadSha256": "6fe7adde80fe3bce67077599788deef31e2f3e3cfb4225f1fa8fc26635a7dcc8",
+    "sha256": "3932f71e29483f344996afe4260ac25a1c6d9e59560a89c7ea859688f509e717",
+    "bytes": 457580,
+    "file": "clearview-extension-6fe7adde80fe3bce67077599788deef31e2f3e3cfb4225f1fa8fc26635a7dcc8.zip"
+  },
+  "evidence": [
+    {
+      "path": "docs/evidence/cycle31/interface-receipt.json",
+      "sha256": "032674291ca33af3483f4aa54c5ea5982b6b1711a90f238e35889f95c565bf0e"
+    },
+    {
+      "path": "docs/evidence/cycle31/interface-comparison.json",
+      "sha256": "a64a28277ba68e68098dbde88b86d685053b879a714405531303ab0484acf03b"
+    },
+    {
+      "path": "docs/evidence/cycle31/implicit-320.png",
+      "sha256": "d7742f7c20d4e4e0685c9857cab47acfb1019ff6fc4d033b2bc31efa8ad9af02"
+    },
+    {
+      "path": "docs/evidence/cycle31/stale-final-paging.png",
+      "sha256": "fdecc57c8c1253fb01bac202837ecd90a45ca9e8d03faa95cfa646404887fd68"
+    },
+    {
+      "path": "docs/evidence/cycle31/changing-page-receipt.json",
+      "sha256": "8ccce2c1ae87da0fefcd54c12ea0e2617ca6b0fb6f4fab0f86f8a7c1de1cb543"
+    },
+    {
+      "path": "docs/evidence/cycle31/native-locate.json",
+      "sha256": "f0a560ad614d302e4b2705dfe0fff83d858532489c7645b530b1d6827448ff98"
+    },
+    {
+      "path": "docs/evidence/cycle31/renewal-67s-640.png",
+      "sha256": "43da8eee3afef2111cf5401d0b568e2b17a261d5341ae87df983544a06cb56ae"
+    },
+    {
+      "path": "docs/evidence/cycle31/media-document-check.json",
+      "sha256": "fe1dfd0273d95d19e16c203439e6cbf3e42bb4191d75e38f9e19a699406e1631"
+    },
+    {
+      "path": "work/goal-cycle-31/verify-final.log",
+      "sha256": "761ceb591ead2792f4b8b1bb5ec1c3687aaa8880479c46270d50d5ce8a782763"
+    },
+    {
+      "path": "work/goal-cycle-31/lint-final.log",
+      "sha256": "9654c896e2b272889de644a801b87789ab5ef871c9c1b1919725c9ba6714d6dc"
+    },
+    {
+      "path": "work/goal-cycle-31/web-verified.log",
+      "sha256": "de810b4db655e12559f931700be5ec1929fe789c13419e277f0d28a4b8626a6d"
+    },
+    {
+      "path": "work/goal-cycle-31/extension-stale.log",
+      "sha256": "63788a80a71a926dbe13a6ebbf17d332f7d32453ba4bddc343f8f5f2c73bd9d7"
+    },
+    {
+      "path": "work/goal-cycle-31/google-proof-review.txt",
+      "sha256": "c9465f59515a8c3db9f48eed1addff7a44bb53ea139e5e82bd5bce8fc29f28fa"
+    },
+    {
+      "path": "work/goal-cycle-31/media/renewal-audit.json",
+      "sha256": "fb129e08d7cab040ea78992375685c35d10ecf6abe27c7afc60128f71966d136"
+    },
+    {
+      "path": "work/goal-cycle-31/media/MEDIA_AUDIT.md",
+      "sha256": "21c9756a746d53f255e616f94d5a24dd66442418b77ad9991f96cd0ce4d3e208"
+    },
+    {
+      "path": "work/goal-cycle-31/INDEPENDENT_REVIEW.md",
+      "sha256": "3528cd2e26c1aada1e6abd10303315dac99a2946f00d798b4763548c5f5a5f13"
+    }
+  ],
+  "media": {
+    "unchanged": true,
+    "movieSha256": "07842858f84020ad8b3746f1fcb4d54852dcb49069858b5306e78cb592ce811c",
+    "sample": "64.30\u201368.40s; 12 encoded frames; 67s detail inspected by root",
+    "format": "1920x1080, 60fps, Liam"
+  },
+  "limits": [
+    "Controlled Chromium fixtures do not prove broad site or owner-installed Chrome operation.",
+    "Successful Locate focus transition remains observational; keyboard return path passed.",
+    "Human listening, comprehension, AT speech and whole-WCAG conformance UNKNOWN.",
+    "Wide extension panel is a viewport stress test, not a natural side-panel width.",
+    "Film fine source prose remains small; no new listening or full-film approval.",
+    "Public video hosting and final submission remain pending separate authorization and eligibility."
+  ]
+}

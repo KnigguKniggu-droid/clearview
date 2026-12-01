@@ -23,6 +23,7 @@
     "test:extension-fallback": "node tests/browser/extension-fallback-runtime.mjs",
     "test:extension-stale": "node tests/browser/extension-stale-evidence.mjs",
     "test:extension-association": "node tests/browser/extension-price-association.mjs",
+    "test:receipt-readability": "node tests/browser/receipt-readability.mjs",
     "test:contrast-extension": "node tests/browser/contrast-extension.mjs",
     "test:extension-sites": "node tests/browser/extension-sites.mjs",
     "lint": "eslint .",

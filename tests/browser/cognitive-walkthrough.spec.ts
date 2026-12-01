@@ -30,6 +30,6 @@ test('review selections are clearly pending until Apply and results explain nonv
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
   await dialog.getByRole('button', { name: 'Apply Selected Changes' }).click();
   await expect(page.locator('.applied-guidance')).toContainText('Tab');
-  await expect(page.locator('.receipt-scope')).toContainText('checkout or payment summary');
+  await expect(page.locator('.receipt-checkout')).toContainText('checkout or payment summary');
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
 });

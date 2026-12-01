@@ -778,6 +778,36 @@ it('pages other amounts without hiding selected charges or losing source access'
   expect(document.querySelectorAll('.other-prices .receipt-line')).toHaveLength(4);
 });
 
+it.each(['stale', 'busy'] as const)('keeps keyboard focus with the newly revealed amount while source actions are %s', async state => {
+  const current = report.financialCommitments[0];
+  const other = Array.from({ length: 5 }, (_, index) => ({ ...current, id: `other-${index}`, clearviewId: `cv-${9000 + index}`, includedInTotals: false, label: `Future price ${index}`, exclusionReason: 'Future pricing is not a current fixed charge.' }));
+  report = { ...report, financialCommitments: [current, ...other] };
+  await click('.scan-button');
+  let finish: ((value: GuardResponse) => void) | undefined;
+  if (state === 'stale') sendMessage.mockResolvedValueOnce({ ok: false, code: 'STALE_REPORT', error: 'The page changed. Scan again.' });
+  else sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  await click('.receipt .source-link');
+  try {
+    const reveal = document.querySelector<HTMLButtonElement>('.show-more-prices')!;
+    expect(reveal.textContent).toBe('Show next 1 amount');
+    reveal.focus();
+    expect(document.activeElement).toBe(reveal);
+    const commandsBeforePaging = sendMessage.mock.calls.length;
+    await click('.show-more-prices');
+    const rows = document.querySelectorAll<HTMLElement>('.other-prices .receipt-line');
+    const revealed = rows[4];
+    expect(rows).toHaveLength(5);
+    expect(document.querySelector('.show-more-prices')).toBeNull();
+    expect(revealed.textContent).toContain('Future price 4');
+    expect(revealed.textContent).toContain('Future pricing is not a current fixed charge.');
+    expect(revealed.querySelector<HTMLButtonElement>('.source-link')?.disabled).toBe(true);
+    expect(sendMessage).toHaveBeenCalledTimes(commandsBeforePaging);
+    expect({ activeTag: document.activeElement?.tagName, focusInsideNewAmount: revealed.contains(document.activeElement), revealButtonPresent: Boolean(document.querySelector('.show-more-prices')) }).toMatchObject({ focusInsideNewAmount: true, revealButtonPresent: false });
+  } finally {
+    if (finish) await act(async () => { finish!(response()); });
+  }
+});
+
 it('opens and focuses the labeled review without sending a page command', async () => {
   const scroll = vi.fn();
   const review = document.querySelector<HTMLElement>('#change-review')!;
@@ -1105,8 +1135,8 @@ it('keeps successful Locate and repair state when bringing the source window for
 });
 
 it('gives concrete checkout checks and nonvisual repair expectations without promising a payment change', async () => {
-  expect(document.querySelector('.receipt-scope')?.textContent).toContain('final checkout or payment summary');
-  expect(document.querySelector('.receipt-scope')?.textContent).toContain('amount due now and each recurring charge');
+  expect(document.querySelector('.receipt-checkout')?.textContent).toContain('final checkout or payment summary');
+  expect(document.querySelector('.receipt-checkout')?.textContent).toContain('amount due now and each recurring charge');
   report = { ...report, safeModeActive: true, repairState: 'active', repairSummary: { applied: 1, nodes: 1, skipped: 0, conflicted: 0 } };
   await click('.scan-button');
   const cue = document.querySelector('.nonvisual-outcome');
@@ -1151,7 +1181,7 @@ it.each(['active', 'partial', 'stale'] as const)('keeps financial and state warn
     await click('.safe-button');
   }
   expect(document.querySelector<HTMLDetailsElement>('.nonvisual-details')?.open).toBe(false);
-  for (const selector of ['#summary-title', '.summary-card > p', '.extra-summary', '.action-scope', '.receipt-scope', '.nonvisual-outcome']) {
+  for (const selector of ['#summary-title', '.summary-card > p', '.extra-summary', '.action-scope', '.receipt-scope', '.receipt-checkout', '.nonvisual-outcome']) {
     const element = document.querySelector(selector);
     expect(element, selector).not.toBeNull();
     expect(element?.closest('details'), selector).toBeNull();
@@ -1159,7 +1189,7 @@ it.each(['active', 'partial', 'stale'] as const)('keeps financial and state warn
   expect(document.querySelector('.extra-summary')?.textContent).toContain('This does not cancel a subscription.');
   expect(document.querySelector('.extra-summary')?.textContent).toContain('final checkout summary');
   expect(document.querySelector('.action-scope')?.textContent).toContain('Later conflicting changes are preserved.');
-  expect(document.querySelector('.receipt-scope')?.textContent).toContain('Before you pay or agree');
+  expect(document.querySelector('.receipt-checkout')?.textContent).toContain('Before you pay or agree');
   if (state === 'stale') {
     expect(document.querySelector('.nonvisual-outcome')?.textContent).toBe('Some earlier changes may not be visible. Scan again before checking keyboard access and screen-reader field names.');
     expect(document.querySelector('.summary-card > p')?.textContent).toContain('Their current state is unknown.');
@@ -1344,8 +1374,8 @@ it.each([
   expect(document.querySelector('.summary-card')?.classList.contains('applied')).toBe(false);
   expect(document.querySelector('.action-scope')?.textContent).toContain('Scan again before applying or restoring changes.');
   expect(document.querySelector('#receipt-title')?.textContent).toBe('Last-Scanned Amounts');
-  expect(document.querySelector('.receipt-scope')?.textContent).toContain('These amounts and option states come from the last scan, not a current or verified bill.');
-  expect(document.querySelector('.receipt-scope')?.textContent).toContain('Before you pay or agree');
+  expect(document.querySelector('.receipt-scope')?.textContent).toContain('Amounts and choices from the last scan, not a current or verified bill.');
+  expect(document.querySelector('.receipt-checkout')?.textContent).toContain('Before you pay or agree');
   expect(document.querySelector('#audit-title')?.textContent).toBe('Items from the last scan');
   expect(document.querySelector('.finding-bottom')?.textContent).not.toContain('A local change is available');
   expect(document.querySelector('.score-details summary')?.textContent).toBe('View last-scanned check scores');

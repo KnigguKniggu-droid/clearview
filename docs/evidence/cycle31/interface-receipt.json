@@ -1,0 +1,4755 @@
+{
+  "status": "PASS",
+  "startedAt": "2026-12-01T12:32:09.856Z",
+  "method": "Actual unpacked extension and side-panel UI in fresh Playwright Chromium; normal Extensions.triggerAction activeTab grant; owned local fictional forms. No permission expansion, personal profiles or account access.",
+  "checks": [
+    {
+      "name": "No extension permission expansion",
+      "passed": true
+    },
+    {
+      "name": "No source access before normal toolbar grant",
+      "passed": true
+    },
+    {
+      "name": "implicit/320: no document or receipt row horizontal overflow",
+      "passed": true,
+      "viewport": {
+        "width": 320,
+        "height": 900,
+        "documentWidth": 320
+      }
+    },
+    {
+      "name": "implicit/320: receipt guidance and row copy stay at least 16px with 44px source controls",
+      "passed": true
+    },
+    {
+      "name": "implicit/320: amount, exact source quote and per-item reason remain paired",
+      "passed": true,
+      "rows": [
+        {
+          "amount": "$10.00/mo",
+          "label": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "reason": "This price cannot be linked to one choice. Check the page before choosing."
+        },
+        {
+          "amount": "$20.00/mo",
+          "label": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "reason": "This price cannot be linked to one choice. Check the page before choosing."
+        }
+      ]
+    },
+    {
+      "name": "implicit/320: keyboard Locate preserves report and highlights its exact price",
+      "passed": true,
+      "source": {
+        "exists": true,
+        "text": "$10.00/mo",
+        "outlined": true
+      }
+    },
+    {
+      "name": "implicit/320: Tab then Shift-Tab reaches the original visible source control",
+      "passed": true,
+      "keyboard": {
+        "origin": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "text": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "sourceIndex": 0,
+          "disabled": false,
+          "top": 710.578125,
+          "bottom": 791.75,
+          "height": 81.171875,
+          "outline": "3px",
+          "outlineStyle": "none",
+          "outlineColor": "rgb(17, 24, 39)",
+          "tabIndex": 0,
+          "scrollY": 1274,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "reply": {
+          "request": {
+            "source": "clearview-panel",
+            "action": "locate",
+            "documentToken": "177aecfb-6367-46cc-b799-c475814628cc",
+            "reportId": "3b47d1cf-a779-44eb-8f1c-b6be57289338",
+            "clearviewId": "cv-3"
+          },
+          "response": {
+            "ok": true,
+            "documentToken": "177aecfb-6367-46cc-b799-c475814628cc",
+            "reportId": "3b47d1cf-a779-44eb-8f1c-b6be57289338",
+            "url": "http://127.0.0.1:50838/fixture?case=implicit",
+            "title": "ClearView fictional price association fixture",
+            "report": {
+              "timestamp": "2026-12-01T12:32:11.608Z",
+              "safeModeActive": false,
+              "repairState": "inactive",
+              "repairSummary": {
+                "applied": 0,
+                "skipped": 0,
+                "conflicted": 0,
+                "nodes": 0
+              },
+              "findings": [
+                {
+                  "id": "DP-001-cv-1",
+                  "clearviewId": "cv-1",
+                  "ruleId": "DP-001",
+                  "category": "dark-pattern",
+                  "severity": "critical",
+                  "title": "Recurring or add-on option is selected",
+                  "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+                  "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+                  "evidenceText": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+                  "isAutoRepairable": true
+                },
+                {
+                  "id": "DP-001-cv-2",
+                  "clearviewId": "cv-2",
+                  "ruleId": "DP-001",
+                  "category": "dark-pattern",
+                  "severity": "critical",
+                  "title": "Recurring or add-on option is selected",
+                  "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+                  "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+                  "evidenceText": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+                  "isAutoRepairable": true
+                }
+              ],
+              "financialCommitments": [
+                {
+                  "id": "price-cv-3-0",
+                  "clearviewId": "cv-3",
+                  "label": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+                  "amountText": "$10.00/mo",
+                  "numericValue": 10,
+                  "cadence": "monthly",
+                  "isPreselected": false,
+                  "isHiddenOrLowContrast": false,
+                  "currency": "USD",
+                  "amountKind": "charge",
+                  "includedInTotals": false,
+                  "exclusionReason": "This price cannot be linked to one choice. Check the page before choosing."
+                },
+                {
+                  "id": "price-cv-4-0",
+                  "clearviewId": "cv-4",
+                  "label": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+                  "amountText": "$20.00/mo",
+                  "numericValue": 20,
+                  "cadence": "monthly",
+                  "isPreselected": false,
+                  "isHiddenOrLowContrast": false,
+                  "currency": "USD",
+                  "amountKind": "charge",
+                  "includedInTotals": false,
+                  "exclusionReason": "This price cannot be linked to one choice. Check the page before choosing."
+                }
+              ],
+              "summary": {
+                "totalFindings": 2,
+                "critical": 2,
+                "warning": 0,
+                "info": 0,
+                "trustScore": 64,
+                "accessibilityScore": 100,
+                "overallScore": 82,
+                "totalImmediateDue": 0,
+                "totalRecurringMonthly": 0
+              },
+              "limitations": [
+                "Heuristic DOM checks are not a full accessibility audit or a guarantee of safety.",
+                "Totals include identifiable current fixed USD charges only. Unknown, annual, per-unit, conditional, future, credits, refunds, and non-USD amounts remain listed separately. A bare dollar symbol assumes USD.",
+                "Closed shadow roots, cross-origin frames, pseudo-elements, background images, and unavailable content require manual review.",
+                "Contrast checks skip colors they cannot measure. Those colors need manual review, even when no contrast warning is listed.",
+                "Synthetic events may not update every site framework. Confirm the host page totals before proceeding."
+              ]
+            },
+            "selectedMonthlyOptionIds": [],
+            "removedMonthlyOptionIds": []
+          }
+        },
+        "after": {
+          "tag": "BODY",
+          "className": "",
+          "label": null,
+          "text": "[body]",
+          "sourceIndex": -1,
+          "top": -1374,
+          "bottom": 3361.546875,
+          "height": 4735.546875,
+          "outline": "3px",
+          "outlineStyle": "none",
+          "outlineColor": "rgb(17, 24, 39)",
+          "tabIndex": -1,
+          "scrollY": 1374,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "source": {
+          "exists": true,
+          "text": "$10.00/mo",
+          "outlined": true
+        },
+        "firstTab": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "text": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "sourceIndex": 1,
+          "disabled": false,
+          "top": 409.890625,
+          "bottom": 491.0625,
+          "height": 81.171875,
+          "outline": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(15, 76, 129)",
+          "tabIndex": 0,
+          "scrollY": 2093,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "return": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "text": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "sourceIndex": 0,
+          "disabled": false,
+          "top": -0.234375,
+          "bottom": 80.9375,
+          "height": 81.171875,
+          "outline": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(15, 76, 129)",
+          "tabIndex": 0,
+          "scrollY": 2084,
+          "viewportHeight": 900,
+          "hasFocus": true
+        }
+      },
+      "scope": "Immediate post-Locate focus is recorded; automatic return on successful source reveal is not an established acceptance contract."
+    },
+    {
+      "name": "implicit/320: layout and Locate checks preserve choices, exact price nodes and events",
+      "passed": true,
+      "before": {
+        "a": true,
+        "b": true,
+        "events": [],
+        "submissions": 0,
+        "priceA": "$10.00/mo",
+        "priceB": "$20.00/mo",
+        "samePriceNodes": true
+      },
+      "after": {
+        "a": true,
+        "b": true,
+        "events": [],
+        "submissions": 0,
+        "priceA": "$10.00/mo",
+        "priceB": "$20.00/mo",
+        "samePriceNodes": true
+      }
+    },
+    {
+      "name": "implicit/360: no document or receipt row horizontal overflow",
+      "passed": true,
+      "viewport": {
+        "width": 360,
+        "height": 900,
+        "documentWidth": 360
+      }
+    },
+    {
+      "name": "implicit/360: receipt guidance and row copy stay at least 16px with 44px source controls",
+      "passed": true
+    },
+    {
+      "name": "implicit/360: amount, exact source quote and per-item reason remain paired",
+      "passed": true,
+      "rows": [
+        {
+          "amount": "$10.00/mo",
+          "label": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "reason": "This price cannot be linked to one choice. Check the page before choosing."
+        },
+        {
+          "amount": "$20.00/mo",
+          "label": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "reason": "This price cannot be linked to one choice. Check the page before choosing."
+        }
+      ]
+    },
+    {
+      "name": "implicit/360: keyboard Locate preserves report and highlights its exact price",
+      "passed": true,
+      "source": {
+        "exists": true,
+        "text": "$10.00/mo",
+        "outlined": true
+      }
+    },
+    {
+      "name": "implicit/360: Tab then Shift-Tab reaches the original visible source control",
+      "passed": true,
+      "keyboard": {
+        "origin": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "text": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "sourceIndex": 0,
+          "disabled": false,
+          "top": 635.640625,
+          "bottom": 716.8125,
+          "height": 81.171875,
+          "outline": "3px",
+          "outlineStyle": "none",
+          "outlineColor": "rgb(17, 24, 39)",
+          "tabIndex": 0,
+          "scrollY": 1185,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "reply": {
+          "request": {
+            "source": "clearview-panel",
+            "action": "locate",
+            "documentToken": "feb369f7-e0c7-40e1-8ca7-ec913b858dac",
+            "reportId": "18113d20-add0-4757-9b6b-4edf1f126386",
+            "clearviewId": "cv-3"
+          },
+          "response": {
+            "ok": true,
+            "documentToken": "feb369f7-e0c7-40e1-8ca7-ec913b858dac",
+            "reportId": "18113d20-add0-4757-9b6b-4edf1f126386",
+            "url": "http://127.0.0.1:50838/fixture?case=implicit",
+            "title": "ClearView fictional price association fixture",
+            "report": {
+              "timestamp": "2026-12-01T12:32:12.040Z",
+              "safeModeActive": false,
+              "repairState": "inactive",
+              "repairSummary": {
+                "applied": 0,
+                "skipped": 0,
+                "conflicted": 0,
+                "nodes": 0
+              },
+              "findings": [
+                {
+                  "id": "DP-001-cv-1",
+                  "clearviewId": "cv-1",
+                  "ruleId": "DP-001",
+                  "category": "dark-pattern",
+                  "severity": "critical",
+                  "title": "Recurring or add-on option is selected",
+                  "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+                  "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+                  "evidenceText": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+                  "isAutoRepairable": true
+                },
+                {
+                  "id": "DP-001-cv-2",
+                  "clearviewId": "cv-2",
+                  "ruleId": "DP-001",
+                  "category": "dark-pattern",
+                  "severity": "critical",
+                  "title": "Recurring or add-on option is selected",
+                  "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+                  "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+                  "evidenceText": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+                  "isAutoRepairable": true
+                }
+              ],
+              "financialCommitments": [
+                {
+                  "id": "price-cv-3-0",
+                  "clearviewId": "cv-3",
+                  "label": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+                  "amountText": "$10.00/mo",
+                  "numericValue": 10,
+                  "cadence": "monthly",
+                  "isPreselected": false,
+                  "isHiddenOrLowContrast": false,
+                  "currency": "USD",
+                  "amountKind": "charge",
+                  "includedInTotals": false,
+                  "exclusionReason": "This price cannot be linked to one choice. Check the page before choosing."
+                },
+                {
+                  "id": "price-cv-4-0",
+                  "clearviewId": "cv-4",
+                  "label": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+                  "amountText": "$20.00/mo",
+                  "numericValue": 20,
+                  "cadence": "monthly",
+                  "isPreselected": false,
+                  "isHiddenOrLowContrast": false,
+                  "currency": "USD",
+                  "amountKind": "charge",
+                  "includedInTotals": false,
+                  "exclusionReason": "This price cannot be linked to one choice. Check the page before choosing."
+                }
+              ],
+              "summary": {
+                "totalFindings": 2,
+                "critical": 2,
+                "warning": 0,
+                "info": 0,
+                "trustScore": 64,
+                "accessibilityScore": 100,
+                "overallScore": 82,
+                "totalImmediateDue": 0,
+                "totalRecurringMonthly": 0
+              },
+              "limitations": [
+                "Heuristic DOM checks are not a full accessibility audit or a guarantee of safety.",
+                "Totals include identifiable current fixed USD charges only. Unknown, annual, per-unit, conditional, future, credits, refunds, and non-USD amounts remain listed separately. A bare dollar symbol assumes USD.",
+                "Closed shadow roots, cross-origin frames, pseudo-elements, background images, and unavailable content require manual review.",
+                "Contrast checks skip colors they cannot measure. Those colors need manual review, even when no contrast warning is listed.",
+                "Synthetic events may not update every site framework. Confirm the host page totals before proceeding."
+              ]
+            },
+            "selectedMonthlyOptionIds": [],
+            "removedMonthlyOptionIds": []
+          }
+        },
+        "after": {
+          "tag": "BODY",
+          "className": "",
+          "label": null,
+          "text": "[body]",
+          "sourceIndex": -1,
+          "top": -1284,
+          "bottom": 3163.9375,
+          "height": 4447.9375,
+          "outline": "3px",
+          "outlineStyle": "none",
+          "outlineColor": "rgb(17, 24, 39)",
+          "tabIndex": -1,
+          "scrollY": 1284,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "source": {
+          "exists": true,
+          "text": "$10.00/mo",
+          "outlined": true
+        },
+        "firstTab": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "text": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "sourceIndex": 1,
+          "disabled": false,
+          "top": 409.15625,
+          "bottom": 490.328125,
+          "height": 81.171875,
+          "outline": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(15, 76, 129)",
+          "tabIndex": 0,
+          "scrollY": 1905,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "return": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "text": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "sourceIndex": 0,
+          "disabled": false,
+          "top": 14.828125,
+          "bottom": 96,
+          "height": 81.171875,
+          "outline": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(15, 76, 129)",
+          "tabIndex": 0,
+          "scrollY": 1905,
+          "viewportHeight": 900,
+          "hasFocus": true
+        }
+      },
+      "scope": "Immediate post-Locate focus is recorded; automatic return on successful source reveal is not an established acceptance contract."
+    },
+    {
+      "name": "implicit/360: layout and Locate checks preserve choices, exact price nodes and events",
+      "passed": true,
+      "before": {
+        "a": true,
+        "b": true,
+        "events": [],
+        "submissions": 0,
+        "priceA": "$10.00/mo",
+        "priceB": "$20.00/mo",
+        "samePriceNodes": true
+      },
+      "after": {
+        "a": true,
+        "b": true,
+        "events": [],
+        "submissions": 0,
+        "priceA": "$10.00/mo",
+        "priceB": "$20.00/mo",
+        "samePriceNodes": true
+      }
+    },
+    {
+      "name": "implicit/1440: no document or receipt row horizontal overflow",
+      "passed": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "documentWidth": 1440
+      }
+    },
+    {
+      "name": "implicit/1440: receipt guidance and row copy stay at least 16px with 44px source controls",
+      "passed": true
+    },
+    {
+      "name": "implicit/1440: amount, exact source quote and per-item reason remain paired",
+      "passed": true,
+      "rows": [
+        {
+          "amount": "$10.00/mo",
+          "label": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "reason": "This price cannot be linked to one choice. Check the page before choosing."
+        },
+        {
+          "amount": "$20.00/mo",
+          "label": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "reason": "This price cannot be linked to one choice. Check the page before choosing."
+        }
+      ]
+    },
+    {
+      "name": "implicit/1440: keyboard Locate preserves report and highlights its exact price",
+      "passed": true,
+      "source": {
+        "exists": true,
+        "text": "$10.00/mo",
+        "outlined": true
+      }
+    },
+    {
+      "name": "implicit/1440: Tab then Shift-Tab reaches the original visible source control",
+      "passed": true,
+      "keyboard": {
+        "origin": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "text": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "sourceIndex": 0,
+          "disabled": false,
+          "top": 482.296875,
+          "bottom": 541.078125,
+          "height": 58.78125,
+          "outline": "3px",
+          "outlineStyle": "none",
+          "outlineColor": "rgb(17, 24, 39)",
+          "tabIndex": 0,
+          "scrollY": 989,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "reply": {
+          "request": {
+            "source": "clearview-panel",
+            "action": "locate",
+            "documentToken": "e7ab0e7e-af60-40b5-a82d-358101ed9208",
+            "reportId": "4be88917-ab11-4e6c-bfab-7718a5f66e96",
+            "clearviewId": "cv-3"
+          },
+          "response": {
+            "ok": true,
+            "documentToken": "e7ab0e7e-af60-40b5-a82d-358101ed9208",
+            "reportId": "4be88917-ab11-4e6c-bfab-7718a5f66e96",
+            "url": "http://127.0.0.1:50838/fixture?case=implicit",
+            "title": "ClearView fictional price association fixture",
+            "report": {
+              "timestamp": "2026-12-01T12:32:12.375Z",
+              "safeModeActive": false,
+              "repairState": "inactive",
+              "repairSummary": {
+                "applied": 0,
+                "skipped": 0,
+                "conflicted": 0,
+                "nodes": 0
+              },
+              "findings": [
+                {
+                  "id": "DP-001-cv-1",
+                  "clearviewId": "cv-1",
+                  "ruleId": "DP-001",
+                  "category": "dark-pattern",
+                  "severity": "critical",
+                  "title": "Recurring or add-on option is selected",
+                  "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+                  "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+                  "evidenceText": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+                  "isAutoRepairable": true
+                },
+                {
+                  "id": "DP-001-cv-2",
+                  "clearviewId": "cv-2",
+                  "ruleId": "DP-001",
+                  "category": "dark-pattern",
+                  "severity": "critical",
+                  "title": "Recurring or add-on option is selected",
+                  "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+                  "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+                  "evidenceText": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+                  "isAutoRepairable": true
+                }
+              ],
+              "financialCommitments": [
+                {
+                  "id": "price-cv-3-0",
+                  "clearviewId": "cv-3",
+                  "label": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+                  "amountText": "$10.00/mo",
+                  "numericValue": 10,
+                  "cadence": "monthly",
+                  "isPreselected": false,
+                  "isHiddenOrLowContrast": false,
+                  "currency": "USD",
+                  "amountKind": "charge",
+                  "includedInTotals": false,
+                  "exclusionReason": "This price cannot be linked to one choice. Check the page before choosing."
+                },
+                {
+                  "id": "price-cv-4-0",
+                  "clearviewId": "cv-4",
+                  "label": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+                  "amountText": "$20.00/mo",
+                  "numericValue": 20,
+                  "cadence": "monthly",
+                  "isPreselected": false,
+                  "isHiddenOrLowContrast": false,
+                  "currency": "USD",
+                  "amountKind": "charge",
+                  "includedInTotals": false,
+                  "exclusionReason": "This price cannot be linked to one choice. Check the page before choosing."
+                }
+              ],
+              "summary": {
+                "totalFindings": 2,
+                "critical": 2,
+                "warning": 0,
+                "info": 0,
+                "trustScore": 64,
+                "accessibilityScore": 100,
+                "overallScore": 82,
+                "totalImmediateDue": 0,
+                "totalRecurringMonthly": 0
+              },
+              "limitations": [
+                "Heuristic DOM checks are not a full accessibility audit or a guarantee of safety.",
+                "Totals include identifiable current fixed USD charges only. Unknown, annual, per-unit, conditional, future, credits, refunds, and non-USD amounts remain listed separately. A bare dollar symbol assumes USD.",
+                "Closed shadow roots, cross-origin frames, pseudo-elements, background images, and unavailable content require manual review.",
+                "Contrast checks skip colors they cannot measure. Those colors need manual review, even when no contrast warning is listed.",
+                "Synthetic events may not update every site framework. Confirm the host page totals before proceeding."
+              ]
+            },
+            "selectedMonthlyOptionIds": [],
+            "removedMonthlyOptionIds": []
+          }
+        },
+        "after": {
+          "tag": "BODY",
+          "className": "",
+          "label": null,
+          "text": "[body]",
+          "sourceIndex": -1,
+          "top": -1038,
+          "bottom": 2479.4375,
+          "height": 3517.4375,
+          "outline": "3px",
+          "outlineStyle": "none",
+          "outlineColor": "rgb(17, 24, 39)",
+          "tabIndex": -1,
+          "scrollY": 1038,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "source": {
+          "exists": true,
+          "text": "$10.00/mo",
+          "outlined": true
+        },
+        "firstTab": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "text": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "sourceIndex": 1,
+          "disabled": false,
+          "top": 780.4375,
+          "bottom": 839.21875,
+          "height": 58.78125,
+          "outline": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(15, 76, 129)",
+          "tabIndex": 0,
+          "scrollY": 1038,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "return": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "text": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "sourceIndex": 0,
+          "disabled": false,
+          "top": 482.890625,
+          "bottom": 541.671875,
+          "height": 58.78125,
+          "outline": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(15, 76, 129)",
+          "tabIndex": 0,
+          "scrollY": 1038,
+          "viewportHeight": 900,
+          "hasFocus": true
+        }
+      },
+      "scope": "Immediate post-Locate focus is recorded; automatic return on successful source reveal is not an established acceptance contract."
+    },
+    {
+      "name": "implicit/1440: layout and Locate checks preserve choices, exact price nodes and events",
+      "passed": true,
+      "before": {
+        "a": true,
+        "b": true,
+        "events": [],
+        "submissions": 0,
+        "priceA": "$10.00/mo",
+        "priceB": "$20.00/mo",
+        "samePriceNodes": true
+      },
+      "after": {
+        "a": true,
+        "b": true,
+        "events": [],
+        "submissions": 0,
+        "priceA": "$10.00/mo",
+        "priceB": "$20.00/mo",
+        "samePriceNodes": true
+      }
+    },
+    {
+      "name": "narrower/320: no document or receipt row horizontal overflow",
+      "passed": true,
+      "viewport": {
+        "width": 320,
+        "height": 900,
+        "documentWidth": 320
+      }
+    },
+    {
+      "name": "narrower/320: receipt guidance and row copy stay at least 16px with 44px source controls",
+      "passed": true
+    },
+    {
+      "name": "narrower/320: amount, exact source quote and per-item reason remain paired",
+      "passed": true,
+      "rows": [
+        {
+          "amount": "$10.00/mo",
+          "label": "Optional monthly membership $10.00/mo"
+        },
+        {
+          "amount": "$50.00/mo",
+          "label": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "reason": "This price cannot be linked to one choice. Check the page before choosing."
+        }
+      ]
+    },
+    {
+      "name": "narrower/320: keyboard Locate preserves report and highlights its exact price",
+      "passed": true,
+      "source": {
+        "exists": true,
+        "text": "$50.00/mo",
+        "outlined": true
+      }
+    },
+    {
+      "name": "narrower/320: Tab then Shift-Tab reaches the original visible source control",
+      "passed": true,
+      "keyboard": {
+        "origin": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "text": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "sourceIndex": 1,
+          "disabled": false,
+          "top": 818.921875,
+          "bottom": 900.09375,
+          "height": 81.171875,
+          "outline": "3px",
+          "outlineStyle": "none",
+          "outlineColor": "rgb(17, 24, 39)",
+          "tabIndex": 0,
+          "scrollY": 1434,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "reply": {
+          "request": {
+            "source": "clearview-panel",
+            "action": "locate",
+            "documentToken": "d5255418-ee2d-4577-98f6-04f1a07e658f",
+            "reportId": "ed07a982-1d77-4734-9e8f-5355e015e79a",
+            "clearviewId": "cv-2"
+          },
+          "response": {
+            "ok": true,
+            "documentToken": "d5255418-ee2d-4577-98f6-04f1a07e658f",
+            "reportId": "ed07a982-1d77-4734-9e8f-5355e015e79a",
+            "url": "http://127.0.0.1:50838/fixture?case=narrower",
+            "title": "ClearView fictional price association fixture",
+            "report": {
+              "timestamp": "2026-12-01T12:32:12.738Z",
+              "safeModeActive": false,
+              "repairState": "inactive",
+              "repairSummary": {
+                "applied": 0,
+                "skipped": 0,
+                "conflicted": 0,
+                "nodes": 0
+              },
+              "findings": [
+                {
+                  "id": "DP-001-cv-1",
+                  "clearviewId": "cv-1",
+                  "ruleId": "DP-001",
+                  "category": "dark-pattern",
+                  "severity": "critical",
+                  "title": "Recurring or add-on option is selected",
+                  "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+                  "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+                  "evidenceText": "Optional monthly membership $10.00/mo",
+                  "isAutoRepairable": true
+                }
+              ],
+              "financialCommitments": [
+                {
+                  "id": "price-cv-2-0",
+                  "clearviewId": "cv-2",
+                  "label": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+                  "amountText": "$50.00/mo",
+                  "numericValue": 50,
+                  "cadence": "monthly",
+                  "isPreselected": false,
+                  "isHiddenOrLowContrast": false,
+                  "currency": "USD",
+                  "amountKind": "charge",
+                  "includedInTotals": false,
+                  "exclusionReason": "This price cannot be linked to one choice. Check the page before choosing."
+                },
+                {
+                  "id": "price-cv-3-0",
+                  "clearviewId": "cv-3",
+                  "label": "Optional monthly membership $10.00/mo",
+                  "amountText": "$10.00/mo",
+                  "numericValue": 10,
+                  "cadence": "monthly",
+                  "isPreselected": true,
+                  "isHiddenOrLowContrast": false,
+                  "currency": "USD",
+                  "amountKind": "charge",
+                  "includedInTotals": true
+                }
+              ],
+              "summary": {
+                "totalFindings": 1,
+                "critical": 1,
+                "warning": 0,
+                "info": 0,
+                "trustScore": 82,
+                "accessibilityScore": 100,
+                "overallScore": 91,
+                "totalImmediateDue": 0,
+                "totalRecurringMonthly": 10
+              },
+              "limitations": [
+                "Heuristic DOM checks are not a full accessibility audit or a guarantee of safety.",
+                "Totals include identifiable current fixed USD charges only. Unknown, annual, per-unit, conditional, future, credits, refunds, and non-USD amounts remain listed separately. A bare dollar symbol assumes USD.",
+                "Closed shadow roots, cross-origin frames, pseudo-elements, background images, and unavailable content require manual review.",
+                "Contrast checks skip colors they cannot measure. Those colors need manual review, even when no contrast warning is listed.",
+                "Synthetic events may not update every site framework. Confirm the host page totals before proceeding."
+              ]
+            },
+            "selectedMonthlyOptionIds": [
+              "price-cv-3-0"
+            ],
+            "removedMonthlyOptionIds": []
+          }
+        },
+        "after": {
+          "tag": "BODY",
+          "className": "",
+          "label": null,
+          "text": "[body]",
+          "sourceIndex": -1,
+          "top": -1533,
+          "bottom": 2670.421875,
+          "height": 4203.421875,
+          "outline": "3px",
+          "outlineStyle": "none",
+          "outlineColor": "rgb(17, 24, 39)",
+          "tabIndex": -1,
+          "scrollY": 1533,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "source": {
+          "exists": true,
+          "text": "$50.00/mo",
+          "outlined": true
+        },
+        "firstTab": {
+          "tag": "BUTTON",
+          "className": "",
+          "label": null,
+          "text": "All items",
+          "sourceIndex": -1,
+          "disabled": false,
+          "top": 427.703125,
+          "bottom": 472.09375,
+          "height": 44.390625,
+          "outline": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(15, 76, 129)",
+          "tabIndex": 0,
+          "scrollY": 2540,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "return": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "text": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "sourceIndex": 1,
+          "disabled": false,
+          "top": 409.109375,
+          "bottom": 490.28125,
+          "height": 81.171875,
+          "outline": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(15, 76, 129)",
+          "tabIndex": 0,
+          "scrollY": 1943,
+          "viewportHeight": 900,
+          "hasFocus": true
+        }
+      },
+      "scope": "Immediate post-Locate focus is recorded; automatic return on successful source reveal is not an established acceptance contract."
+    },
+    {
+      "name": "narrower/320: layout and Locate checks preserve choices, exact price nodes and events",
+      "passed": true,
+      "before": {
+        "a": true,
+        "b": null,
+        "events": [],
+        "submissions": 0,
+        "priceA": "$10.00/mo",
+        "priceB": "$50.00/mo",
+        "samePriceNodes": true
+      },
+      "after": {
+        "a": true,
+        "b": null,
+        "events": [],
+        "submissions": 0,
+        "priceA": "$10.00/mo",
+        "priceB": "$50.00/mo",
+        "samePriceNodes": true
+      }
+    },
+    {
+      "name": "narrower/360: no document or receipt row horizontal overflow",
+      "passed": true,
+      "viewport": {
+        "width": 360,
+        "height": 900,
+        "documentWidth": 360
+      }
+    },
+    {
+      "name": "narrower/360: receipt guidance and row copy stay at least 16px with 44px source controls",
+      "passed": true
+    },
+    {
+      "name": "narrower/360: amount, exact source quote and per-item reason remain paired",
+      "passed": true,
+      "rows": [
+        {
+          "amount": "$10.00/mo",
+          "label": "Optional monthly membership $10.00/mo"
+        },
+        {
+          "amount": "$50.00/mo",
+          "label": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "reason": "This price cannot be linked to one choice. Check the page before choosing."
+        }
+      ]
+    },
+    {
+      "name": "narrower/360: keyboard Locate preserves report and highlights its exact price",
+      "passed": true,
+      "source": {
+        "exists": true,
+        "text": "$50.00/mo",
+        "outlined": true
+      }
+    },
+    {
+      "name": "narrower/360: Tab then Shift-Tab reaches the original visible source control",
+      "passed": true,
+      "keyboard": {
+        "origin": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "text": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "sourceIndex": 1,
+          "disabled": false,
+          "top": 764.28125,
+          "bottom": 823.0625,
+          "height": 58.78125,
+          "outline": "3px",
+          "outlineStyle": "none",
+          "outlineColor": "rgb(17, 24, 39)",
+          "tabIndex": 0,
+          "scrollY": 1273,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "reply": {
+          "request": {
+            "source": "clearview-panel",
+            "action": "locate",
+            "documentToken": "de308334-56bf-4d22-9b23-c7ea34d54ab5",
+            "reportId": "f3becc6e-1e10-4822-ba70-b3b08935004a",
+            "clearviewId": "cv-2"
+          },
+          "response": {
+            "ok": true,
+            "documentToken": "de308334-56bf-4d22-9b23-c7ea34d54ab5",
+            "reportId": "f3becc6e-1e10-4822-ba70-b3b08935004a",
+            "url": "http://127.0.0.1:50838/fixture?case=narrower",
+            "title": "ClearView fictional price association fixture",
+            "report": {
+              "timestamp": "2026-12-01T12:32:13.070Z",
+              "safeModeActive": false,
+              "repairState": "inactive",
+              "repairSummary": {
+                "applied": 0,
+                "skipped": 0,
+                "conflicted": 0,
+                "nodes": 0
+              },
+              "findings": [
+                {
+                  "id": "DP-001-cv-1",
+                  "clearviewId": "cv-1",
+                  "ruleId": "DP-001",
+                  "category": "dark-pattern",
+                  "severity": "critical",
+                  "title": "Recurring or add-on option is selected",
+                  "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+                  "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+                  "evidenceText": "Optional monthly membership $10.00/mo",
+                  "isAutoRepairable": true
+                }
+              ],
+              "financialCommitments": [
+                {
+                  "id": "price-cv-2-0",
+                  "clearviewId": "cv-2",
+                  "label": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+                  "amountText": "$50.00/mo",
+                  "numericValue": 50,
+                  "cadence": "monthly",
+                  "isPreselected": false,
+                  "isHiddenOrLowContrast": false,
+                  "currency": "USD",
+                  "amountKind": "charge",
+                  "includedInTotals": false,
+                  "exclusionReason": "This price cannot be linked to one choice. Check the page before choosing."
+                },
+                {
+                  "id": "price-cv-3-0",
+                  "clearviewId": "cv-3",
+                  "label": "Optional monthly membership $10.00/mo",
+                  "amountText": "$10.00/mo",
+                  "numericValue": 10,
+                  "cadence": "monthly",
+                  "isPreselected": true,
+                  "isHiddenOrLowContrast": false,
+                  "currency": "USD",
+                  "amountKind": "charge",
+                  "includedInTotals": true
+                }
+              ],
+              "summary": {
+                "totalFindings": 1,
+                "critical": 1,
+                "warning": 0,
+                "info": 0,
+                "trustScore": 82,
+                "accessibilityScore": 100,
+                "overallScore": 91,
+                "totalImmediateDue": 0,
+                "totalRecurringMonthly": 10
+              },
+              "limitations": [
+                "Heuristic DOM checks are not a full accessibility audit or a guarantee of safety.",
+                "Totals include identifiable current fixed USD charges only. Unknown, annual, per-unit, conditional, future, credits, refunds, and non-USD amounts remain listed separately. A bare dollar symbol assumes USD.",
+                "Closed shadow roots, cross-origin frames, pseudo-elements, background images, and unavailable content require manual review.",
+                "Contrast checks skip colors they cannot measure. Those colors need manual review, even when no contrast warning is listed.",
+                "Synthetic events may not update every site framework. Confirm the host page totals before proceeding."
+              ]
+            },
+            "selectedMonthlyOptionIds": [
+              "price-cv-3-0"
+            ],
+            "removedMonthlyOptionIds": []
+          }
+        },
+        "after": {
+          "tag": "BODY",
+          "className": "",
+          "label": null,
+          "text": "[body]",
+          "sourceIndex": -1,
+          "top": -1348,
+          "bottom": 2493.71875,
+          "height": 3841.71875,
+          "outline": "3px",
+          "outlineStyle": "none",
+          "outlineColor": "rgb(17, 24, 39)",
+          "tabIndex": -1,
+          "scrollY": 1348,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "source": {
+          "exists": true,
+          "text": "$50.00/mo",
+          "outlined": true
+        },
+        "firstTab": {
+          "tag": "BUTTON",
+          "className": "",
+          "label": null,
+          "text": "All items",
+          "sourceIndex": -1,
+          "disabled": false,
+          "top": 427.484375,
+          "bottom": 471.875,
+          "height": 44.390625,
+          "outline": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(15, 76, 129)",
+          "tabIndex": 0,
+          "scrollY": 2227,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "return": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "text": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "sourceIndex": 1,
+          "disabled": false,
+          "top": 420.671875,
+          "bottom": 479.453125,
+          "height": 58.78125,
+          "outline": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(15, 76, 129)",
+          "tabIndex": 0,
+          "scrollY": 1691,
+          "viewportHeight": 900,
+          "hasFocus": true
+        }
+      },
+      "scope": "Immediate post-Locate focus is recorded; automatic return on successful source reveal is not an established acceptance contract."
+    },
+    {
+      "name": "narrower/360: layout and Locate checks preserve choices, exact price nodes and events",
+      "passed": true,
+      "before": {
+        "a": true,
+        "b": null,
+        "events": [],
+        "submissions": 0,
+        "priceA": "$10.00/mo",
+        "priceB": "$50.00/mo",
+        "samePriceNodes": true
+      },
+      "after": {
+        "a": true,
+        "b": null,
+        "events": [],
+        "submissions": 0,
+        "priceA": "$10.00/mo",
+        "priceB": "$50.00/mo",
+        "samePriceNodes": true
+      }
+    },
+    {
+      "name": "narrower/1440: no document or receipt row horizontal overflow",
+      "passed": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "documentWidth": 1440
+      }
+    },
+    {
+      "name": "narrower/1440: receipt guidance and row copy stay at least 16px with 44px source controls",
+      "passed": true
+    },
+    {
+      "name": "narrower/1440: amount, exact source quote and per-item reason remain paired",
+      "passed": true,
+      "rows": [
+        {
+          "amount": "$10.00/mo",
+          "label": "Optional monthly membership $10.00/mo"
+        },
+        {
+          "amount": "$50.00/mo",
+          "label": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "reason": "This price cannot be linked to one choice. Check the page before choosing."
+        }
+      ]
+    },
+    {
+      "name": "narrower/1440: keyboard Locate preserves report and highlights its exact price",
+      "passed": true,
+      "source": {
+        "exists": true,
+        "text": "$50.00/mo",
+        "outlined": true
+      }
+    },
+    {
+      "name": "narrower/1440: Tab then Shift-Tab reaches the original visible source control",
+      "passed": true,
+      "keyboard": {
+        "origin": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "text": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "sourceIndex": 1,
+          "disabled": false,
+          "top": 634.265625,
+          "bottom": 678.265625,
+          "height": 44,
+          "outline": "3px",
+          "outlineStyle": "none",
+          "outlineColor": "rgb(17, 24, 39)",
+          "tabIndex": 0,
+          "scrollY": 1052,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "reply": {
+          "request": {
+            "source": "clearview-panel",
+            "action": "locate",
+            "documentToken": "9dcbdcd5-9573-4fcb-b89d-570412ea4d89",
+            "reportId": "72916fc3-7a6c-4a08-ace4-8cb6ee0dd005",
+            "clearviewId": "cv-2"
+          },
+          "response": {
+            "ok": true,
+            "documentToken": "9dcbdcd5-9573-4fcb-b89d-570412ea4d89",
+            "reportId": "72916fc3-7a6c-4a08-ace4-8cb6ee0dd005",
+            "url": "http://127.0.0.1:50838/fixture?case=narrower",
+            "title": "ClearView fictional price association fixture",
+            "report": {
+              "timestamp": "2026-12-01T12:32:13.376Z",
+              "safeModeActive": false,
+              "repairState": "inactive",
+              "repairSummary": {
+                "applied": 0,
+                "skipped": 0,
+                "conflicted": 0,
+                "nodes": 0
+              },
+              "findings": [
+                {
+                  "id": "DP-001-cv-1",
+                  "clearviewId": "cv-1",
+                  "ruleId": "DP-001",
+                  "category": "dark-pattern",
+                  "severity": "critical",
+                  "title": "Recurring or add-on option is selected",
+                  "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+                  "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+                  "evidenceText": "Optional monthly membership $10.00/mo",
+                  "isAutoRepairable": true
+                }
+              ],
+              "financialCommitments": [
+                {
+                  "id": "price-cv-2-0",
+                  "clearviewId": "cv-2",
+                  "label": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+                  "amountText": "$50.00/mo",
+                  "numericValue": 50,
+                  "cadence": "monthly",
+                  "isPreselected": false,
+                  "isHiddenOrLowContrast": false,
+                  "currency": "USD",
+                  "amountKind": "charge",
+                  "includedInTotals": false,
+                  "exclusionReason": "This price cannot be linked to one choice. Check the page before choosing."
+                },
+                {
+                  "id": "price-cv-3-0",
+                  "clearviewId": "cv-3",
+                  "label": "Optional monthly membership $10.00/mo",
+                  "amountText": "$10.00/mo",
+                  "numericValue": 10,
+                  "cadence": "monthly",
+                  "isPreselected": true,
+                  "isHiddenOrLowContrast": false,
+                  "currency": "USD",
+                  "amountKind": "charge",
+                  "includedInTotals": true
+                }
+              ],
+              "summary": {
+                "totalFindings": 1,
+                "critical": 1,
+                "warning": 0,
+                "info": 0,
+                "trustScore": 82,
+                "accessibilityScore": 100,
+                "overallScore": 91,
+                "totalImmediateDue": 0,
+                "totalRecurringMonthly": 10
+              },
+              "limitations": [
+                "Heuristic DOM checks are not a full accessibility audit or a guarantee of safety.",
+                "Totals include identifiable current fixed USD charges only. Unknown, annual, per-unit, conditional, future, credits, refunds, and non-USD amounts remain listed separately. A bare dollar symbol assumes USD.",
+                "Closed shadow roots, cross-origin frames, pseudo-elements, background images, and unavailable content require manual review.",
+                "Contrast checks skip colors they cannot measure. Those colors need manual review, even when no contrast warning is listed.",
+                "Synthetic events may not update every site framework. Confirm the host page totals before proceeding."
+              ]
+            },
+            "selectedMonthlyOptionIds": [
+              "price-cv-3-0"
+            ],
+            "removedMonthlyOptionIds": []
+          }
+        },
+        "after": {
+          "tag": "BODY",
+          "className": "",
+          "label": null,
+          "text": "[body]",
+          "sourceIndex": -1,
+          "top": -1102,
+          "bottom": 1995.0625,
+          "height": 3097.0625,
+          "outline": "3px",
+          "outlineStyle": "none",
+          "outlineColor": "rgb(17, 24, 39)",
+          "tabIndex": -1,
+          "scrollY": 1102,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "source": {
+          "exists": true,
+          "text": "$50.00/mo",
+          "outlined": true
+        },
+        "firstTab": {
+          "tag": "BUTTON",
+          "className": "",
+          "label": null,
+          "text": "All items",
+          "sourceIndex": -1,
+          "disabled": false,
+          "top": 427.3125,
+          "bottom": 471.703125,
+          "height": 44.390625,
+          "outline": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(15, 76, 129)",
+          "tabIndex": 0,
+          "scrollY": 1711,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "return": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "text": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "sourceIndex": 1,
+          "disabled": false,
+          "top": 24.859375,
+          "bottom": 68.859375,
+          "height": 44,
+          "outline": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(15, 76, 129)",
+          "tabIndex": 0,
+          "scrollY": 1711,
+          "viewportHeight": 900,
+          "hasFocus": true
+        }
+      },
+      "scope": "Immediate post-Locate focus is recorded; automatic return on successful source reveal is not an established acceptance contract."
+    },
+    {
+      "name": "narrower/1440: layout and Locate checks preserve choices, exact price nodes and events",
+      "passed": true,
+      "before": {
+        "a": true,
+        "b": null,
+        "events": [],
+        "submissions": 0,
+        "priceA": "$10.00/mo",
+        "priceB": "$50.00/mo",
+        "samePriceNodes": true
+      },
+      "after": {
+        "a": true,
+        "b": null,
+        "events": [],
+        "submissions": 0,
+        "priceA": "$10.00/mo",
+        "priceB": "$50.00/mo",
+        "samePriceNodes": true
+      }
+    },
+    {
+      "name": "Five optional amounts are excluded and first four are visible",
+      "passed": true
+    },
+    {
+      "name": "Ordinary successful Locate retains its report; settled focus is observational",
+      "passed": true,
+      "after": {
+        "tag": "BODY",
+        "className": "",
+        "label": null,
+        "text": "[body]",
+        "sourceIndex": -1,
+        "top": -1081,
+        "bottom": 2367.328125,
+        "height": 3448.328125,
+        "outline": "3px",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(17, 24, 39)",
+        "tabIndex": -1,
+        "scrollY": 1081,
+        "viewportHeight": 900,
+        "hasFocus": true
+      },
+      "scope": "Automatic return after successful source reveal is not an established acceptance contract. The original failing focus expectation remains in the preserved baseline receipt."
+    },
+    {
+      "name": "Host price change produces genuine stale receipt",
+      "passed": true
+    },
+    {
+      "name": "Final stale paging reveals exact fifth amount and retains historical exclusion",
+      "passed": true,
+      "revealed": {
+        "rowCount": 5,
+        "text": "Listed separatelyOptional service E $50.00/mo$50.00/momonthlyLast-scan note: Option is not selected or is only suggested.",
+        "amount": "$50.00/mo",
+        "reason": "Last-scan note: Option is not selected or is only suggested.",
+        "top": -0.328125,
+        "bottom": 179.84375,
+        "viewportHeight": 900,
+        "sourceDisabled": true,
+        "showNextPresent": false,
+        "focusedWithin": true,
+        "rowTabIndex": "-1",
+        "focusedRow": true
+      }
+    },
+    {
+      "name": "Final stale paging places visible focus on the newly revealed row",
+      "passed": true,
+      "focus": {
+        "tag": "LI",
+        "className": "receipt-line",
+        "label": null,
+        "text": "Listed separatelyOptional service E $50.00/mo$50.00/momonthlyLast-scan note: Option is not selected or is only suggested.",
+        "sourceIndex": -1,
+        "top": -0.328125,
+        "bottom": 179.84375,
+        "height": 180.171875,
+        "outline": "3px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(15, 76, 129)",
+        "tabIndex": -1,
+        "scrollY": 2340,
+        "viewportHeight": 900,
+        "hasFocus": true
+      },
+      "revealed": {
+        "rowCount": 5,
+        "text": "Listed separatelyOptional service E $50.00/mo$50.00/momonthlyLast-scan note: Option is not selected or is only suggested.",
+        "amount": "$50.00/mo",
+        "reason": "Last-scan note: Option is not selected or is only suggested.",
+        "top": -0.328125,
+        "bottom": 179.84375,
+        "viewportHeight": 900,
+        "sourceDisabled": true,
+        "showNextPresent": false,
+        "focusedWithin": true,
+        "rowTabIndex": "-1",
+        "focusedRow": true
+      }
+    },
+    {
+      "name": "After final stale paging, Tab reaches the next enabled control",
+      "passed": true,
+      "firstTab": {
+        "tag": "BUTTON",
+        "className": "",
+        "label": null,
+        "text": "All items",
+        "sourceIndex": -1,
+        "disabled": false,
+        "top": 455.09375,
+        "bottom": 499.484375,
+        "height": 44.390625,
+        "outline": "3px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(15, 76, 129)",
+        "tabIndex": 0,
+        "scrollY": 2340,
+        "viewportHeight": 900,
+        "hasFocus": true
+      }
+    }
+  ],
+  "cases": [
+    {
+      "kind": "implicit",
+      "completed": true
+    },
+    {
+      "kind": "narrower",
+      "completed": true
+    },
+    {
+      "kind": "stale-five",
+      "completed": true
+    }
+  ],
+  "measurements": [
+    {
+      "kind": "implicit",
+      "width": 320,
+      "surface": "Actual unpacked extension side panel, CDP viewport override",
+      "reportId": "3b47d1cf-a779-44eb-8f1c-b6be57289338",
+      "layout": {
+        "viewport": {
+          "width": 320,
+          "height": 900,
+          "documentWidth": 320
+        },
+        "scrollY": 1274,
+        "heading": {
+          "text": "Charges We Could Identify",
+          "top": 0,
+          "bottom": 57.1875,
+          "left": 63,
+          "right": 289,
+          "width": 226,
+          "height": 57.1875,
+          "font": 22,
+          "lineHeight": "28.6px",
+          "foreground": "rgb(17, 24, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 226,
+          "scrollWidth": 226
+        },
+        "card": {
+          "text": "Charges We Could Identify2 prices could not be linked to a choice. They are not included in the totals.Amounts found on this page, not a verified bill. Only current fixed USD charges enter the totals.Find on Page locates the source only. It does not remove a fee, dispute a charge, or change a choice.No current fixed USD charges identified. This does not mean the page is free. Other amounts appear below with the reason they were left out of the totals.Other amounts on this page 2Not included in these totals.Listed separatelyOption A monthly membership $10.00/mo Option B monthly membership $20.00/mo$10.00/momonthlyThis price cannot be linked to one choice. Check the page before choosing.Listed separatelyOption A monthly membership $10.00/mo Option B monthly membership $20.00/mo$20.00/momonthlyThis price cannot be linked to one choice. Check the page before choosing.Before you pay or agree, check the site’s final checkout or payment summary for the amount due now and each recurring charge, including its billing period.",
+          "top": -21,
+          "bottom": 1358.34375,
+          "left": 16,
+          "right": 304,
+          "width": 288,
+          "height": 1379.34375,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(17, 24, 39)",
+          "background": "rgb(255, 255, 255)",
+          "clientWidth": 286,
+          "scrollWidth": 286
+        },
+        "notice": {
+          "text": "2 prices could not be linked to a choice. They are not included in the totals.",
+          "top": 71.1875,
+          "bottom": 171.96875,
+          "left": 31,
+          "right": 289,
+          "width": 258,
+          "height": 100.78125,
+          "font": 16,
+          "lineHeight": "25.6px",
+          "foreground": "rgb(86, 48, 11)",
+          "background": "rgb(255, 251, 235)",
+          "clientWidth": 254,
+          "scrollWidth": 254
+        },
+        "scope": {
+          "text": "Amounts found on this page, not a verified bill. Only current fixed USD charges enter the totals.",
+          "top": 183.96875,
+          "bottom": 258.359375,
+          "left": 31,
+          "right": 289,
+          "width": 258,
+          "height": 74.390625,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(55, 65, 81)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 258,
+          "scrollWidth": 258
+        },
+        "locateHelp": {
+          "text": "Find on Page locates the source only. It does not remove a fee, dispute a charge, or change a choice.",
+          "top": 268.359375,
+          "bottom": 367.546875,
+          "left": 31,
+          "right": 289,
+          "width": 258,
+          "height": 99.1875,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(55, 65, 81)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 258,
+          "scrollWidth": 258
+        },
+        "empty": {
+          "text": "No current fixed USD charges identified. This does not mean the page is free. Other amounts appear below with the reason they were left out of the totals.",
+          "top": 383.546875,
+          "bottom": 538.328125,
+          "left": 31,
+          "right": 289,
+          "width": 258,
+          "height": 154.78125,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(55, 65, 81)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 258,
+          "scrollWidth": 258
+        },
+        "separateHeading": {
+          "text": "Other amounts on this page 2",
+          "top": 579.328125,
+          "bottom": 629.703125,
+          "left": 31,
+          "right": 289,
+          "width": 258,
+          "height": 50.375,
+          "font": 18,
+          "lineHeight": "25.2px",
+          "foreground": "rgb(17, 24, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 258,
+          "scrollWidth": 258
+        },
+        "separateGuidance": {
+          "text": "Not included in these totals.",
+          "top": 639.703125,
+          "bottom": 664.5,
+          "left": 31,
+          "right": 289,
+          "width": 258,
+          "height": 24.796875,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(55, 65, 81)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 258,
+          "scrollWidth": 258
+        },
+        "rows": [
+          {
+            "index": 0,
+            "row": {
+              "text": "Listed separatelyOption A monthly membership $10.00/mo Option B monthly membership $20.00/mo$10.00/momonthlyThis price cannot be linked to one choice. Check the page before choosing.",
+              "top": 664.5,
+              "bottom": 925.640625,
+              "left": 31,
+              "right": 289,
+              "width": 258,
+              "height": 261.140625,
+              "font": 16,
+              "lineHeight": "24.8px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 258,
+              "scrollWidth": 258
+            },
+            "source": {
+              "text": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+              "top": 710.1875,
+              "bottom": 791.359375,
+              "left": 31,
+              "right": 289,
+              "width": 258,
+              "height": 81.171875,
+              "font": 16,
+              "lineHeight": "22.4px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 258,
+              "scrollWidth": 258
+            },
+            "sourceLabel": "Find on Page: Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+            "amount": {
+              "text": "$10.00/mo",
+              "top": 797.359375,
+              "bottom": 825.25,
+              "left": 31,
+              "right": 128.625,
+              "width": 97.625,
+              "height": 27.890625,
+              "font": 18,
+              "lineHeight": "27.9px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 98,
+              "scrollWidth": 98
+            },
+            "reason": {
+              "text": "This price cannot be linked to one choice. Check the page before choosing.",
+              "top": 832.25,
+              "bottom": 906.640625,
+              "left": 31,
+              "right": 289,
+              "width": 258,
+              "height": 74.390625,
+              "font": 16,
+              "lineHeight": "24.8px",
+              "foreground": "rgb(55, 65, 81)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 258,
+              "scrollWidth": 258
+            },
+            "status": {
+              "text": "Listed separately",
+              "top": 682.5,
+              "bottom": 704.1875,
+              "left": 31,
+              "right": 289,
+              "width": 258,
+              "height": 21.6875,
+              "font": 14,
+              "lineHeight": "21.7px",
+              "foreground": "rgb(55, 65, 81)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 258,
+              "scrollWidth": 258
+            }
+          },
+          {
+            "index": 1,
+            "row": {
+              "text": "Listed separatelyOption A monthly membership $10.00/mo Option B monthly membership $20.00/mo$20.00/momonthlyThis price cannot be linked to one choice. Check the page before choosing.",
+              "top": 925.640625,
+              "bottom": 1167.78125,
+              "left": 31,
+              "right": 289,
+              "width": 258,
+              "height": 242.140625,
+              "font": 16,
+              "lineHeight": "24.8px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 258,
+              "scrollWidth": 258
+            },
+            "source": {
+              "text": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+              "top": 971.328125,
+              "bottom": 1052.5,
+              "left": 31,
+              "right": 289,
+              "width": 258,
+              "height": 81.171875,
+              "font": 16,
+              "lineHeight": "22.4px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 258,
+              "scrollWidth": 258
+            },
+            "sourceLabel": "Find on Page: Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+            "amount": {
+              "text": "$20.00/mo",
+              "top": 1058.5,
+              "bottom": 1086.390625,
+              "left": 31,
+              "right": 128.625,
+              "width": 97.625,
+              "height": 27.890625,
+              "font": 18,
+              "lineHeight": "27.9px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 98,
+              "scrollWidth": 98
+            },
+            "reason": {
+              "text": "This price cannot be linked to one choice. Check the page before choosing.",
+              "top": 1093.390625,
+              "bottom": 1167.78125,
+              "left": 31,
+              "right": 289,
+              "width": 258,
+              "height": 74.390625,
+              "font": 16,
+              "lineHeight": "24.8px",
+              "foreground": "rgb(55, 65, 81)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 258,
+              "scrollWidth": 258
+            },
+            "status": {
+              "text": "Listed separately",
+              "top": 943.640625,
+              "bottom": 965.328125,
+              "left": 31,
+              "right": 289,
+              "width": 258,
+              "height": 21.6875,
+              "font": 14,
+              "lineHeight": "21.7px",
+              "foreground": "rgb(55, 65, 81)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 258,
+              "scrollWidth": 258
+            }
+          }
+        ],
+        "receiptScrollSpan": 458.734375,
+        "lastSourceOffset": 1052.5,
+        "firstAmountOffset": 797.359375,
+        "firstReasonOffset": 832.25,
+        "firstSourceOffset": 710.1875
+      },
+      "expected": [
+        {
+          "id": "price-cv-3-0",
+          "source": "cv-3",
+          "label": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "amount": "$10.00/mo",
+          "reason": "This price cannot be linked to one choice. Check the page before choosing.",
+          "included": false
+        },
+        {
+          "id": "price-cv-4-0",
+          "source": "cv-4",
+          "label": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "amount": "$20.00/mo",
+          "reason": "This price cannot be linked to one choice. Check the page before choosing.",
+          "included": false
+        }
+      ],
+      "keyboard": {
+        "origin": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "text": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "sourceIndex": 0,
+          "disabled": false,
+          "top": 710.578125,
+          "bottom": 791.75,
+          "height": 81.171875,
+          "outline": "3px",
+          "outlineStyle": "none",
+          "outlineColor": "rgb(17, 24, 39)",
+          "tabIndex": 0,
+          "scrollY": 1274,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "reply": {
+          "request": {
+            "source": "clearview-panel",
+            "action": "locate",
+            "documentToken": "177aecfb-6367-46cc-b799-c475814628cc",
+            "reportId": "3b47d1cf-a779-44eb-8f1c-b6be57289338",
+            "clearviewId": "cv-3"
+          },
+          "response": {
+            "ok": true,
+            "documentToken": "177aecfb-6367-46cc-b799-c475814628cc",
+            "reportId": "3b47d1cf-a779-44eb-8f1c-b6be57289338",
+            "url": "http://127.0.0.1:50838/fixture?case=implicit",
+            "title": "ClearView fictional price association fixture",
+            "report": {
+              "timestamp": "2026-12-01T12:32:11.608Z",
+              "safeModeActive": false,
+              "repairState": "inactive",
+              "repairSummary": {
+                "applied": 0,
+                "skipped": 0,
+                "conflicted": 0,
+                "nodes": 0
+              },
+              "findings": [
+                {
+                  "id": "DP-001-cv-1",
+                  "clearviewId": "cv-1",
+                  "ruleId": "DP-001",
+                  "category": "dark-pattern",
+                  "severity": "critical",
+                  "title": "Recurring or add-on option is selected",
+                  "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+                  "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+                  "evidenceText": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+                  "isAutoRepairable": true
+                },
+                {
+                  "id": "DP-001-cv-2",
+                  "clearviewId": "cv-2",
+                  "ruleId": "DP-001",
+                  "category": "dark-pattern",
+                  "severity": "critical",
+                  "title": "Recurring or add-on option is selected",
+                  "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+                  "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+                  "evidenceText": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+                  "isAutoRepairable": true
+                }
+              ],
+              "financialCommitments": [
+                {
+                  "id": "price-cv-3-0",
+                  "clearviewId": "cv-3",
+                  "label": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+                  "amountText": "$10.00/mo",
+                  "numericValue": 10,
+                  "cadence": "monthly",
+                  "isPreselected": false,
+                  "isHiddenOrLowContrast": false,
+                  "currency": "USD",
+                  "amountKind": "charge",
+                  "includedInTotals": false,
+                  "exclusionReason": "This price cannot be linked to one choice. Check the page before choosing."
+                },
+                {
+                  "id": "price-cv-4-0",
+                  "clearviewId": "cv-4",
+                  "label": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+                  "amountText": "$20.00/mo",
+                  "numericValue": 20,
+                  "cadence": "monthly",
+                  "isPreselected": false,
+                  "isHiddenOrLowContrast": false,
+                  "currency": "USD",
+                  "amountKind": "charge",
+                  "includedInTotals": false,
+                  "exclusionReason": "This price cannot be linked to one choice. Check the page before choosing."
+                }
+              ],
+              "summary": {
+                "totalFindings": 2,
+                "critical": 2,
+                "warning": 0,
+                "info": 0,
+                "trustScore": 64,
+                "accessibilityScore": 100,
+                "overallScore": 82,
+                "totalImmediateDue": 0,
+                "totalRecurringMonthly": 0
+              },
+              "limitations": [
+                "Heuristic DOM checks are not a full accessibility audit or a guarantee of safety.",
+                "Totals include identifiable current fixed USD charges only. Unknown, annual, per-unit, conditional, future, credits, refunds, and non-USD amounts remain listed separately. A bare dollar symbol assumes USD.",
+                "Closed shadow roots, cross-origin frames, pseudo-elements, background images, and unavailable content require manual review.",
+                "Contrast checks skip colors they cannot measure. Those colors need manual review, even when no contrast warning is listed.",
+                "Synthetic events may not update every site framework. Confirm the host page totals before proceeding."
+              ]
+            },
+            "selectedMonthlyOptionIds": [],
+            "removedMonthlyOptionIds": []
+          }
+        },
+        "after": {
+          "tag": "BODY",
+          "className": "",
+          "label": null,
+          "text": "[body]",
+          "sourceIndex": -1,
+          "top": -1374,
+          "bottom": 3361.546875,
+          "height": 4735.546875,
+          "outline": "3px",
+          "outlineStyle": "none",
+          "outlineColor": "rgb(17, 24, 39)",
+          "tabIndex": -1,
+          "scrollY": 1374,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "source": {
+          "exists": true,
+          "text": "$10.00/mo",
+          "outlined": true
+        },
+        "firstTab": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "text": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "sourceIndex": 1,
+          "disabled": false,
+          "top": 409.890625,
+          "bottom": 491.0625,
+          "height": 81.171875,
+          "outline": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(15, 76, 129)",
+          "tabIndex": 0,
+          "scrollY": 2093,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "return": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "text": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "sourceIndex": 0,
+          "disabled": false,
+          "top": -0.234375,
+          "bottom": 80.9375,
+          "height": 81.171875,
+          "outline": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(15, 76, 129)",
+          "tabIndex": 0,
+          "scrollY": 2084,
+          "viewportHeight": 900,
+          "hasFocus": true
+        }
+      }
+    },
+    {
+      "kind": "implicit",
+      "width": 360,
+      "surface": "Actual unpacked extension side panel, CDP viewport override",
+      "reportId": "18113d20-add0-4757-9b6b-4edf1f126386",
+      "layout": {
+        "viewport": {
+          "width": 360,
+          "height": 900,
+          "documentWidth": 360
+        },
+        "scrollY": 1185,
+        "heading": {
+          "text": "Charges We Could Identify",
+          "top": 0,
+          "bottom": 57.1875,
+          "left": 65,
+          "right": 327,
+          "width": 262,
+          "height": 57.1875,
+          "font": 22,
+          "lineHeight": "28.6px",
+          "foreground": "rgb(17, 24, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 262,
+          "scrollWidth": 262
+        },
+        "card": {
+          "text": "Charges We Could Identify2 prices could not be linked to a choice. They are not included in the totals.Amounts found on this page, not a verified bill. Only current fixed USD charges enter the totals.Find on Page locates the source only. It does not remove a fee, dispute a charge, or change a choice.No current fixed USD charges identified. This does not mean the page is free. Other amounts appear below with the reason they were left out of the totals.Other amounts on this page 2Not included in these totals.Listed separatelyOption A monthly membership $10.00/mo Option B monthly membership $20.00/mo$10.00/momonthlyThis price cannot be linked to one choice. Check the page before choosing.Listed separatelyOption A monthly membership $10.00/mo Option B monthly membership $20.00/mo$20.00/momonthlyThis price cannot be linked to one choice. Check the page before choosing.Before you pay or agree, check the site’s final checkout or payment summary for the amount due now and each recurring charge, including its billing period.",
+          "top": -21,
+          "bottom": 1258.375,
+          "left": 16,
+          "right": 344,
+          "width": 328,
+          "height": 1279.375,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(17, 24, 39)",
+          "background": "rgb(255, 255, 255)",
+          "clientWidth": 326,
+          "scrollWidth": 326
+        },
+        "notice": {
+          "text": "2 prices could not be linked to a choice. They are not included in the totals.",
+          "top": 71.1875,
+          "bottom": 171.96875,
+          "left": 33,
+          "right": 327,
+          "width": 294,
+          "height": 100.78125,
+          "font": 16,
+          "lineHeight": "25.6px",
+          "foreground": "rgb(86, 48, 11)",
+          "background": "rgb(255, 251, 235)",
+          "clientWidth": 290,
+          "scrollWidth": 290
+        },
+        "scope": {
+          "text": "Amounts found on this page, not a verified bill. Only current fixed USD charges enter the totals.",
+          "top": 183.96875,
+          "bottom": 258.359375,
+          "left": 33,
+          "right": 327,
+          "width": 294,
+          "height": 74.390625,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(55, 65, 81)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 294,
+          "scrollWidth": 294
+        },
+        "locateHelp": {
+          "text": "Find on Page locates the source only. It does not remove a fee, dispute a charge, or change a choice.",
+          "top": 268.359375,
+          "bottom": 342.75,
+          "left": 33,
+          "right": 327,
+          "width": 294,
+          "height": 74.390625,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(55, 65, 81)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 294,
+          "scrollWidth": 294
+        },
+        "empty": {
+          "text": "No current fixed USD charges identified. This does not mean the page is free. Other amounts appear below with the reason they were left out of the totals.",
+          "top": 358.75,
+          "bottom": 488.734375,
+          "left": 33,
+          "right": 327,
+          "width": 294,
+          "height": 129.984375,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(55, 65, 81)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 294,
+          "scrollWidth": 294
+        },
+        "separateHeading": {
+          "text": "Other amounts on this page 2",
+          "top": 529.734375,
+          "bottom": 555.328125,
+          "left": 33,
+          "right": 327,
+          "width": 294,
+          "height": 25.59375,
+          "font": 18,
+          "lineHeight": "25.2px",
+          "foreground": "rgb(17, 24, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 294,
+          "scrollWidth": 294
+        },
+        "separateGuidance": {
+          "text": "Not included in these totals.",
+          "top": 565.328125,
+          "bottom": 590.125,
+          "left": 33,
+          "right": 327,
+          "width": 294,
+          "height": 24.796875,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(55, 65, 81)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 294,
+          "scrollWidth": 294
+        },
+        "rows": [
+          {
+            "index": 0,
+            "row": {
+              "text": "Listed separatelyOption A monthly membership $10.00/mo Option B monthly membership $20.00/mo$10.00/momonthlyThis price cannot be linked to one choice. Check the page before choosing.",
+              "top": 590.125,
+              "bottom": 851.265625,
+              "left": 33,
+              "right": 327,
+              "width": 294,
+              "height": 261.140625,
+              "font": 16,
+              "lineHeight": "24.8px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 294,
+              "scrollWidth": 294
+            },
+            "source": {
+              "text": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+              "top": 635.8125,
+              "bottom": 716.984375,
+              "left": 33,
+              "right": 327,
+              "width": 294,
+              "height": 81.171875,
+              "font": 16,
+              "lineHeight": "22.4px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 294,
+              "scrollWidth": 294
+            },
+            "sourceLabel": "Find on Page: Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+            "amount": {
+              "text": "$10.00/mo",
+              "top": 722.984375,
+              "bottom": 750.875,
+              "left": 33,
+              "right": 130.625,
+              "width": 97.625,
+              "height": 27.890625,
+              "font": 18,
+              "lineHeight": "27.9px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 98,
+              "scrollWidth": 98
+            },
+            "reason": {
+              "text": "This price cannot be linked to one choice. Check the page before choosing.",
+              "top": 757.875,
+              "bottom": 832.265625,
+              "left": 33,
+              "right": 327,
+              "width": 294,
+              "height": 74.390625,
+              "font": 16,
+              "lineHeight": "24.8px",
+              "foreground": "rgb(55, 65, 81)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 294,
+              "scrollWidth": 294
+            },
+            "status": {
+              "text": "Listed separately",
+              "top": 608.125,
+              "bottom": 629.8125,
+              "left": 33,
+              "right": 327,
+              "width": 294,
+              "height": 21.6875,
+              "font": 14,
+              "lineHeight": "21.7px",
+              "foreground": "rgb(55, 65, 81)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 294,
+              "scrollWidth": 294
+            }
+          },
+          {
+            "index": 1,
+            "row": {
+              "text": "Listed separatelyOption A monthly membership $10.00/mo Option B monthly membership $20.00/mo$20.00/momonthlyThis price cannot be linked to one choice. Check the page before choosing.",
+              "top": 851.265625,
+              "bottom": 1093.40625,
+              "left": 33,
+              "right": 327,
+              "width": 294,
+              "height": 242.140625,
+              "font": 16,
+              "lineHeight": "24.8px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 294,
+              "scrollWidth": 294
+            },
+            "source": {
+              "text": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+              "top": 896.953125,
+              "bottom": 978.125,
+              "left": 33,
+              "right": 327,
+              "width": 294,
+              "height": 81.171875,
+              "font": 16,
+              "lineHeight": "22.4px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 294,
+              "scrollWidth": 294
+            },
+            "sourceLabel": "Find on Page: Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+            "amount": {
+              "text": "$20.00/mo",
+              "top": 984.125,
+              "bottom": 1012.015625,
+              "left": 33,
+              "right": 130.625,
+              "width": 97.625,
+              "height": 27.890625,
+              "font": 18,
+              "lineHeight": "27.9px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 98,
+              "scrollWidth": 98
+            },
+            "reason": {
+              "text": "This price cannot be linked to one choice. Check the page before choosing.",
+              "top": 1019.015625,
+              "bottom": 1093.40625,
+              "left": 33,
+              "right": 327,
+              "width": 294,
+              "height": 74.390625,
+              "font": 16,
+              "lineHeight": "24.8px",
+              "foreground": "rgb(55, 65, 81)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 294,
+              "scrollWidth": 294
+            },
+            "status": {
+              "text": "Listed separately",
+              "top": 869.265625,
+              "bottom": 890.953125,
+              "left": 33,
+              "right": 327,
+              "width": 294,
+              "height": 21.6875,
+              "font": 14,
+              "lineHeight": "21.7px",
+              "foreground": "rgb(55, 65, 81)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 294,
+              "scrollWidth": 294
+            }
+          }
+        ],
+        "receiptScrollSpan": 358.203125,
+        "lastSourceOffset": 978.125,
+        "firstAmountOffset": 722.984375,
+        "firstReasonOffset": 757.875,
+        "firstSourceOffset": 635.8125
+      },
+      "expected": [
+        {
+          "id": "price-cv-3-0",
+          "source": "cv-3",
+          "label": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "amount": "$10.00/mo",
+          "reason": "This price cannot be linked to one choice. Check the page before choosing.",
+          "included": false
+        },
+        {
+          "id": "price-cv-4-0",
+          "source": "cv-4",
+          "label": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "amount": "$20.00/mo",
+          "reason": "This price cannot be linked to one choice. Check the page before choosing.",
+          "included": false
+        }
+      ],
+      "keyboard": {
+        "origin": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "text": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "sourceIndex": 0,
+          "disabled": false,
+          "top": 635.640625,
+          "bottom": 716.8125,
+          "height": 81.171875,
+          "outline": "3px",
+          "outlineStyle": "none",
+          "outlineColor": "rgb(17, 24, 39)",
+          "tabIndex": 0,
+          "scrollY": 1185,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "reply": {
+          "request": {
+            "source": "clearview-panel",
+            "action": "locate",
+            "documentToken": "feb369f7-e0c7-40e1-8ca7-ec913b858dac",
+            "reportId": "18113d20-add0-4757-9b6b-4edf1f126386",
+            "clearviewId": "cv-3"
+          },
+          "response": {
+            "ok": true,
+            "documentToken": "feb369f7-e0c7-40e1-8ca7-ec913b858dac",
+            "reportId": "18113d20-add0-4757-9b6b-4edf1f126386",
+            "url": "http://127.0.0.1:50838/fixture?case=implicit",
+            "title": "ClearView fictional price association fixture",
+            "report": {
+              "timestamp": "2026-12-01T12:32:12.040Z",
+              "safeModeActive": false,
+              "repairState": "inactive",
+              "repairSummary": {
+                "applied": 0,
+                "skipped": 0,
+                "conflicted": 0,
+                "nodes": 0
+              },
+              "findings": [
+                {
+                  "id": "DP-001-cv-1",
+                  "clearviewId": "cv-1",
+                  "ruleId": "DP-001",
+                  "category": "dark-pattern",
+                  "severity": "critical",
+                  "title": "Recurring or add-on option is selected",
+                  "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+                  "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+                  "evidenceText": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+                  "isAutoRepairable": true
+                },
+                {
+                  "id": "DP-001-cv-2",
+                  "clearviewId": "cv-2",
+                  "ruleId": "DP-001",
+                  "category": "dark-pattern",
+                  "severity": "critical",
+                  "title": "Recurring or add-on option is selected",
+                  "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+                  "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+                  "evidenceText": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+                  "isAutoRepairable": true
+                }
+              ],
+              "financialCommitments": [
+                {
+                  "id": "price-cv-3-0",
+                  "clearviewId": "cv-3",
+                  "label": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+                  "amountText": "$10.00/mo",
+                  "numericValue": 10,
+                  "cadence": "monthly",
+                  "isPreselected": false,
+                  "isHiddenOrLowContrast": false,
+                  "currency": "USD",
+                  "amountKind": "charge",
+                  "includedInTotals": false,
+                  "exclusionReason": "This price cannot be linked to one choice. Check the page before choosing."
+                },
+                {
+                  "id": "price-cv-4-0",
+                  "clearviewId": "cv-4",
+                  "label": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+                  "amountText": "$20.00/mo",
+                  "numericValue": 20,
+                  "cadence": "monthly",
+                  "isPreselected": false,
+                  "isHiddenOrLowContrast": false,
+                  "currency": "USD",
+                  "amountKind": "charge",
+                  "includedInTotals": false,
+                  "exclusionReason": "This price cannot be linked to one choice. Check the page before choosing."
+                }
+              ],
+              "summary": {
+                "totalFindings": 2,
+                "critical": 2,
+                "warning": 0,
+                "info": 0,
+                "trustScore": 64,
+                "accessibilityScore": 100,
+                "overallScore": 82,
+                "totalImmediateDue": 0,
+                "totalRecurringMonthly": 0
+              },
+              "limitations": [
+                "Heuristic DOM checks are not a full accessibility audit or a guarantee of safety.",
+                "Totals include identifiable current fixed USD charges only. Unknown, annual, per-unit, conditional, future, credits, refunds, and non-USD amounts remain listed separately. A bare dollar symbol assumes USD.",
+                "Closed shadow roots, cross-origin frames, pseudo-elements, background images, and unavailable content require manual review.",
+                "Contrast checks skip colors they cannot measure. Those colors need manual review, even when no contrast warning is listed.",
+                "Synthetic events may not update every site framework. Confirm the host page totals before proceeding."
+              ]
+            },
+            "selectedMonthlyOptionIds": [],
+            "removedMonthlyOptionIds": []
+          }
+        },
+        "after": {
+          "tag": "BODY",
+          "className": "",
+          "label": null,
+          "text": "[body]",
+          "sourceIndex": -1,
+          "top": -1284,
+          "bottom": 3163.9375,
+          "height": 4447.9375,
+          "outline": "3px",
+          "outlineStyle": "none",
+          "outlineColor": "rgb(17, 24, 39)",
+          "tabIndex": -1,
+          "scrollY": 1284,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "source": {
+          "exists": true,
+          "text": "$10.00/mo",
+          "outlined": true
+        },
+        "firstTab": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "text": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "sourceIndex": 1,
+          "disabled": false,
+          "top": 409.15625,
+          "bottom": 490.328125,
+          "height": 81.171875,
+          "outline": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(15, 76, 129)",
+          "tabIndex": 0,
+          "scrollY": 1905,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "return": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "text": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "sourceIndex": 0,
+          "disabled": false,
+          "top": 14.828125,
+          "bottom": 96,
+          "height": 81.171875,
+          "outline": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(15, 76, 129)",
+          "tabIndex": 0,
+          "scrollY": 1905,
+          "viewportHeight": 900,
+          "hasFocus": true
+        }
+      }
+    },
+    {
+      "kind": "implicit",
+      "width": 1440,
+      "surface": "Actual unpacked extension side panel, CDP viewport override",
+      "reportId": "4be88917-ab11-4e6c-bfab-7718a5f66e96",
+      "layout": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "documentWidth": 1440
+        },
+        "scrollY": 989,
+        "heading": {
+          "text": "Charges We Could Identify",
+          "top": 0,
+          "bottom": 28.59375,
+          "left": 475,
+          "right": 752.125,
+          "width": 277.125,
+          "height": 28.59375,
+          "font": 22,
+          "lineHeight": "28.6px",
+          "foreground": "rgb(17, 24, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 277,
+          "scrollWidth": 277
+        },
+        "card": {
+          "text": "Charges We Could Identify2 prices could not be linked to a choice. They are not included in the totals.Amounts found on this page, not a verified bill. Only current fixed USD charges enter the totals.Find on Page locates the source only. It does not remove a fee, dispute a charge, or change a choice.No current fixed USD charges identified. This does not mean the page is free. Other amounts appear below with the reason they were left out of the totals.Other amounts on this page 2Not included in these totals.Listed separatelyOption A monthly membership $10.00/mo Option B monthly membership $20.00/mo$10.00/momonthlyThis price cannot be linked to one choice. Check the page before choosing.Listed separatelyOption A monthly membership $10.00/mo Option B monthly membership $20.00/mo$20.00/momonthlyThis price cannot be linked to one choice. Check the page before choosing.Before you pay or agree, check the site’s final checkout or payment summary for the amount due now and each recurring charge, including its billing period.",
+          "top": -21,
+          "bottom": 959.4375,
+          "left": 426,
+          "right": 1014,
+          "width": 588,
+          "height": 980.4375,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(17, 24, 39)",
+          "background": "rgb(255, 255, 255)",
+          "clientWidth": 586,
+          "scrollWidth": 586
+        },
+        "notice": {
+          "text": "2 prices could not be linked to a choice. They are not included in the totals.",
+          "top": 42.59375,
+          "bottom": 117.78125,
+          "left": 443,
+          "right": 997,
+          "width": 554,
+          "height": 75.1875,
+          "font": 16,
+          "lineHeight": "25.6px",
+          "foreground": "rgb(86, 48, 11)",
+          "background": "rgb(255, 251, 235)",
+          "clientWidth": 550,
+          "scrollWidth": 550
+        },
+        "scope": {
+          "text": "Amounts found on this page, not a verified bill. Only current fixed USD charges enter the totals.",
+          "top": 129.78125,
+          "bottom": 179.375,
+          "left": 443,
+          "right": 997,
+          "width": 554,
+          "height": 49.59375,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(55, 65, 81)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 554,
+          "scrollWidth": 554
+        },
+        "locateHelp": {
+          "text": "Find on Page locates the source only. It does not remove a fee, dispute a charge, or change a choice.",
+          "top": 189.375,
+          "bottom": 238.96875,
+          "left": 443,
+          "right": 997,
+          "width": 554,
+          "height": 49.59375,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(55, 65, 81)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 554,
+          "scrollWidth": 554
+        },
+        "empty": {
+          "text": "No current fixed USD charges identified. This does not mean the page is free. Other amounts appear below with the reason they were left out of the totals.",
+          "top": 254.96875,
+          "bottom": 335.359375,
+          "left": 443,
+          "right": 997,
+          "width": 554,
+          "height": 80.390625,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(55, 65, 81)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 554,
+          "scrollWidth": 554
+        },
+        "separateHeading": {
+          "text": "Other amounts on this page 2",
+          "top": 376.359375,
+          "bottom": 401.953125,
+          "left": 443,
+          "right": 997,
+          "width": 554,
+          "height": 25.59375,
+          "font": 18,
+          "lineHeight": "25.2px",
+          "foreground": "rgb(17, 24, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 554,
+          "scrollWidth": 554
+        },
+        "separateGuidance": {
+          "text": "Not included in these totals.",
+          "top": 411.953125,
+          "bottom": 436.75,
+          "left": 443,
+          "right": 997,
+          "width": 554,
+          "height": 24.796875,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(55, 65, 81)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 554,
+          "scrollWidth": 554
+        },
+        "rows": [
+          {
+            "index": 0,
+            "row": {
+              "text": "Listed separatelyOption A monthly membership $10.00/mo Option B monthly membership $20.00/mo$10.00/momonthlyThis price cannot be linked to one choice. Check the page before choosing.",
+              "top": 436.75,
+              "bottom": 650.703125,
+              "left": 443,
+              "right": 997,
+              "width": 554,
+              "height": 213.953125,
+              "font": 16,
+              "lineHeight": "24.8px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 554,
+              "scrollWidth": 554
+            },
+            "source": {
+              "text": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+              "top": 482.4375,
+              "bottom": 541.21875,
+              "left": 443,
+              "right": 997,
+              "width": 554,
+              "height": 58.78125,
+              "font": 16,
+              "lineHeight": "22.4px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 554,
+              "scrollWidth": 554
+            },
+            "sourceLabel": "Find on Page: Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+            "amount": {
+              "text": "$10.00/mo",
+              "top": 547.21875,
+              "bottom": 575.109375,
+              "left": 443,
+              "right": 540.625,
+              "width": 97.625,
+              "height": 27.890625,
+              "font": 18,
+              "lineHeight": "27.9px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 98,
+              "scrollWidth": 98
+            },
+            "reason": {
+              "text": "This price cannot be linked to one choice. Check the page before choosing.",
+              "top": 582.109375,
+              "bottom": 631.703125,
+              "left": 443,
+              "right": 997,
+              "width": 554,
+              "height": 49.59375,
+              "font": 16,
+              "lineHeight": "24.8px",
+              "foreground": "rgb(55, 65, 81)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 554,
+              "scrollWidth": 554
+            },
+            "status": {
+              "text": "Listed separately",
+              "top": 454.75,
+              "bottom": 476.4375,
+              "left": 443,
+              "right": 997,
+              "width": 554,
+              "height": 21.6875,
+              "font": 14,
+              "lineHeight": "21.7px",
+              "foreground": "rgb(55, 65, 81)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 554,
+              "scrollWidth": 554
+            }
+          },
+          {
+            "index": 1,
+            "row": {
+              "text": "Listed separatelyOption A monthly membership $10.00/mo Option B monthly membership $20.00/mo$20.00/momonthlyThis price cannot be linked to one choice. Check the page before choosing.",
+              "top": 650.703125,
+              "bottom": 845.65625,
+              "left": 443,
+              "right": 997,
+              "width": 554,
+              "height": 194.953125,
+              "font": 16,
+              "lineHeight": "24.8px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 554,
+              "scrollWidth": 554
+            },
+            "source": {
+              "text": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+              "top": 696.390625,
+              "bottom": 755.171875,
+              "left": 443,
+              "right": 997,
+              "width": 554,
+              "height": 58.78125,
+              "font": 16,
+              "lineHeight": "22.4px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 554,
+              "scrollWidth": 554
+            },
+            "sourceLabel": "Find on Page: Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+            "amount": {
+              "text": "$20.00/mo",
+              "top": 761.171875,
+              "bottom": 789.0625,
+              "left": 443,
+              "right": 540.625,
+              "width": 97.625,
+              "height": 27.890625,
+              "font": 18,
+              "lineHeight": "27.9px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 98,
+              "scrollWidth": 98
+            },
+            "reason": {
+              "text": "This price cannot be linked to one choice. Check the page before choosing.",
+              "top": 796.0625,
+              "bottom": 845.65625,
+              "left": 443,
+              "right": 997,
+              "width": 554,
+              "height": 49.59375,
+              "font": 16,
+              "lineHeight": "24.8px",
+              "foreground": "rgb(55, 65, 81)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 554,
+              "scrollWidth": 554
+            },
+            "status": {
+              "text": "Listed separately",
+              "top": 668.703125,
+              "bottom": 690.390625,
+              "left": 443,
+              "right": 997,
+              "width": 554,
+              "height": 21.6875,
+              "font": 14,
+              "lineHeight": "21.7px",
+              "foreground": "rgb(55, 65, 81)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 554,
+              "scrollWidth": 554
+            }
+          }
+        ],
+        "receiptScrollSpan": 59.296875,
+        "lastSourceOffset": 755.171875,
+        "firstAmountOffset": 547.21875,
+        "firstReasonOffset": 582.109375,
+        "firstSourceOffset": 482.4375
+      },
+      "expected": [
+        {
+          "id": "price-cv-3-0",
+          "source": "cv-3",
+          "label": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "amount": "$10.00/mo",
+          "reason": "This price cannot be linked to one choice. Check the page before choosing.",
+          "included": false
+        },
+        {
+          "id": "price-cv-4-0",
+          "source": "cv-4",
+          "label": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "amount": "$20.00/mo",
+          "reason": "This price cannot be linked to one choice. Check the page before choosing.",
+          "included": false
+        }
+      ],
+      "keyboard": {
+        "origin": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "text": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "sourceIndex": 0,
+          "disabled": false,
+          "top": 482.296875,
+          "bottom": 541.078125,
+          "height": 58.78125,
+          "outline": "3px",
+          "outlineStyle": "none",
+          "outlineColor": "rgb(17, 24, 39)",
+          "tabIndex": 0,
+          "scrollY": 989,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "reply": {
+          "request": {
+            "source": "clearview-panel",
+            "action": "locate",
+            "documentToken": "e7ab0e7e-af60-40b5-a82d-358101ed9208",
+            "reportId": "4be88917-ab11-4e6c-bfab-7718a5f66e96",
+            "clearviewId": "cv-3"
+          },
+          "response": {
+            "ok": true,
+            "documentToken": "e7ab0e7e-af60-40b5-a82d-358101ed9208",
+            "reportId": "4be88917-ab11-4e6c-bfab-7718a5f66e96",
+            "url": "http://127.0.0.1:50838/fixture?case=implicit",
+            "title": "ClearView fictional price association fixture",
+            "report": {
+              "timestamp": "2026-12-01T12:32:12.375Z",
+              "safeModeActive": false,
+              "repairState": "inactive",
+              "repairSummary": {
+                "applied": 0,
+                "skipped": 0,
+                "conflicted": 0,
+                "nodes": 0
+              },
+              "findings": [
+                {
+                  "id": "DP-001-cv-1",
+                  "clearviewId": "cv-1",
+                  "ruleId": "DP-001",
+                  "category": "dark-pattern",
+                  "severity": "critical",
+                  "title": "Recurring or add-on option is selected",
+                  "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+                  "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+                  "evidenceText": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+                  "isAutoRepairable": true
+                },
+                {
+                  "id": "DP-001-cv-2",
+                  "clearviewId": "cv-2",
+                  "ruleId": "DP-001",
+                  "category": "dark-pattern",
+                  "severity": "critical",
+                  "title": "Recurring or add-on option is selected",
+                  "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+                  "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+                  "evidenceText": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+                  "isAutoRepairable": true
+                }
+              ],
+              "financialCommitments": [
+                {
+                  "id": "price-cv-3-0",
+                  "clearviewId": "cv-3",
+                  "label": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+                  "amountText": "$10.00/mo",
+                  "numericValue": 10,
+                  "cadence": "monthly",
+                  "isPreselected": false,
+                  "isHiddenOrLowContrast": false,
+                  "currency": "USD",
+                  "amountKind": "charge",
+                  "includedInTotals": false,
+                  "exclusionReason": "This price cannot be linked to one choice. Check the page before choosing."
+                },
+                {
+                  "id": "price-cv-4-0",
+                  "clearviewId": "cv-4",
+                  "label": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+                  "amountText": "$20.00/mo",
+                  "numericValue": 20,
+                  "cadence": "monthly",
+                  "isPreselected": false,
+                  "isHiddenOrLowContrast": false,
+                  "currency": "USD",
+                  "amountKind": "charge",
+                  "includedInTotals": false,
+                  "exclusionReason": "This price cannot be linked to one choice. Check the page before choosing."
+                }
+              ],
+              "summary": {
+                "totalFindings": 2,
+                "critical": 2,
+                "warning": 0,
+                "info": 0,
+                "trustScore": 64,
+                "accessibilityScore": 100,
+                "overallScore": 82,
+                "totalImmediateDue": 0,
+                "totalRecurringMonthly": 0
+              },
+              "limitations": [
+                "Heuristic DOM checks are not a full accessibility audit or a guarantee of safety.",
+                "Totals include identifiable current fixed USD charges only. Unknown, annual, per-unit, conditional, future, credits, refunds, and non-USD amounts remain listed separately. A bare dollar symbol assumes USD.",
+                "Closed shadow roots, cross-origin frames, pseudo-elements, background images, and unavailable content require manual review.",
+                "Contrast checks skip colors they cannot measure. Those colors need manual review, even when no contrast warning is listed.",
+                "Synthetic events may not update every site framework. Confirm the host page totals before proceeding."
+              ]
+            },
+            "selectedMonthlyOptionIds": [],
+            "removedMonthlyOptionIds": []
+          }
+        },
+        "after": {
+          "tag": "BODY",
+          "className": "",
+          "label": null,
+          "text": "[body]",
+          "sourceIndex": -1,
+          "top": -1038,
+          "bottom": 2479.4375,
+          "height": 3517.4375,
+          "outline": "3px",
+          "outlineStyle": "none",
+          "outlineColor": "rgb(17, 24, 39)",
+          "tabIndex": -1,
+          "scrollY": 1038,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "source": {
+          "exists": true,
+          "text": "$10.00/mo",
+          "outlined": true
+        },
+        "firstTab": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "text": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "sourceIndex": 1,
+          "disabled": false,
+          "top": 780.4375,
+          "bottom": 839.21875,
+          "height": 58.78125,
+          "outline": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(15, 76, 129)",
+          "tabIndex": 0,
+          "scrollY": 1038,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "return": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "text": "Option A monthly membership $10.00/mo Option B monthly membership $20.00/mo",
+          "sourceIndex": 0,
+          "disabled": false,
+          "top": 482.890625,
+          "bottom": 541.671875,
+          "height": 58.78125,
+          "outline": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(15, 76, 129)",
+          "tabIndex": 0,
+          "scrollY": 1038,
+          "viewportHeight": 900,
+          "hasFocus": true
+        }
+      }
+    },
+    {
+      "kind": "narrower",
+      "width": 320,
+      "surface": "Actual unpacked extension side panel, CDP viewport override",
+      "reportId": "ed07a982-1d77-4734-9e8f-5355e015e79a",
+      "layout": {
+        "viewport": {
+          "width": 320,
+          "height": 900,
+          "documentWidth": 320
+        },
+        "scrollY": 1363,
+        "heading": {
+          "text": "Charges We Could Identify",
+          "top": 0,
+          "bottom": 57.1875,
+          "left": 63,
+          "right": 289,
+          "width": 226,
+          "height": 57.1875,
+          "font": 22,
+          "lineHeight": "28.6px",
+          "foreground": "rgb(17, 24, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 226,
+          "scrollWidth": 226
+        },
+        "card": {
+          "text": "Charges We Could Identify1 price could not be linked to a choice. It is not included in the totals.Amounts found on this page, not a verified bill. Only current fixed USD charges enter the totals.Find on Page locates the source only. It does not remove a fee, dispute a charge, or change a choice.Due now · identified$0.00Monthly · identified$10.00Included in identified chargesOptional monthly membership $10.00/mo$10.00/momonthlyOther amounts on this page 1Not included in these totals.Listed separatelyBase service $50.00/mo Optional monthly membership $10.00/mo$50.00/momonthlyThis price cannot be linked to one choice. Check the page before choosing.Before you pay or agree, check the site’s final checkout or payment summary for the amount due now and each recurring charge, including its billing period.",
+          "top": -21,
+          "bottom": 1277.15625,
+          "left": 16,
+          "right": 304,
+          "width": 288,
+          "height": 1298.15625,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(17, 24, 39)",
+          "background": "rgb(255, 255, 255)",
+          "clientWidth": 286,
+          "scrollWidth": 286
+        },
+        "notice": {
+          "text": "1 price could not be linked to a choice. It is not included in the totals.",
+          "top": 71.1875,
+          "bottom": 171.96875,
+          "left": 31,
+          "right": 289,
+          "width": 258,
+          "height": 100.78125,
+          "font": 16,
+          "lineHeight": "25.6px",
+          "foreground": "rgb(86, 48, 11)",
+          "background": "rgb(255, 251, 235)",
+          "clientWidth": 254,
+          "scrollWidth": 254
+        },
+        "scope": {
+          "text": "Amounts found on this page, not a verified bill. Only current fixed USD charges enter the totals.",
+          "top": 183.96875,
+          "bottom": 258.359375,
+          "left": 31,
+          "right": 289,
+          "width": 258,
+          "height": 74.390625,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(55, 65, 81)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 258,
+          "scrollWidth": 258
+        },
+        "locateHelp": {
+          "text": "Find on Page locates the source only. It does not remove a fee, dispute a charge, or change a choice.",
+          "top": 268.359375,
+          "bottom": 367.546875,
+          "left": 31,
+          "right": 289,
+          "width": 258,
+          "height": 99.1875,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(55, 65, 81)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 258,
+          "scrollWidth": 258
+        },
+        "empty": null,
+        "separateHeading": {
+          "text": "Other amounts on this page 1",
+          "top": 759.28125,
+          "bottom": 809.65625,
+          "left": 31,
+          "right": 289,
+          "width": 258,
+          "height": 50.375,
+          "font": 18,
+          "lineHeight": "25.2px",
+          "foreground": "rgb(17, 24, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 258,
+          "scrollWidth": 258
+        },
+        "separateGuidance": {
+          "text": "Not included in these totals.",
+          "top": 819.65625,
+          "bottom": 844.453125,
+          "left": 31,
+          "right": 289,
+          "width": 258,
+          "height": 24.796875,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(55, 65, 81)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 258,
+          "scrollWidth": 258
+        },
+        "rows": [
+          {
+            "index": 0,
+            "row": {
+              "text": "Included in identified chargesOptional monthly membership $10.00/mo$10.00/momonthly",
+              "top": 579.921875,
+              "bottom": 718.28125,
+              "left": 31,
+              "right": 289,
+              "width": 258,
+              "height": 138.359375,
+              "font": 16,
+              "lineHeight": "24.8px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 258,
+              "scrollWidth": 258
+            },
+            "source": {
+              "text": "Optional monthly membership $10.00/mo",
+              "top": 625.609375,
+              "bottom": 684.390625,
+              "left": 31,
+              "right": 289,
+              "width": 258,
+              "height": 58.78125,
+              "font": 16,
+              "lineHeight": "22.4px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 258,
+              "scrollWidth": 258
+            },
+            "sourceLabel": "Find on Page: Optional monthly membership $10.00/mo",
+            "amount": {
+              "text": "$10.00/mo",
+              "top": 690.390625,
+              "bottom": 718.28125,
+              "left": 31,
+              "right": 128.625,
+              "width": 97.625,
+              "height": 27.890625,
+              "font": 18,
+              "lineHeight": "27.9px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 98,
+              "scrollWidth": 98
+            },
+            "reason": null,
+            "status": {
+              "text": "Included in identified charges",
+              "top": 597.921875,
+              "bottom": 619.609375,
+              "left": 31,
+              "right": 289,
+              "width": 258,
+              "height": 21.6875,
+              "font": 14,
+              "lineHeight": "21.7px",
+              "foreground": "rgb(55, 65, 81)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 258,
+              "scrollWidth": 258
+            }
+          },
+          {
+            "index": 1,
+            "row": {
+              "text": "Listed separatelyBase service $50.00/mo Optional monthly membership $10.00/mo$50.00/momonthlyThis price cannot be linked to one choice. Check the page before choosing.",
+              "top": 844.453125,
+              "bottom": 1086.59375,
+              "left": 31,
+              "right": 289,
+              "width": 258,
+              "height": 242.140625,
+              "font": 16,
+              "lineHeight": "24.8px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 258,
+              "scrollWidth": 258
+            },
+            "source": {
+              "text": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+              "top": 890.140625,
+              "bottom": 971.3125,
+              "left": 31,
+              "right": 289,
+              "width": 258,
+              "height": 81.171875,
+              "font": 16,
+              "lineHeight": "22.4px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 258,
+              "scrollWidth": 258
+            },
+            "sourceLabel": "Find on Page: Base service $50.00/mo Optional monthly membership $10.00/mo",
+            "amount": {
+              "text": "$50.00/mo",
+              "top": 977.3125,
+              "bottom": 1005.203125,
+              "left": 31,
+              "right": 128.625,
+              "width": 97.625,
+              "height": 27.890625,
+              "font": 18,
+              "lineHeight": "27.9px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 98,
+              "scrollWidth": 98
+            },
+            "reason": {
+              "text": "This price cannot be linked to one choice. Check the page before choosing.",
+              "top": 1012.203125,
+              "bottom": 1086.59375,
+              "left": 31,
+              "right": 289,
+              "width": 258,
+              "height": 74.390625,
+              "font": 16,
+              "lineHeight": "24.8px",
+              "foreground": "rgb(55, 65, 81)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 258,
+              "scrollWidth": 258
+            },
+            "status": {
+              "text": "Listed separately",
+              "top": 862.453125,
+              "bottom": 884.140625,
+              "left": 31,
+              "right": 289,
+              "width": 258,
+              "height": 21.6875,
+              "font": 14,
+              "lineHeight": "21.7px",
+              "foreground": "rgb(55, 65, 81)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 258,
+              "scrollWidth": 258
+            }
+          }
+        ],
+        "receiptScrollSpan": 376.9375,
+        "lastSourceOffset": 971.3125,
+        "firstAmountOffset": 690.390625,
+        "firstReasonOffset": 1012.203125,
+        "firstSourceOffset": 625.609375
+      },
+      "expected": [
+        {
+          "id": "price-cv-2-0",
+          "source": "cv-2",
+          "label": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "amount": "$50.00/mo",
+          "reason": "This price cannot be linked to one choice. Check the page before choosing.",
+          "included": false
+        },
+        {
+          "id": "price-cv-3-0",
+          "source": "cv-3",
+          "label": "Optional monthly membership $10.00/mo",
+          "amount": "$10.00/mo",
+          "included": true
+        }
+      ],
+      "keyboard": {
+        "origin": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "text": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "sourceIndex": 1,
+          "disabled": false,
+          "top": 818.921875,
+          "bottom": 900.09375,
+          "height": 81.171875,
+          "outline": "3px",
+          "outlineStyle": "none",
+          "outlineColor": "rgb(17, 24, 39)",
+          "tabIndex": 0,
+          "scrollY": 1434,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "reply": {
+          "request": {
+            "source": "clearview-panel",
+            "action": "locate",
+            "documentToken": "d5255418-ee2d-4577-98f6-04f1a07e658f",
+            "reportId": "ed07a982-1d77-4734-9e8f-5355e015e79a",
+            "clearviewId": "cv-2"
+          },
+          "response": {
+            "ok": true,
+            "documentToken": "d5255418-ee2d-4577-98f6-04f1a07e658f",
+            "reportId": "ed07a982-1d77-4734-9e8f-5355e015e79a",
+            "url": "http://127.0.0.1:50838/fixture?case=narrower",
+            "title": "ClearView fictional price association fixture",
+            "report": {
+              "timestamp": "2026-12-01T12:32:12.738Z",
+              "safeModeActive": false,
+              "repairState": "inactive",
+              "repairSummary": {
+                "applied": 0,
+                "skipped": 0,
+                "conflicted": 0,
+                "nodes": 0
+              },
+              "findings": [
+                {
+                  "id": "DP-001-cv-1",
+                  "clearviewId": "cv-1",
+                  "ruleId": "DP-001",
+                  "category": "dark-pattern",
+                  "severity": "critical",
+                  "title": "Recurring or add-on option is selected",
+                  "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+                  "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+                  "evidenceText": "Optional monthly membership $10.00/mo",
+                  "isAutoRepairable": true
+                }
+              ],
+              "financialCommitments": [
+                {
+                  "id": "price-cv-2-0",
+                  "clearviewId": "cv-2",
+                  "label": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+                  "amountText": "$50.00/mo",
+                  "numericValue": 50,
+                  "cadence": "monthly",
+                  "isPreselected": false,
+                  "isHiddenOrLowContrast": false,
+                  "currency": "USD",
+                  "amountKind": "charge",
+                  "includedInTotals": false,
+                  "exclusionReason": "This price cannot be linked to one choice. Check the page before choosing."
+                },
+                {
+                  "id": "price-cv-3-0",
+                  "clearviewId": "cv-3",
+                  "label": "Optional monthly membership $10.00/mo",
+                  "amountText": "$10.00/mo",
+                  "numericValue": 10,
+                  "cadence": "monthly",
+                  "isPreselected": true,
+                  "isHiddenOrLowContrast": false,
+                  "currency": "USD",
+                  "amountKind": "charge",
+                  "includedInTotals": true
+                }
+              ],
+              "summary": {
+                "totalFindings": 1,
+                "critical": 1,
+                "warning": 0,
+                "info": 0,
+                "trustScore": 82,
+                "accessibilityScore": 100,
+                "overallScore": 91,
+                "totalImmediateDue": 0,
+                "totalRecurringMonthly": 10
+              },
+              "limitations": [
+                "Heuristic DOM checks are not a full accessibility audit or a guarantee of safety.",
+                "Totals include identifiable current fixed USD charges only. Unknown, annual, per-unit, conditional, future, credits, refunds, and non-USD amounts remain listed separately. A bare dollar symbol assumes USD.",
+                "Closed shadow roots, cross-origin frames, pseudo-elements, background images, and unavailable content require manual review.",
+                "Contrast checks skip colors they cannot measure. Those colors need manual review, even when no contrast warning is listed.",
+                "Synthetic events may not update every site framework. Confirm the host page totals before proceeding."
+              ]
+            },
+            "selectedMonthlyOptionIds": [
+              "price-cv-3-0"
+            ],
+            "removedMonthlyOptionIds": []
+          }
+        },
+        "after": {
+          "tag": "BODY",
+          "className": "",
+          "label": null,
+          "text": "[body]",
+          "sourceIndex": -1,
+          "top": -1533,
+          "bottom": 2670.421875,
+          "height": 4203.421875,
+          "outline": "3px",
+          "outlineStyle": "none",
+          "outlineColor": "rgb(17, 24, 39)",
+          "tabIndex": -1,
+          "scrollY": 1533,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "source": {
+          "exists": true,
+          "text": "$50.00/mo",
+          "outlined": true
+        },
+        "firstTab": {
+          "tag": "BUTTON",
+          "className": "",
+          "label": null,
+          "text": "All items",
+          "sourceIndex": -1,
+          "disabled": false,
+          "top": 427.703125,
+          "bottom": 472.09375,
+          "height": 44.390625,
+          "outline": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(15, 76, 129)",
+          "tabIndex": 0,
+          "scrollY": 2540,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "return": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "text": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "sourceIndex": 1,
+          "disabled": false,
+          "top": 409.109375,
+          "bottom": 490.28125,
+          "height": 81.171875,
+          "outline": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(15, 76, 129)",
+          "tabIndex": 0,
+          "scrollY": 1943,
+          "viewportHeight": 900,
+          "hasFocus": true
+        }
+      }
+    },
+    {
+      "kind": "narrower",
+      "width": 360,
+      "surface": "Actual unpacked extension side panel, CDP viewport override",
+      "reportId": "f3becc6e-1e10-4822-ba70-b3b08935004a",
+      "layout": {
+        "viewport": {
+          "width": 360,
+          "height": 900,
+          "documentWidth": 360
+        },
+        "scrollY": 1273,
+        "heading": {
+          "text": "Charges We Could Identify",
+          "top": 0,
+          "bottom": 57.1875,
+          "left": 65,
+          "right": 327,
+          "width": 262,
+          "height": 57.1875,
+          "font": 22,
+          "lineHeight": "28.6px",
+          "foreground": "rgb(17, 24, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 262,
+          "scrollWidth": 262
+        },
+        "card": {
+          "text": "Charges We Could Identify1 price could not be linked to a choice. It is not included in the totals.Amounts found on this page, not a verified bill. Only current fixed USD charges enter the totals.Find on Page locates the source only. It does not remove a fee, dispute a charge, or change a choice.Due now · identified$0.00Monthly · identified$10.00Included in identified chargesOptional monthly membership $10.00/mo$10.00/momonthlyOther amounts on this page 1Not included in these totals.Listed separatelyBase service $50.00/mo Optional monthly membership $10.00/mo$50.00/momonthlyThis price cannot be linked to one choice. Check the page before choosing.Before you pay or agree, check the site’s final checkout or payment summary for the amount due now and each recurring charge, including its billing period.",
+          "top": -21,
+          "bottom": 1103.09375,
+          "left": 16,
+          "right": 344,
+          "width": 328,
+          "height": 1124.09375,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(17, 24, 39)",
+          "background": "rgb(255, 255, 255)",
+          "clientWidth": 326,
+          "scrollWidth": 326
+        },
+        "notice": {
+          "text": "1 price could not be linked to a choice. It is not included in the totals.",
+          "top": 71.1875,
+          "bottom": 171.96875,
+          "left": 33,
+          "right": 327,
+          "width": 294,
+          "height": 100.78125,
+          "font": 16,
+          "lineHeight": "25.6px",
+          "foreground": "rgb(86, 48, 11)",
+          "background": "rgb(255, 251, 235)",
+          "clientWidth": 290,
+          "scrollWidth": 290
+        },
+        "scope": {
+          "text": "Amounts found on this page, not a verified bill. Only current fixed USD charges enter the totals.",
+          "top": 183.96875,
+          "bottom": 258.359375,
+          "left": 33,
+          "right": 327,
+          "width": 294,
+          "height": 74.390625,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(55, 65, 81)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 294,
+          "scrollWidth": 294
+        },
+        "locateHelp": {
+          "text": "Find on Page locates the source only. It does not remove a fee, dispute a charge, or change a choice.",
+          "top": 268.359375,
+          "bottom": 342.75,
+          "left": 33,
+          "right": 327,
+          "width": 294,
+          "height": 74.390625,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(55, 65, 81)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 294,
+          "scrollWidth": 294
+        },
+        "empty": null,
+        "separateHeading": {
+          "text": "Other amounts on this page 1",
+          "top": 657.984375,
+          "bottom": 683.578125,
+          "left": 33,
+          "right": 327,
+          "width": 294,
+          "height": 25.59375,
+          "font": 18,
+          "lineHeight": "25.2px",
+          "foreground": "rgb(17, 24, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 294,
+          "scrollWidth": 294
+        },
+        "separateGuidance": {
+          "text": "Not included in these totals.",
+          "top": 693.578125,
+          "bottom": 718.375,
+          "left": 33,
+          "right": 327,
+          "width": 294,
+          "height": 24.796875,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(55, 65, 81)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 294,
+          "scrollWidth": 294
+        },
+        "rows": [
+          {
+            "index": 0,
+            "row": {
+              "text": "Included in identified chargesOptional monthly membership $10.00/mo$10.00/momonthly",
+              "top": 478.625,
+              "bottom": 616.984375,
+              "left": 33,
+              "right": 327,
+              "width": 294,
+              "height": 138.359375,
+              "font": 16,
+              "lineHeight": "24.8px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 294,
+              "scrollWidth": 294
+            },
+            "source": {
+              "text": "Optional monthly membership $10.00/mo",
+              "top": 524.3125,
+              "bottom": 583.09375,
+              "left": 33,
+              "right": 327,
+              "width": 294,
+              "height": 58.78125,
+              "font": 16,
+              "lineHeight": "22.4px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 294,
+              "scrollWidth": 294
+            },
+            "sourceLabel": "Find on Page: Optional monthly membership $10.00/mo",
+            "amount": {
+              "text": "$10.00/mo",
+              "top": 589.09375,
+              "bottom": 616.984375,
+              "left": 33,
+              "right": 130.625,
+              "width": 97.625,
+              "height": 27.890625,
+              "font": 18,
+              "lineHeight": "27.9px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 98,
+              "scrollWidth": 98
+            },
+            "reason": null,
+            "status": {
+              "text": "Included in identified charges",
+              "top": 496.625,
+              "bottom": 518.3125,
+              "left": 33,
+              "right": 327,
+              "width": 294,
+              "height": 21.6875,
+              "font": 14,
+              "lineHeight": "21.7px",
+              "foreground": "rgb(55, 65, 81)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 294,
+              "scrollWidth": 294
+            }
+          },
+          {
+            "index": 1,
+            "row": {
+              "text": "Listed separatelyBase service $50.00/mo Optional monthly membership $10.00/mo$50.00/momonthlyThis price cannot be linked to one choice. Check the page before choosing.",
+              "top": 718.375,
+              "bottom": 938.125,
+              "left": 33,
+              "right": 327,
+              "width": 294,
+              "height": 219.75,
+              "font": 16,
+              "lineHeight": "24.8px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 294,
+              "scrollWidth": 294
+            },
+            "source": {
+              "text": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+              "top": 764.0625,
+              "bottom": 822.84375,
+              "left": 33,
+              "right": 327,
+              "width": 294,
+              "height": 58.78125,
+              "font": 16,
+              "lineHeight": "22.4px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 294,
+              "scrollWidth": 294
+            },
+            "sourceLabel": "Find on Page: Base service $50.00/mo Optional monthly membership $10.00/mo",
+            "amount": {
+              "text": "$50.00/mo",
+              "top": 828.84375,
+              "bottom": 856.734375,
+              "left": 33,
+              "right": 130.625,
+              "width": 97.625,
+              "height": 27.890625,
+              "font": 18,
+              "lineHeight": "27.9px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 98,
+              "scrollWidth": 98
+            },
+            "reason": {
+              "text": "This price cannot be linked to one choice. Check the page before choosing.",
+              "top": 863.734375,
+              "bottom": 938.125,
+              "left": 33,
+              "right": 327,
+              "width": 294,
+              "height": 74.390625,
+              "font": 16,
+              "lineHeight": "24.8px",
+              "foreground": "rgb(55, 65, 81)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 294,
+              "scrollWidth": 294
+            },
+            "status": {
+              "text": "Listed separately",
+              "top": 736.375,
+              "bottom": 758.0625,
+              "left": 33,
+              "right": 327,
+              "width": 294,
+              "height": 21.6875,
+              "font": 14,
+              "lineHeight": "21.7px",
+              "foreground": "rgb(55, 65, 81)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 294,
+              "scrollWidth": 294
+            }
+          }
+        ],
+        "receiptScrollSpan": 203.3125,
+        "lastSourceOffset": 822.84375,
+        "firstAmountOffset": 589.09375,
+        "firstReasonOffset": 863.734375,
+        "firstSourceOffset": 524.3125
+      },
+      "expected": [
+        {
+          "id": "price-cv-2-0",
+          "source": "cv-2",
+          "label": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "amount": "$50.00/mo",
+          "reason": "This price cannot be linked to one choice. Check the page before choosing.",
+          "included": false
+        },
+        {
+          "id": "price-cv-3-0",
+          "source": "cv-3",
+          "label": "Optional monthly membership $10.00/mo",
+          "amount": "$10.00/mo",
+          "included": true
+        }
+      ],
+      "keyboard": {
+        "origin": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "text": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "sourceIndex": 1,
+          "disabled": false,
+          "top": 764.28125,
+          "bottom": 823.0625,
+          "height": 58.78125,
+          "outline": "3px",
+          "outlineStyle": "none",
+          "outlineColor": "rgb(17, 24, 39)",
+          "tabIndex": 0,
+          "scrollY": 1273,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "reply": {
+          "request": {
+            "source": "clearview-panel",
+            "action": "locate",
+            "documentToken": "de308334-56bf-4d22-9b23-c7ea34d54ab5",
+            "reportId": "f3becc6e-1e10-4822-ba70-b3b08935004a",
+            "clearviewId": "cv-2"
+          },
+          "response": {
+            "ok": true,
+            "documentToken": "de308334-56bf-4d22-9b23-c7ea34d54ab5",
+            "reportId": "f3becc6e-1e10-4822-ba70-b3b08935004a",
+            "url": "http://127.0.0.1:50838/fixture?case=narrower",
+            "title": "ClearView fictional price association fixture",
+            "report": {
+              "timestamp": "2026-12-01T12:32:13.070Z",
+              "safeModeActive": false,
+              "repairState": "inactive",
+              "repairSummary": {
+                "applied": 0,
+                "skipped": 0,
+                "conflicted": 0,
+                "nodes": 0
+              },
+              "findings": [
+                {
+                  "id": "DP-001-cv-1",
+                  "clearviewId": "cv-1",
+                  "ruleId": "DP-001",
+                  "category": "dark-pattern",
+                  "severity": "critical",
+                  "title": "Recurring or add-on option is selected",
+                  "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+                  "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+                  "evidenceText": "Optional monthly membership $10.00/mo",
+                  "isAutoRepairable": true
+                }
+              ],
+              "financialCommitments": [
+                {
+                  "id": "price-cv-2-0",
+                  "clearviewId": "cv-2",
+                  "label": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+                  "amountText": "$50.00/mo",
+                  "numericValue": 50,
+                  "cadence": "monthly",
+                  "isPreselected": false,
+                  "isHiddenOrLowContrast": false,
+                  "currency": "USD",
+                  "amountKind": "charge",
+                  "includedInTotals": false,
+                  "exclusionReason": "This price cannot be linked to one choice. Check the page before choosing."
+                },
+                {
+                  "id": "price-cv-3-0",
+                  "clearviewId": "cv-3",
+                  "label": "Optional monthly membership $10.00/mo",
+                  "amountText": "$10.00/mo",
+                  "numericValue": 10,
+                  "cadence": "monthly",
+                  "isPreselected": true,
+                  "isHiddenOrLowContrast": false,
+                  "currency": "USD",
+                  "amountKind": "charge",
+                  "includedInTotals": true
+                }
+              ],
+              "summary": {
+                "totalFindings": 1,
+                "critical": 1,
+                "warning": 0,
+                "info": 0,
+                "trustScore": 82,
+                "accessibilityScore": 100,
+                "overallScore": 91,
+                "totalImmediateDue": 0,
+                "totalRecurringMonthly": 10
+              },
+              "limitations": [
+                "Heuristic DOM checks are not a full accessibility audit or a guarantee of safety.",
+                "Totals include identifiable current fixed USD charges only. Unknown, annual, per-unit, conditional, future, credits, refunds, and non-USD amounts remain listed separately. A bare dollar symbol assumes USD.",
+                "Closed shadow roots, cross-origin frames, pseudo-elements, background images, and unavailable content require manual review.",
+                "Contrast checks skip colors they cannot measure. Those colors need manual review, even when no contrast warning is listed.",
+                "Synthetic events may not update every site framework. Confirm the host page totals before proceeding."
+              ]
+            },
+            "selectedMonthlyOptionIds": [
+              "price-cv-3-0"
+            ],
+            "removedMonthlyOptionIds": []
+          }
+        },
+        "after": {
+          "tag": "BODY",
+          "className": "",
+          "label": null,
+          "text": "[body]",
+          "sourceIndex": -1,
+          "top": -1348,
+          "bottom": 2493.71875,
+          "height": 3841.71875,
+          "outline": "3px",
+          "outlineStyle": "none",
+          "outlineColor": "rgb(17, 24, 39)",
+          "tabIndex": -1,
+          "scrollY": 1348,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "source": {
+          "exists": true,
+          "text": "$50.00/mo",
+          "outlined": true
+        },
+        "firstTab": {
+          "tag": "BUTTON",
+          "className": "",
+          "label": null,
+          "text": "All items",
+          "sourceIndex": -1,
+          "disabled": false,
+          "top": 427.484375,
+          "bottom": 471.875,
+          "height": 44.390625,
+          "outline": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(15, 76, 129)",
+          "tabIndex": 0,
+          "scrollY": 2227,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "return": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "text": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "sourceIndex": 1,
+          "disabled": false,
+          "top": 420.671875,
+          "bottom": 479.453125,
+          "height": 58.78125,
+          "outline": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(15, 76, 129)",
+          "tabIndex": 0,
+          "scrollY": 1691,
+          "viewportHeight": 900,
+          "hasFocus": true
+        }
+      }
+    },
+    {
+      "kind": "narrower",
+      "width": 1440,
+      "surface": "Actual unpacked extension side panel, CDP viewport override",
+      "reportId": "72916fc3-7a6c-4a08-ace4-8cb6ee0dd005",
+      "layout": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "documentWidth": 1440
+        },
+        "scrollY": 1052,
+        "heading": {
+          "text": "Charges We Could Identify",
+          "top": 0,
+          "bottom": 28.59375,
+          "left": 475,
+          "right": 752.125,
+          "width": 277.125,
+          "height": 28.59375,
+          "font": 22,
+          "lineHeight": "28.6px",
+          "foreground": "rgb(17, 24, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 277,
+          "scrollWidth": 277
+        },
+        "card": {
+          "text": "Charges We Could Identify1 price could not be linked to a choice. It is not included in the totals.Amounts found on this page, not a verified bill. Only current fixed USD charges enter the totals.Find on Page locates the source only. It does not remove a fee, dispute a charge, or change a choice.Due now · identified$0.00Monthly · identified$10.00Included in identified chargesOptional monthly membership $10.00/mo$10.00/momonthlyOther amounts on this page 1Not included in these totals.Listed separatelyBase service $50.00/mo Optional monthly membership $10.00/mo$50.00/momonthlyThis price cannot be linked to one choice. Check the page before choosing.Before you pay or agree, check the site’s final checkout or payment summary for the amount due now and each recurring charge, including its billing period.",
+          "top": -21,
+          "bottom": 882.078125,
+          "left": 426,
+          "right": 1014,
+          "width": 588,
+          "height": 903.078125,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(17, 24, 39)",
+          "background": "rgb(255, 255, 255)",
+          "clientWidth": 586,
+          "scrollWidth": 586
+        },
+        "notice": {
+          "text": "1 price could not be linked to a choice. It is not included in the totals.",
+          "top": 42.59375,
+          "bottom": 117.78125,
+          "left": 443,
+          "right": 997,
+          "width": 554,
+          "height": 75.1875,
+          "font": 16,
+          "lineHeight": "25.6px",
+          "foreground": "rgb(86, 48, 11)",
+          "background": "rgb(255, 251, 235)",
+          "clientWidth": 550,
+          "scrollWidth": 550
+        },
+        "scope": {
+          "text": "Amounts found on this page, not a verified bill. Only current fixed USD charges enter the totals.",
+          "top": 129.78125,
+          "bottom": 179.375,
+          "left": 443,
+          "right": 997,
+          "width": 554,
+          "height": 49.59375,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(55, 65, 81)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 554,
+          "scrollWidth": 554
+        },
+        "locateHelp": {
+          "text": "Find on Page locates the source only. It does not remove a fee, dispute a charge, or change a choice.",
+          "top": 189.375,
+          "bottom": 238.96875,
+          "left": 443,
+          "right": 997,
+          "width": 554,
+          "height": 49.59375,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(55, 65, 81)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 554,
+          "scrollWidth": 554
+        },
+        "empty": null,
+        "separateHeading": {
+          "text": "Other amounts on this page 1",
+          "top": 527.734375,
+          "bottom": 553.328125,
+          "left": 443,
+          "right": 997,
+          "width": 554,
+          "height": 25.59375,
+          "font": 18,
+          "lineHeight": "25.2px",
+          "foreground": "rgb(17, 24, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 554,
+          "scrollWidth": 554
+        },
+        "separateGuidance": {
+          "text": "Not included in these totals.",
+          "top": 563.328125,
+          "bottom": 588.125,
+          "left": 443,
+          "right": 997,
+          "width": 554,
+          "height": 24.796875,
+          "font": 16,
+          "lineHeight": "24.8px",
+          "foreground": "rgb(55, 65, 81)",
+          "background": "rgba(0, 0, 0, 0)",
+          "clientWidth": 554,
+          "scrollWidth": 554
+        },
+        "rows": [
+          {
+            "index": 0,
+            "row": {
+              "text": "Included in identified chargesOptional monthly membership $10.00/mo$10.00/momonthly",
+              "top": 363.15625,
+              "bottom": 486.734375,
+              "left": 443,
+              "right": 997,
+              "width": 554,
+              "height": 123.578125,
+              "font": 16,
+              "lineHeight": "24.8px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 554,
+              "scrollWidth": 554
+            },
+            "source": {
+              "text": "Optional monthly membership $10.00/mo",
+              "top": 408.84375,
+              "bottom": 452.84375,
+              "left": 443,
+              "right": 997,
+              "width": 554,
+              "height": 44,
+              "font": 16,
+              "lineHeight": "22.4px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 554,
+              "scrollWidth": 554
+            },
+            "sourceLabel": "Find on Page: Optional monthly membership $10.00/mo",
+            "amount": {
+              "text": "$10.00/mo",
+              "top": 458.84375,
+              "bottom": 486.734375,
+              "left": 443,
+              "right": 540.625,
+              "width": 97.625,
+              "height": 27.890625,
+              "font": 18,
+              "lineHeight": "27.9px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 98,
+              "scrollWidth": 98
+            },
+            "reason": null,
+            "status": {
+              "text": "Included in identified charges",
+              "top": 381.15625,
+              "bottom": 402.84375,
+              "left": 443,
+              "right": 997,
+              "width": 554,
+              "height": 21.6875,
+              "font": 14,
+              "lineHeight": "21.7px",
+              "foreground": "rgb(55, 65, 81)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 554,
+              "scrollWidth": 554
+            }
+          },
+          {
+            "index": 1,
+            "row": {
+              "text": "Listed separatelyBase service $50.00/mo Optional monthly membership $10.00/mo$50.00/momonthlyThis price cannot be linked to one choice. Check the page before choosing.",
+              "top": 588.125,
+              "bottom": 768.296875,
+              "left": 443,
+              "right": 997,
+              "width": 554,
+              "height": 180.171875,
+              "font": 16,
+              "lineHeight": "24.8px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 554,
+              "scrollWidth": 554
+            },
+            "source": {
+              "text": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+              "top": 633.8125,
+              "bottom": 677.8125,
+              "left": 443,
+              "right": 997,
+              "width": 554,
+              "height": 44,
+              "font": 16,
+              "lineHeight": "22.4px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 554,
+              "scrollWidth": 554
+            },
+            "sourceLabel": "Find on Page: Base service $50.00/mo Optional monthly membership $10.00/mo",
+            "amount": {
+              "text": "$50.00/mo",
+              "top": 683.8125,
+              "bottom": 711.703125,
+              "left": 443,
+              "right": 540.625,
+              "width": 97.625,
+              "height": 27.890625,
+              "font": 18,
+              "lineHeight": "27.9px",
+              "foreground": "rgb(17, 24, 39)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 98,
+              "scrollWidth": 98
+            },
+            "reason": {
+              "text": "This price cannot be linked to one choice. Check the page before choosing.",
+              "top": 718.703125,
+              "bottom": 768.296875,
+              "left": 443,
+              "right": 997,
+              "width": 554,
+              "height": 49.59375,
+              "font": 16,
+              "lineHeight": "24.8px",
+              "foreground": "rgb(55, 65, 81)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 554,
+              "scrollWidth": 554
+            },
+            "status": {
+              "text": "Listed separately",
+              "top": 606.125,
+              "bottom": 627.8125,
+              "left": 443,
+              "right": 997,
+              "width": 554,
+              "height": 21.6875,
+              "font": 14,
+              "lineHeight": "21.7px",
+              "foreground": "rgb(55, 65, 81)",
+              "background": "rgba(0, 0, 0, 0)",
+              "clientWidth": 554,
+              "scrollWidth": 554
+            }
+          }
+        ],
+        "receiptScrollSpan": 0,
+        "lastSourceOffset": 677.8125,
+        "firstAmountOffset": 458.84375,
+        "firstReasonOffset": 718.703125,
+        "firstSourceOffset": 408.84375
+      },
+      "expected": [
+        {
+          "id": "price-cv-2-0",
+          "source": "cv-2",
+          "label": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "amount": "$50.00/mo",
+          "reason": "This price cannot be linked to one choice. Check the page before choosing.",
+          "included": false
+        },
+        {
+          "id": "price-cv-3-0",
+          "source": "cv-3",
+          "label": "Optional monthly membership $10.00/mo",
+          "amount": "$10.00/mo",
+          "included": true
+        }
+      ],
+      "keyboard": {
+        "origin": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "text": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "sourceIndex": 1,
+          "disabled": false,
+          "top": 634.265625,
+          "bottom": 678.265625,
+          "height": 44,
+          "outline": "3px",
+          "outlineStyle": "none",
+          "outlineColor": "rgb(17, 24, 39)",
+          "tabIndex": 0,
+          "scrollY": 1052,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "reply": {
+          "request": {
+            "source": "clearview-panel",
+            "action": "locate",
+            "documentToken": "9dcbdcd5-9573-4fcb-b89d-570412ea4d89",
+            "reportId": "72916fc3-7a6c-4a08-ace4-8cb6ee0dd005",
+            "clearviewId": "cv-2"
+          },
+          "response": {
+            "ok": true,
+            "documentToken": "9dcbdcd5-9573-4fcb-b89d-570412ea4d89",
+            "reportId": "72916fc3-7a6c-4a08-ace4-8cb6ee0dd005",
+            "url": "http://127.0.0.1:50838/fixture?case=narrower",
+            "title": "ClearView fictional price association fixture",
+            "report": {
+              "timestamp": "2026-12-01T12:32:13.376Z",
+              "safeModeActive": false,
+              "repairState": "inactive",
+              "repairSummary": {
+                "applied": 0,
+                "skipped": 0,
+                "conflicted": 0,
+                "nodes": 0
+              },
+              "findings": [
+                {
+                  "id": "DP-001-cv-1",
+                  "clearviewId": "cv-1",
+                  "ruleId": "DP-001",
+                  "category": "dark-pattern",
+                  "severity": "critical",
+                  "title": "Recurring or add-on option is selected",
+                  "plainLanguageExplanation": "This choice is checked. A scan cannot establish who selected it or whether it is optional.",
+                  "recommendedAction": "You can choose to clear this option. Confirm the page accepts the change.",
+                  "evidenceText": "Optional monthly membership $10.00/mo",
+                  "isAutoRepairable": true
+                }
+              ],
+              "financialCommitments": [
+                {
+                  "id": "price-cv-2-0",
+                  "clearviewId": "cv-2",
+                  "label": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+                  "amountText": "$50.00/mo",
+                  "numericValue": 50,
+                  "cadence": "monthly",
+                  "isPreselected": false,
+                  "isHiddenOrLowContrast": false,
+                  "currency": "USD",
+                  "amountKind": "charge",
+                  "includedInTotals": false,
+                  "exclusionReason": "This price cannot be linked to one choice. Check the page before choosing."
+                },
+                {
+                  "id": "price-cv-3-0",
+                  "clearviewId": "cv-3",
+                  "label": "Optional monthly membership $10.00/mo",
+                  "amountText": "$10.00/mo",
+                  "numericValue": 10,
+                  "cadence": "monthly",
+                  "isPreselected": true,
+                  "isHiddenOrLowContrast": false,
+                  "currency": "USD",
+                  "amountKind": "charge",
+                  "includedInTotals": true
+                }
+              ],
+              "summary": {
+                "totalFindings": 1,
+                "critical": 1,
+                "warning": 0,
+                "info": 0,
+                "trustScore": 82,
+                "accessibilityScore": 100,
+                "overallScore": 91,
+                "totalImmediateDue": 0,
+                "totalRecurringMonthly": 10
+              },
+              "limitations": [
+                "Heuristic DOM checks are not a full accessibility audit or a guarantee of safety.",
+                "Totals include identifiable current fixed USD charges only. Unknown, annual, per-unit, conditional, future, credits, refunds, and non-USD amounts remain listed separately. A bare dollar symbol assumes USD.",
+                "Closed shadow roots, cross-origin frames, pseudo-elements, background images, and unavailable content require manual review.",
+                "Contrast checks skip colors they cannot measure. Those colors need manual review, even when no contrast warning is listed.",
+                "Synthetic events may not update every site framework. Confirm the host page totals before proceeding."
+              ]
+            },
+            "selectedMonthlyOptionIds": [
+              "price-cv-3-0"
+            ],
+            "removedMonthlyOptionIds": []
+          }
+        },
+        "after": {
+          "tag": "BODY",
+          "className": "",
+          "label": null,
+          "text": "[body]",
+          "sourceIndex": -1,
+          "top": -1102,
+          "bottom": 1995.0625,
+          "height": 3097.0625,
+          "outline": "3px",
+          "outlineStyle": "none",
+          "outlineColor": "rgb(17, 24, 39)",
+          "tabIndex": -1,
+          "scrollY": 1102,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "source": {
+          "exists": true,
+          "text": "$50.00/mo",
+          "outlined": true
+        },
+        "firstTab": {
+          "tag": "BUTTON",
+          "className": "",
+          "label": null,
+          "text": "All items",
+          "sourceIndex": -1,
+          "disabled": false,
+          "top": 427.3125,
+          "bottom": 471.703125,
+          "height": 44.390625,
+          "outline": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(15, 76, 129)",
+          "tabIndex": 0,
+          "scrollY": 1711,
+          "viewportHeight": 900,
+          "hasFocus": true
+        },
+        "return": {
+          "tag": "BUTTON",
+          "className": "source-link",
+          "label": "Find on Page: Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "text": "Base service $50.00/mo Optional monthly membership $10.00/mo",
+          "sourceIndex": 1,
+          "disabled": false,
+          "top": 24.859375,
+          "bottom": 68.859375,
+          "height": 44,
+          "outline": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(15, 76, 129)",
+          "tabIndex": 0,
+          "scrollY": 1711,
+          "viewportHeight": 900,
+          "hasFocus": true
+        }
+      }
+    }
+  ],
+  "screenshots": [
+    "work/goal-cycle-31/interface/receipt-readability-2026-12-01T12-32-09.855Z/implicit-320-heading.png",
+    "work/goal-cycle-31/interface/receipt-readability-2026-12-01T12-32-09.855Z/implicit-320-source.png",
+    "work/goal-cycle-31/interface/receipt-readability-2026-12-01T12-32-09.855Z/implicit-360-heading.png",
+    "work/goal-cycle-31/interface/receipt-readability-2026-12-01T12-32-09.855Z/implicit-360-source.png",
+    "work/goal-cycle-31/interface/receipt-readability-2026-12-01T12-32-09.855Z/implicit-1440-heading.png",
+    "work/goal-cycle-31/interface/receipt-readability-2026-12-01T12-32-09.855Z/implicit-1440-source.png",
+    "work/goal-cycle-31/interface/receipt-readability-2026-12-01T12-32-09.855Z/narrower-320-heading.png",
+    "work/goal-cycle-31/interface/receipt-readability-2026-12-01T12-32-09.855Z/narrower-320-source.png",
+    "work/goal-cycle-31/interface/receipt-readability-2026-12-01T12-32-09.855Z/narrower-360-heading.png",
+    "work/goal-cycle-31/interface/receipt-readability-2026-12-01T12-32-09.855Z/narrower-360-source.png",
+    "work/goal-cycle-31/interface/receipt-readability-2026-12-01T12-32-09.855Z/narrower-1440-heading.png",
+    "work/goal-cycle-31/interface/receipt-readability-2026-12-01T12-32-09.855Z/narrower-1440-source.png",
+    "work/goal-cycle-31/interface/receipt-readability-2026-12-01T12-32-09.855Z/stale-five-before-paging.png",
+    "work/goal-cycle-31/interface/receipt-readability-2026-12-01T12-32-09.855Z/stale-five-after-paging.png"
+  ],
+  "limitations": [
+    "Controlled local fixture, not broad website or owner-installed Chrome validation.",
+    "No human assistive-technology or comprehension claim.",
+    "Profiles and evidence are preserved, not deleted.",
+    "Viewport overrides exercise the actual extension DOM. The 1440px case is a wide stress layout with a 620px panel max-width, not a natural side-panel window or the web app."
+  ],
+  "artifacts": {
+    "build": "1.0.0 (cv-6fe7adde80fe3bce)",
+    "manifestSha256": "36c7a16cf7a8b6aa640de72879751f359036fb5203acfe3b60f6c0b47fc9bbc0",
+    "pagingFixtureSha256": "0ac7cdcf2fd716dcfd800b0890fa0a12a0fca6c595056861fad59a00c74a9bcf",
+    "fixtureSha256": "f18f34109780d06a1a07f4276e31eb7bd9bb3ce7b306438fc313289102f7384b",
+    "contentScriptSha256": "7322a8f4529ecbff3a952cf07b019344f7d8e6bf5240332839d155fed974136d",
+    "rootHead": "7cd778a434c1cd524730065b4659d2327c1ced2a"
+  },
+  "browser": "Chrome/159.0.8154.6",
+  "extensionId": "ffjjfnbpckekaldfpkkgklihocmlaifp",
+  "successLocate": {
+    "before": {
+      "tag": "BUTTON",
+      "className": "source-link",
+      "label": "Find on Page: Optional service A $10.00/mo",
+      "text": "Optional service A $10.00/mo",
+      "sourceIndex": 0,
+      "disabled": false,
+      "top": 428.296875,
+      "bottom": 472.296875,
+      "height": 44,
+      "outline": "3px",
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 24, 39)",
+      "tabIndex": 0,
+      "scrollY": 1031,
+      "viewportHeight": 900,
+      "hasFocus": true
+    },
+    "after": {
+      "tag": "BODY",
+      "className": "",
+      "label": null,
+      "text": "[body]",
+      "sourceIndex": -1,
+      "top": -1081,
+      "bottom": 2367.328125,
+      "height": 3448.328125,
+      "outline": "3px",
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 24, 39)",
+      "tabIndex": -1,
+      "scrollY": 1081,
+      "viewportHeight": 900,
+      "hasFocus": true
+    },
+    "message": {
+      "request": {
+        "source": "clearview-panel",
+        "action": "locate",
+        "documentToken": "fefe8e50-db25-44d5-ae7c-7c39f141ccfd",
+        "reportId": "b9560f2c-d52e-4227-9d94-9469cfffefe1",
+        "clearviewId": "cv-1"
+      },
+      "response": {
+        "ok": true,
+        "documentToken": "fefe8e50-db25-44d5-ae7c-7c39f141ccfd",
+        "reportId": "b9560f2c-d52e-4227-9d94-9469cfffefe1",
+        "url": "http://127.0.0.1:50838/fixture?case=five",
+        "title": "Five fictional optional prices",
+        "report": {
+          "timestamp": "2026-12-01T12:32:13.721Z",
+          "safeModeActive": false,
+          "repairState": "inactive",
+          "repairSummary": {
+            "applied": 0,
+            "skipped": 0,
+            "conflicted": 0,
+            "nodes": 0
+          },
+          "findings": [],
+          "financialCommitments": [
+            {
+              "id": "price-cv-1-0",
+              "clearviewId": "cv-1",
+              "label": "Optional service A $10.00/mo",
+              "amountText": "$10.00/mo",
+              "numericValue": 10,
+              "cadence": "monthly",
+              "isPreselected": false,
+              "isHiddenOrLowContrast": false,
+              "currency": "USD",
+              "amountKind": "charge",
+              "includedInTotals": false,
+              "exclusionReason": "Option is not selected or is only suggested."
+            },
+            {
+              "id": "price-cv-2-0",
+              "clearviewId": "cv-2",
+              "label": "Optional service B $20.00/mo",
+              "amountText": "$20.00/mo",
+              "numericValue": 20,
+              "cadence": "monthly",
+              "isPreselected": false,
+              "isHiddenOrLowContrast": false,
+              "currency": "USD",
+              "amountKind": "charge",
+              "includedInTotals": false,
+              "exclusionReason": "Option is not selected or is only suggested."
+            },
+            {
+              "id": "price-cv-3-0",
+              "clearviewId": "cv-3",
+              "label": "Optional service C $30.00/mo",
+              "amountText": "$30.00/mo",
+              "numericValue": 30,
+              "cadence": "monthly",
+              "isPreselected": false,
+              "isHiddenOrLowContrast": false,
+              "currency": "USD",
+              "amountKind": "charge",
+              "includedInTotals": false,
+              "exclusionReason": "Option is not selected or is only suggested."
+            },
+            {
+              "id": "price-cv-4-0",
+              "clearviewId": "cv-4",
+              "label": "Optional service D $40.00/mo",
+              "amountText": "$40.00/mo",
+              "numericValue": 40,
+              "cadence": "monthly",
+              "isPreselected": false,
+              "isHiddenOrLowContrast": false,
+              "currency": "USD",
+              "amountKind": "charge",
+              "includedInTotals": false,
+              "exclusionReason": "Option is not selected or is only suggested."
+            },
+            {
+              "id": "price-cv-5-0",
+              "clearviewId": "cv-5",
+              "label": "Optional service E $50.00/mo",
+              "amountText": "$50.00/mo",
+              "numericValue": 50,
+              "cadence": "monthly",
+              "isPreselected": false,
+              "isHiddenOrLowContrast": false,
+              "currency": "USD",
+              "amountKind": "charge",
+              "includedInTotals": false,
+              "exclusionReason": "Option is not selected or is only suggested."
+            }
+          ],
+          "summary": {
+            "totalFindings": 0,
+            "critical": 0,
+            "warning": 0,
+            "info": 0,
+            "trustScore": 100,
+            "accessibilityScore": 100,
+            "overallScore": 100,
+            "totalImmediateDue": 0,
+            "totalRecurringMonthly": 0
+          },
+          "limitations": [
+            "Heuristic DOM checks are not a full accessibility audit or a guarantee of safety.",
+            "Totals include identifiable current fixed USD charges only. Unknown, annual, per-unit, conditional, future, credits, refunds, and non-USD amounts remain listed separately. A bare dollar symbol assumes USD.",
+            "Closed shadow roots, cross-origin frames, pseudo-elements, background images, and unavailable content require manual review.",
+            "Contrast checks skip colors they cannot measure. Those colors need manual review, even when no contrast warning is listed.",
+            "Synthetic events may not update every site framework. Confirm the host page totals before proceeding."
+          ]
+        },
+        "selectedMonthlyOptionIds": [],
+        "removedMonthlyOptionIds": []
+      }
+    }
+  },
+  "staleLocate": {
+    "before": {
+      "tag": "BUTTON",
+      "className": "source-link",
+      "label": "Find on Page: Optional service A $10.00/mo",
+      "text": "Optional service A $10.00/mo",
+      "sourceIndex": 0,
+      "disabled": false,
+      "top": 427.890625,
+      "bottom": 471.890625,
+      "height": 44,
+      "outline": "3px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(15, 76, 129)",
+      "tabIndex": 0,
+      "scrollY": 1081,
+      "viewportHeight": 900,
+      "hasFocus": true
+    },
+    "after": {
+      "tag": "BUTTON",
+      "className": "scan-button recovery-scan",
+      "label": null,
+      "text": "Scan this page again",
+      "sourceIndex": -1,
+      "disabled": false,
+      "top": 424.46875,
+      "bottom": 476.46875,
+      "height": 52,
+      "outline": "3px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(15, 76, 129)",
+      "tabIndex": 0,
+      "scrollY": 393,
+      "viewportHeight": 900,
+      "hasFocus": true
+    },
+    "message": {
+      "request": {
+        "source": "clearview-panel",
+        "action": "locate",
+        "documentToken": "fefe8e50-db25-44d5-ae7c-7c39f141ccfd",
+        "reportId": "b9560f2c-d52e-4227-9d94-9469cfffefe1",
+        "clearviewId": "cv-1"
+      },
+      "response": {
+        "ok": false,
+        "code": "STALE_REPORT",
+        "error": "The page changed after this scan. Scan page again before locating a source or using these results."
+      }
+    }
+  },
+  "paging": {
+    "before": {
+      "tag": "BUTTON",
+      "className": "show-more show-more-prices",
+      "label": null,
+      "text": "Show next 1 amount",
+      "sourceIndex": -1,
+      "disabled": false,
+      "top": 425.359375,
+      "bottom": 473.75,
+      "height": 48.390625,
+      "outline": "3px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(15, 76, 129)",
+      "tabIndex": 0,
+      "scrollY": 1953,
+      "viewportHeight": 900,
+      "hasFocus": true
+    },
+    "after": {
+      "tag": "LI",
+      "className": "receipt-line",
+      "label": null,
+      "text": "Listed separatelyOptional service E $50.00/mo$50.00/momonthlyLast-scan note: Option is not selected or is only suggested.",
+      "sourceIndex": -1,
+      "top": -0.328125,
+      "bottom": 179.84375,
+      "height": 180.171875,
+      "outline": "3px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(15, 76, 129)",
+      "tabIndex": -1,
+      "scrollY": 2340,
+      "viewportHeight": 900,
+      "hasFocus": true
+    },
+    "revealed": {
+      "rowCount": 5,
+      "text": "Listed separatelyOptional service E $50.00/mo$50.00/momonthlyLast-scan note: Option is not selected or is only suggested.",
+      "amount": "$50.00/mo",
+      "reason": "Last-scan note: Option is not selected or is only suggested.",
+      "top": -0.328125,
+      "bottom": 179.84375,
+      "viewportHeight": 900,
+      "sourceDisabled": true,
+      "showNextPresent": false,
+      "focusedWithin": true,
+      "rowTabIndex": "-1",
+      "focusedRow": true
+    },
+    "firstTab": {
+      "tag": "BUTTON",
+      "className": "",
+      "label": null,
+      "text": "All items",
+      "sourceIndex": -1,
+      "disabled": false,
+      "top": 455.09375,
+      "bottom": 499.484375,
+      "height": 44.390625,
+      "outline": "3px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(15, 76, 129)",
+      "tabIndex": 0,
+      "scrollY": 2340,
+      "viewportHeight": 900,
+      "hasFocus": true
+    }
+  },
+  "finishedAt": "2026-12-01T12:32:14.948Z"
+}

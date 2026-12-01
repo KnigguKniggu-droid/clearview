@@ -186,8 +186,10 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .other-price-label { flex: 1 1 14rem; }
 .other-price-amount { max-width: 100%; font-variant-numeric: tabular-nums; }
 .other-price-reason { color: var(--cv-muted); font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
-.other-prices button { display: flex; align-items: center; justify-content: start; gap: 6px; align-self: start; max-width: 100%; min-height: 44px; border: 0; background: none; color: var(--cv-action); padding: 5px 0; font-size: 16px; font-weight: 600; text-align: left; overflow-wrap: anywhere; }
-.other-prices button svg { flex-shrink: 0; }
+.other-prices button, .removed-charges button { display: flex; align-items: center; justify-content: start; gap: 6px; align-self: start; max-width: 100%; min-height: 44px; border: 0; background: none; color: var(--cv-action); padding: 5px 0; font-size: 16px; font-weight: 600; text-align: left; overflow-wrap: anywhere; }
+.other-prices button svg, .removed-charges button svg { flex-shrink: 0; }
+.removed-charges button { flex-basis: 100%; }
+.receipt-checkout { margin-top: 16px; color: var(--cv-muted); font-size: 16px; line-height: 1.6; }
 .receipt-note,.receipt-empty { color: var(--cv-muted); font-size: 16px; line-height: 1.6; margin-top: 16px; }
 .receipt-note { padding-top: 15px; border-top: 1px solid var(--cv-border); }
 .audit-section { padding: 20px; }

@@ -1,0 +1,260 @@
+{
+  "baseline": "receipt-readability-2026-12-01T12-22-52.839Z/receipt.json",
+  "final": "receipt-readability-2026-12-01T12-32-09.855Z/receipt.json",
+  "artifacts": {
+    "build": "1.0.0 (cv-6fe7adde80fe3bce)",
+    "manifestSha256": "36c7a16cf7a8b6aa640de72879751f359036fb5203acfe3b60f6c0b47fc9bbc0",
+    "pagingFixtureSha256": "0ac7cdcf2fd716dcfd800b0890fa0a12a0fca6c595056861fad59a00c74a9bcf",
+    "fixtureSha256": "f18f34109780d06a1a07f4276e31eb7bd9bb3ce7b306438fc313289102f7384b",
+    "contentScriptSha256": "7322a8f4529ecbff3a952cf07b019344f7d8e6bf5240332839d155fed974136d",
+    "rootHead": "7cd778a434c1cd524730065b4659d2327c1ced2a"
+  },
+  "checks": 44,
+  "passed": 44,
+  "comparison": [
+    {
+      "kind": "implicit",
+      "width": 320,
+      "firstSourceOffset": {
+        "before": 959.75,
+        "after": 710.188,
+        "delta": -249.562
+      },
+      "firstAmountOffset": {
+        "before": 1046.922,
+        "after": 797.359,
+        "delta": -249.562
+      },
+      "firstReasonOffset": {
+        "before": 1081.812,
+        "after": 832.25,
+        "delta": -249.562
+      },
+      "receiptScrollSpan": {
+        "before": 538.734,
+        "after": 458.734,
+        "delta": -80.0
+      },
+      "receiptHeight": {
+        "before": 1459.344,
+        "after": 1379.344,
+        "delta": -80.0
+      }
+    },
+    {
+      "kind": "implicit",
+      "width": 360,
+      "firstSourceOffset": {
+        "before": 810.188,
+        "after": 635.812,
+        "delta": -174.375
+      },
+      "firstAmountOffset": {
+        "before": 897.359,
+        "after": 722.984,
+        "delta": -174.375
+      },
+      "firstReasonOffset": {
+        "before": 932.25,
+        "after": 757.875,
+        "delta": -174.375
+      },
+      "receiptScrollSpan": {
+        "before": 388.609,
+        "after": 358.203,
+        "delta": -30.406
+      },
+      "receiptHeight": {
+        "before": 1309.781,
+        "after": 1279.375,
+        "delta": -30.406
+      }
+    },
+    {
+      "kind": "implicit",
+      "width": 1440,
+      "firstSourceOffset": {
+        "before": 556.828,
+        "after": 482.438,
+        "delta": -74.391
+      },
+      "firstAmountOffset": {
+        "before": 621.609,
+        "after": 547.219,
+        "delta": -74.391
+      },
+      "firstReasonOffset": {
+        "before": 656.5,
+        "after": 582.109,
+        "delta": -74.391
+      },
+      "receiptScrollSpan": {
+        "before": 40.906,
+        "after": 59.297,
+        "delta": 18.391
+      },
+      "receiptHeight": {
+        "before": 962.047,
+        "after": 980.438,
+        "delta": 18.391
+      }
+    },
+    {
+      "kind": "narrower",
+      "width": 320,
+      "firstSourceOffset": {
+        "before": 799.984,
+        "after": 625.609,
+        "delta": -174.375
+      },
+      "firstAmountOffset": {
+        "before": 864.766,
+        "after": 690.391,
+        "delta": -174.375
+      },
+      "firstReasonOffset": {
+        "before": 1236.172,
+        "after": 1012.203,
+        "delta": -223.969
+      },
+      "receiptScrollSpan": {
+        "before": 431.344,
+        "after": 376.938,
+        "delta": -54.406
+      },
+      "receiptHeight": {
+        "before": 1352.562,
+        "after": 1298.156,
+        "delta": -54.406
+      }
+    },
+    {
+      "kind": "narrower",
+      "width": 360,
+      "firstSourceOffset": {
+        "before": 649.094,
+        "after": 524.312,
+        "delta": -124.781
+      },
+      "firstAmountOffset": {
+        "before": 713.875,
+        "after": 589.094,
+        "delta": -124.781
+      },
+      "firstReasonOffset": {
+        "before": 1038.109,
+        "after": 863.734,
+        "delta": -174.375
+      },
+      "receiptScrollSpan": {
+        "before": 233.719,
+        "after": 203.312,
+        "delta": -30.406
+      },
+      "receiptHeight": {
+        "before": 1154.5,
+        "after": 1124.094,
+        "delta": -30.406
+      }
+    },
+    {
+      "kind": "narrower",
+      "width": 1440,
+      "firstSourceOffset": {
+        "before": 458.438,
+        "after": 408.844,
+        "delta": -49.594
+      },
+      "firstAmountOffset": {
+        "before": 508.438,
+        "after": 458.844,
+        "delta": -49.594
+      },
+      "firstReasonOffset": {
+        "before": 793.094,
+        "after": 718.703,
+        "delta": -74.391
+      },
+      "receiptScrollSpan": {
+        "before": 0,
+        "after": 0,
+        "delta": 0
+      },
+      "receiptHeight": {
+        "before": 884.688,
+        "after": 903.078,
+        "delta": 18.391
+      }
+    }
+  ],
+  "paging": {
+    "before": {
+      "tag": "BUTTON",
+      "className": "show-more show-more-prices",
+      "label": null,
+      "text": "Show next 1 amount",
+      "sourceIndex": -1,
+      "disabled": false,
+      "top": 425.359375,
+      "bottom": 473.75,
+      "height": 48.390625,
+      "outline": "3px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(15, 76, 129)",
+      "tabIndex": 0,
+      "scrollY": 1953,
+      "viewportHeight": 900,
+      "hasFocus": true
+    },
+    "after": {
+      "tag": "LI",
+      "className": "receipt-line",
+      "label": null,
+      "text": "Listed separatelyOptional service E $50.00/mo$50.00/momonthlyLast-scan note: Option is not selected or is only suggested.",
+      "sourceIndex": -1,
+      "top": -0.328125,
+      "bottom": 179.84375,
+      "height": 180.171875,
+      "outline": "3px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(15, 76, 129)",
+      "tabIndex": -1,
+      "scrollY": 2340,
+      "viewportHeight": 900,
+      "hasFocus": true
+    },
+    "revealed": {
+      "rowCount": 5,
+      "text": "Listed separatelyOptional service E $50.00/mo$50.00/momonthlyLast-scan note: Option is not selected or is only suggested.",
+      "amount": "$50.00/mo",
+      "reason": "Last-scan note: Option is not selected or is only suggested.",
+      "top": -0.328125,
+      "bottom": 179.84375,
+      "viewportHeight": 900,
+      "sourceDisabled": true,
+      "showNextPresent": false,
+      "focusedWithin": true,
+      "rowTabIndex": "-1",
+      "focusedRow": true
+    },
+    "firstTab": {
+      "tag": "BUTTON",
+      "className": "",
+      "label": null,
+      "text": "All items",
+      "sourceIndex": -1,
+      "disabled": false,
+      "top": 455.09375,
+      "bottom": 499.484375,
+      "height": 44.390625,
+      "outline": "3px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(15, 76, 129)",
+      "tabIndex": 0,
+      "scrollY": 2340,
+      "viewportHeight": 900,
+      "hasFocus": true
+    }
+  },
+  "closeError": null
+}

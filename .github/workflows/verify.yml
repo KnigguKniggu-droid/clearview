@@ -21,6 +21,7 @@ jobs:
       - run: npm run test:contrast-extension
       - run: npm run test:extension-stale
       - run: npm run test:extension-association
+      - run: npm run test:receipt-readability
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -33,3 +34,6 @@ jobs:
             work/goal-cycle-30/extension-association-*/receipt.json
             work/goal-cycle-30/extension-association-*/*.png
             work/goal-cycle-30/extension-association-*/run.log
+            work/goal-cycle-31/interface/receipt-readability-*/receipt.json
+            work/goal-cycle-31/interface/receipt-readability-*/*.png
+            work/goal-cycle-31/interface/receipt-readability-*/run.log

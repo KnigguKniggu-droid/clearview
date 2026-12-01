@@ -94,7 +94,7 @@ function Score({ label, value, before }: { label: string; value: number; before?
 }
 
 function ReceiptLine({ item, busy, locate, located, sourceHint, removed = false, historical = false }: { item: FinancialCommitment; busy: boolean; locate: LocateSource; located: boolean; sourceHint?: string; removed?: boolean; historical?: boolean }) {
-  return <li className="receipt-line">
+  return <li className="receipt-line" tabIndex={-1}>
     <div className="receipt-status">{removed && !historical ? <Check size={18} aria-hidden="true" /> : item.isHiddenOrLowContrast ? <AlertTriangle size={18} aria-hidden="true" /> : <Info size={18} aria-hidden="true" />}<span>{removed ? historical ? 'Recorded as unchecked at the last scan' : 'Selected extra unchecked on this page' : item.isHiddenOrLowContrast ? 'Hard-to-read amount' : item.includedInTotals ? 'Included in identified charges' : 'Listed separately'}</span></div>
     <button disabled={busy} onClick={event => locate(item.clearviewId, event.currentTarget)} className="source-link" aria-label={`Find on Page: ${item.label}`} title="Find this price on the page. This does not remove or dispute the charge."><span>{item.label}</span><LocateFixed size={18} aria-hidden="true" /></button>
     {located && <SourceConfirmation sourceHint={sourceHint} />}
@@ -163,7 +163,12 @@ export function SidePanelApp() {
   }, [visibleCount]);
   useEffect(() => {
     if (nextPriceFocus.current === null) return;
-    otherPriceList.current?.querySelectorAll<HTMLElement>('.source-link')[nextPriceFocus.current]?.focus();
+    const row = otherPriceList.current?.querySelectorAll<HTMLElement>('.receipt-line')[nextPriceFocus.current];
+    const source = row?.querySelector<HTMLButtonElement>('.source-link');
+    // Historical and pending prices remain readable while Locate is disabled.
+    // The final paging button disappears, so keep focus on the revealed amount.
+    if (source && !source.disabled) source.focus();
+    else row?.focus();
     nextPriceFocus.current = null;
   }, [visiblePriceCount]);
 
@@ -522,19 +527,20 @@ export function SidePanelApp() {
         {operation && !completeApplyResult && <p className="operation-result">{stale && <><strong>Previous operation.</strong> These counts describe an earlier operation. Scan again to check the page’s current state. </>}{operationNotice(operation)}</p>}
         <section className="receipt card" aria-labelledby="receipt-title">
           <div className="section-title"><Receipt size={23} aria-hidden="true" /><h2 id="receipt-title">{stale ? 'Last-Scanned Amounts' : 'Charges We Could Identify'}</h2></div>
-          {unlinked > 0 && <p className="receipt-association-note"><strong>{unlinked} {unlinked === 1 ? 'price' : 'prices'} could not be linked to a choice{stale ? ' at the last scan' : ''}.</strong> {unlinked === 1 ? 'It is' : 'They are'} not included in the totals. {stale ? 'Scan again before relying on these amounts.' : `Check ${unlinked === 1 ? 'this price' : 'these prices'} below before paying.`}</p>}
-          <p className="receipt-scope">{stale ? 'These amounts and option states come from the last scan, not a current or verified bill. Totals include only fixed USD charges identified then.' : 'Amounts found on this page, not a verified bill. Only current fixed USD charges enter the totals.'} {checkoutCheck}</p>
+          {unlinked > 0 && <p className="receipt-association-note"><strong>{unlinked} {unlinked === 1 ? 'price' : 'prices'} could not be linked to a choice{stale ? ' at the last scan' : ''}.</strong> {unlinked === 1 ? 'It is' : 'They are'} not included in the totals.</p>}
+          <p className="receipt-scope">{stale ? 'Amounts and choices from the last scan, not a current or verified bill. Only fixed USD charges identified then are counted. Scan again before relying on these amounts.' : 'Amounts found on this page, not a verified bill. Only current fixed USD charges enter the totals.'}</p>
           <p className="locate-help">{locateExplanation}</p>
           {included.length > 0 && <dl className="totals"><div><dt>{stale ? 'Due now · last scan' : 'Due now · identified'}</dt><dd><strong>{money(report.summary.totalImmediateDue)}</strong></dd></div><div><dt>{stale ? 'Monthly · last scan' : 'Monthly · identified'}</dt><dd><strong>{money(report.summary.totalRecurringMonthly)}</strong></dd></div></dl>}
           {included.length ? <ul>{included.map(item => <ReceiptLine key={item.id} item={item} locate={locate} busy={busy || stale} located={locatedId === item.clearviewId} sourceHint={sourceHint} historical={stale} />)}</ul> : <p className="empty-line"><strong>{stale ? 'No fixed USD charges identified in the last scan.' : 'No current fixed USD charges identified.'}</strong> This does not mean the page is free.{excluded.length > 0 && ' Other amounts appear below with the reason they were left out of the totals.'}</p>}
           {removedExtras.length > 0 && <ul className="removed-extras">{removedExtras.map(item => <ReceiptLine key={item.id} item={item} locate={locate} busy={busy || stale} located={locatedId === item.clearviewId} sourceHint={sourceHint} historical={stale} removed />)}</ul>}
           {excluded.length > 0 && <section className="other-prices" aria-labelledby="other-prices-title">
             <h3 id="other-prices-title">{stale ? 'Other amounts from the last scan' : 'Other amounts on this page'} <span className="group-count">{excluded.length}</span></h3>
-            <p>These amounts are not included in the totals. Check their wording and billing period.</p>
+            <p>Not included in these totals.</p>
             <ul ref={otherPriceList}>{excluded.slice(0, visiblePriceCount).map(item => <ReceiptLine key={item.id} item={item} locate={locate} busy={busy || stale} located={locatedId === item.clearviewId} sourceHint={sourceHint} historical={stale} />)}</ul>
             {excluded.length > PRICE_PAGE_SIZE && <p className="price-count" aria-live="polite">Showing {Math.min(visiblePriceCount, excluded.length)} of {excluded.length} amounts</p>}
             {excluded.length > visiblePriceCount && <button className="show-more show-more-prices" onClick={() => { nextPriceFocus.current = visiblePriceCount; setVisiblePriceCount(current => current + PRICE_PAGE_SIZE); }}>Show next {Math.min(PRICE_PAGE_SIZE, excluded.length - visiblePriceCount)} {excluded.length - visiblePriceCount === 1 ? 'amount' : 'amounts'}</button>}
           </section>}
+          <p className="receipt-checkout">{checkoutCheck}</p>
         </section>
         {!report.safeModeActive && <section ref={reviewRegion} id="change-review" hidden={!reviewOpen} tabIndex={-1} className="repair-preview card" aria-labelledby="repair-title"><h2 id="repair-title">{stale ? 'Previous review — rescan needed' : 'Review suggested changes'}</h2><p className="selection-explanation">{stale ? <><strong>This review is from the last scan.</strong> The earlier selection is shown below. It does not confirm which changes were applied. Scan again before choosing changes.</> : <><strong>Nothing applied yet from this review.</strong> A checked box selects a proposed change. It does not mean the change is already applied. Use Apply Selected Changes to make the selected changes.</>}</p><p>Read each choice before applying. Issue filters do not change this selection. Optional extras are not selected by default.</p>{[{ financial: false, title: 'Make the page easier to read and use' }, { financial: true, title: 'Optional extras — your choice' }].map(group => {
           const choices = repairable.filter(item => (item.ruleId === 'DP-001') === group.financial);

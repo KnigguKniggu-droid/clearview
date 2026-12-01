@@ -7,9 +7,9 @@ export function ReceiptCard({report,baseline,verifiedRemovals=[],selectedOptions
 }) {
   const included = report.financialCommitments.filter(item => item.includedInTotals);
   const unlinked = report.financialCommitments.filter(item => item.exclusionReason === AMBIGUOUS_PRICE_CHOICE_REASON).length;
-  const disclosures = report.financialCommitments.filter(item => !item.includedInTotals && !item.exclusionReason?.startsWith('Displayed aggregate'));
   const previousMonthly = baseline?.summary.totalRecurringMonthly;
   const removed = report.safeModeActive ? verifiedRemovals : [];
+  const disclosures = report.financialCommitments.filter(item => !item.includedInTotals && !item.exclusionReason?.startsWith('Displayed aggregate') && !removed.some(option => option.id === item.id));
   const removedMonthly = removed.reduce((cents,item) => cents + Math.round(item.numericValue*100),0)/100;
   const charge = (item:FinancialCommitment,index:number) => {
     const optional = selectedOptions.some(option => option.id === item.id);
@@ -21,18 +21,19 @@ export function ReceiptCard({report,baseline,verifiedRemovals=[],selectedOptions
   };
   return <section className="receipt-card" aria-labelledby="receipt-title">
     <div className="receipt-heading"><h3 id="receipt-title"><ReceiptText size={22} />Charges We Could Identify</h3></div>
-    {unlinked > 0 && <p className="receipt-association-note"><strong>{unlinked} {unlinked === 1 ? 'price' : 'prices'} could not be linked to a choice.</strong> {unlinked === 1 ? 'It is' : 'They are'} not included in the totals. Check {unlinked === 1 ? 'this price' : 'these prices'} below before paying.</p>}
-    {included.length > 0 && <dl className="receipt-totals" aria-label="Identified charge totals"><div className="receipt-total-card"><dt>One-time · identified</dt><dd><strong data-cv-amount data-testid="receipt-due">{dollars(report.summary.totalImmediateDue)}</strong></dd></div><div className="receipt-total-card receipt-total-card-monthly"><dt>Monthly · identified</dt><dd><strong><span data-cv-amount data-testid="receipt-monthly">{dollars(report.summary.totalRecurringMonthly)}</span><small>/mo</small></strong></dd></div></dl>}
-    <p className="receipt-scope">Amounts found, not a complete bill. Compare one-time and recurring charges with the site’s checkout or payment summary. If they differ, contact the provider before paying.</p>
+    {unlinked > 0 && <p className="receipt-association-note"><strong>{unlinked} {unlinked === 1 ? 'price' : 'prices'} could not be linked to a choice{onLocate ? '' : ' in this saved scan'}.</strong> {unlinked === 1 ? 'It is' : 'They are'} not included in the totals.</p>}
+    {included.length > 0 && <dl className="receipt-totals" aria-label="Identified charge totals"><div className="receipt-total-card"><dt>One-time · {onLocate ? 'identified' : 'saved scan'}</dt><dd><strong data-cv-amount data-testid="receipt-due">{dollars(report.summary.totalImmediateDue)}</strong></dd></div><div className="receipt-total-card receipt-total-card-monthly"><dt>Monthly · {onLocate ? 'identified' : 'saved scan'}</dt><dd><strong><span data-cv-amount data-testid="receipt-monthly">{dollars(report.summary.totalRecurringMonthly)}</span><small>/mo</small></strong></dd></div></dl>}
+    <p className="receipt-scope">{onLocate ? 'Amounts found, not a complete bill. Only current fixed US-dollar charges enter the totals.' : 'Saved scan, not a complete bill. These amounts and choices may have changed. Only fixed US-dollar charges identified then enter the totals.'}</p>
     {removedMonthly > 0 && <div className="receipt-change" role="status"><span><ArrowDownRight size={20} />Monthly extras unchecked on this page</span><strong>−{dollars(removedMonthly)}<small>/mo</small></strong><p>{previousMonthly !== undefined && <><s>{dollars(previousMonthly)}/mo</s><span>→</span></>}{dollars(report.summary.totalRecurringMonthly)}/mo. Confirm the page’s own total.</p></div>}
     <div className="receipt-columns"><span>{included.length} included charge{included.length===1?'':'s'}</span>{onLocate && <span>Find on Page only locates a charge. It does not change it.</span>}</div>
-    <div className="receipt-lines">{included.length ? included.map(charge) : <p className="receipt-empty">No current fixed US-dollar charges identified. This does not mean the page is free.</p>}</div>
-    {removed.length > 0 && <div className="removed-charges">{removed.map(item => <div key={item.id}><span>{item.label.replace(item.amountText,'').trim()}</span><s>{item.amountText}</s><b>Unchecked on this page</b></div>)}</div>}
+    <div className="receipt-lines">{included.length ? included.map(charge) : <p className="receipt-empty">{onLocate ? 'No current fixed US-dollar charges identified.' : 'No fixed US-dollar charges were identified in this saved scan.'} This does not mean the page is free.</p>}</div>
+    {removed.length > 0 && <div className="removed-charges">{removed.map(item => <div key={item.id}><span>{item.label}</span><s>{item.amountText}</s><b>Unchecked on this page</b>{onLocate && <button data-cv-source={item.clearviewId} onClick={() => onLocate(item.clearviewId)} aria-label={'Find on Page: ' + item.label}><span>Find on Page</span><ArrowUpRight size={18} aria-hidden="true" /></button>}</div>)}</div>}
     {disclosures.length>0 && <details className="other-prices" open><summary>{disclosures.length} other price{disclosures.length===1?'':'s'} to check separately</summary>{disclosures.map(item => <div key={item.id}>
       <div className="other-price-heading"><strong className="other-price-label">{item.label}</strong><strong className="other-price-amount">{item.amountText}</strong></div>
       <p className="other-price-reason">{item.exclusionReason}</p>
       {onLocate && <button data-cv-source={item.clearviewId} onClick={() => onLocate(item.clearviewId)} aria-label={'Find on Page: ' + item.label}><span>Find on Page</span><ArrowUpRight size={18} aria-hidden="true" /></button>}
     </div>)}</details>}
-    <p className="receipt-note">These totals include only current fixed US-dollar charges we can identify. Annual, future, usage-based and other-currency prices stay separate. {onLocate ? 'Changing this page does not cancel a subscription with the provider.' : 'This report is a saved snapshot.'}</p>
+    <p className="receipt-checkout">Before paying or agreeing, compare one-time charges and each recurring amount and billing period with the site’s checkout or payment summary. If they differ, contact the provider.</p>
+    <p className="receipt-note">Annual, future, usage-based and other-currency prices stay separate. {onLocate ? 'Changing this page does not cancel a subscription with the provider.' : 'This report is a saved snapshot.'}</p>
   </section>;
 }

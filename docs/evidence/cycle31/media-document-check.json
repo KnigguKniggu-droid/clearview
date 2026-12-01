@@ -1,0 +1,20 @@
+{
+  "originalCueCount": 37,
+  "comparisonCueCount": 37,
+  "joinedWordingEqual": true,
+  "changedCueIds": [
+    4,
+    5,
+    7,
+    22,
+    24,
+    30,
+    35,
+    36
+  ],
+  "cycle22EvidenceExists": true,
+  "badSpacedLinkExists": false,
+  "cycle22ReportExists": true,
+  "cycle25ReportExists": false,
+  "comparisonManifestSha256": "dbbad438cbfc0491cbf021e7a534cbfeaabfe69f0b648b3065f43d3c9b3fe377"
+}

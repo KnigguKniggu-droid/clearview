@@ -155,7 +155,7 @@ test('workspace opens on usable evidence and explains its limits', async ({ page
   await expect(rule).toHaveAttribute('open');
   await expect(rule.locator('code')).toBeVisible();
   await rule.locator('summary').click();
-  await expect(page.locator('.receipt-note')).toContainText('current fixed US-dollar charges we can identify');
+  await expect(page.locator('.receipt-scope')).toContainText('Only current fixed US-dollar charges enter the totals.');
   await expect(page.getByTestId('safe-toggle')).toHaveText('Review Suggested Changes');
   await expect(page.getByRole('heading', { name: 'Charges We Could Identify' })).toBeVisible();
   expect((await page.locator('.topbar').boundingBox())!.height).toBe(64);
@@ -278,6 +278,15 @@ test('explicit add-on consent updates medical host and receipt totals, then rest
   await expect(portal.getByTestId('portal-monthly')).toHaveText('$0.00/mo');
   await expect(page.getByTestId('receipt-due')).toHaveText('$334.00');
   await expect(page.locator('.removed-charges')).toContainText('$29.99/mo');
+  await expect(page.locator('.other-prices')).toHaveCount(0);
+  const removedSource = page.locator('.removed-charges button');
+  await expect(removedSource).toHaveCount(1);
+  const removedQuote = (await removedSource.getAttribute('aria-label'))!.replace('Find on Page: ', '');
+  await expect(page.locator('.removed-charges > div > span')).toHaveText(removedQuote);
+  const removedId = await removedSource.getAttribute('data-cv-source');
+  await removedSource.click();
+  await expect(portal.locator(`[data-clearview-id="${removedId}"]`)).toHaveCSS('outline-style', 'solid');
+  await expect(portal.locator('input[type=checkbox]')).not.toBeChecked();
   await expect(page.locator('.protection-card>p').first()).toContainText('$29.99/month in selected extras unchecked on this page.');
   await page.getByTestId('safe-toggle').click();
   await expect(portal.locator('input[type=checkbox]')).toBeChecked();
@@ -324,6 +333,8 @@ test('ambiguous checkbox prices stay visible without false totals or removal cla
   await importFile(page, JSON.stringify(saved));
   await expect(page.locator('.other-price-reason')).toHaveCount(2);
   await expect(page.locator('.other-prices button')).toHaveCount(0);
+  await expect(page.locator('.receipt-empty')).toContainText('in this saved scan');
+  await expect(page.locator('.receipt-association-note')).toContainText('in this saved scan');
   await expect(page.locator('.receipt-empty')).toContainText('This does not mean the page is free.');
 });
 
