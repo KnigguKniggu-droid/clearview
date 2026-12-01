@@ -1,14 +1,14 @@
 # Submission and release evidence
 
-Latest release:cycle 24 runtime210974e,extension `cv-2f52989d0ec56da2`. See [current verified release](CURRENT_RELEASE.md) for the authoritative evidence and limits. The accepted Liam 1080p60 film is unchanged; the six-cue caption candidate is private and unaccepted. Eligibility and final submission authorization remain pending.
+See [the current verified release](CURRENT_RELEASE.md) for the authoritative app runtime, extension build, evidence and limits. The accepted cycle22 Liam 1080p60 film is unchanged. The cycle25 caption comparison remains private and separate from the accepted movie. Eligibility, public video hosting and final submission authorization remain pending.
 
 ## Current release and submission state — December 1, 2026
 
 The app and source are public. See [current release evidence](CURRENT_RELEASE.md) for the exact runtime, deployment, test counts and limits; older dated tables below are historical.
 
-The [cycle 23 reliability update](GOAL_CYCLE_23.md) is public. It preserves source state, user attention and host-owned changes. The latest extension build is `cv-6676b5259f88b1d5`; existing unpacked installations must be updated and reloaded.
+The extension includes the [cycle 23 reliability fixes](GOAL_CYCLE_23.md) and [cycle 24 cross-window fixes](GOAL_CYCLE_24.md). Use the [installation guide](https://clearview-brown.vercel.app/?view=install) to compare Installed build with Download build and update an older unpacked installation when needed. The cycle26 web navigation update does not itself require another extension reinstall.
 
-The [cycle 22 local review candidate](GOAL_CYCLE_22.md) is 121.4 seconds at 1080p60 with unchanged Liam audio and 37 caption cues. The opening now keeps Review complete, and the accepted closing improvement remains. All 300 opening pre-encode hashes match the proof; all 6,984 retained hashes match cycle 21. Full decode, audio preservation and final sampled visual review pass. The corrected player passes 11 built checks, 30 mock checks, nine HTTP file checks, two range requests, HEAD/404 behavior and short native playback, pause, caption-toggle and seek checks across the historical cut. See [bound evidence](evidence/cycle 22.json) and [video verification](VIDEO_VERIFICATION.md).
+The [cycle 22 local review candidate](GOAL_CYCLE_22.md) is 121.4 seconds at 1080p60 with unchanged Liam audio and 37 caption cues. The opening now keeps Review complete, and the accepted closing improvement remains. All 300 opening pre-encode hashes match the proof; all 6,984 retained hashes match cycle 21. Full decode, audio preservation and final sampled visual review pass. The corrected player passes 11 built checks, 30 mock checks, nine HTTP file checks, two range requests, HEAD/404 behavior and short native playback, pause, caption-toggle and seek checks across the historical cut. See [bound evidence](evidence/cycle22.json) and [video verification](VIDEO_VERIFICATION.md).
 
 Fine source text, historical footage and inherited transitions remain limited. Human listening, continuous perceptual playback, comprehension and full accessibility conformance remain UNKNOWN. Cycle 21 and R15 are preserved. The owner supplied Kartikeya Lathi as the participant name. Eligibility remains unconfirmed. No public video upload or Devpost submission has been made.
 

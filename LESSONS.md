@@ -268,3 +268,9 @@ For live report exports, compare the complete evidence separately from the inten
 - A popstate event can represent native fragment history in the same view. Do not clear existing feedback, repair ownership or focus for that event. Invalidate pending imports without converting a skip-link Back action into a new-view reset.
 - A screenshot cannot establish Reload behavior or semantic selected state. Verify behavior natively and inspect the relevant accessible state. Google's guide-selection claim was contradicted by both the actual screenshot and aria-pressed values.
 - Available source frames do not prove a better edit. The proposed 18-frame Review delay added no new action and reduced the following view's exposure. ASR endpoints were not exact acoustic boundaries. Retain the current cut until a concrete benefit justifies a proof.
+
+## Cycle 27: price context and current artifact links
+
+- A valid export can retain information that its renderer omits. Test visible charge names alongside amount and reason, especially when two excluded prices share the same amount. Saved reports have no live Locate fallback.
+- Keep live source actions distinct from static report evidence. Use original source IDs and preserve imported data/financial totals. Render untrusted labels as text. Check parser invariants before adding invented fallback labels.
+- A passing local link check must resolve actual destinations. Two current media-evidence links contained an extra space and failed. Prefer a canonical current-release reference over duplicated build identifiers that drift across drafts.

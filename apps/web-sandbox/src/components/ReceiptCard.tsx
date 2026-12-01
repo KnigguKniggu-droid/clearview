@@ -25,7 +25,11 @@ export function ReceiptCard({report,baseline,verifiedRemovals=[],selectedOptions
     <div className="receipt-columns"><span>{included.length} included charge{included.length===1?'':'s'}</span>{onLocate && <span>Find on Page only locates a charge. It does not change it.</span>}</div>
     <div className="receipt-lines">{included.length ? included.map(charge) : <p className="receipt-empty">No current fixed US-dollar charges identified. This does not mean the page is free.</p>}</div>
     {removed.length > 0 && <div className="removed-charges">{removed.map(item => <div key={item.id}><span>{item.label.replace(item.amountText,'').trim()}</span><s>{item.amountText}</s><b>Unchecked on this page</b></div>)}</div>}
-    {disclosures.length>0 && <details className="other-prices" open><summary>{disclosures.length} other price{disclosures.length===1?'':'s'} to check separately</summary>{disclosures.map(item => <div key={item.id}>{onLocate ? <button data-cv-source={item.clearviewId} onClick={() => onLocate(item.clearviewId)} aria-label={'Find on Page: ' + item.label}>{item.amountText}<span>Find on Page</span><ArrowUpRight size={18} /></button> : <strong>{item.amountText}</strong>}<span>{item.exclusionReason}</span></div>)}</details>}
+    {disclosures.length>0 && <details className="other-prices" open><summary>{disclosures.length} other price{disclosures.length===1?'':'s'} to check separately</summary>{disclosures.map(item => <div key={item.id}>
+      <div className="other-price-heading"><strong className="other-price-label">{item.label}</strong><strong className="other-price-amount">{item.amountText}</strong></div>
+      <p className="other-price-reason">{item.exclusionReason}</p>
+      {onLocate && <button data-cv-source={item.clearviewId} onClick={() => onLocate(item.clearviewId)} aria-label={'Find on Page: ' + item.label}><span>Find on Page</span><ArrowUpRight size={18} aria-hidden="true" /></button>}
+    </div>)}</details>}
     <p className="receipt-note">These totals include only current fixed US-dollar charges we can identify. Annual, future, usage-based and other-currency prices stay separate. {onLocate ? 'Changing this page does not cancel a subscription with the provider.' : 'This report is a saved snapshot.'}</p>
   </section>;
 }

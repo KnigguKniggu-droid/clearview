@@ -179,9 +179,14 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .removed-charges b { color: var(--cv-safe); font-size: 14px; padding: 2px 7px; border: 1px solid var(--cv-safe-border); background: var(--cv-safe-bg); border-radius: 4px; }
 .other-prices { margin-top: 15px; }
 .other-prices summary { min-height: 44px; cursor: pointer; color: var(--cv-action); font-size: 16px; padding: 10px 0; font-weight: 550; }
-.other-prices>div { display: flex; align-items: start; gap: 15px; padding: 10px 0; }
-.other-prices button,.other-prices strong { display: flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--cv-action); padding: 5px 0; min-height: 44px; font-size: 16px; font-weight: 600; }
-.other-prices>div>span { color: var(--cv-muted); font-size: 16px; padding-top: 6px; }
+.other-prices>div { display: flex; flex-direction: column; gap: 6px; padding: 14px 0; border-bottom: 1px solid var(--cv-border); min-width: 0; }
+.other-price-heading { display: flex; flex-wrap: wrap; align-items: start; gap: 6px 16px; }
+.other-price-heading strong { color: var(--cv-ink); font-size: 16px; font-weight: 600; line-height: 1.55; min-width: 0; overflow-wrap: anywhere; }
+.other-price-label { flex: 1 1 14rem; }
+.other-price-amount { max-width: 100%; font-variant-numeric: tabular-nums; }
+.other-price-reason { color: var(--cv-muted); font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
+.other-prices button { display: flex; align-items: center; justify-content: start; gap: 6px; align-self: start; max-width: 100%; min-height: 44px; border: 0; background: none; color: var(--cv-action); padding: 5px 0; font-size: 16px; font-weight: 600; text-align: left; overflow-wrap: anywhere; }
+.other-prices button svg { flex-shrink: 0; }
 .receipt-note,.receipt-empty { color: var(--cv-muted); font-size: 16px; line-height: 1.6; margin-top: 16px; }
 .receipt-note { padding-top: 15px; border-top: 1px solid var(--cv-border); }
 .audit-section { padding: 20px; }
@@ -354,8 +359,8 @@ button:active:not(:disabled) { transform: translateY(1px); }
   .receipt-lines b,.receipt-static-line b { margin-left: 29px; max-width: calc(100% - 60px); }
   .receipt-lines button>svg:last-child { margin-left: auto; }
   .receipt-change { align-items: start; flex-direction: column; }
-  .other-prices>div { flex-direction: column; gap: 3px; }
-  .other-prices>div>span { padding-top: 0; }
+  .other-price-heading { flex-direction: column; gap: 4px; }
+  .other-price-label { flex-basis: auto; }
   .filter-tabs { gap: 7px; }
   .filter-tabs button { flex: 1 1 auto; padding: 9px 10px; }
   .findings-feed { grid-template-columns: 1fr; }
