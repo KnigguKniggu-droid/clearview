@@ -1,3 +1,13 @@
+## Cycle 36 authoritative update — December 1, 2026 UTC
+
+Runtime `2e151bf6cfbd76c358e4100b420bfbc89558b0f8` is Ready at `dpl_GedkATdMx1Hx5s8QNrwnvTJyXKPr`. Runtime CI46668715152 completed SUCCESS. Collector-local exact-element visibility/clipping memoization preserves later live classification and fresh scans. Financial opt-in, source binding and conflict-aware Restore remain intact.
+
+Verification:683 unit/deployment tests, lint/types/build;365 analyzer tests with98.27% lines95.18% branches;100 local100 production web;172 actual extension checks;26 independent mixed holdout checks. Local/public38files8routes3missing404s2previous/current flows pass. Build `cv-91d9823c622474b7` needs updated unpacked files, Reload and inspected-page refresh. Native public guide matches. Next staging predecessor:work/vercel-goal-cycle-36.
+
+Two target extraction medians improve22.2ms and28.0ms;224financial/source outcomes match. Ranges overlap; plain1000batch1 regressed4.9ms. Fullscan remains roughly0.7s; no INP or universal performance claim. Same Google conversation retained and unsupported observer-interruption advice corrected. Prior sourceCI46666005975 attempt1 failed on Ubuntu dependency download; attempt2 completed SUCCESS on the same source and both attempts are retained. See docs/GOAL_CYCLE_36.md and docs/CURRENT_RELEASE.md.
+
+Liam1080p60 unchanged. Human listening/comprehension/AT/owner-installed operation/fullWCAG UNKNOWN. Native access denials remain binding. Public movie hosting/finalsubmission/eligibility pending. Goal ACTIVE. Final source/archive closure is private work/goal-cycle-36. Earlier entries below are historical.
+
 ## Cycle 35 authoritative update — December 1, 2026 UTC
 
 Runtime `ea55bac10006d17b842d940271ad281c5aff4e3c` is Ready at `dpl_C5eoTTYmAwfzHomKRVC2KxNYJ4yt`. Source/test CI46664757693 completed SUCCESS for 19bc7941ec446a4eab9c9237175ffb347d8719ac after correcting harness startup readiness; failed original CI46662982779 is preserved. Application files were unchanged by that correction. Supported split prices now retain visible source binding without partial-token duplicates. Fully clipped copies and plaintext-only editable content are excluded from price candidates. Scope warning now truthfully states all shadow roots and embedded frames are unscanned. Explicit financial opt-in, stale-source rejection and conflict-aware Restore remain intact.

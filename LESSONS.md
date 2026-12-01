@@ -1,3 +1,11 @@
+## Verified cycle36 lessons
+
+- Use the complete correct parser as the speed baseline. Faster omission of split prices is not an equivalent result.
+- Retain all timings, ranges, warmups and output/source digests. Overlapping ranges and contradictory plain-page batches limit the performance claim.
+- Scope visibility reuse to the read-only collector. A source-ID write can trigger a synchronous custom-element reaction; later classification must remain live.
+- A normal MutationObserver callback is queued as a microtask. Do not invent an interruption within an uninterrupted native read-only pass. Same-realm getter overrides are a separate hypothesis.
+- Distinguish infrastructure setup failures from product test failures. Preserve the failed attempt and the exact retry; do not label unrun browser tests as passed.
+
 ## Verified cycle35 lessons
 
 - Match consumed text ranges, not equal monetary values, when suppressing partial or duplicate tokens. Keep source quote reconstruction separate from canonical classification.

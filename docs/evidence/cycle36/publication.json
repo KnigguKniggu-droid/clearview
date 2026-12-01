@@ -1,0 +1,67 @@
+{
+  "status": "PASS_LOCAL_PUBLIC_AND_RUNTIME_CI",
+  "runtime": "2e151bf6cfbd76c358e4100b420bfbc89558b0f8",
+  "deployment": {
+    "id": "dpl_GedkATdMx1Hx5s8QNrwnvTJyXKPr",
+    "url": "https://clearview-4qqq28b5c-kartikeya-lathi.vercel.app",
+    "readyState": "READY",
+    "target": "production"
+  },
+  "alias": "https://clearview-brown.vercel.app/",
+  "release": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-91d9823c622474b7",
+    "payloadSha256": "91d9823c622474b79ea96eba139dfa16ec7398e7bc0fcca79695c674ef9f7781",
+    "sha256": "83779ace0851603d9bc29a28be646d6de65a0c439f39aff68cdd14ddc4b6260a",
+    "bytes": 460045,
+    "file": "clearview-extension-91d9823c622474b79ea96eba139dfa16ec7398e7bc0fcca79695c674ef9f7781.zip"
+  },
+  "verification": {
+    "unitAndDeploymentTests": 683,
+    "lintTypesBuild": "PASS",
+    "analyzerTests": 365,
+    "analyzerLines": 98.27,
+    "analyzerBranches": 95.18,
+    "localWebTests": 100,
+    "productionWebTests": 100,
+    "mixedIndependentHoldout": 26,
+    "measuredAndWarmupOutcomes": 224,
+    "fragmentedPriceBrowserChecks": 70,
+    "referencePriceBrowserChecks": 37,
+    "priceAssociationChecks": 30,
+    "changingPageExtensionChecks": 35,
+    "localRelease": {
+      "files": 38,
+      "routes": 8,
+      "missing": 3,
+      "cases": 2
+    },
+    "publicRelease": {
+      "files": 38,
+      "routes": 8,
+      "missing": 3,
+      "cases": 2
+    }
+  },
+  "runtimeCI": {
+    "id": 46668715152,
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "2e151bf6cfbd76c358e4100b420bfbc89558b0f8",
+    "html_url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46668715152"
+  },
+  "nativePublicGuide": {
+    "build": "cv-91d9823c622474b7",
+    "addressedDownloadMatches": true
+  },
+  "sameGoogleConversation": "etcMa4HAC72mmtkPnLLmiAQ",
+  "media": "Liam and accepted 1080p60 movie unchanged; human listening UNKNOWN",
+  "limits": [
+    "Synthetic performance results are not INP or human-latency measurements",
+    "Large split1000 full scan still takes roughly 0.7 seconds",
+    "Owner-installed operation, human comprehension, AT speech and whole-WCAG UNKNOWN",
+    "Native access denials remain binding",
+    "Public movie hosting and final submission require separate authorization and eligibility"
+  ]
+}

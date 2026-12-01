@@ -21,7 +21,7 @@ All 365 analyzer tests pass with 98.27% line and 95.18% branch coverage. Three n
 
 An independent browser holdout passes 26/26 checks across five stages. It compares complete semantic reports, ordering and original source nodes. It includes current/future/previous prices, checked and unchecked choices, clipped copies, visible aria-hidden content and editable boundaries. Host edits are reflected on the next scan. Only explicitly selected choice A changes during Apply. Restore and event counts match the baseline. No choice events occur before Apply. Independent static review found no introduced blocker within this cache boundary.
 
-Full verification passes 683 unit/deployment tests, lint, types and builds. The frozen extension passes 172 actual docked-panel checks: 70 fragmented-price, 37 reference-price, 30 choice-association and 35 changing-page checks. [Extension evidence](evidence/cycle36/extension.json) records exact receipt hashes. Web and publication results will be recorded in the current release after they finish.
+Full verification passes 683 unit/deployment tests, lint, types and builds. The frozen extension passes 172 actual docked-panel checks: 70 fragmented-price, 37 reference-price, 30 choice-association and 35 changing-page checks. [Extension evidence](evidence/cycle36/extension.json) records exact receipt hashes. All 100 local web checks also pass. All 100 production web checks also pass. Local/public release checks pass 38 files, eight routes, three missing-resource 404s and two previous/current flows. Exact runtime CI passes. See [current release](CURRENT_RELEASE.md) for deployment identity and [publication evidence](evidence/cycle36/publication.json).
 
 ## Review and limits
 
