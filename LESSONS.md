@@ -1,3 +1,11 @@
+## Verified cycle 23 lessons
+
+- Filter browser activation by the inspector window before resetting reports. Invalidate same-window changes synchronously; a delayed confirmation query can let an older Apply lookup dispatch first.
+- Return focus after async work only while the user has not moved attention. Include pointer intent, Tab, blur and visibility, not just the final active element.
+- Compute expected locator writes off-page. Post-write readback can incorrectly claim a synchronous host callback as an owned value. Recheck each subsequent property's original value and priority before writing.
+- Verify custom-element reactions in a real browser. JSDOM's reentrant CSSOM behavior needed a labeled interception fixture; native Chromium reproduced the actual failures.
+- Retire behavior as well as restoring attributes. A role change must not leave an obsolete synthetic keyboard activation handler running.
+
 ## Verified cycle 20 lessons
 
 - Clearing and restoring an identical React message in one event may produce no DOM text mutation. Reproduce repeats with a scoped MutationObserver. A visible attempt number produced new text in this implementation; it does not prove an assistive-technology announcement.

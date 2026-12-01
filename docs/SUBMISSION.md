@@ -4,6 +4,8 @@
 
 The app and source are public. See [current release evidence](CURRENT_RELEASE.md) for the exact runtime, deployment, test counts and limits; older dated tables below are historical.
 
+The [cycle 23 reliability update](GOAL_CYCLE_23.md) is public. It preserves source state, user attention and host-owned changes. The latest extension build is `cv-6676b5259f88b1d5`; existing unpacked installations must be updated and reloaded.
+
 The [cycle 22 local review candidate](GOAL_CYCLE_22.md) is 121.4 seconds at 1080p60 with unchanged Liam audio and 37 caption cues. The opening now keeps Review complete, and the accepted closing improvement remains. All 300 opening pre-encode hashes match the proof; all 6,984 retained hashes match cycle 21. Full decode, audio preservation and final sampled visual review pass. The corrected player passes 11 built checks, 30 mock checks, nine HTTP file checks, two range requests, HEAD/404 behavior and short native playback, pause, caption-toggle and seek checks across the historical cut. See [bound evidence](evidence/cycle22.json) and [video verification](VIDEO_VERIFICATION.md).
 
 Fine source text, historical footage and inherited transitions remain limited. Human listening, continuous perceptual playback, comprehension and full accessibility conformance remain UNKNOWN. Cycle 21 and R15 are preserved. The owner supplied Kartikeya Lathi as the participant name. Eligibility remains unconfirmed. No public video upload or Devpost submission has been made.

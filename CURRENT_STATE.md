@@ -1,3 +1,11 @@
+# Cycle 23 — current verified runtime
+
+This section supersedes the dated snapshots below. Runtime `08690aa46ff4d46753276763c61c0a5e93ba9d88` is deployed Ready at `dpl_2QNkSB1e35NmxBnjdjL3HHwSWqvS`. Exact runtime CI 46616792067 succeeded. Verification passed 494 tests, 84 local/84 production browser tests, 53 extension runtime/39 fallback/13 contrast groups and all staged/public release checks. See docs/GOAL_CYCLE_23.md and docs/CURRENT_RELEASE.md.
+
+Same-window changes invalidate requests synchronously; unrelated-window activation preserves Restore. Apply preserves deliberate focus movement. Locate preserves later host styles, including synchronous callbacks. Obsolete keyboard repair handlers retire. New build `cv-6676b5259f88b1d5` needs an unpacked update/reload. No permission expansion. Next stage predecessor: work/vercel-goal-cycle-23.
+
+Cycle 22 video/player4199 remains the accepted local candidate, with Liam/1080p60 unchanged. Opening and ending corrections are verified; earlier cycle 21 opening-blocker statements below are historical. Human listening, continuous perceptual review, AT/comprehension, owner Chrome final Apply/Restore, docked zoom and tab detachment remain unverified. Public video hosting, final submission and eligibility remain pending. Same Google conversation is preserved. Full goal remains active.
+
 # Cycle 21 — verified local media candidate
 
 The full goal remains active. The app runtime below is unchanged. The complete local cycle 21 candidate fixes the closing Review-control obstruction and retains Liam, 1080p60 and all 37 caption cues. All 6,740 earlier pre-encode hashes and 544 accepted-proof hashes pass. Full decode, timestamps, BT.709 metadata, video/AAC packet identity and audio level checks pass. Root and independent sampled visual review accept the ending improvement. See docs/GOAL_CYCLE_21.md and docs/evidence/video-cycle21.json.

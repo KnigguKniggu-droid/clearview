@@ -1,0 +1,90 @@
+{
+  "cycle": 23,
+  "runtimeRevision": "08690aa46ff4d46753276763c61c0a5e93ba9d88",
+  "deployment": "dpl_2QNkSB1e35NmxBnjdjL3HHwSWqvS",
+  "deploymentReady": "READY",
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-6676b5259f88b1d5",
+    "payloadSha256": "6676b5259f88b1d5593ad91e7512374f724d2adc03cc3a96fe313353f03cf8a2",
+    "sha256": "791dc91a09e0ec36686e2594d75ae38d36d6b3f0a1fda3e49e8d9e8ea7c06377",
+    "bytes": 456151,
+    "file": "clearview-extension-6676b5259f88b1d5593ad91e7512374f724d2adc03cc3a96fe313353f03cf8a2.zip"
+  },
+  "verification": {
+    "unitAndDeploymentTests": 494,
+    "localBrowserTests": 84,
+    "productionBrowserTests": 84,
+    "extensionRuntimeGroups": 53,
+    "fallbackGroups": 39,
+    "contrastGroups": 13,
+    "servedFiles": 38,
+    "htmlRoutes": 8,
+    "missing404s": 3,
+    "compatibilityFlows": 2
+  },
+  "runtimeCI": {
+    "run": 46616792067,
+    "conclusion": "success",
+    "exactHead": "08690aa46ff4d46753276763c61c0a5e93ba9d88"
+  },
+  "logBindings": [
+    {
+      "name": "verify-release.log",
+      "sha256": "c236d9a7048365b03a42e500cd1a29750a541f8569d8b6d38d86c484bf498600"
+    },
+    {
+      "name": "browser-local.log",
+      "sha256": "fa1fc85217e82cf9adfdca9371a98f605c2473de4ff054c2e84c2336380dcf53"
+    },
+    {
+      "name": "browser-production.log",
+      "sha256": "4172901b2e253fed98b5bdf70bbe81f927fc4ee934bd1b5b1100d6b6d4980a54"
+    },
+    {
+      "name": "extension-runtime.log",
+      "sha256": "11ad90bde93fd16f49a538767009c851685ee5f0af94ce2ab931ea9bfc8e6361"
+    },
+    {
+      "name": "extension-fallback.log",
+      "sha256": "a89283693d5aad735da77d64df9b92b7e040146096f9242433ce3eda81151369"
+    },
+    {
+      "name": "contrast-extension.log",
+      "sha256": "93d34899c2e16721fbd800c37e91c845f7d6b50bec4a74a6cab1fc1c990d5623"
+    },
+    {
+      "name": "local-release-check.log",
+      "sha256": "44479c6d60dc865dedfe25d7b8a422f32d30b77d7e0ffe996630690c3ce99ec4"
+    },
+    {
+      "name": "public-release-check.log",
+      "sha256": "fd279aab61d3b6dbf353f48db9085467d94e88373ae2aa7c0e63aeca542885d6"
+    },
+    {
+      "name": "browser-baseline.log",
+      "sha256": "58aeb4b2772bda6c254b93509171535de6375e4e797c263252b5d082a3ee3cd8"
+    },
+    {
+      "name": "browser-callback-baseline.log",
+      "sha256": "649355a676bfca9f01a756e8df6d8d8aab24b56dd31e3a82eec7800b8914eb5d"
+    },
+    {
+      "name": "browser-offset-baseline.log",
+      "sha256": "bd2c1576a6bf84c1e163e4967fe7cba9112a41b51a3fc413f467e3fbf2778ae1"
+    }
+  ],
+  "googleAudit": {
+    "conversation": "etcMa4HAC72mmtkPnLLmiAQ",
+    "reviewed": "Actual scanned and applied 320px extension screenshots; model advice, not conformance or user-study evidence"
+  },
+  "unchangedMovieSha256": "07842858f84020ad8b3746f1fcb4d54852dcb49069858b5306e78cb592ce811c",
+  "limits": [
+    "Owner-installed Chrome final Apply/Restore remains unverified.",
+    "Tab detachment between windows is a separate untested case.",
+    "Identical-value host rewrites and later keyboard handlers cannot be inferred from these value checks.",
+    "Human listening, assistive-technology speech, comprehension and full WCAG conformance remain UNKNOWN.",
+    "Public video hosting and final Devpost submission remain pending separate authorization and eligibility."
+  ]
+}
