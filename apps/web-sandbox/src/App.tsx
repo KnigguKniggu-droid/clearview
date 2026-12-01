@@ -274,14 +274,15 @@ function Workspace() {
   };
 
   return <div className="app-shell">
-    <a className="skip-link" href="#live-audit">Skip to inspector</a>
+    <a className="skip-link" href={view === 'workspace' || (view === 'report' && imported) ? '#clearview-review' : '#live-audit'}>Skip to inspector</a>
+    {view === 'workspace' && <a className="skip-link" href="#source-panel">Skip to sample page</a>}
     <header className="topbar">
       <button className="brand-pill" onClick={() => navigate('workspace')}><ShieldCheck size={29} /><span className="brand-copy"><strong>ClearView</strong><span className="privacy-badge">On-device checks · No page uploads</span></span></button>
       <nav className="scenario-pills" aria-label="Choose a sample scenario">{scenarios.map(item => <button key={item.id} data-testid={'scenario-' + item.id} aria-pressed={view === 'workspace' && scenario === item.id} className={view === 'workspace' && scenario === item.id ? 'selected' : ''} onClick={() => { if (scenario !== item.id || view !== 'workspace') reset(item.id); }}>{item.number}. {item.label}</button>)}</nav>
       <div className="header-actions"><button className="secondary-button header-get-extension" aria-current={view === 'install' ? 'page' : undefined} onClick={() => navigate('install')}><PanelRight size={18} aria-hidden="true" />Get extension</button><button data-testid="reset-portal" className="secondary-button reset-demo" onClick={() => reset()}><RotateCcw size={18} />Reset Demo</button></div>
     </header>
     <main ref={main} id="live-audit" tabIndex={-1}>
-      <input ref={upload} className="visually-hidden" type="file" accept=".json,application/json" aria-label="Open ClearView report file" onChange={event => { void importFile(event.target.files?.[0]); }} />
+      <input ref={upload} className="visually-hidden" type="file" tabIndex={-1} accept=".json,application/json" aria-label="Open ClearView report file" onChange={event => { void importFile(event.target.files?.[0]); }} />
       {error && <div className="global-message error-message" role="alert"><span>{error}</span><button className="icon-button" aria-label="Dismiss error" onClick={dismissError}><X size={17} /></button></div>}
       {view === 'install' ? <InstallExtension /> : view === 'report' && !imported ? <section className="report-empty">
         <div className="report-empty-icon"><FileJson size={32} /></div><span className="eyebrow">Your saved reports</span><h1 tabIndex={-1}>Keep the evidence in view.</h1><p>Export a JSON report from the ClearView extension, then open it here to review its findings and charges in a full workspace.</p>
@@ -295,9 +296,9 @@ function Workspace() {
         </div>
         <div className="session-notice" role="status" aria-live="polite">{notice || (view === 'report' ? 'Read-only report. Open the original page with the extension to run a fresh scan.' : '')}</div>
         <div className={'split-view ' + (view === 'report' ? 'snapshot-view' : '')}>
+          <GuardPanel key={view + scenario + generation} report={displayedReport} baseline={view === 'workspace' ? baseline : null} verifiedRemovals={removedOptions} selectedOptions={selectedOptions} onReview={() => { const current = scan(); if (current) setReview(current); }} onRevert={revert} onLocate={view === 'workspace' ? locate : undefined} readOnly={view === 'report'} error={error} />
           {view === 'workspace' ? <PortalFrame key={scenario + generation} portalRef={root} domain={selected.domain} scenario={scenario} report={report} selectedSource={selectedSource} onReturn={returnToFinding}><Portal scenario={scenario} /></PortalFrame> :
             <section className="snapshot-context"><span className="eyebrow">Saved evidence</span><h2>{imported!.source.label}</h2><dl><div><dt>Source</dt><dd>{imported!.source.kind === 'extension' ? 'Chrome extension' : 'Simulated sample'}</dd></div><div><dt>Origin</dt><dd>{imported!.source.origin || 'Not included'}</dd></div><div><dt>Captured</dt><dd>{new Date(imported!.report.timestamp).toLocaleString()}</dd></div></dl><h3>What this report can tell you</h3><p>These findings describe the page when it was scanned. Prices, selections, and page content may have changed since then.</p><h3>Analysis limits</h3><ul>{imported!.report.limitations.map(item => <li key={item}>{item}</li>)}</ul><button className="secondary-button" onClick={() => navigate('install')}><PanelRight size={16} />Inspect a live page</button></section>}
-          <GuardPanel key={view + scenario + generation} report={displayedReport} baseline={view === 'workspace' ? baseline : null} verifiedRemovals={removedOptions} selectedOptions={selectedOptions} onReview={() => { const current = scan(); if (current) setReview(current); }} onRevert={revert} onLocate={view === 'workspace' ? locate : undefined} readOnly={view === 'report'} error={error} />
         </div>
       </>}
     </main>

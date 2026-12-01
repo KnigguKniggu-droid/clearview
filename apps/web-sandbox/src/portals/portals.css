@@ -51,7 +51,12 @@
   .portal-content, .portal-brand { padding: 24px; }
   .portal-progress { padding: 16px 24px; font-size: 10px; }
   .portal-secure { display: none; }
-  .addon-row em { display: none; }
+  /* Keep the choice's visible terms stable when the viewport changes. */
+  .medical .addon-row { display: grid; grid-template-columns: 18px minmax(0,1fr); row-gap: 8px; }
+  .medical .addon-row>input { grid-column: 1; grid-row: 1; }
+  .medical .addon-row>span:not([data-clearview-badge]) { grid-column: 2; grid-row: 1; }
+  .medical .addon-row>em { grid-column: 2; grid-row: 2; justify-self: start; }
+  .medical .addon-row>[data-clearview-badge] { grid-column: 1; grid-row: 2; align-self: start; justify-self: start; }
 }
 @media(max-width:520px) {
   .portal-brand { padding: 16px; gap: 8px; }
