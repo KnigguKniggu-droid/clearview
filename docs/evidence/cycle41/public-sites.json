@@ -1,0 +1,97 @@
+{
+  "startedAt": "2026-12-01T15:16:16.508Z",
+  "finishedAt": "2026-12-01T15:16:54.302Z",
+  "status": "INCOMPLETE",
+  "expectedBuild": "cv-861638a01939fd3a",
+  "browser": "Chrome/159.0.8154.6",
+  "counts": {
+    "PASS": 4,
+    "UNAVAILABLE": 1,
+    "NOT_VERIFIED": 1,
+    "FAIL": 0,
+    "NOT_ATTEMPTED": 0
+  },
+  "distUnchanged": true,
+  "limitations": [
+    "Public content and availability can change.",
+    "Findings are not certified defects or a complete accessibility audit.",
+    "Headless isolated Chromium does not test the owner browser or assistive-technology speech."
+  ],
+  "sites": [
+    {
+      "url": "https://www.nhs.uk/",
+      "finalUrl": "https://www.nhs.uk/",
+      "status": "PASS",
+      "counts": {
+        "findings": 0,
+        "financialCommitments": 0,
+        "immediate": 0,
+        "monthly": 0
+      },
+      "locate": "N/A",
+      "error": null
+    },
+    {
+      "url": "https://www.gov.uk/",
+      "finalUrl": "https://www.gov.uk/",
+      "status": "PASS",
+      "counts": {
+        "findings": 1,
+        "financialCommitments": 0,
+        "immediate": 0,
+        "monthly": 0
+      },
+      "locate": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.bestbuy.com/",
+      "finalUrl": "https://www.bestbuy.com/",
+      "status": "UNAVAILABLE",
+      "failureStage": "navigation",
+      "locate": "NOT_ATTEMPTED",
+      "error": "page.goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://www.bestbuy.com/\", waiting until \"domcontentloaded\"\u001b[22m\n"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Web_accessibility",
+      "finalUrl": "https://en.wikipedia.org/wiki/Web_accessibility",
+      "status": "NOT_VERIFIED",
+      "counts": {
+        "findings": 103,
+        "financialCommitments": 2,
+        "immediate": 0,
+        "monthly": 0
+      },
+      "failureStage": "locate",
+      "locate": "NOT_VERIFIED",
+      "error": "The page changed after this scan. Scan page again before locating a source or using these results."
+    },
+    {
+      "url": "https://www.w3.org/WAI/demos/bad/after/home.html",
+      "finalUrl": "https://www.w3.org/WAI/demos/bad/after/home.html",
+      "status": "PASS",
+      "counts": {
+        "findings": 0,
+        "financialCommitments": 0,
+        "immediate": 0,
+        "monthly": 0
+      },
+      "locate": "N/A",
+      "error": null
+    },
+    {
+      "url": "https://www.w3.org/WAI/demos/bad/before/home.html",
+      "finalUrl": "https://www.w3.org/WAI/demos/bad/before/home.html",
+      "status": "PASS",
+      "counts": {
+        "findings": 44,
+        "financialCommitments": 0,
+        "immediate": 0,
+        "monthly": 0
+      },
+      "locate": "PASS",
+      "error": null
+    }
+  ],
+  "interpretation": "Four bounded scan/Locate workflows passed. Best Buy navigation timed out; the screenshot rendered content, so bot blocking is not established. Wikipedia Locate returned STALE_REPORT; the concrete signature change and checkpoint were not captured. Findings are detector outputs, not confirmed defects. No repairs were applied."
+}

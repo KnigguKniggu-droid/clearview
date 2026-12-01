@@ -1,0 +1,613 @@
+{
+  "startedAt": "2026-12-01T15:21:10.469Z",
+  "status": "PASS",
+  "build": "cv-861638a01939fd3a",
+  "checks": [
+    {
+      "name": "Frozen review HTML matches current source",
+      "passed": true
+    },
+    {
+      "name": "1280: review HTTP 200",
+      "passed": true
+    },
+    {
+      "name": "1280: keyboard skip link has visible 3px focus",
+      "passed": true,
+      "observation": {
+        "focused": true,
+        "focusVisible": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(15, 76, 129)",
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "width": 248.359375,
+          "height": 53.6875
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        }
+      }
+    },
+    {
+      "name": "1280: skip activation advances keyboard navigation into main",
+      "passed": true,
+      "afterSkip": {
+        "hash": "#main",
+        "activeTag": "BODY",
+        "activeId": "",
+        "scrollY": 105
+      },
+      "nextFocus": {
+        "insideMain": true,
+        "text": "Explore the working prototype",
+        "href": "/",
+        "focusVisible": true,
+        "outlineWidth": "3px"
+      }
+    },
+    {
+      "name": "1280: headings and current date/build present",
+      "passed": true
+    },
+    {
+      "name": "1280: financial consent and cancellation caveat retained",
+      "passed": true
+    },
+    {
+      "name": "1280: explicit scan scope and research limits retained",
+      "passed": true
+    },
+    {
+      "name": "1280: exactly three screenshot images",
+      "passed": true
+    },
+    {
+      "name": "1280: workspace-2026-12-01.jpg decodes at declared dimensions",
+      "passed": true,
+      "geometry": {
+        "complete": true,
+        "naturalWidth": 1265,
+        "naturalHeight": 1039,
+        "width": 1265,
+        "height": 1039,
+        "source": "http://127.0.0.1:61473/review/workspace-2026-12-01.jpg",
+        "href": "http://127.0.0.1:61473/review/workspace-2026-12-01.jpg",
+        "alt": "The medical-bill sample beside ClearView Assistant. The membership is selected. The page and assistant show $334 due today and $29.99 monthly. The assistant offers Review Suggested Changes.",
+        "renderedWidth": 1070
+      }
+    },
+    {
+      "name": "workspace-2026-12-01.jpg",
+      "passed": true,
+      "geometry": {
+        "complete": true,
+        "naturalWidth": 1265,
+        "naturalHeight": 1039,
+        "width": 1265,
+        "height": 1039,
+        "source": "http://127.0.0.1:61473/review/workspace-2026-12-01.jpg",
+        "href": "http://127.0.0.1:61473/review/workspace-2026-12-01.jpg",
+        "alt": "The medical-bill sample beside ClearView Assistant. The membership is selected. The page and assistant show $334 due today and $29.99 monthly. The assistant offers Review Suggested Changes.",
+        "renderedWidth": 1070
+      },
+      "status": 200,
+      "sourceSha256": "6e776ab11c4ff154098fd634b37b8cec8669edbdd5007c06d6166b5d31164310",
+      "distSha256": "6e776ab11c4ff154098fd634b37b8cec8669edbdd5007c06d6166b5d31164310",
+      "fetchedSha256": "6e776ab11c4ff154098fd634b37b8cec8669edbdd5007c06d6166b5d31164310"
+    },
+    {
+      "name": "1280: review-2026-12-01.jpg decodes at declared dimensions",
+      "passed": true,
+      "geometry": {
+        "complete": true,
+        "naturalWidth": 1265,
+        "naturalHeight": 712,
+        "width": 1265,
+        "height": 712,
+        "source": "http://127.0.0.1:61473/review/review-2026-12-01.jpg",
+        "href": "http://127.0.0.1:61473/review/review-2026-12-01.jpg",
+        "alt": "The review dialog says Nothing has been applied yet. The choice to highlight the $149 facility fee is selected. The choice to uncheck the $29.99 monthly membership is not selected.",
+        "renderedWidth": 1070
+      }
+    },
+    {
+      "name": "review-2026-12-01.jpg",
+      "passed": true,
+      "geometry": {
+        "complete": true,
+        "naturalWidth": 1265,
+        "naturalHeight": 712,
+        "width": 1265,
+        "height": 712,
+        "source": "http://127.0.0.1:61473/review/review-2026-12-01.jpg",
+        "href": "http://127.0.0.1:61473/review/review-2026-12-01.jpg",
+        "alt": "The review dialog says Nothing has been applied yet. The choice to highlight the $149 facility fee is selected. The choice to uncheck the $29.99 monthly membership is not selected.",
+        "renderedWidth": 1070
+      },
+      "status": 200,
+      "sourceSha256": "769bcd410787673a0fd08ca24a22301a3c109d588953f9e59aaae5320f7c64c0",
+      "distSha256": "769bcd410787673a0fd08ca24a22301a3c109d588953f9e59aaae5320f7c64c0",
+      "fetchedSha256": "769bcd410787673a0fd08ca24a22301a3c109d588953f9e59aaae5320f7c64c0"
+    },
+    {
+      "name": "1280: applied-2026-12-01.jpg decodes at declared dimensions",
+      "passed": true,
+      "geometry": {
+        "complete": true,
+        "naturalWidth": 1265,
+        "naturalHeight": 1066,
+        "width": 1265,
+        "height": 1066,
+        "source": "http://127.0.0.1:61473/review/applied-2026-12-01.jpg",
+        "href": "http://127.0.0.1:61473/review/applied-2026-12-01.jpg",
+        "alt": "The medical-bill sample after selected changes. ClearView reports 7 page elements changed. The membership is unchecked, the facility fee is highlighted, and totals show $334 due today and $0 monthly. Restore Original Page is available.",
+        "renderedWidth": 1070
+      }
+    },
+    {
+      "name": "applied-2026-12-01.jpg",
+      "passed": true,
+      "geometry": {
+        "complete": true,
+        "naturalWidth": 1265,
+        "naturalHeight": 1066,
+        "width": 1265,
+        "height": 1066,
+        "source": "http://127.0.0.1:61473/review/applied-2026-12-01.jpg",
+        "href": "http://127.0.0.1:61473/review/applied-2026-12-01.jpg",
+        "alt": "The medical-bill sample after selected changes. ClearView reports 7 page elements changed. The membership is unchecked, the facility fee is highlighted, and totals show $334 due today and $0 monthly. Restore Original Page is available.",
+        "renderedWidth": 1070
+      },
+      "status": 200,
+      "sourceSha256": "111148f8bfe559305af2f7b7979ba15c6a33279733e4dc57872f3b4788223e14",
+      "distSha256": "111148f8bfe559305af2f7b7979ba15c6a33279733e4dc57872f3b4788223e14",
+      "fetchedSha256": "111148f8bfe559305af2f7b7979ba15c6a33279733e4dc57872f3b4788223e14"
+    },
+    {
+      "name": "1280: document has no horizontal overflow",
+      "passed": true,
+      "dimensions": {
+        "innerWidth": 1280,
+        "clientWidth": 1280,
+        "scrollWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "height": 6383
+      }
+    },
+    {
+      "name": "1280: no browser console or page errors",
+      "passed": true,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "name": "320: review HTTP 200",
+      "passed": true
+    },
+    {
+      "name": "320: keyboard skip link has visible 3px focus",
+      "passed": true,
+      "observation": {
+        "focused": true,
+        "focusVisible": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(15, 76, 129)",
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "width": 248.359375,
+          "height": 53.6875
+        },
+        "viewport": {
+          "width": 320,
+          "height": 900
+        }
+      }
+    },
+    {
+      "name": "320: skip activation advances keyboard navigation into main",
+      "passed": true,
+      "afterSkip": {
+        "hash": "#main",
+        "activeTag": "BODY",
+        "activeId": "",
+        "scrollY": 130
+      },
+      "nextFocus": {
+        "insideMain": true,
+        "text": "Explore the working prototype",
+        "href": "/",
+        "focusVisible": true,
+        "outlineWidth": "3px"
+      }
+    },
+    {
+      "name": "320: headings and current date/build present",
+      "passed": true
+    },
+    {
+      "name": "320: financial consent and cancellation caveat retained",
+      "passed": true
+    },
+    {
+      "name": "320: explicit scan scope and research limits retained",
+      "passed": true
+    },
+    {
+      "name": "320: exactly three screenshot images",
+      "passed": true
+    },
+    {
+      "name": "320: workspace-2026-12-01.jpg decodes at declared dimensions",
+      "passed": true,
+      "geometry": {
+        "complete": true,
+        "naturalWidth": 1265,
+        "naturalHeight": 1039,
+        "width": 1265,
+        "height": 1039,
+        "source": "http://127.0.0.1:61473/review/workspace-2026-12-01.jpg",
+        "href": "http://127.0.0.1:61473/review/workspace-2026-12-01.jpg",
+        "alt": "The medical-bill sample beside ClearView Assistant. The membership is selected. The page and assistant show $334 due today and $29.99 monthly. The assistant offers Review Suggested Changes.",
+        "renderedWidth": 278
+      }
+    },
+    {
+      "name": "workspace-2026-12-01.jpg",
+      "passed": true,
+      "geometry": {
+        "complete": true,
+        "naturalWidth": 1265,
+        "naturalHeight": 1039,
+        "width": 1265,
+        "height": 1039,
+        "source": "http://127.0.0.1:61473/review/workspace-2026-12-01.jpg",
+        "href": "http://127.0.0.1:61473/review/workspace-2026-12-01.jpg",
+        "alt": "The medical-bill sample beside ClearView Assistant. The membership is selected. The page and assistant show $334 due today and $29.99 monthly. The assistant offers Review Suggested Changes.",
+        "renderedWidth": 278
+      },
+      "status": 200,
+      "sourceSha256": "6e776ab11c4ff154098fd634b37b8cec8669edbdd5007c06d6166b5d31164310",
+      "distSha256": "6e776ab11c4ff154098fd634b37b8cec8669edbdd5007c06d6166b5d31164310",
+      "fetchedSha256": "6e776ab11c4ff154098fd634b37b8cec8669edbdd5007c06d6166b5d31164310"
+    },
+    {
+      "name": "320: review-2026-12-01.jpg decodes at declared dimensions",
+      "passed": true,
+      "geometry": {
+        "complete": true,
+        "naturalWidth": 1265,
+        "naturalHeight": 712,
+        "width": 1265,
+        "height": 712,
+        "source": "http://127.0.0.1:61473/review/review-2026-12-01.jpg",
+        "href": "http://127.0.0.1:61473/review/review-2026-12-01.jpg",
+        "alt": "The review dialog says Nothing has been applied yet. The choice to highlight the $149 facility fee is selected. The choice to uncheck the $29.99 monthly membership is not selected.",
+        "renderedWidth": 278
+      }
+    },
+    {
+      "name": "review-2026-12-01.jpg",
+      "passed": true,
+      "geometry": {
+        "complete": true,
+        "naturalWidth": 1265,
+        "naturalHeight": 712,
+        "width": 1265,
+        "height": 712,
+        "source": "http://127.0.0.1:61473/review/review-2026-12-01.jpg",
+        "href": "http://127.0.0.1:61473/review/review-2026-12-01.jpg",
+        "alt": "The review dialog says Nothing has been applied yet. The choice to highlight the $149 facility fee is selected. The choice to uncheck the $29.99 monthly membership is not selected.",
+        "renderedWidth": 278
+      },
+      "status": 200,
+      "sourceSha256": "769bcd410787673a0fd08ca24a22301a3c109d588953f9e59aaae5320f7c64c0",
+      "distSha256": "769bcd410787673a0fd08ca24a22301a3c109d588953f9e59aaae5320f7c64c0",
+      "fetchedSha256": "769bcd410787673a0fd08ca24a22301a3c109d588953f9e59aaae5320f7c64c0"
+    },
+    {
+      "name": "320: applied-2026-12-01.jpg decodes at declared dimensions",
+      "passed": true,
+      "geometry": {
+        "complete": true,
+        "naturalWidth": 1265,
+        "naturalHeight": 1066,
+        "width": 1265,
+        "height": 1066,
+        "source": "http://127.0.0.1:61473/review/applied-2026-12-01.jpg",
+        "href": "http://127.0.0.1:61473/review/applied-2026-12-01.jpg",
+        "alt": "The medical-bill sample after selected changes. ClearView reports 7 page elements changed. The membership is unchecked, the facility fee is highlighted, and totals show $334 due today and $0 monthly. Restore Original Page is available.",
+        "renderedWidth": 278
+      }
+    },
+    {
+      "name": "applied-2026-12-01.jpg",
+      "passed": true,
+      "geometry": {
+        "complete": true,
+        "naturalWidth": 1265,
+        "naturalHeight": 1066,
+        "width": 1265,
+        "height": 1066,
+        "source": "http://127.0.0.1:61473/review/applied-2026-12-01.jpg",
+        "href": "http://127.0.0.1:61473/review/applied-2026-12-01.jpg",
+        "alt": "The medical-bill sample after selected changes. ClearView reports 7 page elements changed. The membership is unchecked, the facility fee is highlighted, and totals show $334 due today and $0 monthly. Restore Original Page is available.",
+        "renderedWidth": 278
+      },
+      "status": 200,
+      "sourceSha256": "111148f8bfe559305af2f7b7979ba15c6a33279733e4dc57872f3b4788223e14",
+      "distSha256": "111148f8bfe559305af2f7b7979ba15c6a33279733e4dc57872f3b4788223e14",
+      "fetchedSha256": "111148f8bfe559305af2f7b7979ba15c6a33279733e4dc57872f3b4788223e14"
+    },
+    {
+      "name": "320: document has no horizontal overflow",
+      "passed": true,
+      "dimensions": {
+        "innerWidth": 320,
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "bodyScrollWidth": 320,
+        "height": 9783
+      }
+    },
+    {
+      "name": "320: no browser console or page errors",
+      "passed": true,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    }
+  ],
+  "widths": [
+    {
+      "width": 1280,
+      "height": 900,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "images": [
+        {
+          "name": "workspace-2026-12-01.jpg",
+          "geometry": {
+            "complete": true,
+            "naturalWidth": 1265,
+            "naturalHeight": 1039,
+            "width": 1265,
+            "height": 1039,
+            "source": "http://127.0.0.1:61473/review/workspace-2026-12-01.jpg",
+            "href": "http://127.0.0.1:61473/review/workspace-2026-12-01.jpg",
+            "alt": "The medical-bill sample beside ClearView Assistant. The membership is selected. The page and assistant show $334 due today and $29.99 monthly. The assistant offers Review Suggested Changes.",
+            "renderedWidth": 1070
+          },
+          "status": 200,
+          "sourceSha256": "6e776ab11c4ff154098fd634b37b8cec8669edbdd5007c06d6166b5d31164310",
+          "distSha256": "6e776ab11c4ff154098fd634b37b8cec8669edbdd5007c06d6166b5d31164310",
+          "fetchedSha256": "6e776ab11c4ff154098fd634b37b8cec8669edbdd5007c06d6166b5d31164310"
+        },
+        {
+          "name": "review-2026-12-01.jpg",
+          "geometry": {
+            "complete": true,
+            "naturalWidth": 1265,
+            "naturalHeight": 712,
+            "width": 1265,
+            "height": 712,
+            "source": "http://127.0.0.1:61473/review/review-2026-12-01.jpg",
+            "href": "http://127.0.0.1:61473/review/review-2026-12-01.jpg",
+            "alt": "The review dialog says Nothing has been applied yet. The choice to highlight the $149 facility fee is selected. The choice to uncheck the $29.99 monthly membership is not selected.",
+            "renderedWidth": 1070
+          },
+          "status": 200,
+          "sourceSha256": "769bcd410787673a0fd08ca24a22301a3c109d588953f9e59aaae5320f7c64c0",
+          "distSha256": "769bcd410787673a0fd08ca24a22301a3c109d588953f9e59aaae5320f7c64c0",
+          "fetchedSha256": "769bcd410787673a0fd08ca24a22301a3c109d588953f9e59aaae5320f7c64c0"
+        },
+        {
+          "name": "applied-2026-12-01.jpg",
+          "geometry": {
+            "complete": true,
+            "naturalWidth": 1265,
+            "naturalHeight": 1066,
+            "width": 1265,
+            "height": 1066,
+            "source": "http://127.0.0.1:61473/review/applied-2026-12-01.jpg",
+            "href": "http://127.0.0.1:61473/review/applied-2026-12-01.jpg",
+            "alt": "The medical-bill sample after selected changes. ClearView reports 7 page elements changed. The membership is unchecked, the facility fee is highlighted, and totals show $334 due today and $0 monthly. Restore Original Page is available.",
+            "renderedWidth": 1070
+          },
+          "status": 200,
+          "sourceSha256": "111148f8bfe559305af2f7b7979ba15c6a33279733e4dc57872f3b4788223e14",
+          "distSha256": "111148f8bfe559305af2f7b7979ba15c6a33279733e4dc57872f3b4788223e14",
+          "fetchedSha256": "111148f8bfe559305af2f7b7979ba15c6a33279733e4dc57872f3b4788223e14"
+        }
+      ],
+      "screenshots": [
+        "1280-skip-focus.png",
+        "1280-review-full.png"
+      ],
+      "skipFocus": {
+        "focused": true,
+        "focusVisible": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(15, 76, 129)",
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "width": 248.359375,
+          "height": 53.6875
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        }
+      },
+      "afterSkip": {
+        "hash": "#main",
+        "activeTag": "BODY",
+        "activeId": "",
+        "scrollY": 105
+      },
+      "nextFocus": {
+        "insideMain": true,
+        "text": "Explore the working prototype",
+        "href": "/",
+        "focusVisible": true,
+        "outlineWidth": "3px"
+      },
+      "headings": [
+        "Understand the page.Choose what changes.",
+        "Why we are building it",
+        "Hackathon context",
+        "How the prototype works",
+        "Actual screenshots of the prototype",
+        "A two-minute walkthrough",
+        "What this prototype does not establish",
+        "Where expert feedback would help"
+      ],
+      "document": {
+        "innerWidth": 1280,
+        "clientWidth": 1280,
+        "scrollWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "height": 6383
+      }
+    },
+    {
+      "width": 320,
+      "height": 900,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "images": [
+        {
+          "name": "workspace-2026-12-01.jpg",
+          "geometry": {
+            "complete": true,
+            "naturalWidth": 1265,
+            "naturalHeight": 1039,
+            "width": 1265,
+            "height": 1039,
+            "source": "http://127.0.0.1:61473/review/workspace-2026-12-01.jpg",
+            "href": "http://127.0.0.1:61473/review/workspace-2026-12-01.jpg",
+            "alt": "The medical-bill sample beside ClearView Assistant. The membership is selected. The page and assistant show $334 due today and $29.99 monthly. The assistant offers Review Suggested Changes.",
+            "renderedWidth": 278
+          },
+          "status": 200,
+          "sourceSha256": "6e776ab11c4ff154098fd634b37b8cec8669edbdd5007c06d6166b5d31164310",
+          "distSha256": "6e776ab11c4ff154098fd634b37b8cec8669edbdd5007c06d6166b5d31164310",
+          "fetchedSha256": "6e776ab11c4ff154098fd634b37b8cec8669edbdd5007c06d6166b5d31164310"
+        },
+        {
+          "name": "review-2026-12-01.jpg",
+          "geometry": {
+            "complete": true,
+            "naturalWidth": 1265,
+            "naturalHeight": 712,
+            "width": 1265,
+            "height": 712,
+            "source": "http://127.0.0.1:61473/review/review-2026-12-01.jpg",
+            "href": "http://127.0.0.1:61473/review/review-2026-12-01.jpg",
+            "alt": "The review dialog says Nothing has been applied yet. The choice to highlight the $149 facility fee is selected. The choice to uncheck the $29.99 monthly membership is not selected.",
+            "renderedWidth": 278
+          },
+          "status": 200,
+          "sourceSha256": "769bcd410787673a0fd08ca24a22301a3c109d588953f9e59aaae5320f7c64c0",
+          "distSha256": "769bcd410787673a0fd08ca24a22301a3c109d588953f9e59aaae5320f7c64c0",
+          "fetchedSha256": "769bcd410787673a0fd08ca24a22301a3c109d588953f9e59aaae5320f7c64c0"
+        },
+        {
+          "name": "applied-2026-12-01.jpg",
+          "geometry": {
+            "complete": true,
+            "naturalWidth": 1265,
+            "naturalHeight": 1066,
+            "width": 1265,
+            "height": 1066,
+            "source": "http://127.0.0.1:61473/review/applied-2026-12-01.jpg",
+            "href": "http://127.0.0.1:61473/review/applied-2026-12-01.jpg",
+            "alt": "The medical-bill sample after selected changes. ClearView reports 7 page elements changed. The membership is unchecked, the facility fee is highlighted, and totals show $334 due today and $0 monthly. Restore Original Page is available.",
+            "renderedWidth": 278
+          },
+          "status": 200,
+          "sourceSha256": "111148f8bfe559305af2f7b7979ba15c6a33279733e4dc57872f3b4788223e14",
+          "distSha256": "111148f8bfe559305af2f7b7979ba15c6a33279733e4dc57872f3b4788223e14",
+          "fetchedSha256": "111148f8bfe559305af2f7b7979ba15c6a33279733e4dc57872f3b4788223e14"
+        }
+      ],
+      "screenshots": [
+        "320-skip-focus.png",
+        "320-review-full.png"
+      ],
+      "skipFocus": {
+        "focused": true,
+        "focusVisible": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(15, 76, 129)",
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "width": 248.359375,
+          "height": 53.6875
+        },
+        "viewport": {
+          "width": 320,
+          "height": 900
+        }
+      },
+      "afterSkip": {
+        "hash": "#main",
+        "activeTag": "BODY",
+        "activeId": "",
+        "scrollY": 130
+      },
+      "nextFocus": {
+        "insideMain": true,
+        "text": "Explore the working prototype",
+        "href": "/",
+        "focusVisible": true,
+        "outlineWidth": "3px"
+      },
+      "headings": [
+        "Understand the page.Choose what changes.",
+        "Why we are building it",
+        "Hackathon context",
+        "How the prototype works",
+        "Actual screenshots of the prototype",
+        "A two-minute walkthrough",
+        "What this prototype does not establish",
+        "Where expert feedback would help"
+      ],
+      "document": {
+        "innerWidth": 320,
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "bodyScrollWidth": 320,
+        "height": 9783
+      }
+    }
+  ],
+  "method": "Fresh isolated persistent Chromium profile; local HTTP server serves the frozen web distribution. Desktop 1280 and mobile 320 CSS-pixel viewports. Actual keyboard skip navigation, decoded images, fetched-image hashes, screenshots, and console observations.",
+  "limitations": [
+    "Viewport reflow is not browser zoom.",
+    "No human assistive-technology, comprehension, or complete WCAG conformance claim.",
+    "No owner profile, account, production mutation, or payment interaction.",
+    "Profile and all evidence are preserved."
+  ],
+  "html": {
+    "sourceSha256": "d1914937a65de10300eabbcd1e8f86fcd82d04d9097f60fa259baf656db44381",
+    "distSha256": "d1914937a65de10300eabbcd1e8f86fcd82d04d9097f60fa259baf656db44381"
+  },
+  "origin": "http://127.0.0.1:61473",
+  "closedOwnedBrowser": true,
+  "finishedAt": "2026-12-01T15:21:11.822Z",
+  "passed": 31,
+  "failed": 0
+}

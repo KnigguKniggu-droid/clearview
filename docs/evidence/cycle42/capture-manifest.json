@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-01",
+  "buildId": "cv-861638a01939fd3a",
+  "origin": "https://clearview-brown.vercel.app/",
+  "method": "Native in-app browser, real current sample UI. Original JPEG captures, no image reconstruction. Default viewport. User explicitly selected the optional financial change before Apply. Restore returned the original sample afterward.",
+  "images": [
+    {
+      "file": "apps/web-sandbox/public/review/workspace-2026-12-01.jpg",
+      "width": 1265,
+      "height": 1039,
+      "bytes": 135874,
+      "sha256": "6e776ab11c4ff154098fd634b37b8cec8669edbdd5007c06d6166b5d31164310"
+    },
+    {
+      "file": "apps/web-sandbox/public/review/review-2026-12-01.jpg",
+      "width": 1265,
+      "height": 712,
+      "bytes": 101947,
+      "sha256": "769bcd410787673a0fd08ca24a22301a3c109d588953f9e59aaae5320f7c64c0"
+    },
+    {
+      "file": "apps/web-sandbox/public/review/applied-2026-12-01.jpg",
+      "width": 1265,
+      "height": 1066,
+      "bytes": 148999,
+      "sha256": "111148f8bfe559305af2f7b7979ba15c6a33279733e4dc57872f3b4788223e14"
+    }
+  ],
+  "limitations": [
+    "The review image shows the top of the scrollable dialog, not its Apply footer or form-label rows.",
+    "The applied image ends during the receipt. It does not show the full page.",
+    "No payment or real transaction was submitted. Unchecking a sample option is not merchant cancellation.",
+    "Screenshots do not establish human comprehension, assistive-technology speech or whole-WCAG conformance."
+  ]
+}
