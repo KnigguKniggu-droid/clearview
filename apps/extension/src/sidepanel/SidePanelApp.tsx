@@ -120,6 +120,7 @@ export function SidePanelApp() {
   const [before, setBefore] = useState<AuditReport['summary'] | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [exportError, setExportError] = useState('');
   const [notice, setNotice] = useState('');
   const [locatedId, setLocatedId] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>('all');
@@ -131,6 +132,7 @@ export function SidePanelApp() {
   const [operation, setOperation] = useState<OperationResult>();
   const [removedExtras, setRemovedExtras] = useState<FinancialCommitment[]>([]);
   const epoch = useRef(0);
+  const exportAttempt = useRef(0);
   const tabId = useRef<number | null>(null);
   const reviewRegion = useRef<HTMLElement>(null);
   const primaryAction = useRef<HTMLButtonElement>(null);
@@ -237,6 +239,8 @@ export function SidePanelApp() {
       setResult(null);
       setBefore(null);
       setError('');
+      setExportError('');
+      exportAttempt.current = 0;
       setNotice('');
       setLocatedId(null);
       setFilter('all');
@@ -294,6 +298,7 @@ export function SidePanelApp() {
     const deadline = Date.now() + 15000;
     setBusy(true);
     setError('');
+    setExportError('');
     setNotice('');
     setLocatedId(null);
     try {
@@ -372,6 +377,9 @@ export function SidePanelApp() {
   const locate = (id: string) => { void run('locate', id); };
   function downloadReport() {
     if (!result) return;
+    const attempt = ++exportAttempt.current;
+    setExportError('');
+    setNotice('');
     try {
       const data = createAuditExport(result.report, { sourceLabel: hostname(result.url), sourceKind: 'extension', origin: result.url });
       const url = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
@@ -380,8 +388,8 @@ export function SidePanelApp() {
       link.download = `clearview-report-${new Date().toISOString().slice(0, 10)}.json`;
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setNotice('Report downloaded locally. It contains this scan’s evidence and source origin.');
-    } catch (failure) { setError(friendlyError(failure)); }
+      setNotice(`JSON report prepared. Check your browser’s downloads. Export attempt ${attempt}.`);
+    } catch (failure) { setExportError(`JSON export failed. ${friendlyError(failure)} Try exporting the report again. Export attempt ${attempt}.`); }
   }
   const choose = (id: string, checked: boolean) => setSelection(current => checked ? [...new Set([...current, id])] : current.filter(item => item !== id));
   const matching = report?.findings.filter(item => filter === 'all' || (filter === 'money' ? item.category !== 'accessibility' : item.category === 'accessibility' || item.ruleId === 'DP-002')) ?? [];
@@ -412,8 +420,9 @@ export function SidePanelApp() {
       {popup && <p className="popup-help">This inspector closes when you return to the page. Reopen ClearView and scan to continue or restore changes.</p>}
       <button ref={scanAction} className="scan-button" disabled={busy || !tab} onClick={() => { void run('scan'); }}><ScanLine size={20} aria-hidden="true" />{busy ? 'Checking this page…' : stale ? 'Rescan changed page' : report ? 'Scan page again' : boundToPage ? 'Scan this page' : 'Scan active tab'}{report && !busy && <RefreshCw size={16} aria-hidden="true" />}</button>
       {report && <p className="scan-snapshot"><strong>Scanned at <time dateTime={report.timestamp}>{new Date(report.timestamp).toLocaleTimeString()}</time>.</strong> {stale ? 'Scan again before using these results. The page’s current state is unknown.' : 'This report does not update automatically. Scan again after the page changes.'}</p>}
-      {error && <div className="error" role="alert"><AlertTriangle size={21} aria-hidden="true" /><div><p>{error}</p>{!tab && <button ref={retryAction} className="retry-page" onClick={() => { focusAfterLookup.current = true; setLookupRetry(current => current + 1); }}>Try finding page again</button>}</div></div>}
-      <p className="notice" role="status" aria-live="polite">{notice}</p>
+      {error && <div className="error" role="alert" aria-atomic="true"><AlertTriangle size={21} aria-hidden="true" /><div><p>{error}</p>{!tab && <button ref={retryAction} className="retry-page" onClick={() => { focusAfterLookup.current = true; setLookupRetry(current => current + 1); }}>Try finding page again</button>}</div></div>}
+      {exportError && <div className="error export-error" role="alert" aria-atomic="true"><AlertTriangle size={21} aria-hidden="true" /><div><p>{exportError}</p></div></div>}
+      <p className="notice" role="status" aria-live="polite" aria-atomic="true">{notice}</p>
       {!report && <section className="intro card"><ShieldCheck size={30} aria-hidden="true" /><h2>Start with a scan.</h2><p>Select <strong>{boundToPage ? 'Scan this page' : 'Scan active tab'}</strong> above to check identified charges, selected extras, and possible reading or control issues.</p><p>Scanning does not apply suggested changes. You review the source and choose what to apply.</p><p>Page analysis runs on your device.</p></section>}
       <details className="how-to-help">
         <summary>How to use ClearView</summary>

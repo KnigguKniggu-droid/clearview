@@ -425,6 +425,133 @@ it('downloads the actual report in the validated local import format', async () 
   expect(revoke).toHaveBeenCalledWith('blob:local-report');
 });
 
+function mockReportExport() {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  const createUrl = vi.fn(() => 'blob:local-report');
+  vi.stubGlobal('URL', class extends URL {
+    static createObjectURL() { return createUrl(); }
+    static revokeObjectURL() {}
+  });
+  const download = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+  return { createUrl, download };
+}
+
+it('updates the same atomic status region for repeated JSON export attempts without moving focus', async () => {
+  const { download } = mockReportExport();
+  const status = document.querySelector('.notice')!;
+  const trigger = document.querySelector<HTMLButtonElement>('.export-button')!;
+  trigger.focus();
+  const changes: string[] = [];
+  const observer = new MutationObserver(() => changes.push(status.textContent ?? ''));
+  observer.observe(status, { childList: true, characterData: true, subtree: true });
+  try {
+    await click('.export-button');
+    await click('.export-button');
+  } finally { observer.disconnect(); }
+  expect(changes).toEqual([
+    'JSON report prepared. Check your browser’s downloads. Export attempt 1.',
+    'JSON report prepared. Check your browser’s downloads. Export attempt 2.',
+  ]);
+  expect(document.querySelector('.notice')).toBe(status);
+  expect(status.getAttribute('aria-atomic')).toBe('true');
+  expect(document.activeElement).toBe(trigger);
+  expect(download).toHaveBeenCalledTimes(2);
+});
+
+it('updates an atomic alert for repeated identical JSON export failures', async () => {
+  const { createUrl, download } = mockReportExport();
+  createUrl.mockImplementation(() => { throw new Error('Local report preparation failed.'); });
+  await click('.export-button');
+  const alert = document.querySelector('.error')!;
+  expect.soft(alert.textContent).toBe('JSON export failed. Local report preparation failed. Try exporting the report again. Export attempt 1.');
+  const changes: string[] = [];
+  const observer = new MutationObserver(() => changes.push(alert.textContent ?? ''));
+  observer.observe(alert, { childList: true, characterData: true, subtree: true });
+  try { await click('.export-button'); } finally { observer.disconnect(); }
+  expect(document.querySelector('.error')).toBe(alert);
+  expect.soft(changes).toEqual(['JSON export failed. Local report preparation failed. Try exporting the report again. Export attempt 2.']);
+  expect(alert.getAttribute('role')).toBe('alert');
+  expect.soft(alert.getAttribute('aria-atomic')).toBe('true');
+  expect.soft(document.querySelector('.notice')?.textContent).toBe('');
+  expect(download).not.toHaveBeenCalled();
+});
+
+it('replaces export success and failure feedback on each attempt while retaining operation history', async () => {
+  await applyResult({ ...completeApply, skipped: 1 }, { repairState: 'partial' });
+  const history = document.querySelector('.operation-result')?.textContent;
+  const { createUrl, download } = mockReportExport();
+  await click('.export-button');
+  expect.soft(document.querySelector('.notice')?.textContent).toContain('Export attempt 1.');
+  createUrl.mockImplementationOnce(() => { throw new Error('Local report preparation failed.'); });
+  await click('.export-button');
+  expect.soft(document.querySelector('.notice')?.textContent).toBe('');
+  expect.soft(document.querySelector('.error')?.textContent).toContain('Export attempt 2.');
+  await click('.export-button');
+  expect.soft(document.querySelector('.error')).toBeNull();
+  expect.soft(document.querySelector('.notice')?.textContent).toBe('JSON report prepared. Check your browser’s downloads. Export attempt 3.');
+  expect(document.querySelector('.operation-result')?.textContent).toBe(history);
+  expect(document.querySelector<HTMLButtonElement>('.safe-button')?.disabled).toBe(false);
+  expect(download).toHaveBeenCalledTimes(2);
+});
+
+it('preserves page-change errors, stale guards and operation history through export failure and recovery', async () => {
+  await applyResult();
+  sendMessage.mockResolvedValueOnce({ ok: false, code: 'STALE_REPORT', error: 'The page changed. Scan again.' });
+  await click('.safe-button');
+  const history = document.querySelector('.operation-result')?.textContent;
+  const { createUrl } = mockReportExport();
+  createUrl.mockImplementationOnce(() => { throw new Error('Local report preparation failed.'); });
+  await click('.export-button');
+  expect(document.querySelector('.error')?.textContent).toContain('The page changed. Scan again.');
+  expect(document.querySelector('.export-error')?.textContent).toContain('Export attempt 1.');
+  await click('.export-button');
+  expect(document.querySelector('.export-error')).toBeNull();
+  expect(document.querySelector('.error')?.textContent).toContain('The page changed. Scan again.');
+  expect(document.querySelector('.operation-result')?.textContent).toBe(history);
+  expect(document.querySelector('#summary-title')?.textContent).toBe('Previous scan — rescan needed');
+  expect(document.querySelector('.export-button')?.textContent).toContain('Save last-scanned report JSON');
+  expect(document.querySelector('.safe-button')).toBeNull();
+  expect(document.querySelector<HTMLButtonElement>('.recovery-scan')?.disabled).toBe(false);
+  expect(document.querySelector('.notice')?.textContent).toContain('Export attempt 2.');
+});
+
+it('preserves an unrelated generic page error after a successful export', async () => {
+  sendMessage.mockResolvedValueOnce({ ok: false, error: 'Could not locate that source.' });
+  await click('.receipt .source-link');
+  mockReportExport();
+  await click('.export-button');
+  expect(document.querySelector('.error')?.textContent).toContain('Could not locate that source.');
+  expect(document.querySelector('.notice')?.textContent).toContain('Export attempt 1.');
+});
+
+it('keeps export attempt numbering across rescans and does not count a disabled busy click', async () => {
+  const { createUrl } = mockReportExport();
+  createUrl.mockImplementationOnce(() => { throw new Error('Local report preparation failed.'); });
+  await click('.export-button');
+  let finish!: (value: GuardResponse) => void;
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  await click('.scan-button');
+  expect(document.querySelector('.error')).toBeNull();
+  expect(document.querySelector<HTMLButtonElement>('.export-button')?.disabled).toBe(true);
+  await click('.export-button');
+  expect(createUrl).toHaveBeenCalledOnce();
+  await act(async () => { finish(response()); });
+  await click('.export-button');
+  expect(document.querySelector('.notice')?.textContent).toContain('Export attempt 2.');
+});
+
+it('resets export attempts only when the existing tab-context reset runs', async () => {
+  mockReportExport();
+  await click('.export-button');
+  const onActivated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls[0][0];
+  await act(async () => { onActivated({ tabId: 2, windowId: 1 }); });
+  expect(document.querySelector('.export-button')).toBeNull();
+  expect(document.querySelector('.notice')?.textContent).toBe('');
+  await click('.scan-button');
+  await click('.export-button');
+  expect(document.querySelector('.notice')?.textContent).toContain('Export attempt 1.');
+});
+
 it('shows the plain-language summary and keeps technical references collapsed', () => {
   expect(document.querySelector('h1')?.textContent).toBe('ClearView Assistant');
   expect(document.querySelector('#summary-title')?.textContent).toMatch(/items? to review/);
@@ -825,7 +952,7 @@ it.each([
   });
   vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
   await click('.export-button');
-  expect(document.querySelector('.notice')?.textContent).toContain('Report downloaded locally.');
+  expect(document.querySelector('.notice')?.textContent).toContain('JSON report prepared. Check your browser’s downloads. Export attempt 1.');
   expect(document.querySelector('.operation-result')?.textContent).toBe(text);
   await act(async () => { await vi.advanceTimersByTimeAsync(1000); });
   expect(revoke).toHaveBeenCalledOnce();

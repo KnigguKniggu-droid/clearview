@@ -54,7 +54,7 @@ for (const width of [320, 1440]) {
     const downloadEvents: string[] = [];
     page.on('download', download => downloadEvents.push(download.suggestedFilename()));
     const original = JSON.parse(await exportJson(page));
-    await expect(page.locator('.session-notice[role="status"]')).toContainText('JSON report downloaded.');
+    await expect(page.locator('.session-notice[role="status"]')).toContainText('JSON report prepared.');
 
     await page.evaluate(() => {
       const create = URL.createObjectURL;
@@ -67,7 +67,7 @@ for (const width of [320, 1440]) {
     await tabTo(page, '.export-menu button', 'JSON · Reopen in ClearView');
     await page.keyboard.press('Enter');
     await expect(page.getByRole('alert')).toContainText('Could not save this local report.');
-    await expect.soft(page.locator('.session-notice[role="status"]')).not.toContainText('report downloaded.');
+    await expect.soft(page.locator('.session-notice[role="status"]')).not.toContainText('report prepared.');
     await expect(page.getByLabel('Export report', { exact: true })).toBeFocused();
     expect(downloadEvents).toEqual(['clearview-audit.json']);
     expect(await page.getByTestId('portal-root').innerHTML()).toBe(source);
@@ -77,7 +77,7 @@ for (const width of [320, 1440]) {
 
     const retried = JSON.parse(await exportJson(page));
     await expect.soft(page.getByRole('alert')).toHaveCount(0);
-    await expect(page.locator('.session-notice[role="status"]')).toContainText('JSON report downloaded.');
+    await expect(page.locator('.session-notice[role="status"]')).toContainText('JSON report prepared.');
     await expect(page.getByLabel('Export report', { exact: true })).toBeFocused();
     // Each live export has a fresh envelope timestamp; its evidence must stay identical.
     const { createdAt: originalCreatedAt, ...originalEvidence } = original;

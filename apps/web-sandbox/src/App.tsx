@@ -95,6 +95,7 @@ function Workspace() {
   const removalEvidence = useRef<RemovalCandidate[]>([]);
   const upload = useRef<HTMLInputElement>(null);
   const importSequence = useRef(0);
+  const exportAttempt = useRef(0);
   const main = useRef<HTMLElement>(null);
   const importOpener = useRef<HTMLElement | null>(null);
   const errorOpener = useRef<HTMLElement | null>(null);
@@ -183,6 +184,7 @@ function Workspace() {
     setView(next); setError(''); setNotice(''); setLoadingFile(false);
   };
   const reset = (next = scenario) => {
+    exportAttempt.current = 0;
     importSequence.current++; setLoadingFile(false);
     importOpener.current = null; errorOpener.current = null;
     if (upload.current) upload.current.value = '';
@@ -242,12 +244,17 @@ function Workspace() {
   };
   const exportReport = (format: 'json' | 'markdown') => {
     if (!displayedReport) return;
+    const attempt = ++exportAttempt.current;
+    const label = format === 'json' ? 'JSON' : 'Markdown';
     setError(''); setNotice('');
     try {
       const value = view === 'report' && imported ? imported : createAuditExport(displayedReport, {sourceLabel: selected.label + ' · Simulated portal', sourceKind: 'sample', origin: location.origin});
       saveFile('clearview-audit.' + (format === 'json' ? 'json' : 'md'), format === 'json' ? JSON.stringify(value, null, 2) : formatAuditMarkdown(value), format === 'json' ? 'application/json' : 'text/markdown;charset=utf-8');
-      setNotice((format === 'json' ? 'JSON' : 'Markdown') + ' report downloaded. It contains the visible audit evidence, not entered form values.');
-    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Report export failed.'); }
+      setNotice(`${label} report prepared. Check your browser’s downloads. Entered form values are not included. Export attempt ${attempt}.`);
+    } catch (cause) {
+      const detail = cause instanceof Error ? cause.message : 'This report could not be prepared.';
+      setError(`${label} export failed. ${detail} Try exporting the report again. Export attempt ${attempt}.`);
+    }
   };
   const importFile = async (file?: File) => {
     if (!file) return;
@@ -284,7 +291,7 @@ function Workspace() {
     </header>
     <main ref={main} id="live-audit" tabIndex={-1}>
       <input ref={upload} className="visually-hidden" type="file" tabIndex={-1} accept=".json,application/json" aria-label="Open ClearView report file" onChange={event => { void importFile(event.target.files?.[0]); }} />
-      {error && <div className="global-message error-message" role="alert"><span>{error}</span><button className="icon-button" aria-label="Dismiss error" onClick={dismissError}><X size={17} /></button></div>}
+      {error && <div className="global-message error-message" role="alert" aria-atomic="true"><span>{error}</span><button className="icon-button" aria-label="Dismiss error" onClick={dismissError}><X size={17} /></button></div>}
       {view === 'install' ? <InstallExtension /> : view === 'report' && !imported ? <section className="report-empty">
         <div className="report-empty-icon"><FileJson size={32} /></div><span className="eyebrow">Your saved reports</span><h1 tabIndex={-1}>Keep the evidence in view.</h1><p>Export a JSON report from the ClearView extension, then open it here to review its findings and charges in a full workspace.</p>
         <button className="primary-button" disabled={loadingFile} onClick={event => openReport(event.currentTarget)}><FolderOpen size={18} />{loadingFile ? 'Reading report…' : 'Open a ClearView report'}</button><span className="local-file-note"><LockKeyhole size={14} />The file is read on this device. Nothing is uploaded.</span>
@@ -295,7 +302,7 @@ function Workspace() {
             <details className="export-menu"><summary className="secondary-button" aria-label="Export report"><ArrowDownToLine size={16} /><span>Export report</span><ChevronDown size={13} /></summary><div><button disabled={!displayedReport} onClick={event => { exportReport('json'); const menu = event.currentTarget.closest('details'); menu?.removeAttribute('open'); menu?.querySelector('summary')?.focus(); }}><FileJson size={16} />JSON · Reopen in ClearView</button><button disabled={!displayedReport} onClick={event => { exportReport('markdown'); const menu = event.currentTarget.closest('details'); menu?.removeAttribute('open'); menu?.querySelector('summary')?.focus(); }}><FileText size={16} />Markdown · Read and share</button></div></details>
           </div>
         </div>
-        <div className="session-notice" role="status" aria-live="polite">{notice || (view === 'report' ? 'Read-only report. Open the original page with the extension to run a fresh scan.' : '')}</div>
+        <div className="session-notice" role="status" aria-live="polite" aria-atomic="true">{notice || (view === 'report' ? 'Read-only report. Open the original page with the extension to run a fresh scan.' : '')}</div>
         <div className={'split-view ' + (view === 'report' ? 'snapshot-view' : '')}>
           <GuardPanel key={view + scenario + generation} report={displayedReport} baseline={view === 'workspace' ? baseline : null} verifiedRemovals={removedOptions} selectedOptions={selectedOptions} onReview={() => { const current = scan(); if (current) setReview(current); }} onRevert={revert} onLocate={view === 'workspace' ? locate : undefined} readOnly={view === 'report'} error={error} />
           {view === 'workspace' ? <PortalFrame key={scenario + generation} portalRef={root} domain={selected.domain} scenario={scenario} report={report} selectedSource={selectedSource} onReturn={returnToFinding}><Portal scenario={scenario} /></PortalFrame> :
