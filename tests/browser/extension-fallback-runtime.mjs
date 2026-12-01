@@ -386,7 +386,7 @@ try {
   await popupClick('.scan-button');
   await popupUntil("document.querySelector('.safe-button')?.textContent === 'Restore Original Page' && !document.querySelector('.scan-button').disabled", 'reopened popup recovers source repair state');
   const reopenedPopupState = await popup.evaluate("({summary:document.querySelector('#summary-title')?.textContent,totals:[...document.querySelectorAll('.totals strong')].map(item=>item.textContent),removed:document.querySelector('.removed-extras')?.textContent})");
-  check('Reopening and scanning the popup recovers restore and removed-option evidence', reopenedPopupState.summary === 'Your selected changes are applied' && reopenedPopupState.totals.join('|') === '$334.00|$0.00' && reopenedPopupState.removed?.includes('29.99'), reopenedPopupState);
+  check('Reopening and scanning the popup recovers restore and removed-option evidence', reopenedPopupState.summary === 'Your selected changes were applied' && reopenedPopupState.totals.join('|') === '$334.00|$0.00' && reopenedPopupState.removed?.includes('29.99'), reopenedPopupState);
   await popupClick('.safe-button');
   await popupUntil("document.querySelector('.safe-button')?.textContent === 'Review Suggested Changes' && !document.querySelector('.scan-button').disabled", 'popup restore complete');
   check('Popup restore returns every captured source property', JSON.stringify(popupSourceBefore) === JSON.stringify(await sourceState()) && await source.locator('[data-clearview-badge]').count() === 0, { comparedTargets: popupSourceBefore.length });

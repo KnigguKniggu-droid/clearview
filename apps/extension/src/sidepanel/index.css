@@ -42,6 +42,8 @@ main { padding: 18px 16px 0; }
 .scan-button, .export-button, .retry-page, .cancel-review { display: flex; width: 100%; justify-content: center; align-items: center; gap: 9px; min-height: 48px; border: 1.5px solid var(--primary); border-radius: 8px; color: var(--primary); background: var(--card); font-weight: 600; padding: 10px 12px; }
 .notice { color: var(--secondary); font-size: 16px; padding-top: 12px; overflow-wrap: anywhere; }
 .notice:empty { padding-top: 0; }
+.scan-snapshot { color: var(--secondary); font-size: 16px; margin-top: 12px; overflow-wrap: anywhere; }
+.scan-snapshot strong { display: block; font-weight: 600; }
 .error { display: flex; align-items: flex-start; gap: 10px; margin-top: 16px; padding: 14px; border: 1.5px solid var(--error-border); background: var(--error-bg); color: var(--error-text); border-radius: 8px; }
 .error svg { color: var(--error); margin-top: 2px; }
 .error > div { min-width: 0; }

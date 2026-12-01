@@ -228,7 +228,7 @@ it('keeps applied changes in place until the actual Restore action is selected',
   sendMessage.mockClear();
   await click('.how-to-help > summary');
   expect(document.querySelector('.safe-button')?.textContent).toBe('Restore Original Page');
-  expect(document.querySelector('#summary-title')?.textContent).toBe('Your selected changes are applied');
+  expect(document.querySelector('#summary-title')?.textContent).toBe('Your selected changes were applied');
   expect(sendMessage).not.toHaveBeenCalled();
   await click('.safe-button');
   expect(sendMessage.mock.calls.at(-1)![1].action).toBe('revert');
@@ -600,7 +600,7 @@ it('shows selected and removed extra amounts only when the content response veri
   expect(document.querySelector('.receipt s')).toBeNull();
   removedMonthlyOptionIds = [extra.id];
   await click('.scan-button');
-  expect(document.querySelector('#summary-title')?.textContent).toBe('Your selected changes are applied');
+  expect(document.querySelector('#summary-title')?.textContent).toBe('Your selected changes were applied');
   expect(document.querySelector('.safe-button')?.textContent).toBe('Restore Original Page');
   expect.soft(document.querySelector('.extra-summary')?.textContent).toContain('$29.00/month in selected extras unchecked on this page');
   expect.soft(document.querySelector('.removed-extras .receipt-status')?.textContent).toBe('Selected extra unchecked on this page');
@@ -741,7 +741,7 @@ it('shows a complete Apply result once while preserving its mounted polite annou
   expect(status?.getAttribute('aria-live')).toBe('polite');
   expect(status?.textContent).toBe('7 page targets changed for 10 findings. 0 skipped. 0 could not be applied. Before you pay or agree, check the site’s final checkout or payment summary for the amount due now and each recurring charge, including its billing period.');
   expect(document.querySelector('.operation-result')).toBeNull();
-  expect(document.querySelector('.summary-card')?.textContent).toContain('7 page items currently repaired. These changes do not make the entire page safe or certified.');
+  expect(document.querySelector('.summary-card')?.textContent).toContain('At the last scan, 7 page items had ClearView changes. These changes do not make the entire page safe or certified.');
   expect(document.querySelector('.receipt-scope')?.textContent).toContain('Amounts found on this page, not a verified bill.');
   expect(document.querySelector('.action-scope')?.textContent).toContain('Later conflicting changes are preserved.');
   expect(document.activeElement).toBe(document.querySelector('.safe-button'));
@@ -780,7 +780,7 @@ it('keeps partial Apply details when Locate replaces the live announcement, then
   expect(document.querySelector('.operation-result')?.textContent).toBe(details);
   await click('.scan-button');
   expect(document.querySelector('.operation-result')).toBeNull();
-  expect(document.querySelector('.notice')?.textContent).toContain('No changes applied by scanning.');
+  expect(document.querySelector('.notice')?.textContent).toContain('Scanning did not apply changes.');
 });
 
 it.each([
@@ -828,6 +828,8 @@ it.each([
   if (failure === 'timeout') await act(async () => { await vi.advanceTimersByTimeAsync(15001); });
   expect(document.querySelector('.error')?.getAttribute('role')).toBe('alert');
   expect(document.querySelector('.error')?.textContent).toContain(failure !== 'timeout' ? 'page changed' : 'A change may still be finishing.');
+  expect(document.querySelector('.scan-snapshot')?.textContent).toContain('The page’s current state is unknown.');
+  expect(document.querySelector('.scan-snapshot')?.textContent).not.toContain('The page changed.');
   expect(document.querySelector('.notice')?.textContent).toBe('');
   const history = document.querySelector('.operation-result');
   expect(history?.textContent).toContain('Previous operation.');
@@ -854,7 +856,7 @@ it.each([
   await click('.scan-button');
   expect(document.querySelector('.error')).toBeNull();
   expect(document.querySelector('.operation-result')).toBeNull();
-  expect(document.querySelector('#summary-title')?.textContent).toBe(partial ? 'Some selected changes are applied' : 'Your selected changes are applied');
+  expect(document.querySelector('#summary-title')?.textContent).toBe(partial ? 'Some selected changes were applied' : 'Your selected changes were applied');
   expect(document.querySelector('#receipt-title')?.textContent).toBe('Charges We Could Identify');
 });
 
@@ -958,7 +960,7 @@ it.each([false, true])('offers an explicit in-card rescan and focuses its result
   expect(sendMessage.mock.calls[0][1].findingIds).toBeUndefined();
   expect(chrome.scripting.executeScript).toHaveBeenCalledOnce();
   expect(document.querySelector('.recovery-scan')).toBeNull();
-  expect(document.querySelector('.notice')?.textContent).toContain('No changes applied by scanning.');
+  expect(document.querySelector('.notice')?.textContent).toContain('Scanning did not apply changes.');
   expect(document.activeElement).toBe(document.querySelector('#summary-title'));
   expect(document.activeElement?.getAttribute('tabindex')).toBe('-1');
   expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')?.checked).not.toBe(true);
