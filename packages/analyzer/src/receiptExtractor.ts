@@ -2,6 +2,7 @@ import { isLowVisibility } from './contrast';
 import { elementId, elements, isVisible, ownText, visibleText } from './dom';
 import { AMBIGUOUS_PRICE_CHOICE_REASON, resolvePriceChoice } from './priceChoice';
 import { priceToken as price } from './priceToken';
+import { isPreviousPrice, priceTextOffset } from './pricePresentation';
 import type { AuditRoot, BillingCadence, FinancialCommitment } from './types';
 
 const monthly = /\/mo(?:nth)?\b|per month|monthly|each month/i;
@@ -16,7 +17,7 @@ function currencyOf(token: string): FinancialCommitment['currency'] {
   return token.includes('€') ? 'EUR' : token.includes('£') ? 'GBP' : 'USD';
 }
 
-function amountContext(context: string, offset: number, token: string): { local: string; future: boolean } {
+function amountContext(context: string, offset: number, token: string): { local: string; before: string; future: boolean } {
   const matches = [...context.matchAll(price)];
   const index = matches.findIndex(match => match.index === offset);
   const previousEnd = index > 0 ? matches[index - 1].index + matches[index - 1][0].length : 0;
@@ -27,7 +28,7 @@ function amountContext(context: string, offset: number, token: string): { local:
   // A neighbouring amount's label must not assign this amount's cadence.
   before = before.split(/;|\bthen\b|\bfollowed by\b|\bplus\b|\band\b/i).at(-1) ?? before;
   after = after.split(/;|\bthen\b|\bfollowed by\b|\bplus\b|\band\b/i)[0];
-  return { local: before + ' ' + token + ' ' + after, future };
+  return { local: before + ' ' + token + ' ' + after, before, future };
 }
 
 export function extractReceipt(root: AuditRoot): FinancialCommitment[] {
@@ -39,9 +40,8 @@ export function extractReceipt(root: AuditRoot): FinancialCommitment[] {
       const choice = resolvePriceChoice(element);
       const row = choice.context;
       const context = visibleText(row);
-      const textOffset = context.indexOf(text);
-      const offset = textOffset >= 0 ? textOffset + match.index : context.indexOf(match[0]);
-      const { local, future } = amountContext(context, offset, match[0]);
+      const offset = priceTextOffset(row, element, match.index) ?? context.indexOf(match[0]);
+      const { local, before, future } = amountContext(context, offset, match[0]);
       const currency = currencyOf(match[0]);
       const amount = Number(match[0].match(/\d[\d,]*(?:\.\d{1,2})?/)![0].replace(/,/g, ''));
       const numericValue = /[-−]/.test(match[0]) ? -amount : amount;
@@ -54,6 +54,7 @@ export function extractReceipt(root: AuditRoot): FinancialCommitment[] {
       const exclusionReason = choice.kind === 'ambiguous' ? AMBIGUOUS_PRICE_CHOICE_REASON
         : !isPreselected ? 'Option is not selected or is only suggested.'
         : amountKind !== 'charge' ? 'Credit or refund; application and timing require review.'
+        : isPreviousPrice(element, before) ? 'Previous or crossed-out price; confirm the current charge.'
         : unitRate.test(local) ? 'Usage-based or per-unit rate; payable quantity is not verified.'
         : /billed\s+annually|paid\s+annually|annual\s+billing|billed\s+(?:every|for)\s+12\s+months/i.test(context) && cadence === 'monthly' ? 'Monthly equivalent of an annual bill; not a separate monthly obligation.'
         : future || /after\s+(?:\d+\s*(?:month|day|year)|(?:the\s+)?trial)|following\s+(?:the\s+)?trial|renewal rate|future rate/i.test(local) ? 'Future or promotional renewal rate.'

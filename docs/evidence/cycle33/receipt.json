@@ -1,0 +1,48 @@
+{
+  "scope": "Private player recovery; not native fullscreen success or media acceptance",
+  "fullscreenComparison": {
+    "result": "PASS_EVIDENCE_CONSISTENCY",
+    "routeMatches": 14,
+    "nativeRejections": 3,
+    "diagnosticRejection": "TypeError: not granted",
+    "inputsUnchanged": true,
+    "ownedResourcesClosed": true
+  },
+  "candidate": {
+    "result": "PASS_PRIVATE_RECOVERY_CANDIDATE",
+    "runtimeChangedFiles": [
+      "index.html",
+      "player.js"
+    ],
+    "baselineFailedAssertions": 8,
+    "candidatePassedAssertions": 28,
+    "reusedTestsPassed": 49,
+    "sourcePlayerFilesUnchanged": 19,
+    "candidateFileHashesMatch": 16,
+    "movieSha256": "07842858f84020ad8b3746f1fcb4d54852dcb49069858b5306e78cb592ce811c",
+    "nativeFullscreenCause": "UNKNOWN",
+    "humanListening": "UNKNOWN",
+    "visualLimit": "At400%, native triggering control and error fit together. Full video and caption strip are not simultaneously in view in that failure screenshot."
+  },
+  "rootNativeCheck": {
+    "surface": "Codex in-app browser, unchanged normal viewport",
+    "position": 65.2,
+    "paused": true,
+    "captionChoice": "Original",
+    "returnFocus": "demo-video",
+    "nextTab": "native Play",
+    "method": "Null-target native key input after failure; no postfailure focus seeding",
+    "zoom400": "Worker evidence only; root did not set a native browser zoom override"
+  },
+  "googleConversation": "etcMa4HAC72mmtkPnLLmiAQ",
+  "limits": [
+    "Fullscreen cause UNKNOWN",
+    "Human listening/comprehension/AT speech UNKNOWN",
+    "Native-window test stopped at URL-verification denial; not retried",
+    "Public movie hosting and final submission pending separate authorization and eligibility"
+  ],
+  "images": {
+    "return-400-before-after.jpg": "45e69854eeebf127970b3facbb317a8bf6670b4f89f33775bffe7eae00c6037f",
+    "failure-400.jpg": "ef7a2bd32835b2f5416b292f1884ddd60845e01b2cdc22b7d08fff712548892e"
+  }
+}

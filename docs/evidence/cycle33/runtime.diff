@@ -1,0 +1,59 @@
+--- unchanged-cycle25/index.html
++++ private-cycle33/index.html
+@@ -4,7 +4,7 @@
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <meta name="color-scheme" content="light">
+-  <title>ClearView — private caption timing candidate</title>
++  <title>ClearView — private recovery candidate</title>
+   <link rel="stylesheet" href="styles.css">
+   <link rel="stylesheet" href="review-controls.css">
+   <script src="player.js" defer></script>
+@@ -12,7 +12,7 @@
+ </head>
+ <body>
+   <a class="skip-link" href="#review">Skip to video review</a>
+-  <header class="site-header"><a class="brand" href="#review">ClearView</a><span>Private caption candidate · Cycle 25</span></header>
++  <header class="site-header"><a class="brand" href="#review">ClearView</a><span>Private recovery candidate · Cycle 33</span></header>
+   <main id="review" tabindex="-1">
+     <div class="intro">
+       <div><p class="eyebrow">Recorded prototype demonstration</p><h1>Understand the page before you agree.</h1><p>Compare six timing changes and the cue 4–5 regrouping on the unchanged film. The full transcript remains below.</p></div>
+@@ -47,6 +47,7 @@
+         <track id="english-track" kind="captions" srclang="en" label="English — timing candidate" src="captions.vtt" default>
+         Your browser cannot play this video. <a href="ClearView-Cycle22-Candidate-1080p60.mp4">Open the MP4</a> or <a href="#transcript">read the transcript</a>.
+       </video>
++      <p id="fullscreen-error" class="notice" role="status" aria-live="polite" hidden></p>
+       <section id="caption-strip" class="caption-strip" aria-label="English captions" aria-live="off"><p id="caption-text"></p></section>
+       <div class="player-tools">
+         <button id="caption-toggle" type="button" aria-pressed="true" aria-controls="demo-video" aria-describedby="caption-status" disabled>English captions</button>
+@@ -55,7 +56,6 @@
+         <a id="caption-download" class="text-action" href="ClearView-Cycle25-Caption-Candidate.srt" download>Download selected captions</a>
+         <p id="caption-status" role="status" aria-live="polite">English captions are requested by default.</p>
+       </div>
+-      <p id="fullscreen-error" class="notice" role="status" aria-live="polite" hidden></p>
+       <p id="video-error" class="error" role="alert" hidden></p>
+       <noscript><p class="notice">JavaScript is off. Use the video’s native caption menu to select English. The full transcript is below.</p></noscript>
+     </section>
+@@ -76,7 +76,7 @@
+ <p>The same approach works in this internet sample. Removing two selected extras brings the identified monthly amount from eighty four dollars and ninety eight cents to fifty five dollars. The separate renewal rate remains visible.</p>
+ <p>These checks run locally in your browser. ClearView links findings to page elements; you choose which changes to apply.</p>
+ <p>The same checks run in the browser extension. Here, we inspect an intentionally inaccessible public teaching page. It finds potential barriers, then lets us locate one before deciding what to change. We review and apply selected repairs. Six page elements change, while other findings remain. Restoring the page brings the original findings back. Back in the workspace, we can export a report for closer review.</p>
+-<p>ClearView is a prototype, not an accessibility certification. Identified charges may be incomplete; check the provider&#x27;s final total and recurring terms. Changing a page doesn&#x27;t cancel a real subscription. Try the live demo, compare the original and changed pages, and tell us what still feels confusing. Understand the page before you agree.</p><a class="text-action" href="#review">Back to video</a></section>
++<p>ClearView is a prototype, not an accessibility certification. Identified charges may be incomplete; check the provider&#x27;s final total and recurring terms. Changing a page doesn&#x27;t cancel a real subscription. Try the live demo, compare the original and changed pages, and tell us what still feels confusing. Understand the page before you agree.</p><a class="text-action" href="#demo-video">Back to video</a></section>
+     <details class="credits"><summary>Source credits and production notes</summary><p>These are the preserved credits from the R15 package. They also record the limits of the provenance review.</p><pre># Source credits and provenance
+ 
+ ## W3C teaching page
+--- unchanged-cycle25/player.js
++++ private-cycle33/player.js
+@@ -122,6 +122,11 @@
+   if (target !== video && (target === document || !target?.contains?.(video))) return;
+   fullscreenError.hidden = false;
+   fullscreenError.textContent = 'Fullscreen could not open. You can keep watching here or read the full transcript below.';
++  // Keep focus on the native control. Reveal nearby feedback only while the
++  // video still owns attention; a delayed rejection must not move another task.
++  if (document.activeElement === video && document.hasFocus()) {
++    fullscreenError.scrollIntoView({block: 'nearest', inline: 'nearest'});
++  }
+ }, true);
+ document.addEventListener('fullscreenchange', fullscreenChanged);
+ video.addEventListener('webkitbeginfullscreen', () => { nativeFullscreen = true; fullscreenChanged(); });

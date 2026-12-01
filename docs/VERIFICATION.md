@@ -2,7 +2,7 @@
 
 Checks began November 26, 2026. Each section identifies its revision or stage. Later evidence supersedes earlier measurements only for the stated check.
 
-Use [the current verified release](CURRENT_RELEASE.md) for the current runtime and checks. [Cycle 32](GOAL_CYCLE_32.md) adds actual browser-zoom evidence with explicit surface and media limits. Earlier dated statements below remain historical; they do not override later scoped evidence.
+Use [the current verified release](CURRENT_RELEASE.md) for the current runtime and checks. [Cycle 34](GOAL_CYCLE_34.md) verifies previous-price exclusion. [Cycle 33](GOAL_CYCLE_33.md) corrects private player recovery. [Cycle 32](GOAL_CYCLE_32.md) records actual browser-zoom evidence with explicit surface and media limits. Earlier dated statements below remain historical; they do not override later scoped evidence.
 
 ## Historical onboarding release — November 29, 2026
 

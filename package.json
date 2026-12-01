@@ -23,6 +23,7 @@
     "test:extension-fallback": "node tests/browser/extension-fallback-runtime.mjs",
     "test:extension-stale": "node tests/browser/extension-stale-evidence.mjs",
     "test:extension-association": "node tests/browser/extension-price-association.mjs",
+    "test:reference-prices": "node tests/browser/receipt-reference-price.mjs",
     "test:receipt-readability": "node tests/browser/receipt-readability.mjs",
     "test:receipt-zoom": "node tests/browser/receipt-zoom.mjs",
     "test:extension-receipt-zoom": "node tests/browser/extension-receipt-zoom.mjs",
