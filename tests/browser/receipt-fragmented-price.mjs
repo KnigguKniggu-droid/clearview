@@ -10,6 +10,9 @@ const work = resolve(root, 'work/goal-cycle-35/browser', `fragmented-price-${new
 await mkdir(work, { recursive: true });
 const receipt = { status: 'RUNNING', startedAt: new Date().toISOString(), method: 'Actual unpacked extension and side-panel UI in fresh Playwright Chromium; normal Extensions.triggerAction activeTab grant; owned local fictional forms. No permission expansion, personal profiles or account access.', checks: [], cases: [], screenshots: [], limitations: ['Controlled local fixture, not broad website or owner-installed Chrome validation.', 'No human assistive-technology or comprehension claim.', 'Profiles and evidence are preserved, not deleted.'] };
 const lines = [];
+const startedAtMs = Date.now();
+receipt.startup = { events: [] };
+const observeStartup = (stage, details = {}) => receipt.startup.events.push({ stage, elapsedMs: Date.now() - startedAtMs, ...details });
 const selectedCase = process.argv.find(value => value.startsWith('--case='))?.slice(7);
 const sleep = ms => new Promise(done => setTimeout(done, ms));
 function note(value) { lines.push(value); console.log(value); }
@@ -76,9 +79,16 @@ async function openFixture(kind) {
   await source.goto(`${origin}/fixture?case=${kind}`); await source.bringToFront();
   const targets = await session.send('Target.getTargets', { filter: [{ type: 'tab', exclude: false }, { exclude: true }] });
   const target = targets.targetInfos.find(item => item.url === source.url()); if (!target) throw new Error('Owned source target unavailable');
+  observeStartup('toolbar-request', { fixture: kind, sourceTargetId: target.targetId });
   await session.send('Extensions.triggerAction', { id: receipt.extensionId, targetId: target.targetId });
   let panelTarget;
-  await until(async () => { panelTarget = (await session.send('Target.getTargets')).targetInfos.find(item => item.url === `chrome-extension://${receipt.extensionId}/index.html`); return Boolean(panelTarget); }, 'actual side panel');
+  try {
+    await until(async () => { panelTarget = (await session.send('Target.getTargets')).targetInfos.find(item => item.url === `chrome-extension://${receipt.extensionId}/index.html`); return Boolean(panelTarget); }, 'actual side panel');
+  } catch (error) {
+    receipt.startup.failure = { fixture: kind, error: error.stack, targets: (await session.send('Target.getTargets')).targetInfos.map(item => ({ type: item.type, url: item.url })), workers: context.serviceWorkers().map(item => item.url()) };
+    throw error;
+  }
+  observeStartup('actual-panel-observed', { fixture: kind, targetId: panelTarget.targetId });
   if (!panel || panel.targetId !== panelTarget.targetId) { panel = await attach(panelTarget.targetId); await sleep(700); }
   await until(() => panel.evaluate(`Boolean(document.querySelector('main .scan-button:not(:disabled)'))`), 'scan ready');
   await panel.evaluate('document.fonts.ready');
@@ -93,10 +103,22 @@ try {
   check('No extension permission expansion', JSON.stringify([...manifest.permissions].sort()) === JSON.stringify(['activeTab', 'scripting', 'sidePanel']) && !manifest.host_permissions);
   receipt.artifacts = { build: manifest.version_name, manifestSha256: createHash('sha256').update(bytes).digest('hex'), contentScriptSha256: createHash('sha256').update(await readFile(resolve(extensionPath, 'contentScript.js'))).digest('hex'), fixtureSha256: createHash('sha256').update(Object.keys(variants).map(fixture).join('\n')).digest('hex') };
   context = await chromium.launchPersistentContext(resolve(work, 'profile'), { channel: 'chromium', headless: true, viewport: { width: 1440, height: 1000 }, args: ['--enable-unsafe-extension-debugging', '--remote-debugging-port=0', `--disable-extensions-except=${extensionPath}`, `--load-extension=${extensionPath}`] });
+  observeStartup('context-returned', { workers: context.serviceWorkers().map(item => item.url()) });
+  context.on('serviceworker', worker => observeStartup('worker-created', { url: worker.url() }));
+  context.on('console', message => {
+    if (receipt.startup.events.length < 120 && message.text().includes('ClearView')) observeStartup('extension-console', { level: message.type(), text: message.text() });
+  });
   session = await context.browser().newBrowserCDPSession(); receipt.browser = (await session.send('Browser.getVersion')).product;
   await session.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: resolve(work, 'downloads') });
   const extension = (await session.send('Extensions.getExtensions')).extensions.find(item => item.path.toLowerCase() === extensionPath.toLowerCase());
   if (!extension) throw new Error('Unpacked extension not loaded'); receipt.extensionId = extension.id;
+  observeStartup('extension-listed', { workers: context.serviceWorkers().map(item => item.url()) });
+  const isWorker = worker => worker.url() === `chrome-extension://${extension.id}/background.js`;
+  const worker = context.serviceWorkers().find(isWorker) ?? await context.waitForEvent('serviceworker', { predicate: isWorker, timeout: 12000 });
+  let readiness;
+  await until(async () => { readiness = await worker.evaluate(() => ({ url: location.href, hasToolbarListener: chrome.action.onClicked.hasListeners(), build: chrome.runtime.getManifest().version_name })); return readiness.hasToolbarListener; }, 'installed extension toolbar listener readiness');
+  receipt.startup.readiness = { ...readiness, panelBehavior: await worker.evaluate(() => chrome.sidePanel.getPanelBehavior()) };
+  observeStartup('toolbar-listener-ready', receipt.startup.readiness);
   source = context.pages()[0] ?? await context.newPage();
   for (const [name, variant] of Object.entries(variants)) {
     if (selectedCase && selectedCase !== name) continue;
@@ -141,7 +163,7 @@ try {
       record.afterReview = await sourceState();
       check(`${name}: review leaves financial choice opt-in and applies no change`, record.review.length > 0 && record.review.every(item => !item.checked) && JSON.stringify(record.afterReview) === JSON.stringify(record.source), { review: record.review, source: record.afterReview });
       record.completed = true;
-    } catch (error) { record.completed = false; record.error = error.stack; check(`${name}: controlled journey completed`, false, { error: error.stack }); if (panel) await screenshot(`${name}-failure`, '.panel').catch(() => {}); }
+    } catch (error) { record.completed = false; record.error = error.stack; note(`${name}: ${error.stack}`); check(`${name}: controlled journey completed`, false, { error: error.stack }); if (panel) await screenshot(`${name}-failure`, '.panel').catch(() => {}); }
   }
   if (!selectedCase || selectedCase === 'changed-fragment-recovery') {
   const changed = { name: 'changed-fragment-recovery' }; receipt.cases.push(changed);
@@ -169,7 +191,7 @@ try {
     changed.finalSource = await sourceState();
     check('Changed fragment: fresh financial review remains opt-in and preserves host choice', changed.review.length > 0 && changed.review.every(item => !item.checked) && changed.finalSource.checked && !changed.finalSource.events.length && !changed.finalSource.submissions && JSON.stringify(changed.finalSource) === JSON.stringify(changed.sourceAfterHostChange), { review: changed.review, source: changed.finalSource });
     changed.completed = true;
-  } catch (error) { changed.completed = false; changed.error = error.stack; check('Changed fragment: controlled recovery completed', false, { error: error.stack }); }
+  } catch (error) { changed.completed = false; changed.error = error.stack; note(`Changed fragment: ${error.stack}`); check('Changed fragment: controlled recovery completed', false, { error: error.stack }); }
   }
   receipt.status = receipt.checks.every(item => item.passed) ? 'PASS' : 'FAIL';
 } catch (error) { receipt.status = 'FAIL'; receipt.error = error.stack; note(error.stack); }

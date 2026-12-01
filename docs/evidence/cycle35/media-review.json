@@ -1,0 +1,32 @@
+{
+  "scope": "Bounded opening narration/action and caption-context review",
+  "status": "NO_NEW_ACTIONABLE_DEFECT_IN_SAMPLED_EVIDENCE",
+  "movieSha256": "07842858f84020ad8b3746f1fcb4d54852dcb49069858b5306e78cb592ce811c",
+  "movieBytes": 40105555,
+  "dimensions": [1920, 1080],
+  "framesPerSecond": 60,
+  "durationSeconds": 121.4,
+  "encodedFramesInspected": [336, 504, 552, 600, 672, 700, 744, 792, 840, 876],
+  "inspection": "Ten decoded frames, scaled samples, and native frame744. Root and the same Google conversation also reviewed the eight-frame contact sheet; they did not hear the soundtrack through that image.",
+  "timingEvidence": "Automatic word estimates, not phonetic or human-listening ground truth",
+  "observations": [
+    "Source-linking picture leads its corresponding narration.",
+    "Review dialog shows the financial removal choice unchecked.",
+    "At12.80s the picture returns to the unchanged receipt before the estimated phrase before applying them ends at13.54s.",
+    "The handoff retains the selected membership and29.99 monthly amount; it does not depict automatic removal."
+  ],
+  "sameGoogleConversation": "etcMa4HAC72mmtkPnLLmiAQ",
+  "googleReview": "No new visible contradiction or clipping defect in the eight attached stills. Model review is not proof of comprehension or audio quality.",
+  "preserved": {
+    "liamTimelineSha256": "fd7f488353eb8a2ca67dc28e6280c0c0111888f94b90fd87d516d90129c2ff67",
+    "originalSrtSha256": "f34b66dddd2122186b4c18aaf0f0836bdac7c604747c921e1a9c33818125d366",
+    "privateCandidateSrtSha256": "e51e4cf16269de651bbda5529f1c3e61ce44f578efa3fc6c9cfef20f524650b5"
+  },
+  "mediaChanges": false,
+  "shortProofProposed": false,
+  "humanListening": "UNKNOWN",
+  "vocalFluidity": "UNKNOWN",
+  "continuousPerceptualPlayback": "UNKNOWN",
+  "participantComprehension": "UNKNOWN",
+  "limits": "Small source prose remains a known readability limitation. Sidecar cue text/timing was reviewed; sidecar captions were not burned into these frames. No full-conformance or final editorial-acceptance claim."
+}
