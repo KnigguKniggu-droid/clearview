@@ -1,3 +1,15 @@
+## Active continuous-improvement goal — cycle 05, November 30
+
+This section supersedes older release summaries below. Runtime `82a3b6147e952b4fd69899af67e8b59a86b9bf5f` is pushed and live at https://clearview-brown.vercel.app/. Vercel `dpl_Goe7ssWjpqRDV5TALjnM2ceMgmVL` is Ready. Runtime CI46547466668 succeeded. App/extension confirmation wording now describes selected extras as unchecked on this page. Financial opt-in, source binding, evidence gating and conflict-aware Restore remain unchanged.
+
+Verified:293 tests/lint/types/build;46 local browser tests(41.9s);46 production tests(57.9s);39 unpacked side-panel checks;39 forced-fallback checks. Public35 files match;8 routes/headers and3 missing-resource404 checks pass. Exact cycle04/current documents both apply explicit selection and restore source state through real production resources. Extension ZIP450764bytes/25entries SHA dd93e13ee35ea62da01244be1c02819818000c3686ee1a7f838a7db53ef61154. Next staging predecessor: parentwork/vercel-goal-cycle-05 verified manifest/static; it retains only cycle04's missing JS, not cycle03 history.
+
+Same Google conversation reused. Root corrected its overly broad identical-label interpretation and its mislabeled chunking link. Next interface candidate: move Restore above long AT guidance in narrow extension, measure whole-panel geometry, preserve financial warning and guidance. No implementation claim yet.
+
+Video: R14 remains complete film. v12 round2 stills accepted for bounded motion: actual v11 pixels at0.94x, clipped footer gone, warm existing Blender/Atkinson, exact Liam/SRT clock. Boundary audit requires six-frame earlier entry at1962(32.70s), holding actual v11frame0 through1967 before unchanged1968–2831 sequence. The independent audio audit passes13 measured gates. A14.5-second v12 medical candidate is encoded with92 disclosed held frames, larger1.15x review crops and0.94x bill/result crops. The exact PCM proof and separate AAC playback derivative are preserved. Full-film native wrapper, assembly and final QA remain pending. Figma node read succeeded; live screenshot hit Starter tool quota. No new full film/listening approval. See docs/GOAL_CYCLE_05.md and docs/CURRENT_RELEASE.md.
+
+The goal remains active. Human AT/zoom/comprehension/listening and native owner-installed final Apply/Restore remain UNKNOWN. Public video hosting/final Devpost require separate authorization and eligibility confirmation.
+
 # Current state
 
 ## Active continuous-improvement goal — cycle 04, November 30

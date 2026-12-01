@@ -1,0 +1,34 @@
+{
+  "checkedAt": "2026-12-01T00:45:16.298044+00:00",
+  "conversation": "Audit Clearview Accessibility Copy",
+  "sameConversation": true,
+  "copyReview": "Google favored unchecked on this page for local scope. Root verified the primary sources and corrected an overstatement about identical labels.",
+  "sources": [
+    "https://www.w3.org/WAI/WCAG2/supplemental/patterns/o4p06-clear-labels/",
+    "https://www.w3.org/WAI/WCAG22/Understanding/consistent-identification.html"
+  ],
+  "sourceFinding": "COGA clear labels is supplemental guidance. SC3.2.4 concerns functional components and does not require identical labels. Neither proves this wording or whole-product conformance.",
+  "visualInputs": [
+    "video-v12/proofs/static-20261201T003833Z/fee-candidate-1080.png",
+    "video-v12/proofs/static-20261201T003833Z/result-candidate-1080.png"
+  ],
+  "visualReview": "Google found the clipped footer fragments resolved, with no second concrete issue. It noted flush crop edges in the fee shot and recommended an intentional transition.",
+  "rootScope": "Root viewed both native and640px proofs plus boundary contact. Static gate accepted; six-frame earlier entry accepted for bounded motion work. No continuous-motion or listening pass.",
+  "interfaceFollowup": "Google reviewed the actual320px applied-state image. It recommends Restore before the long AT paragraph and optional chunking. Root observed the same order; implementation and whole-viewport measurements remain planned.",
+  "limits": [
+    "Google is untrusted review input.",
+    "Static images do not establish audio quality, transition continuity, human comprehension, or WCAG conformance."
+  ],
+  "interfaceSources": [
+    "https://www.w3.org/WAI/WCAG2/supplemental/patterns/o2p04-page-important/",
+    "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-structure/"
+  ],
+  "interfaceSourceCorrection": "Google mislabeled a clear-label link as chunking guidance. Root used independently retrieved primary guidance. No guaranteed viewport fit or comprehension result is inferred.",
+  "audioReview": "Same conversation reviewed13 measured gates and retained listening/intelligibility limits. It suggested a standalone microfade based on boundary amplitude. No fade applied; nonzero amplitude is not proof of an audible defect, and these previews intentionally preserve exact PCM.",
+  "audioHumanListening": "UNKNOWN",
+  "finalTypographyReview": "Google reviewed actual1.15x choice/Apply stills. It reported no clipping/overlap and noted frozen caption membership removal versus UI Uncheck selected add-on. Exact SRT/voice pairing retained; future narration wording item recorded. No motion/listening/full-film inference.",
+  "finalTypographyInputs": [
+    "video-v12/proofs/review-scale-20261201T005409Z/choice-candidate-1080.png",
+    "video-v12/proofs/review-scale-20261201T005409Z/apply-candidate-1080.png"
+  ]
+}

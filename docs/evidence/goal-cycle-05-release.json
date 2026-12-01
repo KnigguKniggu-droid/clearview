@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-12-01T00:45:16.297238+00:00",
+  "status": "PUBLIC_CHECKS_PASS",
+  "runtime": "82a3b6147e952b4fd69899af67e8b59a86b9bf5f",
+  "deploymentId": "dpl_Goe7ssWjpqRDV5TALjnM2ceMgmVL",
+  "deploymentUrl": "https://clearview-76pe09pnx-kartikeya-lathi.vercel.app",
+  "alias": "https://clearview-brown.vercel.app/",
+  "readyConfirmed": true,
+  "productionBrowser": {
+    "passed": 46,
+    "seconds": 57.9
+  },
+  "staticFiles": 35,
+  "routes": 8,
+  "missingResources404": 3,
+  "retentionCases": 2,
+  "retentionScope": "Exact predecessor document supplied locally with real public resources; both current and predecessor execute opt-in, Apply and exact source Restore.",
+  "githubRuntimeCi": {
+    "id": 46547466668,
+    "head_sha": "82a3b6147e952b4fd69899af67e8b59a86b9bf5f",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46547466668"
+  },
+  "productionLogSha256": "3d57d72fa24c569b55e53896352b6252f1dc7e20c06d6d16b781a794667ed794"
+}

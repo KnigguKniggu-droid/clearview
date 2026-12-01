@@ -1,5 +1,12 @@
 # Demo video verification
 
+## V12 composition proofs — November 30, 2026
+
+Two revised static compositions use frozen v11 pixels at 0.94x without enlargement. Root reviewed native and 640px versions. They remove clipped footer letters and retain the149fee, unchecked membership, source/receipt totals and full result caveat. The first 1.7x fee layout was rejected as soft. The same Google conversation reviewed the revised images and suggested checking the transition at the flush crop edge.
+
+An integration audit found an actual consent reset at the proposed 32.80s entry. The accepted bounded plan starts six frames earlier at 32.70s with six held frames from the actual v11 entry, then retains the original 864-frame sequence and Liam/SRT clock. The bounded sequence is now encoded as 870 frames/14.5 seconds. A second 53-frame hold omits the busy review scroll; a 33-frame hold omits the result scroll. The total 92 new held frames are disclosed. Choice/Apply crops use 1.15x after their 0.94x layout missed the subjective readability target; fee/result crops remain 0.94x. Exact PCM and browser-playable AAC derivatives are separate. The independent audio audit passes 13 measured gates. Full-film integration remains pending. This candidate does not supersede R14 as the complete film. See [cycle05 evidence](GOAL_CYCLE_05.md#video-composition-gate).
+
+
 ## V11 medical proof — November 30, 2026
 
 This bounded proof is 14.4 seconds at native 1080p60. It shows the actual fee and unchecked membership during the matching Liam phrases, then both source and receipt totals with the full caveat. Root verified all 198 manifest files and inspected 29 encoded samples plus four native frames. The approved audio segment retains exact decoded PCM samples. No listening or full-film approval is implied. See [cycle04 media evidence](GOAL_CYCLE_04.md#video-proof) and [compact proof receipt](evidence/video-v11-bounded-proof.json).

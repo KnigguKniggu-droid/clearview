@@ -1,0 +1,85 @@
+{
+  "checkedAt": "2026-12-01T00:58:02.512774+00:00",
+  "status": "BOUNDED_CANDIDATE_FULL_FILM_PENDING",
+  "candidate": "work/video-v12/motion/1962-2832-20261201T005552Z",
+  "frames": 870,
+  "fps": 60,
+  "seconds": 14.5,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "sourceRuntime": "9fb26142ea68f849014cb21f56caa894f6c84de0",
+  "currentAppRuntime": "82a3b6147e952b4fd69899af67e8b59a86b9bf5f",
+  "artifacts": {
+    "proof-exact-Liam.mov": {
+      "bytes": 9251411,
+      "sha256": "1fb24268968b7b120c3dd3b075cf2ebe3e525fe7d3036e22d8df592923c277e6"
+    },
+    "proof-video-only.mp4": {
+      "bytes": 3681086,
+      "sha256": "7c741c9682d659dcec84424f8f79a130d4ecb3ad536d3ad6f050b70064e702b9"
+    },
+    "medical-preview-playback.mp4": {
+      "bytes": 4173643,
+      "sha256": "63ef5ba4ebab31e3fcd0fb64f7a99f980b110b8cf07ba5e20d978b8cfbf58ffd"
+    },
+    "receipt.json": {
+      "bytes": 4102972,
+      "sha256": "f8d841e9eed026ad59f788e7e58ef175689a4b4548b019bca990bde5f06093a3"
+    },
+    "playback-receipt.json": {
+      "bytes": 6113,
+      "sha256": "92487cc719277ae61b1104b268723a9227959811d86ef0923823326cef4c536d"
+    }
+  },
+  "holds": [
+    {
+      "output": [
+        1962,
+        1968
+      ],
+      "sourceFrame": 0
+    },
+    {
+      "output": [
+        2059,
+        2112
+      ],
+      "sourceFrame": 90
+    },
+    {
+      "output": [
+        2343,
+        2376
+      ],
+      "sourceFrame": 374
+    }
+  ],
+  "reviewScale": 1.15,
+  "feeResultScale": 0.94,
+  "proofAudio": "Exact frozen Liam PCM slice [1569600,2265600) at48kHz stereo.",
+  "playbackAudio": "Separately encoded AAC-LC derivative; not PCM-identical. No gain, fades or time changes.",
+  "rootReview": "Native and640px choice/Apply1.15 stills accepted. Earlier continuous candidate contact sheets1,2,3,4,6,8 and corrected result-cut/choice-change contacts reviewed. Final encoded proof receives an independent changed-sample audit.",
+  "limits": [
+    "No full-film encode or approval.",
+    "Human listening and continuous playback UNKNOWN.",
+    "Historical source is not the current app release.",
+    "Mild review-crop resampling; other views use0.94x.",
+    "Figma live screenshot blocked by tool-call quota."
+  ],
+  "independentCritic": {
+    "status": "PASS_REVISED_BOUNDED_LAYOUT_AND_TIMELINE",
+    "reviewSha256": "4b037e6849968d511fe77dacf2bf3ef1e444fc17413716aab272d785aff41e13",
+    "technicalReceiptSha256": "dbc96fd9a4ed283f02e49d5786ec2646dfa5240bf665e0c5c264dc2bd9526ce5",
+    "playbackReceiptSha256": "c31839b3020a6a5765d445cc21c63a2f661f287dfee910c5cea84a6740b0ee34",
+    "changedEncodedSamples": 24,
+    "nativeFrames": [
+      2028,
+      2112,
+      2135
+    ],
+    "heldFrames": 92
+  },
+  "rootFinalReview": "Final encoded contact sheets1\u20133(18samples), native2028/2135, prior accepted native/640 choice/Apply styleframes; earlier continuous contacts1,2,3,4,6,8 and corrected result-cut/choice contacts. No continuous playback or listening."
+}

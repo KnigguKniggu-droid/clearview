@@ -113,3 +113,10 @@
 - An attribute write can synchronously invoke host callbacks. Advance only the expected owned field in evidence; recapturing the whole DOM after the write can accept unrelated host changes. Recheck contextual keyboard eligibility between sequential writes.
 - Per-action full-root rescans caused large delays in the local 100/200-field fixtures. Reusing detector predicates with targeted candidates reduced those measured delays. JSDOM timings are not browser latency guarantees.
 - Google AI accepted the narration attachment but explicitly reviewed only a transcript. Incorrect timestamps and word counts were found by comparison with local timing evidence. Transcript punctuation cannot establish audible pauses, pronunciation, or naturalness.
+
+## November 30 — cycle05 audit lessons
+
+- Describe an evidenced checkbox change as unchecked on this page. Keep provider-account/cancellation limits visible; wording does not replace evidence gating or source checks.
+- Validate model-supplied primary citations. SC3.2.4 does not demand identical prose, and a clear-label URL does not substantiate a chunking claim.
+- Inspect edit-boundary state, not just settled movie frames. Two valid shots can create a false consent reset when spliced. Preserve the actual chronological choice and disclose any held frame.
+- Static typography/contrast proofs do not establish motion, listening quality, comprehension or full-film readiness. A small screenshot crop cannot prove above-fold placement in the whole browser.

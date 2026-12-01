@@ -1,0 +1,159 @@
+{
+  "status": "PASS_MEASURED_GATES_LISTENING_UNKNOWN",
+  "checkedAt": "2026-12-01T00:48:22.919254+00:00",
+  "measurementsFile": "goal-cycle-05-audio-measurements.json",
+  "measurementsSha256": "244f10a4d29d11130e1b07f33f70a35214d3a10fc2f55413f630065d8c864e11",
+  "command": "python work/goal-cycle-05/audio-audit/audit.py > work/goal-cycle-05/audio-audit/run.log",
+  "commandExitCode": 0,
+  "finalizeCommand": "python work/goal-cycle-05/audio-audit/finalize.py",
+  "sourceEvidence": {
+    "approvedWords": {
+      "path": "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v7\\audio\\global-words.json",
+      "sha256": "55d4d4aeee9b1b91629ab6b3b44a7be8d91f4de44c8f5abd465d2afdf1276e05"
+    },
+    "approvedSrt": {
+      "path": "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v9\\captions\\ClearView-R14.srt",
+      "sha256": "f34b66dddd2122186b4c18aaf0f0836bdac7c604747c921e1a9c33818125d366"
+    },
+    "excerptSrt": {
+      "path": "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v11\\proofs\\2026-12-01T00-12-48.431Z-medical\\audio-preview-20261201T001720Z\\medical-fee-preview.srt",
+      "sha256": "ffee4b30a8f1c7fb22070218e784a9a7906c19b2ca7f7747c6623fc0e70531bd"
+    },
+    "captureReceipt": {
+      "path": "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v11\\proofs\\2026-12-01T00-12-48.431Z-medical\\receipt.json",
+      "sha256": "5b5788da354b23076c4494430d00ac190eb3ba26e247e29cecaa88847bbfbbf2"
+    },
+    "captureStates": {
+      "path": "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v11\\proofs\\2026-12-01T00-12-48.431Z-medical\\states.jsonl",
+      "sha256": "b22b9bd09d815fc2cbe14d3cfa3d996bfa5e22cdb58d09f53d4c7331daee8a5f"
+    },
+    "capturePlan": {
+      "path": "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v11\\capture-plan.json",
+      "sha256": "85f636492a5961c6a625847d73ef3bbd52e748e5951c9c391273912f0ecb9333"
+    },
+    "mixReceipt": {
+      "path": "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v7\\audio-mixes\\mix-20261129T184805.386238Z-78488c66\\RECEIPT.json",
+      "sha256": "ee8c1901fe345d9def5129d1f0f907293e5e9f8621192c9036f25371604398b6"
+    }
+  },
+  "gates": {
+    "allDecodeCommandsExitZero": true,
+    "allAudio48kStereo": true,
+    "allFiniteAndZeroFullScaleSamples": true,
+    "mixIntegratedWithinMinus14PlusMinus1LUFS": true,
+    "mixTruePeakAtMostMinus1dBTP": true,
+    "excerptIntegratedWithinMinus14PlusMinus1LUFS": true,
+    "excerptTruePeakAtMostMinus1dBTP": true,
+    "noHalfSecondSilenceAtMinus60dB": true,
+    "mixShortTermSpeechRiseAtMost4LU": true,
+    "eligibleRecordedStemWindowsAtLeast18dB": true,
+    "fourExcerptCaptionsKeepOriginalTextAndTiming": true,
+    "noKnownWordCrossesExcerptBoundary": true,
+    "allInputFilesUnchanged": true
+  },
+  "gatePassCount": 13,
+  "audioLoudness": {
+    "mix": {
+      "integratedLUFS": -14.17,
+      "truePeakDbTP": -1.37,
+      "loudnessRangeLU": 4.0,
+      "thresholdLUFS": -25.11,
+      "method": "FFmpeg loudnorm input measurements; output discarded, no media rewritten"
+    },
+    "slice": {
+      "integratedLUFS": -13.72,
+      "truePeakDbTP": -1.49,
+      "loudnessRangeLU": 2.7,
+      "thresholdLUFS": -24.26,
+      "method": "FFmpeg loudnorm input measurements; output discarded, no media rewritten"
+    }
+  },
+  "sampleIdentity": {
+    "r14EqualsFrozenMix": true,
+    "previewEqualsMixSamples": [
+      1574400,
+      2265600
+    ],
+    "wavEqualsPreview": true
+  },
+  "inputFilesUnchangedAfterAudit": {
+    "mix": true,
+    "r14": true,
+    "preview": true,
+    "slice": true,
+    "voice_stem": true,
+    "music_stem": true
+  },
+  "recordedCaptureCheckCount": 3211,
+  "recordedCaptureFailedCount": 0,
+  "alignment": [
+    {
+      "claim": "Choose the optional membership change",
+      "wordsGlobalSeconds": [
+        33.38,
+        34.64
+      ],
+      "recordedActionGlobalSeconds": 33.8,
+      "stateFrame": 60,
+      "result": "PASS_WITHIN_PHRASE"
+    },
+    {
+      "claim": "Apply my selection",
+      "wordsGlobalSeconds": [
+        34.96,
+        35.76
+      ],
+      "recordedActionGlobalSeconds": 35.6,
+      "stateFrame": 168,
+      "result": "PASS_WITHIN_PHRASE"
+    },
+    {
+      "claim": "Fee becomes readable; membership is unchecked",
+      "wordsGlobalSeconds": [
+        36.3,
+        38.9
+      ],
+      "recordedVisibilityGlobalSeconds": [
+        36.2,
+        38.9
+      ],
+      "stateFramesInclusive": [
+        204,
+        366
+      ],
+      "result": "PASS_RECORDED_VISIBILITY_COVERS_WORDS"
+    },
+    {
+      "claim": "Monthly amount becomes zero; one-time amount stays $334",
+      "wordsGlobalSeconds": [
+        39.66,
+        46.78
+      ],
+      "recordedVisibilityGlobalSeconds": [
+        39.6,
+        47.1833333333
+      ],
+      "stateFramesInclusive": [
+        408,
+        863
+      ],
+      "result": "PASS_RECORDED_VISIBILITY_COVERS_WORDS"
+    }
+  ],
+  "observedFullMixDefects": [],
+  "previewLimit": "Exact excerpt starts and ends at nonzero waveform values. It has hard boundaries by design. An audible click is UNKNOWN. Keep the continuous frozen mix under the full film; do not treat this inspection excerpt as a finished standalone audio delivery.",
+  "humanListening": "NOT_PERFORMED",
+  "speechNaturalnessAndComprehension": "UNKNOWN",
+  "limitations": [
+    "No listening or speech-naturalness claim",
+    "ASR word times and signal measurements are not a human comprehension test",
+    "Pre-normalization stem separation does not separately identify stems after dynamic normalization/AAC",
+    "The exact excerpt has hard boundaries and is not a new faded delivery film",
+    "Action alignment cross-checks recorded v11 DOM states and approved word timings; no new continuous visual playback or visual approval.",
+    "R14 full-film decoding and audio identity were checked; full-film word/action synchronization outside 32.8-47.2 s was not re-audited.",
+    "Four inter-word gaps over one second are timing gaps, not digital silence or independently verified delivery defects.",
+    "Boundary RMS measurements support quiet full-film edges; exact fade-envelope duration and subjective transition quality are not established."
+  ],
+  "mutations": "Only private audit scripts, JSON receipts and logs under work/goal-cycle-05/audio-audit. No gain, voice, fade, time stretch, source-media change, publication or full-film render.",
+  "originalPrivateReceiptSha256": "c9ef0b11a6c4561d511fac410325827f4ccdfaa7b55ab17f5bd1ff741ab5ac2c"
+}

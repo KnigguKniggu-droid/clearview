@@ -1,0 +1,932 @@
+{
+  "checkedAt": "2026-12-01T00:45:44.303268+00:00",
+  "status": "MEASURED_PENDING_INTERPRETATION",
+  "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "inputs": {
+    "mix": {
+      "path": "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v7\\audio-mixes\\mix-20261129T184805.386238Z-78488c66\\mix.m4a",
+      "sha256": "ca23b11af61e1db428c53a4b9a347390f8d0e0afb1705b0da7ad87fd975bf45f",
+      "sampleRate": 48000,
+      "channels": 2,
+      "containerDurationSeconds": 121.4,
+      "decodedSamplesPerChannel": 5827200,
+      "decodedDurationSeconds": 121.4,
+      "pcmFloat32Sha256": "738476c10d650d8655a0ea3de475eea049c36753b7319da51792cbe5185b6f64",
+      "finite": true,
+      "fullScaleSamples": 0,
+      "peakDbFS": -1.371252081579967,
+      "firstSample": [
+        -9.08091379869802e-10,
+        -8.409900553729699e-10
+      ],
+      "lastSample": [
+        5.244416456662293e-09,
+        -3.941607218393983e-08
+      ]
+    },
+    "r14": {
+      "path": "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\outputs\\ClearView-Demo-R14\\ClearView-R14-1080p60.mp4",
+      "sha256": "61410de3fe809e071163c0257305f7ef03177ed07886c126a4c6051a6b181f7c",
+      "sampleRate": 48000,
+      "channels": 2,
+      "containerDurationSeconds": 121.4,
+      "decodedSamplesPerChannel": 5827200,
+      "decodedDurationSeconds": 121.4,
+      "pcmFloat32Sha256": "738476c10d650d8655a0ea3de475eea049c36753b7319da51792cbe5185b6f64",
+      "finite": true,
+      "fullScaleSamples": 0,
+      "peakDbFS": -1.371252081579967,
+      "firstSample": [
+        -9.08091379869802e-10,
+        -8.409900553729699e-10
+      ],
+      "lastSample": [
+        5.244416456662293e-09,
+        -3.941607218393983e-08
+      ]
+    },
+    "preview": {
+      "path": "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v11\\proofs\\2026-12-01T00-12-48.431Z-medical\\audio-preview-20261201T001720Z\\medical-fee-preview-exact-Liam.mov",
+      "sha256": "44c88fefd9afa70066b59a90f362c58d93ebe3f93cdf7e6a9cdf2e04ba9de2fa",
+      "sampleRate": 48000,
+      "channels": 2,
+      "containerDurationSeconds": 14.4,
+      "decodedSamplesPerChannel": 691200,
+      "decodedDurationSeconds": 14.4,
+      "pcmFloat32Sha256": "ec2eeb92ef45d8a00ea6e333241414576fd71a24efcf0c825c8db40334ee54df",
+      "finite": true,
+      "fullScaleSamples": 0,
+      "peakDbFS": -1.4950137437419955,
+      "firstSample": [
+        0.0009198535699397326,
+        0.0062254942022264
+      ],
+      "lastSample": [
+        0.0050856610760092735,
+        0.0035217623226344585
+      ]
+    },
+    "slice": {
+      "path": "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v11\\proofs\\2026-12-01T00-12-48.431Z-medical\\audio-preview-20261201T001720Z\\Liam-exact-segment-32.80-47.20.wav",
+      "sha256": "110538efefc1792cfcf61c8a7ca564d35297bf8af4212efe73ae223d6f5bd76e",
+      "sampleRate": 48000,
+      "channels": 2,
+      "containerDurationSeconds": 14.4,
+      "decodedSamplesPerChannel": 691200,
+      "decodedDurationSeconds": 14.4,
+      "pcmFloat32Sha256": "ec2eeb92ef45d8a00ea6e333241414576fd71a24efcf0c825c8db40334ee54df",
+      "finite": true,
+      "fullScaleSamples": 0,
+      "peakDbFS": -1.4950137437419955,
+      "firstSample": [
+        0.0009198535699397326,
+        0.0062254942022264
+      ],
+      "lastSample": [
+        0.0050856610760092735,
+        0.0035217623226344585
+      ]
+    },
+    "voice_stem": {
+      "path": "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v7\\audio-mixes\\mix-20261129T184805.386238Z-78488c66\\voice.wav",
+      "sha256": "8481730b3a65b78defb5340bede0c740e8f1d8944404bd0d8794d6a465d5c596",
+      "sampleRate": 48000,
+      "channels": 2,
+      "containerDurationSeconds": 121.4,
+      "decodedSamplesPerChannel": 5827200,
+      "decodedDurationSeconds": 121.4,
+      "pcmFloat32Sha256": "c4b680fa139294907f8c5d44f79829d4915a53e1e613636c1044ab0e64e7bd0b",
+      "finite": true,
+      "fullScaleSamples": 0,
+      "peakDbFS": -3.5566192508066456,
+      "firstSample": [
+        0.0,
+        0.0
+      ],
+      "lastSample": [
+        0.0,
+        0.0
+      ]
+    },
+    "music_stem": {
+      "path": "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v7\\audio-mixes\\mix-20261129T184805.386238Z-78488c66\\music.wav",
+      "sha256": "515eafcb5eea3c7a92df5b75ce5d31cf3c8ddf7b9c52b6332703b8bc7914df41",
+      "sampleRate": 48000,
+      "channels": 2,
+      "containerDurationSeconds": 121.4,
+      "decodedSamplesPerChannel": 5827200,
+      "decodedDurationSeconds": 121.4,
+      "pcmFloat32Sha256": "9b2de349d3d5c748a71d2ce3da81c0399004d0d52a5aeacb039debae0bfe039f",
+      "finite": true,
+      "fullScaleSamples": 0,
+      "peakDbFS": -31.865543466799124,
+      "firstSample": [
+        0.0,
+        0.0
+      ],
+      "lastSample": [
+        0.0,
+        -0.0
+      ]
+    }
+  },
+  "loudness": {
+    "mix": {
+      "integratedLUFS": -14.17,
+      "truePeakDbTP": -1.37,
+      "loudnessRangeLU": 4.0,
+      "thresholdLUFS": -25.11,
+      "method": "FFmpeg loudnorm input measurements; output discarded, no media rewritten"
+    },
+    "slice": {
+      "integratedLUFS": -13.72,
+      "truePeakDbTP": -1.49,
+      "loudnessRangeLU": 2.7,
+      "thresholdLUFS": -24.26,
+      "method": "FFmpeg loudnorm input measurements; output discarded, no media rewritten"
+    }
+  },
+  "silenceAtMinus60DbMinimumHalfSecond": {
+    "mix": [],
+    "slice": []
+  },
+  "shortTermSpeechMaximum": {
+    "endTime": 42.699979,
+    "shortTermLUFS": -12.6,
+    "aboveIntegratedLU": 1.5700000000000003
+  },
+  "separation": {
+    "windowCount": 847,
+    "minimumDb": 18.049999038741248,
+    "medianDb": 24.400956869502895,
+    "below18Count": 0,
+    "scope": "Independent PCM recomputation on recorded eligible pre-normalization windows; final AAC mix cannot identify separate stems"
+  },
+  "sampleIdentity": {
+    "r14EqualsFrozenMix": true,
+    "previewEqualsMixSamples": [
+      1574400,
+      2265600
+    ],
+    "wavEqualsPreview": true
+  },
+  "captionIdentity": {
+    "count": 4,
+    "offsetSeconds": -32.8,
+    "unchangedTextAndRelativeTiming": true
+  },
+  "excerptWords": [
+    {
+      "text": "Here,",
+      "start": 32.92,
+      "end": 33.12,
+      "paragraph": 2,
+      "sourceStart": 18.32,
+      "sourceEnd": 18.52,
+      "probability": 0.9978105425834656
+    },
+    {
+      "text": "I",
+      "start": 33.38,
+      "end": 33.52,
+      "paragraph": 2,
+      "sourceStart": 18.78,
+      "sourceEnd": 18.92,
+      "probability": 0.9990596175193787
+    },
+    {
+      "text": "choose",
+      "start": 33.52,
+      "end": 33.72,
+      "paragraph": 2,
+      "sourceStart": 18.92,
+      "sourceEnd": 19.12,
+      "probability": 0.9910854697227478
+    },
+    {
+      "text": "the",
+      "start": 33.72,
+      "end": 33.92,
+      "paragraph": 2,
+      "sourceStart": 19.12,
+      "sourceEnd": 19.32,
+      "probability": 0.9876111149787903
+    },
+    {
+      "text": "membership",
+      "start": 33.92,
+      "end": 34.22,
+      "paragraph": 2,
+      "sourceStart": 19.32,
+      "sourceEnd": 19.62,
+      "probability": 0.8808769583702087
+    },
+    {
+      "text": "removal",
+      "start": 34.22,
+      "end": 34.64,
+      "paragraph": 2,
+      "sourceStart": 19.62,
+      "sourceEnd": 20.04,
+      "probability": 0.9969434142112732
+    },
+    {
+      "text": "and",
+      "start": 34.64,
+      "end": 34.96,
+      "paragraph": 2,
+      "sourceStart": 20.04,
+      "sourceEnd": 20.36,
+      "probability": 0.973290205001831
+    },
+    {
+      "text": "apply",
+      "start": 34.96,
+      "end": 35.22,
+      "paragraph": 2,
+      "sourceStart": 20.36,
+      "sourceEnd": 20.62,
+      "probability": 0.994551956653595
+    },
+    {
+      "text": "my",
+      "start": 35.22,
+      "end": 35.42,
+      "paragraph": 2,
+      "sourceStart": 20.62,
+      "sourceEnd": 20.82,
+      "probability": 0.9992786049842834
+    },
+    {
+      "text": "selection.",
+      "start": 35.42,
+      "end": 35.76,
+      "paragraph": 2,
+      "sourceStart": 20.82,
+      "sourceEnd": 21.16,
+      "probability": 0.9966523051261902
+    },
+    {
+      "text": "The",
+      "start": 36.3,
+      "end": 36.5,
+      "paragraph": 2,
+      "sourceStart": 21.7,
+      "sourceEnd": 21.9,
+      "probability": 0.99664306640625
+    },
+    {
+      "text": "fee",
+      "start": 36.5,
+      "end": 36.68,
+      "paragraph": 2,
+      "sourceStart": 21.9,
+      "sourceEnd": 22.08,
+      "probability": 0.9973055124282837
+    },
+    {
+      "text": "becomes",
+      "start": 36.68,
+      "end": 37.02,
+      "paragraph": 2,
+      "sourceStart": 22.08,
+      "sourceEnd": 22.42,
+      "probability": 0.9978013634681702
+    },
+    {
+      "text": "readable,",
+      "start": 37.02,
+      "end": 37.32,
+      "paragraph": 2,
+      "sourceStart": 22.42,
+      "sourceEnd": 22.72,
+      "probability": 0.9976806640625
+    },
+    {
+      "text": "and",
+      "start": 37.68,
+      "end": 37.82,
+      "paragraph": 2,
+      "sourceStart": 23.08,
+      "sourceEnd": 23.22,
+      "probability": 0.9980233907699585
+    },
+    {
+      "text": "the",
+      "start": 37.82,
+      "end": 37.92,
+      "paragraph": 2,
+      "sourceStart": 23.22,
+      "sourceEnd": 23.32,
+      "probability": 0.9954370856285095
+    },
+    {
+      "text": "membership",
+      "start": 37.92,
+      "end": 38.2,
+      "paragraph": 2,
+      "sourceStart": 23.32,
+      "sourceEnd": 23.6,
+      "probability": 0.9984157085418701
+    },
+    {
+      "text": "is",
+      "start": 38.2,
+      "end": 38.5,
+      "paragraph": 2,
+      "sourceStart": 23.6,
+      "sourceEnd": 23.9,
+      "probability": 0.9988056421279907
+    },
+    {
+      "text": "unchecked.",
+      "start": 38.5,
+      "end": 38.9,
+      "paragraph": 2,
+      "sourceStart": 23.9,
+      "sourceEnd": 24.3,
+      "probability": 0.9974631071090698
+    },
+    {
+      "text": "The",
+      "start": 39.66,
+      "end": 39.78,
+      "paragraph": 2,
+      "sourceStart": 25.06,
+      "sourceEnd": 25.18,
+      "probability": 0.9984034895896912
+    },
+    {
+      "text": "identified",
+      "start": 39.78,
+      "end": 40.24,
+      "paragraph": 2,
+      "sourceStart": 25.18,
+      "sourceEnd": 25.64,
+      "probability": 0.961955726146698
+    },
+    {
+      "text": "monthly",
+      "start": 40.24,
+      "end": 40.66,
+      "paragraph": 2,
+      "sourceStart": 25.64,
+      "sourceEnd": 26.06,
+      "probability": 0.9966534972190857
+    },
+    {
+      "text": "amount",
+      "start": 40.66,
+      "end": 40.9,
+      "paragraph": 2,
+      "sourceStart": 26.06,
+      "sourceEnd": 26.3,
+      "probability": 0.9950850605964661
+    },
+    {
+      "text": "drops",
+      "start": 40.9,
+      "end": 41.24,
+      "paragraph": 2,
+      "sourceStart": 26.3,
+      "sourceEnd": 26.64,
+      "probability": 0.9985432624816895
+    },
+    {
+      "text": "from",
+      "start": 41.24,
+      "end": 41.5,
+      "paragraph": 2,
+      "sourceStart": 26.64,
+      "sourceEnd": 26.9,
+      "probability": 0.9982524514198303
+    },
+    {
+      "text": "$29",
+      "start": 41.5,
+      "end": 42.04,
+      "paragraph": 2,
+      "sourceStart": 26.9,
+      "sourceEnd": 27.44,
+      "probability": 0.9968481361865997
+    },
+    {
+      "text": ".99",
+      "start": 42.04,
+      "end": 43.24,
+      "paragraph": 2,
+      "sourceStart": 27.44,
+      "sourceEnd": 28.64,
+      "probability": 0.9906339049339294
+    },
+    {
+      "text": "to",
+      "start": 43.24,
+      "end": 43.68,
+      "paragraph": 2,
+      "sourceStart": 28.64,
+      "sourceEnd": 29.08,
+      "probability": 0.9774807691574097
+    },
+    {
+      "text": "zero.",
+      "start": 43.68,
+      "end": 44.02,
+      "paragraph": 2,
+      "sourceStart": 29.08,
+      "sourceEnd": 29.42,
+      "probability": 0.7109072208404541
+    },
+    {
+      "text": "The",
+      "start": 44.02,
+      "end": 45.02,
+      "paragraph": 2,
+      "sourceStart": 29.42,
+      "sourceEnd": 30.42,
+      "probability": 0.7634853720664978
+    },
+    {
+      "text": "one",
+      "start": 45.02,
+      "end": 45.2,
+      "paragraph": 2,
+      "sourceStart": 30.42,
+      "sourceEnd": 30.6,
+      "probability": 0.9427208304405212
+    },
+    {
+      "text": "-time",
+      "start": 45.2,
+      "end": 45.38,
+      "paragraph": 2,
+      "sourceStart": 30.6,
+      "sourceEnd": 30.78,
+      "probability": 0.8716529011726379
+    },
+    {
+      "text": "amount",
+      "start": 45.38,
+      "end": 45.62,
+      "paragraph": 2,
+      "sourceStart": 30.78,
+      "sourceEnd": 31.02,
+      "probability": 0.9935696125030518
+    },
+    {
+      "text": "stays",
+      "start": 45.62,
+      "end": 45.94,
+      "paragraph": 2,
+      "sourceStart": 31.02,
+      "sourceEnd": 31.34,
+      "probability": 0.9946432113647461
+    },
+    {
+      "text": "$334.",
+      "start": 45.94,
+      "end": 46.78,
+      "paragraph": 2,
+      "sourceStart": 31.34,
+      "sourceEnd": 32.18,
+      "probability": 0.9748784005641937
+    }
+  ],
+  "wordsCrossingExcerptBoundary": [],
+  "wordTimelineGapsOverOneSecond": [
+    {
+      "start": 13.54,
+      "end": 14.6,
+      "seconds": 1.0600000000000005
+    },
+    {
+      "start": 53.440000000000005,
+      "end": 54.6,
+      "seconds": 1.1599999999999966
+    },
+    {
+      "start": 66.54,
+      "end": 68.6,
+      "seconds": 2.059999999999988
+    },
+    {
+      "start": 97.66,
+      "end": 99.6,
+      "seconds": 1.9399999999999977
+    }
+  ],
+  "boundaries": {
+    "mix": {
+      "first10msRmsDbFS": -136.88503037418948,
+      "last10msRmsDbFS": -118.88265323878299,
+      "first100msRmsDbFS": -83.031831745972,
+      "last100msRmsDbFS": -77.40022814882526,
+      "firstSampleDbFS": -180.83740893758744,
+      "lastSampleDbFS": -148.08653310789512
+    },
+    "slice": {
+      "first10msRmsDbFS": -45.04758583813257,
+      "last10msRmsDbFS": -32.12253059485481,
+      "first100msRmsDbFS": -43.27761144165933,
+      "last100msRmsDbFS": -32.119022417424354,
+      "firstSampleDbFS": -44.116523339967834,
+      "lastSampleDbFS": -45.87305171813949
+    }
+  },
+  "captureEvents": [],
+  "captureChecksFailed": 0,
+  "commands": [
+    {
+      "label": "mix-probe",
+      "argv": [
+        "C:\\Users\\ganes\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffprobe.EXE",
+        "-v",
+        "error",
+        "-select_streams",
+        "a:0",
+        "-show_entries",
+        "stream=codec_name,sample_rate,channels,start_time,duration:format=duration",
+        "-of",
+        "json",
+        "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v7\\audio-mixes\\mix-20261129T184805.386238Z-78488c66\\mix.m4a"
+      ],
+      "exitCode": 0,
+      "stderr": "mix-probe.log"
+    },
+    {
+      "label": "mix-decode",
+      "argv": [
+        "C:\\Users\\ganes\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffmpeg.EXE",
+        "-v",
+        "error",
+        "-nostdin",
+        "-threads",
+        "1",
+        "-i",
+        "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v7\\audio-mixes\\mix-20261129T184805.386238Z-78488c66\\mix.m4a",
+        "-map",
+        "0:a:0",
+        "-vn",
+        "-sn",
+        "-dn",
+        "-c:a",
+        "pcm_f32le",
+        "-f",
+        "f32le",
+        "pipe:1"
+      ],
+      "exitCode": 0,
+      "stderr": "mix-decode.log"
+    },
+    {
+      "label": "r14-probe",
+      "argv": [
+        "C:\\Users\\ganes\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffprobe.EXE",
+        "-v",
+        "error",
+        "-select_streams",
+        "a:0",
+        "-show_entries",
+        "stream=codec_name,sample_rate,channels,start_time,duration:format=duration",
+        "-of",
+        "json",
+        "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\outputs\\ClearView-Demo-R14\\ClearView-R14-1080p60.mp4"
+      ],
+      "exitCode": 0,
+      "stderr": "r14-probe.log"
+    },
+    {
+      "label": "r14-decode",
+      "argv": [
+        "C:\\Users\\ganes\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffmpeg.EXE",
+        "-v",
+        "error",
+        "-nostdin",
+        "-threads",
+        "1",
+        "-i",
+        "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\outputs\\ClearView-Demo-R14\\ClearView-R14-1080p60.mp4",
+        "-map",
+        "0:a:0",
+        "-vn",
+        "-sn",
+        "-dn",
+        "-c:a",
+        "pcm_f32le",
+        "-f",
+        "f32le",
+        "pipe:1"
+      ],
+      "exitCode": 0,
+      "stderr": "r14-decode.log"
+    },
+    {
+      "label": "preview-probe",
+      "argv": [
+        "C:\\Users\\ganes\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffprobe.EXE",
+        "-v",
+        "error",
+        "-select_streams",
+        "a:0",
+        "-show_entries",
+        "stream=codec_name,sample_rate,channels,start_time,duration:format=duration",
+        "-of",
+        "json",
+        "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v11\\proofs\\2026-12-01T00-12-48.431Z-medical\\audio-preview-20261201T001720Z\\medical-fee-preview-exact-Liam.mov"
+      ],
+      "exitCode": 0,
+      "stderr": "preview-probe.log"
+    },
+    {
+      "label": "preview-decode",
+      "argv": [
+        "C:\\Users\\ganes\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffmpeg.EXE",
+        "-v",
+        "error",
+        "-nostdin",
+        "-threads",
+        "1",
+        "-i",
+        "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v11\\proofs\\2026-12-01T00-12-48.431Z-medical\\audio-preview-20261201T001720Z\\medical-fee-preview-exact-Liam.mov",
+        "-map",
+        "0:a:0",
+        "-vn",
+        "-sn",
+        "-dn",
+        "-c:a",
+        "pcm_f32le",
+        "-f",
+        "f32le",
+        "pipe:1"
+      ],
+      "exitCode": 0,
+      "stderr": "preview-decode.log"
+    },
+    {
+      "label": "slice-probe",
+      "argv": [
+        "C:\\Users\\ganes\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffprobe.EXE",
+        "-v",
+        "error",
+        "-select_streams",
+        "a:0",
+        "-show_entries",
+        "stream=codec_name,sample_rate,channels,start_time,duration:format=duration",
+        "-of",
+        "json",
+        "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v11\\proofs\\2026-12-01T00-12-48.431Z-medical\\audio-preview-20261201T001720Z\\Liam-exact-segment-32.80-47.20.wav"
+      ],
+      "exitCode": 0,
+      "stderr": "slice-probe.log"
+    },
+    {
+      "label": "slice-decode",
+      "argv": [
+        "C:\\Users\\ganes\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffmpeg.EXE",
+        "-v",
+        "error",
+        "-nostdin",
+        "-threads",
+        "1",
+        "-i",
+        "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v11\\proofs\\2026-12-01T00-12-48.431Z-medical\\audio-preview-20261201T001720Z\\Liam-exact-segment-32.80-47.20.wav",
+        "-map",
+        "0:a:0",
+        "-vn",
+        "-sn",
+        "-dn",
+        "-c:a",
+        "pcm_f32le",
+        "-f",
+        "f32le",
+        "pipe:1"
+      ],
+      "exitCode": 0,
+      "stderr": "slice-decode.log"
+    },
+    {
+      "label": "voice_stem-probe",
+      "argv": [
+        "C:\\Users\\ganes\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffprobe.EXE",
+        "-v",
+        "error",
+        "-select_streams",
+        "a:0",
+        "-show_entries",
+        "stream=codec_name,sample_rate,channels,start_time,duration:format=duration",
+        "-of",
+        "json",
+        "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v7\\audio-mixes\\mix-20261129T184805.386238Z-78488c66\\voice.wav"
+      ],
+      "exitCode": 0,
+      "stderr": "voice_stem-probe.log"
+    },
+    {
+      "label": "voice_stem-decode",
+      "argv": [
+        "C:\\Users\\ganes\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffmpeg.EXE",
+        "-v",
+        "error",
+        "-nostdin",
+        "-threads",
+        "1",
+        "-i",
+        "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v7\\audio-mixes\\mix-20261129T184805.386238Z-78488c66\\voice.wav",
+        "-map",
+        "0:a:0",
+        "-vn",
+        "-sn",
+        "-dn",
+        "-c:a",
+        "pcm_f32le",
+        "-f",
+        "f32le",
+        "pipe:1"
+      ],
+      "exitCode": 0,
+      "stderr": "voice_stem-decode.log"
+    },
+    {
+      "label": "music_stem-probe",
+      "argv": [
+        "C:\\Users\\ganes\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffprobe.EXE",
+        "-v",
+        "error",
+        "-select_streams",
+        "a:0",
+        "-show_entries",
+        "stream=codec_name,sample_rate,channels,start_time,duration:format=duration",
+        "-of",
+        "json",
+        "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v7\\audio-mixes\\mix-20261129T184805.386238Z-78488c66\\music.wav"
+      ],
+      "exitCode": 0,
+      "stderr": "music_stem-probe.log"
+    },
+    {
+      "label": "music_stem-decode",
+      "argv": [
+        "C:\\Users\\ganes\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffmpeg.EXE",
+        "-v",
+        "error",
+        "-nostdin",
+        "-threads",
+        "1",
+        "-i",
+        "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v7\\audio-mixes\\mix-20261129T184805.386238Z-78488c66\\music.wav",
+        "-map",
+        "0:a:0",
+        "-vn",
+        "-sn",
+        "-dn",
+        "-c:a",
+        "pcm_f32le",
+        "-f",
+        "f32le",
+        "pipe:1"
+      ],
+      "exitCode": 0,
+      "stderr": "music_stem-decode.log"
+    },
+    {
+      "label": "mix-loudness",
+      "argv": [
+        "C:\\Users\\ganes\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffmpeg.EXE",
+        "-hide_banner",
+        "-nostats",
+        "-nostdin",
+        "-threads",
+        "1",
+        "-filter_threads",
+        "1",
+        "-i",
+        "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v7\\audio-mixes\\mix-20261129T184805.386238Z-78488c66\\mix.m4a",
+        "-map",
+        "0:a:0",
+        "-vn",
+        "-af",
+        "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+        "-f",
+        "null",
+        "-"
+      ],
+      "exitCode": 0,
+      "stderr": "mix-loudness.log"
+    },
+    {
+      "label": "slice-loudness",
+      "argv": [
+        "C:\\Users\\ganes\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffmpeg.EXE",
+        "-hide_banner",
+        "-nostats",
+        "-nostdin",
+        "-threads",
+        "1",
+        "-filter_threads",
+        "1",
+        "-i",
+        "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v11\\proofs\\2026-12-01T00-12-48.431Z-medical\\audio-preview-20261201T001720Z\\Liam-exact-segment-32.80-47.20.wav",
+        "-map",
+        "0:a:0",
+        "-vn",
+        "-af",
+        "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+        "-f",
+        "null",
+        "-"
+      ],
+      "exitCode": 0,
+      "stderr": "slice-loudness.log"
+    },
+    {
+      "label": "mix-silence",
+      "argv": [
+        "C:\\Users\\ganes\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffmpeg.EXE",
+        "-hide_banner",
+        "-nostats",
+        "-nostdin",
+        "-threads",
+        "1",
+        "-filter_threads",
+        "1",
+        "-i",
+        "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v7\\audio-mixes\\mix-20261129T184805.386238Z-78488c66\\mix.m4a",
+        "-map",
+        "0:a:0",
+        "-vn",
+        "-af",
+        "silencedetect=n=-60dB:d=0.5",
+        "-f",
+        "null",
+        "-"
+      ],
+      "exitCode": 0,
+      "stderr": "mix-silence.log"
+    },
+    {
+      "label": "slice-silence",
+      "argv": [
+        "C:\\Users\\ganes\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffmpeg.EXE",
+        "-hide_banner",
+        "-nostats",
+        "-nostdin",
+        "-threads",
+        "1",
+        "-filter_threads",
+        "1",
+        "-i",
+        "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v11\\proofs\\2026-12-01T00-12-48.431Z-medical\\audio-preview-20261201T001720Z\\Liam-exact-segment-32.80-47.20.wav",
+        "-map",
+        "0:a:0",
+        "-vn",
+        "-af",
+        "silencedetect=n=-60dB:d=0.5",
+        "-f",
+        "null",
+        "-"
+      ],
+      "exitCode": 0,
+      "stderr": "slice-silence.log"
+    },
+    {
+      "label": "mix-ebur128",
+      "argv": [
+        "C:\\Users\\ganes\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffmpeg.EXE",
+        "-hide_banner",
+        "-nostats",
+        "-nostdin",
+        "-threads",
+        "1",
+        "-filter_threads",
+        "1",
+        "-i",
+        "C:\\Users\\ganes\\Documents\\Codex\\2026-11-26\\c-users-ganes-downloads-clearview-codex\\work\\video-v7\\audio-mixes\\mix-20261129T184805.386238Z-78488c66\\mix.m4a",
+        "-map",
+        "0:a:0",
+        "-vn",
+        "-af",
+        "ebur128=peak=true",
+        "-f",
+        "null",
+        "-"
+      ],
+      "exitCode": 0,
+      "stderr": "mix-ebur128.log"
+    },
+    {
+      "label": "ffmpeg-version",
+      "argv": [
+        "C:\\Users\\ganes\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffmpeg.EXE",
+        "-version"
+      ],
+      "exitCode": 0,
+      "stderr": "ffmpeg-version.log"
+    }
+  ],
+  "limitations": [
+    "No listening or speech-naturalness claim",
+    "ASR word times and signal measurements are not a human comprehension test",
+    "Pre-normalization stem separation does not separately identify stems after dynamic normalization/AAC",
+    "The exact excerpt has hard boundaries and is not a new faded delivery film"
+  ]
+}
