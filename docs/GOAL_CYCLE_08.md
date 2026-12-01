@@ -1,6 +1,6 @@
 # Cycle 08: nearby rescan and shorter verification guidance
 
-**Local verification passed. Publication pending.** This cycle starts from source `3c909e005c30965615f896242a15af4f9695a724`. Cycle 07 remains the current public runtime. The continuous-improvement goal remains active.
+**Runtime `09e61fba92cb9248e995ea834857503925270810` is published and production checks pass.** This cycle started from source `3c909e005c30965615f896242a15af4f9695a724`. The continuous-improvement goal remains active.
 
 ## Objective
 
@@ -43,7 +43,11 @@ Root viewed the 320/420 px stale panels and expanded 320 px guidance. No clippin
 
 Evidence: [49-check runtime receipt](evidence/extension-runtime-2026-12-01T02-09-25.367Z/receipt.json), [320 px recovery](evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-stale-restore-320.png), [420 px recovery](evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-stale-restore-420.png), [expanded guidance](evidence/extension-runtime-2026-12-01T02-09-25.367Z/extension-verification-guidance-320.png). Private logs remain under `work/goal-cycle-08`.
 
-The regenerated extension ZIP contains 25 files, 454559 bytes, SHA-256 `3fd2035202f74f6c6590d50ccc237bab08957ab64580707a5e76e5bf02b4e214`. Production byte/download checks and release archives remain pending.
+The regenerated extension ZIP contains 25 files, 454559 bytes, SHA-256 `3fd2035202f74f6c6590d50ccc237bab08957ab64580707a5e76e5bf02b4e214`. Vercel deployment `dpl_8FX7QRxHQBuVwqgquYbqVguyfgnT` is Ready. All 34 public files match the staged bytes; eight route/header checks and three missing-resource 404 checks pass. The public download matches all 25 tested files in a 1.6-second browser run. Both previous/current documents pass explicit opt-in, Apply and exact Restore. See [production evidence](evidence/production-cycle08.json).
+
+Only the extension ZIP changed among the public static files. The other 33 files remain byte-identical to cycle07. This is an extension interaction update, not a new sandbox appearance. Existing unpacked installations need their files replaced and extension reloaded. The prior complete production UI suite remains historical evidence; this cycle reran the affected public download and both document flows.
+
+GitHub CI run [46559360694](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46559360694) completed successfully for the exact published runtime.
 
 ## Google re-audit
 

@@ -1,5 +1,47 @@
 # Demo video verification
 
+## R15 — current local revision, December 1, 2026
+
+**R15 supersedes R14 as the latest complete local film.** Its frozen package is `outputs/ClearView-Demo-R15` beside this repository. The earlier pending-render and provisional-coverage notes below remain historical records; they do not describe the current R15 delivery. Public video hosting and final Devpost submission still require separate authorization and eligibility confirmation.
+
+| Artifact property | Verified result |
+| --- | --- |
+| Master | `ClearView-R15-1080p60.mp4` |
+| Geometry and duration | 1920 × 1080; 60 fps; 7,284 frames; 121.4 seconds |
+| Size | 40,299,455 bytes |
+| SHA-256 | `e93581d93bba85554da1a1eddcea26c0ff2fbd7236ad1c673886c33bfd20895c` |
+| Complete captions | Approved 37-cue SRT, SHA-256 `f34b66dddd2122186b4c18aaf0f0836bdac7c604747c921e1a9c33818125d366` |
+
+R15 replaces the medical choice, Apply, fee and bill-result sequence at 32.70–47.20 seconds. The larger review view shows the explicit optional choice and Apply control. Separate fee and result views preserve the $149 fee, unchecked membership, $334 one-time amount, $0 monthly amount and receipt caveat. Warm-paper framing and Atkinson typography remain.
+
+The film retains recorded prototype revisions. Opening and ending footage use `aad848b`; the replacement medical sequence uses `9fb2614`. Other demonstrations retain **Earlier prototype** labels. The recorded six-repair/47-finding extension results are historical observations, not measurements of the current deployed extension. This is not an uninterrupted recording of the latest release.
+
+### Technical and caption evidence
+
+The complete audio/video decode passed without diagnostic errors. All 7,284 H.264 packets and all 5,692 approved AAC packets match their pre-mux sources, including timestamps and recorded side data. The complete Liam/music AAC stream was copied without re-encoding, gain changes or timing changes. The standalone `ClearView-R15-Liam-Narration.mp3` is the original approved VoiceStudio narration; it is not the mixed film soundtrack.
+
+The retained mix measures −14.17 LUFS integrated loudness, −1.37 dBTP true peak and 4.0 LU loudness range. These are analysis-only input measurements, not a normalization operation or a listening test. The complete approved SRT and transcript remain in the package. Editorial text outside the replacement sequence is not a verbatim caption track; use the SRT for full captions.
+
+The renderer retained 94 frozen source bindings. Its pre-encode regression passed 46 exact pixel comparisons, including seven archived anchors. Choice remains at frame 2028 and Apply at frame 2136. The full narration and caption clocks remain unchanged. Pre-encode pixel identity does not establish bit-exact source pixels after lossy encoding.
+
+The earlier technical report's status correctly says its visual/strict review was pending at that stage. The later independent technical, independent visual/strict and bounded lead receipts in the frozen package all pass within their stated scopes. The [R15 delivery evidence](evidence/video-r15-delivery.json) binds these separate receipts and the 17 manifest-listed files; it does not overwrite the earlier report's status.
+
+### Sampled visual scope and holds
+
+The editor inspected 50 periodic encoded samples and eight additional native anchors. The independent critic reviewed all 19 contacts, covering 56 native and 50 grid sample positions, and separately opened ten full-resolution frames. The lead review inspected its recorded bounded contacts. This is sampled review, not every-frame visual inspection or continuous playback.
+
+Strict readable-product coverage is **4,443/7,284 frames, or 60.9967%**. All 229 explicit source holds are excluded once. The result exceeds the 60% house threshold by 72 integer frames; it is not rounded up from a failing result. The three new holds total 92 frames: `[1962,1968)` uses source frame 0, `[2059,2112)` uses source frame 90, and `[2343,2376)` uses source frame 374. Frame 2376 resumes actual source frame 408. The other 137 holds are inherited. A 60 fps file does not imply a new source action in every frame.
+
+Known presentation limits remain. The medical result is visually quiet across the sampled 7.6-second interval `[2376,2832)`; it is genuine mapped source video, not an inserted map freeze. The return to older footage at frame 2832 noticeably reduces product scale. Fine source prose and peripheral controls can be small, clipped or occluded, especially at 640-pixel playback width. Framed product windows remain a disclosed exception to the separate full-bleed house target. Readable coverage does not certify cadence, the no-static-stretch rule, every demo-skill requirement or source UI accessibility.
+
+**Human listening, continuous playback, audience comprehension and perceptual motion/audio synchronization remain UNKNOWN.** No full workflow, subjective fluidity or rights-clearance guarantee follows from these receipts. The existing Figma storyboard belongs to the earlier workflow; this package does not assert that the board was updated to R15. No new Instagram rewatch or Blender scene is claimed here.
+
+Required source attribution and its limits are preserved in [R15 credits](VIDEO_R15_CREDITS.md), copied from the frozen package. The W3C teaching page, copyright notice, status and license remain identified. Reference-voice redistribution rights and applicable Limora output-rights scope remain UNKNOWN. The package is for local review; no public video upload or final submission is implied.
+
+## Historical checkpoints
+
+The dated records below preserve the state and limitations of earlier revisions. Their statements that R14 was current or that a full render was pending are superseded by the R15 section above.
+
 ## V13 native assembly checkpoint — November 30, 2026
 
 The wrapper verifies 94 dependencies and all7284 frame mappings.46 exact pre-encode comparisons pass, including seven archived R14 anchors. Three encoded transition proofs cover144 frames. The editor reviewed41 encoded samples and three native frames; parent and independent review accepted the sampled boundaries. The approved medical capture remains a recorded earlier revision, not current product footage.

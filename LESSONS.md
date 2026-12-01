@@ -135,3 +135,9 @@
 - Export tests must keep object-URL stubs alive until their owned delayed revocations complete. Fast standalone tests concealed the timer leak; the integrated suite exposed it. Preserve the original failing log.
 - Record monitored process activity, not just startup samples. Earlier short video proofs had no encoder/decoder samples. OS per-process peak memory cannot be summed into a simultaneous peak, but an individual measured peak exceeding the budget must fail.
 - Monitoring/logging errors must never skip cleanup of exact owned child handles. Independent fault tests found this before the new media pipeline was approved.
+
+## Cycle08: focus recovery must yield to the user
+
+A recovery action can remove its own trigger after a successful asynchronous scan. ClearView now returns keyboard focus to the refreshed summary only when the same recovery request still owns that intent. Cancel the intent when the user tabs, focuses/clicks elsewhere, leaves the panel, changes the source tab or supersedes the request. Also cancel on the source-confirmation mismatch before its activation callback arrives. A real browser test pauses a real scan response, moves focus with Tab and verifies that completion preserves that control. A separate keyboard test verifies the refreshed heading and visible3px ring. These checks do not establish human screen-reader usability.
+
+Optional verification instructions may use native details when immediate recovery and financial/consent/Restore limits stay visible. The browser gate checks the disclosure by keyboard,44px-or-larger target,7:1 text contrast and unchanged source selection. Do not treat a screenshot scrolled to a card as proof that its action is visible from the page top.

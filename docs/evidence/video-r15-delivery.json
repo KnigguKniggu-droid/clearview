@@ -1,0 +1,246 @@
+{
+  "checkedAt": "2026-12-01T02:15:40.4658992Z",
+  "revision": "R15",
+  "status": "TECHNICAL_AND_SAMPLED_VISUAL_PASS_LISTENING_UNKNOWN",
+  "verificationMethod": "Read frozen package receipts and rechecked every manifest-listed file size/SHA-256; no new render, decode, browser or listening performed for this documentation update",
+  "packagePathRelativeToTaskWorkspace": "outputs/ClearView-Demo-R15",
+  "deliveryManifestSha256": "b84fcec859ea49f5f5f7353a2ce2bba5a4384b636415052082298b6da2cddb74",
+  "manifestCreatedAt": "2026-11-30T20:11:33.163701-06:00",
+  "packageFilesVerified": 17,
+  "geometry": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "frames": 7284,
+    "durationSeconds": 121.4
+  },
+  "masterSha256": "e93581d93bba85554da1a1eddcea26c0ff2fbd7236ad1c673886c33bfd20895c",
+  "audio": {
+    "completeApprovedStreamCopied": true,
+    "sourceMixSha256": "ca23b11af61e1db428c53a4b9a347390f8d0e0afb1705b0da7ad87fd975bf45f",
+    "packetCount": 5692,
+    "rawProbeBytesEqualIncludingSideData": true,
+    "audioReencoded": false,
+    "measuredInputLoudness": {
+      "integratedLUFS": -14.17,
+      "truePeakDBTP": -1.37,
+      "loudnessRangeLU": 4.0
+    },
+    "standaloneNarration": "Original approved VoiceStudio narration MP3, not the mixed movie soundtrack",
+    "humanListening": "UNKNOWN"
+  },
+  "captions": {
+    "completeApprovedSrtRetained": true,
+    "sha256": "f34b66dddd2122186b4c18aaf0f0836bdac7c604747c921e1a9c33818125d366",
+    "editorialTextIsVerbatimCaptions": false
+  },
+  "technical": {
+    "originalReportStatus": "PASS_TECHNICAL_PENDING_FINAL_VISUAL_AND_STRICT_READABILITY",
+    "independentStatus": "PASS_INDEPENDENT_FINAL_TECHNICAL_AUDIT_VISUAL_READABILITY_SEPARATE",
+    "videoPackets": 7284,
+    "videoPacketRawProbeEquality": true,
+    "fullAudioVideoDecode": {
+      "recordedExit": 0,
+      "stderrBytes": 0,
+      "ownedProcessExitVerified": true
+    },
+    "reportSha256": "90d46cc459b3225c2a42d9e44b58a8861f0520a56c35d2d3ac08b5340e5bb19e",
+    "sourceFrameMapSha256": "d6bebb02b5494b369ae744aae54713040a4c01da0f099c9fa6a80aad4a25f2ee"
+  },
+  "sampledVisual": {
+    "independentStatus": "PASS_BOUNDED",
+    "leadStatus": "PASS_BOUNDED_SAMPLE_REVIEW",
+    "contactsViewed": 19,
+    "nativeSamplePositions": 56,
+    "gridSamplePositions": 50,
+    "separateFullResolutionFrames": 10,
+    "blockingFindings": [],
+    "nonBlockingFindings": [
+      {
+        "id": "R15-V1",
+        "finding": "The medical result layout stays visually quiet for about 7.6 seconds in sampled images.",
+        "scope": "Cadence remains separate from the readable-footage pass; continuous playback was not performed."
+      },
+      {
+        "id": "R15-V2",
+        "finding": "The return to older footage at 2832 noticeably reduces the product scale.",
+        "scope": "The observed main amounts remain readable; the earlier-prototype label is visible."
+      },
+      {
+        "id": "R15-V3",
+        "finding": "Fine source prose and some peripheral source controls are small or clipped.",
+        "scope": "The pass concerns main demonstrated actions and amounts, not all website text."
+      }
+    ]
+  },
+  "strictReadable": {
+    "status": "PASS_SAMPLED_STRICT_READABILITY",
+    "includedFrames": 4443,
+    "totalFrames": 7284,
+    "includedPercent": 60.99670510708401,
+    "excludedExplicitHoldFrames": 229,
+    "newExplicitHoldFrames": 92,
+    "newHoldDeductionCount": 1,
+    "minimumIntegerFramesFor60Percent": 4371,
+    "marginFrames": 72
+  },
+  "newSourceHoldRanges": [
+    {
+      "start": 1962,
+      "actualSourceFrame": 0,
+      "endExclusive": 1968
+    },
+    {
+      "start": 2059,
+      "actualSourceFrame": 90,
+      "endExclusive": 2112
+    },
+    {
+      "start": 2343,
+      "actualSourceFrame": 374,
+      "endExclusive": 2376
+    }
+  ],
+  "historicalFootage": {
+    "openingAndEndingRevision": "aad848b",
+    "medicalReplacementRevision": "9fb2614",
+    "otherScenes": "Earlier prototype labels retained",
+    "currentReleaseCoverage": "UNKNOWN_NOT_A_CURRENT_RELEASE_RECORDING"
+  },
+  "limits": [
+    "All 56 native and 50 grid sample positions were viewed through 640px contact tiles. Ten native PNGs were also viewed separately at their full 1920x1080 source dimensions. Every frame was not visually read.",
+    "Continuous playback, human listening, audience comprehension and perceptual motion/audio synchronization remain UNKNOWN. Shared decode and audio measurements do not establish listening.",
+    "The medical result layout is visibly quiet across the sampled 2376:2832 interval (7.6 seconds). That interval is genuine mapped source video, not an inserted map freeze. Its main amounts remain readable. This review does not certify cadence or the separate no-static-stretch house rule.",
+    "The included set excludes all 229 explicit map holds. The 92 new holds are deducted once. The old 73-frame medical and 64-frame ending holds remain excluded.",
+    "The film uses framed product windows. The separate full-bleed S>=30% house target is not claimed. This retains the previously disclosed project-specific framing convention.",
+    "Historical source UI retains small explanatory prose, sticky-header occlusion and peripheral clipping. Transient disabled controls have reduced contrast. This does not certify source UI accessibility or universal text readability.",
+    "Frame 2831 to 2832 returns from larger new proof panels to a smaller older workspace. The scale change is noticeable but preserves the main 334/0 amount evidence. It is not presented as one uninterrupted current-version recording.",
+    "Older scenes carry Earlier prototype labels. The replacement medical proof carries Recorded demonstration / Simulated sample. The six-repair and 47-finding claims remain bound to the earlier extension take, not current live-site results.",
+    "Pre-encode mapping/contrast checks do not prove bit-exact source pixels in the lossy encoded master. No new codec, browser or renderer process was run by this reviewer.",
+    "Coverage has a 72-frame integer margin above 60%. The result is not rounded up from a failing value and does not certify every demo-skill rule."
+  ],
+  "scopeExclusions": [
+    "Continuous-motion/cadence approval",
+    "Human audio listening",
+    "Universal source UI accessibility certification",
+    "All demo-skill requirements passing",
+    "Publication or submission approval"
+  ],
+  "credits": {
+    "publicCopy": "docs/VIDEO_R15_CREDITS.md",
+    "exactPackageBytesRetained": true,
+    "sha256": "8f9027fe8f77165b5394ad1451a489f08f957ceac1806ef9b25ecfbd99d5a2eb",
+    "referenceVoiceRedistributionRights": "UNKNOWN",
+    "limoraOutputRightsScope": "UNKNOWN",
+    "comprehensiveRightsClearanceClaimed": false
+  },
+  "distribution": {
+    "scope": "LOCAL_REVIEW_ONLY",
+    "publicVideoHosting": "REQUIRES_SEPARATE_AUTHORIZATION",
+    "finalDevpostSubmission": "REQUIRES_SEPARATE_AUTHORIZATION_AND_ELIGIBILITY_CONFIRMATION"
+  },
+  "files": [
+    {
+      "path": "ClearView-R15-1080p60.mp4",
+      "bytes": 40299455,
+      "sha256": "e93581d93bba85554da1a1eddcea26c0ff2fbd7236ad1c673886c33bfd20895c",
+      "matched": true
+    },
+    {
+      "path": "ClearView-R15-Liam-Narration.mp3",
+      "bytes": 1816103,
+      "sha256": "c70b9340c1373429fb0e4ddb678a098aeba7bb963f0d8873c78f3410f1f3dbbb",
+      "matched": true
+    },
+    {
+      "path": "ClearView-R15-Poster.png",
+      "bytes": 454323,
+      "sha256": "067504091fd6ffe0d6a4b3a84348526449d2bb262d9bfeaeeca336adc83685d2",
+      "matched": true
+    },
+    {
+      "path": "ClearView-R15-Storyboard.jpg",
+      "bytes": 450609,
+      "sha256": "62b4245dcdf34db2bb267fbac9cd3d72b412efd5eafb5fd5275006b941a284b4",
+      "matched": true
+    },
+    {
+      "path": "ClearView-R15-transcript.txt",
+      "bytes": 2069,
+      "sha256": "1c315b85cb5cb6b87ded4d22c9dec844e700619c0e4c447bcf7cc428aa12c0e9",
+      "matched": true
+    },
+    {
+      "path": "ClearView-R15.srt",
+      "bytes": 3338,
+      "sha256": "f34b66dddd2122186b4c18aaf0f0836bdac7c604747c921e1a9c33818125d366",
+      "matched": true
+    },
+    {
+      "path": "CREDITS.md",
+      "bytes": 1367,
+      "sha256": "8f9027fe8f77165b5394ad1451a489f08f957ceac1806ef9b25ecfbd99d5a2eb",
+      "matched": true
+    },
+    {
+      "path": "QA_SCOPE.md",
+      "bytes": 3403,
+      "sha256": "c0299819a2a72257fb697b010448d34f0df08979390d6f6430cb00c274e75d9b",
+      "matched": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 2591,
+      "sha256": "d33b6781f121365e2475ecd92f4a8fec3659e58c001d48b66ee8368978550832",
+      "matched": true
+    },
+    {
+      "path": "verification/editor-review.json",
+      "bytes": 6533,
+      "sha256": "47ceedd15040eeaa687fc11928f8b1e7aa29691d4d0e1f7a27cdbbc98dccad19",
+      "matched": true
+    },
+    {
+      "path": "verification/image-receipt.json",
+      "bytes": 624,
+      "sha256": "332e41b697dc92287f95a8bc961ea056d80c323fa80caff3fe5a129ededb59b3",
+      "matched": true
+    },
+    {
+      "path": "verification/independent-technical-audit.json",
+      "bytes": 4951,
+      "sha256": "b8a87af0aab75262a712e96d7fd1bb74ca3b33cd9136c8c96a16dc3281b1dff8",
+      "matched": true
+    },
+    {
+      "path": "verification/independent-visual-audit.json",
+      "bytes": 16114,
+      "sha256": "a001007ec2fc64d77ed5dd3c8737e2f00d26fa3eeea7e19718e2fac155ffab3d",
+      "matched": true
+    },
+    {
+      "path": "verification/lead-review.json",
+      "bytes": 1856,
+      "sha256": "be7d1344c010f0a921a214de7753c69082edf6fc82ce11072264bb6a132d2a1a",
+      "matched": true
+    },
+    {
+      "path": "verification/strict-readable-coverage.json",
+      "bytes": 8999,
+      "sha256": "c3e4aac03c8f13d13f01836fcf884d03231073871775b5306230911a5bcd2bb3",
+      "matched": true
+    },
+    {
+      "path": "verification/supporting-files.json",
+      "bytes": 1504,
+      "sha256": "c8edcd320e5cc901714f46cb17db6f30b65686a9976837a9e1b2ac43fb96934d",
+      "matched": true
+    },
+    {
+      "path": "verification/technical-report.json",
+      "bytes": 42243,
+      "sha256": "90d46cc459b3225c2a42d9e44b58a8861f0520a56c35d2d3ac08b5340e5bb19e",
+      "matched": true
+    }
+  ]
+}

@@ -52,7 +52,7 @@ Test comprehension and keyboard/screen-reader workflows with intended participan
 
 ## Built with and assistance
 
-TypeScript, React, Vite, Tailwind CSS, Lucide, npm workspaces, Vitest, JSDOM, Chrome Manifest V3, and ECC-assisted development. Codex assisted implementation, research, tests, and review. Model critique is not expert endorsement or a participant study. Video preparation used Figma, Blender, and VoiceStudio Liam narration; R14's manifest records the exact media and technical evidence. Teaching-page content does not imply W3C endorsement. Review artwork and third-party provenance before publication.
+TypeScript, React, Vite, Tailwind CSS, Lucide, npm workspaces, Vitest, JSDOM, Chrome Manifest V3, and ECC-assisted development. Codex assisted implementation, research, tests, and review. Model critique is not expert endorsement or a participant study. Video preparation used Figma, Blender, and VoiceStudio Liam narration; R15's manifest records the exact media and technical evidence. Teaching-page content does not imply W3C endorsement. Review artwork and third-party provenance before publication.
 
 ## Submission fields
 
@@ -63,7 +63,7 @@ TypeScript, React, Vite, Tailwind CSS, Lucide, npm workspaces, Vitest, JSDOM, Ch
 | Code/setup | https://github.com/KnigguKniggu-droid/clearview |
 | Context/screenshots | https://clearview-brown.vercel.app/review/ |
 | Extension preview | https://clearview-brown.vercel.app/downloads/clearview-extension.zip |
-| Video | Local R14 passes technical and sampled-frame review: 121.4 seconds at 1080p60. Current-release opening/ending; earlier action footage labeled. No public upload. |
+| Video | Local R15 passes technical and bounded sampled-frame review: 121.4 seconds at 1080p60. Revised medical action/fee/result framing; historical captures labeled. Human listening and continuous playback UNKNOWN. No public upload. |
 | Team members | Kartikeya Lathi — supplied by the owner |
 | Eligibility | PENDING — each participant must confirm against current event rules |
 | Verification | https://github.com/KnigguKniggu-droid/clearview/blob/main/docs/VERIFICATION.md |

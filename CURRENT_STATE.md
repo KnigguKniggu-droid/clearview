@@ -1,4 +1,16 @@
-## Active continuous-improvement goal — cycle 07, November 30
+## Active continuous-improvement goal — cycle 08, November 30
+
+This section supersedes the release/media checkpoints below. Runtime `09e61fba92cb9248e995ea834857503925270810` is pushed and live. Vercel `dpl_8FX7QRxHQBuVwqgquYbqVguyfgnT` is Ready. The extension now offers a nearby52px **Scan this page again** for stale reports. Guarded keyboard focus recovery does not steal focus after user movement or a source change. Detailed keyboard/label guidance is expandable; financial, consent and Restore warnings remain visible.
+
+Verified:343 tests/lint/types/build;49 real unpacked extension checks;39fallback;46localbrowser40.9s. Public34files/8routes/3missing404s;25entry exactZIP download1.6s;2old/currentdocuments opt-in/Apply/exactRestore. ZIP454559bytes SHA3fd2035202f74f6c6590d50ccc237bab08957ab64580707a5e76e5bf02b4e214. OnlyZIP changed;33webfiles byte-identical. Next stage predecessor W/work/vercel-goal-cycle-08. RuntimeCI46559360694 completed successfully. Root reviewed320/420stale panels and320expanded guidance. Onboarding audit found no required copy change. See docs/GOAL_CYCLE_08.md and docs/evidence/production-cycle08.json.
+
+The original Google AI conversation **Audit Clearview Accessibility Copy** received three actualUIimages and R15storyboard. It reported no new visible defect in the samples. Root rejected claims of no scrolling from panel top and no clipping throughout the entirefilm, and sent those limits back. Human playback was recommended; it remains UNKNOWN. No replacement conversation was created. Private review: work/goal-cycle-08/google-review.md.
+
+R15 is now complete for local review in parentoutputs/ClearView-Demo-R15. Movie SHAe93581d93bba85554da1a1eddcea26c0ff2fbd7236ad1c673886c33bfd20895c,40299455bytes,7284frames,1920x1080/60fps,121.4s. Full decode and all7284video/5692AAC packet identities pass. WholeapprovedLiamAAC/SRT retained; measured-14.17LUFS/-1.37dBTP. Independent technical and bounded finalvisual reviews pass;106sampled positions plus10nativeframes reviewed. Strictreadable4443/7284=60.9967%,all229holds excluded.17deliveryfiles independently hash-checked. Manifestb84fcec859ea49f5f5f7353a2ce2bba5a4384b636415052082298b6da2cddb74. Historicalcapturelabels,quietresultpacing,smallsourceprose,framed-footageexception remain. No completecadence,continuousplayback orhumanlistening claim. Earlier memoryrefusal preserved; laterunchangedguardadmittedandcompleted. All ownedmediajobsclosed.
+
+Goal remains active. Human AT, actualbrowserzoom, comprehension, listening and nativeowner-installed finalApply/Restore remain UNKNOWN. Publicfilmhosting/finalDevpost still require separateauthorization andstudent/legal-majorityeligibilityconfirmation.
+
+## Historical cycle 07, November 30
 
 This section supersedes older release summaries below. Runtime `036753b1a58583db9eb03feebd87cc90965b37a4` is pushed and live. Vercel `dpl_Hbt5Q9sxD2sof25ki3mEPSDfv8vB` is Ready. After a failed or timed-out page change, retained counts, amounts, scores and result text now explicitly describe the previous scan. Rescan is required. Fully successful nonempty Apply keeps one complete polite status message, with the redundant lower copy removed. Partial/skipped/conflicted/Restore outcomes remain available. Financial opt-in, source binding and conflict-aware Restore are unchanged.
 
