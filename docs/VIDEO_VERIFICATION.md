@@ -1,4 +1,14 @@
-## Cycle 21 — current complete local review candidate
+## Cycle 22 — current local review candidate
+
+The 121.4-second 1080p60 candidate keeps the complete Review control visible in the opening and retains the accepted closing improvement. All 300 opening pre-encode hashes match the accepted proof; all 6,984 retained hashes match the cycle 21 baseline. Full decode, timestamps, BT.709 metadata and copy-mux packet identity pass. The original Liam audio and all 37 caption cues remain unchanged. See [cycle 22 results](GOAL_CYCLE_22.md) and [bound evidence](evidence/cycle22.json).
+
+Independent final sampled review accepted the scoped repair after viewing 21 contact sheets and 27 standalone native/640px images. Root also accepted its bounded final review. The same Google conversation reviewed actual final frame 299 at native and 640px sizes and reported no specific visible blocker. The sampled principal-information classification is 4,443/7,284 frames, or 60.9967%, with zero ending credit. This does not certify every frame, all source text, the separate full-bleed house target or accessibility conformance.
+
+The corrected player passes 11 built checks and 30 mock controller/server checks. Nine HTTP file checks, two media ranges, HEAD and missing-route behavior pass for the corrected package. Short native play/pause, caption-toggle and seek checks across the historical cut pass. These are bounded technical observations. Human listening, audio perception, continuous perceptual playback and comprehension remain UNKNOWN.
+
+Fine source prose, inherited fades and historical transitions remain disclosed limits. The recordings do not form one uninterrupted current-version workflow. The candidate remains local; public hosting and final submission remain separate. Cycle 21 and R15 are preserved. The historical sections below retain their dated findings, including the opening clipping that cycle 22 now repairs.
+
+## Cycle 21 — preceding local review candidate (historical)
 
 The new 121.4-second 1080p60 candidate repairs the closing Review-control obstruction. All 6,740 earlier pre-encode hashes match R15 and all 544 ending hashes match the accepted proof. Full decode, timestamps, color metadata, copy-mux packet identity and measured audio levels pass. Original Liam audio and 37 caption cues remain unchanged. The separate captioned player passes its package and local HTTP checks. See [cycle 21 results and remaining limits](GOAL_CYCLE_21.md) and [bound evidence](evidence/video-cycle21.json).
 

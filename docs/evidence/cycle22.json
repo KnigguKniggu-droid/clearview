@@ -1,0 +1,89 @@
+{
+  "cycle": 22,
+  "runtimeRevision": "332913fba64eac6b6cca01c9b7dea05140dc7372",
+  "deployment": "dpl_7i49GCKkn9f5AoMC8CavkbF5WiPP",
+  "verification": {
+    "unitAndDeploymentTests": 458,
+    "localBrowserTests": 81,
+    "productionBrowserTests": 81,
+    "servedFiles": 38,
+    "htmlRoutes": 8,
+    "missing404s": 3,
+    "compatibilityFlows": 2
+  },
+  "video": {
+    "status": "ACCEPTED_FOR_LOCAL_REVIEW_WITH_RECORDED_LIMITS",
+    "movieSha256": "07842858f84020ad8b3746f1fcb4d54852dcb49069858b5306e78cb592ce811c",
+    "technicalReportSha256": "2ecbef865cde033bad43bb10efeda687461435c03e2a3f516470cb47ed446667",
+    "rootReviewSha256": "0c90153a1399f9afc4b39e8053ed21fc5e336a8826b9906ec7c5ee78add4ea3e",
+    "independentReviewSha256": "8c145828d12b2e2777886c10d74ff9083aebf6fa98a7cbc8efcca1729b99f802",
+    "coverage": {
+      "included": 4443,
+      "total": 7284,
+      "percent": 60.99670510708401,
+      "basis": "SAMPLED_PRINCIPAL_INFORMATION_HOUSE_CLASSIFICATION",
+      "endingCredit": 0
+    },
+    "humanListening": "UNKNOWN",
+    "continuousPerceptualPlayback": "UNKNOWN",
+    "publicVideoHosting": "NOT_AUTHORIZED",
+    "bytes": 40105555,
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "fps": 60,
+    "frames": 7284,
+    "durationSeconds": 121.4,
+    "openingMatches": 300,
+    "retainedMatches": 6984,
+    "videoPackets": 7284,
+    "aacPackets": 5692,
+    "captionCues": 37,
+    "analysisOnlyInputLevels": {
+      "LUFS": -14.17,
+      "dBTP": -1.37,
+      "LRA": 4.0
+    }
+  },
+  "image": {
+    "path": "video-cycle22-opening-299.png",
+    "sha256": "4322a739c4928a2425677127d58abe6103aa841ca1c85810c8510b0137292ff4"
+  },
+  "player": {
+    "manifestSha256": "8553f155dfe0ab7ae6853e37ba1c42008ce5f3653019a1b0a4cf717e0d988565",
+    "builtStaticChecks": 11,
+    "mockChecks": 30,
+    "httpFiles": 9,
+    "httpRanges": 2,
+    "nativeShortKeyboardPlayback": "PASS_SCOPED",
+    "continuousPerceptualPlayback": "UNKNOWN"
+  },
+  "privateEvidenceBindings": {
+    "verify.log": "3f5303c5cfd28af68c4eec7ac4d08330523d4ae53db804cf08f0198203e4b6e9",
+    "browser-local.log": "f4a276fc812363f14a5f9054e9f471c86f27c0ea9bfec1ba1a8704d3cb319c6c",
+    "browser-production.log": "6e337630521d01ddf5349d19811f65f7cea27123ebac0aa11ec110a45b8c4801",
+    "REPORT_CONTEXT_NATIVE_QA.md": "5bf86247b3078617d8a9bb8616f8ae5071abcd1334e4e5a66159ca8a2c366de8",
+    "PLAYER_FINAL_NATIVE_QA.md": "5bb66e4388c7aaaefe42d06eb712961c0d1c31d5d4a58eeae7e7b7ae80147022",
+    "FULL_CANDIDATE_VISUAL_REVIEW.md": "8c145828d12b2e2777886c10d74ff9083aebf6fa98a7cbc8efcca1729b99f802",
+    "RECOVERY_CODE_REVIEW.md": "9e7b87c350cc531e3ec8c4da7abceb1cebf2527475c0c1cdcfcaa3f3efa13d49",
+    "GOOGLE_REVIEW.md": "c7bfae19d08931e50317ed5ef90d2f5c514ef440274d32ef3c26b9305c8056db"
+  },
+  "limits": [
+    "Recorded origin is imported data, not authenticated provenance.",
+    "No full WCAG conformance, human listening, comprehension or assistive-technology claim.",
+    "No new owner-installed Chrome test this cycle; extension unchanged.",
+    "Public video hosting and final submission require separate authorization and eligibility confirmation."
+  ],
+  "runtimeCI": {
+    "id": 46612357680,
+    "headSha": "332913fba64eac6b6cca01c9b7dea05140dc7372",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "localDelivery": {
+    "filesVerified": 12,
+    "frozenR15FilesVerified": 17,
+    "manifestSha256": "443d5986efdb3727e57cb25431a1cb5790faafdf77f975c61dc58f204f2e505f"
+  }
+}
