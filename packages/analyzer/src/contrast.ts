@@ -176,27 +176,44 @@ function hasUnmeasuredImage(element: Element): boolean {
     return true;
   }
 }
-export function getContrastRatio(element: Element): number | null {
+function hasUnsupportedPaint(element: Element): boolean {
   for (let current: Element|null=element;current;current=current.parentElement) {
     const style=styleOf(current);
-    if (style.backgroundImage && style.backgroundImage !== 'none' || style.filter && style.filter !== 'none' || style.mixBlendMode && style.mixBlendMode !== 'normal') return null;
+    if (style.backgroundImage && style.backgroundImage !== 'none' || style.filter && style.filter !== 'none' || style.mixBlendMode && style.mixBlendMode !== 'normal') return true;
   }
-  if (hasUnmeasuredImage(element)) return null;
+  return false;
+}
+// This candidate ignores IMG paint. Never report it without the image guard.
+function cssContrastRatio(element: Element): number | null {
   const color=parseColor(styleOf(element).color || 'black');
   if (!color) return null;
   const foreground=pixel(element,color),background=resolveBackground(element);
   return foreground && background ? contrastRatio(foreground,background) : null;
 }
+export function getContrastRatio(element: Element): number | null {
+  if (hasUnsupportedPaint(element)) return null;
+  if (hasUnmeasuredImage(element)) return null;
+  return cssContrastRatio(element);
+}
+function contrastBelow(element: Element, threshold: number): number | null {
+  if (hasUnsupportedPaint(element)) return null;
+  const candidate=cssContrastRatio(element);
+  // Both a sufficient CSS ratio and image-unknown yield no low-contrast finding.
+  // Read image geometry only when it can change that decision. All state is fresh.
+  if (candidate === null || candidate >= threshold) return null;
+  return hasUnmeasuredImage(element) ? null : candidate;
+}
 export function isLowVisibility(element: Element): boolean {
-  const ratio=getContrastRatio(element);
-  return parseFloat(styleOf(element).fontSize || '16') < 11 || effectiveOpacity(element) < .75 || ratio !== null && ratio < 4.5;
+  if (parseFloat(styleOf(element).fontSize || '16') < 11 || effectiveOpacity(element) < .75) return true;
+  const ratio=contrastBelow(element,4.5);
+  return ratio !== null && ratio < 4.5;
 }
 export function auditContrast(root: AuditRoot, targets = elements(root)): AuditFinding[] {
   return targets.flatMap(element => {
     if (!isVisible(element) || !ownText(element)) return [];
     const style=styleOf(element),size=parseFloat(style.fontSize || '16'),weight=style.fontWeight;
     const threshold=size>=24 || size>=18.66 && (Number(weight)>=700 || weight==='bold') ? 3 : 4.5;
-    const ratio=getContrastRatio(element);
+    const ratio=contrastBelow(element,threshold);
     if (ratio===null || ratio>=threshold) return [];
     return [finding(element,'WCAG-1.4.3','accessibility','warning','Text is difficult to read',`Measured contrast is ${ratio.toFixed(2)}:1; this text needs at least ${threshold}:1.`, 'Safe Mode adds readable, high-contrast styling.',true,`${ownText(element)} (${ratio.toFixed(2)}:1)`)];
   });

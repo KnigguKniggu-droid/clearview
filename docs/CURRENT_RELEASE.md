@@ -1,5 +1,7 @@
 # Current verified release — December 1, 2026
 
+**Latest local candidate:** [Cycle57](GOAL_CYCLE_57.md), build `cv-dab1a38c8d1b1045`, passed 837 unit/deployment tests, lint, types, build, 102 web tests and 65 installed-extension regression checks. It reduces unnecessary image geometry work while preserving all 42 compared reports. Both image-heavy timing improvements and the unexplained first-pair no-image regressions are recorded. This candidate is not publicly deployed. Same-account Vercel sign-in refresh approval remains pending. The public app and download below remain Cycle49.
+
 **Deployment notice:** [Cycle53](GOAL_CYCLE_53.md) is verified locally and its [runtime source is on GitHub](https://github.com/KnigguKniggu-droid/clearview/commit/8cfbf0afc9f5291126d6154ad58eab74c4652c45). Its production deployment failed with `Not authorized`. The new build `cv-dc7dfa06989cefbe` is **not confirmed live**. The public deployment and download described below remain Cycle49. Read access to the existing Vercel account and project still works; the deployment rejection's cause remains UNKNOWN. No credentials or permissions changed.
 
 Cycle53 passed 813 unit/deployment tests, lint, types, build, 102 local web tests and targeted installed-extension recovery, contrast, stale-source and association checks. It corrects guessed image-backed contrast and first-scan recovery wording. These results do not substitute for the pending public deployment check.

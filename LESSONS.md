@@ -1,3 +1,11 @@
+## Verified cycle57 lessons
+
+- Skip expensive geometry only when it cannot alter the supported result. Keep UNKNOWN handling and fresh repair checks intact; a passing CSS ratio over an image is not proof of readable text.
+- Compare complete reports, financial source mappings and selected-state preservation alongside timing. Remove only the documented volatile field from equality checks.
+- Retain adverse controls and run order. A reversed-order result can establish non-repetition; it cannot identify GC, JIT, load or scheduling as the cause of an earlier slowdown.
+- Empty Long Tasks observations are UNKNOWN coverage, not proof of zero blocking. Synthetic scan timing is not field INP, assistive-technology speech or human responsiveness.
+- Freeze and hash the verified build. Distinguish local evidence, pushed source, CI and served public bytes; a failed publication leaves the previous release current.
+
 ## Verified cycles52–55 lessons
 
 - Ancestor background colors cannot establish text contrast over a sibling image. Return UNKNOWN for unsupported image overlap and explain that no warning does not establish readable text. Preserve proven opaque solid-color failures.
