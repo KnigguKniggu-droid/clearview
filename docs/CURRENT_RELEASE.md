@@ -2,19 +2,21 @@
 
 This record supersedes earlier release summaries. The [continuous audit plan](CONTINUOUS_AUDIT_PLAN.md) covers interface, visual, audio, functional, accessibility, research and delivery work.
 
-- Runtime: [8e56a9d138856d925d9c9f535ed90ce64f6b489c](https://github.com/KnigguKniggu-droid/clearview/commit/8e56a9d138856d925d9c9f535ed90ce64f6b489c).
-- [Live app](https://clearview-brown.vercel.app/). Vercel `dpl_NnPzwHgm2vnCY6bcKL2toHc73E68` is Ready.
-- Large amounts retain readable cents and complete billing suffixes. Typography scales with real browser zoom. Extreme values wrap between comma groups when user text spacing requires it. Exact source quotes, financial opt-in, source binding and conflict-aware Restore remain intact.
-- Verification: **604 unit/deployment tests**, lint, types and builds; **100 local and 100 production browser tests**; **152 local and 152 production receipt-zoom checks**; **49 final extension amount/zoom checks**. Analyzer source did not change; prior coverage is not presented as a new local measurement.
-- Local/public release checks: **39 byte-matched files**, eight routes, three missing-resource 404s and two previous/current explicit-opt-in Apply/Restore flows.
-- [Runtime CI 46653446026](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46653446026) completed **SUCCESS**, including both new actual-zoom regressions. Two earlier API retrievals returned HTTP504; a later successful fetch confirmed the exact runtime result.
+- Runtime: [c2037147ab37c2154457b7196d0d918999655468](https://github.com/KnigguKniggu-droid/clearview/commit/c2037147ab37c2154457b7196d0d918999655468).
+- [Live app](https://clearview-brown.vercel.app/). Vercel `dpl_AmeGjzCPkGSu6EJLLwezWfdUeXkh` is Ready.
+- Previous prices stay visible as source evidence but no longer inflate current totals. A crossed-out $99/month beside a current $55/month now contributes $55, with the $99 listed separately and explained. This is not a verified bill or cancellation claim.
+- Verification: **637 unit/deployment tests**, lint, types and builds; **100 local and 100 production web tests**; **37 actual docked-panel reference-price checks**; **35 changing-page extension checks**. All 319 analyzer tests pass; line coverage is 97.80% and branch coverage is 95.38%.
+- Local/public release checks: **38 byte-matched files**, eight routes, three missing-resource 404s and two previous/current explicit-opt-in Apply/Restore flows.
+- [Runtime CI 46658708581](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46658708581) completed **SUCCESS**, including the new reference-price regression and the existing actual-zoom checks.
 
-The native public guide shows build `cv-a5280861959aeb4b` and its matching addressed download. Existing unpacked installations need updated files, an extension reload and an inspected-page refresh. No permissions expanded. Next staging predecessor: `work/vercel-goal-cycle-32`.
+The native public guide shows build `cv-4c34b80f0193da67` and its matching addressed download. Existing unpacked installations need updated files, an extension reload and an inspected-page refresh. No permissions expanded. Next staging predecessor: `work/vercel-goal-cycle-34`.
 
-Extension payload SHA-256: `a5280861959aeb4b4bcee86e1470421e54c132c7bf3bb0a5e3741869c7c25d11`. Public ZIP: 457821 bytes, SHA-256 `d558dcbf09dc3b25f8fbb3e24bacdce798bce6f4c001142b616717bc6ab38efe`.
+Extension payload SHA-256: `4c34b80f0193da674a5350cb5f4bd6ce68eeb8c6952556f6c8a3910a19593b1b`. Public ZIP: 458257 bytes, SHA-256 `4b2abed8db3fdb92dff267d9ca314a3dfeeff6921ee0b517ee3f020a6cdb6e4a`.
 
-Actual tab zoom was measured through Chrome's zoom API, with per-tab scope and real effective viewport dimensions. Web 400% was 316×238 CSS pixels; extension inspector 400% was 316×226. Docked-panel and popup zoom remain UNKNOWN. The 67 complete extension sample workflows passed on the intermediate typography build; later row-only changes received the final 49-check regression. These scopes are deliberately distinguished. See [cycle32](GOAL_CYCLE_32.md) and [publication evidence](evidence/cycle32/publication.json).
+See [cycle 34](GOAL_CYCLE_34.md), [reference-price evidence](evidence/cycle34/reference-prices.json) and [publication evidence](evidence/cycle34/publication.json). The earlier [actual zoom evidence](GOAL_CYCLE_32.md) remains bound to its tested build. This release changes extraction, not typography; it does not relabel the earlier zoom checks as fresh measurements. Docked-panel and popup zoom remain UNKNOWN.
 
-The same Google AI conversation reviewed actual amount comparisons and player frames. A suggested concern about a partly visible card was separated from ordinary vertical scrolling and tested keyboard navigation. Model advice is not verification or comprehension evidence.
+The separate [cycle 33 private player](GOAL_CYCLE_33.md) now returns from the transcript to the video and reveals fullscreen failure feedback without taking focus. Its 28 focused browser assertions and 49 existing controller/server tests pass. Original players, captions and the accepted 121.4-second Liam 1080p60 film remain unchanged.
 
-The accepted film remains 121.4 seconds at 1080p60 with Liam and 37 captions. The private caption player passed its stated 200%/400% control checks. Native fullscreen failed at all tested zoom levels, and the native menu partly clipped at 400%; the causes and broader compatibility remain unresolved. Human listening, comprehension, AT speech, owner-installed final behavior and whole-WCAG conformance remain UNKNOWN. Owner Chrome access denial remains binding. Public movie hosting and final submission require separate authorization and eligibility confirmation. The goal remains active.
+The same Google AI conversation reviewed actual comparisons. Its claims were checked against local evidence; it mislabeled a 400% player comparison as 100%. Model advice is not verification or comprehension evidence.
+
+Fullscreen rejection remains unresolved. Split-token prices and open-shadow/frame scan coverage remain separate leads. Human listening, comprehension, AT speech, owner-installed final behavior and whole-WCAG conformance remain UNKNOWN. Owner Chrome access denial and the native-window URL-verification denial remain binding. Public movie hosting and final submission require separate authorization and eligibility confirmation. The goal remains active.

@@ -14,7 +14,7 @@ The [WHATWG `s` definition](https://html.spec.whatwg.org/multipage/text-level-se
 
 ## Verification
 
-The test-first analyzer baseline failed 24 of 33 targeted checks. All 33 pass after the correction. All **319 analyzer tests** pass, with **97.80% line coverage** and **95.38% branch coverage**. Integrated verification passes **637 unit/deployment tests**, lint, types and builds. All **100 local web tests** pass. Changing-page extension tests also pass; their exact receipt is retained with this release's private evidence.
+The test-first analyzer baseline failed 24 of 33 targeted checks. All 33 pass after the correction. All **319 analyzer tests** pass, with **97.80% line coverage** and **95.38% branch coverage**. Integrated verification passes **637 unit/deployment tests**, lint, types and builds. All **100 local and 100 production web tests** pass. The **35 changing-page extension checks** also pass; their exact receipt is retained with this release's private evidence.
 
 The actual docked Chrome extension panel passes **37/37 reference-price checks**. The unchanged baseline passed 27 and failed 10. Five reference cases now total `$55`; the CSS-only ancestor/inline-block negative control correctly remains `$154`, because its price is not crossed out. Locate highlights the original node. Save report exports the same quote and exclusion reason. The financial repair choice remains unchecked. Scan, Locate and opening Review dispatch no source input/change/submission events. Tested source controls measure 58.78 CSS pixels high.
 
@@ -22,7 +22,7 @@ The [browser receipt](evidence/cycle34/reference-prices.json) binds the exact bu
 
 ## Review and limits
 
-The same Google AI Mode conversation, **Audit Clearview Accessibility Copy**, `etcMa4HAC72mmtkPnLLmiAQ`, reviewed the measured reproduction and actual before/after images. Its suggested CSS inline-block boundary case was checked against the primary specification and browser result. Model advice is not proof.
+The same Google AI Mode conversation, **Audit Clearview Accessibility Copy**, `etcMa4HAC72mmtkPnLLmiAQ`, reviewed the measured reproduction and actual before/after images. Its suggested CSS inline-block boundary case was checked against the primary specification and browser result. The final image review identified no concrete visible blocker. It mislabeled the player return comparison as 100%; the actual measured captures are 400%. Local evidence controls. Model advice is not proof.
 
 The heuristic does not cover every CSS painting technique or every language. Split currency/digit markup and scanning open shadow roots or same-origin frame contents remain separate unresolved leads. This cycle does not claim that `$55` is a verified bill or complete future obligation. Financial opt-in, source binding and conflict-aware Restore remain intact.
 

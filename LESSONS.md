@@ -309,3 +309,14 @@ For live report exports, compare the complete evidence separately from the inten
 - Distinguish viewport scroll rounding from the reproduced offscreen failure. Preserve failing receipts and document the narrow tolerance; do not weaken semantic focus checks.
 - A reviewer can misread actual images. Google called the renewal rate struck through; the encoded frame shows it separately listed. Correct the model rather than using its approval as evidence.
 - Signal pauses do not establish narration fluidity, word boundaries or human listening. Preserve unchanged accepted media unless a timestamped defect justifies a short proof.
+
+
+## Cycles 33–34: recovery destinations and reference prices
+
+- A successful focus assertion can still target the wrong content. Test what a link promises, the visible destination and the next useful control. Back to video must not land on an introduction.
+- Keep failure status beside its trigger without stealing focus. A delayed error must not scroll away from a new task. Actual zoom needs fractional visual-viewport measurements and a documented physical-pixel tolerance.
+- On the tested in-app browser, repeatedly pressing keys through a video locator can refocus the video after focus leaves its native controls. Null-target native key input preserved the actual sequential route. Do not misreport the discarded locator sequence as a keyboard traversal pass.
+- Crossed-out or explicitly previous prices are reference evidence, not automatically additional current charges. Keep the quote and explain the exclusion; do not infer cancellation or a refund.
+- CSS decoration propagation differs from ordinary inheritance. Atomic inline and out-of-flow boundaries require negative controls. Semantic deletion and visible CSS decoration are separate evidence.
+- Matching text with indexOf can bind an identical sibling amount to the wrong label. Resolve the actual DOM text occurrence before assigning local price context.
+- The same Google reviewer mislabeled an actual 400% comparison as 100%. Measured evidence remains authoritative even when the review approves the result.

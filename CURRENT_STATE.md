@@ -1,3 +1,13 @@
+## Cycles 33–34 authoritative update — December 1, 2026 UTC
+
+Runtime `c2037147ab37c2154457b7196d0d918999655468` is Ready at `dpl_AmeGjzCPkGSu6EJLLwezWfdUeXkh`. Runtime CI 46658708581 completed SUCCESS. Previous/crossed-out prices are kept as evidence and excluded from current totals. Exact quotes, financial opt-in, source binding and conflict-aware Restore remain intact. Build `cv-4c34b80f0193da67` needs updated unpacked files, extension Reload and inspected-page refresh.
+
+Verification: 637 unit/deployment tests, lint/types/build; 319 analyzer tests with 97.80% lines and 95.38% branches; 100 local and 100 production web tests; 37 actual docked-panel reference-price checks; 35 changing-page checks. Local/public checks passed 38 files, eight routes, three missing 404s and two previous/current flows. Current release/evidence: docs/CURRENT_RELEASE.md, docs/GOAL_CYCLE_34.md. Next staging predecessor: work/vercel-goal-cycle-34.
+
+Cycle 33 private player on 4203 corrects Back to video and visible fullscreen-error feedback. It passes 28 focused actual 100%/400% assertions and 49 existing tests; root native in-app traversal also passes. Original 4202/4199 players, captions, Liam and 1080p60 movie remain unchanged. Same Google conversation etcMa4HAC72mmtkPnLLmiAQ retained. Native fullscreen cause, human listening/comprehension/AT speech remain UNKNOWN. Do not retry the native-window URL-verification denial or owner Chrome internal-page denial. Public movie hosting/final submission/eligibility remain pending. Goal ACTIVE.
+
+Next bounded lead: fragmented currency/digit markup, then truthful shadow/frame scope disclosure. See work/goal-cycle-34/NEXT_CYCLE.md. Do not reopen closed checks without a new concern. Final source/archive closure follows in work/goal-cycle-34/CLOSED.md; runtime CI is terminal and must not be repolled. Earlier entries below are historical.
+
 ## Cycle 32 authoritative update — December 1, 2026 UTC
 
 Runtime `8e56a9d138856d925d9c9f535ed90ce64f6b489c` is deployed Ready at `dpl_NnPzwHgm2vnCY6bcKL2toHc73E68`. Actual zoom testing reproduced split cents and a split monthly suffix. Amount-length typography and comma-group wrapping preserve exact values. Extension quoted amounts also wrap within their row without splitting the final cents/cadence group. Source binding, opt-in and conflict-aware Restore remain intact.

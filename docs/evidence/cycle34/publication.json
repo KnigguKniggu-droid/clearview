@@ -1,0 +1,66 @@
+{
+  "status": "PASS_LOCAL_AND_PUBLIC_RELEASE_CHECKS",
+  "runtime": "c2037147ab37c2154457b7196d0d918999655468",
+  "deployment": {
+    "id": "dpl_AmeGjzCPkGSu6EJLLwezWfdUeXkh",
+    "url": "https://clearview-qbqisfn9f-kartikeya-lathi.vercel.app",
+    "readyState": "READY",
+    "target": "production"
+  },
+  "alias": "https://clearview-brown.vercel.app/",
+  "release": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-4c34b80f0193da67",
+    "payloadSha256": "4c34b80f0193da674a5350cb5f4bd6ce68eeb8c6952556f6c8a3910a19593b1b",
+    "sha256": "4b2abed8db3fdb92dff267d9ca314a3dfeeff6921ee0b517ee3f020a6cdb6e4a",
+    "bytes": 458257,
+    "file": "clearview-extension-4c34b80f0193da674a5350cb5f4bd6ce68eeb8c6952556f6c8a3910a19593b1b.zip"
+  },
+  "verification": {
+    "unitAndDeploymentTests": 637,
+    "lintTypesBuild": "PASS",
+    "analyzerTests": 319,
+    "analyzerCoverage": {
+      "lines": 97.8,
+      "statements": 97.8,
+      "branches": 95.38,
+      "functions": 96.96
+    },
+    "localWebTests": 100,
+    "productionWebTests": 100,
+    "referencePriceBrowserChecks": 37,
+    "changingPageExtensionChecks": 35,
+    "localRelease": {
+      "files": 38,
+      "routes": 8,
+      "missing": 3,
+      "cases": 2
+    },
+    "publicRelease": {
+      "files": 38,
+      "routes": 8,
+      "missing": 3,
+      "cases": 2
+    }
+  },
+  "runtimeCI": {
+    "id": 46658708581,
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "c2037147ab37c2154457b7196d0d918999655468",
+    "html_url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46658708581"
+  },
+  "nativePublicGuide": {
+    "build": "cv-4c34b80f0193da67",
+    "addressedDownloadMatches": true
+  },
+  "sameGoogleConversation": "etcMa4HAC72mmtkPnLLmiAQ",
+  "media": "Liam 1080p60 movie unchanged; separate cycle33 private player recovery verified",
+  "limits": [
+    "Controlled browser checks do not establish owner-installed behavior",
+    "Fullscreen cause, human listening, comprehension and AT speech UNKNOWN",
+    "Split-token prices and open-shadow/frame coverage remain separate leads",
+    "Public movie hosting and final submission await separate authorization and eligibility"
+  ]
+}
