@@ -1,0 +1,51 @@
+{
+  "status": "BOUNDED_PROOFS_COMPLETE_FINAL_FILM_HOLD",
+  "sourceRevision": "f33caf685aef300d8ddcf7376e6bb6b01a817d36",
+  "manifestSha256": "f00adfab4af103313885da2258e255394fd39e9a2e45446b0e201e8c90bb3dd1",
+  "filesVerified": 116,
+  "proofs": [
+    {
+      "scene": "medical",
+      "file": "proofs\\2026-11-30T23-50-06.653Z-medical\\medical-native60.mp4",
+      "sha256": "92a5ec0659fa3ec25baf847efa5011bb9b7ebb4c9cbe7e7e6557dc02dd40f7fd",
+      "frames": 360,
+      "fps": 60,
+      "duration": 6,
+      "audio": false,
+      "technicalStatus": "PASS",
+      "sampledVisualStatus": "PASS_SAMPLED_GEOMETRY",
+      "finalCompositionGate": "HOLD_FEE_PHRASE_REQUIRES_CENTERED_SHOT"
+    },
+    {
+      "scene": "internet",
+      "file": "proofs\\2026-11-30T23-54-20.833Z-internet\\internet-native60.mp4",
+      "sha256": "61fa2ffcd6f2ccecadb952c3dee2cd288c573814220b3a7dc9e70c946957372c",
+      "frames": 360,
+      "fps": 60,
+      "duration": 6,
+      "audio": false,
+      "technicalStatus": "PASS",
+      "sampledVisualStatus": "PASS_SAMPLED_GEOMETRY",
+      "finalCompositionGate": "PENDING_CONTEXT_CAVEAT_AND_FULL_TIMELINE_REVIEW"
+    }
+  ],
+  "rootVisualReview": {
+    "medical": [
+      "13 encoded contact samples",
+      "native frames80/259/359",
+      "640px frames80/359"
+    ],
+    "internet": [
+      "13 encoded contact samples",
+      "native frame304"
+    ]
+  },
+  "limits": [
+    "Silent proof clips, not a finished new film.",
+    "Medical fee phrase36.30\u201337.32s requires a centered fee shot.",
+    "Peripheral caveats and context still need framing.",
+    "Current extension three-target result cannot silently replace historical spoken-six segment.",
+    "No continuous playback or human listening claim."
+  ],
+  "originals": "R14 and approved Liam mix remain unchanged."
+}

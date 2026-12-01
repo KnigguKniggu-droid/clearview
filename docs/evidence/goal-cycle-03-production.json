@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-12-01T00:03:23.159452+00:00",
+  "status": "PASS",
+  "sourceRevision": "9fb26142ea68f849014cb21f56caa894f6c84de0",
+  "base": "https://clearview-brown.vercel.app",
+  "passed": 43,
+  "seconds": 56.2,
+  "deploymentId": "dpl_8k9AzyBSjiUTYDukDD8rwXo6dpLR",
+  "deploymentStatus": "Ready",
+  "logSha256": "14e53cae4389bc54453088b570075bda3a96806032f27778e17d64d9367ae8fc",
+  "priorRun": {
+    "passed": 42,
+    "failed": 1,
+    "failure": "Old index-CJiaTFz5.js requested during deployment returned text/html; receipt-due was absent before the header test.",
+    "evidence": "work/goal-cycle-03/production-before-ready",
+    "nextAction": "Investigate retaining prior hashed assets across deployments. This race remains open."
+  }
+}

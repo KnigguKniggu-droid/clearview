@@ -1,6 +1,6 @@
 # Improvement cycle 03 — November 30, 2026
 
-Status: verified locally; publication verification pending.
+Status: published and verified. Runtime `9fb26142ea68f849014cb21f56caa894f6c84de0` is on GitHub and live at https://clearview-brown.vercel.app/.
 
 ## Post-Apply mobile layout
 
@@ -20,8 +20,16 @@ The web receipt now says **Monthly extras unchecked on this page** and **Uncheck
 
 Evidence: [verification receipt](evidence/goal-cycle-03-verification.json). The same **Audit Clearview Accessibility Copy** Google AI conversation received the two actual narrow result screenshots. It found no concrete visible regression in those two screenshots. It cannot establish behavior, participant comprehension, or audio alignment from them. Source evidence and behavioral tests, not model endorsement, establish the reported outcomes.
 
+## Production verification
+
+Vercel `dpl_8k9AzyBSjiUTYDukDD8rwXo6dpLR` is Ready. All 34 static files and five route/header checks pass. All 43 settled-production tests pass in 56.2 seconds. Runtime GitHub CI run [46541496535](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46541496535) succeeds. See [file identity](evidence/goal-cycle-03-deployment.json), [production results](evidence/goal-cycle-03-production.json), and [CI](evidence/goal-cycle-03-ci.json).
+
+The first production run overlapped the alias switch and had one startup failure. Its trace shows the previous HTML requesting `index-CJiaTFz5.js`, which returned `text/html` and triggered the module MIME error. The failed file check, browser trace, and log are preserved. A fresh full suite passed after all current files matched. Retaining previous hashed assets across deployments remains the next reliability task; this passing settled run does not resolve that rollout race.
+
 ## Video work and remaining limits
 
 Cycle02 produced two real six-second 1080p60 proofs on runtime f33caf. Each contains 360 decoded frames and no audio. Root verified all 116 files in the frozen proof manifest and inspected the encoded contact sheets plus native frames. The medical choice and Apply are visible; the internet result shows $55 monthly and $89.99 future renewal separately.
 
 The finished film remains R14 with approved Liam audio. The medical proof hides the fee during Liam's36.30–37.32second fee phrase. A centered-fee shot must resolve that mismatch before composition. Peripheral caveat framing and the historical spoken-six/current-three extension result also remain open. These are explicit gates, not a newly completed film. Human listening, native owner-installed final Apply/Restore, human screen-reader use, and actual browser zoom remain UNKNOWN. Public video upload and final Devpost submission remain pending separate authorization and eligibility confirmation.
+
+Bounded media evidence: [proof receipt](evidence/video-v10-bounded-proofs.json). No media files were publicly uploaded.
