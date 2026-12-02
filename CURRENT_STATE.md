@@ -1,3 +1,11 @@
+# Cycle84 published release — December 2, 2026 UTC
+
+Goal ACTIVE. Runtime source e234319a89ee0004e043bfac0568668e9d350c60 is deployed and publicly verified at https://clearview-brown.vercel.app/. Deployment dpl_7vvt1sxegZrrfrm5idqKp2XyBFxb is Ready; immutable https://clearview-hyfpvdmvf-kartikeya-lathi.vercel.app. Exact CI46888187445 passed all21steps. Public run public-guarded-20261202T133010.405871Z passed40files/8routes/3expectedmissing/2current-C83optinApplyRestorecases; all7ownedmembers closed, bindings/HEAD unchanged. Preserve the initial zero-child memory-admission failure and separate40fileHTTPonly proof. The successful interactive gate used unchanged resource limits after memory recovered. No unrelated model/app was stopped.
+
+Buildcv-0ef6d6fc9817487c; publicZIP465325bytes,SHA5f184247d76902a43f121ffb2833b1909984d9923b3e039d933b5ac2f6b9f0fc. This fixes removed-Review focus recovery and stable Help placement in the extension; it is not a new web theme. Downloading does not update an unpacked installation automatically. See docs/CURRENT_RELEASE.md and docs/GOAL_CYCLE_84.md.
+
+The original Google AI conversation etcMa4HAC72mmtkPnLLmiAQ was recovered and a new C85 response was observed. Its duplicate-recovery-copy critique informed a private proposal. Root rejected wording that assumed a prior scan and named the wrong button. No C85 test or implementation is claimed at this checkpoint. C80 fullmovie/C81 separate audio and human-listening/Figma limits are unchanged. Next staging predecessor outerwork/vercel-goal-cycle-84. No heavy process remains after the public gate. Earlier entries below are historical.
+
 # Cycle84 verified candidate — December 2, 2026 UTC
 
 Goal ACTIVE. A matching source closure/navigation now hands focus from a removed Review to Retry/Scan only while the inspector retains the user's attention. The epoch-bound intent cancels after later focus, pointer, Tab, scroll input, blur, hidden state or source activation. The unchanged Help disclosure now sits directly after Scan, before changing status content. No automatic scan, source activation, financial action or permission was added.

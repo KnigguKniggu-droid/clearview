@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "cycle": 84,
+  "status": "PASS_PUBLISHED_RELEASE_VERIFICATION",
+  "sourceRevision": "e234319a89ee0004e043bfac0568668e9d350c60",
+  "buildId": "cv-0ef6d6fc9817487c",
+  "predecessorRevision": "61bc64c28937a77770de8c7209931584f55f7889",
+  "candidateEvidenceSha256": "dd8801998d560ab3470b6630b1a7e7ece631560f6f3c79f10555f9ffebdf2b41",
+  "ci": {
+    "runId": 46888187445,
+    "jobId": 143484808667,
+    "workflow": ".github/workflows/verify.yml",
+    "sourceRevision": "e234319a89ee0004e043bfac0568668e9d350c60",
+    "status": "completed",
+    "conclusion": "success",
+    "steps": 21,
+    "allStepsSuccess": true,
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46888187445"
+  },
+  "deployment": {
+    "id": "dpl_7vvt1sxegZrrfrm5idqKp2XyBFxb",
+    "readyState": "READY",
+    "target": "production",
+    "immutableUrl": "https://clearview-hyfpvdmvf-kartikeya-lathi.vercel.app",
+    "alias": "https://clearview-brown.vercel.app",
+    "deployExit": 0
+  },
+  "archive": {
+    "sourceFiles": 1483,
+    "sourceBlobsMatchExactHead": true,
+    "sourceArchive": {
+      "file": "ClearView-Source-v1.0.0.zip",
+      "bytes": 102068415,
+      "sha256": "fdd31a4e8cb38621dbd9f1b4e3d4b6bdc587ea6dbe3a90567da87b482528cd0c"
+    },
+    "localExtensionArchive": {
+      "file": "ClearView-Extension-v1.0.0.zip",
+      "bytes": 462219,
+      "sha256": "dcf212964ecf842cf66149fe01b4f4dc75341fae85d56ba8d4e565b4bc3d43dd"
+    },
+    "publicDownloadZip": {
+      "bytes": 465325,
+      "sha256": "5f184247d76902a43f121ffb2833b1909984d9923b3e039d933b5ac2f6b9f0fc"
+    },
+    "extensionPayloadFiles": 25,
+    "extractedPayloadsMatchDist": true,
+    "containerDistinction": "Local extension archive and public download ZIP differ as containers; all 25 extracted payload files match."
+  },
+  "binding": {
+    "sha256": "c15db17f6dc8dc0cc7479a651966930cc2adb19fd1da907d06399a699bd38420",
+    "payloads": 113,
+    "dependencies": 7,
+    "currentHashesMatch": true
+  },
+  "localGate": {
+    "status": "PASS",
+    "harnessExit": 0,
+    "files": 40,
+    "routes": 8,
+    "expectedMissing": 3,
+    "applicationCases": 2,
+    "caseNames": [
+      "current-document",
+      "previous-document"
+    ],
+    "browserClosed": true,
+    "ownedServerClosed": true,
+    "job": {
+      "total": 7,
+      "observed": 7,
+      "active": 0,
+      "terminated": 0,
+      "unobserved": 0
+    },
+    "minimumAvailableBytes": 10523037696,
+    "maximumSampledOwnedRssBytes": 559124480,
+    "cleanupErrors": []
+  },
+  "preservedPublicAdmissionFailure": {
+    "status": "FAIL_BEFORE_CHILD_LAUNCH",
+    "reason": "available RAM below immediate 1.5 GiB floor",
+    "availableBytes": 1305092096,
+    "immediateFloorBytes": 1610612736,
+    "children": 0,
+    "cleanupErrors": [],
+    "inputsAndHeadUnchanged": true
+  },
+  "interimHttpOnly": {
+    "status": "PASS_STATIC_FILES_ONLY",
+    "files": 40,
+    "currentFiles": 39,
+    "retainedFiles": 1,
+    "browserLaunched": false,
+    "interactiveBehavior": "NOT_TESTED",
+    "supersededForInteractiveClosureBy": "Later guarded public browser PASS; this HTTP result remains static evidence only."
+  },
+  "publicGate": {
+    "status": "PASS",
+    "harnessExit": 0,
+    "origin": "https://clearview-brown.vercel.app",
+    "files": 40,
+    "routes": 8,
+    "expectedMissing": 3,
+    "applicationCases": 2,
+    "cases": [
+      {
+        "name": "current-document",
+        "status": "PASS",
+        "defaultFinancialOptIn": false,
+        "exactCapturedSourceRestore": true,
+        "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+        "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+        "errors": [],
+        "failures": []
+      },
+      {
+        "name": "previous-document",
+        "status": "PASS",
+        "defaultFinancialOptIn": false,
+        "exactCapturedSourceRestore": true,
+        "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+        "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+        "errors": [],
+        "failures": []
+      }
+    ],
+    "inputsUnchanged": true,
+    "headUnchanged": true,
+    "browserVersion": "159.0.8154.6",
+    "browserClosed": true,
+    "ownedLocalServer": "NOT_LAUNCHED: existing public HTTPS origin",
+    "job": {
+      "total": 7,
+      "observed": 7,
+      "active": 0,
+      "terminated": 0,
+      "unobserved": 0
+    },
+    "guardStatus": "PASS_OWNED_RUNTIME",
+    "minimumAvailableBytes": 11276566528,
+    "minimumCommitHeadroomBytes": 14491791360,
+    "maximumSampledOwnedRssBytes": 572997632,
+    "cleanupErrors": []
+  },
+  "scopeLimits": [
+    "Controlled Playwright Chromium release checks; no owner Chrome install or physical-window claim.",
+    "Current/predecessor flows use synthetic content, explicit financial opt-in, Apply and Restore; no real transaction.",
+    "Archive and application release do not verify or change any film, audio, playback, listening or broad WCAG/AAA status.",
+    "C84 Google follow-up delivery was unverified at the earlier checkpoint. A later C85 conversation review is separate reasoning evidence, not a release gate."
+  ],
+  "evidenceHashes": {
+    "ci": {
+      "sha256": "fe32d76b3e9a6e6f33b6109098442fe24da011a430eece733e3cc11afd5b2419",
+      "bytes": 15054
+    },
+    "ciJobs": {
+      "sha256": "309cc7ee1992077e91b8f0b5cb98cfeb71f7ede6e94509700c945f7340a18df9",
+      "bytes": 6850
+    },
+    "deployment": {
+      "sha256": "118e4e8d3a4efadf4c030f147ce5c6032a90ee240b8c41aee5098bcdbabc55c0",
+      "bytes": 2041
+    },
+    "deploymentInspect": {
+      "sha256": "c06f17641aac3deddb776ae9b52abb687219c45af917d8c6b09ffba63bcd845c",
+      "bytes": 1036
+    },
+    "binding": {
+      "sha256": "c15db17f6dc8dc0cc7479a651966930cc2adb19fd1da907d06399a699bd38420",
+      "bytes": 29339
+    },
+    "archiveQa": {
+      "sha256": "9898e362466827e7b3a4eefbdf46372e908e65015e8cc3f3532480d766c60a97",
+      "bytes": 1688
+    },
+    "localReceipt": {
+      "sha256": "852fea6e4066cc469fa9f16ce637e39f588a5f50a7e1ca21b535223926a28ab8",
+      "bytes": 20920
+    },
+    "localLauncher": {
+      "sha256": "3df8ca7da13158683ca4098663968fa546604437f3acb74283516c2b896ec605",
+      "bytes": 5722
+    },
+    "failedPublicLauncher": {
+      "sha256": "632d1bffa679a851aa3f9694507871b8c2f59062c13913fa4e945e76b1b9fd39",
+      "bytes": 999
+    },
+    "failedPublicMemory": {
+      "sha256": "929d25591c2738b500a83c1bb6cea5b808e234a92a80039922ecccb90de30f62",
+      "bytes": 1140
+    },
+    "httpOnly": {
+      "sha256": "f47907f0d8986da989a5c6637d42c041f537731caf7f3db85bb437deb4b20c59",
+      "bytes": 7247
+    },
+    "publicReceipt": {
+      "sha256": "61f7e08bde1866d001c25b262753a9eaae91e2e0ae9029d88cb0815e039ad002",
+      "bytes": 24454
+    },
+    "publicLauncher": {
+      "sha256": "404a341ebb5b2029c27d1fa1ff942edeb11cda7f6f0fc2be72150c291623b9ee",
+      "bytes": 5730
+    },
+    "publicMemory": {
+      "sha256": "67c91f817f9fc37c628a65b9b0599ef8b1f50dc4e9d6b8e9438422e4e9675f1e",
+      "bytes": 4474
+    }
+  }
+}
