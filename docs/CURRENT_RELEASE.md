@@ -13,6 +13,8 @@ Extension export feedback now appears immediately before **Save report JSON**. A
 
 The reproduced baseline failure and the first candidate's Save-visibility failure remain preserved. Controlled faults do not establish natural failure frequency. These checks do not establish owner-Chrome installation, assistive-technology speech or whole-WCAG conformance. See [Cycle 97](GOAL_CYCLE_97.md), [native export evidence](evidence/goal-cycle-97/native-export-feedback.json) and [release evidence](evidence/goal-cycle-97/release.json).
 
+The later maintained export-feedback regression passed in [CI run 46957868110](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46957868110) at source `f3e6c9e203e91644eb393912f406181dbe940a9b`. The actual Linux receipt, downloaded JSON and failure/recovery screenshots were inspected. All 28 feedback predicates passed, both financial defaults and source state stayed unchanged, and the owned context/server closed. This adds regression coverage; it does not replace the published C97 runtime or establish every reported CI step from incomplete step metadata. See [the C100 evidence](evidence/goal-cycle-100/ci-export-feedback.json).
+
 ## Download and manual update
 
 The [extension download](https://clearview-brown.vercel.app/downloads/clearview-extension.zip) is **466,066 bytes**, SHA-256 `3486dac966d5ea7f47d35b40bee65dcd1bbb0402924326483a7694ce7b828459`. Its 25 payload files match the released extension build.

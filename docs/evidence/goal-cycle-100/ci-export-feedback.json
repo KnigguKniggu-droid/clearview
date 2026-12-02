@@ -1,0 +1,181 @@
+{
+  "status": "PASS_CI_EXPORT_FEEDBACK",
+  "sourceCommit": "f3e6c9e203e91644eb393912f406181dbe940a9b",
+  "runId": 46957868110,
+  "jobId": 143737177988,
+  "runUrl": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46957868110",
+  "observedRunConclusion": "success",
+  "stepLogStatus": "PASS",
+  "artifact": {
+    "id": 15648231638,
+    "bytes": 14982782,
+    "sha256": "ed12b741bd55a7fd7f4919a25ee9564ec86837b4ffd5e6f11f7af3b4511c18a4"
+  },
+  "receiptSha256": "041cc4aa660bb14230b2aff480407ff034e811bc3acd3aa31127850e93f9d01e",
+  "startedAt": "2026-12-02T20:02:13.621Z",
+  "finishedAt": "2026-12-02T20:02:14.756Z",
+  "platform": "linux",
+  "build": "cv-6b703ef9f70f174a",
+  "viewport": {
+    "width": 420,
+    "height": 900
+  },
+  "actions": {
+    "toolbar": 1,
+    "scan": 1,
+    "save": 2,
+    "review": 0,
+    "apply": 0,
+    "restore": 0,
+    "locate": 0
+  },
+  "feedbackChecks": {
+    "failure": {
+      "messagePresent": true,
+      "messageWholeBoxVisible": true,
+      "messageAllTextVisible": true,
+      "messageAllLineCentersHit": true,
+      "messageCenterHit": true,
+      "saveFocused": true,
+      "saveWholeBoxVisible": true,
+      "saveCenterHit": true,
+      "saveEnabled": true,
+      "documentForeground": true,
+      "localPrecedesSave": true,
+      "accessibleDescription": true,
+      "singleLocalAnnouncement": true,
+      "noDuplicateGlobalExportText": true
+    },
+    "success": {
+      "messagePresent": true,
+      "messageWholeBoxVisible": true,
+      "messageAllTextVisible": true,
+      "messageAllLineCentersHit": true,
+      "messageCenterHit": true,
+      "saveFocused": true,
+      "saveWholeBoxVisible": true,
+      "saveCenterHit": true,
+      "saveEnabled": true,
+      "documentForeground": true,
+      "localPrecedesSave": true,
+      "accessibleDescription": true,
+      "singleLocalAnnouncement": true,
+      "noDuplicateGlobalExportText": true
+    }
+  },
+  "geometry": {
+    "failureMessage": {
+      "x": 16,
+      "y": 702.484375,
+      "width": 388,
+      "height": 129.1875,
+      "top": 702.484375,
+      "right": 404,
+      "bottom": 831.671875,
+      "left": 16
+    },
+    "failureSave": {
+      "x": 16,
+      "y": 845.671875,
+      "width": 388,
+      "height": 48,
+      "top": 845.671875,
+      "right": 404,
+      "bottom": 893.671875,
+      "left": 16
+    },
+    "successMessage": {
+      "x": 16,
+      "y": 702.484375,
+      "width": 388,
+      "height": 49.59375,
+      "top": 702.484375,
+      "right": 404,
+      "bottom": 752.078125,
+      "left": 16
+    },
+    "successSave": {
+      "x": 16,
+      "y": 766.078125,
+      "width": 388,
+      "height": 48,
+      "top": 766.078125,
+      "right": 404,
+      "bottom": 814.078125,
+      "left": 16
+    }
+  },
+  "sourceUnchanged": true,
+  "financialProposalsOff": true,
+  "extraInjectionsAfterScan": 0,
+  "expectedReportComparison": {
+    "fullReportEqualExceptTimestamp": true,
+    "ignoredFields": [
+      "timestamp"
+    ],
+    "expectedSha256": "ca34604c1d7581b840ff37671457f26c6b55357cc886607a4bd0894ac734fb1d"
+  },
+  "exported": {
+    "bytes": 10597,
+    "sha256": "8be002b49a7c59ebe0644c61773eecc79bc3a8c57418f79e8aa88a5297fe66b3",
+    "schemaVersion": 1,
+    "source": {
+      "label": "127.0.0.1",
+      "kind": "extension",
+      "origin": "http://127.0.0.1:43903"
+    },
+    "reportMatchesActualScan": true
+  },
+  "distributionFileCount": 25,
+  "distributionUnchanged": true,
+  "testInputsUnchanged": true,
+  "cleanup": {
+    "contextClosed": true,
+    "serverClosed": true,
+    "pendingLaunchDrained": true,
+    "errors": []
+  },
+  "screenshotsInspectedByRoot": [
+    "export-error-at-save.png",
+    "export-recovery-at-save.png"
+  ],
+  "artifactFiles": [
+    {
+      "path": "downloads/3ca2826d-a1cb-4126-a119-037ef610876e",
+      "bytes": 10597,
+      "sha256": "8be002b49a7c59ebe0644c61773eecc79bc3a8c57418f79e8aa88a5297fe66b3"
+    },
+    {
+      "path": "export-error-at-save.png",
+      "bytes": 70166,
+      "sha256": "5ca4692704f1c174e2b2cdd5a5542854edc917b15c1ff4d9ba9ee38c4aa2fd87"
+    },
+    {
+      "path": "export-recovery-at-save.png",
+      "bytes": 71631,
+      "sha256": "5a1aa917dd5321c5037195eac6e22631dfd9c9fef5f8e42a60eb6a420cf0f833"
+    },
+    {
+      "path": "receipt.json",
+      "bytes": 315578,
+      "sha256": "041cc4aa660bb14230b2aff480407ff034e811bc3acd3aa31127850e93f9d01e"
+    },
+    {
+      "path": "run.log",
+      "bytes": 113,
+      "sha256": "959aac7abcefd82ae050fd40c09c29467108b4fad1bed3b314638e2c1a64533b"
+    },
+    {
+      "path": "save-before-failure.png",
+      "bytes": 66890,
+      "sha256": "af985845934cfe3f4c3ddac19249d53019fa300e0b7d62e328cbbeb7d50e41fc"
+    }
+  ],
+  "limits": [
+    "One Linux headless Chromium 420x900 source-bound fallback case.",
+    "One-use sidePanel.open and createObjectURL faults are disclosed simulations.",
+    "No owner Chrome, assistive-technology speech, complete accessibility conformance or whole-site guarantee.",
+    "Job REST step data retained incomplete statuses after aggregate completion; actual export step log and downloaded receipt were inspected.",
+    "CI build cv-6b703ef9f70f174a is separate from public runtime build cv-447792b735b664b1."
+  ]
+}

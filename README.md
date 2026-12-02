@@ -43,7 +43,7 @@ npm run test:extension-export-feedback
 npm run test:coverage -w @clearview/analyzer
 ```
 
-`npm test` runs the analyzer, reporting, extension, and deployment suites. `npm run verify` runs tests, lint, workspace type checks, and production builds. Playwright checks real browser interactions separately. A successful command is evidence only for that check; it does not establish complete browser compatibility or WCAG conformance. The newly maintained `test:extension-export-feedback` command is pending its first execution. It is additional browser coverage, not part of the completed C97 release evidence.
+`npm test` runs the analyzer, reporting, extension, and deployment suites. `npm run verify` runs tests, lint, workspace type checks, and production builds. Playwright checks real browser interactions separately. A successful command is evidence only for that check; it does not establish complete browser compatibility or WCAG conformance. The maintained `test:extension-export-feedback` command passed its first Linux CI execution. Its [downloaded evidence](docs/evidence/goal-cycle-100/ci-export-feedback.json) verifies visible failure/recovery feedback, retained Save focus, the actual report download and unchanged source state. This is additional browser coverage, separate from the C97 release evidence.
 
 ## Judge walkthrough
 
