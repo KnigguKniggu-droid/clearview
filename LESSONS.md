@@ -486,3 +486,8 @@ For live report exports, compare the complete evidence separately from the inten
 - A parser can correctly reject forbidden object keys while still accepting the same words as ordinary string values. Before using an imported string to index a plain object, require `Object.hasOwn` or use `Map`. Otherwise `__proto__`, `constructor` and `toString` can resolve inherited values. Preserve unknown-rule text fallback when the report format permits it.
 - Test the actual parser-to-render boundary. The reproduced issue was a React object-child error, not demonstrated prototype pollution. Verify read-only safeguards in the browser after the rendering fix.
 - Reused release helpers can contain obsolete human status annotations even when their integrity checks pass. Preserve the raw result and supersede stale annotations explicitly. A historical movie hash does not establish preservation of a newer movie.
+
+## Cycle77: verify the end of a copied audio excerpt
+
+- A correct video duration and successful decode do not prove that a copied audio prefix is complete. The first ten-second export retained 469 exact AAC packets and ended its audio 16 ms early. Compare the required packet count, final sample boundary, priming and payloads. A separate remux restored the required 470 packets while preserving all 600 encoded video packets. The original frame-limit scheduler cause remains unproven.
+- Inspect the full native picture before accepting a clipped qualification as an unavoidable source limit. A larger uniform crop recovered the full non-cancellation paragraph from existing pixels. Check the smaller rendered text at the intended preview size. A crop correction does not establish continuous playback or reading comfort.

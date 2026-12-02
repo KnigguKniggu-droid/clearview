@@ -1,3 +1,13 @@
+# Cycle77 current checkpoint — December 2, 2026 UTC
+
+Goal ACTIVE. The three supplemental public label checks now pass against unchanged production assets. The strict C76 release verification is published. Runtime remains f9fd86a5413370c0116d6d9ef3c347b02b948920, extension cv-e39ee5923ad01041, deployment dpl_DBLfMpBCPRs99yYdytXdtQxpbL86. No runtime rebuild or deployment was needed this cycle.
+
+A private ten-second opening proof now brings real navigation and bill amounts forward while preserving Liam and captions. It passed 600 output60 timestamps, full decode, exact 600 encoded-video and 470 copied-audio packet checks, and independent review of 137 encoded samples. SHA19add9927d811661dda1bd8183ecb86bde9dce35f9931458a1c13a56695e4ac7. The first 469-packet failure remains preserved; a separate stream-copy repair passed with 11 closed children. A 5.333ms AAC tail is explicit. Known static holds still fail the house motion gate. This excerpt does not replace the full film.
+
+Mechanism v2 passed checks on 16 native/640 proof pairs. The independent reviewer inspected all 16 previews and two native images. A large product view and three-role editorial rail replace the proposed tiny-strip composition. Clean crops remove a price fragment and recover the complete non-cancellation paragraph. All 420 source/time rows, six cues and Liam remain unchanged. This is a static layout proof, not a new seven-second movie. The accepted C76 full-film SHA0545b260580872c30ae92226e79a45e81fed6dc80fe6842cdfb969b03bb11e5f remains unchanged.
+
+Read docs/GOAL_CYCLE_77.md and work/goal-cycle-77/HANDOFF.md. Next: verify the mechanism's ending/extension join and prepare a bounded motion proof; continue opening cadence work without cosmetic drift. Human listening, continuous playback and full-workflow acceptance remain open. Same Google connector recovery and Figma tool-call capacity remain unresolved. The app preview opener returned Transport closed. Public video hosting, final submission and eligibility remain pending. Earlier entries below are historical cutoffs.
+
 # Cycle76 current checkpoint — December 2, 2026 UTC
 
 Source f9fd86a5413370c0116d6d9ef3c347b02b948920 is deployed at https://clearview-brown.vercel.app/. Deployment dpl_DBLfMpBCPRs99yYdytXdtQxpbL86 is Ready. The exact-source GitHub run46848707124 passed all21steps. New extension cv-e39ee5923ad01041 has25files; public ZIP463451bytes SHA f7ff990bd0911ffd83aa50a63b2de09ccd5a741cd93a282836d6364341d3d4a5.
