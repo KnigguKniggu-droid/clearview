@@ -1782,6 +1782,102 @@ it('does not move normal Locate focus on an unchanged successful response', asyn
   expect(document.querySelector('.source-location-confirmation')).not.toBeNull();
 });
 
+it.each(['first scan', 'rescan', 'expired repairs'] as const)('returns ordinary Scan focus to the result after native disabling (%s)', async state => {
+  if (state === 'first scan') await act(async () => { root.render(createElement(SidePanelApp, { key: 'ordinary-first-scan' })); });
+  if (state === 'expired repairs') {
+    await applyResult();
+    report = { ...report, safeModeActive: false, repairState: 'expired', repairSummary: { applied: 0, nodes: 0, skipped: 0, conflicted: 0 } };
+  }
+  sendMessage.mockClear();
+  let finish: (value: GuardResponse) => void = () => {};
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  const scan = document.querySelector<HTMLButtonElement>('.scan-button')!;
+  scan.focus();
+  await click('.scan-button');
+  expect(scan.disabled).toBe(true);
+  // Native Chromium moves focus off a disabled button; JSDOM does not do so itself.
+  focusDocumentBody();
+  await act(async () => { finish(response()); });
+  expect(document.activeElement).toBe(document.querySelector('#summary-title'));
+  expect(document.activeElement?.getAttribute('tabindex')).toBe('-1');
+  expect(sendMessage).toHaveBeenCalledOnce();
+  expect(sendMessage.mock.calls[0][0]).toBe(1);
+  expect(sendMessage.mock.calls[0][1]).toMatchObject({ action: 'scan' });
+  expect(sendMessage.mock.calls[0][1].findingIds).toBeUndefined();
+  expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')?.checked).not.toBe(true);
+});
+
+it.each([false, true])('returns ordinary Scan focus to a retry control after failure (previous report=%s)', async previous => {
+  if (!previous) await act(async () => { root.render(createElement(SidePanelApp, { key: 'ordinary-failed-first-scan' })); });
+  let finish: (value: GuardResponse) => void = () => {};
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  const scan = document.querySelector<HTMLButtonElement>('.scan-button')!;
+  scan.focus();
+  await click('.scan-button');
+  focusDocumentBody();
+  await act(async () => { finish({ ok: false, error: 'The page could not be checked. Try scanning again.' }); });
+  expect(document.querySelector('.error')?.textContent).toContain('Try scanning again');
+  expect(scan.disabled).toBe(false);
+  expect(document.activeElement).toBe(scan);
+});
+
+it.each(['help', 'Tab', 'window blur', 'outside pointer'] as const)('does not take ordinary Scan focus after user attention moves via %s', async movement => {
+  let finish: (value: GuardResponse) => void = () => {};
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  const scan = document.querySelector<HTMLButtonElement>('.scan-button')!;
+  scan.focus();
+  await click('.scan-button');
+  const help = document.querySelector<HTMLElement>('.how-to-help summary')!;
+  if (movement === 'help') help.focus();
+  else {
+    if (movement === 'Tab') scan.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    else if (movement === 'window blur') window.dispatchEvent(new Event('blur'));
+    else help.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+    focusDocumentBody();
+  }
+  await act(async () => { finish(response()); });
+  expect(document.activeElement).toBe(movement === 'help' ? help : document.body);
+});
+
+it('discards ordinary Scan focus and its late reply after the source tab changes', async () => {
+  let finish: (value: GuardResponse) => void = () => {};
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  document.querySelector<HTMLButtonElement>('.scan-button')!.focus();
+  await click('.scan-button');
+  focusDocumentBody();
+  vi.mocked(chrome.tabs.query).mockResolvedValue([{ id: 99, windowId: 1, url: 'https://other.test/', title: 'Other page' }]);
+  const activated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls.at(-1)![0];
+  await act(async () => { activated({ tabId: 99, windowId: 1 }); });
+  await act(async () => { finish(response()); });
+  expect(document.querySelector('#summary-title')).toBeNull();
+  expect(document.querySelector('.page-context strong')?.textContent).toBe('Other page');
+  expect(document.activeElement).toBe(document.body);
+});
+
+it('does not return ordinary Scan focus after an unfocused programmatic activation', async () => {
+  const help = document.querySelector<HTMLElement>('.how-to-help summary')!;
+  help.focus();
+  await click('.scan-button');
+  expect(document.activeElement).toBe(help);
+});
+
+it('ignores the late ordinary Scan reply and focus after timeout and deliberate attention movement', async () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  let finish: (value: GuardResponse) => void = () => {};
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  const scan = document.querySelector<HTMLButtonElement>('.scan-button')!;
+  scan.focus();
+  await click('.scan-button');
+  const help = document.querySelector<HTMLElement>('.how-to-help summary')!;
+  help.focus();
+  await act(async () => { await vi.advanceTimersByTimeAsync(15001); });
+  expect(document.activeElement).toBe(help);
+  expect(document.querySelector('.error')?.textContent).toContain('did not respond');
+  await act(async () => { finish(response()); });
+  expect(document.activeElement).toBe(help);
+  expect(document.querySelector('#summary-title')?.textContent).toBe('Previous scan — rescan needed');
+});
+
 it.each([false, true])('offers an explicit in-card rescan and focuses its result without applying changes (empty=%s)', async empty => {
   expect(document.querySelector('.recovery-scan')).toBeNull();
   const recovery = await staleRecovery();

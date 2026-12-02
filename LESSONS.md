@@ -1,3 +1,9 @@
+## Verified cycle69 lessons
+
+- Disabling the initiating Scan button left BODY focused in the actual baseline Chromium run. JSDOM did not reproduce that browser transition automatically. Pair an explicit modeled unit test with real browser evidence. Reuse the existing cancellable focus intent instead of focusing results unconditionally.
+- In this capture adapter, closing its remote Playwright connection left the launched Chrome process alive. The corrected CDP Browser.close path was followed by an empty owned-job ledger. Verify process shutdown separately from a successful capture script or disconnected transport.
+- Measure the union of all intended paragraphs when positioning a captured explanation. Measuring the union for the gate but using only the first paragraph for the scroll delta can leave a later qualification under the caption lane. Preserve failed frames and fix the real scroll calculation.
+
 ## Verified cycle68 lessons
 
 - In this VoiceStudio installation, a canceled observing request did not mean native synthesis failed. The native worker completed a chapter after the monitor's Windows-path comparison failed. Normalize path case and separators, verify terminal state and exact cache/input bindings, and distinguish cached completion from a second synthesis. Do not generalize one successful recovery into a claim that the memory option alone fixed allocation failures.

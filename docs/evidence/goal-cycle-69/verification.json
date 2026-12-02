@@ -1,0 +1,98 @@
+{
+  "status": "LOCALLY_VERIFIED_NOT_DEPLOYED",
+  "baselineBuild": "cv-039367695b172f24",
+  "candidateBuild": "cv-05e0afd2170e545c",
+  "sourceHashes": {
+    "apps/extension/src/sidepanel/SidePanelApp.tsx": "619e622a192f22cbea3a22549c7e9104226d9a9981748f872218c847dd20efaf",
+    "apps/extension/tests/sidepanel.test.ts": "6848816db4f4268e63eea2d48d1d4294571351e264e35f9c16204c18b284fb00"
+  },
+  "verification": {
+    "fullTests": 897,
+    "analyzer": 536,
+    "reporting": 53,
+    "extension": 279,
+    "deployment": 29,
+    "sidepanelSubset": 175,
+    "builtWebDownloadTests": 6,
+    "nativeBaselineChecks": 22,
+    "nativeCandidateChecks": 22,
+    "lintTypesBuild": "PASS"
+  },
+  "redEvidence": {
+    "failed": 5,
+    "attentionGuardControlsPassed": 7,
+    "exitCode": 1
+  },
+  "cases": [
+    {
+      "name": "first-scan",
+      "baselineFocusTag": "BODY",
+      "candidateFocusTag": "H2",
+      "candidateFocusId": "summary-title",
+      "candidateFocusText": "2 possible issues to review",
+      "candidateFocusVisible": true,
+      "candidateOutlineWidth": "3px",
+      "candidateOutlineStyle": "solid",
+      "attentionActuallyPending": null,
+      "attentionResult": null
+    },
+    {
+      "name": "ordinary-rescan",
+      "baselineFocusTag": "BODY",
+      "candidateFocusTag": "H2",
+      "candidateFocusId": "summary-title",
+      "candidateFocusText": "2 possible issues to review",
+      "candidateFocusVisible": true,
+      "candidateOutlineWidth": "3px",
+      "candidateOutlineStyle": "solid",
+      "attentionActuallyPending": null,
+      "attentionResult": null
+    },
+    {
+      "name": "attention-away",
+      "baselineFocusTag": "SUMMARY",
+      "candidateFocusTag": "SUMMARY",
+      "candidateFocusId": "",
+      "candidateFocusText": "How to use ClearView",
+      "candidateFocusVisible": true,
+      "candidateOutlineWidth": "3px",
+      "candidateOutlineStyle": "solid",
+      "attentionActuallyPending": true,
+      "attentionResult": "PASS_OBSERVED_PENDING"
+    },
+    {
+      "name": "loading-failure",
+      "baselineFocusTag": "BODY",
+      "candidateFocusTag": "BUTTON",
+      "candidateFocusId": "",
+      "candidateFocusText": "Scan this page again",
+      "candidateFocusVisible": true,
+      "candidateOutlineWidth": "3px",
+      "candidateOutlineStyle": "solid",
+      "attentionActuallyPending": null,
+      "attentionResult": null
+    }
+  ],
+  "sourceInvariant": {
+    "checked": true,
+    "value": "",
+    "events": [],
+    "badges": 0
+  },
+  "baselineFilesUnchanged": true,
+  "candidateFilesUnchanged": true,
+  "images": {
+    "first-scan.png": "81f1aae9045972f196d34bd6625dc0dafd472927de9ab7488e16b584d50569e0",
+    "loading-failure.png": "ba6a563ff13dc25e66a12f5a6e115776a9902bc1cdf0e9c2b04861f7ecc877a7",
+    "attention-away.png": "0cb05b67955897867181e8566153135cc6c8cd6257077d4f18e6683af1f69ec4"
+  },
+  "limits": [
+    "Programmatic focus placed the starting Scan button, then trusted keyboard events activated it. This is not full keyboard-path coverage.",
+    "Actual installed docked extension in an owned headless Chromium context with 420x900 CSS viewport override. No physical monitor, physical Chrome toolbar, or assistive-technology speech claim.",
+    "Pending Tab preservation was genuinely observed on this fixture; broader cancellation and late-source response cases are unit evidence only.",
+    "No Apply, Restore, Locate or export in this native probe. No response delay or report/source mock."
+  ],
+  "resourceFailure": "An initial candidate attempt stopped at the resource floor before browser launch. The successful retry followed measured memory recovery without changing guard thresholds.",
+  "publicDeployment": "Still C49; Vercel account refresh remains pending.",
+  "sourceCI": "UNOBSERVED"
+}

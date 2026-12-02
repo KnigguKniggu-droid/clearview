@@ -1,3 +1,13 @@
+## Cycle69: goal active and Scan focus verified
+
+The user resumed the saved goal. Its status is active; earlier blocked-tracker entries are historical. Build cv-05e0afd2170e545c fixes ordinary Scan losing keyboard focus. Success focuses the result heading; a loading error focuses an enabled retry control. Existing attention cancellation prevents completion from stealing a deliberate focus change. The defect also exists in the preserved C68 baseline.
+
+Full verify passed 897 tests, lint, types and build. Six built-web download tests passed. Controlled installed-extension baseline and candidate runs each passed 22 checks: baseline first Scan/rescan/loading error focused BODY; candidate focused the heading/heading/retry, with visible 3px outlines. Trusted Tab during a pending scan retained the help control. Source choices, fields and events were unchanged. All 25 files in each tested extension stayed unchanged. Owned browsers and servers closed. An earlier candidate admission failed before browser launch at the memory floor; its evidence is preserved. See docs/GOAL_CYCLE_69.md.
+
+A separate private player on port4204 serves the verified C68 film with its matching 47 captions and transcript. It passed 18 HTTP and 20 browser checks at 320/768/1440 widths; media playback advanced, but human listening remains UNKNOWN. The older player on port4203 is preserved. Medical framing now uses real full-viewport captures at 640x360 CSS pixels and DPR3. Independent review found and is correcting complete-qualification/Locate framing gaps. Capture lifecycle and geometry failures are recorded separately; no new C69 film or full-workflow acceptance is claimed at this cutoff.
+
+Public app/download remain C49. Vercel refresh, same-session Google connector access, Figma limits, public film hosting and final submission remain unresolved as previously recorded. Source publication and local release closure follow the verified focus fix. Earlier entries below are historical.
+
 ## Cycle68 closure: current Liam demo candidate — December 2 UTC
 
 Runtime source cdf76a64999547a252a9c20226b3beb882436e42 is pushed. Local stage and exact-source archives are verified: 41 served files, eight routes, three missing-resource 404s, current/predecessor medical explicit-opt-in/Apply/exactRestore, 1,419 source files and 25 matching extension payload files. Public app/download remain C49. No new Vercel deployment or exact-source CI success is claimed.

@@ -197,9 +197,8 @@ export function SidePanelApp() {
     setReviewOpen(false);
     (stale ? scanAction.current : primaryAction.current)?.focus();
   }
-  function rescanFromSummary() {
-    const trigger = recoveryAction.current;
-    if (busy || !trigger) return;
+  function scanFromButton(trigger: HTMLButtonElement) {
+    if (busy) return;
     recoveryFocus.current = { requestEpoch: epoch.current + 1, trigger, cancelled: document.activeElement !== trigger };
     void run('scan');
   }
@@ -242,8 +241,8 @@ export function SidePanelApp() {
     if (pending.cancelled || pending.requestEpoch !== epoch.current) return;
     const focused = document.activeElement;
     if (focused !== pending.trigger && focused !== document.body && focused !== document.documentElement) return;
-    (stale ? recoveryAction.current : summaryTitle.current)?.focus();
-  }, [busy, result, stale]);
+    (error || stale ? recoveryAction.current ?? scanAction.current : summaryTitle.current ?? scanAction.current)?.focus();
+  }, [busy, result, stale, error]);
   useEffect(() => { if (reviewOpen) focusReview(); }, [reviewOpen]);
   useEffect(() => {
     if (busy) return;
@@ -506,7 +505,7 @@ export function SidePanelApp() {
       {tab && !tab.url && !error && <p className="page-access-help source-return-help">{pageAccessHelp}</p>}
       {boundToPage && !popup && <p className="source-return-help">This inspector stays with {tab?.url ? hostname(tab.url) : 'the page where you opened ClearView'}. Find on Page brings its tab forward when possible. To inspect another page, click its ClearView toolbar icon.</p>}
       {popup && <p className="popup-help">This inspector closes when you return to the page. Reopen ClearView and scan to continue or restore changes.</p>}
-      <button ref={scanAction} className="scan-button" disabled={busy || !tab} onClick={() => { void run('scan'); }}><ScanLine size={20} aria-hidden="true" />{busy ? 'Checking this page…' : scanActionLabel}{report && !busy && <RefreshCw size={16} aria-hidden="true" />}</button>
+      <button ref={scanAction} className="scan-button" disabled={busy || !tab} onClick={event => scanFromButton(event.currentTarget)}><ScanLine size={20} aria-hidden="true" />{busy ? 'Checking this page…' : scanActionLabel}{report && !busy && <RefreshCw size={16} aria-hidden="true" />}</button>
       {report && <p className="scan-snapshot"><strong>Scanned at <time dateTime={report.timestamp}>{new Date(report.timestamp).toLocaleTimeString()}</time>.</strong> {stale ? 'Scan again before using these results. The page’s current state is unknown.' : 'This report does not update automatically. Scan again after the page changes.'}</p>}
       {report && result?.pageLoading && <p className="scan-snapshot loading-snapshot">{PAGE_LOADING_NOTE}</p>}
       {error && <div className="error" role="alert" aria-atomic="true"><AlertTriangle size={21} aria-hidden="true" /><div><p>{error}</p>{!tab && <button ref={retryAction} className="retry-page" onClick={() => { focusAfterLookup.current = true; setLookupRetry(current => current + 1); }}>Try finding page again</button>}</div></div>}
@@ -539,7 +538,7 @@ export function SidePanelApp() {
           {!report.safeModeActive && currentExtras.length > 0 && <p className="extra-summary"><strong>{money(extraMonthly)}/month</strong>{stale ? ' in extras recorded as selected at the last scan. Included in the last-scanned monthly total below.' : ' in extras selected on the website. Included in the monthly total below.'}</p>}
           {removedExtras.length > 0 && <p className="extra-summary"><strong>{money(removedMonthly)}/month</strong>{stale ? ' in extras recorded as unchecked at the last scan.' : ' in selected extras unchecked on this page.'} Check the site’s final checkout summary for the amount due now and recurring charges. This does not cancel a subscription.</p>}
           {!report.safeModeActive && repairable.length > 0 && <p className="first-step">{stale ? <><strong>Next step:</strong> Scan again to refresh these findings before reviewing changes.</> : <><strong>Start here:</strong> review suggested changes, then choose what to apply. No page changes happen when you open the review.</>}</p>}
-          {stale ? <button ref={recoveryAction} className="scan-button recovery-scan" disabled={busy || !tab} onClick={rescanFromSummary}><ScanLine size={20} aria-hidden="true" />{busy ? 'Checking this page…' : scanActionLabel}</button> : <button ref={primaryAction} className={`safe-button ${report.safeModeActive && !stale ? 'active' : ''}`} aria-expanded={report.safeModeActive ? undefined : reviewOpen} aria-controls={report.safeModeActive ? undefined : 'change-review'} disabled={busy || stale || (!report.safeModeActive && repairable.length === 0)} onClick={() => { if (report.safeModeActive) void run('revert'); else openReview(); }}>{report.safeModeActive ? <RotateCcw size={21} aria-hidden="true" /> : <ShieldCheck size={21} aria-hidden="true" />}<span>{report.safeModeActive ? 'Restore Original Page' : 'Review Suggested Changes'}</span></button>}
+          {stale ? <button ref={recoveryAction} className="scan-button recovery-scan" disabled={busy || !tab} onClick={event => scanFromButton(event.currentTarget)}><ScanLine size={20} aria-hidden="true" />{busy ? 'Checking this page…' : scanActionLabel}</button> : <button ref={primaryAction} className={`safe-button ${report.safeModeActive && !stale ? 'active' : ''}`} aria-expanded={report.safeModeActive ? undefined : reviewOpen} aria-controls={report.safeModeActive ? undefined : 'change-review'} disabled={busy || stale || (!report.safeModeActive && repairable.length === 0)} onClick={() => { if (report.safeModeActive) void run('revert'); else openReview(); }}>{report.safeModeActive ? <RotateCcw size={21} aria-hidden="true" /> : <ShieldCheck size={21} aria-hidden="true" />}<span>{report.safeModeActive ? 'Restore Original Page' : 'Review Suggested Changes'}</span></button>}
           <p className="action-scope">{stale ? 'Scan again before applying or restoring changes. Later conflicting changes are preserved.' : report.safeModeActive ? 'Restores recorded properties. Later conflicting changes are preserved.' : repairable.length === 0 ? 'No supported local changes in this report. Check the page and final terms yourself.' : 'Review the choices before applying. Opening the review does not change the page.'}</p>
           {report.safeModeActive && <>
             <p className="nonvisual-outcome">{stale ? 'Some earlier changes may not be visible. Scan again before checking keyboard access and screen-reader field names.' : 'Some changes may not be visible. Check keyboard access and screen-reader field names before relying on them.'}</p>
