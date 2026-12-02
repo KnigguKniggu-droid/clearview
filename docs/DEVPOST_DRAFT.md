@@ -1,6 +1,6 @@
 # ClearView — revised Devpost draft
 
-**Editorial status — December 2, 2026:** Not submitted. The published app is C97 runtime `2dd90ae66e6ed5a0e6db37ed5001eeb8621045e4`; the public extension build is `cv-447792b735b664b1`. [Current release evidence](CURRENT_RELEASE.md) records its deployment and verification. C90 remains the current private film; C96 is a separate review candidate. The owner supplied Kartikeya Lathi as the participant name. Eligibility, final video review, public video hosting and final submission authorization remain pending. The recorded deadline has passed. Test counts are linked to dated evidence rather than frozen into marketing copy.
+**Editorial status — December 2, 2026:** Not submitted. The published app is C103 runtime `ff1b7de12657754bb6a60c3a667600b4980cde3c`; the public extension build is `cv-f260b345e2f79733`. [Current release evidence](CURRENT_RELEASE.md) records its deployment and verification. C90 remains the current private film; C96 is a separate review candidate. The owner supplied Kartikeya Lathi as the participant name. Eligibility, final video review, public video hosting and final submission authorization remain pending. The recorded deadline has passed. Test counts are linked to dated evidence rather than frozen into marketing copy.
 
 ## Tagline
 

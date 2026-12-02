@@ -1,0 +1,243 @@
+{
+  "status": "PUBLIC_VERIFIED",
+  "sourceRevision": "ff1b7de12657754bb6a60c3a667600b4980cde3c",
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-f260b345e2f79733",
+    "payloadSha256": "f260b345e2f79733ff21d2404fb4f556367f8a5fdd7cecefc19156ffde4094f8",
+    "sha256": "8d9e5684bfc61dc012898193b5e5b5da5cf8c6049fe988488a407d443e39eb67",
+    "bytes": 466102,
+    "file": "clearview-extension-f260b345e2f79733ff21d2404fb4f556367f8a5fdd7cecefc19156ffde4094f8.zip"
+  },
+  "change": "Recognized extensions-gallery rejection now directs the user to a regular webpage and its ClearView toolbar icon; generic temporary-access recovery and authority are unchanged.",
+  "ci": {
+    "runId": 46966602114,
+    "jobId": 143769192173,
+    "headSha": "ff1b7de12657754bb6a60c3a667600b4980cde3c",
+    "status": "completed",
+    "conclusion": "success",
+    "steps": 22,
+    "allStepsSuccessful": true,
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46966602114"
+  },
+  "deployment": {
+    "id": "dpl_CFVSxUuqX21b53Atjbayw6Zsg47A",
+    "status": "READY",
+    "target": "production",
+    "project": "clearview",
+    "immutableUrl": "https://clearview-4dat5zz19-kartikeya-lathi.vercel.app",
+    "stableUrl": "https://clearview-brown.vercel.app",
+    "firstAttempt": {
+      "status": "FAILED",
+      "message": "Not authorized",
+      "preserved": true
+    },
+    "recovery": "Identity, project and team read checks succeeded; a deployment with explicit team scope then succeeded.",
+    "firstFailureRootCause": "UNKNOWN"
+  },
+  "gates": {
+    "local": {
+      "status": "PASS",
+      "counts": {
+        "files": 40,
+        "routes": 8,
+        "missing": 3,
+        "cases": 2
+      },
+      "sourceRevision": "ff1b7de12657754bb6a60c3a667600b4980cde3c",
+      "predecessorRevision": "2dd90ae66e6ed5a0e6db37ed5001eeb8621045e4",
+      "bindingSha256": "6b31628b93ce85d13e7c19b79cc79889bd4acc1300794f9dbd287e546ba79ac7",
+      "browserClosed": true,
+      "localServer": "CLOSED",
+      "inputsUnchanged": true,
+      "headUnchanged": true,
+      "ownedJob": {
+        "total": 7,
+        "active": 0,
+        "terminated": 0
+      },
+      "cleanupErrors": [],
+      "runtime": {
+        "status": "PASS_OWNED_RUNTIME",
+        "elapsedSeconds": 3.4220619999978226,
+        "samples": 33,
+        "minimumAvailableBytes": 4808196096,
+        "minimumCommitHeadroomBytes": 13887135744,
+        "maximumSampledOwnedRssBytes": 581890048
+      },
+      "cases": [
+        {
+          "name": "current-document",
+          "status": "PASS",
+          "defaultFinancialOptIn": false,
+          "exactCapturedSourceRestore": true,
+          "install": "PASS"
+        },
+        {
+          "name": "previous-document",
+          "status": "PASS",
+          "defaultFinancialOptIn": false,
+          "exactCapturedSourceRestore": true,
+          "install": "PASS"
+        }
+      ]
+    },
+    "public": {
+      "status": "PASS",
+      "counts": {
+        "files": 40,
+        "routes": 8,
+        "missing": 3,
+        "cases": 2
+      },
+      "sourceRevision": "ff1b7de12657754bb6a60c3a667600b4980cde3c",
+      "predecessorRevision": "2dd90ae66e6ed5a0e6db37ed5001eeb8621045e4",
+      "bindingSha256": "6b31628b93ce85d13e7c19b79cc79889bd4acc1300794f9dbd287e546ba79ac7",
+      "browserClosed": true,
+      "localServer": "NOT_STARTED",
+      "inputsUnchanged": true,
+      "headUnchanged": true,
+      "ownedJob": {
+        "total": 7,
+        "active": 0,
+        "terminated": 0
+      },
+      "cleanupErrors": [],
+      "runtime": {
+        "status": "PASS_OWNED_RUNTIME",
+        "elapsedSeconds": 12.247531200002413,
+        "samples": 114,
+        "minimumAvailableBytes": 5758984192,
+        "minimumCommitHeadroomBytes": 17193709568,
+        "maximumSampledOwnedRssBytes": 586469376
+      },
+      "cases": [
+        {
+          "name": "current-document",
+          "status": "PASS",
+          "defaultFinancialOptIn": false,
+          "exactCapturedSourceRestore": true,
+          "install": "PASS"
+        },
+        {
+          "name": "previous-document",
+          "status": "PASS",
+          "defaultFinancialOptIn": false,
+          "exactCapturedSourceRestore": true,
+          "install": "PASS"
+        }
+      ]
+    }
+  },
+  "archives": {
+    "status": "PASS",
+    "sourceFiles": 1522,
+    "sourceBlobsMatchExactHEAD": true,
+    "extensionPayloadFiles": 25,
+    "localZipBuiltWebZipAndDistEqual": true,
+    "artifacts": [
+      {
+        "file": "ClearView-Source-v1.0.0.zip",
+        "bytes": 102599122,
+        "sha256": "86f3e4aff8890c185f67ede2fe0ed9fa188234720d12047b8eccc1c58a1ab72a"
+      },
+      {
+        "file": "ClearView-Extension-v1.0.0.zip",
+        "bytes": 462996,
+        "sha256": "8abb60ec0fd822aa459954f5caca9f6c12e73c1396501d70b1e0f0a85dfbd27d"
+      }
+    ],
+    "scope": "Application/source archives only. No film verification or publication."
+  },
+  "verification": {
+    "tests": {
+      "analyzer": 594,
+      "reporting": 59,
+      "extension": 380,
+      "deployment": 29,
+      "total": 1062,
+      "lint": "PASS",
+      "typecheck": "PASS",
+      "buildAndPackage": "PASS",
+      "commandExit": 0,
+      "vitestWorkers": 1
+    },
+    "baseline": {
+      "failed": 1,
+      "passed": 1,
+      "skipped": 253,
+      "failure": "Expected recovery copy differs; safety and explicit recovery assertions reached before failure.",
+      "commandExit": 1
+    },
+    "originalSerializedWrapperStatus": "FAIL_PRESERVED",
+    "reconciliation": {
+      "originalStatus": "FAIL",
+      "originalRuntimeStatus": "FAIL",
+      "reason": "Post-build verifier incorrectly treated generated extension ZIP as immutable input.",
+      "changedInputs": 1,
+      "unchangedInputs": 215,
+      "generatedOutput": "apps/web-sandbox/public/downloads/clearview-extension.zip",
+      "archiveMatchesBuiltPayload": true,
+      "originalFailurePreserved": true
+    },
+    "earlierParallelAttempt": "Preserved owned-RSS limit failure; no test result inferred. Serialized retry kept the same limits."
+  },
+  "releaseScope": {
+    "localMemoryExclusions": [
+      "CURRENT_STATE.md",
+      "LESSONS.md"
+    ],
+    "allOtherTrackedChanges": "REJECTED_AT_PREPARATION_AND_BIND",
+    "sourceArchive": "Includes committed Git bytes for every tracked file; local memory additions are excluded.",
+    "manualExtensionReloadRequired": true,
+    "ownerChromeUpdate": "NOT_ESTABLISHED",
+    "docsOnlyClosure": "Does not change deployed runtime or require redeployment"
+  },
+  "media": {
+    "currentPrivateFilm": "C90",
+    "separateFullFilmCandidate": "C96",
+    "newPrivateProof": {
+      "seconds": 8.75,
+      "outputFrames": 525,
+      "outputFps": 60,
+      "technical": "PASS",
+      "sampledEncodedReview": {
+        "images": 24,
+        "status": "PASS_BOUNDED"
+      },
+      "native60": "NOT_ESTABLISHED",
+      "comparisonOrderConcern": "OPEN",
+      "integratedIntoFullFilm": false
+    },
+    "publicFilmPublished": false,
+    "humanListening": "UNKNOWN",
+    "continuousPlaybackComfort": "UNKNOWN",
+    "scope": "Separate media evidence. This app release does not accept the full film."
+  },
+  "limits": [
+    "Controlled component gallery rejection; actual current native Chrome-gallery error wording remains UNKNOWN.",
+    "No owner Chrome installation, assistive-technology speech, human comprehension or full WCAG conformance claim.",
+    "Release gates cover the current document and one selected predecessor, not every historical session."
+  ],
+  "evidenceSha256": {
+    "work/goal-cycle-103/release/local-guarded-20261202T204525.437869Z/launcher-receipt.json": "1a4f180650c870de8d23fee1b7304ab02e0bfb061754af8415f5a1f50e62bf06",
+    "work/goal-cycle-103/release/local-guarded-20261202T204525.437869Z/release/receipt.json": "a968e648ecacf9a695b8c05b3122c4aeced4561ae28035e3c38dda0db136567e",
+    "work/goal-cycle-103/release/local-guarded-20261202T204525.437869Z/runtime/memory-summary.json": "03a82707e59f230282726e415b8b32f3363bee43384edc145b88c16825492b03",
+    "work/goal-cycle-103/release/public-guarded-20261202T205425.706786Z/launcher-receipt.json": "94de0a24ad5f780a77524420994207e184e8c910bff668bdf0f73779763b1cf5",
+    "work/goal-cycle-103/release/public-guarded-20261202T205425.706786Z/release/receipt.json": "8416c386f4902962fbe98660172b2cd0bef625bc1e65146d76a847bbf7cf0699",
+    "work/goal-cycle-103/release/public-guarded-20261202T205425.706786Z/runtime/memory-summary.json": "fb047b9ae2056305dafb054c94c539b97996d07223c1305a14c709ff2e52900a",
+    "work/goal-cycle-103/release/ci-run-current.json": "197a610e0db9d7eaf66d92a4be9cbc8250a5cce13f0f2dd7415d2ea4ba584dbb",
+    "work/goal-cycle-103/release/ci-jobs-current.json": "296fafed412f0cef36bb20e88e120e695fac1ff766296d5a594780b07a7eafa7",
+    "work/goal-cycle-103/release/inspect.json": "c41fd0b13a7239715e2c23d925d87da8bcb27e54cdf0ca163a0ec04d3d51b32c",
+    "work/goal-cycle-103/release/deploy.log": "e10cb5739f30ad3683de44679c78042a3165a6fc8a85ff5fc630b07ae7ca0dc1",
+    "work/goal-cycle-103/release/deploy-explicit-scope.log": "22e7a1c4eba2e7044534f95388f25a300ec5845326595de95d20ed698954f353",
+    "work/goal-cycle-103/release/artifacts/ARCHIVE_QA.json": "8b1aa8af66c6a58e55fb52b1efbd5ceab4cf5d5fe618012afac6e97d2984e215",
+    "work/goal-cycle-103/release/artifacts/RELEASE_MANIFEST.json": "106be4fe58e419da620096df0335be807877a7cdfbe6559ba45458262c57b56c",
+    "work/goal-cycle-103/release/release-binding-20261202T204512.032358Z.json": "6b31628b93ce85d13e7c19b79cc79889bd4acc1300794f9dbd287e546ba79ac7",
+    "docs/evidence/goal-cycle-103/verified-candidate.json": "89fbb0d9d8fb190e89975d05020dee79af46bb811cf5b8cc32c82c4652aee2d0",
+    "work/goal-cycle-103/video/runs/first/REPORT.json": "a56505a38c8867705a4d1e7fe641fe9015cfaefab142f5c6f3ecd806d0090072",
+    "work/goal-cycle-103/MOTION_REVIEW_AUDIT.md": "91508af05dcd208ba57f44fb7142aa173f206381743c405c179db7db07d43e88",
+    "work/goal-cycle-103/GOOGLE_REVIEW.md": "01e3b8b1d130f2b1af21f8ed183eaef3dbe4d6dbb60959f6717bf4be2475c35a"
+  }
+}
