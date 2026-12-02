@@ -1,3 +1,13 @@
+# Cycle84 verified candidate — December 2, 2026 UTC
+
+Goal ACTIVE. A matching source closure/navigation now hands focus from a removed Review to Retry/Scan only while the inspector retains the user's attention. The epoch-bound intent cancels after later focus, pointer, Tab, scroll input, blur, hidden state or source activation. The unchanged Help disclosure now sits directly after Scan, before changing status content. No automatic scan, source activation, financial action or permission was added.
+
+Original component RED2/4 and expanded RED4/14 are preserved. All215panel tests and full npmverify passed:594analyzer+59reporting+336extension+29deployment=1018tests, lint/types/build/package. SourceSHA4c9c25d4466884449d208a9da0881ab3099f4f153246c7816cde431bbc70fb1f; testsSHAa7d52eb5831985d3d713e742e75386bc5ce37548285954b4e7b1c592beee8147. Buildcv-0ef6d6fc9817487c; publicZIP465325bytes,SHA5f184247d76902a43f121ffb2833b1909984d9923b3e039d933b5ac2f6b9f0fc.
+
+Actual isolated installed-extension baseline failed3/4: two BODY focus failures and closed-Help offscreen despite retained focus. Unchanged four-case candidate probe passed at13:05:30.738139Z. Retry/Scan and Help targets are fully visible; exact Help identity remains; authority clears and only one explicit Scan occurs per case. Candidate20members closed,18observed,2short-lived individual OS peaksUNKNOWN; guardPASS,cleanup[]. Browser and source server closed; all bindings/payloads unchanged. Headless Chromium and disclosed API latency/capability simulation do not prove owner Chrome, arbitrary sites or screen-reader speech.
+
+Read work/goal-cycle-84/HANDOFF.md. Independent final candidate review and publication are pending. C83 remains the verified public release. Earlier checkpoints below are historical. C80 movie/C81 separate audio remain unchanged; Google audit conversation is the same saved thread; no public video or submission occurred.
+
 # Cycle83 published release — December 2, 2026 UTC
 
 Goal ACTIVE. Source61bc64c28937a77770de8c7209931584f55f7889 is deployed at https://clearview-brown.vercel.app/. Production dpl_F9gRjLc8Eof6NbqRuETatSSba6tj is Ready; immutable URL https://clearview-l7lyftnu9-kartikeya-lathi.vercel.app. Exact-source CI46883666424 passed all21steps. Extension buildcv-b4c935a96a093566 fixes duplicate fallback inspectors after worker restart. The web interface retains C82 behavior.

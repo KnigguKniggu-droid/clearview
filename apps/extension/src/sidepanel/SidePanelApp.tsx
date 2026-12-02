@@ -12,6 +12,7 @@ import { installedBuild } from './installedBuild';
 
 type Filter = 'all' | 'money' | 'readability';
 type PendingFocus = { requestEpoch: number; trigger: HTMLButtonElement; cancelled: boolean };
+type PendingSourceLookupFocus = Omit<PendingFocus, 'trigger'> & { trigger: HTMLElement };
 type PendingLocate = PendingFocus & { targetTabId: number; activating: boolean };
 type LocateSource = (id: string, trigger: HTMLButtonElement) => void;
 type ReportState = { tabId: number; documentToken: string; reportId: string; url: string; report: AuditReport; pageLoading: boolean; selectedMonthlyOptionIds: string[] };
@@ -187,6 +188,7 @@ export function SidePanelApp() {
   const recoveryAction = useRef<HTMLButtonElement>(null);
   const summaryTitle = useRef<HTMLHeadingElement>(null);
   const recoveryFocus = useRef<PendingFocus | null>(null);
+  const sourceLookupFocus = useRef<PendingSourceLookupFocus | null>(null);
   const applyFocus = useRef<PendingFocus | null>(null);
   const locateFocus = useRef<PendingLocate | null>(null);
   const failedLocateFocus = useRef<PendingLocate | null>(null);
@@ -254,10 +256,10 @@ export function SidePanelApp() {
     void run('scan');
   }
   useEffect(() => {
-    const pendingFocus = () => [recoveryFocus.current, applyFocus.current, locateFocus.current, failedLocateFocus.current];
+    const pendingFocus = () => [recoveryFocus.current, applyFocus.current, locateFocus.current, failedLocateFocus.current, sourceLookupFocus.current];
     const cancelFocus = () => { for (const pending of pendingFocus()) if (pending) pending.cancelled = true; };
-    const cancelLocateFocus = () => {
-      for (const pending of [locateFocus.current, failedLocateFocus.current]) if (pending) pending.cancelled = true;
+    const cancelScrollFocus = () => {
+      for (const pending of [locateFocus.current, failedLocateFocus.current, sourceLookupFocus.current]) if (pending) pending.cancelled = true;
     };
     const onFocus = (event: FocusEvent) => {
       // Disabling or removing the initiating button can send native focus to the body.
@@ -272,10 +274,10 @@ export function SidePanelApp() {
     };
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Tab') cancelFocus();
-      else if (['PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(event.key)) cancelLocateFocus();
+      else if (['PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(event.key)) cancelScrollFocus();
     };
     const onWheel = (event: WheelEvent) => {
-      if (event.deltaX !== 0 || event.deltaY !== 0 || event.deltaZ !== 0) cancelLocateFocus();
+      if (event.deltaX !== 0 || event.deltaY !== 0 || event.deltaZ !== 0) cancelScrollFocus();
     };
     const onVisibility = () => { if (document.hidden) cancelFocus(); };
     document.addEventListener('focusin', onFocus, true);
@@ -286,6 +288,7 @@ export function SidePanelApp() {
     window.addEventListener('blur', cancelFocus);
     return () => {
       recoveryFocus.current = null;
+      sourceLookupFocus.current = null;
       applyFocus.current = null;
       locateFocus.current = null;
       failedLocateFocus.current = null;
@@ -319,6 +322,22 @@ export function SidePanelApp() {
     primaryAction.current?.focus();
   }, [busy, result]);
   useEffect(() => {
+    const pending = sourceLookupFocus.current;
+    if (!pending) return;
+    if (pending.requestEpoch !== epoch.current) {
+      sourceLookupFocus.current = null;
+      return;
+    }
+    const target = tab ? scanAction.current : error ? retryAction.current : null;
+    // Keep the intent across the intermediate unavailable-page lookup state.
+    if (!target || target.disabled) return;
+    sourceLookupFocus.current = null;
+    if (pending.cancelled || document.hidden || !document.hasFocus()) return;
+    const focused = document.activeElement;
+    if (focused !== pending.trigger && focused !== document.body && focused !== document.documentElement) return;
+    target.focus();
+  }, [tab, error, busy]);
+  useEffect(() => {
     if (!focusAfterLookup.current) return;
     const target = tab ? scanAction.current : error ? retryAction.current : null;
     if (target) {
@@ -329,8 +348,15 @@ export function SidePanelApp() {
 
   useEffect(() => {
     let disposed = false;
-    async function updateTab() {
+    async function updateTab(recoverReviewFocus = false) {
+      const focused = document.activeElement;
+      const review = reviewRegion.current;
+      const cancelled = sourceLookupFocus.current?.cancelled === true;
       const request = ++epoch.current;
+      sourceLookupFocus.current = recoverReviewFocus && !cancelled && !document.hidden && document.hasFocus()
+        && focused instanceof HTMLElement && review && !review.hidden && review.contains(focused)
+        ? { requestEpoch: request, trigger: focused, cancelled: false }
+        : null;
       setBusy(false);
       setResult(null);
       setBefore(null);
@@ -366,6 +392,7 @@ export function SidePanelApp() {
       }
     }
     const onActivated = (activeInfo: chrome.tabs.TabActiveInfo) => {
+      if (sourceLookupFocus.current) sourceLookupFocus.current.cancelled = true;
       if (recoveryFocus.current) recoveryFocus.current.cancelled = true;
       if (applyFocus.current) applyFocus.current.cancelled = true;
       if (failedLocateFocus.current) failedLocateFocus.current.cancelled = true;
@@ -379,14 +406,14 @@ export function SidePanelApp() {
     };
     const onUpdated = (id: number, change: chrome.tabs.TabChangeInfo) => {
       if (id !== tabId.current) return;
-      if (change.status === 'loading' || change.url) void updateTab();
+      if (change.status === 'loading' || change.url) void updateTab(true);
       else if (typeof change.title === 'string') {
         // Navigation can expose the URL as its temporary title. A later title
         // update is metadata only; it must not discard a review or its consent.
         setTab(current => current?.id === id ? { ...current, title: change.title || 'Selected page' } : current);
       }
     };
-    const onRemoved = (id: number) => { if (id === tabId.current) void updateTab(); };
+    const onRemoved = (id: number) => { if (id === tabId.current) void updateTab(true); };
     chrome.tabs.onActivated.addListener(onActivated);
     chrome.tabs.onUpdated.addListener(onUpdated);
     chrome.tabs.onRemoved.addListener(onRemoved);
@@ -580,12 +607,6 @@ export function SidePanelApp() {
       {boundToPage && !popup && <p className="source-return-help">This inspector stays with {tab?.url ? hostname(tab.url) : 'the page where you opened ClearView'}. Find on Page brings its tab forward when possible. To inspect another page, click its ClearView toolbar icon.</p>}
       {popup && <p className="popup-help">This inspector closes when you return to the page. Reopen ClearView and scan to continue or restore changes.</p>}
       <button ref={scanAction} className="scan-button" disabled={busy || !tab} onClick={event => scanFromButton(event.currentTarget)}><ScanLine size={20} aria-hidden="true" />{busy ? 'Checking this page…' : scanActionLabel}{report && !busy && <RefreshCw size={16} aria-hidden="true" />}</button>
-      {report && <p className="scan-snapshot"><strong>Scanned at <time dateTime={report.timestamp}>{new Date(report.timestamp).toLocaleTimeString()}</time>.</strong> {stale ? 'Scan again before using these results. The page’s current state is unknown.' : 'This report does not update automatically. Scan again after the page changes.'}</p>}
-      {report && result?.pageLoading && <p className="scan-snapshot loading-snapshot">{PAGE_LOADING_NOTE}</p>}
-      {error && <div className="error" role="alert" aria-atomic="true"><AlertTriangle size={21} aria-hidden="true" /><div><p>{error}</p>{!tab && <button ref={retryAction} className="retry-page" onClick={() => { focusAfterLookup.current = true; setLookupRetry(current => current + 1); }}>Try finding page again</button>}</div></div>}
-      {exportError && <div className="error export-error" role="alert" aria-atomic="true"><AlertTriangle size={21} aria-hidden="true" /><div><p>{exportError}</p></div></div>}
-      <p className="notice" role="status" aria-live="polite" aria-atomic="true">{visibleNotice}{hasLoadingAnnouncement && <span className="sr-only"> {PAGE_LOADING_NOTE}</span>}</p>
-      {!report && <section className="intro card"><ShieldCheck size={30} aria-hidden="true" /><h2>Start with a scan.</h2><p>{busy ? <>ClearView is checking this page. Wait for the result before starting another scan.</> : <>Select <strong>{scanActionLabel}</strong> above to check identified charges, selected extras, and possible reading or control issues.</>}</p><p>Scanning does not apply suggested changes. You review the source and choose what to apply.</p><p>Page analysis runs on your device.</p></section>}
       <details className="how-to-help">
         <summary>How to use ClearView</summary>
         <div className="help-content">
@@ -600,6 +621,12 @@ export function SidePanelApp() {
           <p>ClearView does not upload page content, submit forms, or make payments. Unchecking an extra here does not cancel a subscription. Downloaded reports can contain visible page text; review them before sharing.</p>
         </div>
       </details>
+      {report && <p className="scan-snapshot"><strong>Scanned at <time dateTime={report.timestamp}>{new Date(report.timestamp).toLocaleTimeString()}</time>.</strong> {stale ? 'Scan again before using these results. The page’s current state is unknown.' : 'This report does not update automatically. Scan again after the page changes.'}</p>}
+      {report && result?.pageLoading && <p className="scan-snapshot loading-snapshot">{PAGE_LOADING_NOTE}</p>}
+      {error && <div className="error" role="alert" aria-atomic="true"><AlertTriangle size={21} aria-hidden="true" /><div><p>{error}</p>{!tab && <button ref={retryAction} className="retry-page" onClick={() => { focusAfterLookup.current = true; setLookupRetry(current => current + 1); }}>Try finding page again</button>}</div></div>}
+      {exportError && <div className="error export-error" role="alert" aria-atomic="true"><AlertTriangle size={21} aria-hidden="true" /><div><p>{exportError}</p></div></div>}
+      <p className="notice" role="status" aria-live="polite" aria-atomic="true">{visibleNotice}{hasLoadingAnnouncement && <span className="sr-only"> {PAGE_LOADING_NOTE}</span>}</p>
+      {!report && <section className="intro card"><ShieldCheck size={30} aria-hidden="true" /><h2>Start with a scan.</h2><p>{busy ? <>ClearView is checking this page. Wait for the result before starting another scan.</> : <>Select <strong>{scanActionLabel}</strong> above to check identified charges, selected extras, and possible reading or control issues.</>}</p><p>Scanning does not apply suggested changes. You review the source and choose what to apply.</p><p>Page analysis runs on your device.</p></section>}
       {report && <>
         <section className={`summary-card card ${report.safeModeActive && !stale ? 'applied' : ''}`} aria-labelledby="summary-title">
           <div className="summary-heading">{stale ? <AlertTriangle size={26} aria-hidden="true" /> : report.safeModeActive ? <Check size={26} aria-hidden="true" /> : <ShieldCheck size={26} aria-hidden="true" />}

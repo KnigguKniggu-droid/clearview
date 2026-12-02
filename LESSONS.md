@@ -1,3 +1,9 @@
+## Verified cycle84 lessons
+
+- Clearing stale report authority does not establish usable focus recovery. Source closure/navigation correctly removed Review, yet both component and installed-extension regressions left BODY focused. Capture the removed Review's owned focus before clearing it, bind recovery to the new lookup epoch, and cancel after later user attention. Do not reuse an unconditional delayed-focus flag.
+- Focus identity alone does not establish visibility. In the closed-source control, Help kept exact focus but ended below a900px viewport. Moving the unchanged, always-mounted Help disclosure before changing status content passed the original visibility assertion without scripted scrolling. The pre-click/final rectangles do not isolate error height, and this fixture does not establish universal stability for arbitrary page-title wrapping.
+- Preserve negative controls that reveal another defect. The native baseline had3failures/1pass, including the unexpected Help visibility failure. The candidate passed the same four assertions. Do not weaken a visibility requirement merely because its focus identity assertion already passes.
+
 ## Verified cycle83 lessons
 
 - A worker-local fallback-inspector map is not authoritative after worker restart. The isolated installed extension created a duplicate while the original inspector and pending Review remained open. Exact own-extension URL discovery, followed by fresh tab validation, recovered the same inspector under the existing sidePanel/activeTab/scripting permissions. This proof covers a loaded inspector, not every discarded-tab or embedded-browser case.

@@ -2218,3 +2218,214 @@ it('keeps failed recovery retryable and ignores its late result until another ex
   expect(document.querySelector('.error')).toBeNull();
   expect(document.activeElement).toBe(document.querySelector('#summary-title'));
 });
+
+it.each([
+  ['closed', 'retained'],
+  ['closed', 'moved to help'],
+  ['navigated', 'retained'],
+  ['navigated', 'moved to help']
+] as const)('C84 source closure keeps recovery attention after %s (attention=%s)', async (sourceEvent, attention) => {
+  // This unit test models an inspector that still owns foreground attention.
+  // DOM focus here is not evidence of native browser focus or spoken feedback.
+  vi.spyOn(document, 'hasFocus').mockReturnValue(true);
+  window.history.replaceState(null, '', '/?targetTabId=17');
+  const source = { id: 17, windowId: 1, title: 'Original checkout', url: 'https://example.test/checkout' } as chrome.tabs.Tab;
+  const nextSource = { ...source, title: 'New document', url: 'https://example.test/new-document' } as chrome.tabs.Tab;
+  const get = vi.fn().mockResolvedValue(source);
+  chrome.tabs.get = get;
+  sendMessage.mockClear();
+  vi.mocked(chrome.scripting.executeScript).mockClear();
+  vi.mocked(chrome.tabs.query).mockClear();
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'c84-bound-review-' + sourceEvent + attention })); });
+  await click('.scan-button');
+  expect(sendMessage.mock.calls.map(([id, request]) => [id, request.action])).toEqual([[17, 'scan']]);
+  expect(chrome.scripting.executeScript).toHaveBeenCalledTimes(1);
+  expect(chrome.scripting.executeScript).toHaveBeenCalledWith({ target: { tabId: 17 }, files: ['contentScript.js'], injectImmediately: true });
+  await click('.safe-button');
+  const review = document.querySelector<HTMLElement>('#change-review')!;
+  const optionalChoice = review.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')!;
+  expect(review.hidden).toBe(false);
+  expect(optionalChoice.checked).toBe(false);
+  // Focus the existing optional choice without selecting it or applying anything.
+  await act(async () => { optionalChoice.focus(); });
+  expect(document.activeElement).toBe(optionalChoice);
+  expect(optionalChoice.checked).toBe(false);
+  const help = document.querySelector<HTMLElement>('.how-to-help > summary')!;
+
+  let finishLookup!: (tab: chrome.tabs.Tab) => void;
+  let failLookup!: (error: Error) => void;
+  const lookup = new Promise<chrome.tabs.Tab>((resolve, reject) => { finishLookup = resolve; failLookup = reject; });
+  get.mockClear();
+  get.mockReturnValueOnce(lookup);
+  const removed = vi.mocked(chrome.tabs.onRemoved.addListener).mock.calls.at(-1)![0];
+  const updated = vi.mocked(chrome.tabs.onUpdated.addListener).mock.calls.at(-1)![0];
+  await act(async () => {
+    if (sourceEvent === 'closed') removed(17, { windowId: 1, isWindowClosing: false });
+    else updated(17, { status: 'loading', url: nextSource.url }, source);
+  });
+  // Source authority disappears before the asynchronous lookup completes.
+  expect(get).toHaveBeenCalledTimes(1);
+  expect(get).toHaveBeenCalledWith(17);
+  expect(review.isConnected).toBe(false);
+  expect(optionalChoice.isConnected).toBe(false);
+  expect(document.querySelector('#summary-title')).toBeNull();
+  expect(document.querySelector('#change-review')).toBeNull();
+  expect(document.querySelector('.apply-button')).toBeNull();
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')!.disabled).toBe(true);
+  expect(sendMessage.mock.calls.map(([id, request]) => [id, request.action])).toEqual([[17, 'scan']]);
+  expect(chrome.scripting.executeScript).toHaveBeenCalledTimes(1);
+  expect(chrome.tabs.query).not.toHaveBeenCalled();
+
+  if (attention === 'moved to help') {
+    await act(async () => { help.focus(); });
+    expect(document.activeElement).toBe(help);
+  }
+  // Do not force focus to body: allow the test DOM to handle the removed node.
+  await act(async () => {
+    if (sourceEvent === 'closed') failLookup(new Error('No tab with id: 17'));
+    else finishLookup(nextSource);
+  });
+
+  const scan = document.querySelector<HTMLButtonElement>('.scan-button')!;
+  let expectedRecovery: HTMLElement;
+  if (sourceEvent === 'closed') {
+    const retry = document.querySelector<HTMLButtonElement>('.retry-page')!;
+    expect(retry).not.toBeNull();
+    expect(document.querySelector('.error')?.textContent).toContain('original page is no longer available');
+    expect(scan.disabled).toBe(true);
+    expectedRecovery = retry;
+  } else {
+    expect(document.querySelector('.page-context strong')?.textContent).toBe('New document');
+    expect(document.querySelector('.error')).toBeNull();
+    expect(scan.disabled).toBe(false);
+    expect(scan.textContent).toBe('Scan this page');
+    expectedRecovery = scan;
+  }
+  expect(document.activeElement).toBe(attention === 'moved to help' ? help : expectedRecovery);
+  expect(document.querySelector('#summary-title')).toBeNull();
+  expect(document.querySelector('#change-review')).toBeNull();
+  expect(document.querySelector('.apply-button')).toBeNull();
+  expect(get).toHaveBeenCalledTimes(1);
+  // Only the explicit setup Scan is allowed. No automatic rescan or source action.
+  expect(sendMessage.mock.calls.map(([id, request]) => [id, request.action])).toEqual([[17, 'scan']]);
+  expect(chrome.scripting.executeScript).toHaveBeenCalledTimes(1);
+  expect(chrome.tabs.query).not.toHaveBeenCalled();
+});
+
+async function c84PendingSourceClosure(foreground = true) {
+  // Unit-model assumptions only; native focus and input delivery need a separate run.
+  const hasFocus = vi.spyOn(document, 'hasFocus').mockReturnValue(true);
+  const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(false);
+  window.history.replaceState(null, '', '/?targetTabId=17');
+  const source = { id: 17, windowId: 1, title: 'Original checkout', url: 'https://example.test/checkout' } as chrome.tabs.Tab;
+  const get = vi.fn().mockResolvedValue(source);
+  chrome.tabs.get = get;
+  sendMessage.mockClear();
+  vi.mocked(chrome.scripting.executeScript).mockClear();
+  vi.mocked(chrome.tabs.query).mockClear();
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'c84-cancellation-guard' })); });
+  await click('.scan-button');
+  await click('.safe-button');
+  const choice = document.querySelector<HTMLInputElement>('#change-review [data-rule="DP-001"] input')!;
+  await act(async () => { choice.focus(); });
+  expect(document.activeElement).toBe(choice);
+  expect(choice.checked).toBe(false);
+  expect(sendMessage.mock.calls.map(([id, request]) => [id, request.action])).toEqual([[17, 'scan']]);
+  expect(chrome.scripting.executeScript).toHaveBeenCalledTimes(1);
+  const help = document.querySelector<HTMLElement>('.how-to-help > summary')!;
+  let rejectLookup!: (error: Error) => void;
+  let resolveLookup!: (tab: chrome.tabs.Tab) => void;
+  const lookup = new Promise<chrome.tabs.Tab>((resolve, reject) => { resolveLookup = resolve; rejectLookup = reject; });
+  get.mockClear();
+  get.mockReturnValueOnce(lookup);
+  hasFocus.mockReturnValue(foreground);
+  const removed = vi.mocked(chrome.tabs.onRemoved.addListener).mock.calls.at(-1)![0];
+  await act(async () => { removed(17, { windowId: 1, isWindowClosing: false }); });
+  expect(get).toHaveBeenCalledTimes(1);
+  expect(get).toHaveBeenCalledWith(17);
+  expect(choice.isConnected).toBe(false);
+  expect(document.querySelector('#change-review')).toBeNull();
+  expect(document.querySelector('.apply-button')).toBeNull();
+  expect(document.querySelector('.retry-page')).toBeNull();
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')!.disabled).toBe(true);
+  return { source, get, help, hasFocus, hidden, rejectLookup, resolveLookup };
+}
+
+it.each(['window blur', 'hidden', 'nonzero wheel', 'scroll key', 'Tab', 'outside pointer', 'other tab'] as const)(
+  'C84 source closure cancels deferred recovery after %s', async movement => {
+    const pending = await c84PendingSourceClosure();
+    const focusedAfterRemoval = document.activeElement;
+    await act(async () => {
+      if (movement === 'window blur') {
+        pending.hasFocus.mockReturnValue(false);
+        window.dispatchEvent(new Event('blur'));
+        pending.hasFocus.mockReturnValue(true);
+      } else if (movement === 'hidden') {
+        pending.hidden.mockReturnValue(true);
+        document.dispatchEvent(new Event('visibilitychange'));
+        pending.hidden.mockReturnValue(false);
+      } else if (movement === 'nonzero wheel') {
+        document.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, bubbles: true }));
+      } else if (movement === 'scroll key' || movement === 'Tab') {
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: movement === 'scroll key' ? 'PageDown' : 'Tab', bubbles: true }));
+      } else if (movement === 'outside pointer') {
+        pending.help.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+      } else {
+        const activated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls.at(-1)![0];
+        activated({ tabId: 99, windowId: 1 });
+      }
+    });
+    await act(async () => { pending.rejectLookup(new Error('No tab with id: 17')); });
+    expect(document.querySelector('.retry-page')).not.toBeNull();
+    expect(document.activeElement).toBe(focusedAfterRemoval);
+    expect(document.activeElement).not.toBe(document.querySelector('.retry-page'));
+    expect(document.querySelector('#summary-title')).toBeNull();
+    expect(document.querySelector('.apply-button')).toBeNull();
+    expect(sendMessage.mock.calls.map(([id, request]) => [id, request.action])).toEqual([[17, 'scan']]);
+    expect(chrome.scripting.executeScript).toHaveBeenCalledTimes(1);
+    expect(pending.get).toHaveBeenCalledTimes(1);
+    expect(chrome.tabs.query).not.toHaveBeenCalled();
+  }
+);
+
+it('C84 source closure ignores a zero-delta wheel while recovery is pending', async () => {
+  const pending = await c84PendingSourceClosure();
+  await act(async () => { document.dispatchEvent(new WheelEvent('wheel', { deltaX: 0, deltaY: 0, deltaZ: 0, bubbles: true })); });
+  await act(async () => { pending.rejectLookup(new Error('No tab with id: 17')); });
+  expect(document.activeElement).toBe(document.querySelector('.retry-page'));
+  expect(sendMessage.mock.calls.map(([id, request]) => [id, request.action])).toEqual([[17, 'scan']]);
+  expect(chrome.scripting.executeScript).toHaveBeenCalledTimes(1);
+  expect(chrome.tabs.query).not.toHaveBeenCalled();
+});
+
+it('C84 source closure does not acquire recovery intent from an unfocused inspector', async () => {
+  const pending = await c84PendingSourceClosure(false);
+  const focusedAfterRemoval = document.activeElement;
+  pending.hasFocus.mockReturnValue(true);
+  await act(async () => { pending.rejectLookup(new Error('No tab with id: 17')); });
+  expect(document.querySelector('.retry-page')).not.toBeNull();
+  expect(document.activeElement).toBe(focusedAfterRemoval);
+  expect(document.activeElement).not.toBe(document.querySelector('.retry-page'));
+  expect(sendMessage.mock.calls.map(([id, request]) => [id, request.action])).toEqual([[17, 'scan']]);
+  expect(chrome.scripting.executeScript).toHaveBeenCalledTimes(1);
+  expect(chrome.tabs.query).not.toHaveBeenCalled();
+});
+
+it('C84 source closure delivers owned recovery after lookup timeout and ignores its late success', async () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  const pending = await c84PendingSourceClosure();
+  // The intermediate null tab/error render must not consume the recovery intent.
+  expect(document.querySelector('.retry-page')).toBeNull();
+  await act(async () => { await vi.advanceTimersByTimeAsync(15001); });
+  const retry = document.querySelector<HTMLButtonElement>('.retry-page')!;
+  expect(retry).not.toBeNull();
+  expect(document.activeElement).toBe(retry);
+  await act(async () => { pending.resolveLookup(pending.source); });
+  expect(document.activeElement).toBe(retry);
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')!.disabled).toBe(true);
+  expect(document.querySelector('#summary-title')).toBeNull();
+  expect(sendMessage.mock.calls.map(([id, request]) => [id, request.action])).toEqual([[17, 'scan']]);
+  expect(chrome.scripting.executeScript).toHaveBeenCalledTimes(1);
+  expect(pending.get).toHaveBeenCalledTimes(1);
+  expect(chrome.tabs.query).not.toHaveBeenCalled();
+});
