@@ -1,39 +1,38 @@
-# Current release — Cycle76 proposed field names
+# Current release — Cycle79 Find recovery
 
-The [live ClearView app](https://clearview-brown.vercel.app/) serves source [f9fd86a](https://github.com/KnigguKniggu-droid/clearview/commit/f9fd86a5413370c0116d6d9ef3c347b02b948920). Deployment dpl_DBLfMpBCPRs99yYdytXdtQxpbL86 is Ready. The [immutable deployment](https://clearview-7cv0bw7ol-kartikeya-lathi.vercel.app) contains the same release. Publication used the existing authorization and Vercel session; no account change occurred.
+The latest verified [ClearView app](https://clearview-brown.vercel.app/) release is source [1e6683d](https://github.com/KnigguKniggu-droid/clearview/commit/1e6683df687b38f33c253203ff6f54d7fc9952e9). Production deployment `dpl_4Mk46mDP7d9TeRYimRMjkg76UsRZ` is Ready. Its [immutable deployment](https://clearview-cd08czzyi-kartikeya-lathi.vercel.app) contains the same release. The strict public verification completed on December 2, 2026. Cycle80 adds regression evidence and corrects these documents; it does not change the app runtime.
 
 ## What changed
 
-Both Review interfaces now show the exact proposed screen-reader name for a missing-label repair. The analyzer binds that name to its reviewed source context. If the source or displayed proposal changes, the old proposal cannot authorize a different name. A fresh scan and review can authorize the current proposal. Existing meaningful names, entered values, financial opt-in and conflict-aware Restore retain their existing behavior. Imported reports remain read-only.
+When a page hides a finding's exact source, Find on Page now gives a complete instruction beside the initiating button. A delayed response respects deliberate wheel or scroll-key input. A scheduled background scan retains the instruction only while its source and hidden state still match. Expanding the page section permits another Find using the same report.
 
-The earlier report-title, source-location, download and keyboard-focus fixes remain. See [Cycle76](GOAL_CYCLE_76.md) and the [previous release report](GOAL_CYCLE_75.md).
+The earlier proposed-field-name checks remain. Both Review interfaces show the exact proposed name. The analyzer rejects changed source context or changed proposals. Financial changes remain default-off until explicitly selected. Apply remains separate from Review. Restore preserves later conflicting page changes. Imported reports remain read-only.
+
+See [Cycle79](GOAL_CYCLE_79.md), [Cycle80](GOAL_CYCLE_80.md) and the historical [Cycle76 label release](GOAL_CYCLE_76.md).
 
 ## Verification boundary
 
-- Local verification passed 926 unit/deployment tests, lint, types, build and packaging.
-- Analyzer coverage passed: 98.56% statements/lines, 95.61% branches and 97.79% functions.
-- All 117 built-app browser tests passed without retries or skips.
-- The actual installed MV3 fixture passed 48 checks. Its stale Apply returned STALE_REPORT; fresh review applied exactly one label; Restore removed the owned label. Financial choices, entered value and source events were preserved.
-- Independent review inspected three web and four extension screenshots. The 200-character proposal wrapped at 320px and 420px. These were renderer viewport sizes, not physical monitor or browser-zoom measurements.
-- [Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46848707124) passed all 21 steps.
-- Both stage and public verification passed 42 exact files, eight routes, three expected 404s, and current/C75-predecessor financial opt-in/Apply/exact Restore cases.
+- Cycle79 passed 990 unit/deployment tests, lint, type checking, build and packaging.
+- All 123 full built-app browser tests and six focused recovery tests passed without retries, skips or flakes.
+- The installed-extension fixture verified the complete visible error, originating-button focus, exact source/report recovery and unchanged fictional financial controls.
+- [Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46868284088) passed all 21 steps.
+- Local and public release checks each passed 42 exact files, eight routes, three expected missing-asset responses, and current/C76-predecessor opt-in, Apply and exact Restore cases.
+- Cycle80 added a controlled delayed-response regression. Trusted wheel and PageUp moved the panel; the eventual response preserved the user's scroll and focus. A no-diversion control recovered the exact Find button.
 
-All three feature-specific public UI tests subsequently passed after memory recovered. They used the unchanged verified build and public entry assets, with zero retries, failures or skips. The owned job closed with zero active processes. The earlier prelaunch memory-admission failure is preserved as historical evidence; it launched no browser and was not a product failure. No resource limit changed.
+The browser fixture uses Playwright-installed headless Chromium with the actual extension loaded. This is not the owner's native Chrome window, physical input or proof of arbitrary-site compatibility. The earlier six-site matrix remains incomplete. Screen-reader speech, human comprehension and whole-WCAG conformance remain unverified.
 
-See [label evidence](evidence/goal-cycle-76/label-preview-verification.json) and [public release verification](evidence/goal-cycle-76/release-verification.json). This is bounded automated evidence. Owner-installed Chrome behavior, arbitrary public sites, human screen-reader speech and whole-WCAG conformance remain outside these results. The earlier six-site matrix remains incomplete.
+See [candidate evidence](evidence/goal-cycle-79/verified-candidate.json), [release evidence](evidence/goal-cycle-79/release-verification.json) and [attention evidence](evidence/goal-cycle-80/attention-verification.json). The first local release attempt failed memory admission before starting a child. The unchanged later attempt passed after memory recovered. The failed receipt remains preserved. No resource limit was reduced.
 
 ## Extension download
 
-The [current download](https://clearview-brown.vercel.app/downloads/clearview-extension.zip) is **cv-e39ee5923ad01041**: **463,451 bytes**, SHA-256 `f7ff990bd0911ffd83aa50a63b2de09ccd5a741cd93a282836d6364341d3d4a5`. The archived extension ZIP can differ in container bytes while its 25-file payload matches the build exactly.
+The verified [extension download](https://clearview-brown.vercel.app/downloads/clearview-extension.zip) is **cv-bbba3ff383673026**: **464,969 bytes**, SHA-256 `e37a306720b0b01079f9249fc4c95f818c0423aa0ccf6f291d5ef48dcf84f165`. Its 25 payload files match the installed test build. The local archive ZIP has different container bytes but the same payload.
 
-Downloading does not update an existing unpacked installation. Replace its files, select Reload in Chrome's extension page, then refresh the inspected page. No extension permission expanded. Scanning makes no page repair; financial changes remain explicit opt-in.
+Downloading does not update an existing unpacked installation. Follow the [installation guide](https://clearview-brown.vercel.app/?view=install). Replace the installation's files, select Reload on Chrome's extension page, then refresh the inspected page. Compare Installed build with Download build. No extension permission expanded. Scanning does not apply repairs.
 
-The next staging predecessor is the outer workspace's work/vercel-goal-cycle-76. Runtime source and the frozen source archive remain f9fd86a even if a later documentation-only commit records these results.
+The frozen source archive contains 1,467 files from runtime source `1e6683d`. It is 102,002,964 bytes with SHA-256 `bdd398a437ae3495b41a305bf8c3c54d40c1c77c7d0709be1b89c3b8eba63236`. Its documents describe that historical snapshot. This current-release page supersedes older release labels. The next staging predecessor is the outer workspace's `work/vercel-goal-cycle-79`.
 
 ## Private demo and next work
 
-The Cycle76 private full-film candidate adds the accepted wider medical applied-state shot. It is 121.4 seconds at 1920×1080 and 60fps, SHA-256 `0545b260580872c30ae92226e79a45e81fed6dc80fe6842cdfb969b03bb11e5f`. Full decoding, all 7,284 timestamps, color tags and independent review of 160 selected encoded images passed. All 5,692 Liam AAC packets and 83 captions remain unchanged. See [media evidence](evidence/goal-cycle-76/media-verification.json).
+The latest private review copy is [Cycle80](GOAL_CYCLE_80.md): 121.4 seconds, 1920×1080, output 60 fps, 83 captions and Liam narration. Its SHA-256 is `4162cba0112f4f4024d0d140b9cf7e58cec75afbc96dbb358ac99c0fe1261277`. It integrates the reviewed opening, mechanism and longer medical Apply shot. Full technical checks and independent inspection of 492 selected encoded frames passed. A separate QA-only continuation completed extraction after the original memory-guard stop; both records remain preserved. See [final bounded media verification](evidence/goal-cycle-80/media-verification.json). Cycle76 and earlier films remain preserved. Historical captures remain labeled; they do not demonstrate every later feature.
 
-This film predates the new label-preview feature. It does not demonstrate that change. Output 60fps does not establish constant native 60fps or human playback comfort. Cycle77 produced a separate ten-second opening proof that brings genuine navigation and original bill amounts forward. Its 600 video frames, original audio prefix and 137 sampled images passed bounded checks. Mechanism v2 also passed 16 static composition proofs. Neither replaces the accepted full film. Known static holds, human listening, continuous playback and full-workflow acceptance remain open. See [Cycle77 evidence](GOAL_CYCLE_77.md).
-
-The same Google AI conversation remains reserved while connector recovery is pending. Figma tool-call capacity remains unresolved. Public video hosting and final Devpost submission require separate authorization and eligibility confirmation. The goal remains active.
+The same Google AI conversation remains reserved. Its URL access check currently blocks Computer Use. Figma's tool-call quota remains unresolved. Human listening, continuous video playback and full workflow acceptance remain open. Public video hosting and final submission require separate authorization and eligibility confirmation. The deadline has passed; no submission is claimed. The goal remains active.

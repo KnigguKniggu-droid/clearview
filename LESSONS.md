@@ -1,3 +1,13 @@
+## Verified cycle80 lessons
+
+- Freeze public JSON evidence with explicit LF line endings. Git normalized the initial CRLF copies, so their local file digests would not identify the published blobs. Preserve the prior copies, verify unchanged JSON values, update the published hashes and compare the exact staged bytes.
+- A browser fixture loaded through the Playwright Chromium executable is an actual installed-extension test, but not an owner Google Chrome window test. Preserve that distinction even when Browser.getVersion reports Chrome.
+- A trusted wheel/key event alone does not prove a user scrolled. Require measured displacement before releasing a delayed real response. Combine finite state snapshots with an event ledger; do not describe eight snapshots as continuous sampling.
+- Audio provenance must name its exact reference. C80's whole AAC and PCM match accepted C74, but C74 re-encoded the original M4A. Packet identity after that step does not establish original-source PCM identity.
+- Overall LUFS and true peak do not establish speech/music separation. C68's saved eligible stem windows pass18dB but97/847 fall below20dB. Dynamic mastering prevents treating pre-master stem analysis as a measured final encoded result.
+- Update the canonical current-release page and submission pointers after a release. Keeping CURRENT_STATE current did not prevent README and CURRENT_RELEASE from naming older artifacts. Keep historical dated evidence, but label it and route current instructions to one authoritative record.
+- Preserve completed media when a later verification child hits a resource guard. C80B finished encoding and audio checks before QA extraction stopped. Continue the missing verification in a new bound job; do not relabel the failed run or rerun the encoder without a reason.
+
 ## Verified cycle79 lessons
 
 - Error text in the DOM does not prove visible recovery. In the actual narrow Chrome inspector, a top-level alert was above the viewport while the failed Find button remained below. Test the complete message, its text lines, clipping and originating-control focus without test-side scrolling after the action.

@@ -1,0 +1,104 @@
+{
+  "status": "PASS_BOUNDED_INSTALLED_CHROMIUM_ATTENTION_REGRESSION",
+  "runtimeSource": "1e6683df687b38f33c253203ff6f54d7fc9952e9",
+  "extensionBuild": "cv-bbba3ff383673026",
+  "browser": "Chrome/159.0.8154.6",
+  "method": "Playwright-installed headless Chromium with actual MV3 extension; controlled delivery delay of real SOURCE_CLIPPED response; trusted CDP wheel and PageUp.",
+  "cases": [
+    {
+      "name": "control",
+      "result": "PASS",
+      "scrollBefore": 2015,
+      "scrollAfterInput": 2015,
+      "postSamples": 8,
+      "postScrollValues": [
+        2015
+      ],
+      "exactFocusRetainedOrRecovered": true,
+      "trustedInputTypes": [],
+      "lastSnapshotMsAfterResponse": 562.8,
+      "actualResponseReturnedUnchanged": true
+    },
+    {
+      "name": "wheel",
+      "result": "PASS",
+      "scrollBefore": 2015,
+      "scrollAfterInput": 1615,
+      "postSamples": 8,
+      "postScrollValues": [
+        1615
+      ],
+      "exactFocusRetainedOrRecovered": true,
+      "trustedInputTypes": [
+        "wheel"
+      ],
+      "lastSnapshotMsAfterResponse": 558.7,
+      "actualResponseReturnedUnchanged": true
+    },
+    {
+      "name": "pageup",
+      "result": "PASS",
+      "scrollBefore": 2015,
+      "scrollAfterInput": 1228,
+      "postSamples": 8,
+      "postScrollValues": [
+        1228
+      ],
+      "exactFocusRetainedOrRecovered": true,
+      "trustedInputTypes": [
+        "keydown"
+      ],
+      "lastSnapshotMsAfterResponse": 572.7,
+      "actualResponseReturnedUnchanged": true
+    }
+  ],
+  "visibleFailureMessage": "The page is hiding this source. Open its section on the page, then try Find on Page again.",
+  "messageFontSize": "16px",
+  "buttonHeightCssPx": 44.390625,
+  "sameReportRecovery": true,
+  "noFinancialActions": true,
+  "actions": {
+    "toolbar": 1,
+    "scan": 1,
+    "locate": 4,
+    "hostMutation": 2
+  },
+  "boundInputsChecked": 42,
+  "distributionFilesChecked": 25,
+  "sourceAndDistributionUnchanged": true,
+  "guard": {
+    "minimumAvailableBytes": 7235366912,
+    "minimumCommitHeadroomBytes": 16416915456,
+    "maximumOwnedRssBytes": 1066356736,
+    "maximumSampleGapSeconds": 0.11336960000335239,
+    "sampleGapsOver250ms": 0
+  },
+  "jobAccounting": {
+    "total": 17,
+    "active": 0,
+    "terminated": 0
+  },
+  "observedJobMembers": 16,
+  "unobservedShortLivedMembers": 1,
+  "bindings": {
+    "work/goal-cycle-80/native-attention/candidate-bindings.json": "0f7050d1ab764bb280b8802672219dd71ba90761f6377a576a930b4b2a6f0eca",
+    "work/goal-cycle-80/native-attention/attention-helper.mjs": "2ff1be620afb530ed3169aff35cab9aa66b519c6f96f1d1e06352d99df6548c0",
+    "work/goal-cycle-80/native-attention/locate-attention.mjs": "5627509827e349ca575d55b7dca2dfb8a3decbdbf714b0b09f9adb70fb96973a",
+    "work/goal-cycle-80/native-attention/run-attention.py": "fffaf11c8cbc47a93785ad6da63363811790ba65a828adb0494d25701f00108c",
+    "work/goal-cycle-80/native-attention/native-run/attention-guarded-2026-12-02T11-29-40.595866Z/flow/receipt.json": "22f35d6369af15df1c03c99d47859b8b7da150eb2ccec1333153f55952445096",
+    "work/goal-cycle-80/native-attention/native-run/attention-guarded-2026-12-02T11-29-40.595866Z/launcher-receipt.json": "1a97c97a4e21b8e7a2671aadbe3184f4cb6defd1225714e20d2eba8bae9cc798",
+    "work/goal-cycle-80/native-attention/native-run/attention-guarded-2026-12-02T11-29-40.595866Z/runtime/memory-summary.json": "660481e2b921fc10fc1c741fdee08b67adf36785c22f74984678f80449dfb2cc",
+    "work/goal-cycle-80/native-attention/native-run/attention-guarded-2026-12-02T11-29-40.595866Z/flow/panel-attention-control.png": "e3f0b7cec5e53fa825ce51e5d183459fc6cc3d4d0f1a14a4cfd065d886d2c97a",
+    "work/goal-cycle-80/native-attention/native-run/attention-guarded-2026-12-02T11-29-40.595866Z/flow/panel-attention-wheel.png": "8e689dcf2f87abb3de8f6faf6e5a66d948d975697614e13122dba9b2a6e2165d",
+    "work/goal-cycle-80/native-attention/native-run/attention-guarded-2026-12-02T11-29-40.595866Z/flow/panel-attention-pageup.png": "b78ff6702aad53d436ba1a21f8856cd95282f53b42fe7207f9cc253c02b3b443"
+  },
+  "limits": [
+    "This is not the owner Google Chrome window or physical input.",
+    "Controlled response latency; not a naturally slow third-party site.",
+    "Eight snapshots per case. The continuous passive event log covers the remaining part of the 600ms observation window; no snapshot exactly at 600ms is claimed.",
+    "Other scroll keys and the shorter failedLocateFocus effect window retain unit evidence only.",
+    "Empty financial receipt and unchanged fictional preferences; no new nonzero financial repair evidence.",
+    "One short-lived job member lacks a retained individual OS-peak reading; aggregate RSS is sampled.",
+    "No screen-reader speech, human comprehension, all-site compatibility or full WCAG certification claim."
+  ]
+}

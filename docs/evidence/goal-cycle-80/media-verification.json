@@ -1,0 +1,158 @@
+{
+  "status": "PASS_TECHNICAL_AND_SAMPLED_VISUAL_REVIEW_WITH_LIMITS",
+  "supersedes": "media-checkpoint.json pending-QA state; original failure remains preserved",
+  "privateReviewCopyOnly": true,
+  "movie": {
+    "fileName": "ClearView-C80-1080p60.mp4",
+    "sha256": "4162cba0112f4f4024d0d140b9cf7e58cec75afbc96dbb358ac99c0fe1261277",
+    "bytes": 15908152,
+    "durationSeconds": 121.4,
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "outputFps": 60,
+    "frames": 7284
+  },
+  "replacements": [
+    [
+      0,
+      600
+    ],
+    [
+      2091,
+      2175
+    ],
+    [
+      4104,
+      4524
+    ]
+  ],
+  "frameKinds": {
+    "c77-opening-native": 600,
+    "c76-preserved": 6180,
+    "c72-apply-dwell-native": 84,
+    "c79-mechanism-diagram": 420
+  },
+  "acceptedRgbComparisons": 7200,
+  "newSourcePixelComparisons": 84,
+  "medicalApply": {
+    "oldShotFrames": 51,
+    "newShotFrames": 84,
+    "oldPreFocusFrames": 16,
+    "newPreFocusFrames": 49,
+    "completeFooterFramesBeforeSuccess": 52,
+    "firstVisibleSuccessFrame": 2143,
+    "limit": "Presentation timing, not measured comprehension or application latency."
+  },
+  "audioReference": "Accepted C74 whole track, previously AAC-reencoded from original C68 M4A.",
+  "aacPacketsAndInitializationIdenticalToC74": 5692,
+  "pcmComparedToC74": {
+    "identical": true,
+    "bytes": [
+      46617600,
+      46617600
+    ],
+    "stereoSamples": [
+      5827200,
+      5827200
+    ],
+    "sha256": [
+      "bb9dcc46af7336415691648deff13c0cda80f1ede7f238355e55714a6cbda3f7",
+      "bb9dcc46af7336415691648deff13c0cda80f1ede7f238355e55714a6cbda3f7"
+    ],
+    "firstMismatchingChunkStart": null,
+    "chunkBytes": 1048576,
+    "method": "Exact byte comparison and streamed hashes of complete decoded stereo f32le tracks; no trim or normalization.",
+    "containerDurationStereoSamples": 5827200,
+    "decodedSamplesBeyondContainer": [
+      0,
+      0
+    ]
+  },
+  "audioLevels": {
+    "input_i": -14.18,
+    "input_tp": -1.3,
+    "input_lra": 3.8,
+    "input_thresh": -25.13
+  },
+  "captionsUnchanged": 83,
+  "qa": {
+    "selectedEncodedFrames": 492,
+    "contacts": 82,
+    "allNewMedicalFramesIncluded": 84,
+    "firstIndependentReviewerFrames": 246,
+    "secondIndependentReviewerFrames": 246,
+    "rootDistinctFrames": 31,
+    "sampledAnyProductPixels": {
+      "present": 492,
+      "reviewed": 492
+    },
+    "fullDurationAnyProductPixels": "UNKNOWN",
+    "strictReadableFrames": 4475,
+    "strictReadablePercent": 61.43602416254805,
+    "coherentWorkspaceFrames": 2307,
+    "coherentWorkspacePercent": 31.672158154859968,
+    "mechanismDiagramFrames": 420,
+    "diagramStrictOrWorkspaceCredit": 0,
+    "coverageLimit": "Conservative named-evidence legibility at paused review scale; not time-to-read or comprehension."
+  },
+  "continuation": {
+    "status": "PASS_QA_CONTINUATION_TECHNICAL_PENDING_VISUAL_REVIEW",
+    "runtimeBindingsIndependentlyChecked": 1148,
+    "originalBindingsCheckedBeforeAndAfter": 1001,
+    "movieUnchanged": true,
+    "children": [
+      {
+        "role": "qa-extract-single-thread",
+        "exitCode": 0
+      }
+    ],
+    "minimumAvailableBytes": 7397138432,
+    "maximumSampledOwnedRssBytes": 128348160,
+    "cleanupErrors": []
+  },
+  "preservedOriginalFailure": {
+    "status": "FAIL",
+    "error": "MonitoringFailure('available RAM below 2.0 GiB for at least 500 ms')",
+    "childExits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "cleanupErrors": []
+  },
+  "limits": [
+    "Known source holds and the house motion gate remain unpassed. No premium/full-workflow acceptance.",
+    "Human listening, continuous playback, intended-user comprehension and universal readability remain UNKNOWN.",
+    "No direct original-M4A-to-C80 PCM identity claim; comparison reference is accepted C74.",
+    "The saved pre-master music analysis has 97 of 847 eligible windows below 20 dB; final mastered source separation remains UNKNOWN.",
+    "A separate quieter-music proof is prepared, not executed or adopted.",
+    "Earlier source versions and separate recordings remain labeled. Output60 is not proof of native constant60.",
+    "No public video hosting or final submission occurred."
+  ],
+  "evidenceHashes": {
+    "work/goal-cycle-80/integration-b/renders/render-20261202T113416.038435Z/REPORT.json": "2595d2070cdb52d90aee9ce6dfbbe321a74e456005a2d2c54c87e8376927002f",
+    "work/goal-cycle-80/integration-b/renders/render-20261202T113416.038435Z/runtime/memory-summary.json": "dc573c263304cbd787da1ce86ce4dfed2e184e75f02adcf66a41bb009df294c0",
+    "work/goal-cycle-80/integration-b/continuation/runs/qa-20261202T114442.641358Z/REPORT.json": "583ff71538b69337aaa653d95eb54c2acde2dc2fc2e3046523e7efb5bf9e2692",
+    "work/goal-cycle-80/integration-b/continuation/runs/qa-20261202T114442.641358Z/qa/INDEX.json": "56d3ea66cd55e3d4c6517dc05cba14fa31f1be0824ea959c7f2d523fa1676c42",
+    "work/goal-cycle-80/integration-b/continuation/runs/qa-20261202T114442.641358Z/INPUT_BINDINGS.json": "e9ef95e110f5d2d98bbed1652efefd84ead6ac0aee5bfbd753ba43e68338e778",
+    "work/goal-cycle-80/critique/FINAL_VISUAL_REVIEW.md": "74d879fd8237a76d2ec8b62e76662b23c7f6bf48dccd3f2a1b57098f34312ad3",
+    "work/goal-cycle-80/critique/FINAL_COVERAGE.json": "f94aedbbd6cfcca5cc8766ebd20e6fdeb9e4a7b1faed7b14456a2a87e261af19",
+    "work/goal-cycle-80/critique/HOUSE_CHECKLIST.md": "7933dd85638f008d256b586e42e61b00b5c6068eaef69494934690e8c48922c0",
+    "work/goal-cycle-80/critique/REVIEWED_FRAME_INVENTORY.json": "a127b08dceb717f289810e0967a6867085165755368e6ac0c9c9e41dcf9734ff",
+    "work/goal-cycle-80/audio-review/FINAL_CONTINUATION_REVIEW.md": "b65391c04949a1f2b90f716caf5092cd1cec2bc1d7d483dd2020c95cc14e8544",
+    "work/goal-cycle-80/audio-review/FINAL_CONTINUATION_EVIDENCE.json": "87b9f5218920de7b8a7b2cf6500e62048e04360a67c21a34a26c730a5100d592",
+    "work/goal-cycle-80/ROOT_VISUAL_REVIEW.md": "c9d0e5e559827debedf29eaafda0e383447eb9b667fd2d09979acc9444125928"
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "status": "INCOMPLETE_VISUAL_QA_RESOURCE_GATED",
+  "originalRunStatus": "FAIL",
+  "error": "MonitoringFailure('available RAM below 2.0 GiB for at least 500 ms')",
+  "movie": {
+    "relativePath": "work/goal-cycle-80/integration-b/renders/render-20261202T113416.038435Z/ClearView-C80B-Full-Private-Candidate-1080p60.mp4",
+    "sha256": "4162cba0112f4f4024d0d140b9cf7e58cec75afbc96dbb358ac99c0fe1261277",
+    "bytes": 15908152,
+    "durationSeconds": 121.4,
+    "width": 1920,
+    "height": 1080,
+    "outputFramesPerSecond": 60,
+    "frames": 7284
+  },
+  "replacements": [
+    [
+      0,
+      600
+    ],
+    [
+      2091,
+      2175
+    ],
+    [
+      4104,
+      4524
+    ]
+  ],
+  "frameKinds": {
+    "c77-opening-native": 600,
+    "c76-preserved": 6180,
+    "c72-apply-dwell-native": 84,
+    "c79-mechanism-diagram": 420
+  },
+  "acceptedRGBReferenceComparisons": 7200,
+  "newMedicalUpper936Comparisons": 84,
+  "applyDwell": {
+    "newPreFocusFrames": 49,
+    "oldPreFocusFrames": 16,
+    "newSourceFrames": 28,
+    "window": [
+      2091,
+      2175
+    ],
+    "sourceWindowRational": [
+      "194/5",
+      "201/5"
+    ],
+    "rate": 1,
+    "returnSourceExact": true
+  },
+  "audioReference": {
+    "acceptedC74MovieSha256": "62783800c3bdee4430d80fa205fa9397268caad4d7319af489d530f43b9a1ec7",
+    "provenanceLimit": "C74 re-encoded the original C68 mix. Exact packet and PCM identity is C74 to C80, not original M4A to C80."
+  },
+  "aacPacketsIdenticalToAcceptedC74": 5692,
+  "aacInitializationIdentical": true,
+  "fullTrackPCMComparedToAcceptedC74": {
+    "identical": true,
+    "bytes": [
+      46617600,
+      46617600
+    ],
+    "stereoSamples": [
+      5827200,
+      5827200
+    ],
+    "sha256": [
+      "bb9dcc46af7336415691648deff13c0cda80f1ede7f238355e55714a6cbda3f7",
+      "bb9dcc46af7336415691648deff13c0cda80f1ede7f238355e55714a6cbda3f7"
+    ],
+    "firstMismatchingChunkStart": null,
+    "chunkBytes": 1048576,
+    "method": "Exact byte comparison and streamed hashes of complete decoded stereo f32le tracks; no trim or normalization.",
+    "containerDurationStereoSamples": 5827200,
+    "decodedSamplesBeyondContainer": [
+      0,
+      0
+    ]
+  },
+  "captionCount": 83,
+  "captionJsonSrtVttUnchanged": true,
+  "audioLevels": {
+    "input_i": -14.18,
+    "input_tp": -1.3,
+    "input_lra": 3.8,
+    "input_thresh": -25.13
+  },
+  "exactOutputCadencePassed": true,
+  "fullDecodeExit": 0,
+  "limitedBt709Passed": true,
+  "partialQaImages": 106,
+  "requiredQaImages": 492,
+  "originalChildren": [
+    {
+      "role": "full-film-encoder",
+      "exitCode": 0
+    },
+    {
+      "role": "full-audio-mux",
+      "exitCode": 0
+    },
+    {
+      "role": "probe",
+      "exitCode": 0
+    },
+    {
+      "role": "frame-times",
+      "exitCode": 0
+    },
+    {
+      "role": "decode",
+      "exitCode": 0
+    },
+    {
+      "role": "source-aac-packets",
+      "exitCode": 0
+    },
+    {
+      "role": "candidate-aac-packets",
+      "exitCode": 0
+    },
+    {
+      "role": "source-full-pcm",
+      "exitCode": 0
+    },
+    {
+      "role": "candidate-full-pcm",
+      "exitCode": 0
+    },
+    {
+      "role": "video-vui",
+      "exitCode": 0
+    },
+    {
+      "role": "encoded-audio-levels",
+      "exitCode": 0
+    },
+    {
+      "role": "black-and-freeze",
+      "exitCode": 0
+    },
+    {
+      "role": "qa-extract",
+      "exitCode": 1
+    }
+  ],
+  "cleanupErrors": [],
+  "memoryMinimumAvailableBytes": 1629360128,
+  "memoryMaximumSampledOwnedRssBytes": 603258880,
+  "continuation": {
+    "status": "PREPARED_NOT_EXECUTED",
+    "manifestSha256": "bc7c61b206ecb6011e0dd8711dae3c66eb71d2ac6dfd171e55d3481d3b51ce7b",
+    "inputBindings": 1147,
+    "originalInputsRevalidatedAtPreparation": 1001,
+    "method": "One exact 492-frame QA extraction, explicit single decoder/filter/PNG threads, same movie, unchanged memory policy. No re-encode or audio change."
+  },
+  "savedAudioSeparationReview": {
+    "method": "847 overlapping 400ms pre-master stem windows; 100ms hop; center inside measured word and voice RMS above -36dBFS.",
+    "minimumDb": 18.049999,
+    "windowsBelow20Db": 97,
+    "finalMasteredSeparation": "UNKNOWN",
+    "futureMusicReductionDb": 3,
+    "futureRemixStatus": "PROPOSED_NOT_RUN"
+  },
+  "limits": [
+    "Original run remains FAIL. No full C80 candidate acceptance or completed encoded visual review.",
+    "Known source holds remain; no house-motion or full-workflow pass.",
+    "Human listening, real-time comprehension and continuous playback remain UNKNOWN.",
+    "The original final all-input verification loop was not reached. A separate static preparation rechecked its 1001 inputs; runtime continuation remains pending.",
+    "No new app deployment, public video hosting or final submission in this cycle."
+  ],
+  "evidenceHashes": {
+    "work/goal-cycle-80/integration-b/renders/render-20261202T113416.038435Z/REPORT.json": "2595d2070cdb52d90aee9ce6dfbbe321a74e456005a2d2c54c87e8376927002f",
+    "work/goal-cycle-80/integration-b/renders/render-20261202T113416.038435Z/runtime/memory-summary.json": "dc573c263304cbd787da1ce86ce4dfed2e184e75f02adcf66a41bb009df294c0",
+    "work/goal-cycle-80/integration-b/renders/render-20261202T113416.038435Z/INPUT_BINDINGS.json": "56cac86869453781bb55f7cc9f44f50c29c0bdf7fb6d94ab693e3088eddf024a",
+    "work/goal-cycle-80/audio-review/SAVED_B_TECHNICAL.json": "0ad20551398b52570adab63f1cddcbc5db27eaca212af09344d641a20707de0f",
+    "work/goal-cycle-80/audio-review/RECIPE_PROVENANCE.json": "0521ea69149fd42982a62b68609d0c102d978333fb66a5284f3aae855d67643d",
+    "work/goal-cycle-80/audio-review/RECIPE_REVIEW.md": "4e9a0f2cd1ab71affedcbefd0afa4a93107c709eca4015906054bcafccf1f3dd",
+    "work/goal-cycle-80/audio-review/FUTURE_REMIX_PROPOSAL.md": "6b4185104a92ce18ca6ed95794cd3d04aa2b2e678157c0464192e18a2782f5b0",
+    "work/goal-cycle-80/integration-b/continuation/PREPARATION.json": "bc7c61b206ecb6011e0dd8711dae3c66eb71d2ac6dfd171e55d3481d3b51ce7b"
+  }
+}
