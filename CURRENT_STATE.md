@@ -1,3 +1,11 @@
+# Cycle75 current checkpoint — December 2, 2026 UTC
+
+The report-title fix is deployed. Runtime source is 6c0386be2e3774bf3bee29c0a5aa492218b19e39. Production deployment dpl_7MNaSmwpXGS3DZ8dLJCGYpCuWZqF is READY at https://clearview-brown.vercel.app/. Exact-source CI 46842584648 passed all 21 steps. Local verification passed 897 tests, lint, types, build and packaging, plus eight built-app report-import/focus cases. Public checks passed 40 exact files, eight routes, three expected 404s, current/d98419b predecessor opt-in/Apply/exact Restore, and the new inherited-name report import regression. No extension code changed; payload remains cv-05e0afd2170e545c.
+
+The accepted rule ID __proto__ previously resolved an inherited object and failed React heading rendering. The own-property lookup preserves unknown rule fallback and read-only imported reports. This is not evidence of prototype pollution or code execution. See docs/GOAL_CYCLE_75.md and its sanitized release evidence.
+
+C75 wider medical framing and four caption still proofs passed. They are not a new movie. C74 remains the verified private 121.4-second Liam 1080p60 review copy. A separate genuine wider applied-state recording passed full decode, all five native timestamps, source/Restore checks and bounded visual review. It is 4.069583 seconds of sparse VFR source; the composed insertion and full-film integration remain pending. Same Google AI connector recovery and Figma tool-call capacity remain unresolved. Public film hosting and final submission remain separate authorization and eligibility steps. Goal ACTIVE. The outer work/vercel-goal-cycle-75 is the next staging predecessor. Earlier entries are historical cutoffs.
+
 ## Cycle 74: integrated private demo verified
 
 The new private full-film candidate integrates the accepted medical and Internet chapters, real wider workspace views, the labeled earlier extension recording, 83 revised captions and the retained Liam source mix. It is 121.4 seconds, 1920x1080 at 60 fps. SHA-256: 62783800c3bdee4430d80fa205fa9397268caad4d7319af489d530f43b9a1ec7. Size: 15,985,268 bytes. Full decoding and all 7,284 timestamps passed. Audio measured -14.18 LUFS, -1.30 dBTP and 3.8 LU loudness range. The independent critic inspected all 147 selected encoded samples; root inspected 39. See docs/GOAL_CYCLE_74.md.

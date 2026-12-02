@@ -1,0 +1,100 @@
+{
+  "status": "PASS_BOUNDED_RELEASE_CHECKS",
+  "sourceRevision": "6c0386be2e3774bf3bee29c0a5aa492218b19e39",
+  "predecessorRevision": "d98419b4d5a8cbe190e3542162cecbe07992ca85",
+  "production": {
+    "id": "dpl_7MNaSmwpXGS3DZ8dLJCGYpCuWZqF",
+    "state": "READY",
+    "url": "https://clearview-brown.vercel.app/",
+    "immutableUrl": "https://clearview-lfus8dd52-kartikeya-lathi.vercel.app",
+    "existingAuthorizationAndSession": true
+  },
+  "ci": {
+    "id": 46842584648,
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46842584648",
+    "conclusion": "success",
+    "successfulSteps": 21
+  },
+  "localVerify": {
+    "exitCode": 0,
+    "unitAndDeploymentTests": 897,
+    "lintTypesBuildPackaging": "PASS",
+    "targetedBuiltAppBrowserTests": 8
+  },
+  "publicRelease": {
+    "exactFiles": 40,
+    "routes": 8,
+    "expectedMissing404s": 3,
+    "cases": [
+      {
+        "name": "current-document",
+        "status": "PASS",
+        "defaultFinancialOptIn": false,
+        "exactCapturedSourceRestore": true
+      },
+      {
+        "name": "previous-document",
+        "status": "PASS",
+        "defaultFinancialOptIn": false,
+        "exactCapturedSourceRestore": true
+      }
+    ],
+    "browserClosed": true,
+    "localServerStarted": false
+  },
+  "publicImportRegression": {
+    "stats": {
+      "startTime": "2026-12-02T08:41:12.441Z",
+      "duration": 1669.267,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "exitCode": 0,
+    "publicEntriesMatchedBeforeAndAfter": true,
+    "jobAccounting": {
+      "total": 7,
+      "active": 0,
+      "terminated": 0
+    },
+    "observedMembers": 7,
+    "unobservedShortLivedMembers": 0,
+    "inputsUnchanged": true,
+    "webUnchanged": true
+  },
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-05e0afd2170e545c",
+    "payloadSha256": "05e0afd2170e545c49c6bfecf66bf7415d442c2dc5ba1ee6dab0916afd03173f",
+    "sha256": "0e67140f2870012c46063c1ee13012f22c6363d0c530a228c240cf84c3cb1af4",
+    "bytes": 463001,
+    "file": "clearview-extension-05e0afd2170e545c49c6bfecf66bf7415d442c2dc5ba1ee6dab0916afd03173f.zip",
+    "payloadFiles": 25,
+    "unchanged": true
+  },
+  "sourceArchive": {
+    "files": 1442,
+    "exactHeadBlobsVerified": true,
+    "artifact": {
+      "file": "ClearView-Source-v1.0.0.zip",
+      "bytes": 101742933,
+      "sha256": "e56e7bdd4408f9280a8830896db68efcfa49b34c45de6be2eabb45d982edb68f"
+    }
+  },
+  "evidenceHashes": {
+    "sourceCi": "5b7caef19a06f84a6b795d70d9f5aa12bf568818453938b42958bdbd2dc67407",
+    "publicRelease": "94eb9d9ca216a39e1ed3e6b3a1aa166bb2f24254a1c8b80efaf65ca60e382c06",
+    "builtImportChecks": "4fee19de34ff400f9d1c4f4a6478c43c7fbb1f5461bad8dd398ebe0aae2d840f",
+    "publicImportCheck": "33106ef8094e5ac1f769d8e5909b311383d684efeab5d894631f01e524832126",
+    "archiveContextCorrection": "aa999330ed304928cdf3ae6c9d242914b698695d9b4c753ea0bc5eedf5cbda21"
+  },
+  "limits": [
+    "One selected predecessor; arbitrary old tabs are not covered.",
+    "Isolated automated Chromium and simulated ClearView samples, not owner-installed Chrome or every public site.",
+    "The release browser closed normally; its helper did not retain a native process census.",
+    "No assistive-technology speech, human comprehension, whole-WCAG or human listening certification.",
+    "No public video upload or final submission."
+  ]
+}

@@ -474,3 +474,9 @@ For live report exports, compare the complete evidence separately from the inten
 ## Cycle49: trace the blocked operation before changing a timeout
 
 - A visible page can still have an unfinished resource. In the controlled fixture, pass-through API timing isolated the delay to default script injection before the Scan message. Immediate injection resolved that measured wait, with missing-body and empty-loading guards, the existing deadline and source checks, and explicit keyboard recovery retained. Verify a partial snapshot's qualification in the visible guidance, status markup and exported report. Do not infer a public site's cause from the controlled reproduction, and do not treat status markup as proof of human screen-reader speech.
+
+## Cycle75: imported values and own-property lookups
+
+- A parser can correctly reject forbidden object keys while still accepting the same words as ordinary string values. Before using an imported string to index a plain object, require `Object.hasOwn` or use `Map`. Otherwise `__proto__`, `constructor` and `toString` can resolve inherited values. Preserve unknown-rule text fallback when the report format permits it.
+- Test the actual parser-to-render boundary. The reproduced issue was a React object-child error, not demonstrated prototype pollution. Verify read-only safeguards in the browser after the rendering fix.
+- Reused release helpers can contain obsolete human status annotations even when their integrity checks pass. Preserve the raw result and supersede stale annotations explicitly. A historical movie hash does not establish preservation of a newer movie.
