@@ -23,6 +23,46 @@ function request(message: GuardRequest): Promise<GuardResponse> {
   return new Promise(resolve => listener(message, { id: extensionId }, resolve));
 }
 
+describe('reviewed accessible-name proposal', () => {
+  it.each(['text', 'identity'] as const)('does not apply an old proposal after sibling %s changes, then permits fresh review and Restore', async change => {
+    document.body.innerHTML = '<div><span>Phone number</span><input type="text"></div><label><input type="checkbox" checked>Optional care $10/mo</label>';
+    const field = document.querySelector<HTMLInputElement>('input[type=text]')!;
+    const checkbox = document.querySelector<HTMLInputElement>('input[type=checkbox]')!;
+    field.value = 'PRIVATE-ENTERED-VALUE';
+    const events = vi.fn();
+    field.addEventListener('input', events); checkbox.addEventListener('change', events);
+    const scan = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!scan.ok) throw new Error(scan.error);
+    const finding = scan.report.findings.find(item => item.ruleId === 'WCAG-3.3.2')!;
+    expect(finding).toHaveProperty('proposedAccessibleName', 'Phone number');
+    expect(JSON.stringify(scan.report)).not.toContain('PRIVATE-ENTERED-VALUE');
+    const sibling = field.previousElementSibling!;
+    if (change === 'text') sibling.textContent = 'Membership status';
+    else sibling.replaceWith(sibling.cloneNode(true));
+    const stale = await request({ source: 'clearview-panel', action: 'apply', documentToken: scan.documentToken, reportId: scan.reportId, findingIds: [finding.id] });
+    if (stale.ok) {
+      expect(stale.operation).toMatchObject({ applied: 0, skipped: 1 });
+      expect(stale.report.safeModeActive).toBe(false);
+    } else expect(stale.code).toBe('STALE_REPORT');
+    expect(field.hasAttribute('aria-label')).toBe(false);
+    expect(checkbox.checked).toBe(true);
+    const fresh = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!fresh.ok) throw new Error(fresh.error);
+    const refreshed = fresh.report.findings.find(item => item.ruleId === 'WCAG-3.3.2')!;
+    const proposed = change === 'text' ? 'Membership status' : 'Phone number';
+    expect(refreshed).toHaveProperty('proposedAccessibleName', proposed);
+    const applied = await request({ source: 'clearview-panel', action: 'apply', documentToken: fresh.documentToken, reportId: fresh.reportId, findingIds: [refreshed.id] });
+    expect(applied.ok).toBe(true);
+    expect(field.getAttribute('aria-label')).toBe(proposed);
+    const restored = await request({ source: 'clearview-panel', action: 'revert', documentToken: fresh.documentToken });
+    expect(restored.ok).toBe(true);
+    expect(field.hasAttribute('aria-label')).toBe(false);
+    expect(checkbox.checked).toBe(true);
+    expect(field.value).toBe('PRIVATE-ENTERED-VALUE');
+    expect(events).not.toHaveBeenCalled();
+  });
+});
+
 describe('loading readiness', () => {
   async function withState(state: DocumentReadyState, run: () => Promise<void>) {
     const ready = vi.spyOn(document, 'readyState', 'get').mockReturnValue(state);

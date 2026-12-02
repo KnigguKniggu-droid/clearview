@@ -239,6 +239,38 @@ describe('semantic consistency', () => {
 });
 
 describe('safe Markdown output', () => {
+  it('retains an optional bounded name proposal as inert saved data and accepts legacy reports', () => {
+    const value = exported();
+    const finding = value.report.findings[1];
+    finding.ruleId = 'WCAG-3.3.2';
+    const proposed = '<img src=x onerror=alert(1)> [account](https://example.test)';
+    Reflect.set(finding, 'proposedAccessibleName', proposed);
+    const parsed = parseAuditExport(JSON.stringify(value));
+    expect(parsed.report.findings[1]).toHaveProperty('proposedAccessibleName', proposed);
+    const markdown = formatAuditMarkdown(parsed);
+    expect(markdown).toContain('Recorded proposed screen-reader name: &lt;img');
+    expect(markdown).not.toContain('<img');
+    expect(markdown).not.toContain('[account](https:');
+    Reflect.deleteProperty(finding, 'proposedAccessibleName');
+    expect(parseAuditExport(JSON.stringify(value)).report.findings[1]).not.toHaveProperty('proposedAccessibleName');
+  });
+
+  it.each(['', 'N'.repeat(201), 3, null])('rejects an invalid proposed accessible name %s', proposed => {
+    const value = exported();
+    value.report.findings[1].ruleId = 'WCAG-3.3.2';
+    Reflect.set(value.report.findings[1], 'proposedAccessibleName', proposed);
+    expect(() => parseAuditExport(JSON.stringify(value))).toThrow(/proposedAccessibleName/);
+  });
+
+  it('rejects a proposal attached to another rule or a manual-only finding', () => {
+    const value = exported();
+    Reflect.set(value.report.findings[0], 'proposedAccessibleName', 'Account');
+    expect(() => parseAuditExport(JSON.stringify(value))).toThrow(/proposedAccessibleName/);
+    value.report.findings[0].ruleId = 'WCAG-3.3.2';
+    value.report.findings[0].isAutoRepairable = false;
+    expect(() => parseAuditExport(JSON.stringify(value))).toThrow(/proposedAccessibleName/);
+  });
+
   it('preserves HTML-like evidence as escaped text and cannot introduce raw HTML or Markdown links', () => {
     const value = exported();
     const payload = '<img src=x onerror=alert(1)> [open](javascript:alert(1)) ![x](https://example.test) `code` | cell\n# heading &lt;script&gt;';

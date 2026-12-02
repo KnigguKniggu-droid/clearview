@@ -3,7 +3,40 @@ import type { AuditFinding, AuditReport, AuditRoot, FindingCategory, FindingSeve
 const ids = new WeakMap<Element, string>();
 const counters = new WeakMap<Document, number>();
 const reportRoots = new WeakMap<AuditReport, AuditRoot>();
-const reviewedTargets = new WeakMap<AuditReport, Map<string, { element: HTMLElement; signature: string; checkbox?: CheckboxEvidence }>>();
+interface AccessibleNameProposal { name: string; kind: string; source: Element; context: string }
+const nameProposals = new WeakMap<AuditFinding, AccessibleNameProposal>();
+const reviewedTargets = new WeakMap<AuditReport, Map<string, { element: HTMLElement; signature: string; checkbox?: CheckboxEvidence; nameProposal?: AccessibleNameProposal }>>();
+
+function inferredNameProposal(element: HTMLElement): AccessibleNameProposal | undefined {
+  for (const [kind, raw] of [['placeholder', element.getAttribute('placeholder')], ['name', element.getAttribute('name')], ['id', element.id.replace(/[-_]/g, ' ')]]) {
+    const name = normalize(raw);
+    // A long higher-priority candidate is manual, not permission to substitute
+    // a shorter lower-priority name that the person did not review.
+    if (name) return name.length <= 200 ? { name, kind: kind!, source: element, context: name } : undefined;
+  }
+  const sibling = element.previousElementSibling;
+  const context = sibling ? visibleText(sibling) : '';
+  return { name: context.slice(0, 80) || 'Unlabeled field — confirm its purpose', kind: 'sibling-or-fallback', source: sibling ?? element, context };
+}
+
+export function withAccessibleNameProposal(element: HTMLElement, item: AuditFinding): AuditFinding {
+  const proposal = inferredNameProposal(element);
+  if (proposal) {
+    item.proposedAccessibleName = proposal.name;
+    nameProposals.set(item, proposal);
+  } else item.isAutoRepairable = false;
+  return item;
+}
+
+/** Validate the private proposal; serialized text never authorizes a new name. */
+export function reviewedAccessibleName(report: AuditReport, item: AuditFinding, element: HTMLElement): string | undefined {
+  const target = reviewedTargets.get(report)?.get(item.id);
+  const expected = target?.nameProposal;
+  if (!expected || target?.element !== element || item.proposedAccessibleName !== expected.name) return undefined;
+  const current = inferredNameProposal(element);
+  return current && current.name === expected.name && current.kind === expected.kind
+    && current.source === expected.source && current.context === expected.context ? expected.name : undefined;
+}
 export function targetSignature(element: HTMLElement): string {
   const checkbox = element.tagName === 'INPUT' && (element as HTMLInputElement).type === 'checkbox';
   return JSON.stringify({
@@ -67,6 +100,7 @@ export function registerReport(root: AuditRoot, report: AuditReport): AuditRepor
   reviewedTargets.set(report, new Map(report.findings.map(finding => {
     const element = findElement(root, finding.clearviewId)!;
     return [finding.id, { element, signature: targetSignature(element),
+      ...(nameProposals.has(finding) ? { nameProposal: nameProposals.get(finding) } : {}),
       ...(element.tagName === 'INPUT' && (element as HTMLInputElement).type === 'checkbox' ? { checkbox: checkboxEvidence(element as HTMLInputElement) } : {}) }];
   })));
   return report;
@@ -76,7 +110,8 @@ export const reviewedFindingIds = (report: AuditReport): string[] => [...(review
 export function isFindingCurrent(root: AuditRoot, report: AuditReport, finding: AuditFinding): boolean {
   const target = reviewedTargets.get(report)?.get(finding.id);
   return Boolean(target && target.element.isConnected && findElement(root, finding.clearviewId) === target.element && target.signature === targetSignature(target.element)
-    && (!target.checkbox || sameCheckboxEvidence(target.element, target.checkbox)));
+    && (!target.checkbox || sameCheckboxEvidence(target.element, target.checkbox))
+    && (finding.ruleId !== 'WCAG-3.3.2' || reviewedAccessibleName(report, finding, target.element) !== undefined));
 }
 export const documentOf = (root: AuditRoot): Document => root.nodeType === 9 ? root as Document : root.ownerDocument!;
 export const elements = (root: AuditRoot): HTMLElement[] => [

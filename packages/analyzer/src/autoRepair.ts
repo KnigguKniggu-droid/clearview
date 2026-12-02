@@ -1,4 +1,4 @@
-import { checkboxEvidence, documentOf, elementId, findElement, isFindingCurrent, isReportForRoot, isVisible, normalize, reviewedFindingIds, sameCheckboxEvidence, styleOf, targetSignature, visibleText, type CheckboxEvidence } from './dom';
+import { checkboxEvidence, documentOf, elementId, findElement, isFindingCurrent, isReportForRoot, isVisible, normalize, reviewedAccessibleName, reviewedFindingIds, sameCheckboxEvidence, styleOf, targetSignature, type CheckboxEvidence } from './dom';
 import { auditDarkPatterns, canClearCheckbox } from './darkPatterns';
 import { auditAria, canRepairKeyboardControl } from './ariaAudit';
 import { auditContrast } from './contrast';
@@ -115,10 +115,6 @@ function notifyChecked(element: HTMLInputElement): void {
   const window = element.ownerDocument.defaultView!;
   element.dispatchEvent(new window.Event('input', { bubbles: true }));
   element.dispatchEvent(new window.Event('change', { bubbles: true }));
-}
-function inferredName(element: HTMLElement): string {
-  return normalize(element.getAttribute('placeholder')) || normalize(element.getAttribute('name')) || normalize(element.id.replace(/[-_]/g, ' '))
-    || (element.previousElementSibling ? visibleText(element.previousElementSibling).slice(0, 80) : '') || 'Unlabeled field — confirm its purpose';
 }
 function dispose(records: RuntimeRecord[]): void {
   for (const entry of records) {
@@ -253,7 +249,13 @@ export function applySafeMode(root: AuditRoot, report: AuditReport, options: Rep
           if (ancestor === root) break;
         }
       } else if (rule === 'WCAG-3.3.2') {
-        const name = inferredName(element);
+        // Earlier selected actions may synchronously change a later field's
+        // inference source. Validate again immediately before this label write.
+        const name = reviewedAccessibleName(report, finding, element);
+        if (name === undefined) {
+          snapshot.outcomes.push({ findingId: finding.id, clearviewId: id, status: 'skipped', reason: 'The proposed field name changed. Rescan before choosing this repair.' });
+          continue;
+        }
         if (!patch(entry, 'aria-label', target => target.setAttribute('aria-label', name))) failure = 'Page evidence changed during the repair. Review the original page.';
       } else if (rule === 'WCAG-2.1.1') {
         if (!patch(entry, 'role', target => target.setAttribute('role', 'button'))

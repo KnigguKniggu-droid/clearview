@@ -38,6 +38,7 @@ export function formatAuditMarkdown(value: AuditExport): string {
       escapeText(finding.plainLanguageExplanation),
       `Evidence: ${escapeText(finding.evidenceText) || '(No visible evidence text)'}`,
       `Suggested action: ${escapeText(finding.recommendedAction)}`,
+      ...(finding.proposedAccessibleName === undefined ? [] : [`Recorded proposed screen-reader name: ${escapeText(finding.proposedAccessibleName)}`]),
       `Recorded repair availability: ${finding.isAutoRepairable ? 'supported in the source session' : 'manual review needed'}.`, ''
     ]),
     ...(report.findings.length ? [] : ['No findings from the selected checks. This does not establish that a page is safe or fully accessible.', '']),

@@ -7,7 +7,7 @@ import type { GuardResponse, OperationResult } from './protocol';
 // This preflight never becomes the report used for mutation.
 function reviewSignature(report: AuditReport): string {
   return JSON.stringify({
-    repairs: report.findings.filter(item => item.isAutoRepairable).map(item => [item.id, item.clearviewId, item.ruleId, item.evidenceText]).sort(),
+    repairs: report.findings.filter(item => item.isAutoRepairable).map(item => [item.id, item.clearviewId, item.ruleId, item.evidenceText, item.proposedAccessibleName]).sort(),
     prices: report.financialCommitments.map(item => [item.clearviewId, item.label, item.amountText, item.cadence, item.isPreselected, item.includedInTotals, item.exclusionReason]).sort(),
   });
 }

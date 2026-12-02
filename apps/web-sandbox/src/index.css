@@ -243,6 +243,7 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .repair-choice label>span { flex: 1; min-width: 0; }
 .repair-choice strong { display: block; font-size: 16px; font-weight: 650; }
 .repair-choice label>span>span { display: block; font-size: 16px; color: var(--cv-muted); margin-top: 7px; }
+.repair-proposed-name { overflow-wrap: anywhere; }
 .repair-choice small { display: block; font-size: 14px; color: var(--cv-muted); margin-top: 9px; overflow-wrap: anywhere; }
 .choice-financial { border-color: var(--cv-warning-border); background: var(--cv-warning-bg); }
 .dialog-actions { position: static; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 15px; padding: 20px 0 4px; background: #fff; border-top: 1.5px solid var(--cv-border); }

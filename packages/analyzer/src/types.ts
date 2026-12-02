@@ -15,6 +15,8 @@ export interface AuditFinding {
   recommendedAction: string;
   evidenceText: string;
   isAutoRepairable: boolean;
+  /** Exact bounded, inferred name offered for a missing-label repair. */
+  proposedAccessibleName?: string;
 }
 export interface FinancialCommitment {
   id: string;

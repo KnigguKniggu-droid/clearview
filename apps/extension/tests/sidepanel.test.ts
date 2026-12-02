@@ -1188,6 +1188,22 @@ it('explains the first step and distinguishes selected proposals from applied ch
   expect(document.querySelector('.selection-explanation')?.textContent).toContain('Apply Selected Changes');
   expect(document.querySelector('[data-rule="WCAG-3.3.2"] .repair-outcome')?.textContent).toContain('screen readers');
   expect(document.querySelector('[data-rule="WCAG-3.3.2"] .repair-outcome')?.textContent).toContain('visible label may stay the same');
+  expect(document.querySelector('[data-rule="WCAG-3.3.2"] .repair-proposed-name')?.textContent).toContain('Proposed screen-reader name:');
+  expect(document.querySelector('[data-rule="WCAG-3.3.2"] .repair-proposed-name')?.textContent).toContain('Account number');
+  expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')?.checked).toBe(false);
+  expect(sendMessage).not.toHaveBeenCalled();
+});
+
+it('renders the exact proposed name as plain text without changing review consent', async () => {
+  const finding = report.findings.find(item => item.ruleId === 'WCAG-3.3.2')!;
+  const proposed = '<img src=x onerror="alert(1)"> Account';
+  Reflect.set(finding, 'proposedAccessibleName', proposed);
+  await click('.scan-button');
+  sendMessage.mockClear();
+  await click('.safe-button');
+  const preview = document.querySelector('[data-rule="WCAG-3.3.2"] .repair-proposed-name');
+  expect(preview?.textContent).toContain(proposed);
+  expect(preview?.querySelector('img')).toBeNull();
   expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')?.checked).toBe(false);
   expect(sendMessage).not.toHaveBeenCalled();
 });

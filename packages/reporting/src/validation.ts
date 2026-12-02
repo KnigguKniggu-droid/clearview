@@ -93,13 +93,16 @@ export function normalizeOrigin(value: unknown, path: string): string {
 
 function finding(value: unknown, index: number): AuditFinding {
   const path = `report.findings[${index}]`;
-  const item = objectFields(value, path, ['id', 'clearviewId', 'category', 'ruleId', 'severity', 'title', 'plainLanguageExplanation', 'recommendedAction', 'evidenceText', 'isAutoRepairable'], ['wcagCriterion']);
+  const item = objectFields(value, path, ['id', 'clearviewId', 'category', 'ruleId', 'severity', 'title', 'plainLanguageExplanation', 'recommendedAction', 'evidenceText', 'isAutoRepairable'], ['wcagCriterion', 'proposedAccessibleName']);
+  const proposedAccessibleName = item.proposedAccessibleName === undefined ? undefined : textValue(item.proposedAccessibleName, `${path}.proposedAccessibleName`, 200);
+  if (proposedAccessibleName !== undefined && (item.ruleId !== 'WCAG-3.3.2' || item.isAutoRepairable !== true)) invalid(`${path}.proposedAccessibleName`, 'requires a supported missing-label finding');
   return {
     id: identifier(item.id, `${path}.id`),
     clearviewId: sourceId(item.clearviewId, `${path}.clearviewId`),
     category: enumValue(item.category, `${path}.category`, ['dark-pattern', 'hidden-fee', 'accessibility']),
     ruleId: textValue(item.ruleId, `${path}.ruleId`, 160),
     ...(item.wcagCriterion === undefined ? {} : { wcagCriterion: textValue(item.wcagCriterion, `${path}.wcagCriterion`, 160) }),
+    ...(proposedAccessibleName === undefined ? {} : { proposedAccessibleName }),
     severity: enumValue(item.severity, `${path}.severity`, ['critical', 'warning', 'info']),
     title: textValue(item.title, `${path}.title`, 512),
     plainLanguageExplanation: textValue(item.plainLanguageExplanation, `${path}.plainLanguageExplanation`),
