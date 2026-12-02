@@ -1,3 +1,13 @@
+# Cycle 92 published — December 2, 2026 UTC
+
+Goal ACTIVE. Runtime source34637340fa12e6705a2c098c95c0600f39241cf9 / build cv-656fb647b9b3d0cd is live at https://clearview-brown.vercel.app/. Delayed explicit Retry now respects later Help focus and cancels stale attention intent. Full verification passed1,040checks; panel233. Native baseline reproduced2Help failures/2retained passes; candidate passed all4. Independent source and actual-image review passed. All57baseline/59candidateownedprocess members closed. V1input-harness failure remains preserved.
+
+Exact CI46931918489 passed21steps with annotations[]. Watcher27425 is terminal exit0. Deployment dpl_38r9XtBg9hzkHBwjWfNLfdB9eSYg is Ready production; immutable https://clearview-o5bmtr88i-kartikeya-lathi.vercel.app. Local170932.168265Z/public171520.510199Z gates each PASS40files/8routes/3expected404s/2financial flows, all7ownedmembers closed. Public session59772 is terminal exit0. Source/payload/HEAD stayed bound. See docs/CURRENT_RELEASE.md and docs/GOAL_CYCLE_92.md. Do not repeat passed tests, CI or deployment. Next predecessor: outerwork/vercel-goal-cycle-92, runtime3463734.
+
+Original Google AI conversation etcMa4HAC72mmtkPnLLmiAQ reviewed the design and measured native results after its initial loading timeout. It retained AT/owner/human limits. Tasktab1396074755 closed; absenceverified. Native owner-app controls still failed at input geometry before toolbar/Scan; no extension failure inferred. No heavy job or CUA activity remains.
+
+Next bounded candidate: work/goal-cycle-93/preflight/WEB_AUDIT.md proposes testing delayed web report import when its document becomes hidden/unfocused. Source-supported only: no reproducer or fix yet. Preserve the frozen C92 release while testing it. C90 remains the private1080p60/Liam film, with known holds and listening/continuous-viewing limits. Public video hosting/final submission remain separately unauthorized. Earlier checkpoints below are historical.
+
 # Cycle 91 published; Cycle 90 private review ready — December 2, 2026 UTC
 
 Goal ACTIVE. Runtime source d9f720212b803a6d2fd42f6a600f34a9624c72e0 / build cv-a9641833fc164b7d is live at https://clearview-brown.vercel.app/. Extension Help now opens the installation/update guide and explains that downloading alone does not update an unpacked extension. Full verification passed 1,026 checks plus lint/types/build/package. Exact CI46927490815 passed all21steps with annotations[]. Native320/420px checks passed keyboard opening of one guide tab,48px target,16px text,3px focus and8.8567:1 contrast. No Scan or repair occurred. Preserve the original420 admission failure and its separate continuation.

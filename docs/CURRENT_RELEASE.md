@@ -1,37 +1,36 @@
-# Current release — Cycle 91 update-guide link
+# Current release â€” Cycle 92 Retry focus
 
-The latest verified [ClearView app](https://clearview-brown.vercel.app/) release is source [`d9f7202`](https://github.com/KnigguKniggu-droid/clearview/commit/d9f720212b803a6d2fd42f6a600f34a9624c72e0). Production deployment `dpl_6uZFL5AxqvK5RZycV67mcwjFTn1r` is Ready. The [immutable deployment](https://clearview-diuwij1gt-kartikeya-lathi.vercel.app) contains the same release. Public verification passed on December 2, 2026.
+The verified [ClearView app](https://clearview-brown.vercel.app/) serves source [`3463734`](https://github.com/KnigguKniggu-droid/clearview/commit/34637340fa12e6705a2c098c95c0600f39241cf9), build **cv-656fb647b9b3d0cd**. Deployment `dpl_38r9XtBg9hzkHBwjWfNLfdB9eSYg` is Ready in production. The [immutable deployment](https://clearview-o5bmtr88i-kartikeya-lathi.vercel.app) contains the same release. Public verification passed on December 2, 2026.
 
 ## What changed
 
-Extension Help now includes **Install or update ClearView**. The native link opens the existing public installation guide in a new tab. The visible new-tab notice is also its accessible description. Nearby text explains that downloading alone does not update an unpacked extension. This improves access to the instructions; it does not diagnose the owner's installed build or update the extension automatically.
+A delayed **Try finding page again** response now preserves the user's later choice of focus. If the user moves to Help, completion leaves focus there. If attention stays with Retry, completion focuses Scan on success or the new Retry button on failure. Later source requests and disposed panels cannot reuse the focus intent.
 
-No Scan, financial, source-binding, repair or Restore handler changed. Financial proposals remain off until selected. Review and Apply remain separate. Restore preserves later conflicting changes. Imported reports remain read-only. The earlier recovery and unavailable-Scan behavior remains. See [Cycle 91](GOAL_CYCLE_91.md) and [Cycle 86](GOAL_CYCLE_86.md).
+Source selection, scanning, financial opt-in, repair and conflict-aware Restore are unchanged. Imported reports remain read-only. The Help installation/update guide link from Cycle 91 remains available.
 
-## Verification boundary
+## Verification
 
-- All **1,026 checks** passed: 594 analyzer, 59 reporting, 344 extension and 29 deployment. Lint, types, build and packaging passed.
-- Installed-extension checks passed at **320px and 420px**. The link measured 48px high with 16px text, a 3px focus outline and 8.8567:1 opaque text contrast. Tab reached the link. Enter opened the exact guide in one new tab. The source binding and controls remained unchanged, with no Scan or repair command.
-- [Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46927490815) passed all **21 steps**. The saved annotations list is empty.
-- Local and public release checks each passed **40 exact served files** (39 current and one retained download), **eight routes**, **three expected 404s**, and **two current/C86-predecessor interaction cases**. Each case began with financial opt-in off, applied explicitly selected sample changes and restored the exact captured source state.
-- Each release check closed its browser and all seven observed owned Job members normally. The local server closed. The public check used the deployed origin and started no local server. Bound inputs and HEAD stayed unchanged.
+- All **1,040 checks** passed: 594 analyzer, 59 reporting, 358 extension and 29 deployment. Lint, types, build and packaging passed.
+- Four native installed-extension cases at 420px passed. The old build reproduced both Help-focus failures while passing both untouched controls. The new build passed all four using the same assertions and trusted keyboard input. No Scan, repair, injection or source change occurred. All 57 baseline and 59 candidate owned process members closed normally.
+- [Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46931918489) passed all **21 steps**, with no annotations.
+- Local and public release gates each passed **40 files, eight routes, three expected 404s and two current/C91-predecessor interaction cases**. Each case began with financial opt-in off, applied explicitly selected sample changes and restored the captured source state. Each gate closed its seven owned process members. Bound inputs and HEAD stayed unchanged.
 
-The original native batch passed 320px, then stopped before launching 420px because memory admission failed. A separate continuation completed only 420px. The original test failure and incomplete batch remain preserved; the later passes do not relabel them.
+The first native harness failed before activating Retry because Enter lacked its generated carriage return. Its failure remains preserved. A separately reviewed adapter corrected the input and failed-attempt accounting without relaxing assertions or guards. The first staging attempt also stopped before creating outputs because the verified public ZIP was still uncommitted; the final source commit includes it.
 
-These checks use isolated automated Chromium. The installed Help check simulates side-panel capability rejection. They do not establish owner-profile Chrome behavior, screen-reader speech, human comprehension, arbitrary-site compatibility or whole-WCAG conformance. The release check covers one selected predecessor document, not every older session.
+These checks use isolated automated Chromium and disclosed failure/latency simulation. They do not prove owner-profile Chrome behavior, natural failure frequency, assistive-technology speech, human comprehension, arbitrary-site compatibility or whole-WCAG conformance. The owner-browser check stopped at a CUA input-geometry limitation before toolbar or Scan. The original Google AI conversation reviewed this cycle; its critique is not proof.
 
-See [candidate evidence](evidence/goal-cycle-91/verified-candidate.json) and [release evidence](evidence/goal-cycle-91/release.json).
+See [Cycle 92](GOAL_CYCLE_92.md), [candidate evidence](evidence/goal-cycle-92/verified-candidate.json) and [release evidence](evidence/goal-cycle-92/release.json).
 
-## Extension download and archives
+## Download and archives
 
-The verified [extension download](https://clearview-brown.vercel.app/downloads/clearview-extension.zip) is **cv-a9641833fc164b7d**, version **1.0.0**: **465,589 bytes**, SHA-256 `35e205709235126927e185be5297fe815d60d69619e4c59788186bf2afd9bfe7`. Its 25 payload files match the installed test build.
+The [extension download](https://clearview-brown.vercel.app/downloads/clearview-extension.zip) is version 1.0.0, build **cv-656fb647b9b3d0cd**: **465,703 bytes**, SHA-256 `103a39fc516a623932d2e7d2e46da933e5ce5b16404670100735d9c01eb9d9de`. Its 25 payload files match the installed test build.
 
-Downloading does not update an unpacked installation. Follow the [installation guide](https://clearview-brown.vercel.app/?view=install). Replace its files, select Reload on Chrome's extension page, and refresh the inspected page. Compare Installed build with Download build. Scanning does not apply repairs.
+Downloading does not update an unpacked installation. Follow the [installation guide](https://clearview-brown.vercel.app/?view=install). Replace its files, select Reload on Chrome's extension page, refresh the inspected page, and compare Installed build with Download build.
 
-The source archive contains **1,498 files** from runtime source `d9f7202`. It is **102,517,319 bytes**, SHA-256 `dc92592a5790ecd2b1a63144eb6d79df78a3572276d26c5e1b0123b63b01f966`. Its documents retain the candidate checkpoint before this release closure. The local extension archive is **462,491 bytes**, SHA-256 `128b59ae336f6d0b5ac36f56a5296b1b31a6558755bc5613e063c46bea63ff18`. Its ZIP container differs from the public download, but its payload is identical.
+The source archive contains 1,502 files from runtime source 3463734: 102,529,792 bytes, SHA-256 `93c6cf77344a2c16e182bee651c5c83ac946ef7a311acd133e9149d7d1a27926`. Its documents retain the pre-publication checkpoint. The local extension archive is 462,595 bytes, SHA-256 `71987e6de64454c8162270047f536674dbba6ea0118ee3037c5db2fca2669404`. Its container differs from the public ZIP, but all payload files match.
 
-This page supersedes older current-release labels. The next staging predecessor is the outer workspace's `work/vercel-goal-cycle-91`.
+The next staging predecessor is outer `work/vercel-goal-cycle-92`, runtime source 3463734. A later documentation-only commit is not that runtime predecessor.
 
 ## Separate media scope
 
-Application release verification does not approve a film. Archive QA preserved the historical C76 movie hash `0545b260580872c30ae92226e79a45e81fed6dc80fe6842cdfb969b03bb11e5f`. Neither archive contains that film. This preservation check does not establish C90 acceptance, continuous viewing, listening or the house motion gate. Media acceptance remains a separate record.
+C90 remains the private 1080p60/Liam film. Known holds, continuous viewing/listening and complete creator-workflow acceptance remain unresolved. Archive QA preserves the historical C76 hash only; it does not approve C90. No film is in these archives. Public video hosting and final submission remain pending separate authorization and eligibility confirmation.

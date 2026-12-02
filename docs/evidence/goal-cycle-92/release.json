@@ -1,0 +1,93 @@
+{
+  "status": "PASS_PUBLIC_RELEASE",
+  "sourceRevision": "34637340fa12e6705a2c098c95c0600f39241cf9",
+  "buildId": "cv-656fb647b9b3d0cd",
+  "deployment": {
+    "id": "dpl_38r9XtBg9hzkHBwjWfNLfdB9eSYg",
+    "readyState": "READY",
+    "target": "production",
+    "alias": "https://clearview-brown.vercel.app",
+    "immutable": "https://clearview-o5bmtr88i-kartikeya-lathi.vercel.app"
+  },
+  "ci": {
+    "id": 46931918489,
+    "status": "completed",
+    "conclusion": "success",
+    "steps": 21,
+    "annotations": [],
+    "watchExit": 0
+  },
+  "gates": {
+    "local": {
+      "status": "PASS",
+      "counts": {
+        "files": 40,
+        "routes": 8,
+        "missing": 3,
+        "cases": 2
+      },
+      "ownedJob": {
+        "total": 7,
+        "active": 0,
+        "terminated": 0
+      },
+      "browserClosed": true,
+      "ownedServerClosed": true,
+      "inputsUnchanged": true,
+      "headUnchanged": true,
+      "runtimeStatus": "PASS_OWNED_RUNTIME",
+      "cleanupErrors": [],
+      "receiptSha256": "f8835614bbeb6812ef5eb32ec7e7216e04ae85cce50a41d57eaa8130993aaa67",
+      "launcherSha256": "41defa3f7a1e9fe842902a091e1f09ff030f181b9b9948d16fa735ac416eec56"
+    },
+    "public": {
+      "status": "PASS",
+      "counts": {
+        "files": 40,
+        "routes": 8,
+        "missing": 3,
+        "cases": 2
+      },
+      "ownedJob": {
+        "total": 7,
+        "active": 0,
+        "terminated": 0
+      },
+      "browserClosed": true,
+      "ownedServerClosed": false,
+      "inputsUnchanged": true,
+      "headUnchanged": true,
+      "runtimeStatus": "PASS_OWNED_RUNTIME",
+      "cleanupErrors": [],
+      "receiptSha256": "85786840d01aeb2fa7eb8ca902f4edfbf9052a3aea5a7525e99e7df3335d35a9",
+      "launcherSha256": "8d7753caa9015b4cf4b29d0866e95be812c4002e27111415ee1d0b951d920751"
+    }
+  },
+  "publicDownload": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-656fb647b9b3d0cd",
+    "payloadSha256": "656fb647b9b3d0cde277900ddd06c705a04ebbed801be80b958b840a7b248a93",
+    "sha256": "103a39fc516a623932d2e7d2e46da933e5ce5b16404670100735d9c01eb9d9de",
+    "bytes": 465703,
+    "file": "clearview-extension-656fb647b9b3d0cde277900ddd06c705a04ebbed801be80b958b840a7b248a93.zip"
+  },
+  "archives": [
+    {
+      "file": "ClearView-Extension-v1.0.0.zip",
+      "bytes": 462595,
+      "sha256": "71987e6de64454c8162270047f536674dbba6ea0118ee3037c5db2fca2669404"
+    },
+    {
+      "file": "ClearView-Source-v1.0.0.zip",
+      "bytes": 102529792,
+      "sha256": "93c6cf77344a2c16e182bee651c5c83ac946ef7a311acd133e9149d7d1a27926"
+    }
+  ],
+  "limits": [
+    "Isolated automated Chromium; owner-installed Chrome behavior remains UNKNOWN.",
+    "One retained C91 predecessor document; not all older browser sessions.",
+    "No AT speech, human comprehension or full WCAG conformance claim.",
+    "C90 private media unchanged; no public video hosting or final submission."
+  ]
+}

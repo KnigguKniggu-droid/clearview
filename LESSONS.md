@@ -1,3 +1,9 @@
+## Verified cycle 92 lessons
+
+- Explicit Retry needs the same attention guards as automatic recovery. Bind its intent to the actual request epoch. Preserve a new click's unbound intent across cleanup by identity, and clear the previous request on source changes or disposal.
+- Trusted keydown/keyup alone did not activate a native button in the C92 harness. Enter needed generated carriage-return text. Verify the actual trusted click and resulting API invocation before claiming that a keyboard action reached application code.
+- Failed harness attempts must retain attempted actions. A batch aggregate that copies counts only after normal completion can hide earlier input. Keep setup failure distinct from a product regression.
+
 ## Verified cycles90–91 lessons
 
 - A one-second sampled review does not measure shot duration. Google's flash allegation concerned a221-frame view lasting3.6833seconds. Check the full frame interval before changing edit timing.
