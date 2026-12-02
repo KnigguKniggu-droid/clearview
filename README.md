@@ -16,13 +16,13 @@ The [cycle 38 wording update](docs/GOAL_CYCLE_38.md) distinguishes possible issu
 
 The [cycle 36 scan update](docs/GOAL_CYCLE_36.md) reduces repeated price visibility checks within a bounded read-only pass. Synthetic timing limits and correctness evidence are recorded. The [cycle 35 update](docs/GOAL_CYCLE_35.md) identifies supported prices split across inline elements, retains their visible source, and states shadow/frame scan limits. The [cycle 34 reference-price safeguards](docs/GOAL_CYCLE_34.md) remain intact. The [cycle 32 amount readability improvements](docs/GOAL_CYCLE_32.md) and [price-choice safeguards](docs/GOAL_CYCLE_30.md) remain intact. Existing unpacked installations need an update and reload; compare the running build with the installation guide.
 
-For the latest private demo, use the [current release and media record](docs/CURRENT_RELEASE.md). It identifies the accepted full-film review copy, newer candidates and their remaining checks. The current film work uses Liam narration, 83 captions and 1080p60 output. Output frame rate does not establish native capture cadence or playback comfort.
+For the latest private demo, use the [current release and media record](docs/CURRENT_RELEASE.md). It distinguishes the current private film from newer review candidates and lists their remaining checks. The current film work uses Liam narration, 83 captions and 1080p60 output. Output frame rate does not establish native capture cadence or playback comfort.
 
 Earlier films and their evidence remain preserved, including [cycle 22](docs/GOAL_CYCLE_22.md), [Cycle74](docs/GOAL_CYCLE_74.md) and [Cycle76](docs/GOAL_CYCLE_76.md). Historical private-player blank-picture observations remain documented; they are not resolved by an encoded-file check. Human listening, continuous playback and full accessibility conformance remain UNKNOWN. No public video upload or Devpost submission has been made.
 
 ## Run locally
 
-Install Node.js 20 or later. Run these commands from the repository root:
+Use Node.js 22 to match the verified CI toolchain. Run these commands from the repository root:
 
 ```sh
 npm ci
@@ -30,7 +30,7 @@ npm test
 npm run dev
 ```
 
-Open the local URL printed by Vite. The repository includes a lockfile. Use Node 22 or later for the complete browser and lint toolchain; the application target remains Node 20 or later.
+Open the local URL printed by Vite. The repository includes a lockfile. Its declared Node engine range starts at 20; the complete CI workflow uses Node 22.
 
 ```sh
 npm run typecheck
@@ -42,7 +42,7 @@ npm run test:extension-stale
 npm run test:coverage -w @clearview/analyzer
 ```
 
-`npm test` runs the analyzer, reporting, and extension suites. `npm run verify` runs tests, lint, workspace type checks, and production builds. Playwright checks real browser interactions separately. A successful command is evidence only for that check; it does not establish complete browser compatibility or WCAG conformance.
+`npm test` runs the analyzer, reporting, extension, and deployment suites. `npm run verify` runs tests, lint, workspace type checks, and production builds. Playwright checks real browser interactions separately. A successful command is evidence only for that check; it does not establish complete browser compatibility or WCAG conformance.
 
 ## Judge walkthrough
 

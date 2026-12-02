@@ -1,6 +1,6 @@
 # ClearView — revised Devpost draft
 
-**Editorial status:** Not submitted. The app and source are live; [current release evidence](CURRENT_RELEASE.md) records the exact runtime and verification. The owner supplied Kartikeya Lathi as the participant name. Eligibility and the final video still require review. Test counts are linked to dated evidence rather than frozen into marketing copy.
+**Editorial status — December 2, 2026:** Not submitted. The published app is C95 runtime `7c2117fbbd3eb1c123a4c6250fe21c68c05b72ce`; the public extension build is `cv-656fb647b9b3d0cd`. [Current release evidence](CURRENT_RELEASE.md) records its deployment and verification. C90 remains the current private film; C96 is a separate review candidate. The owner supplied Kartikeya Lathi as the participant name. Eligibility, final video review, public video hosting and final submission authorization remain pending. The recorded deadline has passed. Test counts are linked to dated evidence rather than frozen into marketing copy.
 
 ## Tagline
 
@@ -63,9 +63,9 @@ TypeScript, React, Vite, Tailwind CSS, Lucide, npm workspaces, Vitest, JSDOM, Ch
 | Code/setup | https://github.com/KnigguKniggu-droid/clearview |
 | Context/screenshots | https://clearview-brown.vercel.app/review/ |
 | Extension preview | https://clearview-brown.vercel.app/downloads/clearview-extension.zip |
-| Video | See [the current release record](CURRENT_RELEASE.md) and [Cycle80 review](GOAL_CYCLE_80.md) for the latest private 121.4-second, 1080p60 candidate with Liam narration and 83 captions. Historical captures remain labeled. Human listening and continuous playback remain UNKNOWN. Public video hosting remains pending authorization; no public upload. |
+| Video | [C90](GOAL_CYCLE_90.md) remains the current private 121.4-second, 1080p60 film with Liam narration and 83 caption cues. [C96](GOAL_CYCLE_96.md) is a separate private review candidate, not a promoted replacement. Known holds and the following Apply scale/crop limitation remain. Human listening, continuous full-film playback and reading comfort remain unestablished. Public video hosting remains pending authorization; no public upload. |
 | Team members | Kartikeya Lathi — supplied by the owner |
 | Eligibility | PENDING — each participant must confirm against current event rules |
 | Verification | https://github.com/KnigguKniggu-droid/clearview/blob/main/docs/VERIFICATION.md |
 
-**Pre-copy gate:** confirm eligibility. Review the final video before any upload. Do not present this internal status table or pending labels as completed facts.
+**Pre-copy gate:** confirm eligibility and the event's submission availability before any authorized submission. Review the final video and obtain approval of its concrete public destination and contents before upload. Final Devpost submission also remains pending authorization. Do not present this internal status table or pending labels as completed facts.
