@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "cycle": 76,
+  "scope": "Exact inferred-name Review proposal and stale-context binding",
+  "status": "PASS_IN_TESTED_SCOPE",
+  "build": {
+    "buildId": "cv-e39ee5923ad01041",
+    "payloadSha256": "e39ee5923ad0104120a962aa78b092fc4ac1ba673cc8b2b3adfe9087e9f9d0c6",
+    "sha256": "f7ff990bd0911ffd83aa50a63b2de09ccd5a741cd93a282836d6364341d3d4a5",
+    "bytes": 463451
+  },
+  "inputBindings": {
+    "implementationManifestSha256": "bc6087a357e4fd76a40dfacc23848d8028a3ec8a4f273896059d50239bc4e30b",
+    "actualNativeReceiptSha256": "b5c1fc4896671aab13e334bac604913a2ad5eade6dabc60358b7f6253b7a1e16",
+    "launcherReceiptSha256": "58b32a38d57eaad13d0f21be31da087c4e2fe89f4115580543ffa5804e5e290b",
+    "builtWebReceiptSha256": "a283b4637942cc657af20ee950dbc1394263ebc64ef6866abe8671608eab8be4",
+    "fixtureSha256": "374d1dd2ccfd737c2638997df509f01c1af2abbadbe0ae19b1a131d544e63339",
+    "adapterSha256": "3d48adde64c5c8a4c960781b459112ee956caf4d07e87bcde3d37264c80ecd81",
+    "launcherSha256": "c9ae213d5cc19c0b3026afd419f2deafb2d78ac511b267a26c812f1d18892b39"
+  },
+  "baseline": {
+    "kind": "Private exact-HEAD analyzer copy with corrected focused fixtures",
+    "failed": 19,
+    "passed": 1,
+    "exit": 1,
+    "note": "The old code applied a newly inferred sibling name after review. Altered serialized proposal metadata was ignored while the old inferred value still applied. Initial runner/fixture errors remain separately preserved and are not product results."
+  },
+  "unitEvidence": {
+    "relatedAnalyzerPassed": 140,
+    "contentHandlerAndPanelPassed": 220,
+    "reportingPassed": 59,
+    "kind": "Vitest/JSDOM; Chrome listener stubs in handler tests. Separate from the installed MV3 check.",
+    "fullRootVerifyExit": 0,
+    "analyzerCoverageExit": 0,
+    "coveragePercent": {
+      "lines": 98.56,
+      "statements": 98.56,
+      "functions": 97.79,
+      "branches": 95.61
+    }
+  },
+  "builtWebEvidence": {
+    "passed": 117,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "configuredRetries": 0,
+    "exit": 0,
+    "newLabelCases": {
+      "count": 3,
+      "staleFreshApplyRestoreWidths": [
+        320,
+        1440
+      ],
+      "longTokenWidth": 320
+    },
+    "webBytesUnchanged": true,
+    "extensionBytesUnchanged": true,
+    "testInputsUnchanged": true,
+    "serverClosed": true,
+    "ownedJobActiveAfter": 0
+  },
+  "actualInstalledExtension": {
+    "startedAt": "2026-12-02T09:11:29.050Z",
+    "finishedAt": "2026-12-02T09:11:31.826Z",
+    "assertionsPassed": 48,
+    "exit": 0,
+    "method": "One isolated installed MV3 extension; normal toolbar action and actual docked side-panel renderer. Replies observed without alteration. Trusted CDP Enter/Space follows explicit focus.",
+    "aliases": {
+      "source-1": "The same fictional localhost tab for all five requests",
+      "document-1": "The same actual document token throughout",
+      "field-1": "The same authored unnamed text field before and after the sibling edit",
+      "reports": "Distinct actual accepted report IDs, assigned sequential aliases; request/response equality checked before anonymization"
+    },
+    "initialProposedName": "Phone <not markup> number",
+    "freshProposedName": "New host context",
+    "reviewFinancialDefaultsOff": true,
+    "onlyLabelSelectedAtBothApplies": true,
+    "actions": [
+      {
+        "action": "scan",
+        "source": "source-1",
+        "requestedReport": null,
+        "requestDocument": null,
+        "ok": true,
+        "returnedReport": "report-1",
+        "responseDocument": "document-1",
+        "identifiedMonthlyUSD": 10,
+        "pageLoading": false,
+        "removedMonthlyOptionCount": 0,
+        "repairState": "inactive",
+        "ownedPageItems": 0
+      },
+      {
+        "action": "apply",
+        "source": "source-1",
+        "requestedReport": "report-1",
+        "requestDocument": "document-1",
+        "ok": false,
+        "returnedReport": null,
+        "responseDocument": null,
+        "selectedFinding": {
+          "ruleId": "WCAG-3.3.2",
+          "field": "field-1",
+          "count": 1
+        },
+        "code": "STALE_REPORT"
+      },
+      {
+        "action": "scan",
+        "source": "source-1",
+        "requestedReport": "report-1",
+        "requestDocument": "document-1",
+        "ok": true,
+        "returnedReport": "report-2",
+        "responseDocument": "document-1",
+        "identifiedMonthlyUSD": 10,
+        "pageLoading": false,
+        "removedMonthlyOptionCount": 0,
+        "repairState": "inactive",
+        "ownedPageItems": 0
+      },
+      {
+        "action": "apply",
+        "source": "source-1",
+        "requestedReport": "report-2",
+        "requestDocument": "document-1",
+        "ok": true,
+        "returnedReport": "report-3",
+        "responseDocument": "document-1",
+        "selectedFinding": {
+          "ruleId": "WCAG-3.3.2",
+          "field": "field-1",
+          "count": 1
+        },
+        "identifiedMonthlyUSD": 10,
+        "pageLoading": false,
+        "removedMonthlyOptionCount": 0,
+        "repairState": "active",
+        "ownedPageItems": 1,
+        "operation": {
+          "action": "apply",
+          "applied": 1,
+          "appliedNodes": 1,
+          "skipped": 0,
+          "conflicted": 0
+        }
+      },
+      {
+        "action": "revert",
+        "source": "source-1",
+        "requestedReport": "report-3",
+        "requestDocument": "document-1",
+        "ok": true,
+        "returnedReport": "report-4",
+        "responseDocument": "document-1",
+        "identifiedMonthlyUSD": 10,
+        "pageLoading": false,
+        "removedMonthlyOptionCount": 0,
+        "repairState": "inactive",
+        "ownedPageItems": 0,
+        "operation": {
+          "action": "revert",
+          "restored": 1,
+          "conflicted": 0,
+          "detached": 0
+        }
+      }
+    ],
+    "sourceStates": [
+      {
+        "stage": "before-scan",
+        "field": "unscanned-field",
+        "assignedAriaLabel": null,
+        "authoredSiblingText": "Phone <not markup> number",
+        "financialChoiceChecked": true,
+        "enteredValuePreserved": true,
+        "sourceInputChangeSubmitEventCount": 0,
+        "otherFieldAriaLabelUnchanged": true,
+        "clearViewBadgeCount": 0
+      },
+      {
+        "stage": "after-scan",
+        "field": "field-1",
+        "assignedAriaLabel": null,
+        "authoredSiblingText": "Phone <not markup> number",
+        "financialChoiceChecked": true,
+        "enteredValuePreserved": true,
+        "sourceInputChangeSubmitEventCount": 0,
+        "otherFieldAriaLabelUnchanged": true,
+        "clearViewBadgeCount": 0
+      },
+      {
+        "stage": "review-no-source-change",
+        "field": "field-1",
+        "assignedAriaLabel": null,
+        "authoredSiblingText": "Phone <not markup> number",
+        "financialChoiceChecked": true,
+        "enteredValuePreserved": true,
+        "sourceInputChangeSubmitEventCount": 0,
+        "otherFieldAriaLabelUnchanged": true,
+        "clearViewBadgeCount": 0
+      },
+      {
+        "stage": "after-stale-apply",
+        "field": "field-1",
+        "assignedAriaLabel": null,
+        "authoredSiblingText": "New host context",
+        "financialChoiceChecked": true,
+        "enteredValuePreserved": true,
+        "sourceInputChangeSubmitEventCount": 0,
+        "otherFieldAriaLabelUnchanged": true,
+        "clearViewBadgeCount": 0
+      },
+      {
+        "stage": "after-fresh-apply",
+        "field": "field-1",
+        "assignedAriaLabel": "New host context",
+        "authoredSiblingText": "New host context",
+        "financialChoiceChecked": true,
+        "enteredValuePreserved": true,
+        "sourceInputChangeSubmitEventCount": 0,
+        "otherFieldAriaLabelUnchanged": true,
+        "clearViewBadgeCount": 1
+      },
+      {
+        "stage": "after-restore",
+        "field": "field-1",
+        "assignedAriaLabel": null,
+        "authoredSiblingText": "New host context",
+        "financialChoiceChecked": true,
+        "enteredValuePreserved": true,
+        "sourceInputChangeSubmitEventCount": 0,
+        "otherFieldAriaLabelUnchanged": true,
+        "clearViewBadgeCount": 0
+      }
+    ],
+    "longTokenGeometry": [
+      {
+        "viewportCssWidth": 320,
+        "bodyFontPx": 16,
+        "documentScrollWidth": 305,
+        "proposalCharacters": 200,
+        "lineCount": 12,
+        "minimumLineLeft": 65,
+        "maximumLineRight": 269.9375,
+        "labelHeightPx": 797.90625,
+        "horizontalOverflowObserved": false
+      },
+      {
+        "viewportCssWidth": 420,
+        "bodyFontPx": 16,
+        "documentScrollWidth": 405,
+        "proposalCharacters": 200,
+        "lineCount": 9,
+        "minimumLineLeft": 67,
+        "maximumLineRight": 368.375,
+        "labelHeightPx": 574.734375,
+        "horizontalOverflowObserved": false
+      }
+    ],
+    "retainedPrivateScreenshotHashes": [
+      {
+        "name": "review-long-320.png",
+        "sha256": "add4b746788e922bec4a25cfdc76ea4538a724455e0f274462669a1dd098b28b"
+      },
+      {
+        "name": "review-long-420.png",
+        "sha256": "958208bed5f82e177e5e229af2d36a8c1f4ad35e9249a541f50283cec2087c8c"
+      },
+      {
+        "name": "stale-review-420.png",
+        "sha256": "eed8158fdca2f2be98e70fd7f44b600ba45344cff8b56595d886d38bcef7b962"
+      },
+      {
+        "name": "applied-420.png",
+        "sha256": "2533ae1ceed5f12924e248ca11afc04f8ddbe77ef9787236baf11699d1b9eb6e"
+      }
+    ],
+    "payloadFilesBeforeAndAfter": 25,
+    "payloadUnchanged": true,
+    "browserCloseRequested": true,
+    "browserTransportClosed": true,
+    "serverClosed": true,
+    "ownedProcessAccounting": {
+      "total": 18,
+      "active": 0,
+      "terminated": 0
+    },
+    "cleanupErrors": [],
+    "guardPolicyUnchanged": {
+      "admissionAvailableBytes": 4294967296,
+      "admissionCommitHeadroomBytes": 3221225472,
+      "maximumOwnedRssBytes": 1342177280,
+      "sustainedAvailableFloorBytes": 2147483648,
+      "sustainedSeconds": 0.5,
+      "immediateAvailableFloorBytes": 1610612736,
+      "immediateCommitHeadroomBytes": 1610612736,
+      "sampleIntervalSeconds": 0.1
+    },
+    "guardAdmission": {
+      "availableBytes": 7660650496,
+      "commitHeadroomBytes": 19269677056,
+      "ownedRssBytes": 21204992
+    },
+    "completeIndividualPeakMemoryCoverage": false
+  },
+  "limitations": [
+    "One fictional local document; no account, payment, purchase, financial Apply, Locate or export action in the native flow.",
+    "The source sibling text edit is deliberate fixture setup. This does not establish natural website behavior or general site compatibility.",
+    "The headless installed side-panel renderer and trusted CDP input do not establish physical owner-Chrome behavior or human screen-reader speech.",
+    "Viewport overrides are CSS renderer dimensions, not browser zoom or a physical monitor. Label heights are measured; complete target hit coverage and whole WCAG compliance were not audited here.",
+    "The response observer can add unmeasured overhead. No performance result follows. Short-lived process individual memory peaks were not completely observed.",
+    "The exact proposal remains inferred and requires human review. A matching proposed name does not prove that it describes the field correctly.",
+    "Native screenshots are retained privately and hashed here; visual critique is separate. No new screenshots are fabricated by this extractor."
+  ]
+}

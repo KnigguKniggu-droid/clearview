@@ -1,3 +1,9 @@
+## Verified cycle76 lessons
+
+- A target signature can remain unchanged when the neighboring text used to infer its name changes. Bind the inference source identity and context at scan time. Display the exact proposed name. Recheck it immediately before each selected label action, including after earlier actions dispatch events.
+- Public report fields are review text, not mutation authority. A changed proposed name must not replace the private original proposal. Preserve the original report/root identity and keep imported reports read-only.
+- Tests for stale proposals need separate cases for changed text, same-text source replacement, and context changes beyond an existing truncation boundary. A matching displayed prefix alone does not prove the original source still exists.
+- A narrow-screen screenshot may capture only part of a scrollable review. Pair it with actual text/geometry assertions and state exactly which complete proposal the image shows. Viewport emulation does not establish physical panel resizing, browser zoom or screen-reader speech.
 ## Verified cycle74 lessons
 
 - A successful encode and explicit output arguments do not prove that the file carries those color tags. The first full candidate reports limited range and BT.709 matrix but unspecified transfer and primaries in its actual H.264 metadata. Probe the output and preserve the failed result. Do not replace a missing-field failure with a permissive default.

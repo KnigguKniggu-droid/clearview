@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "status": "COMPLETE_PUBLIC_CORE_CHECKS_PENDING_LABEL_RECHECK",
+  "sourceRevision": "f9fd86a5413370c0116d6d9ef3c347b02b948920",
+  "predecessorRevision": "6c0386be2e3774bf3bee29c0a5aa492218b19e39",
+  "production": {
+    "id": "dpl_DBLfMpBCPRs99yYdytXdtQxpbL86",
+    "state": "READY",
+    "url": "https://clearview-brown.vercel.app/",
+    "immutableUrl": "https://clearview-7cv0bw7ol-kartikeya-lathi.vercel.app",
+    "existingAuthorizationAndSession": true
+  },
+  "ci": {
+    "id": 46848707124,
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46848707124",
+    "conclusion": "success",
+    "successfulSteps": 21,
+    "successfulJobs": 1
+  },
+  "localVerify": {
+    "exitCode": 0,
+    "unitAndDeploymentTests": 926,
+    "unitCounts": {
+      "analyzer": 556,
+      "reporting": 59,
+      "extension": 282,
+      "deployment": 29
+    },
+    "lintTypesBuildPackaging": "PASS",
+    "builtAppBrowserTests": 117,
+    "analyzerCoveragePercent": {
+      "statements": 98.56,
+      "branches": 95.61,
+      "functions": 97.79,
+      "lines": 98.56
+    }
+  },
+  "localRelease": {
+    "exactFiles": 42,
+    "routes": 8,
+    "expectedMissing404s": 3,
+    "cases": [
+      {
+        "name": "current-document",
+        "status": "PASS",
+        "defaultFinancialOptIn": false,
+        "exactCapturedSourceRestore": true
+      },
+      {
+        "name": "previous-document",
+        "status": "PASS",
+        "defaultFinancialOptIn": false,
+        "exactCapturedSourceRestore": true
+      }
+    ],
+    "browserClosed": true,
+    "localServerStarted": true
+  },
+  "publicRelease": {
+    "exactFiles": 42,
+    "routes": 8,
+    "expectedMissing404s": 3,
+    "cases": [
+      {
+        "name": "current-document",
+        "status": "PASS",
+        "defaultFinancialOptIn": false,
+        "exactCapturedSourceRestore": true
+      },
+      {
+        "name": "previous-document",
+        "status": "PASS",
+        "defaultFinancialOptIn": false,
+        "exactCapturedSourceRestore": true
+      }
+    ],
+    "browserClosed": true,
+    "localServerStarted": false
+  },
+  "builtBrowser": {
+    "testsPassed": 117,
+    "exitCode": 0,
+    "stats": {
+      "startTime": "2026-12-02T09:08:57.663Z",
+      "duration": 145518.121,
+      "expected": 117,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "jobAccounting": {
+      "total": 142,
+      "active": 0,
+      "terminated": 0
+    },
+    "observedMembers": 142,
+    "unobservedShortLivedMembers": 0,
+    "inputsUnchanged": true,
+    "webUnchanged": true,
+    "extensionUnchanged": true
+  },
+  "publicLabelRecheck": {
+    "status": "NOT_RUN_ADMISSION_DENIED",
+    "plannedTests": 3,
+    "testsStarted": 0,
+    "testsPassed": 0,
+    "testExitCode": null,
+    "testStats": null,
+    "ownedChildrenStarted": 0,
+    "localServerStarted": false,
+    "observedAttemptStatus": "FAIL",
+    "reason": "MonitoringFailure('available RAM below 4.0 GiB admission requirement')",
+    "minimumObservedAvailableBytes": 2452094976,
+    "requiredAvailableBytes": 4294967296,
+    "minimumObservedCommitHeadroomBytes": 11789430784,
+    "guardUnchanged": true,
+    "cleanupErrors": [],
+    "webUnchanged": true,
+    "extensionUnchanged": true,
+    "inputsUnchanged": true,
+    "interpretation": "The browser tests never started. This establishes no public label-behavior pass or product failure."
+  },
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-e39ee5923ad01041",
+    "payloadSha256": "e39ee5923ad0104120a962aa78b092fc4ac1ba673cc8b2b3adfe9087e9f9d0c6",
+    "sha256": "f7ff990bd0911ffd83aa50a63b2de09ccd5a741cd93a282836d6364341d3d4a5",
+    "bytes": 463451,
+    "file": "clearview-extension-e39ee5923ad0104120a962aa78b092fc4ac1ba673cc8b2b3adfe9087e9f9d0c6.zip",
+    "payloadFiles": 25,
+    "unchangedDuringVerification": true
+  },
+  "sourceArchive": {
+    "files": 1447,
+    "exactHeadBlobsVerified": true,
+    "artifact": {
+      "file": "ClearView-Source-v1.0.0.zip",
+      "bytes": 101757919,
+      "sha256": "84b05556a396a3ae9af5f66ecb96a73d13e867afa3970f611a57b7eb36e7f7a9"
+    }
+  },
+  "privateMovie": {
+    "sha256": "0545b260580872c30ae92226e79a45e81fed6dc80fe6842cdfb969b03bb11e5f",
+    "unchangedDuringPackaging": true,
+    "predatesNewLabelFeature": true,
+    "newLabelFeatureDemonstrated": false
+  },
+  "evidenceHashes": {
+    "sourceCi": "552a470ebeaade9d033f5a13718ac4180031cd5eae9a96f5589bef3167e9e22d",
+    "sourceCiJobs": "e713560bd20fd354b217a5872587c24dd987c087ea5ae4e28b19f7e109cb6890",
+    "localRelease": "a2b8a20ba61a236f744be73f5e536960565ea76e0d04ac7acb8089e1816c95ca",
+    "publicRelease": "a788850e6329e8c042983cd2e12fc85b56e5380ee6bc05f823277e64729c2fab",
+    "builtBrowser": "a283b4637942cc657af20ee950dbc1394263ebc64ef6866abe8671608eab8be4",
+    "archive": "7db00fc43cbdaef394f5251b9a24f6290a635be74639191f9fe5e16f63b3fb27",
+    "verify": "6e7b14604fc0f06cb6c8e5ccf403ad2d33b1f8c302c1eff5f32df3d148cf3ce7",
+    "coverage": "0d3f3e79d2755814aaebaa6e6f97cea9bfdb384d9809620ec6bd41577cf1166e",
+    "deploymentInspection": "a1b0adb93dd44adc86357ba5a9eb6a5ba328de20bc0391491fb78ace73244a09",
+    "blockedLabelReceipt": "3cbbc1d91ae38e7055bc82e3b9a810e8f518303456ada2341213118f30ee76f2",
+    "blockedLabelRuntime": "9f888079ad726c079b6a01f15238fd1da6d86eb69e58ec42109db79e6ed6b022",
+    "blockedLabelRootLog": "514d5b46e8eccc113d952c27516b9479fbcc1f83601f35730617a46806bfc60b"
+  },
+  "limits": [
+    "Three public label checks remain pending;117 local built checks do not replace that public check.",
+    "One selected predecessor; arbitrary older sessions are not covered.",
+    "Isolated automated Chromium and simulated samples, not owner-installed Chrome or every site.",
+    "No assistive-technology speech, human comprehension, whole-WCAG or human listening certification.",
+    "No public film upload or final submission."
+  ]
+}

@@ -1,3 +1,14 @@
+# Cycle76 current checkpoint — December 2, 2026 UTC
+
+Source f9fd86a5413370c0116d6d9ef3c347b02b948920 is deployed at https://clearview-brown.vercel.app/. Deployment dpl_DBLfMpBCPRs99yYdytXdtQxpbL86 is Ready. The exact-source GitHub run46848707124 passed all21steps. New extension cv-e39ee5923ad01041 has25files; public ZIP463451bytes SHA f7ff990bd0911ffd83aa50a63b2de09ccd5a741cd93a282836d6364341d3d4a5.
+
+Both Review interfaces show the exact proposed field name. Apply binds it to its original inference source/context and rejects changed proposals. Local926tests, lint/types/build, analyzer coverage, all117built-web cases and48actual installed-MV3 checks passed. Independent source+7screenshot review found no blocker. Financial opt-in, entered values and conflict-aware Restore remained intact in the tested scope.
+
+Stage/public checks each passed42exactfiles,8routes,3expected404s and2current/C75predecessor opt-in/Apply/exact Restore cases. The additional3public label tests are NOT RUN: admission failed before launch at2,452,094,976availablebytes, below4GiB. Zerochildren started. Do not weaken guards or infer a pass. Retry only after recovery; preserve the failed prelaunch receipt. See docs/GOAL_CYCLE_76.md and docs/evidence/goal-cycle-76/release-status.json.
+
+The private C76 movie passed technical and sampled review:121.4s1080p60,160selectedimages,unchangedLiam/83captions, wider2smedicalinsert. SHA0545b260580872c30ae92226e79a45e81fed6dc80fe6842cdfb969b03bb11e5f. It predates the label feature. Fullworkflow/humanlistening/continuousplayback remain open. Next media lead: work/goal-cycle-76/critique/NEXT_VIDEO_AUDIT.md. Start with reversible still proofs; the next proof must pass normal resource and source-binding checks before a new render.
+
+Goal ACTIVE. SameGoogle connector recovery and Figma tool-call capacity remain unresolved. Publicfilmhosting/finalsubmission remain separate authorization and eligibility steps. Next staging predecessor is outer work/vercel-goal-cycle-76. Read work/goal-cycle-76/HANDOFF.md. Older entries below are historical cutoffs.
 # Cycle75 current checkpoint — December 2, 2026 UTC
 
 The report-title fix is deployed. Runtime source is 6c0386be2e3774bf3bee29c0a5aa492218b19e39. Production deployment dpl_7MNaSmwpXGS3DZ8dLJCGYpCuWZqF is READY at https://clearview-brown.vercel.app/. Exact-source CI 46842584648 passed all 21 steps. Local verification passed 897 tests, lint, types, build and packaging, plus eight built-app report-import/focus cases. Public checks passed 40 exact files, eight routes, three expected 404s, current/d98419b predecessor opt-in/Apply/exact Restore, and the new inherited-name report import regression. No extension code changed; payload remains cv-05e0afd2170e545c.
