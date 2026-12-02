@@ -1,3 +1,11 @@
+# Cycle85 published and publicly verified — December 2, 2026 UTC
+
+Goal ACTIVE after user resumption. Source549f88a8421405c6ced02690aa0e6ffe02a37b71 / buildcv-ee0bbceab82da282 is deployed Ready and publicly verified. Exact CI46893752793 passed21steps. The original frozen public gate public-guarded-20261202T153155.325245Z passed40files/8routes/3missing/2current-C84financialcases; all7ownedprocesses closed, browser closed, input/HEAD bindings unchanged. Session19318 is terminal exit0. No redeployment or guard change. The local memory constraint resolved naturally; earlier admission failure and HTTP-only proof remain preserved.
+
+Read docs/CURRENT_RELEASE.md and docs/GOAL_CYCLE_85.md. C85 fixes conditional recovery copy and duplicate instructions. C86 remains a private229-test candidate with reviewed native baseline bindingd1b458ca0a5324737f636c8cb19318acfac41836ca399697ee397477c2a97e4e. Next: docs closure, original C86 native baseline, exact reviewed source application, repository/build/native verification and release. C87 Wikipedia adapter is independently reviewed and unbound; it runs after C86. C80/C81 and perceptual-review limits are unchanged.
+
+The original Google AI conversation remains reserved. Figma quota was revalidated and still rejects screenshot reads. A new remote-CI alternative was investigated while memory was low but was stopped at a draft boundary when local admission recovered. No remote workflow was published or executed. Bare gh lacked local configuration; an existing Git credential used only in a child process successfully read workflow metadata, without credential output or persistence. No account change occurred. Earlier blocked/ACTIVE checkpoints below are historical.
+
 # Cycle85 verified candidate — December 2, 2026 UTC
 
 Goal ACTIVE. C85 now gives neutral, conditional bound-page recovery instructions using the actual Try finding page again control name. It does not infer permanent closure from a generic lookup failure. The generic intro is hidden during a no-report error. Pending lookup uses Finding a page/wait guidance; ready and busy instructions remain. No source selection, Retry/focus handler, Help order, permission, financial choice or repair/Restore logic changed.

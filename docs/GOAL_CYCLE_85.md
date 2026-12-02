@@ -33,3 +33,19 @@ The original Google conversation supplied a duplication hypothesis. The task rej
 This evidence does not establish owner-profile Chrome behavior, physical-window focus, screen-reader speech, every viewport/zoom, broad WCAG/full AAA conformance or media quality. Transient rejection and timeout cases use component-test simulations rather than this closed-source native fixture. C85 publication remains pending.
 
 Candidate download ZIP: 465,373 bytes, SHA-256 `d484ef65eb1c7131a9f36dc0951599b4f0ad0558ab82650274efb36b52f28e1d`. The sanitized [candidate evidence](evidence/goal-cycle-85/verified-candidate.json) has SHA-256 `7c8ea6e0f4df2747b33bb8c4088612d3c3c2a5d7b190ca24f59f83392591548b`. Baseline failures and earlier proposals remain preserved.
+
+## Release closure — 2 December 2026
+
+This section supersedes only the earlier publication-pending status. The candidate evidence above remains the original verification record. Source `549f88a8421405c6ced02690aa0e6ffe02a37b71` and build `cv-ee0bbceab82da282` are now deployed and passed the bounded public release gate. Exact CI run `46893752793` completed successfully with all 21 steps.
+
+The stage and archive checks passed. The source archive contains 1,486 files and 102,081,653 bytes; SHA-256 `db13d5a0d9fef7ded12de2818102c82faee7d68e9d89d77d09cdd25b2799a6c7`. The local extension archive is 462,271 bytes with SHA-256 `05d8d11fb1c863337d54a8297d91d24537aaf1b493ca12da6dcfff479e5575f5`. The public download remains 465,373 bytes with SHA-256 `d484ef65eb1c7131a9f36dc0951599b4f0ad0558ab82650274efb36b52f28e1d`. These ZIP containers differ; their 25 extracted extension payloads match the tested distribution. The source archive binds the committed runtime source, not this later documentation append.
+
+The saved Vercel inspection reports deployment `dpl_8SGDkRWoaAiJhqPMxFrx61eBjrko` Ready at [the immutable deployment](https://clearview-i3vfffn0j-kartikeya-lathi.vercel.app), with [the production alias](https://clearview-brown.vercel.app). Deployment exited 0.
+
+The local gate and the final public gate each passed 40 files, 8 routes, 3 missing-resource checks and 2 current/C84 predecessor interaction cases. The 40 files comprise 39 current files and one retained predecessor download. Both cases verified default-off financial proposals, explicit selection before Apply, no source change from opening Review or selecting a proposal, and exact captured source restoration. They recorded no console or resource failures.
+
+The first public attempt stopped before child launch because available RAM was 2,648,997,888 bytes, below the unchanged 4 GiB admission floor. It was a resource admission failure, not a product failure. A separate 40-file HTTP-only check then passed; it did not test interaction or replace the public gate. Both records remain preserved.
+
+After natural memory recovery, the same frozen public gate passed at `2026-12-02T15:31:55.325245Z`. All 113 payload and 7 dependency hashes still matched, and HEAD remained unchanged. All seven owned Windows Job members were observed and closed with exit 0; none remained active or was terminated. Browser closure and empty cleanup errors are recorded. No local server was started for the public HTTPS origin. Minimum available RAM was 4,762,234,880 bytes; maximum sampled owned RSS was 576,753,664 bytes. Remote offload was not used.
+
+This verifies the named release and one selected predecessor in isolated automated Chromium. It does not extend the earlier owner-browser, assistive-technology, conformance or media claims. The sanitized [release evidence](evidence/goal-cycle-85/release-verification.json) has SHA-256 `31c3cd7ac700065aaa53586ff16807d78a02ad6d732244604a6b100fdb9cfd43`.
