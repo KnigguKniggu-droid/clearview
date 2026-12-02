@@ -336,6 +336,65 @@ describe('extension boundary', () => {
     expect(document.querySelector('input[placeholder]')?.hasAttribute('aria-label')).toBe(false);
   });
 
+  it.each([
+    ['amount', 'Membership $35/month'],
+    ['cadence', 'Membership $20/year'],
+    ['label', 'Priority membership $20/month'],
+  ])('C89 rejects a same-checkbox %s edit until fresh financial review, then restores only the choice', async (_change, hostTerms) => {
+    document.body.innerHTML = '<label><input id="choice" type="checkbox" checked>Membership $20/month</label>';
+    const checkbox = document.querySelector<HTMLInputElement>('#choice')!;
+    const terms = checkbox.parentElement!.lastChild!;
+    const inputEvents = vi.fn();
+    const changeEvents = vi.fn();
+    checkbox.addEventListener('input', inputEvents);
+    checkbox.addEventListener('change', changeEvents);
+    const scan = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!scan.ok) throw new Error(scan.error);
+    const finding = scan.report.findings.find(item => item.ruleId === 'DP-001' && item.clearviewId === checkbox.dataset.clearviewId)!;
+    expect(finding).toBeDefined();
+
+    terms.textContent = hostTerms;
+    const hostMarkup = document.body.innerHTML;
+    const stale = await request({ source: 'clearview-panel', action: 'apply', documentToken: scan.documentToken, reportId: scan.reportId, findingIds: [finding.id] });
+    expect(stale).toMatchObject({ ok: false, code: 'STALE_REPORT' });
+    expect(document.querySelector('#choice')).toBe(checkbox);
+    expect(checkbox.checked).toBe(true);
+    expect(terms.textContent).toBe(hostTerms);
+    expect(document.body.innerHTML).toBe(hostMarkup);
+    expect(document.querySelectorAll('[data-clearview-badge]')).toHaveLength(0);
+    expect(inputEvents).not.toHaveBeenCalled();
+    expect(changeEvents).not.toHaveBeenCalled();
+
+    const fresh = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!fresh.ok) throw new Error(fresh.error);
+    expect(fresh.reportId).not.toBe(scan.reportId);
+    expect(fresh.report).toMatchObject({ safeModeActive: false, repairState: 'inactive' });
+    expect(checkbox.checked).toBe(true);
+    expect(inputEvents).not.toHaveBeenCalled();
+    expect(changeEvents).not.toHaveBeenCalled();
+    const freshFinding = fresh.report.findings.find(item => item.ruleId === 'DP-001' && item.clearviewId === checkbox.dataset.clearviewId)!;
+    expect(freshFinding).toBeDefined();
+    const applied = await request({ source: 'clearview-panel', action: 'apply', documentToken: fresh.documentToken, reportId: fresh.reportId, findingIds: [freshFinding.id] });
+    if (!applied.ok) throw new Error(applied.error);
+    expect(applied.operation).toMatchObject({ action: 'apply', applied: 1, skipped: 0, conflicted: 0 });
+    expect(document.querySelector('#choice')).toBe(checkbox);
+    expect(checkbox.checked).toBe(false);
+    expect(terms.textContent).toBe(hostTerms);
+    expect(inputEvents).toHaveBeenCalledTimes(1);
+    expect(changeEvents).toHaveBeenCalledTimes(1);
+
+    const restored = await request({ source: 'clearview-panel', action: 'revert', documentToken: applied.documentToken });
+    if (!restored.ok) throw new Error(restored.error);
+    expect(restored.operation).toMatchObject({ action: 'revert', restored: 1, conflicted: 0, detached: 0 });
+    expect(document.querySelector('#choice')).toBe(checkbox);
+    expect(checkbox.checked).toBe(true);
+    expect(terms.textContent).toBe(hostTerms);
+    expect(document.body.innerHTML).toBe(hostMarkup);
+    expect(document.querySelectorAll('[data-clearview-badge]')).toHaveLength(0);
+    expect(inputEvents).toHaveBeenCalledTimes(2);
+    expect(changeEvents).toHaveBeenCalledTimes(2);
+  });
+
   it('rejects an earlier review id after an explicit rescan', async () => {
     const scan = await request({ source: 'clearview-panel', action: 'scan' });
     if (!scan.ok) throw new Error(scan.error);
