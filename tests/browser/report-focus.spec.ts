@@ -180,6 +180,27 @@ for (const width of [320, 1440]) {
   });
 }
 
+for (const width of [320, 768, 1440]) {
+  test(`a delayed import recovers a removed help control at ${width}px`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 1000 }); await page.goto('/');
+    const json = await exportJson(page); await footer(page, 'Open report');
+    await delayNextRead(page); await chooseFile(page, 'Open a ClearView report', json);
+    await expect(page.locator('html')).toHaveAttribute('data-focus-read-pending', 'true');
+    await tabTo(page, '.report-empty .text-link');
+    await expect(page.getByRole('button', { name: 'Need the extension?' })).toBeFocused();
+    await releaseRead(page, json);
+    await expect(page.locator('.review-state')).toHaveText('Saved report');
+    await expect(page.locator('.workspace-toolbar h1')).toHaveText(JSON.parse(json).source.label);
+    await expect(page.locator('.workspace-toolbar h1')).toBeFocused();
+    await expect(page.locator('.workspace-toolbar h1')).toHaveCSS('outline-width', '3px');
+    await expect(page.locator('.workspace-toolbar h1')).toHaveCSS('outline-style', 'solid');
+    expect(await page.locator('.workspace-toolbar h1').evaluate(element => element.matches(':focus-visible'))).toBe(true);
+    await page.screenshot({ path: testInfo.outputPath('import-focus-recovered.png'), fullPage: false });
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('button', { name: 'Open another', exact: true })).toBeFocused();
+  });
+}
+
 test('a delayed import does not steal deliberate focus or override later navigation', async ({ page }) => {
   await page.goto('/'); const json = await exportJson(page); await footer(page, 'Open report');
   await delayNextRead(page); await chooseFile(page, 'Open a ClearView report', json);

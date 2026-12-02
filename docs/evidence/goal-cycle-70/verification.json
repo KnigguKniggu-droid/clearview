@@ -1,0 +1,68 @@
+{
+  "status": "VERIFIED_LOCAL_CANDIDATE",
+  "parentRevision": "93e63f30fa716d732b4d60fa2927d4c23ffbf4bc",
+  "sourceHashes": {
+    "apps/web-sandbox/src/App.tsx": "b05c9f05a19f4a76f4bb98f08211b8a8f29eb548cbfdaae41f0862295d79646c",
+    "tests/browser/report-focus.spec.ts": "a54ccb40728eda43f2818cbc6be0638ec1d6e49997e74de324b3bb8f2094bd6e",
+    "tests/browser/locate-visibility.spec.ts": "e0027e366efcab62633a069e8c16e5004a835b15f0f117ca397faea495251567"
+  },
+  "verify": {
+    "exit": 0,
+    "unitDeploymentTests": 897,
+    "lint": "PASS",
+    "typecheck": "PASS",
+    "build": "PASS"
+  },
+  "browser": {
+    "exit": 0,
+    "passed": 111,
+    "importRecoveryWidths": [
+      320,
+      768,
+      1440
+    ],
+    "locateViewports": [
+      [
+        640,
+        360
+      ],
+      [
+        320,
+        640
+      ],
+      [
+        1440,
+        900
+      ]
+    ],
+    "motionPreferences": [
+      "no-preference",
+      "reduce"
+    ],
+    "attemptsPerLocateCase": 2
+  },
+  "red": {
+    "import": {
+      "failed": 2,
+      "widths": [
+        320,
+        1440
+      ]
+    },
+    "locate": {
+      "failed": 2,
+      "passed": 4,
+      "failingCondition": "Normal motion at640x360 and320x640"
+    }
+  },
+  "extensionPayload": "Unchanged cv-05e0afd2170e545c",
+  "evidence": {
+    "located-fee-640.png": "c0f3146dbcbd457f79708d984b79465569cb1754d11ea84db365c9cbe365003b",
+    "import-focus-320.png": "4aa6a88c119dc0c394f03f741467269c7925f986410a676f7b4ca299832d8ddc"
+  },
+  "limits": [
+    "Controlled local Chromium, not owner-installed Chrome or public websites.",
+    "No whole-WCAG or screen-reader speech certification.",
+    "No media motion, human listening or public deployment acceptance."
+  ]
+}

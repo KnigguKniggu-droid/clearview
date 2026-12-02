@@ -1,3 +1,13 @@
+## Cycle70: selected-source visibility and import focus verified
+
+The web app now scrolls to the exact selected source after its explanation renders. It no longer starts a competing ancestor scroll. Real capture exposed the previous offscreen fee; native RED reproduced it at 640x360 and 320x640 with ordinary motion. The fix passed all six viewport/motion cases, including repeated Locate, clipping and center-hit checks, unchanged inputs/totals/events, and return focus. The delayed-import fix also recovers focus when import removes the chosen help control while preserving surviving or newer attention.
+
+Final verification passed 897 unit/deployment tests, lint, types and build, plus all 111 built-app browser tests. Import recovery passed at 320/768/1440px with a visible 3px heading outline and the next Tab reaching Open another. Independent source review found no blocker. Curated evidence is in docs/GOAL_CYCLE_70.md and docs/evidence/goal-cycle-70. Extension payload remains cv-05e0afd2170e545c; no extension code changed this cycle.
+
+Medical captions now have 26 exact-word cues with zero measured house timing failures, compared with 15 failing cues previously. Still-layout review passed; Liam audio is unchanged. Two failed real-motion probes remain preserved. A newly bound recorder probe against the corrected app is pending; no new C70 movie is claimed. Source publication and local stage/archive closure follow this cutoff.
+
+Goal ACTIVE. Public app/download remain C49. Vercel access recovery, same Google conversation connector recovery, Figma capacity, human listening, full-film motion/coverage and separate public-film/submission approvals remain unresolved. See work/goal-cycle-70/HANDOFF.md for later private closure. Earlier entries describe historical cutoffs.
+
 ## Cycle69: goal active and Scan focus verified
 
 The user resumed the saved goal. Its status is active; earlier blocked-tracker entries are historical. Build cv-05e0afd2170e545c fixes ordinary Scan losing keyboard focus. Success focuses the result heading; a loading error focuses an enabled retry control. Existing attention cancellation prevents completion from stealing a deliberate focus change. The defect also exists in the preserved C68 baseline.

@@ -1,3 +1,9 @@
+## Verified cycle70 lessons
+
+- A visible source explanation does not prove that Locate revealed the bound element. In this workspace, two scroll requests plus newly inserted source context left the actual fee offscreen in normal motion. Scroll the exact bound element after that layout commits. Verify its rectangle against the viewport and clipping ancestors, its center hit target, and the return path. Preserve reduced-motion and financial state checks.
+- A user-selected control can disappear during an asynchronous import. Preserve deliberate attention when the control survives. Recover a removed control only with the same request, exact element and current attention intent, when focus fell to BODY and the document still owns attention. Native and modeled tests cover different parts of that transition.
+- Caption word timing and readable caption timing are different checks. Preserve every word, review phrase boundaries, and measure both duration and character rate. Apply lead/lag bounds to unrounded source times; rounding first allowed a small boundary overrun. A numeric pass does not prove comfortable reading or replace listening.
+
 ## Verified cycle69 lessons
 
 - Disabling the initiating Scan button left BODY focused in the actual baseline Chromium run. JSDOM did not reproduce that browser transition automatically. Pair an explicit modeled unit test with real browser evidence. Reuse the existing cancellable focus intent instead of focusing results unconditionally.

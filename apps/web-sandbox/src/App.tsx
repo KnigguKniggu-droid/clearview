@@ -19,6 +19,7 @@ import './portals/portals.css';
 
 type Scenario = 'medical' | 'subscription' | 'senior' | 'utility';
 type RemovalCandidate = { findingId: string; item: FinancialCommitment; source: HTMLElement; checkbox: HTMLInputElement };
+type RemovedFocusTarget = { element: HTMLElement; intent: number };
 function uniqueSource(root: HTMLElement, id: string): HTMLElement | undefined {
   const matches = Array.from(root.querySelectorAll<HTMLElement>('[data-clearview-id]')).filter(element => element.dataset.clearviewId === id);
   return matches.length === 1 ? matches[0] : undefined;
@@ -90,6 +91,7 @@ function Workspace() {
   const [selectedSource, setSelectedSource] = useState<{ id: string; text: string } | null>(null);
   const sourceOpener = useRef<HTMLElement | null>(null);
   const root = useRef<HTMLDivElement>(null);
+  const pendingLocate = useRef<{ root: HTMLDivElement; target: HTMLElement; id: string } | null>(null);
   const snapshot = useRef<RepairSnapshot | null>(null);
   const removalEvidence = useRef<RemovalCandidate[]>([]);
   const upload = useRef<HTMLInputElement>(null);
@@ -99,7 +101,7 @@ function Workspace() {
   const importOpener = useRef<HTMLElement | null>(null);
   const errorOpener = useRef<HTMLElement | null>(null);
   const focusIntent = useRef(0);
-  const pendingFocus = useRef<{ sequence: number; intent: number; target: () => HTMLElement | null } | null>(null);
+  const pendingFocus = useRef<{ sequence: number; intent: number; target: () => HTMLElement | null; removedTarget?: RemovedFocusTarget } | null>(null);
   useEffect(() => {
     const moved = () => { focusIntent.current++; };
     const focused = (event: FocusEvent) => {
@@ -118,13 +120,29 @@ function Workspace() {
   useLayoutEffect(() => {
     const request = pendingFocus.current;
     pendingFocus.current = null;
-    if (request && request.sequence === importSequence.current && request.intent === focusIntent.current) request.target()?.focus();
+    if (!request || request.sequence !== importSequence.current) return;
+    const removed = request.removedTarget;
+    // A successful import can remove a control the user chose while reading.
+    // Recover only that lost target; leave surviving or newer attention alone.
+    const recoverRemoved = removed && removed.intent === focusIntent.current && !removed.element.isConnected
+      && document.activeElement === document.body && !document.hidden && document.hasFocus();
+    if (request.intent === focusIntent.current || recoverRemoved) request.target()?.focus();
   });
+  useLayoutEffect(() => {
+    const request = pendingLocate.current;
+    pendingLocate.current = null;
+    if (!request || view !== 'workspace' || root.current !== request.root || selectedSource?.id !== request.id) return;
+    // Locate only after the source explanation has committed its layout.
+    if (uniqueSource(request.root, request.id) !== request.target || !highlightElement(request.root, request.id)) {
+      setSelectedSource(null); setNotice('');
+      setError('This source is no longer on the page. Rescan to review the current content.');
+    }
+  }, [selectedSource, view]);
   const contentStart = useCallback(() => main.current?.querySelector<HTMLElement>('h1') ?? main.current, []);
   const recoveryControl = (opener: HTMLElement | null) => opener?.isConnected && !opener.matches(':disabled') && opener.getClientRects().length
     ? opener : main.current?.querySelector<HTMLElement>('.toolbar-actions > button:not(:disabled), .report-empty > .primary-button:not(:disabled)') ?? contentStart();
-  const queueFocus = useCallback((target: () => HTMLElement | null, sequence = importSequence.current, intent = focusIntent.current) => {
-    pendingFocus.current = { sequence, intent, target };
+  const queueFocus = useCallback((target: () => HTMLElement | null, sequence = importSequence.current, intent = focusIntent.current, removedTarget?: RemovedFocusTarget) => {
+    pendingFocus.current = { sequence, intent, target, removedTarget };
   }, []);
   const openReport = (opener: HTMLElement) => { importOpener.current = opener; upload.current?.click(); };
   const dismissError = () => { queueFocus(() => recoveryControl(errorOpener.current)); setError(''); };
@@ -168,6 +186,7 @@ function Workspace() {
   }, [view, scenario, generation, scan]);
 
   const clearSession = useCallback(() => {
+    pendingLocate.current = null;
     if (root.current && snapshot.current) revertSafeMode(root.current, snapshot.current);
     snapshot.current = null; removalEvidence.current = []; setBaseline(null); setReport(null); setReview(null); setSelectedSource(null);
   }, []);
@@ -209,6 +228,7 @@ function Workspace() {
     changeView('workspace'); setError(''); setNotice(next === scenario ? 'Sample restored to its starting state.' : '');
   };
   const rescan = () => {
+    pendingLocate.current = null;
     setSelectedSource(null);
     const result = scan(true);
     if (result) setNotice('Scan updated. ' + result.summary.totalFindings + ' findings on this page.');
@@ -240,18 +260,19 @@ function Workspace() {
     scan(); setNotice(conflicts ? 'Reverted owned changes. ' + conflicts + ' newer page changes were preserved.' : 'ClearView changes reverted. Original page state restored.');
   };
   const locate = (id: string) => {
+    pendingLocate.current = null;
     if (!root.current) return;
-    const found = highlightElement(root.current, id);
-    if (!found) { setError('This source is no longer on the page. Rescan to review the current content.'); return; }
+    const target = uniqueSource(root.current, id);
+    if (!target) { setError('This source is no longer on the page. Rescan to review the current content.'); return; }
     sourceOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const finding = report?.findings.find(item => item.clearviewId === id);
     const charge = report?.financialCommitments.find(item => item.clearviewId === id);
+    pendingLocate.current = { root: root.current, target, id };
     setSelectedSource({ id, text: finding?.evidenceText || charge?.label || finding?.title || 'Selected page item' }); setError('');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.getElementById('source-panel')?.scrollIntoView({behavior: reduced ? 'instant' : 'smooth', block: 'nearest'});
     setNotice('Source highlighted for inspection only. No charge was removed or disputed. Use Back to the finding I opened to continue.');
   };
   const returnToFinding = () => {
+    pendingLocate.current = null;
     const returningToOpener = Boolean(sourceOpener.current?.isConnected);
     const target = returningToOpener ? sourceOpener.current : document.getElementById('clearview-review');
     target?.focus({ preventScroll: true });
@@ -280,11 +301,14 @@ function Workspace() {
     const opener = importOpener.current;
     importOpener.current = null;
     let opened = false;
+    let removedTarget: RemovedFocusTarget | undefined;
     setError(''); setNotice(''); setLoadingFile(true);
     try {
       if (file.size > AUDIT_EXPORT_LIMITS.maxBytes) throw new Error('This report is too large. Choose a ClearView JSON export smaller than 1 MB.');
       const value = parseAuditExport(await file.text());
       if (sequence !== importSequence.current) return;
+      const focused = document.activeElement;
+      if (focused instanceof HTMLElement && focused !== document.body) removedTarget = { element: focused, intent: focusIntent.current };
       clearSession(); setImported(value); changeView('report');
       opened = true;
       setNotice('Report opened locally. This is a saved snapshot; it cannot change a live page.');
@@ -292,7 +316,7 @@ function Workspace() {
       if (sequence === importSequence.current) { errorOpener.current = opener; setError(cause instanceof Error ? cause.message : 'This file could not be opened.'); }
     } finally {
       if (sequence === importSequence.current) {
-        queueFocus(opened ? contentStart : () => recoveryControl(opener), sequence, intent);
+        queueFocus(opened ? contentStart : () => recoveryControl(opener), sequence, intent, opened ? removedTarget : undefined);
         setLoadingFile(false); if (upload.current) upload.current.value = '';
       }
     }
