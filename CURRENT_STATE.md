@@ -1,3 +1,46 @@
+# C105 — completed review artifacts and encoded crop proof
+
+Goal ACTIVE. Resume from work/goal-cycle-105/TEAM_MEMORY.md. This supersedes C104's pending review artifacts and still-only crop state. No root runtime job or browser activity is live. Public app source is unchanged.
+
+The residual C103 review continuation passed after stable resource observations. All 349 indexed review frames, 59 contacts and 37 join pairs are complete; 751 preserved files, 172 source bindings and captions stayed unchanged. Both reviewers inspected all 37 transition pairs without a new blocking picture finding. Original failed receipts remain preserved.
+
+The C105 185-frame silent crop proof passed all four sequential media steps and unchanged memory guards. It preserves 60 neighboring frames and copies the complete card and lower-band pixels in all 125 changed frames. Root inspected the 12 encoded boundary samples. The original Google AI conversation reviewed both actual contact sheets and found no new visible blocker. Continuous playback, listening and reading comfort remain unverified.
+
+Next: integrate the verified crop with the existing C103 private candidate while preserving Liam, all 83 captions and 1080p60. The full film is not yet updated with this crop. Current full film remains C90; newer artifacts are private candidates. App source has no new change to deploy. Public video hosting and Devpost remain separately pending.
+
+# C104 — encoded candidate and visual audits; residual QA pending (historical)
+
+Goal ACTIVE. Resume from work/goal-cycle-104/TEAM_MEMORY.md. No root runtime job or browser activity remains live. App source and public C103 runtime ff1b7de are unchanged.
+
+The full C103 candidate encoded all 7,284 frames at 1080p60/121.4 seconds. All 13 media children exited 0; full decode, original Liam AAC/PCM identity, color and audio-level checks completed. The run then FAILED the global-memory guard while creating review sheets. A separate zero-child continuation also FAILED that guard. Preserve both failed receipts. The movie is a private candidate; the final index/joins/end-of-run rehash and full acceptance remain incomplete. Do not rerender completed media solely for missing sheets.
+
+Two reviewers inspected 50 actual encoded 640-pixel previews, plus root's two new outer-join pairs. No new material picture blocker appeared. Known clipping, holds and scale-transition limits remain. A separate 15-pair source-preserving crop proof removes the mechanism's chopped instruction, and independent still review plus the same Google AI conversation support it. It is not yet a moving proof or integrated fix. Onboarding and retained-report static audits found no supported new product defect.
+
+A 30-sample resource observation did not maintain the 3 GiB admission threshold; no further retry ran. All guards remain unchanged. Read the C104 handoff for exact continuation bindings, files and remaining work. Public video hosting and Devpost remain separately pending.
+
+# C103 app published; actual video segment under comparison review
+
+Goal ACTIVE. Resume from work/goal-cycle-103/TEAM_MEMORY.md. Public runtime ff1b7de12657754bb6a60c3a667600b4980cde3c and extension cv-f260b345e2f79733 passed exact-source CI and local/public release checks. Vercel dpl_CFVSxUuqX21b53Atjbayw6Zsg47A is READY/production. The new gallery rejection message directs users to a regular page. Native Chrome wording remains UNKNOWN. The first deployment authorization failure and original verification-wrapper failure remain preserved with separate successful evidence.
+
+The real C102 recording now has a revised525-frame8.75s C103 edit with Liam reference audio, a clear comparison heading and before/after labels. Fulldecode/probe,26encoded-sample review and independent boundary review passed. The same Google conversation completedtwoactualimagecritiques. The secondfoundthepairedcomparisonstillclearerwithnonewlayoutblocker; this is nothumancomprehensionproof.
+
+Fullprivateintegration stoppedat2560frames becauseavailableRAMfellbelowtheunchanged2GiBsustainedfloor. Allownedprocessesclosed;failure/partialoutputspreserved;C90andC96intact. LateravailableRAM2.544GiBwasbelow3GiBmediaadmission,with99.3GiBdiskfree. No retryorguardreduction. Rootjob60359isclosed. Exactapprovedintegrationmanifestisreadyforanewattemptafterchangedresourceconditions;readC103TEAM_MEMORY. C90fullfilm remainscurrent,83captions/Liamunchanged,publicfilm/submissionpending. Priorcheckpointsbelowarehistorical.
+
+# C102 genuine video source captured; final edit remains open
+
+Goal ACTIVE. Resume from work/goal-cycle-102/TEAM_MEMORY.md. Actual source recording passed opt-in/Apply/exact Restore and decoded as322 native AV1 frames at1920x936. All18ownedmembers closed; all90inputs stayed bound. First low-RAM admission failure is preserved. The later unchangedguard run passed after available RAM increased. Native source is VFR, not provenconstant60.
+
+Actual frames expose a fixed Apply-crop defect when the dialog closes. Original487frame edit is NOT accepted. Read RAW_QA.json, composition/BOUNDARY_RECOMMENDATION.md and NEXT_EDIT_DECISION.md. Use the existing recorded source; do not repeat the still rehearsal or recapture merely for a crop change. Revised compositor static checks passed, but no verified editmapping/render exists. Liam,83captions,C90currentfilm,C96privatecandidate andpublicC97runtime remain unchanged.
+
+The same Google conversation completed text and one actual image critique. Root saved it and closed only the completed task tab; reopen the same conversationID, not a replacement. No browser/runtime jobs remain. One small source-only extension-gallery recovery-copy candidate is recorded in NEXT_APP_GAP.md. Prior checkpoints below are historical.
+# C101 actual interaction and timing; C100 CI evidence verified
+
+Goal ACTIVE. Resume from work/goal-cycle-101/TEAM_MEMORY.md. C100 actual Linux export regression passed; root inspected downloaded receipt, report and screenshots. Evidence/docs commit13eb212c123bae9ebc7837748b10203deba04c9b is pushed. Its docs-only CI46960544844/job143746995272 now reports completed/success. Public runtime remains verified C97/cv-447792b735b664b1.
+
+C101 actual rehearsal completed13states with real2financial opt-ins/Apply/Restore and exact original source recovery. Action safety passed; original edit context and timing failed. Choices2696.1ms exceeded2600; Apply1499.4ms fit1733.333. All74inputs/40stagefiles exact;17jobmembers closed, cleanup empty. A separate166/94frame proposal fits observed brackets while preserving the full487frame window, Liam and captions. This is not yet a recorded recut. Actual C/detail static alternatives now exist; consult final image/timing reviews before capture. No new film, audio, public media or submission.
+
+The same Google conversation completed a new critique after fresh-tab recovery. Figma existing-board read hit Starter MCP quota; no edit/upgrade. Root local processes and browser activity are closed. Prior checkpoints below are historical.
+
 # C97 published and verified; C100 CI coverage prepared
 
 Goal ACTIVE. C97 runtime2dd90ae66e6ed5a0e6db37ed5001eeb8621045e4 is public at clearview-brown.vercel.app. Extensioncv-447792b735b664b1 is available in the new466066-byte ZIP. Exact-source GitHub run46955392349/job143728131495 passed all21 reported steps with0annotations. Verceldpl_6TLuJfKALvKXPcQLquRuLxdZBE63 isREADY/production. Local and public gates each passed40files/8routes/3expected404/2financialflows and install-label/link checks. Each closed7members. Evidence: docs/evidence/goal-cycle-97/release.json.

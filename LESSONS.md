@@ -1,3 +1,23 @@
+# C105 — complete residual QA without repeating the encode
+
+The unchanged C104 continuation passed after a 30-sample observation showed recovered resources. It completed the missing contacts, joins, index and before/after binding checks with zero media children. Preserve the prior FAIL receipts and record the separate continuation PASS. That result closes the residual artifact work without claiming full listening or visual acceptance.
+
+The INDEX join array was not chronological. Sorting by frame number before dividing review ownership prevented a missed outer join. Keep exact reviewed file lists. A separate 185-frame proof verified the 125-frame crop plus actual neighboring handles; 12 encoded samples supported bounded picture review. Google correctly read the off/on state but described focus as arriving in frames where it was already present. Source mapping, not external wording, fixes the actual focus boundary.
+
+See work/goal-cycle-105/TEAM_MEMORY.md and GOOGLE_REVIEW.md. These supersede C104's pending-continuation status; the prior guard failures and their lessons remain valid.
+
+# C104 — preserve completed media across a post-media failure
+
+The C103 retry completed every media child, including whole-film decode and exact Liam audio comparisons, before its global-memory guard stopped review-sheet creation. A separate C104 continuation starts no child process, revalidates 751 saved files and 172 input bindings, and resumes only residual artifacts. Keep the original FAIL unchanged. A new continuation PASS, if achieved, must explicitly retain that failure and must not claim listening or full-film acceptance. A later guard stop at only 39.55 MiB owned RSS confirmed that small workload size alone does not establish stable global headroom. The actual 30-sample observation failed admission stability. Do not repeat the encode or weaken guards to make a receipt pass.
+
+See work/goal-cycle-104/TEAM_MEMORY.md, CONTINUATION_ATTEMPT.md and the two actual encoded-frame review notes. These are project-specific observations, not a new global policy.
+
+# C103 verified lessons - December 2, 2026
+
+- Generated release ZIPs are outputs of build verification. Bind source and configuration as immutable inputs, then reconcile the generated ZIP against the built payload. Preserve a wrapper failure caused by a mistaken input classification; successful command logs and separate reconciliation do not rewrite that failure.
+- A24-frame contact sheet can prove that sampled controls and captions are intact. It cannot prove an omitted transition, continuous playback, human reading time or audio quality. In C103 it omitted the exact second opt-in boundary even though later samples showed both choices selected.
+- The Vercel CLI can read the correct account and project while a deploy attempt fails. Record deployment acceptance separately. C103's explicit-scope attempt succeeded after an earlier unscoped rejection; that observation does not establish the rejection's root cause.
+
 # Cycle 93 verified lessons - December 2, 2026
 
 - An async import needs attention permission separate from data freshness. The unchanged-intent branch and removed-target recovery both need the import-specific departure gate. Capture after file arrival so earlier picker blur does not poison a new request. Keep importSequence as the independent stale-data/error/focus guard.
@@ -596,3 +616,13 @@ A real long-report test placed an export error more than6,500px above focused Sa
 ## Video framing needs actual clip measurements (C98)
 
 Native2× was too short for complete final cards and Apply. Native1.5× exposed part of an earlier card even at maximum scroll. Neither a viewport-height calculation nor another scroll solved the actual clip constraint. The measured card gaps supported a separate1.65× rehearsal, whose Apply composition passed. Its financial-choice frame still contains a chopped instruction. Keep technical geometry acceptance separate from whole-sequence visual quality, caption competition, timing and reading comfort.
+
+
+## C100/C101 — December 2, 2026
+
+- An aggregate GitHub success can coexist with incomplete job-step metadata. Verify a new regression from its actual step log and downloaded receipt. C100 artifact15648231638 matched its advertised SHA256; the export receipt, actual JSON and both screenshots passed independently of that metadata limitation.
+- A browser download wait timeout does not prove download failure. The completed local browser-evidence.zip matched the observed GitHub digest and length; no duplicate download was needed.
+- C101 source-bound detail crops improved small product text while preserving complete cards and page-only scope. Clamp editorial crop padding inside the actual dialog clip; otherwise a thin unrelated dimmed-page stripe can enter the picture. Common scale and anchoring passed provisional static review only. Real action, timing and comprehension remain separate gates.
+- An existing Chrome tab returning Debugger unattached did not mean the browser was disconnected. The documented fresh-tab path reached the original ClearView history entry and verified mtid; the same conversation then completed a review. Do not silently replace the conversation or treat old history errors as a new response failure.
+
+C102 verified: a complete modal-footer crop can fail immediately after a real Apply closes the modal. Inspect actual decoded boundary frames; static endpoints do not establish a valid moving crop. Preserve real VFR PTS; a requested60 recorder rate does not prove constant60 capture. The successful actual Google image attachment was confirmed in UI before claiming image review. One task-tab closure preceded RAM recovery; causality beyond that observation is unmeasured.
