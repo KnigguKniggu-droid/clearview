@@ -35,3 +35,17 @@ The candidate download ZIP is 465,367 bytes with SHA-256 `69e0ba8e314de7c7f7c25b
 ## Same-conversation visual re-audit
 
 The original Google AI conversation, “Audit Clearview Accessibility Copy”, reviewed the actual 420px and 320px candidate captures. It considered the earlier disabled-Scan affordance concern resolved and identified no further consequential issue in those images. Root also inspected both images. This is untrusted visual review input, not proof of accessibility or comprehension. The response repeated supplied test and contrast facts; those remain grounded in the local evidence above.
+
+## Release closure — 2 December 2026
+
+Source [`2d95da5`](https://github.com/KnigguKniggu-droid/clearview/commit/2d95da5251de861fb7c23dc29b4637d3ab26520e) is now released. [Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46918988059) passed all 21 steps. Deployment `dpl_65qZERnT43bAJWCLsunyqnnodasD` is Ready at the [immutable deployment](https://clearview-hygak65yo-kartikeya-lathi.vercel.app) and the [public alias](https://clearview-brown.vercel.app). The candidate evidence above remains a historical pre-release record.
+
+The local check at `local-guarded-20261202T155205.495133Z` and public check at `public-guarded-20261202T155453.868102Z` both exited 0. Each passed 40 exact files (39 current, one retained), eight routes, three expected 404 responses and two current/C85-predecessor interaction cases. Each case kept financial opt-in off by default, applied only after explicit selection and restored the exact captured source properties. The predecessor case uses the frozen predecessor document against the current deployment.
+
+The earlier local attempt at `local-guarded-20261202T154820.088932Z` remains an admission failure. Available RAM was 1,992,183,808 bytes, below the unchanged 4 GiB requirement. No child or browser started. The later local and public runs passed the same guard. Each closed all seven observed Windows Job members, with zero active, terminated or unobserved members and no cleanup errors. The public browser closed; no local server was started for that public run. Maximum sampled public owned RSS was 571,502,592 bytes.
+
+All 113 bound payloads and seven dependencies match. Both run receipts confirm unchanged release inputs and HEAD. Public file hashes match the local checked files. The public extension ZIP remains 465,367 bytes with SHA-256 `69e0ba8e314de7c7f7c25bc50175fe832989098597fccf1a7016ffd2310bf149`. The local extension archive is 462,278 bytes with SHA-256 `806fa37fb7e330b8f7f3f10657db170715774f5d1e8dd46ba1c731665b6a576d`; its container differs, but all 25 extracted payload files agree.
+
+The source archive contains 1,489 exact-source files. It is 102,094,852 bytes with SHA-256 `0c433b54fc7561c1280d45f7403810e2af4713f58025cdb7c7648f3338876e87`. Its candidate/deployment-pending annotations describe the archive creation point. The later release receipts supersede those annotations without rewriting the original evidence. Archive QA checks a preserved historical C76 movie; it does not establish current media acceptance.
+
+The sanitized [release evidence](evidence/goal-cycle-86/release-verification.json) has SHA-256 `73ab7af2737d77df7e5bcc535c2cd24fd81c2c35e77919184730353d8524eefa`. The candidate JSON remains unchanged. This closure adds no owner-profile, screen-reader, arbitrary-site or whole-WCAG claim.

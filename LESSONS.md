@@ -550,3 +550,9 @@ For live report exports, compare the complete evidence separately from the inten
 
 - A correct video duration and successful decode do not prove that a copied audio prefix is complete. The first ten-second export retained 469 exact AAC packets and ended its audio 16 ms early. Compare the required packet count, final sample boundary, priming and payloads. A separate remux restored the required 470 packets while preserving all 600 encoded video packets. The original frame-limit scheduler cause remains unproven.
 - Inspect the full native picture before accepting a clipped qualification as an unavoidable source limit. A larger uniform crop recovered the full non-cancellation paragraph from existing pixels. Check the smaller rendered text at the intended preview size. A crop correction does not establish continuous playback or reading comfort.
+
+## C86 — Disabled controls and native evidence
+
+- A disabled button can retain its active border during a CSS transition. C86 native captures caught the intermediate color before settling. Make the required disabled appearance immediate; do not delay the assertion to conceal the transition.
+- Match verifier success to the actual runtime contract. Require adapter exit, terminal receipt and case status to agree before accepting PASS.
+- Four isolated browser cases can verify four independent paths. They do not prove persistent-browser memory stability. Preserve a prior RSS failure when changing the test lifecycle.

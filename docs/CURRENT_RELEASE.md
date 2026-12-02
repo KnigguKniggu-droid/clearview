@@ -1,39 +1,39 @@
-# Current release — Cycle85 page recovery guidance
+# Current release — Cycle 86 unavailable Scan state
 
-The latest verified [ClearView app](https://clearview-brown.vercel.app/) release is source [549f88a](https://github.com/KnigguKniggu-droid/clearview/commit/549f88a8421405c6ced02690aa0e6ffe02a37b71). Production deployment `dpl_8SGDkRWoaAiJhqPMxFrx61eBjrko` is Ready. Its [immutable deployment](https://clearview-i3vfffn0j-kartikeya-lathi.vercel.app) contains the same release. Public interaction verification passed on December 2, 2026. This release improves extension recovery instructions. The web interface retains the Cycle82 behavior.
+The latest verified [ClearView app](https://clearview-brown.vercel.app/) release is source [`2d95da5`](https://github.com/KnigguKniggu-droid/clearview/commit/2d95da5251de861fb7c23dc29b4637d3ab26520e). Production deployment `dpl_65qZERnT43bAJWCLsunyqnnodasD` is Ready. The [immutable deployment](https://clearview-hygak65yo-kartikeya-lathi.vercel.app) contains the same release. Public interaction verification passed on December 2, 2026. This release changes the extension Scan label and disabled appearance. The web interface retains the Cycle 82 behavior.
 
 ## What changed
 
-When ClearView cannot reach the original page, it now explains two distinct next steps. If the page remains open, use **Try finding page again**. If it was closed, open a webpage and select the ClearView toolbar icon. An arbitrary lookup failure no longer implies permanent closure. The generic introduction is hidden while this error is shown. Pending lookup displays **Finding a page…** and explains that Scan is not available yet.
+When no page is ready, the disabled control now says **Scan unavailable**. Its neutral border appears immediately, with no transition from the active border. Busy state keeps **Checking this page…**. Ready and previously scanned states keep **Scan this page** and **Scan this page again**.
 
-The Cycle84 keyboard recovery and stable Help position remain. Retry still targets the original bound page. No automatic scan, source activation, financial action or permission was added. Financial choices remain unchecked until selected. Review and Apply remain separate. Restore preserves later conflicting changes. Imported reports remain read-only.
+The Cycle 85 recovery instructions and Cycle 84 focus/Help behavior remain. Retry targets the original bound page. No automatic Scan, source activation, financial action or permission was added. Financial proposals remain off until selected. Review and Apply remain separate. Restore preserves later conflicting changes. Imported reports remain read-only.
 
-See [Cycle85](GOAL_CYCLE_85.md), [Cycle84](GOAL_CYCLE_84.md) and [Cycle83](GOAL_CYCLE_83.md).
+See [Cycle 86](GOAL_CYCLE_86.md), [Cycle 85](GOAL_CYCLE_85.md) and [Cycle 84](GOAL_CYCLE_84.md).
 
 ## Verification boundary
 
-- All 225 panel/target tests and 1,019 unit/deployment tests passed, together with lint, types, build and packaging.
-- The installed-extension candidate passed four recovery cases and 21 copy/geometry checks. These include the full error paragraph and Retry at 420 and 320 pixels, plus an actual same-bound Retry. The baseline's copy failures remain recorded.
-- [Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46893752793) passed all 21 steps, including full web and extension checks.
-- Local and public release checks each passed 40 exact files, eight routes, three expected missing-resource responses and two current/C84-predecessor opt-in, Apply and exact Restore cases. The public run was `public-guarded-20261202T153155.325245Z`.
-- All seven owned processes closed after the public check. The browser closed; release inputs and HEAD remained unchanged. Earlier admission failure and separate HTTP-only evidence remain preserved. Memory recovered naturally before the unchanged guard admitted the successful check. No redeployment was needed.
+- All 1,023 unit/deployment checks passed, together with lint, types, build and packaging. The private panel/target component proof passed 229 cases.
+- The installed-extension candidate passed four independent fresh sessions, 18 Scan checks and 21 copy/geometry checks. Disabled text and accessibility names agree, with native disabled state and a neutral border. Opaque CSS text contrast measured 8.3252:1. Full recovery text and Retry fit at 420 and 320 pixels in the retained-attention case. Later Help keeps its visible focus; this does not claim the error is simultaneously visible below expanded Help.
+- [Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46918988059) passed all 21 steps, including web and extension checks.
+- Local and public release checks each passed 40 exact files, eight routes, three expected missing-resource responses and two current/C85-predecessor opt-in, Apply and exact Restore cases. The public run was `public-guarded-20261202T155453.868102Z`.
+- All seven observed owned Job members closed after the public check. The browser closed. Release inputs and HEAD stayed unchanged. The earlier local admission failure remains preserved; no child started during that failure.
 
-The native recovery probe uses isolated headless Chromium. It delays a real tab lookup and simulates only side-panel capability rejection to exercise fallback behavior. It does not establish physical owner Chrome, screen-reader speech, human comprehension, arbitrary-site compatibility or whole-WCAG conformance. The historical six-site matrix still has an unavailable Wikipedia case.
+The installed regression uses Playwright-installed headless Chromium with a controlled real lookup delay and simulated side-panel capability rejection. It does not prove owner-profile Chrome behavior, screen-reader speech, human comprehension, arbitrary-site compatibility or whole-WCAG conformance. Four fresh sessions do not establish one persistent browser completing all four cases or lower product memory use. The earlier RSS/transition failure remains failed.
 
-See [candidate evidence](evidence/goal-cycle-85/verified-candidate.json) and [release evidence](evidence/goal-cycle-85/release-verification.json).
+See [candidate evidence](evidence/goal-cycle-86/verified-candidate.json) and [release evidence](evidence/goal-cycle-86/release-verification.json).
 
 ## Extension download
 
-The verified [extension download](https://clearview-brown.vercel.app/downloads/clearview-extension.zip) is **cv-ee0bbceab82da282**: **465,373 bytes**, SHA-256 `d484ef65eb1c7131a9f36dc0951599b4f0ad0558ab82650274efb36b52f28e1d`. Its 25 payload files match the installed test build. The local archive ZIP has different container bytes but the same payload.
+The verified [extension download](https://clearview-brown.vercel.app/downloads/clearview-extension.zip) is **cv-c67dcef6724e7a3b**: **465,367 bytes**, SHA-256 `69e0ba8e314de7c7f7c25bc50175fe832989098597fccf1a7016ffd2310bf149`. Its 25 payload files match the installed test build. The local archive ZIP has different container bytes but the same payload.
 
 Downloading does not update an unpacked installation. Follow the [installation guide](https://clearview-brown.vercel.app/?view=install). Replace its files, select Reload on Chrome's extension page, and refresh the inspected page. Compare Installed build with Download build. Scanning does not apply repairs.
 
-The frozen source archive contains 1,486 files from runtime source `549f88a`. It is 102,081,653 bytes with SHA-256 `db13d5a0d9fef7ded12de2818102c82faee7d68e9d89d77d09cdd25b2799a6c7`. Its documents describe the candidate before deployment closure. This page supersedes older release labels. The next staging predecessor is the outer workspace's `work/vercel-goal-cycle-85`.
+The source archive contains 1,489 files from runtime source `2d95da5`. It is 102,094,852 bytes with SHA-256 `0c433b54fc7561c1280d45f7403810e2af4713f58025cdb7c7648f3338876e87`. Its documents describe the candidate before release closure. This page supersedes older release labels. The next staging predecessor is the outer workspace's `work/vercel-goal-cycle-86`.
 
-## Private demo and next work
+## Private demo and remaining limits
 
-The latest private full movie remains [Cycle80](GOAL_CYCLE_80.md): 121.4 seconds, 1920×1080, output 60 fps, 83 captions and Liam narration. SHA-256: `4162cba0112f4f4024d0d140b9cf7e58cec75afbc96dbb358ac99c0fe1261277`. Technical checks and independent inspection of 492 selected encoded frames passed. Continuous viewing, listening and complete workflow acceptance remain open. Historical product captures remain labeled.
+The latest private full movie remains [Cycle 80](GOAL_CYCLE_80.md): 121.4 seconds, 1920×1080, output 60 fps, 83 captions and Liam narration. SHA-256: `4162cba0112f4f4024d0d140b9cf7e58cec75afbc96dbb358ac99c0fe1261277`. Technical checks and independent inspection of 492 selected encoded frames passed. Continuous viewing, listening and complete workflow acceptance remain open. Historical product captures remain labeled.
 
-[Cycle81](GOAL_CYCLE_81.md) is a separate quieter-music audio candidate. Its bounded signal checks passed. It has not replaced the C80 movie audio. Perceptual comparison is still required.
+[Cycle 81](GOAL_CYCLE_81.md) is a separate quieter-music audio candidate. Its bounded signal checks passed. It has not replaced the C80 movie audio. Perceptual comparison remains required.
 
-The same original Google AI conversation reviewed actual Cycle85 screenshots. Its disabled-Scan appearance hypothesis informed a separate Cycle86 candidate, which passed 229 private component tests but is not in this release. Native rendering and release checks remain pending. Google advice is review input, not proof. Figma still rejects screenshot calls because of its Starter tool-call quota. Public video hosting and final submission remain separately unauthorized; eligibility is unresolved and the deadline has passed. The goal is active.
+The original Google AI conversation supplied the disabled-Scan appearance hypothesis. The C86 source and runtime checks now provide the bounded evidence above; Google advice itself is not proof. The recorded Figma Starter tool-call quota remains a separate workflow limit. Public video hosting and final submission remain separately unauthorized; eligibility is unresolved and the deadline has passed. The goal remains active.

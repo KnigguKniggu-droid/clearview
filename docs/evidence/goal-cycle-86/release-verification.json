@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "cycle": 86,
+  "status": "PUBLIC_RELEASE_VERIFIED",
+  "verificationDate": "2026-12-02",
+  "sourceRevision": "2d95da5251de861fb7c23dc29b4637d3ab26520e",
+  "predecessorRevision": "549f88a8421405c6ced02690aa0e6ffe02a37b71",
+  "extensionBuild": "cv-c67dcef6724e7a3b",
+  "payloadSha256": "c67dcef6724e7a3b11d6b37847d97504fc5076b3135f07f6557a67941371b708",
+  "candidateEvidence": {
+    "file": "verified-candidate.json",
+    "sha256": "0d8bc1cfd8249fa2e2d5b5545b84885c649c39a2c2f57314c522973319007ce9",
+    "scope": "Preserved historical pre-release candidate receipt; not edited by this release closure."
+  },
+  "ci": {
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46918988059",
+    "runId": 46918988059,
+    "sourceRevision": "2d95da5251de861fb7c23dc29b4637d3ab26520e",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": 1,
+    "steps": 21,
+    "allStepsSuccessful": true
+  },
+  "deployment": {
+    "id": "dpl_65qZERnT43bAJWCLsunyqnnodasD",
+    "status": "Ready",
+    "target": "production",
+    "immutableUrl": "https://clearview-hygak65yo-kartikeya-lathi.vercel.app",
+    "publicAlias": "https://clearview-brown.vercel.app",
+    "deployExit": 0
+  },
+  "stageAndArchives": {
+    "stageExit": 0,
+    "archiveQaExit": 0,
+    "sourceFiles": 1489,
+    "sourceBlobsMatchExactHEAD": true,
+    "artifacts": [
+      {
+        "file": "ClearView-Source-v1.0.0.zip",
+        "bytes": 102094852,
+        "sha256": "0c433b54fc7561c1280d45f7403810e2af4713f58025cdb7c7648f3338876e87"
+      },
+      {
+        "file": "ClearView-Extension-v1.0.0.zip",
+        "bytes": 462278,
+        "sha256": "806fa37fb7e330b8f7f3f10657db170715774f5d1e8dd46ba1c731665b6a576d"
+      }
+    ],
+    "publicDownloadZip": {
+      "bytes": 465367,
+      "sha256": "69e0ba8e314de7c7f7c25bc50175fe832989098597fccf1a7016ffd2310bf149"
+    },
+    "extensionPayloadFiles": 25,
+    "localArchiveAndPublicZipContainersDiffer": true,
+    "extractedPayloadsEqual": true,
+    "historicalArchiveStatuses": "CANDIDATE_NOT_LIVE, NOT_PERFORMED_BY_ARCHIVE_QA and NOT_CHECKED_BY_ARCHIVE_QA describe the earlier archive step; this receipt records later CI/deployment/public checks separately.",
+    "historicalMediaCheck": "Archive QA preserves C76 media only; it does not set current media acceptance or imply a film was packaged."
+  },
+  "bindings": {
+    "sha256": "720007c911e4e6d7f55863cec4c2b6fd289624e18c65a74e1c7ffe58ea257e9c",
+    "payloadsChecked": 113,
+    "dependenciesChecked": 7,
+    "mismatches": 0,
+    "publicAndLocal40FileHashesEqual": true
+  },
+  "local": {
+    "status": "PASS",
+    "run": "local-guarded-20261202T155205.495133Z",
+    "harnessExit": 0,
+    "counts": {
+      "files": 40,
+      "routes": 8,
+      "missing": 3,
+      "cases": 2
+    },
+    "currentFiles": 39,
+    "retainedFiles": 1,
+    "allRoutes200": true,
+    "allMissing404": true,
+    "cases": [
+      {
+        "name": "current-document",
+        "status": "PASS",
+        "defaultFinancialOptIn": false,
+        "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+        "restoreNotice": "ClearView changes reverted. Original page state restored.",
+        "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+        "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+        "exactCapturedSourceRestore": true,
+        "documentInterceptions": 0,
+        "errors": [],
+        "failures": []
+      },
+      {
+        "name": "previous-document",
+        "status": "PASS",
+        "defaultFinancialOptIn": false,
+        "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+        "restoreNotice": "ClearView changes reverted. Original page state restored.",
+        "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+        "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+        "exactCapturedSourceRestore": true,
+        "documentInterceptions": 1,
+        "errors": [],
+        "failures": []
+      }
+    ],
+    "browserClosed": true,
+    "ownedServerClosed": true,
+    "ownedServerExpected": true,
+    "inputsUnchanged": true,
+    "headUnchanged": true,
+    "guardStatus": "PASS_OWNED_RUNTIME",
+    "minimumAvailableBytes": 8648183808,
+    "minimumCommitHeadroomBytes": 18844860416,
+    "maximumSampledOwnedRssBytes": 565428224,
+    "windowsJob": {
+      "total": 7,
+      "active": 0,
+      "terminated": 0
+    },
+    "observedMembers": 7,
+    "unobservedShortLivedMembers": 0,
+    "allObservedMembersExit0": true,
+    "cleanupErrors": []
+  },
+  "public": {
+    "status": "PASS",
+    "run": "public-guarded-20261202T155453.868102Z",
+    "harnessExit": 0,
+    "counts": {
+      "files": 40,
+      "routes": 8,
+      "missing": 3,
+      "cases": 2
+    },
+    "currentFiles": 39,
+    "retainedFiles": 1,
+    "allRoutes200": true,
+    "allMissing404": true,
+    "cases": [
+      {
+        "name": "current-document",
+        "status": "PASS",
+        "defaultFinancialOptIn": false,
+        "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+        "restoreNotice": "ClearView changes reverted. Original page state restored.",
+        "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+        "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+        "exactCapturedSourceRestore": true,
+        "documentInterceptions": 0,
+        "errors": [],
+        "failures": []
+      },
+      {
+        "name": "previous-document",
+        "status": "PASS",
+        "defaultFinancialOptIn": false,
+        "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+        "restoreNotice": "ClearView changes reverted. Original page state restored.",
+        "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+        "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+        "exactCapturedSourceRestore": true,
+        "documentInterceptions": 1,
+        "errors": [],
+        "failures": []
+      }
+    ],
+    "browserClosed": true,
+    "ownedServerClosed": false,
+    "ownedServerExpected": false,
+    "inputsUnchanged": true,
+    "headUnchanged": true,
+    "guardStatus": "PASS_OWNED_RUNTIME",
+    "minimumAvailableBytes": 10544361472,
+    "minimumCommitHeadroomBytes": 20671418368,
+    "maximumSampledOwnedRssBytes": 571502592,
+    "windowsJob": {
+      "total": 7,
+      "active": 0,
+      "terminated": 0
+    },
+    "observedMembers": 7,
+    "unobservedShortLivedMembers": 0,
+    "allObservedMembersExit0": true,
+    "cleanupErrors": []
+  },
+  "preservedAdmissionFailure": {
+    "run": "local-guarded-20261202T154820.088932Z",
+    "status": "FAIL",
+    "error": "MonitoringFailure('available RAM below 4.0 GiB admission requirement')",
+    "minimumAvailableBytes": 1992183808,
+    "minimumCommitHeadroomBytes": 11417624576,
+    "childrenStarted": 0,
+    "cleanupErrors": [],
+    "inputsUnchanged": true,
+    "headUnchanged": true,
+    "scope": "Resource admission failure before browser/child launch; not a product assertion failure."
+  },
+  "scope": [
+    "Release checks cover40 exact files,8 routes,3 expected404 responses and2 current/C85 predecessor interaction cases.",
+    "The predecessor test substitutes the frozen predecessor document to check retained-asset compatibility; it is not a second live deployment.",
+    "The public run starts no local server; ownedServerClosed=false is expected while browserClosed=true.",
+    "Installed-extension source recovery/Scan evidence remains the separate candidate receipt.",
+    "No owner-profile Chrome, screen-reader speech, arbitrary-site, whole-WCAG/AAA or human-comprehension claim.",
+    "No media changed or played, and no test/browser/build/deploy reran during this independent receipt review."
+  ],
+  "privateReceiptHashes": {
+    "work/goal-cycle-86/release/ci-final.json": "b533d1578aa338d52d992c8ce9cd51836dd3c2c258f90ab61a8243a6d522f48f",
+    "work/goal-cycle-86/release/deploy.log": "1e327e50109a447cb37dd9ce45ac7af8ff1f4279b70c79feffb2103768d21e71",
+    "work/goal-cycle-86/release/deploy-exit.txt": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "work/goal-cycle-86/release/deploy-inspect.log": "33197afe61ad6e6aa4348390a152a7045c5fc4b9e8ddae33c71b60d766c0164e",
+    "work/goal-cycle-86/release/stage.log": "1266c9c9a2a0e803efd51b2de715863270bc2d192dd9a0945e6a51060eac8e9c",
+    "work/goal-cycle-86/release/stage-exit.txt": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "work/goal-cycle-86/release/archive-qa.log": "0509855e7249f73409c0267119f7a86bbfabfa10d347b884078d02e7ac85ce28",
+    "work/goal-cycle-86/release/archive-qa-exit.txt": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "work/goal-cycle-86/release/artifacts/RELEASE_MANIFEST.json": "5223e1f3dafebe08db60e84a4e90dc8b9d8a44914e9e0e19186642c6ee7b9045",
+    "work/goal-cycle-86/release/artifacts/ARCHIVE_QA.json": "0509855e7249f73409c0267119f7a86bbfabfa10d347b884078d02e7ac85ce28",
+    "work/goal-cycle-86/release/release-binding-20261202T154815.867487Z.json": "720007c911e4e6d7f55863cec4c2b6fd289624e18c65a74e1c7ffe58ea257e9c",
+    "work/goal-cycle-86/release/local-guarded-20261202T154820.088932Z/launcher-receipt.json": "3c51623c460fbc5bb4b71ac0d5dbe0c90ca63bcf7d5530e9850e69eb19c6210d",
+    "work/goal-cycle-86/release/local-guarded-20261202T154820.088932Z/runtime/memory-summary.json": "63d4cea7d0a7e2ee6255aeb99f1030f14d794e8f872bc5ba53f5a7b27bbca510",
+    "work/goal-cycle-86/release/local-guarded-20261202T155205.495133Z/launcher-receipt.json": "65ac9baa7cd78afe07369fc5761e354c34495ce6025ee10e89f8c953e79290db",
+    "work/goal-cycle-86/release/local-guarded-20261202T155205.495133Z/release/receipt.json": "fb89cd9681a1ace65700edf97e05b0b9d4a060f394062ef1a99613fb10647897",
+    "work/goal-cycle-86/release/local-guarded-20261202T155205.495133Z/runtime/memory-summary.json": "7d50a815dab3d12949bf42ca273e4ec0821c7c443962934a613a06b99de14f6f",
+    "work/goal-cycle-86/release/public-guarded-20261202T155453.868102Z/launcher-receipt.json": "84d49fe0fe302db5874e22b39364d9ae99c87dc25a7ff1ba475d9f7c527dcaf3",
+    "work/goal-cycle-86/release/public-guarded-20261202T155453.868102Z/release/receipt.json": "5c0a6c2a93ca0895ead0a7db57759f58067738921feab382fc101c56c7590b56",
+    "work/goal-cycle-86/release/public-guarded-20261202T155453.868102Z/runtime/memory-summary.json": "dd98545356f524b0e58d5b6bdb72d5cf22e15df65fef7a147f5f9edf8d00260f"
+  }
+}
