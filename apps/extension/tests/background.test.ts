@@ -20,7 +20,7 @@ beforeEach(async () => {
     windows: { update: vi.fn().mockResolvedValue({ id: 5, focused: true }), onFocusChanged: { addListener: (listener: typeof windowFocused) => { windowFocused = listener; } } },
     sidePanel: { setPanelBehavior: vi.fn().mockResolvedValue(undefined), open: openPanel },
     action: { onClicked: { addListener: (listener: typeof clicked) => { clicked = listener; } }, setBadgeText: vi.fn().mockResolvedValue(undefined), setTitle: vi.fn().mockResolvedValue(undefined), setPopup: vi.fn().mockResolvedValue(undefined) },
-    tabs: { onActivated: { addListener: (listener: typeof activated) => { activated = listener; } }, create: createTab, get: vi.fn().mockResolvedValue({ id: 90, windowId: 5, url: 'chrome-extension://test/index.html?targetTabId=17' }), update: vi.fn().mockResolvedValue({ id: 90, windowId: 5, url: 'chrome-extension://test/index.html?targetTabId=17' }), onRemoved: { addListener: (listener: typeof removed) => { removed = listener; } }, onUpdated: { addListener: (listener: typeof updated) => { updated = listener; } } }
+    tabs: { query: vi.fn().mockResolvedValue([]), onActivated: { addListener: (listener: typeof activated) => { activated = listener; } }, create: createTab, get: vi.fn().mockResolvedValue({ id: 90, windowId: 5, url: 'chrome-extension://test/index.html?targetTabId=17' }), update: vi.fn().mockResolvedValue({ id: 90, windowId: 5, url: 'chrome-extension://test/index.html?targetTabId=17' }), onRemoved: { addListener: (listener: typeof removed) => { removed = listener; } }, onUpdated: { addListener: (listener: typeof updated) => { updated = listener; } } }
   });
   await import('../src/background');
 });
@@ -522,5 +522,226 @@ describe('bounded toolbar opening attempts', () => {
     await vi.advanceTimersByTimeAsync(0);
     expect(createTab).toHaveBeenCalledTimes(2);
     expect(chrome.tabs.update).not.toHaveBeenCalled();
+  });
+});
+
+it.each(['survives', 'closed'] as const)('C83 worker restart recovers only its source inspector when the previous tab %s', async previous => {
+  openPanel.mockRejectedValue(new Error('Side panel is not available in this window.'));
+  const inspectorUrl = chrome.runtime.getURL('index.html?targetTabId=17');
+  const otherInspectorUrl = chrome.runtime.getURL('index.html?targetTabId=33');
+  const source = { id: 17, windowId: 1, url: 'https://source.test/checkout' } as chrome.tabs.Tab;
+  const browserTabs = new Map<number, chrome.tabs.Tab>([
+    [17, source],
+    [33, { id: 33, windowId: 1, url: 'https://other.test/' } as chrome.tabs.Tab],
+    [91, { id: 91, windowId: 5, url: otherInspectorUrl } as chrome.tabs.Tab]
+  ]);
+  let nextInspectorId = 90;
+  createTab.mockImplementation(async ({ url }: { url: string }) => {
+    const tab = { id: nextInspectorId, windowId: 5, url } as chrome.tabs.Tab;
+    nextInspectorId = 92;
+    browserTabs.set(tab.id!, tab);
+    return tab;
+  });
+  vi.mocked(chrome.tabs.get).mockImplementation(async id => {
+    const tab = browserTabs.get(id);
+    if (!tab) throw new Error('No tab with id: ' + id);
+    return tab;
+  });
+  // Browser-owned extension documents survive this simulated worker restart.
+  // Discovery does not require a broad tabs permission or host URL visibility.
+  const getContexts = vi.fn(async (filter: chrome.runtime.ContextFilter) => [...browserTabs.values()]
+    .filter(tab => tab.url?.startsWith(chrome.runtime.getURL('index.html')))
+    .map(tab => ({
+      contextId: 'context-' + tab.id,
+      contextType: 'TAB' as chrome.runtime.ContextType,
+      documentId: 'document-' + tab.id,
+      documentUrl: tab.url!,
+      documentOrigin: 'chrome-extension://test',
+      frameId: 0,
+      incognito: false,
+      tabId: tab.id!,
+      windowId: tab.windowId
+    }))
+    .filter(context => (!filter.contextTypes || filter.contextTypes.includes(context.contextType))
+      && (!filter.documentUrls || filter.documentUrls.includes(context.documentUrl))
+      && (!filter.tabIds || filter.tabIds.includes(context.tabId))));
+  Object.assign(chrome.runtime, { getContexts });
+  const queryTabs = vi.fn(async (query: chrome.tabs.QueryInfo) => {
+    if (query.url !== inspectorUrl) throw new Error('Expected the exact source-bound extension URL');
+    return [...browserTabs.values()].filter(tab => tab.url === query.url);
+  });
+  Object.assign(chrome.tabs, { query: queryTabs });
+
+  clicked({ id: 17, windowId: 1 });
+  await vi.waitFor(() => expect(chrome.action.setTitle).toHaveBeenCalledWith({ tabId: 17, title: 'Open ClearView for this page' }));
+  expect(createTab).toHaveBeenCalledTimes(1);
+  expect(browserTabs.get(90)?.url).toBe(inspectorUrl);
+  if (previous === 'closed') browserTabs.delete(90);
+
+  const previousWorkerClick = clicked;
+  vi.mocked(chrome.action.setTitle).mockClear();
+  vi.resetModules();
+  await import('../src/background');
+  expect(clicked).not.toBe(previousWorkerClick);
+  // The second import replaces worker listeners. It does not reset the browser inventory.
+  clicked({ id: 17, windowId: 1 });
+  await vi.waitFor(() => expect(chrome.action.setTitle).toHaveBeenCalledWith({ tabId: 17, title: 'Open ClearView for this page' }));
+
+  if (previous === 'survives') {
+    expect.soft(createTab).toHaveBeenCalledTimes(1);
+    expect.soft(chrome.tabs.update).toHaveBeenCalledWith(90, { active: true });
+    expect.soft(chrome.windows.update).toHaveBeenCalledWith(5, { focused: true });
+    expect.soft([...browserTabs.values()].filter(tab => tab.url === inspectorUrl)).toHaveLength(1);
+  } else {
+    expect(createTab).toHaveBeenCalledTimes(2);
+    expect(createTab).toHaveBeenLastCalledWith({ url: inspectorUrl, active: true });
+    expect(chrome.tabs.update).not.toHaveBeenCalled();
+    expect(browserTabs.get(92)?.url).toBe(inspectorUrl);
+  }
+  expect(chrome.tabs.update).not.toHaveBeenCalledWith(91, expect.anything());
+  expect(browserTabs.get(17)).toEqual(source);
+  expect(browserTabs.get(91)?.url).toBe(otherInspectorUrl);
+});
+
+describe('C83 inspector discovery guards', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.spyOn(console, 'info').mockImplementation(() => {});
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    openPanel.mockRejectedValue(new Error('No side panel'));
+  });
+
+  it.each([
+    ['tab', false], ['tab', true], ['window', false], ['window', true]
+  ] as const)('does not reveal or create after %s attention changes during discovery (match=%s)', async (attention, hasMatch) => {
+    const discovery = deferred<chrome.tabs.Tab[]>();
+    vi.mocked(chrome.tabs.query).mockReturnValueOnce(discovery.promise);
+    clicked({ id: 17, windowId: 1 });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(chrome.tabs.query).toHaveBeenCalledWith({ url: chrome.runtime.getURL('index.html?targetTabId=17') });
+    if (attention === 'tab') activated({ tabId: 99, windowId: 1 });
+    else windowFocused(12);
+    discovery.resolve(hasMatch ? [{ id: 90, windowId: 5, url: chrome.runtime.getURL('index.html?targetTabId=17') } as chrome.tabs.Tab] : []);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(createTab).not.toHaveBeenCalled();
+    expect(chrome.tabs.update).not.toHaveBeenCalled();
+    expect(chrome.windows.update).not.toHaveBeenCalled();
+    expect(chrome.action.setPopup).not.toHaveBeenCalledWith(expect.objectContaining({ popup: expect.stringContaining('index.html') }));
+  });
+
+  it.each(['removed', 'navigated'] as const)('does not act on discovery after its source is %s', async change => {
+    const discovery = deferred<chrome.tabs.Tab[]>();
+    vi.mocked(chrome.tabs.query).mockReturnValueOnce(discovery.promise);
+    clicked({ id: 17, windowId: 1 });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(chrome.tabs.query).toHaveBeenCalledTimes(1);
+    if (change === 'removed') removed(17);
+    else updated(17, { status: 'loading' });
+    discovery.resolve([{ id: 90, windowId: 5, url: chrome.runtime.getURL('index.html?targetTabId=17') } as chrome.tabs.Tab]);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(createTab).not.toHaveBeenCalled();
+    expect(chrome.tabs.update).not.toHaveBeenCalled();
+    expect(chrome.windows.update).not.toHaveBeenCalled();
+    expect(chrome.action.setPopup).not.toHaveBeenCalled();
+  });
+
+  it.each(['reject', 'timeout'] as const)('does not create or arm another inspector after discovery %s', async failure => {
+    const discovery = deferred<chrome.tabs.Tab[]>();
+    vi.mocked(chrome.tabs.query).mockReturnValueOnce(discovery.promise);
+    clicked({ id: 17, windowId: 1 });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(chrome.tabs.query).toHaveBeenCalledTimes(1);
+    if (failure === 'reject') discovery.reject(new Error('Discovery unavailable'));
+    else await vi.advanceTimersByTimeAsync(5000);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(chrome.action.setTitle).toHaveBeenLastCalledWith({ tabId: 17, title: 'ClearView could not show its inspector. Click again to retry.' });
+    expect(createTab).not.toHaveBeenCalled();
+    expect(chrome.tabs.update).not.toHaveBeenCalled();
+    expect(chrome.windows.update).not.toHaveBeenCalled();
+    expect(chrome.action.setPopup).not.toHaveBeenCalledWith(expect.objectContaining({ popup: expect.stringContaining('index.html') }));
+    if (failure === 'timeout') {
+      discovery.resolve([]);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(createTab).not.toHaveBeenCalled();
+      expect(chrome.tabs.update).not.toHaveBeenCalled();
+    }
+  });
+
+  it('reveals an active exact-source match without closing other matching inspectors', async () => {
+    const url = chrome.runtime.getURL('index.html?targetTabId=17');
+    vi.mocked(chrome.tabs.query).mockResolvedValue([
+      { id: 91, windowId: 5, active: true, url: chrome.runtime.getURL('index.html?targetTabId=33') },
+      { id: 90, windowId: 5, active: false, url },
+      { id: 92, windowId: 6, active: true, url }
+    ] as chrome.tabs.Tab[]);
+    vi.mocked(chrome.tabs.get).mockResolvedValue({ id: 92, windowId: 6, active: true, url } as chrome.tabs.Tab);
+    vi.mocked(chrome.tabs.update).mockResolvedValue({ id: 92, windowId: 6, active: true, url } as chrome.tabs.Tab);
+    const removeTab = vi.fn();
+    Object.assign(chrome.tabs, { remove: removeTab });
+    clicked({ id: 17, windowId: 1 });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(chrome.tabs.query).toHaveBeenCalledWith({ url });
+    expect(chrome.tabs.get).toHaveBeenCalledWith(92);
+    expect(chrome.tabs.update).toHaveBeenCalledWith(92, { active: true });
+    expect(chrome.windows.update).toHaveBeenCalledWith(6, { focused: true });
+    expect(createTab).not.toHaveBeenCalled();
+    expect(removeTab).not.toHaveBeenCalled();
+  });
+
+  it.each(['lookup rejected', 'URL changed'] as const)('does not create after discovered inspector validation fails: %s', async failure => {
+    const url = chrome.runtime.getURL('index.html?targetTabId=17');
+    vi.mocked(chrome.tabs.query).mockResolvedValue([{ id: 90, windowId: 5, url } as chrome.tabs.Tab]);
+    if (failure === 'lookup rejected') vi.mocked(chrome.tabs.get).mockRejectedValue(new Error('Tab lookup unavailable'));
+    else vi.mocked(chrome.tabs.get).mockResolvedValue({ id: 90, windowId: 5, url: 'https://unrelated.test/' } as chrome.tabs.Tab);
+    clicked({ id: 17, windowId: 1 });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(chrome.tabs.get).toHaveBeenCalledWith(90);
+    expect(createTab).not.toHaveBeenCalled();
+    expect(chrome.tabs.update).not.toHaveBeenCalled();
+    expect(chrome.action.setTitle).toHaveBeenLastCalledWith({ tabId: 17, title: 'ClearView could not show its inspector. Click again to retry.' });
+    // An unverified discovery must not become a cached lookup that later creates a duplicate.
+    clicked({ id: 17, windowId: 1 });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(chrome.tabs.query).toHaveBeenCalledTimes(2);
+    expect(createTab).not.toHaveBeenCalled();
+    expect(chrome.tabs.update).not.toHaveBeenCalled();
+  });
+
+  it('does not open a popup or reveal late after discovered inspector lookup times out', async () => {
+    const url = chrome.runtime.getURL('index.html?targetTabId=17');
+    const inspector = { id: 90, windowId: 5, url } as chrome.tabs.Tab;
+    const lookup = deferred<chrome.tabs.Tab>();
+    vi.mocked(chrome.tabs.query).mockResolvedValue([inspector]);
+    vi.mocked(chrome.tabs.get).mockReturnValueOnce(lookup.promise).mockResolvedValue(inspector);
+    clicked({ id: 17, windowId: 1 });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(chrome.tabs.query).toHaveBeenCalledWith({ url });
+    expect(chrome.tabs.get).toHaveBeenCalledWith(90);
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(chrome.action.setTitle).toHaveBeenLastCalledWith({ tabId: 17, title: 'ClearView could not show its inspector. Click again to retry.' });
+    expect(createTab).not.toHaveBeenCalled();
+    expect(chrome.tabs.update).not.toHaveBeenCalled();
+    expect(chrome.windows.update).not.toHaveBeenCalled();
+    expect(chrome.action.setPopup).not.toHaveBeenCalledWith(expect.objectContaining({ popup: expect.stringContaining('index.html') }));
+
+    lookup.resolve(inspector);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(createTab).not.toHaveBeenCalled();
+    expect(chrome.tabs.update).not.toHaveBeenCalled();
+    expect(chrome.windows.update).not.toHaveBeenCalled();
+    expect(chrome.action.setPopup).not.toHaveBeenCalledWith(expect.objectContaining({ popup: expect.stringContaining('index.html') }));
+
+    // Only a new explicit request may discover, validate, and reveal the same inspector.
+    clicked({ id: 17, windowId: 1 });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(chrome.tabs.query).toHaveBeenCalledTimes(2);
+    expect(chrome.tabs.get).toHaveBeenCalledTimes(2);
+    expect(chrome.tabs.update).toHaveBeenCalledTimes(1);
+    expect(chrome.tabs.update).toHaveBeenCalledWith(90, { active: true });
+    expect(chrome.windows.update).toHaveBeenCalledTimes(1);
+    expect(chrome.windows.update).toHaveBeenCalledWith(5, { focused: true });
+    expect(createTab).not.toHaveBeenCalled();
+    expect(chrome.action.setPopup).not.toHaveBeenCalledWith(expect.objectContaining({ popup: expect.stringContaining('index.html') }));
   });
 });

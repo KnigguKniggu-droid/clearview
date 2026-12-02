@@ -96,13 +96,35 @@ async function openInspectorTab(attempt: OpeningAttempt): Promise<void> {
   assertCurrent(attempt);
   const { tabId } = attempt;
   const url = chrome.runtime.getURL(`index.html?targetTabId=${tabId}`);
-  const existing = inspectorTabs.get(tabId);
+  let existing = inspectorTabs.get(tabId);
+  let discovered = false;
+  if (!existing) {
+    try {
+      const candidates = await currentRequest(attempt, chrome.tabs.query({ url }));
+      if (attempt.revealCancelled || !Array.isArray(candidates)) throw new InspectorRevealError();
+      const matching = candidates.filter(candidate => candidate.url === url);
+      if (matching.some(candidate => !Number.isSafeInteger(candidate.id) || candidate.id! < 0)) throw new InspectorRevealError();
+      matching.sort((left, right) => Number(!!right.active) - Number(!!left.active) || left.id! - right.id!);
+      if (matching.length) {
+        existing = Promise.resolve(matching[0].id!);
+        discovered = true;
+      }
+    } catch (error) {
+      if (error instanceof SupersededAttemptError) throw error;
+      // Uncertain discovery must not open a second inspector or arm a popup.
+      throw new InspectorRevealError();
+    }
+  }
   if (existing) {
     try {
       attempt.revealTarget = -1;
       const inspectorId = await currentRequest(attempt, existing);
       attempt.revealTarget = inspectorId;
       const inspector = await currentRequest(attempt, chrome.tabs.get(inspectorId));
+      if (discovered) {
+        if (inspector.id !== inspectorId || inspector.url !== url) throw new InspectorRevealError();
+        inspectorTabs.set(tabId, existing);
+      }
       if (inspector.url === url) {
         attempt.revealWindowId = inspector.windowId;
         if (attempt.revealCancelled) throw new InspectorRevealError();
@@ -123,7 +145,9 @@ async function openInspectorTab(attempt: OpeningAttempt): Promise<void> {
       }
     } catch (error) {
       // An uncertain response must not cause a duplicate inspector to open.
-      if (error instanceof OpeningTimeoutError || error instanceof SupersededAttemptError || error instanceof InspectorRevealError) throw error;
+      if (error instanceof SupersededAttemptError) throw error;
+      if (discovered) throw new InspectorRevealError();
+      if (error instanceof OpeningTimeoutError || error instanceof InspectorRevealError) throw error;
       // A closed inspector can be opened again from the original toolbar gesture.
     }
     if (inspectorTabs.get(tabId) === existing) inspectorTabs.delete(tabId);

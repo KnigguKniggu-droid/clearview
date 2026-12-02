@@ -1,3 +1,13 @@
+# Cycle83 verified candidate — December 2, 2026 UTC
+
+Goal ACTIVE. The fallback inspector now rediscovers its existing exact source-bound tab after a worker restart. Discovery adds no permissions and preserves current-attempt, attention and timeout protections. Financial choices, report source binding and repair/Restore code are unchanged. Production remains C82 until publication closure is recorded.
+
+Full npmverify exited0:594 analyzer+59 reporting+322 extension+29 deployment=1004 tests, lint, types, build and packaging. Buildcv-b4c935a96a093566; publicZIP465122bytes,SHAcd6b4b7ba5055953e9a5f2592a95c3edfc8aeb0db33c4b35d0f5c24c056aa05a. All67background tests passed. Actual isolated installed-MV3 RED created2inspectors after proven execution reset. The same frozen V2 probe passed against the candidate: exact existing inspector/report/open Review/default-off financial choice/source remained unchanged. Before/afterPNG bytes match. All13owned processes closed; guardPASS. This is headless Chromium with a disclosed sidePanel capability rejection, not owner Chrome, human usability or discarded-tab proof.
+
+Read work/goal-cycle-83/HANDOFF.md. SourceSHAde34d7752cf8d7448fee2b38db2833e6c3dbff9792e37a22edd69494b40fa534. Candidate native run worker-restart-v2-guarded-2026-12-02T12-39-18.119471Z. Preserve the initial admission denial, V1 verifier failure and genuine V2 productRED separately. No heavy process remains. Independent final candidate review and publication are pending.
+
+The original Google AI conversation etcMa4HAC72mmtkPnLLmiAQ was recovered through its visible history entry and received a new focused C82/onboarding critique. This supersedes the prior Google-access blocker; no replacement conversation was created. The task-owned tab was closed after recording its reply to release memory. The installed extension's internal URL remains blocked by the browser tool. C80 movie/C81 separate audio are unchanged; listening/Figma limits remain. Public video and final submission remain separate pending steps.
+
 # Cycle82 published release — December 2, 2026 UTC
 
 Goal ACTIVE. Runtime source b8a5dbeec2d6270424e2cf69848070466351a4f5 is published at https://clearview-brown.vercel.app/. Production dpl_4yY8jmN3oiTGSKyViZjX2TDBeLVw is Ready; immutable URL https://clearview-dvyojkvgg-kartikeya-lathi.vercel.app. Exact-source GitHub run46878569597 passed all21 steps. The extension payload remains cv-bbba3ff383673026. No financial authority, permission or account changed.

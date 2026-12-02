@@ -1,3 +1,10 @@
+## Verified cycle83 lessons
+
+- A worker-local fallback-inspector map is not authoritative after worker restart. The isolated installed extension created a duplicate while the original inspector and pending Review remained open. Exact own-extension URL discovery, followed by fresh tab validation, recovered the same inspector under the existing sidePanel/activeTab/scripting permissions. This proof covers a loaded inspector, not every discarded-tab or embedded-browser case.
+- Discovery failure is not absence. Keep failed or timed-out fresh validation from creating another inspector or arming a compact popup. Preserve source supersession and user attention across the added asynchronous lookup. A late response must not revive a completed attempt.
+- The tested Chrome version reused a worker TargetID after actual termination and restart. The first verifier's different-ID assumption failed. The corrected verifier retained actual stop/absence/start and required a later performance.timeOrigin, loss of an injected old-execution sentinel and the real action listener. Preserve this distinction between verifier failure and application failure.
+- The saved Google AI conversation ID alone opened the AI Mode home screen. Selecting the visible history entry with that same ID recovered the original discussion. Confirm the actual conversation title and prior messages before sending a new audit; do not infer recovery from URL parameters alone.
+
 ## Verified cycle82 lessons
 
 - A Vercel deployment denial did not prove the account was signed out. whoami and production inspection worked, and both stage associations matched. Retrying from the staged directory with the explicit existing workspace succeeded. Preserve both attempts and do not claim which changed invocation detail caused recovery without isolating it.
