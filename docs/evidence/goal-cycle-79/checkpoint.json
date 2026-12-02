@@ -1,0 +1,60 @@
+{
+  "status": "LOCAL_PROGRESS_NOT_RELEASE_VERIFIED",
+  "publishedRuntimeUnchanged": "f9fd86a5413370c0116d6d9ef3c347b02b948920",
+  "candidate1": {
+    "build": "cv-53fd8c2f4441716c",
+    "unitAndDeploymentTests": 978,
+    "lintTypesBuildPackage": "PASS",
+    "native": "PASS_VISIBLE_FEEDBACK_AND_RECOVERY",
+    "sourceBindingScope": "Recorded candidate1 pre/post run; not current worktree",
+    "picture": "candidate-1-visible-feedback.png",
+    "pictureSha256": "e3f0b7cec5e53fa825ce51e5d183459fc6cc3d4d0f1a14a4cfd065d886d2c97a",
+    "ownedJob": {
+      "total": 18,
+      "active": 0,
+      "terminated": 0
+    },
+    "limits": [
+      "Controlled local fixture",
+      "No attention diversion in native test",
+      "No actual screen-reader speech test"
+    ]
+  },
+  "candidate2": {
+    "build": "cv-bbba3ff383673026",
+    "unitAndDeploymentTests": 990,
+    "lintTypesBuildPackage": "PASS",
+    "native": "NOT_RUN",
+    "web": {
+      "status": "INTERRUPTED_WITH_REAL_FAILURES",
+      "terminalPassEvents": 113,
+      "terminalFailureEvents": 4,
+      "selectedCases": 122,
+      "completeReport": false,
+      "error": "ExceptionGroup('Owned media job failed', [MonitoringFailure('available RAM below immediate 1.5 GiB floor')])",
+      "ownedJob": {
+        "total": 159,
+        "active": 0,
+        "terminated": 0
+      },
+      "cleanupErrors": [],
+      "failure": "Four receipt/finding cases lost the message during an 80ms background rescan"
+    }
+  },
+  "nextCandidate": "Web-only background-scan feedback revalidation pending build/browser verification",
+  "media": "Source-bound opt-in plan only; no new render or full-film acceptance",
+  "publicationsThisCycle": [],
+  "evidenceHashes": {
+    "work/goal-cycle-79/verify.log": "a302280bd188608d2386974887722b154a617d4507414f7da88fd3001eb40fc3",
+    "work/goal-cycle-79/verify-v2.log": "5492d935382ef50891f7a34e4eb6e90d07bae9dd02b438372b11312bfca607bb",
+    "work/goal-cycle-79/locate-feedback-native/native-run/visible-feedback-guarded-2026-12-02T10-45-08.417768Z/flow/receipt.json": "a1aad74c713cb6de1872c1c9706e5bb09a4175c34942f69abcdead47cb544fb4",
+    "work/goal-cycle-79/locate-feedback-native/native-run/visible-feedback-guarded-2026-12-02T10-45-08.417768Z/launcher-receipt.json": "5ab2a2561031ff8679d8d10c7b654c52469dc31fdd32e7d3480a48359166bcac",
+    "work/goal-cycle-79/browser/built-check/run-20261202T105046.458554Z/receipt.json": "39a72eb24474e70fde623470c2ce09b4a16f9ccdbe60b81e3d6c580168dd5b3e",
+    "work/goal-cycle-79/browser/built-check/run-20261202T105046.458554Z/runtime/memory-summary.json": "67275b95b7458833fdbcd5d00e8ea17059facd9603254cab9bdd70a6f7b71d96",
+    "work/goal-cycle-79/browser/built-check/run-20261202T105046.458554Z/test.log": "bd45db804faf0cf662442540e141fb226febe6e832e1b7db0c88e0dd5e4682bc",
+    "work/goal-cycle-79/locate-feedback-audit/source-bindings.json": "52042e5866dd727ce855756501803dfd8ee243415e02458bb01c7a5652b46aa1",
+    "work/goal-cycle-79/locate-feedback-audit/source-bindings-v2.json": "932601544568dcedb37105d0117f09bb290baa66dbaafb11ad4083200a8d4d41",
+    "work/goal-cycle-79/review-motion-audit/MANIFEST.json": "8cd78bf50e09ba8f5b7f5534098358a4f0d6e69b959f4106ff243c2c6e65a5ab",
+    "work/goal-cycle-79/page-motion-audit/EVIDENCE.json": "086a8dc12415548d049fbb0960bafb5f6982f383dca5644366f75549298fc200"
+  }
+}

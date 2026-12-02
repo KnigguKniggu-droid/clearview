@@ -86,6 +86,8 @@ To build the extension from source:
 8. Scan the page. Locate the evidence, review the proposed changes, then apply only the selected actions. If the page changed after review, rescan before trying again.
 9. Export a JSON report. Open it in the web workspace to review its saved evidence. Exported origins omit paths, queries, and credentials. Reports can still contain visible page text; review their contents before sharing.
 
+**If Find on Page does not reveal the item:** Check that you are viewing the page named in the report. If the website has collapsed that section, open it with the website's own controls, then select **Find on Page** again. A matching source can still be hidden or covered by the website. Find does not apply repairs, remove fees, or change your choices.
+
 After rebuilding, select **Reload** on the extension card and refresh the inspected tab. Chrome restricts script injection on internal pages and some protected pages. See [Chrome's official unpacked-extension instructions](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world).
 
 Visible multi-site testing of this rebuild in the owner's installed Chrome is pending. Earlier automated Chromium tests are separate evidence and do not establish that check.

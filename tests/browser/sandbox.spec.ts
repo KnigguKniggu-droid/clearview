@@ -434,7 +434,7 @@ test('filters, Locate, return focus, and reset work together', async ({ page }) 
   expect(sourceId).toBeTruthy();
   await locate.click();
   await expect(page.getByTestId('portal-root').locator('[data-clearview-id="' + sourceId + '"]')).toHaveCSS('outline-style', 'solid');
-  await expect(page.locator('.session-notice')).toContainText('Source highlighted');
+  await expect(page.locator('.session-notice')).toContainText('Matching source found');
   await page.getByRole('button', { name: 'Back to the finding I opened' }).click();
   await expect(locate).toBeFocused();
   await page.getByTestId('reset-portal').click();

@@ -1,4 +1,4 @@
-import { accessibleName, applySafeMode, highlightElement, resolvePriceChoice, revertSafeMode, scanDocument } from '@clearview/analyzer';
+import { accessibleName, applySafeMode, CLIPPED_SOURCE_MESSAGE, highlightElement, isSourceProvablyClipped, resolvePriceChoice, revertSafeMode, scanDocument } from '@clearview/analyzer';
 import type { AuditReport, FinancialCommitment, RepairSnapshot } from '@clearview/analyzer';
 import { isGuardRequest, PAGE_LOADING_NOTE } from './protocol';
 import type { GuardResponse, OperationResult } from './protocol';
@@ -124,6 +124,10 @@ if (!guardWindow.__clearviewGuardInstalled) {
           const staleResponse = { ok: false, code: 'STALE_REPORT', error: 'The page changed after this scan. Scan page again before locating a source or using these results.' } as const;
           if (changed()) {
             sendResponse(staleResponse);
+            return;
+          }
+          if (isSourceProvablyClipped(document, sourceId)) {
+            sendResponse({ ok: false, code: 'SOURCE_CLIPPED', error: CLIPPED_SOURCE_MESSAGE });
             return;
           }
           if (!highlightElement(document, message.clearviewId!)) throw new Error('That source element was removed from the page. Scan again.');

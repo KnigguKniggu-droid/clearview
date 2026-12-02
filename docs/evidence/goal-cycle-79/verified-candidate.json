@@ -1,0 +1,61 @@
+{
+  "status": "LOCAL_VERIFIED_PUBLICATION_PENDING",
+  "sourceBaseHead": "d356f7d1931a43227ebdd5c13465804963e16b9b",
+  "sourceScope": "Uncommitted source proven by the bound inputs; exact published commit and CI remain pending.",
+  "release": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-bbba3ff383673026",
+    "payloadSha256": "bbba3ff383673026baa552571cff74d7945020b8ecd90965fd52b901fda5bfdf",
+    "sha256": "e37a306720b0b01079f9249fc4c95f818c0423aa0ccf6f291d5ef48dcf84f165",
+    "bytes": 464969,
+    "file": "clearview-extension-bbba3ff383673026baa552571cff74d7945020b8ecd90965fd52b901fda5bfdf.zip"
+  },
+  "unitAndDeploymentTests": 990,
+  "lintTypesBuildPackage": "PASS",
+  "fullWeb": {
+    "startTime": "2026-12-02T11:03:40.583Z",
+    "duration": 159976.293,
+    "expected": 123,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "focusedWeb": {
+    "startTime": "2026-12-02T11:03:01.258Z",
+    "duration": 13396.965,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "native": "PASS_VISIBLE_FEEDBACK_AND_RECOVERY",
+  "nativeCurrentInputsMatch": true,
+  "nativeOwnedJob": {
+    "total": 19,
+    "active": 0,
+    "terminated": 0
+  },
+  "images": {
+    "native-visible-feedback.png": "e3f0b7cec5e53fa825ce51e5d183459fc6cc3d4d0f1a14a4cfd065d886d2c97a",
+    "web-receipt-feedback-320.png": "cc1f06d1d30515ff863f86e1f76b332719d62618f76575f5c33b4f08ef10031c",
+    "web-finding-feedback-320.png": "9fa1a78660a3295103c1710fafa5888c59564aa3dc94398ed7047490d22b2255"
+  },
+  "evidenceHashes": {
+    "work/goal-cycle-79/verify-v3.log": "ec931d21f45bf87d9ae59fd7b052911886c901e047cf84945998c1fa3c7590f2",
+    "work/goal-cycle-79/browser/built-check-v3/run-20261202T110340.078208Z/receipt.json": "1ac5b77da6d50967501a76416e1602109700495327a0ece083422e6bf3029558",
+    "work/goal-cycle-79/browser/feedback-v3/run-20261202T110300.768934Z/receipt.json": "52a7bfb72c020d2545044ae5b1a36e3b895522f9890709d77b4c1c06aed94414",
+    "work/goal-cycle-79/locate-feedback-native-v2/native-run/visible-feedback-guarded-2026-12-02T11-01-35.003694Z/flow/receipt.json": "b42651753001dc20ab598aa59d5dc4f4afb3c36d8674cf94031bea3df0212480",
+    "work/goal-cycle-79/locate-feedback-native-v2/native-run/visible-feedback-guarded-2026-12-02T11-01-35.003694Z/launcher-receipt.json": "622b02147b975eabfbee7a0f060fb93b0a74afed771a829420c9f963c9947aef",
+    "work/goal-cycle-79/locate-feedback-native-v2/actual-review-evidence.json": "7794bc55808113822d05516d553e9e841431dbbd1208c6a82a82839d30d819a3",
+    "work/goal-cycle-79/locate-feedback-review/SOURCE_REVIEW_V3.md": "71b29204818fd069977a234837a55be88dd427a5c4a207c897f3d6adf7f6e259",
+    "work/goal-cycle-79/locate-feedback-review/FOCUSED_WEB_REVIEW.md": "f934c541aa0ef57e292908b0137524dfcbbacd4bd1d01eb2793ab2c60537977d",
+    "work/goal-cycle-79/locate-feedback-audit/source-bindings-v3.json": "b3f3c87aadf24bed199a8f2d40882fb2dbaac70189a70b7ad4dfe59b593acf23"
+  },
+  "limits": [
+    "Controlled local fixture and automated browser checks, not universal site support or WCAG certification.",
+    "Wheel diversion has unit evidence; the native case tests no-attention-moved recovery.",
+    "Actual assistive-technology speech, human comprehension and continuous media playback remain unmeasured.",
+    "Production still C76 until exact CI/deployment/public checks complete."
+  ]
+}

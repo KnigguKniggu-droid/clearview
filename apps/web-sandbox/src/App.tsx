@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowDownToLine, ArrowRight, ChevronDown, FileJson, FileText, FolderOpen, LockKeyhole, PanelRight, RefreshCw, RotateCcw, ShieldCheck, X } from 'lucide-react';
-import { applySafeMode, highlightElement, resolvePriceChoice, revertSafeMode, scanDocument } from '@clearview/analyzer';
+import { applySafeMode, CLIPPED_SOURCE_MESSAGE, highlightElement, isSourceProvablyClipped, resolvePriceChoice, revertSafeMode, scanDocument } from '@clearview/analyzer';
 import type { AuditReport, FinancialCommitment, RepairSnapshot } from '@clearview/analyzer';
 import { AUDIT_EXPORT_LIMITS, createAuditExport, formatAuditMarkdown, parseAuditExport } from '@clearview/reporting';
 import type { AuditExport } from '@clearview/reporting';
@@ -10,6 +10,7 @@ import { UtilityPlanPortal } from './portals/UtilityPlanPortal';
 import { SeniorTaxReliefPortal } from './portals/SeniorTaxReliefPortal';
 import { PortalFrame } from './components/PortalFrame';
 import { GuardPanel } from './components/GuardPanel';
+import type { SourceLocateError } from './components/SourceLocateButton';
 import { RepairDialog } from './components/RepairDialog';
 import { InstallExtension } from './components/InstallExtension';
 import { useAuditMotion } from './hooks/useAuditMotion';
@@ -20,6 +21,7 @@ import './portals/portals.css';
 type Scenario = 'medical' | 'subscription' | 'senior' | 'utility';
 type RemovalCandidate = { findingId: string; item: FinancialCommitment; source: HTMLElement; checkbox: HTMLInputElement };
 type RemovedFocusTarget = { element: HTMLElement; intent: number };
+type WorkspaceLocateError = SourceLocateError & { clippedSource?: { root: HTMLDivElement; target: HTMLElement; id: string } };
 function uniqueSource(root: HTMLElement, id: string): HTMLElement | undefined {
   const matches = Array.from(root.querySelectorAll<HTMLElement>('[data-clearview-id]')).filter(element => element.dataset.clearviewId === id);
   return matches.length === 1 ? matches[0] : undefined;
@@ -89,9 +91,10 @@ function Workspace() {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [selectedSource, setSelectedSource] = useState<{ id: string; text: string } | null>(null);
+  const [locateError, setLocateError] = useState<WorkspaceLocateError | null>(null);
   const sourceOpener = useRef<HTMLElement | null>(null);
   const root = useRef<HTMLDivElement>(null);
-  const pendingLocate = useRef<{ root: HTMLDivElement; target: HTMLElement; id: string } | null>(null);
+  const pendingLocate = useRef<{ root: HTMLDivElement; target: HTMLElement; id: string; report: AuditReport | null; feedback: Omit<SourceLocateError, 'message'> } | null>(null);
   const snapshot = useRef<RepairSnapshot | null>(null);
   const removalEvidence = useRef<RemovalCandidate[]>([]);
   const upload = useRef<HTMLInputElement>(null);
@@ -131,20 +134,29 @@ function Workspace() {
   useLayoutEffect(() => {
     const request = pendingLocate.current;
     pendingLocate.current = null;
-    if (!request || view !== 'workspace' || root.current !== request.root || selectedSource?.id !== request.id) return;
+    if (!request || view !== 'workspace' || root.current !== request.root || selectedSource?.id !== request.id || report !== request.report) return;
     // Locate only after the source explanation has committed its layout.
-    if (uniqueSource(request.root, request.id) !== request.target || !highlightElement(request.root, request.id)) {
+    if (uniqueSource(request.root, request.id) !== request.target) {
       setSelectedSource(null); setNotice('');
-      setError('This source is no longer on the page. Rescan to review the current content.');
+      setLocateError({ ...request.feedback, message: 'This source is no longer on the page. Rescan to review the current content.' });
+    } else if (isSourceProvablyClipped(request.root, request.id)) {
+      setSelectedSource(null); setNotice('');
+      setLocateError({ ...request.feedback, message: CLIPPED_SOURCE_MESSAGE, clippedSource: { root: request.root, target: request.target, id: request.id } });
+    } else if (!highlightElement(request.root, request.id)) {
+      setSelectedSource(null); setNotice('');
+      setLocateError({ ...request.feedback, message: 'This source is no longer on the page. Rescan to review the current content.' });
     }
-  }, [selectedSource, view]);
+  }, [selectedSource, view, report]);
+  useEffect(() => {
+    if (locateError && !locateError.trigger.isConnected) setLocateError(null);
+  });
   const contentStart = useCallback(() => main.current?.querySelector<HTMLElement>('h1') ?? main.current, []);
   const recoveryControl = (opener: HTMLElement | null) => opener?.isConnected && !opener.matches(':disabled') && opener.getClientRects().length
     ? opener : main.current?.querySelector<HTMLElement>('.toolbar-actions > button:not(:disabled), .report-empty > .primary-button:not(:disabled)') ?? contentStart();
   const queueFocus = useCallback((target: () => HTMLElement | null, sequence = importSequence.current, intent = focusIntent.current, removedTarget?: RemovedFocusTarget) => {
     pendingFocus.current = { sequence, intent, target, removedTarget };
   }, []);
-  const openReport = (opener: HTMLElement) => { importOpener.current = opener; upload.current?.click(); };
+  const openReport = (opener: HTMLElement) => { setLocateError(null); importOpener.current = opener; upload.current?.click(); };
   const dismissError = () => { queueFocus(() => recoveryControl(errorOpener.current)); setError(''); };
   const selected = scenarios.find(item => item.id === scenario) ?? scenarios[0];
   const displayedReport = view === 'report' ? imported?.report ?? null : report;
@@ -152,14 +164,26 @@ function Workspace() {
   const selectedOptions = view === 'workspace' && root.current && report ? removalCandidates(root.current, report, report.findings.map(item => item.id)).map(candidate => candidate.item) : [];
   useAuditMotion(view === 'workspace' ? report : null);
 
-  const scan = useCallback((clearError = false) => {
+  const scan = useCallback((clearError = false, revalidateClippedFeedback = false) => {
     if (!root.current) return;
+    const sourceRoot = root.current;
+    pendingLocate.current = null;
+    if (!revalidateClippedFeedback) setLocateError(null);
     try {
-      const result = scanDocument(root.current);
+      const result = scanDocument(sourceRoot);
       setReport(result);
+      if (revalidateClippedFeedback) setLocateError(current => {
+        const source = current?.clippedSource;
+        if (!current || !source || source.root !== sourceRoot || root.current !== sourceRoot || !current.trigger.isConnected) return null;
+        const remainsReported = result.findings.some(item => item.clearviewId === source.id)
+          || result.financialCommitments.some(item => item.clearviewId === source.id);
+        // Preserve the same object so a background scan cannot replay delivery.
+        return remainsReported && uniqueSource(sourceRoot, source.id) === source.target && isSourceProvablyClipped(sourceRoot, source.id) ? current : null;
+      });
       if (clearError) setError('');
       return result;
     } catch (cause) {
+      setLocateError(null);
       setReport(null);
       setError(cause instanceof Error ? cause.message : 'The scan failed. Reset the sample and try again.');
     }
@@ -169,7 +193,7 @@ function Workspace() {
     const element = root.current;
     let disposed = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const schedule = () => { clearTimeout(timer); timer = setTimeout(scan, 80); };
+    const schedule = () => { clearTimeout(timer); timer = setTimeout(() => scan(false, true), 80); };
     element.addEventListener('input', schedule); element.addEventListener('change', schedule);
     window.addEventListener('resize', schedule);
     void document.fonts?.ready.then(() => { if (!disposed) schedule(); });
@@ -187,6 +211,7 @@ function Workspace() {
 
   const clearSession = useCallback(() => {
     pendingLocate.current = null;
+    setLocateError(null);
     if (root.current && snapshot.current) revertSafeMode(root.current, snapshot.current);
     snapshot.current = null; removalEvidence.current = []; setBaseline(null); setReport(null); setReview(null); setSelectedSource(null);
   }, []);
@@ -195,6 +220,7 @@ function Workspace() {
     setView(next);
   }, [view]);
   const navigate = useCallback((next: View, recordHistory = true) => {
+    setLocateError(null);
     importSequence.current++;
     importOpener.current = null; errorOpener.current = null;
     if (next !== 'install') {
@@ -235,6 +261,7 @@ function Workspace() {
   };
   const apply = (ids: string[]) => {
     if (!root.current || !review) return;
+    setLocateError(null); pendingLocate.current = null;
     try {
       if (snapshot.current) revertSafeMode(root.current, snapshot.current);
       setBaseline(review);
@@ -252,6 +279,7 @@ function Workspace() {
   };
   const revert = () => {
     if (!root.current || !snapshot.current) return;
+    setLocateError(null); pendingLocate.current = null;
     const previous = snapshot.current;
     revertSafeMode(root.current, previous);
     snapshot.current = null; removalEvidence.current = []; setBaseline(null);
@@ -259,17 +287,21 @@ function Workspace() {
     const conflicts = previous.revertOutcomes.filter(item => item.status === 'conflict').length;
     scan(); setNotice(conflicts ? 'Reverted owned changes. ' + conflicts + ' newer page changes were preserved.' : 'ClearView changes reverted. Original page state restored.');
   };
-  const locate = (id: string) => {
+  const locate = (id: string, trigger: HTMLButtonElement) => {
     pendingLocate.current = null;
+    setLocateError(null);
     if (!root.current) return;
+    const sourceRoot = root.current;
+    const intent = focusIntent.current;
+    const feedback = { trigger, canReveal: () => focusIntent.current === intent && root.current === sourceRoot && !document.hidden && document.hasFocus() };
+    sourceOpener.current = trigger;
     const target = uniqueSource(root.current, id);
-    if (!target) { setError('This source is no longer on the page. Rescan to review the current content.'); return; }
-    sourceOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    if (!target) { setSelectedSource(null); setNotice(''); setLocateError({ ...feedback, message: 'This source is no longer on the page. Rescan to review the current content.' }); return; }
     const finding = report?.findings.find(item => item.clearviewId === id);
     const charge = report?.financialCommitments.find(item => item.clearviewId === id);
-    pendingLocate.current = { root: root.current, target, id };
+    pendingLocate.current = { root: root.current, target, id, report, feedback };
     setSelectedSource({ id, text: finding?.evidenceText || charge?.label || finding?.title || 'Selected page item' }); setError('');
-    setNotice('Source highlighted for inspection only. No charge was removed or disputed. Use Back to the finding I opened to continue.');
+    setNotice('Matching source found. ClearView tried to scroll to it and briefly added an outline. No charge was removed or disputed. Use Back to the finding I opened to continue.');
   };
   const returnToFinding = () => {
     pendingLocate.current = null;
@@ -282,6 +314,7 @@ function Workspace() {
   };
   const exportReport = (format: 'json' | 'markdown') => {
     if (!displayedReport) return;
+    setLocateError(null);
     const attempt = ++exportAttempt.current;
     const label = format === 'json' ? 'JSON' : 'Markdown';
     setError(''); setNotice('');
@@ -355,7 +388,7 @@ function Workspace() {
         </div>
         <div className="session-notice" role="status" aria-live="polite" aria-atomic="true">{notice || (view === 'report' ? 'Read-only report. Open the original page with the extension to run a fresh scan.' : '')}</div>
         <div className={'split-view ' + (view === 'report' ? 'snapshot-view' : '')}>
-          <GuardPanel key={view + scenario + generation} report={displayedReport} baseline={view === 'workspace' ? baseline : null} verifiedRemovals={removedOptions} selectedOptions={selectedOptions} onReview={() => { const current = scan(); if (current) setReview(current); }} onRevert={revert} onLocate={view === 'workspace' ? locate : undefined} readOnly={view === 'report'} error={error} />
+          <GuardPanel key={view + scenario + generation} report={displayedReport} baseline={view === 'workspace' ? baseline : null} verifiedRemovals={removedOptions} selectedOptions={selectedOptions} onReview={() => { const current = scan(); if (current) setReview(current); }} onRevert={revert} onLocate={view === 'workspace' ? locate : undefined} locateError={view === 'workspace' ? locateError : null} readOnly={view === 'report'} error={error} />
           {view === 'workspace' ? <PortalFrame key={scenario + generation} portalRef={root} domain={selected.domain} scenario={scenario} report={report} selectedSource={selectedSource} onReturn={returnToFinding}><Portal scenario={scenario} /></PortalFrame> :
             <section className="snapshot-context"><span className="eyebrow">Saved evidence</span><h2>{imported!.source.label}</h2><dl><div><dt>Source</dt><dd>{imported!.source.kind === 'extension' ? 'Chrome extension' : 'Simulated sample'}</dd></div><div><dt>Origin</dt><dd>{imported!.source.origin || 'Not included'}</dd></div><div><dt>Scanned</dt><dd>{new Date(imported!.report.timestamp).toLocaleString()}</dd></div></dl><h3>What this report can tell you</h3><p>These findings describe the page when it was scanned. Prices, selections, and page content may have changed since then.</p><h3>Analysis limits</h3><ul>{imported!.report.limitations.map(item => <li key={item}>{item}</li>)}</ul><button className="secondary-button" onClick={() => navigate('install')}><PanelRight size={16} />Inspect a live page</button></section>}
         </div>

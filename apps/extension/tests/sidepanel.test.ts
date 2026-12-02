@@ -160,7 +160,7 @@ it('loading scan caveat stays visible across title updates and Locate until a ne
   expect(document.querySelector('.loading-snapshot')).not.toBeNull();
   await click('.source-link');
   expect(document.querySelector('.loading-snapshot')).not.toBeNull();
-  expect(status?.textContent).toContain('Source located:');
+  expect(status?.textContent).toContain('Matching source found:');
   expect(status?.textContent).not.toContain(loadingNote);
   sendMessage.mockResolvedValue(response());
   await click('.scan-button');
@@ -744,11 +744,11 @@ it('preserves page-change errors, stale guards and operation history through exp
 });
 
 it('preserves an unrelated generic page error after a successful export', async () => {
-  sendMessage.mockResolvedValueOnce({ ok: false, error: 'Could not locate that source.' });
-  await click('.receipt .source-link');
+  sendMessage.mockResolvedValueOnce({ ok: false, error: 'Could not refresh this scan.' });
+  await click('.scan-button');
   mockReportExport();
   await click('.export-button');
-  expect(document.querySelector('.error')?.textContent).toContain('Could not locate that source.');
+  expect(document.querySelector('.error')?.textContent).toContain('Could not refresh this scan.');
   expect(document.querySelector('.notice')?.textContent).toContain('Export attempt 1.');
 });
 
@@ -1208,12 +1208,20 @@ it('renders the exact proposed name as plain text without changing review consen
   expect(sendMessage).not.toHaveBeenCalled();
 });
 
+it('describes Locate as a matched source and attempted scroll without claiming visibility', async () => {
+  await click('.receipt .source-link');
+  const text = document.querySelector('.source-location-confirmation')?.textContent;
+  expect(text).toContain('Matching source found');
+  expect(text).toContain('tried to scroll');
+  expect(text).not.toContain('The page scrolled to it');
+});
+
 it('keeps a locate-only confirmation beside the source until the report changes', async () => {
   expect(document.querySelector('.locate-help')?.textContent).toContain('does not remove a fee');
   await click('.receipt .source-link');
   expect((sendMessage.mock.calls.at(-1)![1] as GuardRequest).action).toBe('locate');
   const confirmation = document.querySelector('.receipt .source-location-confirmation');
-  expect(confirmation?.textContent).toContain('Source located');
+  expect(confirmation?.textContent).toContain('Matching source found');
   expect(confirmation?.textContent).toContain('No fees or choices changed');
   await click('.filters button:last-child');
   await click('.safe-button');
@@ -1253,7 +1261,7 @@ it('reveals the bound source in the window returned by tab activation after it m
   expect(chrome.windows.update).toHaveBeenCalledWith(8, { focused: true });
   expect(chrome.windows.update).toHaveBeenCalledOnce();
   expect(sendMessage.mock.calls.map(([, message]) => message.action)).toEqual(['locate']);
-  expect(document.querySelector('.receipt .source-location-confirmation')?.textContent).toContain('Source located');
+  expect(document.querySelector('.receipt .source-location-confirmation')?.textContent).toContain('Matching source found');
   expect(document.querySelector('.error')).toBeNull();
 });
 
@@ -1268,7 +1276,7 @@ it.each(['tab rejected', 'window rejected', 'window missing'] as const)('preserv
   await click('.receipt .source-link');
   expect(document.querySelector('.error')).toBeNull();
   expect(document.querySelector('.safe-button')?.textContent).toBe('Restore Original Page');
-  expect(document.querySelector('.source-location-confirmation')?.textContent).toContain('Source located');
+  expect(document.querySelector('.source-location-confirmation')?.textContent).toContain('Matching source found');
   expect(document.querySelector('.notice')?.textContent).toContain('could not bring its window forward');
 });
 
@@ -1288,7 +1296,7 @@ it.each(['help', 'Tab', 'outside pointer', 'window blur', 'other tab'] as const)
   await act(async () => { finish(response()); });
   expect(chrome.tabs.update).not.toHaveBeenCalled();
   expect(chrome.windows.update).not.toHaveBeenCalled();
-  expect(document.querySelector('.source-location-confirmation')?.textContent).toContain('Source located');
+  expect(document.querySelector('.source-location-confirmation')?.textContent).toContain('Matching source found');
 });
 
 it('does not change window focus from a normal side-panel Locate', async () => {
@@ -1321,7 +1329,7 @@ it('does not focus a source window after attention moves while tab activation is
   await act(async () => { finish({ ...source, windowId: 8, active: true } as chrome.tabs.Tab); });
   expect(chrome.windows.update).not.toHaveBeenCalled();
   expect(document.activeElement).toBe(help);
-  expect(document.querySelector('.source-location-confirmation')?.textContent).toContain('Source located');
+  expect(document.querySelector('.source-location-confirmation')?.textContent).toContain('Matching source found');
 });
 
 it('does not focus or repopulate a located report after source navigation invalidates a pending activation', async () => {
@@ -1373,7 +1381,7 @@ it('keeps successful Locate and repair state when bringing the source window for
   await act(async () => { await vi.advanceTimersByTimeAsync(15001); });
   expect(document.querySelector('.safe-button')?.textContent).toBe('Restore Original Page');
   expect(document.querySelector<HTMLButtonElement>('.safe-button')?.disabled).toBe(false);
-  expect(document.querySelector('.source-location-confirmation')?.textContent).toContain('Source located');
+  expect(document.querySelector('.source-location-confirmation')?.textContent).toContain('Matching source found');
   expect(document.querySelector('.notice')?.textContent).toContain('could not bring its window forward');
   expect(document.querySelector('.error')).toBeNull();
 });
@@ -1564,7 +1572,7 @@ it('keeps partial Apply details when Locate replaces the live announcement, then
   await applyResult({ ...completeApply, skipped: 2, conflicted: 1 }, { repairState: 'partial' });
   const details = document.querySelector('.operation-result')?.textContent;
   await click('.receipt .source-link');
-  expect(document.querySelector('.notice')?.textContent).toContain('Source located:');
+  expect(document.querySelector('.notice')?.textContent).toContain('Matching source found:');
   expect(document.querySelector('.notice')?.textContent).toContain('No fees or choices changed.');
   expect(document.querySelector('.operation-result')?.textContent).toBe(details);
   await click('.scan-button');
@@ -1696,6 +1704,185 @@ it.each(['STALE_REPORT', 'timeout'] as const)('scopes an unresolved Apply review
   expect(document.querySelector('.operation-result')).toBeNull();
 });
 
+it('keeps a clipped-source refusal recoverable without discarding the operation or Restore', async () => {
+  await applyResult({ ...completeApply, skipped: 1 }, { repairState: 'partial' });
+  const previousResult = document.querySelector('.operation-result')?.textContent;
+  await click('.receipt .source-link');
+  sendMessage.mockResolvedValueOnce({ ok: false, code: 'SOURCE_CLIPPED', error: 'The page is hiding this source. Open its section on the page, then try Find on Page again.' });
+  await click('.receipt .source-link');
+  expect(document.querySelector('.source-location-confirmation')).toBeNull();
+  expect(document.querySelector('.source-location-error')?.getAttribute('role')).toBe('alert');
+  expect(document.querySelector('.source-location-error')?.textContent).toContain('try Find on Page again');
+  expect(document.querySelector('.operation-result')?.textContent).toBe(previousResult);
+  expect(document.querySelector('.operation-result')?.textContent).not.toContain('Previous operation');
+  expect(document.querySelector<HTMLButtonElement>('.receipt .source-link')?.disabled).toBe(false);
+  expect(document.querySelector<HTMLButtonElement>('.safe-button')?.disabled).toBe(false);
+  expect(document.querySelector('.safe-button')?.textContent).toContain('Restore Original Page');
+  expect(document.querySelector('.recovery-scan')).toBeNull();
+  await click('.receipt .source-link');
+  expect(document.querySelector('.source-location-error')).toBeNull();
+  expect(document.querySelector('.source-location-confirmation')).not.toBeNull();
+  expect((sendMessage.mock.calls.at(-1)![1] as GuardRequest).reportId).toBe('report-1');
+});
+
+const clippedReply: GuardResponse = { ok: false, code: 'SOURCE_CLIPPED', error: 'The page is hiding this source. Open its section on the page, then try Find on Page again.' };
+
+it('delivers recoverable Find feedback only beside the initiating control when a receipt and finding share a source', async () => {
+  report = { ...report, findings: report.findings.map((finding, index) => index === 0 ? { ...finding, clearviewId: report.financialCommitments[0].clearviewId } : finding) };
+  await click('.scan-button');
+  const trigger = document.querySelector<HTMLButtonElement>('.finding button')!;
+  trigger.focus();
+  const financialBefore = JSON.stringify(report.financialCommitments);
+  sendMessage.mockResolvedValueOnce(clippedReply);
+  await act(async () => { trigger.click(); });
+  const feedback = document.querySelector('.source-location-error');
+  expect(feedback?.closest('.finding')).toBe(trigger.closest('.finding'));
+  expect(feedback?.getAttribute('role')).toBe('alert');
+  expect(feedback?.textContent).toContain('Open its section on the page');
+  expect(document.querySelectorAll('.source-location-error')).toHaveLength(1);
+  expect(document.querySelector('.receipt .source-location-error')).toBeNull();
+  expect(document.querySelectorAll('[role="alert"]')).toHaveLength(1);
+  expect(document.querySelector('.error')).toBeNull();
+  expect(trigger.getAttribute('aria-describedby')).toBe(feedback?.id);
+  expect(JSON.stringify(report.financialCommitments)).toBe(financialBefore);
+  expect(document.querySelector<HTMLButtonElement>('.safe-button')!.disabled).toBe(false);
+});
+
+it('recovers native lost focus for recoverable Find feedback and clears it for retry and a new scan', async () => {
+  const { trigger, finish } = await pendingStaleLocate(false);
+  const operationBefore = document.querySelector('.operation-result')?.textContent;
+  await act(async () => { finish(clippedReply); });
+  expect(document.activeElement).toBe(trigger);
+  expect(trigger.disabled).toBe(false);
+  expect(document.querySelector('.source-location-error')?.textContent).toContain('try Find on Page again');
+  expect(document.querySelector('.operation-result')?.textContent).toBe(operationBefore);
+  expect(document.querySelector<HTMLButtonElement>('.safe-button')!.disabled).toBe(false);
+  await act(async () => { trigger.click(); });
+  expect(document.querySelector('.source-location-error')).toBeNull();
+  expect(trigger.hasAttribute('aria-describedby')).toBe(false);
+  expect(document.querySelector('.source-location-confirmation')).not.toBeNull();
+  sendMessage.mockResolvedValueOnce(clippedReply);
+  await act(async () => { trigger.click(); });
+  expect(document.querySelectorAll('.source-location-error')).toHaveLength(1);
+  await click('.scan-button');
+  expect(document.querySelector('.source-location-error')).toBeNull();
+});
+
+it.each(['help', 'Tab', 'outside pointer', 'window blur', 'other tab'] as const)('does not take attention for recoverable Find feedback after %s', async movement => {
+  const { trigger, finish } = await pendingStaleLocate(true);
+  const focus = vi.spyOn(trigger, 'focus');
+  const help = document.querySelector<HTMLElement>('.how-to-help summary')!;
+  if (movement === 'help') help.focus();
+  else if (movement === 'Tab') document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+  else if (movement === 'outside pointer') help.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+  else if (movement === 'window blur') window.dispatchEvent(new Event('blur'));
+  else {
+    const activated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls.at(-1)![0];
+    await act(async () => { activated({ tabId: 99, windowId: 90 }); });
+  }
+  await act(async () => { finish(clippedReply); });
+  expect(document.querySelector('.source-location-error')?.textContent).toContain('The page is hiding this source.');
+  expect(focus).not.toHaveBeenCalled();
+  if (movement === 'help') expect(document.activeElement).toBe(help);
+});
+
+it('discards recoverable Find feedback after source navigation invalidates the pending reply', async () => {
+  const { finish } = await pendingStaleLocate(false);
+  const updated = vi.mocked(chrome.tabs.onUpdated.addListener).mock.calls.at(-1)![0];
+  await act(async () => { updated(1, { status: 'loading' }, {} as chrome.tabs.Tab); });
+  await act(async () => { finish(clippedReply); });
+  expect(document.querySelector('.source-location-error')).toBeNull();
+  expect(document.querySelector('.error')).toBeNull();
+  expect(document.querySelector('.receipt')).toBeNull();
+});
+
+it.each([false, true])('scrolls recoverable Find feedback only while the original attention remains (moved=%s)', async moved => {
+  const { trigger, finish } = await pendingStaleLocate(false);
+  const descriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollIntoView');
+  const scroll = vi.fn();
+  Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, value: scroll });
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+    if (this === trigger) return new DOMRect(10, window.innerHeight - 50, 280, 44);
+    if (this.classList.contains('source-location-error')) return new DOMRect(10, window.innerHeight, 280, 120);
+    return new DOMRect(0, 0, 320, window.innerHeight);
+  });
+  try {
+    if (moved) document.querySelector<HTMLElement>('.how-to-help summary')!.focus();
+    await act(async () => { finish(clippedReply); });
+    if (moved) expect(scroll).not.toHaveBeenCalled();
+    else {
+      expect(document.activeElement).toBe(trigger);
+      expect(scroll).toHaveBeenCalledOnce();
+      expect(scroll).toHaveBeenCalledWith({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+      expect(scroll.mock.instances[0]).toBe(document.querySelector('.source-location-error'));
+    }
+  } finally {
+    if (descriptor) Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', descriptor);
+    else Reflect.deleteProperty(HTMLElement.prototype, 'scrollIntoView');
+  }
+});
+
+it('preserves explicit review choices through recoverable Find feedback and clears that feedback on export', async () => {
+  await click('.safe-button');
+  const choice = document.querySelector<HTMLInputElement>('.repair-option[data-rule="DP-001"] input')!;
+  expect(choice.checked).toBe(false);
+  await act(async () => { choice.click(); });
+  const selectedBefore = Array.from(document.querySelectorAll<HTMLInputElement>('.repair-option input')).map(input => input.checked);
+  const financialBefore = JSON.stringify(report.financialCommitments);
+  sendMessage.mockResolvedValueOnce(clippedReply);
+  await click('.receipt .source-link');
+  expect(document.querySelector('.source-location-error')).not.toBeNull();
+  expect(Array.from(document.querySelectorAll<HTMLInputElement>('.repair-option input')).map(input => input.checked)).toEqual(selectedBefore);
+  expect(choice.checked).toBe(true);
+  expect(JSON.stringify(report.financialCommitments)).toBe(financialBefore);
+  expect(document.querySelector<HTMLButtonElement>('.apply-button')!.disabled).toBe(false);
+  mockReportExport();
+  await click('.export-button');
+  expect(document.querySelector('.source-location-error')).toBeNull();
+  expect(Array.from(document.querySelectorAll<HTMLInputElement>('.repair-option input')).map(input => input.checked)).toEqual(selectedBefore);
+});
+
+it.each(['wheel', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'] as const)('does not recover focus or scroll after panel scroll input %s during a delayed clipped Find', async input => {
+  const { trigger, finish } = await pendingStaleLocate(false);
+  const focus = vi.spyOn(trigger, 'focus');
+  const descriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollIntoView');
+  const scroll = vi.fn();
+  Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, value: scroll });
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+    if (this === trigger) return new DOMRect(10, window.innerHeight - 50, 280, 44);
+    if (this.classList.contains('source-location-error')) return new DOMRect(10, window.innerHeight, 280, 120);
+    return new DOMRect(0, 0, 320, window.innerHeight);
+  });
+  try {
+    // Viewport navigation can leave native focus on BODY after Find is disabled.
+    const event = input === 'wheel' ? new WheelEvent('wheel', { deltaY: 480, bubbles: true, cancelable: true })
+      : new KeyboardEvent('keydown', { key: input === 'Space' ? ' ' : input, bubbles: true, cancelable: true });
+    document.querySelector('main')!.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(false);
+    expect(document.activeElement).toBe(document.body);
+    await act(async () => { finish(clippedReply); });
+    expect(document.querySelector('.source-location-error')?.textContent).toContain('The page is hiding this source.');
+    expect.soft(focus).not.toHaveBeenCalled();
+    expect.soft(scroll).not.toHaveBeenCalled();
+    expect(document.querySelector<HTMLButtonElement>('.safe-button')!.disabled).toBe(false);
+  } finally {
+    if (descriptor) Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', descriptor);
+    else Reflect.deleteProperty(HTMLElement.prototype, 'scrollIntoView');
+  }
+});
+
+it.each(['zero-delta wheel while pending', 'wheel before request'] as const)('preserves current Locate recovery after %s', async input => {
+  if (input === 'wheel before request') document.querySelector('main')!.dispatchEvent(new WheelEvent('wheel', { deltaY: 480, bubbles: true }));
+  const { trigger, finish } = await pendingStaleLocate(false);
+  const focus = vi.spyOn(trigger, 'focus');
+  if (input === 'zero-delta wheel while pending') document.querySelector('main')!.dispatchEvent(new WheelEvent('wheel', { bubbles: true }));
+  await act(async () => { finish(clippedReply); });
+  expect(focus).toHaveBeenCalledOnce();
+  expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+  expect(document.activeElement).toBe(trigger);
+  expect(document.querySelector('.source-location-error')?.textContent).toContain('try Find on Page again');
+});
+
 it.each(['locate', 'export'] as const)('does not relabel a retained operation because of an unrelated generic %s error', async failure => {
   await applyResult({ ...completeApply, skipped: 1 }, { repairState: 'partial' });
   const previousResult = document.querySelector('.operation-result')?.textContent;
@@ -1708,7 +1895,7 @@ it.each(['locate', 'export'] as const)('does not relabel a retained operation be
     });
     await click('.export-button');
   }
-  expect(document.querySelector('.error')?.getAttribute('role')).toBe('alert');
+  expect(document.querySelector(failure === 'locate' ? '.source-location-error' : '.export-error')?.getAttribute('role')).toBe('alert');
   expect(document.querySelector('.operation-result')?.textContent).toBe(previousResult);
   expect(document.querySelector('.operation-result')?.textContent).not.toContain('Previous operation');
   expect(document.querySelector<HTMLButtonElement>('.safe-button')?.disabled).toBe(false);

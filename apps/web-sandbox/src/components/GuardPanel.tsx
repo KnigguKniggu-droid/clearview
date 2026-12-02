@@ -3,11 +3,12 @@ import { ShieldCheck, RotateCcw, ArrowRight, Info, LockKeyhole, CircleCheck } fr
 import type { AuditReport, FinancialCommitment } from '@clearview/analyzer';
 import { ReceiptCard } from './ReceiptCard';
 import { FindingItem } from './FindingItem';
+import type { LocateSource, SourceLocateError } from './SourceLocateButton';
 const dollars = (amount: number) => amount.toLocaleString('en-US', {style:'currency',currency:'USD'});
 
-export function GuardPanel({ report, baseline, verifiedRemovals, selectedOptions, onReview, onRevert, onLocate, readOnly = false, error }: {
+export function GuardPanel({ report, baseline, verifiedRemovals, selectedOptions, onReview, onRevert, onLocate, locateError, readOnly = false, error }: {
   report: AuditReport | null; baseline: AuditReport | null; onReview: () => void; onRevert: () => void;
-  onLocate?: (id: string) => void; readOnly?: boolean; error: string; verifiedRemovals: FinancialCommitment[]; selectedOptions: FinancialCommitment[];
+  onLocate?: LocateSource; locateError?: SourceLocateError | null; readOnly?: boolean; error: string; verifiedRemovals: FinancialCommitment[]; selectedOptions: FinancialCommitment[];
 }) {
   const [filter, setFilter] = useState<'all' | 'money' | 'access'>('all');
   const tabs = [['all','All issues'],['money','Charges & choices'],['access','Reading & controls']] as const;
@@ -36,11 +37,11 @@ export function GuardPanel({ report, baseline, verifiedRemovals, selectedOptions
         {report?.repairState === 'expired' && <p className="partial-notice">The page replaced the changed elements. Review the new content before making changes again.</p>}
         {!!report && (report.repairSummary.skipped > 0 || report.repairSummary.conflicted > 0) && <p className="partial-notice">{report.repairSummary.skipped} changes skipped. {report.repairSummary.conflicted} conflicts need review.</p>}
       </section>}
-      {report && <ReceiptCard report={report} baseline={baseline} verifiedRemovals={verifiedRemovals} selectedOptions={selectedOptions} onLocate={onLocate} />}
+      {report && <ReceiptCard report={report} baseline={baseline} verifiedRemovals={verifiedRemovals} selectedOptions={selectedOptions} onLocate={onLocate} locateError={locateError} />}
       <section className="audit-section" aria-labelledby="audit-heading"><div className="audit-heading"><h3 id="audit-heading">Issues to review <span aria-live="polite">{report ? filter === 'all' ? report.summary.totalFindings : filtered.length + ' of ' + report.summary.totalFindings : '—'}</span></h3></div>
         <div className="filter-tabs" role="group" aria-label="Filter page issues">{tabs.map(([id,label]) => <button key={id} onClick={() => setFilter(id)} aria-pressed={filter === id}>{label}</button>)}</div>
         {onLocate && filtered.length > 0 && <p className="findings-help">Find on Page locates an item. It does not fix it or change a charge.</p>}
-        <div className="findings-feed">{!report ? <p className="feed-empty">{error ? 'We could not finish this check. Resolve the error and try again.' : 'Checking the sample page…'}</p> : filtered.length ? filtered.map(finding => <FindingItem key={finding.id} finding={finding} onLocate={onLocate} />) : <div className="feed-empty"><Info size={25} aria-hidden="true" /><strong>No matching issues in this view</strong><p>These checks cannot find every issue. Always review the final terms.</p>{filter !== 'all' && <button className="text-link" onClick={() => setFilter('all')}>Show all issues <ArrowRight size={18} aria-hidden="true" /></button>}</div>}</div>
+        <div className="findings-feed">{!report ? <p className="feed-empty">{error ? 'We could not finish this check. Resolve the error and try again.' : 'Checking the sample page…'}</p> : filtered.length ? filtered.map(finding => <FindingItem key={finding.id} finding={finding} onLocate={onLocate} locateError={locateError} />) : <div className="feed-empty"><Info size={25} aria-hidden="true" /><strong>No matching issues in this view</strong><p>These checks cannot find every issue. Always review the final terms.</p>{filter !== 'all' && <button className="text-link" onClick={() => setFilter('all')}>Show all issues <ArrowRight size={18} aria-hidden="true" /></button>}</div>}</div>
       </section>
       {report && <details className="technical-summary"><summary>Technical rule details</summary><p>Trust score: {report.summary.trustScore}/100. Accessibility score: {report.summary.accessibilityScore}/100. These scores describe selected automated checks. They are not certification.</p><p>Several findings can refer to the same page element.</p></details>}
     </div>

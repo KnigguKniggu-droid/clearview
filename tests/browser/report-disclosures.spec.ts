@@ -93,7 +93,7 @@ test('live separate price keeps a visible description and distinct keyboard sour
   await page.keyboard.press('Enter');
   const source = page.getByTestId('portal-root').locator(`[data-clearview-id="${price.clearviewId}"]`);
   await expect(source).toHaveCSS('outline-style', 'solid');
-  await expect(page.locator('.session-notice')).toContainText('Source highlighted');
+  await expect(page.locator('.session-notice')).toContainText('Matching source found. ClearView tried to scroll to it');
   await page.getByRole('button', { name: 'Back to the finding I opened' }).click();
   await expect(locate).toBeFocused();
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$84.98');

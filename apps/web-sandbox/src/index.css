@@ -98,6 +98,7 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .session-notice:empty { padding: 0; min-height: 16px; margin-top: 0; }
 .status-line { display: none; }
 .global-message { display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1.5px solid var(--cv-danger-border); border-radius: 8px; padding: 14px 16px; color: var(--cv-danger); background: var(--cv-danger-bg); margin-top: 20px; }
+.source-location-error, .finding .source-location-error { margin: 10px 0; padding: 12px; border: 1.5px solid var(--cv-danger-border); border-radius: 6px; color: var(--cv-danger); background: var(--cv-danger-bg); font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; flex-basis: 100%; }
 .split-view { display: grid; grid-template-columns: minmax(0,55fr) minmax(0,45fr); grid-template-areas: "source assistant"; align-items: start; gap: 24px; }
 .guard-column { grid-area: assistant; }
 .portal-column,.snapshot-context { grid-area: source; }

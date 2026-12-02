@@ -23,7 +23,7 @@ export type GuardResponse = {
   operation?: OperationResult;
   selectedMonthlyOptionIds: string[];
   removedMonthlyOptionIds: string[];
-} | { ok: false; error: string; code?: 'STALE_REPORT' | 'PAGE_CHANGED' | 'PAGE_NOT_READY' };
+} | { ok: false; error: string; code?: 'STALE_REPORT' | 'PAGE_CHANGED' | 'PAGE_NOT_READY' | 'SOURCE_CLIPPED' };
 
 export function isGuardRequest(value: unknown): value is GuardRequest {
   if (typeof value !== 'object' || value === null) return false;

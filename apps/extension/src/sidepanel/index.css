@@ -93,6 +93,7 @@ h3 { font-size: 18px; line-height: 1.4; font-weight: 700; }
 .first-step, .nonvisual-outcome { margin-top: 14px; }
 .selection-explanation, .source-location-confirmation { padding: 12px; border-left: 3px solid var(--primary); background: #F1F5F9; color: var(--ink); overflow-wrap: anywhere; }
 .source-location-confirmation { margin-top: 10px; font-size: 16px; }
+.source-location-error, .finding .source-location-error { margin: 10px 0; padding: 12px; border: 1.5px solid var(--error-border); border-radius: 6px; background: var(--error-bg); color: var(--error-text); font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
 .locate-help { margin-top: 10px; color: var(--secondary); font-size: 16px; }
 .repair-option span .repair-outcome { font-size: 16px; }
 .session-warning { padding: 14px; margin-top: 18px; color: var(--warning-text); background: var(--warning-bg); border: 1.5px solid var(--warning-border); border-radius: 8px; }

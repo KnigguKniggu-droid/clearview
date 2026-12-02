@@ -504,7 +504,7 @@ try {
   await publicPanel.screenshot(resolve(evidence, 'extension-w3c-panel-before.png'));
   await page.screenshot({ path: resolve(evidence, 'extension-w3c-page-before.png') });
   await click(publicPanel, '.finding-bottom button');
-  await until(() => publicPanel.evaluate(`document.querySelector('.notice')?.textContent.includes('Source located:')`), 'public source locate');
+  await until(() => publicPanel.evaluate(`document.querySelector('.notice')?.textContent.includes('Matching source found:')`), 'public source locate');
   const highlighted = await page.locator('[data-clearview-id]').evaluateAll(elements => elements.filter(element => element.style.outline.includes('3px')).length);
   if (!highlighted) throw new Error('The source locate did not outline a real page element.');
   receipt.checks.push({ name: 'Public source locate highlights a real page element', highlighted, passed: true });

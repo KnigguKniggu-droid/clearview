@@ -251,6 +251,53 @@ describe('extension boundary', () => {
     expect((document.querySelector(`[data-clearview-id="${id}"]`) as HTMLElement).style.outline).toContain('3px');
   });
 
+  it('refuses a provably clipped Locate without scrolling or losing the report and Restore, then permits expansion', async () => {
+    document.body.innerHTML = '<div id="clip-owner" style="display:block;width:320px;height:100px"><button type="button" style="display:inline-block" tabindex="2">Review details</button></div><input placeholder="Account number"><label><input type="checkbox" checked> Monthly membership $29/mo</label>';
+    const owner = document.querySelector<HTMLElement>('#clip-owner')!;
+    const target = owner.querySelector<HTMLButtonElement>('button')!;
+    const field = document.querySelector<HTMLInputElement>('input:not([type=checkbox])')!;
+    const checkbox = document.querySelector<HTMLInputElement>('input[type=checkbox]')!;
+    const targetRect = new DOMRect(20, 40, 150, 44);
+    const ownerRect = () => new DOMRect(20, 40, 320, owner.style.height === '0px' ? 0 : 100);
+    vi.spyOn(target, 'getBoundingClientRect').mockReturnValue(targetRect);
+    vi.spyOn(target, 'getClientRects').mockImplementation(() => [targetRect] as unknown as DOMRectList);
+    vi.spyOn(owner, 'getBoundingClientRect').mockImplementation(ownerRect);
+    vi.spyOn(owner, 'getClientRects').mockImplementation(() => [ownerRect()] as unknown as DOMRectList);
+    Object.defineProperty(owner, 'clientHeight', { configurable: true, get: () => ownerRect().height });
+    Object.defineProperty(owner, 'clientWidth', { configurable: true, get: () => 320 });
+    const scroll = vi.fn(); target.scrollIntoView = scroll;
+    const events = vi.fn(); checkbox.addEventListener('change', events); field.addEventListener('input', events);
+    const scan = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!scan.ok) throw new Error(scan.error);
+    const label = scan.report.findings.find(item => item.ruleId === 'WCAG-3.3.2')!;
+    const applied = await request({ source: 'clearview-panel', action: 'apply', documentToken: scan.documentToken, reportId: scan.reportId, findingIds: [label.id] });
+    if (!applied.ok) throw new Error(applied.error);
+    expect(applied.report.safeModeActive).toBe(true);
+    const finding = applied.report.findings.find(item => item.ruleId === 'WCAG-2.4.3')!;
+    const message = { source: 'clearview-panel', action: 'locate', documentToken: applied.documentToken, reportId: applied.reportId, clearviewId: finding.clearviewId } as const;
+    const styleBefore = target.getAttribute('style');
+    owner.style.height = '0px'; owner.style.overflow = 'clip';
+    const hidden = await request(message);
+    expect(hidden).toMatchObject({ ok: false, code: 'SOURCE_CLIPPED' });
+    expect(scroll).not.toHaveBeenCalled();
+    expect(target.getAttribute('style')).toBe(styleBefore);
+    expect(field.getAttribute('aria-label')).toBe('Account number');
+    expect(checkbox.checked).toBe(true); expect(events).not.toHaveBeenCalled();
+    owner.style.height = '100px';
+    const visible = await request(message);
+    if (!visible.ok) throw new Error(visible.error);
+    expect(visible.report).toBe(applied.report);
+    expect(visible.reportId).toBe(applied.reportId);
+    expect(visible.documentToken).toBe(applied.documentToken);
+    expect(visible.report.repairSummary).toEqual(applied.report.repairSummary);
+    expect(visible.removedMonthlyOptionIds).toEqual(applied.removedMonthlyOptionIds);
+    expect(scroll).toHaveBeenCalledOnce();
+    const restored = await request({ source: 'clearview-panel', action: 'revert', documentToken: applied.documentToken });
+    expect(restored.ok).toBe(true);
+    expect(field.hasAttribute('aria-label')).toBe(false);
+    expect(checkbox.checked).toBe(true); expect(events).not.toHaveBeenCalled();
+  });
+
   it('reports a removed source instead of claiming it was highlighted', async () => {
     const scan = await request({ source: 'clearview-panel', action: 'scan' });
     if (!scan.ok) throw new Error(scan.error);

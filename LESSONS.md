@@ -1,3 +1,17 @@
+## Verified cycle79 lessons
+
+- Error text in the DOM does not prove visible recovery. In the actual narrow Chrome inspector, a top-level alert was above the viewport while the failed Find button remained below. Test the complete message, its text lines, clipping and originating-control focus without test-side scrolling after the action.
+- Bind local action feedback to the actual initiating control, not only the shared page-source ID. The same source may appear in a receipt and a finding. One failed action needs one adjacent announcement.
+- A delayed action can reclaim focus after wheel-only scrolling even when existing guards cover Tab, pointer presses and focus changes. The C79 unit counterexample observed both focus and nearest-scroll calls. Cancel on user input, not generic scroll events that the app can produce itself. Twelve new input-cancellation tests passed in the final201-case panel run.
+- A scheduled background scan can erase a valid instruction before the reader can use it. Retain the same clipped-error object only after exact root/element/ID and fresh-report/clipping revalidation. The C79 browser regression observes an actual new finding to prove a scan occurred, then checks retention and automatic clearing after expansion. It does not hide the race with a fixture delay.
+- Specify UTF-8 when reading and writing UI source. An implicit Windows encoding roundtrip corrupted punctuation and caused 31 panel-test failures. Restoring the original text fixed those encoding errors; changing expected strings would have hidden the defect. Preserve failed logs and compare Unicode inventories.
+
+## Verified cycle78 lessons
+
+- An AAC excerpt can preserve every compressed packet and codec initialization while its decoded samples differ from the same interval decoded from the full source. In this measured case, 2,048 stereo positions differed in five interior runs. Do not infer decoded equality from packet equality, or infer a cause from a plausible decoder mechanism. Preserve the failed diagnostic and compare actual samples.
+- Separate a visual proof from audio delivery. A silent internal scene proof can establish picture timing without adopting a failed trimmed track. Full-film delivery still needs its complete original audio and explicit verification. A changed proof scope must not silently become a relaxed delivery gate.
+- Locate's source identity, temporary outline and visible intersection are distinct checks. A controlled installed-extension fixture retained source/report identity while an ancestor clipped the source to zero area, yet the old UI confirmed it had scrolled to the source. Reproduce the rendered outcome; keep a narrow refusal distinct from a universal visibility claim.
+
 ## Verified cycle76 lessons
 
 - A target signature can remain unchanged when the neighboring text used to infer its name changes. Bind the inference source identity and context at scan time. Display the exact proposed name. Recheck it immediately before each selected label action, including after earlier actions dispatch events.

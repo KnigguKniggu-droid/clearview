@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState, type RefObject } from 'react';
 import { AlertTriangle, Check, Download, Info, LocateFixed, LockKeyhole, Receipt, RefreshCw, RotateCcw, ScanLine, ShieldCheck, ShieldAlert } from 'lucide-react';
 import type { AuditFinding, AuditReport, FinancialCommitment } from '@clearview/analyzer';
 import { AMBIGUOUS_PRICE_CHOICE_REASON } from '@clearview/analyzer';
@@ -15,6 +15,8 @@ type PendingFocus = { requestEpoch: number; trigger: HTMLButtonElement; cancelle
 type PendingLocate = PendingFocus & { targetTabId: number; activating: boolean };
 type LocateSource = (id: string, trigger: HTMLButtonElement) => void;
 type ReportState = { tabId: number; documentToken: string; reportId: string; url: string; report: AuditReport; pageLoading: boolean; selectedMonthlyOptionIds: string[] };
+type LocateError = { message: string; pending: PendingLocate; result: ReportState };
+type LocateFeedbackProps = { locateError: LocateError | null; errorMessage: RefObject<HTMLParagraphElement | null> };
 const filters: { value: Filter; label: string }[] = [
   { value: 'all', label: 'All issues' }, { value: 'money', label: 'Charges & choices' },
   { value: 'readability', label: 'Reading & controls' }
@@ -58,7 +60,26 @@ function repairOutcome(finding: AuditFinding): string {
 }
 
 function SourceConfirmation({ sourceHint }: { sourceHint?: string }) {
-  return <p className="source-location-confirmation">Source located. The page scrolled to it and briefly outlined it. No fees or choices changed.{sourceHint && <> {sourceHint}</>} You can use Find on Page again.</p>;
+  return <p className="source-location-confirmation">Matching source found. ClearView tried to scroll to it and briefly added an outline. No fees or choices changed.{sourceHint && <> {sourceHint}</>} You can use Find on Page again.</p>;
+}
+
+function revealLocateError(trigger: HTMLElement, message: HTMLElement) {
+  const buttonRect = trigger.getBoundingClientRect();
+  const messageRect = message.getBoundingClientRect();
+  const top = Math.min(buttonRect.top, messageRect.top);
+  const bottom = Math.max(buttonRect.bottom, messageRect.bottom);
+  let clipTop = 0;
+  let clipBottom = window.innerHeight;
+  for (let parent = message.parentElement; parent; parent = parent.parentElement) {
+    if (!/(auto|scroll|hidden|clip)/.test(getComputedStyle(parent).overflowY)) continue;
+    const rect = parent.getBoundingClientRect();
+    clipTop = Math.max(clipTop, rect.top + parent.clientTop);
+    clipBottom = Math.min(clipBottom, rect.top + parent.clientTop + parent.clientHeight);
+  }
+  // Keep the initiating control visible too. A tall message must not force it away.
+  if (bottom > top && bottom - top <= clipBottom - clipTop && (top < clipTop || bottom > clipBottom)) {
+    message.scrollIntoView?.({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+  }
 }
 
 function operationNotice(operation?: OperationResult): string {
@@ -105,23 +126,31 @@ function Score({ label, value, before }: { label: string; value: number; before?
   </div>;
 }
 
-function ReceiptLine({ item, busy, locate, located, sourceHint, removed = false, historical = false }: { item: FinancialCommitment; busy: boolean; locate: LocateSource; located: boolean; sourceHint?: string; removed?: boolean; historical?: boolean }) {
+function ReceiptLine({ item, busy, locate, located, sourceHint, removed = false, historical = false, locateError, errorMessage }: { item: FinancialCommitment; busy: boolean; locate: LocateSource; located: boolean; sourceHint?: string; removed?: boolean; historical?: boolean } & LocateFeedbackProps) {
+  const trigger = useRef<HTMLButtonElement>(null);
+  const errorId = useId();
+  const failed = locateError?.pending.trigger === trigger.current ? locateError : null;
   return <li className="receipt-line" tabIndex={-1}>
     <div className="receipt-status">{removed && !historical ? <Check size={18} aria-hidden="true" /> : item.isHiddenOrLowContrast ? <AlertTriangle size={18} aria-hidden="true" /> : <Info size={18} aria-hidden="true" />}<span>{removed ? historical ? 'Recorded as unchecked at the last scan' : 'Selected extra unchecked on this page' : item.isHiddenOrLowContrast ? 'Hard-to-read amount' : item.includedInTotals ? 'Included in identified charges' : 'Listed separately'}</span></div>
-    <button disabled={busy} onClick={event => locate(item.clearviewId, event.currentTarget)} className="source-link" aria-label={`Find on Page: ${item.label}`} title="Find this price on the page. This does not remove or dispute the charge."><span>{item.label}</span><LocateFixed size={18} aria-hidden="true" /></button>
+    <button ref={trigger} disabled={busy} onClick={event => locate(item.clearviewId, event.currentTarget)} className="source-link" aria-describedby={failed ? errorId : undefined} aria-label={`Find on Page: ${item.label}`} title="Find this price on the page. This does not remove or dispute the charge."><span>{item.label}</span><LocateFixed size={18} aria-hidden="true" /></button>
+    {failed && <p ref={errorMessage} id={errorId} className="source-location-error" role="alert" aria-atomic="true">{failed.message}</p>}
     {located && <SourceConfirmation sourceHint={sourceHint} />}
     <div className="receipt-meta"><strong>{removed ? <s><AmountGroups text={item.amountText} /></s> : <AmountGroups text={item.amountText} />}</strong><span>{item.cadence === 'unknown' ? 'Timing unknown' : item.cadence}</span></div>
     {!item.includedInTotals && <p className="exclusion">{historical && 'Last-scan note: '}{item.exclusionReason || 'Not included in the displayed totals.'}</p>}
   </li>;
 }
 
-function Finding({ finding, locate, busy, located, sourceHint, historical = false }: { finding: AuditFinding; locate: LocateSource; busy: boolean; located: boolean; sourceHint?: string; historical?: boolean }) {
+function Finding({ finding, locate, busy, located, sourceHint, historical = false, locateError, errorMessage }: { finding: AuditFinding; locate: LocateSource; busy: boolean; located: boolean; sourceHint?: string; historical?: boolean } & LocateFeedbackProps) {
+  const trigger = useRef<HTMLButtonElement>(null);
+  const errorId = useId();
+  const failed = locateError?.pending.trigger === trigger.current ? locateError : null;
   return <article className={`finding ${finding.severity}`} tabIndex={-1}>
     <div className="finding-heading"><Info size={20} aria-hidden="true" /><h4>{finding.title}</h4></div>
     <p>{finding.plainLanguageExplanation}</p>
     {finding.evidenceText && <blockquote>{finding.evidenceText}</blockquote>}
     <p className="recommendation">{repairOutcome(finding)}</p>
-    <div className="finding-bottom"><span>{historical ? 'Rescan before choosing a change' : finding.isAutoRepairable ? 'A local change is available' : 'Needs a manual check'}</span><button disabled={busy} aria-label={`Find on Page: ${finding.title}`} onClick={event => locate(finding.clearviewId, event.currentTarget)}><LocateFixed size={18} aria-hidden="true" /> Find on Page</button></div>
+    <div className="finding-bottom"><span>{historical ? 'Rescan before choosing a change' : finding.isAutoRepairable ? 'A local change is available' : 'Needs a manual check'}</span><button ref={trigger} disabled={busy} aria-describedby={failed ? errorId : undefined} aria-label={`Find on Page: ${finding.title}`} onClick={event => locate(finding.clearviewId, event.currentTarget)}><LocateFixed size={18} aria-hidden="true" /> Find on Page</button></div>
+    {failed && <p ref={errorMessage} id={errorId} className="source-location-error" role="alert" aria-atomic="true">{failed.message}</p>}
     {located && <SourceConfirmation sourceHint={sourceHint} />}
     <details className="technical-reference"><summary>Rule ID &amp; WCAG Reference</summary><p>{finding.ruleId}{finding.ruleId.startsWith('WCAG-') ? ' — a limited automated check, not a compliance finding.' : ' — a ClearView heuristic, not proof of deception.'}</p></details>
   </article>;
@@ -139,6 +168,7 @@ export function SidePanelApp() {
   const [exportError, setExportError] = useState('');
   const [notice, setNotice] = useState('');
   const [locatedId, setLocatedId] = useState<string | null>(null);
+  const [locateError, setLocateError] = useState<LocateError | null>(null);
   const [filter, setFilter] = useState<Filter>('all');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [visiblePriceCount, setVisiblePriceCount] = useState(PRICE_PAGE_SIZE);
@@ -159,6 +189,8 @@ export function SidePanelApp() {
   const recoveryFocus = useRef<PendingFocus | null>(null);
   const applyFocus = useRef<PendingFocus | null>(null);
   const locateFocus = useRef<PendingLocate | null>(null);
+  const failedLocateFocus = useRef<PendingLocate | null>(null);
+  const errorMessage = useRef<HTMLParagraphElement>(null);
   const retryAction = useRef<HTMLButtonElement>(null);
   const focusAfterLookup = useRef(false);
   const focusAfterApply = useRef(false);
@@ -167,6 +199,24 @@ export function SidePanelApp() {
   const nextFindingFocus = useRef<number | null>(null);
   const nextPriceFocus = useRef<number | null>(null);
   const report = result?.report;
+  const currentLocateError = locateError && locateError.result === result && locateError.pending.requestEpoch === epoch.current ? locateError : null;
+
+  useEffect(() => {
+    if (!locateError) return;
+    if (locateError.result !== result || !locateError.pending.trigger.isConnected) {
+      failedLocateFocus.current = null;
+      setLocateError(null);
+      return;
+    }
+    if (busy) return;
+    const pending = failedLocateFocus.current;
+    failedLocateFocus.current = null;
+    if (!pending || pending !== locateError.pending || pending.cancelled || pending.requestEpoch !== epoch.current || !errorMessage.current) return;
+    const focused = document.activeElement;
+    if (focused !== pending.trigger && focused !== document.body && focused !== document.documentElement) return;
+    pending.trigger.focus({ preventScroll: true });
+    revealLocateError(pending.trigger, errorMessage.current);
+  });
 
   useEffect(() => {
     if (nextFindingFocus.current === null) return;
@@ -189,6 +239,7 @@ export function SidePanelApp() {
     reviewRegion.current?.focus({ preventScroll: true });
   }
   function openReview() {
+    setLocateError(null); failedLocateFocus.current = null;
     if (reviewOpen) focusReview();
     else setReviewOpen(true);
   }
@@ -203,8 +254,11 @@ export function SidePanelApp() {
     void run('scan');
   }
   useEffect(() => {
-    const pendingFocus = () => [recoveryFocus.current, applyFocus.current, locateFocus.current];
+    const pendingFocus = () => [recoveryFocus.current, applyFocus.current, locateFocus.current, failedLocateFocus.current];
     const cancelFocus = () => { for (const pending of pendingFocus()) if (pending) pending.cancelled = true; };
+    const cancelLocateFocus = () => {
+      for (const pending of [locateFocus.current, failedLocateFocus.current]) if (pending) pending.cancelled = true;
+    };
     const onFocus = (event: FocusEvent) => {
       // Disabling or removing the initiating button can send native focus to the body.
       for (const pending of pendingFocus()) {
@@ -216,20 +270,29 @@ export function SidePanelApp() {
         if (pending && (!(event.target instanceof Node) || !pending.trigger.contains(event.target))) pending.cancelled = true;
       }
     };
-    const onKey = (event: KeyboardEvent) => { if (event.key === 'Tab') cancelFocus(); };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Tab') cancelFocus();
+      else if (['PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(event.key)) cancelLocateFocus();
+    };
+    const onWheel = (event: WheelEvent) => {
+      if (event.deltaX !== 0 || event.deltaY !== 0 || event.deltaZ !== 0) cancelLocateFocus();
+    };
     const onVisibility = () => { if (document.hidden) cancelFocus(); };
     document.addEventListener('focusin', onFocus, true);
     document.addEventListener('pointerdown', onPointer, true);
     document.addEventListener('keydown', onKey, true);
+    document.addEventListener('wheel', onWheel, { capture: true, passive: true });
     document.addEventListener('visibilitychange', onVisibility);
     window.addEventListener('blur', cancelFocus);
     return () => {
       recoveryFocus.current = null;
       applyFocus.current = null;
       locateFocus.current = null;
+      failedLocateFocus.current = null;
       document.removeEventListener('focusin', onFocus, true);
       document.removeEventListener('pointerdown', onPointer, true);
       document.removeEventListener('keydown', onKey, true);
+      document.removeEventListener('wheel', onWheel, true);
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('blur', cancelFocus);
     };
@@ -276,6 +339,7 @@ export function SidePanelApp() {
       exportAttempt.current = 0;
       setNotice('');
       setLocatedId(null);
+      setLocateError(null); failedLocateFocus.current = null;
       setFilter('all');
       setVisibleCount(PAGE_SIZE);
       setVisiblePriceCount(PRICE_PAGE_SIZE);
@@ -304,6 +368,7 @@ export function SidePanelApp() {
     const onActivated = (activeInfo: chrome.tabs.TabActiveInfo) => {
       if (recoveryFocus.current) recoveryFocus.current.cancelled = true;
       if (applyFocus.current) applyFocus.current.cancelled = true;
+      if (failedLocateFocus.current) failedLocateFocus.current.cancelled = true;
       const locating = locateFocus.current;
       if (locating && (!locating.activating || activeInfo.tabId !== locating.targetTabId)) locating.cancelled = true;
       if (boundToPage) return;
@@ -344,6 +409,8 @@ export function SidePanelApp() {
     setExportError('');
     setNotice('');
     setLocatedId(null);
+    setLocateError(null); failedLocateFocus.current = null;
+    let recoverableLocateFailure = false;
     try {
       const current = await beforeDeadline(activeTab(), deadline);
       if (requestEpoch !== epoch.current) return;
@@ -380,7 +447,7 @@ export function SidePanelApp() {
           // The stale source action becomes disabled. Carry only its existing,
           // cancellable focus intent to the explicit recovery action.
           if (action === 'locate' && locateFocus.current?.requestEpoch === requestEpoch) recoveryFocus.current = locateFocus.current;
-        }
+        } else recoverableLocateFailure = action === 'locate';
         throw new Error(response.error);
       }
       if (confirmed.url !== response.url) {
@@ -408,7 +475,7 @@ export function SidePanelApp() {
         const source = response.report.financialCommitments.find(item => item.clearviewId === clearviewId)?.label
           || response.report.findings.find(item => item.clearviewId === clearviewId)?.evidenceText
           || 'the selected finding';
-        const locatedNotice = `Source located: ${source}. No fees or choices changed. ${boundToPage ? `Select the ${hostname(current.url)} tab if it does not open automatically. ` : ''}The location confirmation stays beside this source in the report.`;
+        const locatedNotice = `Matching source found: ${source}. No fees or choices changed. ${boundToPage ? `Select the ${hostname(current.url)} tab if it does not open automatically. ` : ''}The location confirmation stays beside this source in the report.`;
         setNotice(locatedNotice);
         if (boundToPage) {
           const pending = locateFocus.current;
@@ -444,7 +511,13 @@ export function SidePanelApp() {
         if (failure instanceof PageRequestTimeout) {
           setStale(true);
           setError(`The page did not respond within 15 seconds. ${action === 'apply' || action === 'revert' ? 'A change may still be finishing. ' : ''}Scan the page again to check its current state before making another change.`);
-        } else setError(friendlyError(failure));
+        } else {
+          const pending = locateFocus.current;
+          if (recoverableLocateFailure && result && pending?.requestEpoch === requestEpoch && pending.trigger.isConnected) {
+            failedLocateFocus.current = pending;
+            setLocateError({ message: friendlyError(failure), pending, result });
+          } else setError(friendlyError(failure));
+        }
       }
     } finally {
       if (locateFocus.current?.requestEpoch === requestEpoch) locateFocus.current = null;
@@ -459,6 +532,7 @@ export function SidePanelApp() {
   };
   function downloadReport() {
     if (!result) return;
+    setLocateError(null); failedLocateFocus.current = null;
     const attempt = ++exportAttempt.current;
     setExportError('');
     setNotice('');
@@ -553,12 +627,12 @@ export function SidePanelApp() {
           <p className="receipt-scope">{stale ? 'Amounts and choices from the last scan, not a current or verified bill. Only fixed USD charges identified then are counted. Scan again before relying on these amounts.' : 'Amounts found on this page, not a verified bill. Only current fixed USD charges enter the totals.'}</p>
           <p className="locate-help">{locateExplanation}</p>
           {included.length > 0 && <dl className="totals"><div><dt>{stale ? 'Due now · last scan' : 'Due now · identified'}</dt><dd><strong><TotalAmount value={report.summary.totalImmediateDue} /></strong></dd></div><div><dt>{stale ? 'Monthly · last scan' : 'Monthly · identified'}</dt><dd><strong><TotalAmount value={report.summary.totalRecurringMonthly} /></strong></dd></div></dl>}
-          {included.length ? <ul>{included.map(item => <ReceiptLine key={item.id} item={item} locate={locate} busy={busy || stale} located={locatedId === item.clearviewId} sourceHint={sourceHint} historical={stale} />)}</ul> : <p className="empty-line"><strong>{stale ? 'No fixed USD charges identified in the last scan.' : 'No current fixed USD charges identified.'}</strong> This does not mean the page is free.{excluded.length > 0 && ' Other amounts appear below with the reason they were left out of the totals.'}</p>}
-          {removedExtras.length > 0 && <ul className="removed-extras">{removedExtras.map(item => <ReceiptLine key={item.id} item={item} locate={locate} busy={busy || stale} located={locatedId === item.clearviewId} sourceHint={sourceHint} historical={stale} removed />)}</ul>}
+          {included.length ? <ul>{included.map(item => <ReceiptLine key={item.id} item={item} locate={locate} busy={busy || stale} located={locatedId === item.clearviewId} sourceHint={sourceHint} historical={stale} locateError={currentLocateError} errorMessage={errorMessage} />)}</ul> : <p className="empty-line"><strong>{stale ? 'No fixed USD charges identified in the last scan.' : 'No current fixed USD charges identified.'}</strong> This does not mean the page is free.{excluded.length > 0 && ' Other amounts appear below with the reason they were left out of the totals.'}</p>}
+          {removedExtras.length > 0 && <ul className="removed-extras">{removedExtras.map(item => <ReceiptLine key={item.id} item={item} locate={locate} busy={busy || stale} located={locatedId === item.clearviewId} sourceHint={sourceHint} historical={stale} locateError={currentLocateError} errorMessage={errorMessage} removed />)}</ul>}
           {excluded.length > 0 && <section className="other-prices" aria-labelledby="other-prices-title">
             <h3 id="other-prices-title">{stale ? 'Other amounts from the last scan' : 'Other amounts on this page'} <span className="group-count">{excluded.length}</span></h3>
             <p>Not included in these totals.</p>
-            <ul ref={otherPriceList}>{excluded.slice(0, visiblePriceCount).map(item => <ReceiptLine key={item.id} item={item} locate={locate} busy={busy || stale} located={locatedId === item.clearviewId} sourceHint={sourceHint} historical={stale} />)}</ul>
+            <ul ref={otherPriceList}>{excluded.slice(0, visiblePriceCount).map(item => <ReceiptLine key={item.id} item={item} locate={locate} busy={busy || stale} located={locatedId === item.clearviewId} sourceHint={sourceHint} historical={stale} locateError={currentLocateError} errorMessage={errorMessage} />)}</ul>
             {excluded.length > PRICE_PAGE_SIZE && <p className="price-count" aria-live="polite">Showing {Math.min(visiblePriceCount, excluded.length)} of {excluded.length} amounts</p>}
             {excluded.length > visiblePriceCount && <button className="show-more show-more-prices" onClick={() => { nextPriceFocus.current = visiblePriceCount; setVisiblePriceCount(current => current + PRICE_PAGE_SIZE); }}>Show next {Math.min(PRICE_PAGE_SIZE, excluded.length - visiblePriceCount)} {excluded.length - visiblePriceCount === 1 ? 'amount' : 'amounts'}</button>}
           </section>}
@@ -578,7 +652,7 @@ export function SidePanelApp() {
               const shown = group.items.filter(item => visibleIds.has(item.id));
               return shown.length > 0 && <section className="finding-group" key={group.ruleId} aria-labelledby={`group-${group.ruleId}`}>
                 <div className="finding-group-heading"><h3 id={`group-${group.ruleId}`}>{group.title}</h3><span className="group-count" aria-label={`${group.items.length} ${group.items.length === 1 ? 'issue' : 'issues'} in this group`}>{group.items.length}</span></div>
-                {shown.map(finding => <Finding key={finding.id} finding={finding} locate={locate} busy={busy || stale} located={locatedId === finding.clearviewId} sourceHint={sourceHint} historical={stale} />)}
+                {shown.map(finding => <Finding key={finding.id} finding={finding} locate={locate} busy={busy || stale} located={locatedId === finding.clearviewId} sourceHint={sourceHint} historical={stale} locateError={currentLocateError} errorMessage={errorMessage} />)}
               </section>;
             })}
             {!matching.length && <div className="empty card"><Info size={25} aria-hidden="true" /><p>No matching issues in this view.</p><span>{report.findings.length ? 'Choose All issues to return to the full review. ' : ''}Other issues may still be present on the page.</span></div>}

@@ -1,0 +1,297 @@
+{
+  "status": "LOCAL_CODE_VERIFIED_BROWSER_GATES_PENDING_PUBLIC_UNCHANGED",
+  "goal": "ACTIVE",
+  "runtimeSource": "f9fd86a5413370c0116d6d9ef3c347b02b948920",
+  "extensionBuild": "cv-e39ee5923ad01041",
+  "deployment": "dpl_DBLfMpBCPRs99yYdytXdtQxpbL86",
+  "endpointProof": {
+    "reportSha256": "12e62dba041204af016d515b029924b16cb894226fb7238d288a2402bc7a07f8",
+    "imagePairs": 11,
+    "globalFrames": [
+      4103,
+      4104,
+      4193,
+      4194,
+      4399,
+      4450,
+      4500,
+      4501,
+      4522,
+      4523,
+      4524
+    ],
+    "rootReview": "Both actual contact sheets",
+    "independentReview": "All 11 previews and native 4103/4104/4523/4524; prior 4193/4194 review is hash-bound",
+    "decision": "PASS_STATIC_JOIN_SCOPE_ONLY",
+    "criticReceiptSha256": "e483e1ba78b6fa3563426206d6d4f8d2fcc6fb8b7fdb0bb392ebc872cbffbaf7"
+  },
+  "audioDiagnostic": {
+    "reportSha256": "fb3c989a279293676fbe8b357baff6a339990ce928d38e58a7f51c95b74ece09",
+    "status": "COPY_PROBE_COMPLETED_MISMATCH_REQUIRES_REVIEW",
+    "copiedPacketCount": 376,
+    "sourcePacketRange": [
+      3160,
+      3535
+    ],
+    "allOriginalPayloadsAndRebasedDTS": true,
+    "codecInitializationMatches": {
+      "codec_name": true,
+      "profile": true,
+      "sample_rate": true,
+      "channels": true,
+      "channel_layout": true,
+      "time_base": true,
+      "extradata_hash": true
+    },
+    "pcmComparison": {
+      "referenceSamples": 336000,
+      "candidateSamples": 336640,
+      "comparedSamples": 336000,
+      "referenceSHA256": "cfa7fe21518275bd1b0d7de92011969a7c0cc3b15f21cdc55a44cd5c2f293667",
+      "candidateComparedPrefixSHA256": "49bab1974e9b31c938b3f47c49cd8d166d876fe352c50f28dcd132e99dea70e6",
+      "exact336000SampleEquality": false,
+      "mismatchedStereoSamples": 2048,
+      "firstMismatch": 94400,
+      "lastMismatch": 181567,
+      "extraTrailingDecodedSamples": 640,
+      "missingDecodedSamples": 0
+    },
+    "processesExitedZero": 4,
+    "cleanupErrors": [],
+    "accepted": false,
+    "preserved": true,
+    "cause": "UNKNOWN",
+    "audibility": "UNKNOWN"
+  },
+  "savedPcmAnalysis": {
+    "reportSha256": "0daf332502ac63cff2782fc70a2bbcb4ed9a43b0cdaa48dded66c9fd25ebb6ee",
+    "channelMetrics": [
+      {
+        "count": 336000,
+        "numericallyDifferent": 1664,
+        "maximumAbsoluteDelta": 0.0007254257798194885,
+        "deltaRMS": 8.390661434002503e-06,
+        "deltaRMSdBFS": -101.52407604965978,
+        "deltaPeakdBFS": -62.78814029481374,
+        "referencePeak": 0.8415208458900452,
+        "candidatePeak": 0.8415208458900452,
+        "s16NearestEvenDifferent": 942,
+        "s16MaximumCodeDelta": 24
+      },
+      {
+        "count": 336000,
+        "numericallyDifferent": 2048,
+        "maximumAbsoluteDelta": 0.0005188155919313431,
+        "deltaRMS": 7.48133881393972e-06,
+        "deltaRMSdBFS": -102.52041353073801,
+        "deltaPeakdBFS": -65.69973961135854,
+        "referencePeak": 0.8411694169044495,
+        "candidatePeak": 0.8411694169044495,
+        "s16NearestEvenDifferent": 984,
+        "s16MaximumCodeDelta": 17
+      }
+    ],
+    "ranges": [
+      [
+        94400,
+        94656
+      ],
+      [
+        96448,
+        96960
+      ],
+      [
+        97216,
+        97600
+      ],
+      [
+        180416,
+        181056
+      ],
+      [
+        181312,
+        181568
+      ]
+    ],
+    "s16ExactEquality": false,
+    "newDecodeOrMediaProcess": false
+  },
+  "silentMotionProof": {
+    "status": "PASS_INTERNAL_SILENT_VISUAL_REVIEW_MOTION_GATE_OPEN",
+    "reportSha256": "906deaf54a2d521eadf5f8ca79780273221471401e15128df91bf03e651c0e53",
+    "movieSha256": "af33314abdf5026ebeff96b40919bdea8773e43ad4d344613f7fc5fef1a387b1",
+    "bytes": 1199827,
+    "frames": 420,
+    "durationSeconds": 7,
+    "outputFPS": 60,
+    "audioStreams": 0,
+    "independentSamplesReviewed": 110,
+    "rootSamplesReviewed": 6,
+    "freezeObservations": [
+      "[Parsed_freezedetect_1 @ 00000164e34b0880] lavfi.freezedetect.freeze_start: 0.2",
+      "[Parsed_freezedetect_1 @ 00000164e34b0880] lavfi.freezedetect.freeze_duration: 1.216667",
+      "[Parsed_freezedetect_1 @ 00000164e34b0880] lavfi.freezedetect.freeze_end: 1.416667",
+      "[Parsed_freezedetect_1 @ 00000164e34b0880] lavfi.freezedetect.freeze_start: 4.916667"
+    ],
+    "houseMotionPassed": false,
+    "userDelivery": false,
+    "fullFilmChanged": false,
+    "independentReviewSha256": "863aede943375d3fcb3e606195633e231fbf8d1a2f73eb5bfaacf3e343f4739b",
+    "processesExitedZero": 7,
+    "cleanupErrors": []
+  },
+  "publicLocateTest": {
+    "status": "PASS_BOUNDED_OFFSCREEN_LOCATE",
+    "flowReceiptSha256": "e0b790e3f953fd37194620a0d2d16c54497f4c6d4a9a10b4ec49ba69e88b0d3b",
+    "launcherReceiptSha256": "459fc729f9480973a4e19ed57be703cb61adf065ebabfda0a93701f713a9b82f",
+    "url": "https://www.w3.org/WAI/demos/bad/before/home.html",
+    "httpStatus": 200,
+    "findingCount": 43,
+    "actions": {
+      "navigation": 1,
+      "toolbar": 1,
+      "scan": 1,
+      "locate": 1
+    },
+    "finding": "Free Penguins (3.88:1)",
+    "precondition": "OFFSCREEN_ESTABLISHED",
+    "visibility": "VISIBLE_INTERSECTION_CENTER_HIT",
+    "distFilesUnchanged": 25,
+    "ownedJob": {
+      "total": 19,
+      "active": 0,
+      "terminated": 0
+    },
+    "browserClosed": true,
+    "independentReviewSha256": "fc419b48fe9ea1ddd69384609bcf6956f367111f820dbd589a26960152fbf2dd",
+    "method": "Isolated installed-extension Chromium; trusted CDP input, not physical owner Chrome",
+    "firstAttempt": "Preserved startup endpoint-file failure before any site adapter; cause UNKNOWN",
+    "profileExperiment": "154-character profile succeeded with otherwise unchanged browser flags and guards; correlation is not a root-cause proof"
+  },
+  "clipCandidate": {
+    "status": "CONFIRMED_LOCAL_COUNTEREXAMPLE_CODE_FIX_VERIFIED_BROWSER_PENDING",
+    "receiptSha256": "f63d6cb5e9a2c0791c1ee19db8b3b7a072b8ee73d876739180872a7d4e660aad",
+    "outcome": "OBSERVED_LOCATE_SUCCESS_WHILE_CONTROLLED_SOURCE_REMAINS_FULLY_CLIPPED",
+    "beforeArea": 7146.9375,
+    "afterArea": 0,
+    "sourceIdentityStable": true,
+    "settled": true,
+    "actions": {
+      "toolbar": 1,
+      "scan": 1,
+      "locate": 1,
+      "hostMutation": 1
+    },
+    "distFilesUnchanged": 25,
+    "browserClosed": true,
+    "serverClosed": true,
+    "limitation": "Fictional page with an intentional ancestor clipping mutation; not an observed real-world site failure"
+  },
+  "referenceReview": {
+    "sampledImages": 96,
+    "savedTranscriptRead": true,
+    "continuousPlaybackOrListening": false
+  },
+  "admission": {
+    "latestObservedFreePhysicalKiB": 1932304,
+    "browserRequiredGiB": 4,
+    "mediaRequiredGiB": 3,
+    "newLaunchFromLowMemoryObservation": false,
+    "note": "Historical low-memory checkpoint. Memory later recovered and the above jobs passed normal admission; no threshold changed."
+  },
+  "limits": [
+    "No new full film",
+    "Human listening and continuous reading comfort UNKNOWN",
+    "Same Google conversation reserved; connector recovery unconfirmed",
+    "Figma tool-call capacity unresolved",
+    "No public video upload or final submission"
+  ],
+  "candidate": {
+    "buildId": "cv-4221b8a7c764b73b",
+    "zipBytes": 464130,
+    "zipSha256": "376f4fcd4aa210316f687df5064d4b06d5d225b8a08779448b2d44c2c3f6f5d5",
+    "sourceCommitted": false,
+    "published": false,
+    "verification": {
+      "exitCode": 0,
+      "tests": {
+        "analyzer": 594,
+        "reporting": 59,
+        "extension": 285,
+        "deployment": 29,
+        "total": 967
+      },
+      "lint": "PASS",
+      "typecheck": "PASS",
+      "build": "PASS",
+      "package": "PASS",
+      "logSha256": "b238d1392d7505172400a3a6e22f066f66379b055bb82586209bcb85c85761ef"
+    },
+    "coverage": {
+      "exitCode": 0,
+      "statements": 98.53,
+      "lines": 98.53,
+      "branches": 95.71,
+      "functions": 97.14,
+      "logSha256": "abc215593ab9db6b049ff6afb3a9fe6c46f708b5f0ddee729379b58a601e9fe8"
+    },
+    "sourceReviewSha256": "1f6b322ef56836b4e658a5796e897069fcf6ee7cc17b820930e2af4e23f8bc27",
+    "sourceBindings": [
+      {
+        "path": "packages/analyzer/src/locateVisibility.ts",
+        "sha256": "569a836c4e1d459630088e5d1658568f9e78d712d01290ce4bc5606ba47c4cf6"
+      },
+      {
+        "path": "packages/analyzer/src/index.ts",
+        "sha256": "fb540b31d930d86b9f2c6f3a8cae29bbfea82783bce3cbddcfd127a30b57c58b"
+      },
+      {
+        "path": "packages/analyzer/tests/locateVisibility.test.ts",
+        "sha256": "998d4e6cbf6a983713c32dd8c18585b8aefc006294b59252069e9654f1f08a7e"
+      },
+      {
+        "path": "apps/extension/src/contentScript.ts",
+        "sha256": "78edfb0e8ea612fcf6c345d3fc871a2914e0863c11c91e59dbf711546b252dfa"
+      },
+      {
+        "path": "apps/extension/src/protocol.ts",
+        "sha256": "54818e1934c2415c8a3002476a5c73cc6de65e1ad13e7e8b793ed2607b2a1e68"
+      },
+      {
+        "path": "apps/extension/src/sidepanel/SidePanelApp.tsx",
+        "sha256": "794f3b173c2f062936dd492e8f6001eb4d329fb1e4f20c7632234b1b6d1a9085"
+      },
+      {
+        "path": "apps/extension/tests/contentScript.test.ts",
+        "sha256": "d3bf5f7d76d897de8e644df4f97c63f8cf8a40314844175c2d679a24a7bb3634"
+      },
+      {
+        "path": "apps/extension/tests/sidepanel.test.ts",
+        "sha256": "249f67e3bfb3af5ce02dfa698f5148c7a9d3129f689942871841499802b52b3a"
+      },
+      {
+        "path": "apps/web-sandbox/src/App.tsx",
+        "sha256": "b77d95b6fa840133690a2e6c5e11b5b37df5ebed8dcd85f3ae47447aba983242"
+      },
+      {
+        "path": "tests/browser/extension-runtime.mjs",
+        "sha256": "5f2d606526e20b4137f7adffbaaa8d50230beea850fdc84edc8b5476dfc97c7c"
+      },
+      {
+        "path": "tests/browser/sandbox.spec.ts",
+        "sha256": "bd1418bf7b34a1fcc07093a6146d595596caa8d53633901d9e3e1311661a615b"
+      }
+    ],
+    "newWebRegressionSha256": "58c0901a65190b158c290e0f04088f35e29a150f0ea6fe4352a45e3a55dc8381",
+    "builtWeb119": "BOUND_NOT_RUN",
+    "nativeRecovery": {
+      "status": "DENIED_BEFORE_CHILD_LAUNCH",
+      "receiptSha256": "abdf66263e754bc66c4d77dc2c1be806d706b2dd76538f5c93acb1b6058da5eb",
+      "error": "MonitoringFailure('available RAM below 4.0 GiB admission requirement')",
+      "availableBytes": 3962802176,
+      "requiredAvailableBytes": 4294967296,
+      "children": 0,
+      "cleanupErrors": []
+    }
+  }
+}

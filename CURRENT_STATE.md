@@ -1,3 +1,25 @@
+# Cycle79 current checkpoint — December 2, 2026 UTC
+
+Goal ACTIVE. Read `work/goal-cycle-79/HANDOFF.md` before resuming. C79 source is now locally verified and ready for the existing authorized release process. Public runtime remains C76 source `f9fd86a5413370c0116d6d9ef3c347b02b948920`, extension `cv-e39ee5923ad01041`, until exact CI/deployment/public gates complete.
+
+C79 final local build `cv-bbba3ff383673026` passed990unit/deployment tests, lint/types/build/package,123full browser tests and6focused recovery tests, without retries/skips/flakes. Actual installed-Chrome verification passed complete visible error, exact-button focus, same-report recovery, unchanged financial controls and outline cleanup. Root and independent reviewers inspected actual images. All26native product inputs/25payload files still match after the final web build. See `docs/evidence/goal-cycle-79/verified-candidate.json` (SHA320a9a581289c4ab675d5b84746d897a61aa852f3d09e0ea5bf7c007d2a573db).
+
+The repair covers three reproduced gaps: offscreen failure instructions, delayed Find reclaiming attention after wheel/scroll-key input, and an80ms background scan erasing the instruction. Current App SHA1924232cd9dc84a0b341a1218c857195d07679617dcc21b0c555f49a623e17c0 and SidePanel SHA89b62419fd5e9c1c63494f13fa44445758dab673f975b8ed5ed767fa85107a89 are frozen. Preserve failed runs and resource-denied/interrupted attempts; do not weaken guards. All owned heavy processes are closed. Do not rerun passed local gates without a change, failure or unresolved concern.
+
+The video audit has a source-bound, unrendered first-opt-in replacement plan. The alternative Page movement was rejected because it jumps backward. C76 film/Liam/1080p60 remain unchanged. Same Google AI connector, Figma quota, human listening/playback and submission limits remain. C79 release helpers are prepared for fresh stage `work/vercel-goal-cycle-79`, predecessorC76. No source commit, push or deployment has occurred at this checkpoint.
+
+Earlier checkpoints below are historical and do not authorize running their frozen manifests against current source.
+
+# Cycle78 candidate checkpoint — December 2, 2026 UTC
+
+Goal ACTIVE. Read `work/goal-cycle-78/ACTIVE_CHECKPOINT.md` and `work/goal-cycle-78/HANDOFF.md` before resuming. The current public release is still C76 source f9fd86a and build cv-e39ee5923ad01041. The uncommitted C78 candidate cv-4221b8a7c764b73b fixes a reproduced misleading Locate confirmation for a fully clipped source. It passed967tests, lint/types/build/package, analyzer coverage and independent source review. Candidate browser verification is pending; no source commit, push or deployment occurred this cycle. Do not publish it as verified yet.
+
+Both new web RED cases and the old installed-extension counterexample are preserved. The candidate native attempt `fixed-clip-guarded-2026-12-02T10-23-04.828945Z` failed admission before launch at3,962,802,176availablebytes<4GiB, with zerochildren/cleanup[]. Do not weaken guards or retry under the same pressure. New119web and installed refusal/host-expansion/recovery checks are frozen and ready after memory recovers. Preserve the exact current source/build and failed receipts. The current Git HEAD remains d356f7d1931a43227ebdd5c13465804963e16b9b; unrelated historical untracked evidence stays untouched.
+
+The old-build W3C Find test passed, including actual offscreen→visible source, trusted input and outline cleanup. The earlier browser startup failure and successful shorter-profile experiment remain distinct; cause UNKNOWN. The new seven-second silent internal mechanism proof passed technical and110-sample visual review, but static holds still fail the house motion gate. Its SHA is af33314abdf5026ebeff96b40919bdea8773e43ad4d344613f7fc5fef1a387b1. The failed AAC excerpt remains unaccepted. C76 fullfilm and C77opening are unchanged. Whole-film integration must preserve the complete original Liam track.
+
+Same Google connector recovery and Figma tool-call capacity remain unresolved. No public video upload or final submission occurred. Earlier checkpoints below are historical.
+
 # Cycle77 current checkpoint — December 2, 2026 UTC
 
 Goal ACTIVE. The three supplemental public label checks now pass against unchanged production assets. The strict C76 release verification is published. Runtime remains f9fd86a5413370c0116d6d9ef3c347b02b948920, extension cv-e39ee5923ad01041, deployment dpl_DBLfMpBCPRs99yYdytXdtQxpbL86. No runtime rebuild or deployment was needed this cycle.
