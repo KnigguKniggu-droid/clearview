@@ -18,9 +18,9 @@ The earlier report-title, source-location, download and keyboard-focus fixes rem
 - [Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46848707124) passed all 21 steps.
 - Both stage and public verification passed 42 exact files, eight routes, three expected 404s, and current/C75-predecessor financial opt-in/Apply/exact Restore cases.
 
-The final three feature-specific public UI tests are **NOT RUN**. The memory guard rejected admission before a browser launched: `available RAM below 4.0 GiB admission requirement`. The observed 2,452,094,976 bytes were below the 4,294,967,296-byte threshold. No test outcome is inferred. The same cases passed locally against the byte-verified build. Retry only after memory recovers; preserve this attempt and the unchanged resource limits.
+All three feature-specific public UI tests subsequently passed after memory recovered. They used the unchanged verified build and public entry assets, with zero retries, failures or skips. The owned job closed with zero active processes. The earlier prelaunch memory-admission failure is preserved as historical evidence; it launched no browser and was not a product failure. No resource limit changed.
 
-See [label evidence](evidence/goal-cycle-76/label-preview-verification.json) and [public release status](evidence/goal-cycle-76/release-status.json). This is bounded automated evidence. Owner-installed Chrome behavior, arbitrary public sites, human screen-reader speech and whole-WCAG conformance remain outside these results. The earlier six-site matrix remains incomplete.
+See [label evidence](evidence/goal-cycle-76/label-preview-verification.json) and [public release verification](evidence/goal-cycle-76/release-verification.json). This is bounded automated evidence. Owner-installed Chrome behavior, arbitrary public sites, human screen-reader speech and whole-WCAG conformance remain outside these results. The earlier six-site matrix remains incomplete.
 
 ## Extension download
 
