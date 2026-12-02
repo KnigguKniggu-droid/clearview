@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "cycle": 73,
+  "scope": "Locally encoded Internet Checkout chapter; simulated page only",
+  "status": "PASS_BOUNDED_TECHNICAL_AND_SAMPLED_VISUAL_REVIEW",
+  "artifact": {
+    "filename": "ClearView-C73-Internet-Core-Flow-Candidate-V3-1080p60.mp4",
+    "sha256": "b633d639492dfc47ce9eca9bce42e84880a06a68f1e25795b9dbc96419fe4b70",
+    "bytes": 3431364,
+    "width": 1920,
+    "height": 1080,
+    "frames": 1260,
+    "durationSeconds": 21,
+    "outputFrameRate": "60/1",
+    "codec": "H.264"
+  },
+  "edit": {
+    "sourceRuntimeCommit": "d98419b4d5a8cbe190e3542162cecbe07992ca85",
+    "sourceSessionCount": 1,
+    "sourceIntervals": 10,
+    "speed": 1,
+    "uniqueNativeFramesUsed": 145,
+    "fullFilmIntervalSeconds": [
+      54.4,
+      75.4
+    ],
+    "temporalLabels": [
+      "Before Apply",
+      "After Apply",
+      "Earlier Review"
+    ],
+    "fixedCrop": {
+      "outputFramesStartInclusive": 607,
+      "outputFramesEndExclusive": 780,
+      "sourceRectangle": [
+        0,
+        144,
+        1920,
+        1080
+      ],
+      "outputRectangle": [
+        0,
+        0,
+        1920,
+        936
+      ],
+      "scale": 1,
+      "syntheticPageScroll": false
+    }
+  },
+  "sourceEvidence": {
+    "financialProposalsDefaultOff": 2,
+    "explicitFinancialOptIns": 2,
+    "selectedProposals": 4,
+    "changedPageElements": 3,
+    "identifiedMonthlyBeforeUSD": 84.98,
+    "identifiedMonthlyAfterUSD": 55,
+    "separateFutureRenewalUSD": 89.99,
+    "futureRenewalAfterMonths": 12,
+    "nonCancellationQualifierVisible": true,
+    "actualFindPulseVisible": true,
+    "rawRestoreTrackedAttributeAndControlRecords": 63,
+    "restoreIncludedInChapter": false,
+    "liveCountdownFrozen": false,
+    "transactionSubmitted": false
+  },
+  "captions": {
+    "count": 14,
+    "sourceSHA256": "620e24a8f1d3ff26417fff252edf2dbf2c822e925d077b551a33968a1d5bb319",
+    "approvedTextAndTimingUnchanged": true
+  },
+  "audio": {
+    "voice": "Liam",
+    "sourceMixUnchanged": true,
+    "newSynthesis": false,
+    "gainOrRemix": false,
+    "sourceSampleRate": 48000,
+    "sourceTrimStartSampleInclusive": 2611200,
+    "sourceTrimEndSampleExclusive": 3619200,
+    "outputSampleRate": 48000,
+    "outputChannels": 2,
+    "aacReencoded": true,
+    "encodedIntegratedLUFS": -14.46,
+    "encodedTruePeakDBTP": -1.42,
+    "encodedLRALU": 3.8,
+    "humanListening": "UNKNOWN"
+  },
+  "verification": {
+    "commandExitCode": 0,
+    "allFrameTimestampsPass": 1260,
+    "fullDecode": "PASS",
+    "sourceRectanglePixelChecks": 1260,
+    "preparedProofPixelBindings": 66,
+    "actualEncodedSampleCount": 78,
+    "independentSamplesReviewed": 78,
+    "rootSamplesReviewed": 30,
+    "encodedSampleIndexAndPTS": "PASS",
+    "configuredBlackIntervalCheck": "PASS",
+    "inputBindingsUnchanged": true,
+    "ownedChildrenExitedZero": 7,
+    "cleanupErrors": []
+  },
+  "evidenceHashes": {
+    "planSHA256": "dd8d611c6921d6ed60e63b42eeb1c09dfc2ac227050954c1951bb2ead819d843",
+    "encoderSHA256": "ddd73a19cd48537b9adccdeb8855fd0393b177781bc0197ef2fff100279cccd1",
+    "renderReportSHA256": "69e4608d672b21fcda4e7eca318a039920443d04a47d15ae14ffae3d7a15899c",
+    "independentReviewSHA256": "e7bac09f68c0375abfedf5f4dedfbddd51d7589e75a2b7f4c647b793d9ef6d42",
+    "independentCheckSHA256": "a3c1be850ee4dba0da0158cb62f4f8f02b3350953f05b02b56684b51c7aab986"
+  },
+  "limits": [
+    "Native source is VFR; output60fps does not establish native constant60 capture.",
+    "Preceding actual source frames are used; no interpolation or raster enlargement.",
+    "The chapter is edited, not an uncut session.",
+    "Brief financial-term views do not prove complete reading or comprehension.",
+    "The opening is orientation-only; transitional views may crop adjacent text.",
+    "No continuous playback or human listening acceptance.",
+    "Full-film shot quotas remain unmet.",
+    "No full-film assembly or video publication occurred."
+  ],
+  "preservedPriorFailures": [
+    "Native2 Apply footer framing failure",
+    "First raw capture owned-RSS failure without delivered stream",
+    "Strict startup-PTS failure; measured tied startup frames retained",
+    "Initial short Apply dwell preparation",
+    "Revision2 future qualifier clipping"
+  ]
+}

@@ -1,3 +1,10 @@
+## Verified cycle73 lessons
+
+- A successful test that removes both add-ons cannot detect crossed associations between their individual review controls. Select each proposal separately by its source name and price. Verify the untouched source choice, both totals, and Restore. The new Internet cases pass with $64.99 and $74.99 remaining respectively.
+- A delivered recorder stream and correct source stills do not establish native video dimensions, frame timing or visible motion. Keep source-state, stream-delivery, decoded-frame and final-edit checks separate.
+- An interrupted diagnostic journal needs explicit incomplete status and verified offsets. A finalized journal also needs exact record kinds and settlement membership; hashes and total counts alone did not catch an orphan geometry record in the first reader probe.
+- A readable amount does not establish complete qualification text. The first Internet composition cut off the non-cancellation sentence at the caption edge. A fixed native-scale camera crop preserved the source text and exposed the full sentence. Verify pixels against the selected source rectangle and keep that editorial framing distinct from a real browser scroll.
+
 ## Verified cycle72 lessons
 
 - A timed-out Scan observation with no recorded request does not establish an analyzer failure. Record the actual input target, center hit, trusted events and panel transition. The measured W3C follow-up proved a working path, while the original activation cause remains unknown. Settling fonts and layout improves the test method without proving which missing observation caused an earlier failure.

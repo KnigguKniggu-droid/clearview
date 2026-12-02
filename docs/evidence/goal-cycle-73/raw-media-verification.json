@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "cycle": 73,
+  "status": "PASS_RAW_TECHNICAL_PENDING_VISUAL_AND_EDIT_FEASIBILITY",
+  "scope": {
+    "captureId": "2026-12-02T06-57-09.741Z",
+    "scenario": "Fictional Internet Checkout",
+    "runtimeSource": "d98419b4d5a8cbe190e3542162cecbe07992ca85",
+    "sourceAppSha256": "b05c9f05a19f4a76f4bb98f08211b8a8f29eb548cbfdaae41f0862295d79646c",
+    "extensionBuildBinding": "cv-05e0afd2170e545c",
+    "extensionLoaded": false,
+    "method": "Native browser recording with actual UI actions and browser zoom; no product, clock, or timestamp overrides."
+  },
+  "rawMedia": {
+    "sha256": "8e5693a6a5938e5104cbd4bd0538dc5e63f177c04751f859d24bda96f54733dc",
+    "bytes": 13828080,
+    "codec": "av1",
+    "width": 1920,
+    "height": 1080,
+    "durationSeconds": 76.305117,
+    "frameCountRetained": 1004,
+    "audioStreams": 0,
+    "frameTiming": "Variable frame rate; not verified constant native 60 fps",
+    "timestampGapMilliseconds": {
+      "minimum": 0.0,
+      "median": 15.717,
+      "maximum": 1981.95
+    }
+  },
+  "timestampVerification": {
+    "originalStrictCheckStatus": "FAIL",
+    "originalError": "AssertionError()",
+    "originalFailure": "The all-frame strictly increasing PTS assertion failed at startup.",
+    "diagnosticStatus": "PASS_DIAGNOSTIC_ONLY",
+    "startupException": {
+      "frameIndices": [
+        0,
+        1
+      ],
+      "integerPTS": 0,
+      "timeBase": "1/60000",
+      "differentDecodedContent": true,
+      "changedRGBPixels": 27719,
+      "bothFramesRetained": true,
+      "subsequentPTSStrictlyIncreasing": true
+    },
+    "timestampRepairPerformed": false,
+    "framesDiscarded": 0,
+    "recorderCause": "UNKNOWN",
+    "editConstraint": "Do not use tied startup interval. Choose a visually settled later opening; no invented timestamps."
+  },
+  "decodeVerification": {
+    "fullDecodeExit": 0,
+    "ledgerRecords": 1004,
+    "ledgerSha256": "ee925b51e61a6a0b64373eb20dd72db2c57198836718c495509ad11715fdf843",
+    "nativeTimestampBoundSamples": 69,
+    "sampleBindingStatus": "PASS",
+    "uniqueDecodedPixelHashes": 1004,
+    "pixelHashLimit": "Codec reconstruction differences are not independently observed compositor samples."
+  },
+  "sourceVerification": {
+    "capturedStates": 21,
+    "trackedSourcePropertyRecords": 63,
+    "exactChecks": 6,
+    "reviewAndSelectionLeftSourceUnchanged": true,
+    "financialProposalsInitiallyUnchecked": true,
+    "financialProposalsExplicitlySelected": 2,
+    "totalSelectedProposalsBeforeApply": 4,
+    "applyActions": 1,
+    "restoreActions": 1,
+    "changedPageElements": 3,
+    "initial": {
+      "dueToday": "$0.00",
+      "monthly": "$84.98",
+      "bothExtrasChecked": true
+    },
+    "applied": {
+      "dueToday": "$0.00",
+      "monthly": "$55.00",
+      "bothExtrasUnchecked": true
+    },
+    "restored": {
+      "dueToday": "$0.00",
+      "monthly": "$84.98",
+      "bothExtrasChecked": true,
+      "trackedAttributesAndControlsExact": true
+    },
+    "futureRenewalText": "Promotional rate auto-renews at $89.99/mo after 12 months.",
+    "renewalTextUnchanged": true,
+    "renewalStyleRestoredExactly": true,
+    "noPaymentMessage": true,
+    "restorationScope": "Attributes and form-control values, named checkbox states, money and renewal text/style. Live countdown text is observed separately, never frozen and not asserted equal."
+  },
+  "inputIntegrity": {
+    "captureRuntimeFilesUnchanged": true,
+    "analysisInputHashesUnchanged": true,
+    "rawHashRecheckedDuringCuration": true,
+    "servedWebFileCount": 70,
+    "boundExtensionFileCount": 25,
+    "observerTraceRecords": 691,
+    "observerGeometryRecords": 179,
+    "journalsFinalized": true
+  },
+  "cleanup": {
+    "captureAdapterExit": 0,
+    "captureCleanupErrors": [],
+    "ownedJobTotal": 20,
+    "ownedJobActiveAtClosure": 0,
+    "unobservedShortLivedJobMembers": 2,
+    "captureGuardStatus": "PASS_OWNED_RUNTIME",
+    "capturePeakSampledOwnedRssBytes": 1271078912,
+    "analysisGuardStatus": "PASS_OWNED_RUNTIME",
+    "analysisCleanupErrorCount": 0,
+    "analysisChildExitCodes": [
+      0,
+      0
+    ]
+  },
+  "provenanceSha256": {
+    "captureReceipt": "1b5d88608cccee60ac87a2b302f11d8d2230fd8dc8be2bcae9c0169d38e6c9bd",
+    "launcherReceipt": "d84352586996722f67926f166c21b56219c280b88a284cf1c71e3c1c49abea05",
+    "strictTimestampFailureReport": "c956c42a7542b73ea5050864fcd3fd7bb2ab0846f129920cca052a86529d1874",
+    "startupDiagnosticReport": "511bd1530f6ea296abe062a90a8412b37ec7f69674197ee74c7475233e60b3ee",
+    "technicalVerificationReport": "23163c61b6f430aea6a238d9e46f143db973542742af6c76354c3326c26ccb7b"
+  },
+  "limitations": [
+    "This is raw source capture and technical verification, not a final edited chapter or full-film approval.",
+    "No narration generation, audio processing, upscaling, interpolation, or movie encoding occurred in this technical verification.",
+    "Human listening was not performed. Real-time comprehension and final 21-second edit feasibility remain UNKNOWN.",
+    "The 69 bound sample frames are not proof that every frame is visually acceptable.",
+    "The startup tie is retained and documented; it is not silently repaired or counted as constant native 60 fps.",
+    "Decode pixel differences do not establish independent compositor samples.",
+    "The capture job closed with zero active processes; individual peak memory for two short-lived members is UNKNOWN.",
+    "Source restoration covers recorded attributes, controls, amounts and renewal styling. The live countdown continued and is excluded from exact equality."
+  ]
+}
