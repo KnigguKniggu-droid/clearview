@@ -1,0 +1,384 @@
+{
+  "cycle": 94,
+  "status": "IN_PROGRESS_BOUNDED_ENCODED_SAMPLE_PASS_PLAYBACK_PENDING",
+  "scope": "Bounded private-film framing comparison; not a new movie delivery or product release",
+  "currentPrivateMovie": {
+    "cycle": 90,
+    "sha256": "de7f260b5c34f584ef6579b7e28b568e0885af72a9dc6bc27e95c573a421c61f",
+    "durationSeconds": 121.4,
+    "frames": 7284,
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "narrator": "Liam",
+    "globalCaptionCues": 83,
+    "changedByC94": false
+  },
+  "stillProof": {
+    "technicalStatus": "PASS_AB_STILL_TECHNICAL_VISUAL_REVIEW_PENDING",
+    "visualStatus": "PASS_BOUNDED_STILL_FRAMING",
+    "affectedGlobalFrames": [
+      3384,
+      3540
+    ],
+    "affectedSeconds": [
+      56.4,
+      59
+    ],
+    "mappedFrames": 156,
+    "pairedFrames": 12,
+    "nativeStates": [
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293
+    ],
+    "proofGlobalFrames": [
+      3383,
+      3384,
+      3413,
+      3414,
+      3417,
+      3423,
+      3518,
+      3519,
+      3522,
+      3529,
+      3539,
+      3540
+    ],
+    "contactSheets": 4,
+    "sourceRectangle": [
+      248,
+      120,
+      1644,
+      936
+    ],
+    "destinationTopLeft": [
+      262,
+      60
+    ],
+    "scale": 1,
+    "productResampling": false,
+    "captionLaneUnchanged": true,
+    "sourceMappingsUnchanged": true,
+    "inputBindingsUnchanged": true,
+    "preparationSha256": "6a0797c6da1fe5c1afbfeb0a5ed26e46c5bc8b7fb9483f6ef704562296d41991",
+    "reportSha256": "6330f9cee7c3fc23a49d68d06ee5455909fd108e1ff2a827171af9a6ad3e1804",
+    "benefit": "Removes partial surrounding instructions/background fragments while preserving both full financial choices, prices, confirmation wording and focus outlines.",
+    "limits": [
+      "Modest close-up cleanup, not a wider shot",
+      "Still readability does not establish comfortable reading within 2.6 seconds",
+      "No motion, audio or full-workflow acceptance"
+    ],
+    "runtime": {
+      "status": "PASS_OWNED_RUNTIME",
+      "samples": 31,
+      "minimumAvailableBytes": 4839755776,
+      "minimumCommitHeadroomBytes": 16820871168,
+      "maximumOwnedRssBytes": 83034112,
+      "maximumSampleGapSeconds": 0.11202380000031553,
+      "sampleGapsOver250ms": 0,
+      "childCount": 0,
+      "cleanupErrors": []
+    }
+  },
+  "reviews": {
+    "root": "All four contact sheets and three individual native candidate frames inspected; bounded motion-comparison direction accepted.",
+    "independent": "All 12 pairs/nine states and both joins inspected; bounded still framing passed.",
+    "google": {
+      "sameExistingConversation": true,
+      "actualImagesSent": 4,
+      "result": "No visible blocker in supplied stills; untrusted secondary critique",
+      "motionInferenceAccepted": false,
+      "reviewTabClosedVerifiedByRoot": true
+    },
+    "sha256": {
+      "round1": "1a5f0029ca326b801302bc7d4b9b4b2cf6cb0fd73bea79dcf1e997cbb5e5444b",
+      "root": "c45d20cec9f5938053c74ff6c5d0f957bc1ea7c8d9b5c7d6c9abc63be25514b5",
+      "google": "b885b638c30baed82f0f115f1f97f3dc42432168aeb228e6731e5a5b361a3726",
+      "motionRound2": "c81b66b1e9639800dd2414ddc65fbe7cd34cca94f7ad62a2af19952476487a13"
+    }
+  },
+  "motionPreparation": {
+    "status": "STATIC_PREFLIGHT_ACCEPTED_SECOND_ATTEMPT_TECHNICAL_PASS",
+    "rendererSha256": "5129e911ad1229a9e3e0749c38fc9f199396c05d89dce9bed6d720edde30a83c",
+    "manifestSha256": "1854d8dd1fb6c38689a2d6cf7c718ee1dac1e00a4575c73627d2626da9cc202c",
+    "boundInputs": 59,
+    "plannedGlobalFrames": [
+      3324,
+      3644
+    ],
+    "plannedFramesPerClip": 320,
+    "plannedDurationRational": "16/3",
+    "plannedFormat": "Separate internal lossless H264/floatPCM MOV baseline and candidate",
+    "plannedAudioSamples": [
+      2659200,
+      2915200
+    ],
+    "audioProofExecuted": true,
+    "preflightSha256": "c0f662ebdf5f663013736265627135cecde27c52b25070bab07d0cf745b9c9c5"
+  },
+  "motionAttempt1": {
+    "status": "FAIL",
+    "stage": "OwnedRuntime initialization before media work",
+    "error": "MonitoringFailure('available RAM below immediate 1.5 GiB floor')",
+    "reportSha256": "c5f2e625a783ef6a698f3f50cdac6198c605ae94aa98122f6c3d220b17462504",
+    "independentReviewSha256": "9b7859c2fc8b3df54be923b04973e1778bc55f9236e86327af15f4e13c0caf63",
+    "resourceSamples": 1,
+    "availableBytes": 1180028928,
+    "immediateAvailableFloorBytes": 1610612736,
+    "commitHeadroomBytes": 4422283264,
+    "ownedRssBytes": 24154112,
+    "commandCount": 0,
+    "clipCount": 0,
+    "childCount": 0,
+    "activeMediaSamples": 0,
+    "cleanupErrors": [],
+    "policyUnchanged": true,
+    "newMovie": false,
+    "playback": false,
+    "automaticRetry": false
+  },
+  "openGates": {
+    "motion": "NOT_PASSED_KNOWN_HOLDS",
+    "continuousPlayback": "UNKNOWN",
+    "humanListening": "UNKNOWN",
+    "readingComfort": "UNKNOWN",
+    "native60fpsCapture": "NOT_CLAIMED",
+    "movCompatibility": "UNKNOWN",
+    "filmIntegration": "NOT_DONE",
+    "completeCreatorWorkflow": "NOT_ACCEPTED",
+    "publicVideoPublication": "NOT_DONE",
+    "scaleTransitionComfort": "UNKNOWN_PENDING_CONTINUOUS_AB_PLAYBACK"
+  },
+  "nextCycle": {
+    "cycle": 95,
+    "scope": "Historical planning context at the initial C94 checkpoint; no C95 execution or release claim is made in this media record."
+  },
+  "evidenceLimit": "The first failed motion attempt remains FAIL and unchanged. The second attempt passed fresh unchanged resource admission; its improved available memory is a separate observation, with no cause attributed. Technical media equality does not establish continuous playback, listening, reading comfort or full-workflow acceptance.",
+  "motionAttempt2": {
+    "status": "PASS_INTERNAL_AB_TECHNICAL_PLAYBACK_REVIEW_PENDING",
+    "rootExecutionExitCode": 0,
+    "reportSha256": "3fd9722ca17c66723a81385676ca70a808ae40ee0901e2c234d761e874c50f7a",
+    "manifestSha256": "1854d8dd1fb6c38689a2d6cf7c718ee1dac1e00a4575c73627d2626da9cc202c",
+    "globalFrames": [
+      3324,
+      3644
+    ],
+    "framesPerClip": 320,
+    "fps": 60,
+    "durationRational": "16/3",
+    "clips": {
+      "baseline": {
+        "file": "ClearView-C94-baseline-1080p60-PCM.mov",
+        "sha256": "cd60617113160361f9003e296c6dc21e1ac85087a3ff16fde2eb3696b9677b05",
+        "bytes": 3593191,
+        "frames": 320,
+        "decodedPcmSha256": "0f44a528e7b0e512a7b50971f8f397eb8467a1343e6ebce6020e63b7cf765608",
+        "qaSamples": 51,
+        "streams": [
+          {
+            "codec": "h264",
+            "codecType": "video",
+            "width": 1920,
+            "height": 1080,
+            "frameRate": "60/1",
+            "timeBase": "1/15360",
+            "duration": "5.333333",
+            "frames": "320",
+            "colorSpace": "bt709",
+            "colorPrimaries": "bt709",
+            "colorTransfer": "bt709",
+            "colorRange": "tv"
+          },
+          {
+            "codec": "pcm_f32le",
+            "codecType": "audio",
+            "frameRate": "0/0",
+            "timeBase": "1/48000",
+            "duration": "5.333333",
+            "frames": "256000",
+            "sampleRate": "48000",
+            "channels": 2
+          }
+        ]
+      },
+      "candidate": {
+        "file": "ClearView-C94-candidate-1080p60-PCM.mov",
+        "sha256": "d9f6c975137f67fada2263dfe1c0425bf323bebf03b8e0847391e8fa3bff27b8",
+        "bytes": 3509153,
+        "frames": 320,
+        "decodedPcmSha256": "0f44a528e7b0e512a7b50971f8f397eb8467a1343e6ebce6020e63b7cf765608",
+        "qaSamples": 51,
+        "streams": [
+          {
+            "codec": "h264",
+            "codecType": "video",
+            "width": 1920,
+            "height": 1080,
+            "frameRate": "60/1",
+            "timeBase": "1/15360",
+            "duration": "5.333333",
+            "frames": "320",
+            "colorSpace": "bt709",
+            "colorPrimaries": "bt709",
+            "colorTransfer": "bt709",
+            "colorRange": "tv"
+          },
+          {
+            "codec": "pcm_f32le",
+            "codecType": "audio",
+            "frameRate": "0/0",
+            "timeBase": "1/48000",
+            "duration": "5.333333",
+            "frames": "256000",
+            "sampleRate": "48000",
+            "channels": 2
+          }
+        ]
+      }
+    },
+    "mappingChecks": {
+      "all320C90MappingsExact": true,
+      "affected": 156,
+      "outside": 164,
+      "sourceCadence": "Native VFR mapped at existing1x times; output60fps is not native60 proof"
+    },
+    "audioSlice": {
+      "startSample": 2659200,
+      "endSample": 2915200,
+      "stereoSamples": 256000,
+      "bytes": 2048000,
+      "sha256": "0f44a528e7b0e512a7b50971f8f397eb8467a1343e6ebce6020e63b7cf765608",
+      "format": "stereo48000Hzf32le; exact existing decoded C90 slice; no gain/resample/fade/newvoice"
+    },
+    "comparison": {
+      "outside164RgbIdentical": true,
+      "outside164DecodedYuvIdentical": true,
+      "inside156DecodedFramesDiffer": true,
+      "all640FramesDecoded": true,
+      "all320BaselineRgbMatchC90": true,
+      "bothAudioStreamsEqualExactSourceSamples": true
+    },
+    "sharedExcerptAudioLevels": {
+      "input_i": -13.5,
+      "input_tp": -1.4,
+      "input_lra": 1.6,
+      "input_thresh": -23.72
+    },
+    "excerptLoudnessPolicy": "Measured only; no full-film LUFS target imposed, no normalization rendered",
+    "inputsUnchanged": true,
+    "compressionAcceptance": "NOT_FINAL_DISTRIBUTION_COMPRESSION",
+    "admission": {
+      "availableBytes": 8570830848,
+      "commitHeadroomBytes": 18226614272
+    },
+    "runtime": {
+      "status": "PASS_OWNED_RUNTIME",
+      "policy": {
+        "admissionAvailableBytes": 3221225472,
+        "admissionCommitHeadroomBytes": 2147483648,
+        "maximumOwnedRssBytes": 805306368,
+        "sustainedAvailableFloorBytes": 2147483648,
+        "sustainedSeconds": 0.5,
+        "immediateAvailableFloorBytes": 1610612736,
+        "immediateCommitHeadroomBytes": 1610612736,
+        "sampleIntervalSeconds": 0.1
+      },
+      "samples": 260,
+      "minimumAvailableBytes": 8029319168,
+      "minimumCommitHeadroomBytes": 17668567040,
+      "maximumOwnedRssBytes": 228093952,
+      "activeMediaSamples": 190,
+      "maximumSampleGapSeconds": 0.11373710000771098,
+      "sampleGapsOver250ms": 0,
+      "elapsedSeconds": 28.110296099999687,
+      "childCount": 13,
+      "allChildExitCodesZero": true,
+      "failure": null,
+      "cleanupErrors": []
+    },
+    "encodedStillReview": {
+      "status": "PASS_BOUNDED_TECHNICAL_AND_SAMPLED_FRAMING",
+      "reportSha256": "c81b66b1e9639800dd2414ddc65fbe7cd34cca94f7ad62a2af19952476487a13",
+      "candidateContactSheets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "candidateSamplesViewed": 24,
+      "candidateQaSamplesAvailable": 51,
+      "globalFramesViewed": [
+        3324,
+        3329,
+        3346,
+        3347,
+        3383,
+        3384,
+        3413,
+        3414,
+        3417,
+        3419,
+        3420,
+        3423,
+        3444,
+        3450,
+        3451,
+        3504,
+        3518,
+        3519,
+        3522,
+        3529,
+        3535,
+        3536,
+        3539,
+        3540
+      ],
+      "nativeStatesCovered": [
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293
+      ],
+      "joinsViewed": [
+        [
+          3383,
+          3384
+        ],
+        [
+          3539,
+          3540
+        ]
+      ],
+      "fullSizeFramesViewed": [
+        3529,
+        3540
+      ],
+      "baselineSheetsViewedInRound2": false,
+      "other27CandidateSamplesViewedInRound2": false,
+      "allDecodedHashesChecked": true,
+      "finding": "No new sampled framing blocker. Both complete financial cards, prices, confirmation qualifications and focus outlines survive encoding. The following Apply control and local-only scope remain complete.",
+      "limitations": [
+        "Sampled encoded images do not establish continuous motion, reading comfort or listening.",
+        "The following Apply shot retains an already clipped upper interface and a much larger product scale. Playback must assess the abrupt scale change.",
+        "Native state 289 holds for 95 output frames [3423,3518), or 1.583333 seconds. Caption changes do not remove this source hold.",
+        "Outside decoded equality compares the new A/B proofs, not their decoded pixels against the older lossy C90 film."
+      ]
+    },
+    "playback": "UNKNOWN",
+    "filmIntegration": false,
+    "publication": false
+  }
+}

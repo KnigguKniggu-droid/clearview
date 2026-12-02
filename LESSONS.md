@@ -581,3 +581,9 @@ For live report exports, compare the complete evidence separately from the inten
 - A disabled button can retain its active border during a CSS transition. C86 native captures caught the intermediate color before settling. Make the required disabled appearance immediate; do not delay the assertion to conceal the transition.
 - Match verifier success to the actual runtime contract. Require adapter exit, terminal receipt and case status to agree before accepting PASS.
 - Four isolated browser cases can verify four independent paths. They do not prove persistent-browser memory stability. Preserve a prior RSS failure when changing the test lifecycle.
+
+
+## C95: separate file feedback from page-operation state
+
+- An export exception must not disable Restore for an intact applied snapshot. Conversely, a successful download must not erase an outstanding scan error. Keep export feedback separate from operational eligibility state and verify both directions through real controls.
+- Test recovery before dismissing the message. Baseline cleanup can restore the original page without changing the failed assertion into a pass. Record the financial proposal, source selection and amount separately from screenshots of other scenarios.

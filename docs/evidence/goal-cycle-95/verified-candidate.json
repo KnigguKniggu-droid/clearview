@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_LOCAL_CANDIDATE_PUBLICATION_PENDING",
+  "scope": "Web report-export error isolation; source and tests only",
+  "baselineRuntimeSource": "c5b305600e24e97d245f987b5db6947313c6836d",
+  "candidateSourceSha256": {
+    "apps/web-sandbox/src/App.tsx": "22643df650f6c955766bef362cefa158e6a71bb692aaf82c038e2cffdce57e61",
+    "tests/browser/report-focus.spec.ts": "10541cf817c340635549a8e599b9181496d3e126941ec11c99919eea31f0c168"
+  },
+  "baselineOriginalAppSha256": "9013afcac95c18520779ff1a3531f4c33b2e0c51688d6d1c5958432462f16e95",
+  "verification": {
+    "exitCode": 0,
+    "exitProvenance": "Root terminal result; saved log corroborates completed checks/build/package",
+    "analyzer": 594,
+    "reporting": 59,
+    "extension": 358,
+    "deployment": 29,
+    "total": 1040,
+    "lintTypesBuildPackage": "PASS",
+    "log": "work/goal-cycle-95/preflight/verify.log",
+    "logSha256": "e9d8a78ed180255bfe146ac912e79ddeb19cc955dee1822fac2f29353ef8ddea"
+  },
+  "baseline": {
+    "receipt": "work/goal-cycle-95/browser/regression/run-c95-20261202T180845.702099Z/receipt.json",
+    "receiptSha256": "db399398bf5ad18b2db995f56d6d47d55b0c5cfb15c60cbe19e5ffd323088040",
+    "testReportSha256": "2d6ba7f8ff4c3b724abda633567dfdd8a366d5cb480cc84da0c7231e344e1ae1",
+    "bindingSha256": "e91f19e91bbea38d8fb25d0fa893bff6c97b24d18da6565c4e5650373f34cfe0",
+    "testExitCode": 1,
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0,
+    "flaky": 0,
+    "serverClosed": true,
+    "inputsAndBuiltBytesUnchanged": true,
+    "ownedMembersClosed": 9,
+    "phases": [
+      {
+        "exitCode": 0,
+        "members": 2,
+        "active": 0,
+        "terminated": 0,
+        "guard": "PASS_OWNED_RUNTIME"
+      },
+      {
+        "exitCode": 1,
+        "members": 7,
+        "active": 0,
+        "terminated": 0,
+        "guard": "PASS_OWNED_RUNTIME"
+      }
+    ]
+  },
+  "candidate": {
+    "receipt": "work/goal-cycle-95/browser/full/run-full-20261202T181023.548630Z/receipt.json",
+    "receiptSha256": "c7ceecdc39f9642088f9541b800dca9b3e45dcd016358317981a8945b9a7d7c2",
+    "testReportSha256": "a18b0b2d29fb465eaa8e44cfdcb079029921ab99b15612cd5708bdcd28ec1587",
+    "bindingSha256": "d5f3ca283e529b2c39760d830dc770b02e9a7c29a57eaec570fa8ba477610e1c",
+    "testExitCode": 0,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "serverClosed": true,
+    "inputsAndBuiltBytesUnchanged": true,
+    "ownedMembersClosed": 27,
+    "phases": [
+      {
+        "exitCode": 0,
+        "members": 2,
+        "active": 0,
+        "terminated": 0,
+        "guard": "PASS_OWNED_RUNTIME"
+      },
+      {
+        "exitCode": 0,
+        "members": 25,
+        "active": 0,
+        "terminated": 0,
+        "guard": "PASS_OWNED_RUNTIME"
+      }
+    ]
+  },
+  "baselineObserved": {
+    "restore-before-export-recovery": {
+      "disabledBeforeRecovery": true,
+      "exportAlert": "JSON export failed. C95 controlled report-file preparation failure. Try exporting the report again. Export attempt 1.",
+      "financialProposalSelected": false,
+      "sourceUnchangedAfterExport": true,
+      "monthlyBeforeRestore": "$29.99",
+      "financialCheckedBeforeRestore": true
+    },
+    "restore-after-export-recovery": {
+      "baselineDismissalUsed": true,
+      "exportErrorPresentBeforeRestore": false,
+      "restoreKeyboardFocused": true,
+      "sourceExactlyRestored": true,
+      "financialCheckedAfterRestore": true,
+      "monthlyAfterRestore": "$29.99",
+      "restorePressed": "false"
+    }
+  },
+  "candidateObserved": {
+    "restore-before-export-recovery": {
+      "sha256": "baf09f9af5a6ba588e8f3f8a852dc7ce01a7f63eacbdbaa067f43ac8d7f3e424",
+      "observed": {
+        "disabledBeforeRecovery": false,
+        "exportAlert": "JSON export failed. C95 controlled report-file preparation failure. Try exporting the report again. Export attempt 1.",
+        "financialProposalSelected": false,
+        "sourceUnchangedAfterExport": true,
+        "monthlyBeforeRestore": "$29.99",
+        "financialCheckedBeforeRestore": true
+      }
+    },
+    "restore-after-export-recovery": {
+      "sha256": "d883cc860bf3ec4a89a6ade24de5ff8e5cf8cadd915d62e20080982de0667abc",
+      "observed": {
+        "baselineDismissalUsed": false,
+        "exportErrorPresentBeforeRestore": true,
+        "restoreKeyboardFocused": true,
+        "sourceExactlyRestored": true,
+        "financialCheckedAfterRestore": true,
+        "monthlyAfterRestore": "$29.99",
+        "restorePressed": "false"
+      }
+    },
+    "scan-export-coexistence": {
+      "sha256": "190bb6099da04ff504e5e0f37fd85a982e431d6c710022061125a84f306034c9",
+      "observed": {
+        "model": "Real Rescan/resize/export/Restore UI with one-use portal-query and report-file API faults; no React-state replacement",
+        "scanFault": {
+          "activationTrusted": true,
+          "calls": 1,
+          "selector": "*",
+          "methodRestored": true
+        },
+        "reportPresentImmediatelyAfterFault": false,
+        "financialProposalSelected": false,
+        "beforeExport": {
+          "alert": "C95 controlled analyzer query failure.",
+          "restoreDisabled": true
+        },
+        "afterFailedExport": {
+          "alert": "C95 controlled analyzer query failure. JSON export failed. C95 controlled coexistence export failure. Try exporting the report again. Export attempt 1.",
+          "restoreDisabled": true,
+          "sourceUnchanged": true
+        },
+        "afterSuccessfulExport": {
+          "alert": "C95 controlled analyzer query failure.",
+          "restoreDisabled": true,
+          "sourceUnchanged": true
+        },
+        "sourceExactlyRestored": true,
+        "financialCheckedAfterRestore": true,
+        "monthlyAfterRestore": "$29.99"
+      }
+    }
+  },
+  "bindingScope": {
+    "webFiles": 81,
+    "extensionFiles": 25,
+    "inputs": 116,
+    "beforeAfterUnchanged": true,
+    "baselineBuildAndSourceContext": "Baseline served preserved C93 built bytes while the source context already contained the unbuilt candidate; receipts bind these separately."
+  },
+  "method": {
+    "viewportNewCasesCssPx": [
+      420,
+      900
+    ],
+    "coexistenceResizeCssPx": [
+      421,
+      900
+    ],
+    "faults": "One-use URL.createObjectURL error; one-use portal-root querySelectorAll(*) error armed by actual Rescan click. Actual app handlers/parser and UI paths; no React state/report substitution.",
+    "keyboardRestore": "Tab to exact Restore control, measured focus, Enter",
+    "financialChoice": "Both new C95 cases left the financial proposal unchecked and retained checked source membership/$29.99 monthly.",
+    "coexistenceTimingLimit": "reportPresentImmediatelyAfterFault=false was observed in this run. Passive scheduling/resize causation is not generalized."
+  },
+  "responsiveImages": {
+    "reviewer": "Independent candidate reviewer inspected saved images",
+    "scenario": "Existing 320/1440 export tests explicitly opted into financial removal; their $0 state is separate from the new $29.99 C95 cases.",
+    "images": [
+      {
+        "widthCssPx": 320,
+        "heightCssPx": 1000,
+        "path": "work/goal-cycle-95/browser/full/run-full-20261202T181023.548630Z/test-results/report-focus-report-export-4ccaf-ace-stale-feedback-at-320px-chromium/export-failure.png",
+        "sha256": "eece230d484697dd7d5bfcd3b32ee95405a05b1eb99038967c0bf02f59b69194"
+      },
+      {
+        "widthCssPx": 1440,
+        "heightCssPx": 1000,
+        "path": "work/goal-cycle-95/browser/full/run-full-20261202T181023.548630Z/test-results/report-focus-report-export-0b98d-ce-stale-feedback-at-1440px-chromium/export-failure.png",
+        "sha256": "e9ae67f306bfeee3343219ea80d86a0d1c4a4001dd16be6b8df4e80fa114f4be"
+      }
+    ]
+  },
+  "independentReview": {
+    "path": "work/goal-cycle-95/review/CANDIDATE_VERIFICATION.md",
+    "sha256": "d02f988445e4485041dbc82912c5cd4caf1cb816899e1ccf1c1f007d3e72d292",
+    "result": "No blocker for bounded candidate"
+  },
+  "extension": {
+    "unchanged": true,
+    "buildId": "cv-656fb647b9b3d0cd",
+    "payloadSha256": "656fb647b9b3d0cde277900ddd06c705a04ebbed801be80b958b840a7b248a93",
+    "zipBytes": 465703,
+    "zipSha256": "103a39fc516a623932d2e7d2e46da933e5ce5b16404670100735d9c01eb9d9de"
+  },
+  "publication": {
+    "sourceCommit": "PENDING",
+    "exactSourceCI": "PENDING",
+    "deployment": "PENDING"
+  },
+  "googleReview": {
+    "textReview": "REVIEWED: same saved conversation found no concrete blocker in the supplied verification results; no independent execution",
+    "newImageUploads": "FAILED: two new images were not inspected by Google",
+    "authority": "Review feedback is not another execution or proof of correctness."
+  },
+  "resourceHistory": "Initial scheduling was deferred for low available RAM. Resources recovered naturally. No unowned process was stopped for this work. Completed owned runtime guards passed.",
+  "limitations": [
+    "Controlled local Chromium failures do not establish naturally occurring export or scan failures.",
+    "No owner-browser, physical OS-picker, assistive-technology speech, arbitrary-site or whole-WCAG claim.",
+    "C94 encoded A/B proof passed technical checks; playback acceptance remains pending. C90 remains the current private film. This change does not establish media acceptance."
+  ]
+}

@@ -1,3 +1,19 @@
+# C95 verified candidate / C94 encoded comparison — December 2, 2026 UTC
+
+Goal ACTIVE. This checkpoint supersedes the earlier C95 preparation and RAM-wait notes. C95 runtime export-error isolation is implemented. Baseline failed exactly the expected Restore-enabled assertion. Full candidate verification passed 1,040 checks and all 19 report-focus browser cases; all 27 candidate owned process members closed. Financial opt-in, source binding and operational-error eligibility guards are unchanged. Exact source/test hashes and receipts are in docs/evidence/goal-cycle-95/verified-candidate.json. Commit, exact-head CI and publication remain next. C93 remains public until those release checks pass; extension remains cv-656fb647b9b3d0cd.
+
+C94 second encoded A/B attempt passed technical checks: two 320-frame clips, all 640 frames decoded, exact original PCM slice in both, 164 outside frames identical, 13 children closed. Independent encoded-frame review covered all nine affected choice states and both joins. The first low-memory failure remains preserved. Resources recovered without terminating unrelated processes or weakening guards. Actual playback/listening/native compatibility and full-film acceptance remain UNKNOWN; the known hold and scale transition remain. C90 remains current, unchanged, private. Direct Codex preview failed with Transport closed; a loopback-player fallback is being prepared. No integration or public media hosting occurred.
+
+The same Google conversation etcMa4HAC72mmtkPnLLmiAQ reviewed C95 text evidence. Two new image uploads failed; no Google image review is claimed. Task tab1396074767 remains for release follow-up. Root owns all test/build/browser/render/release jobs. Reuse existing evidence; do not repeat passed checks without new changes. Publication helpers are in work/goal-cycle-95/release; predecessor is outer work/vercel-goal-cycle-93 runtime c5b305600e24e97d245f987b5db6947313c6836d. Public video and final submission remain separately pending. Earlier checkpoints below are historical.
+
+# C94 still review / C95 Restore preparation — December 2, 2026 UTC
+
+Goal ACTIVE. Read work/goal-cycle-94/CURRENT_HANDOFF.md in the repository for exact commands and bindings. C93 remains public runtime c5b3056 / extension cv-656fb647b9b3d0cd; C90 remains the private film. No new deployment or film integration occurred.
+
+C94 actual12-pair/all9-state still proof passed technical and independent visual review. The same Google conversation inspected all4actual contact sheets. Motion attempt175642.989311Z failed at initial availableRAM1,180,028,928bytes before any child/clip; preserve it. No guard was weakened. Full playback/listening/known-hold limits remain open.
+
+C95 found a source-level export-error/Restore coupling. One controlled regression is appended but UNRUN. A frozen one-test baseline runner and an UNAPPLIED export-error-isolation patch are ready; independent static reviews found no blocker. Baseline then implementation/verification are next when normal resources admit. Only the regression test and checkpoint docs are changed; runtime source/build remain unchanged. No heavy job or browser activity is live. Task Google tab1396074763 closed and absence verified; reuse the saved original conversation. Earlier notes below are historical.
+
 # Cycle 93 published - December 2, 2026 UTC
 
 Goal ACTIVE. Runtime c5b305600e24e97d245f987b5db6947313c6836d is live at https://clearview-brown.vercel.app/; extension remains cv-656fb647b9b3d0cd. The import-only departure guard prevents delayed report completion from moving focus after leaving the tab. Full verify1040, report-focus17, native candidate4/4 and exact CI46933902304 all passed. Native baseline2PASS/2FAIL; syntheticRED2; failed fixture/parse attempts preserved. All owned processes closed. No source/report/financial authority changed.

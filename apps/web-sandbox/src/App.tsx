@@ -89,6 +89,7 @@ function Workspace() {
   const [imported, setImported] = useState<AuditExport | null>(null);
   const [loadingFile, setLoadingFile] = useState(false);
   const [error, setError] = useState('');
+  const [exportError, setExportError] = useState('');
   const [notice, setNotice] = useState('');
   const [selectedSource, setSelectedSource] = useState<{ id: string; text: string } | null>(null);
   const [locateError, setLocateError] = useState<WorkspaceLocateError | null>(null);
@@ -174,9 +175,10 @@ function Workspace() {
     pendingFocus.current = { sequence, intent, target, removedTarget, departureGeneration };
   }, []);
   const openReport = (opener: HTMLElement) => { setLocateError(null); importOpener.current = opener; upload.current?.click(); };
-  const dismissError = () => { queueFocus(() => recoveryControl(errorOpener.current)); setError(''); };
+  const dismissError = () => { queueFocus(() => recoveryControl(errorOpener.current)); setError(''); setExportError(''); };
   const selected = scenarios.find(item => item.id === scenario) ?? scenarios[0];
   const displayedReport = view === 'report' ? imported?.report ?? null : report;
+  const displayedError = [error, exportError].filter(Boolean).join(' ');
   const removedOptions = view === 'workspace' ? verifiedRemovals(root.current, report, snapshot.current, removalEvidence.current) : [];
   const selectedOptions = view === 'workspace' && root.current && report ? removalCandidates(root.current, report, report.findings.map(item => item.id)).map(candidate => candidate.item) : [];
   useAuditMotion(view === 'workspace' ? report : null);
@@ -197,7 +199,7 @@ function Workspace() {
         // Preserve the same object so a background scan cannot replay delivery.
         return remainsReported && uniqueSource(sourceRoot, source.id) === source.target && isSourceProvablyClipped(sourceRoot, source.id) ? current : null;
       });
-      if (clearError) setError('');
+      if (clearError) { setError(''); setExportError(''); }
       return result;
     } catch (cause) {
       setLocateError(null);
@@ -246,7 +248,7 @@ function Workspace() {
     }
     if (upload.current) upload.current.value = '';
     if (next !== view) clearSession();
-    changeView(next, recordHistory); setError(''); setNotice(''); setLoadingFile(false);
+    changeView(next, recordHistory); setError(''); setExportError(''); setNotice(''); setLoadingFile(false);
   }, [view, clearSession, changeView, contentStart, queueFocus]);
   useEffect(() => {
     const onPopState = () => {
@@ -268,7 +270,7 @@ function Workspace() {
     importOpener.current = null; errorOpener.current = null;
     if (upload.current) upload.current.value = '';
     clearSession(); setScenario(next); setGeneration(value => value + 1);
-    changeView('workspace'); setError(''); setNotice(next === scenario ? 'Sample restored to its starting state.' : '');
+    changeView('workspace'); setError(''); setExportError(''); setNotice(next === scenario ? 'Sample restored to its starting state.' : '');
   };
   const rescan = () => {
     pendingLocate.current = null;
@@ -317,7 +319,7 @@ function Workspace() {
     const finding = report?.findings.find(item => item.clearviewId === id);
     const charge = report?.financialCommitments.find(item => item.clearviewId === id);
     pendingLocate.current = { root: root.current, target, id, report, feedback };
-    setSelectedSource({ id, text: finding?.evidenceText || charge?.label || finding?.title || 'Selected page item' }); setError('');
+    setSelectedSource({ id, text: finding?.evidenceText || charge?.label || finding?.title || 'Selected page item' }); setError(''); setExportError('');
     setNotice('Matching source found. ClearView tried to scroll to it and briefly added an outline. No charge was removed or disputed. Use Back to the finding I opened to continue.');
   };
   const returnToFinding = () => {
@@ -334,14 +336,14 @@ function Workspace() {
     setLocateError(null);
     const attempt = ++exportAttempt.current;
     const label = format === 'json' ? 'JSON' : 'Markdown';
-    setError(''); setNotice('');
+    setExportError(''); setNotice('');
     try {
       const value = view === 'report' && imported ? imported : createAuditExport(displayedReport, {sourceLabel: selected.label + ' · Simulated portal', sourceKind: 'sample', origin: location.origin});
       saveFile('clearview-audit.' + (format === 'json' ? 'json' : 'md'), format === 'json' ? JSON.stringify(value, null, 2) : formatAuditMarkdown(value), format === 'json' ? 'application/json' : 'text/markdown;charset=utf-8');
       setNotice(`${label} report prepared. Check your browser’s downloads. Entered form values are not included. Export attempt ${attempt}.`);
     } catch (cause) {
       const detail = cause instanceof Error ? cause.message : 'This report could not be prepared.';
-      setError(`${label} export failed. ${detail} Try exporting the report again. Export attempt ${attempt}.`);
+      setExportError(`${label} export failed. ${detail} Try exporting the report again. Export attempt ${attempt}.`);
     }
   };
   const importFile = async (file?: File) => {
@@ -354,7 +356,7 @@ function Workspace() {
     importOpener.current = null;
     let opened = false;
     let removedTarget: RemovedFocusTarget | undefined;
-    setError(''); setNotice(''); setLoadingFile(true);
+    setError(''); setExportError(''); setNotice(''); setLoadingFile(true);
     try {
       if (file.size > AUDIT_EXPORT_LIMITS.maxBytes) throw new Error('This report is too large. Choose a ClearView JSON export smaller than 1 MB.');
       const value = parseAuditExport(await file.text());
@@ -384,7 +386,7 @@ function Workspace() {
     </header>
     <main ref={main} id="live-audit" tabIndex={-1}>
       <input ref={upload} className="visually-hidden" type="file" tabIndex={-1} accept=".json,application/json" aria-label="Open ClearView report file" onChange={event => { void importFile(event.target.files?.[0]); }} />
-      {error && <div className="global-message error-message" role="alert" aria-atomic="true"><span>{error}</span><button className="icon-button" aria-label="Dismiss error" onClick={dismissError}><X size={17} /></button></div>}
+      {displayedError && <div className="global-message error-message" role="alert" aria-atomic="true"><span>{displayedError}</span><button className="icon-button" aria-label="Dismiss error" onClick={dismissError}><X size={17} /></button></div>}
       {view === 'install' ? <InstallExtension /> : view === 'report' && !imported ? <section className="report-empty">
         <div className="report-empty-icon"><FileJson size={32} /></div><span className="eyebrow">Your saved reports</span><h1 tabIndex={-1}>Keep the evidence in view.</h1><p>Export a JSON report from the ClearView extension, then open it here to review its findings and charges in a full workspace.</p>
         <button className="primary-button" disabled={loadingFile} onClick={event => openReport(event.currentTarget)}><FolderOpen size={18} />{loadingFile ? 'Reading report…' : 'Open a ClearView report'}</button><span className="local-file-note"><LockKeyhole size={14} />The file is read on this device. Nothing is uploaded.</span>

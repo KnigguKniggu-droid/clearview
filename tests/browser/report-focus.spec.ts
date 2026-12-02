@@ -465,3 +465,197 @@ test('C93 synthetic departure-and-return cannot bypass cancellation through remo
     await page.evaluate(() => (window as Window & { reportImportAttention?: ReportImportAttentionProbe }).reportImportAttention?.cleanup());
   }
 });
+
+test('C95 export failure keeps an intact applied sample restorable before dismissal', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 420, height: 900 });
+  await page.goto('/');
+  const portal = page.getByTestId('portal-root');
+  const restore = page.getByTestId('safe-toggle');
+  await expect(restore).toBeEnabled();
+  const sourceState = () => portal.evaluate(root => Array.from(root.querySelectorAll('*')).map(node => ({
+    tag: node.tagName,
+    attributes: Array.from(node.attributes).map(attribute => [attribute.name, attribute.value]),
+    checked: node instanceof HTMLInputElement ? node.checked : undefined,
+    value: node instanceof HTMLInputElement ? node.value : undefined,
+    text: node.children.length ? undefined : node.textContent,
+  })));
+  const original = await sourceState();
+  await restore.click();
+  const dialog = page.getByRole('dialog', { name: 'Choose what ClearView changes.' });
+  await expect(dialog.getByRole('checkbox', { name: /^Uncheck selected add-on/ })).not.toBeChecked();
+  const financialProposalSelected = await dialog.getByRole('checkbox', { name: /^Uncheck selected add-on/ }).isChecked();
+  await dialog.getByRole('button', { name: 'Apply Selected Changes', exact: true }).click();
+  await expect(restore).toHaveText('Restore Original Page');
+  await expect(restore).toHaveAttribute('aria-pressed', 'true');
+  const applied = await sourceState();
+  expect(applied).not.toEqual(original);
+  await expect(portal.locator('input[type="checkbox"]')).toBeChecked();
+  await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
+
+  await page.evaluate(() => {
+    const create = URL.createObjectURL;
+    URL.createObjectURL = function () {
+      URL.createObjectURL = create;
+      throw new Error('C95 controlled report-file preparation failure.');
+    };
+  });
+  await page.getByLabel('Export report', { exact: true }).click();
+  await page.getByRole('button', { name: 'JSON · Reopen in ClearView', exact: true }).click();
+  await expect(page.getByRole('alert')).toContainText('C95 controlled report-file preparation failure.');
+  expect(await sourceState()).toEqual(applied);
+  await expect(restore).toHaveAttribute('aria-pressed', 'true');
+  const disabledBeforeRecovery = await restore.isDisabled();
+  const sourceUnchangedAfterExport = JSON.stringify(await sourceState()) === JSON.stringify(applied);
+  const monthlyBeforeRestore = await page.getByTestId('receipt-monthly').innerText();
+  const financialCheckedBeforeRestore = await portal.locator('input[type="checkbox"]').isChecked();
+  await testInfo.attach('restore-before-export-recovery', {
+    contentType: 'application/json',
+    body: JSON.stringify({ disabledBeforeRecovery, exportAlert: await page.getByRole('alert').innerText(), financialProposalSelected, sourceUnchangedAfterExport, monthlyBeforeRestore, financialCheckedBeforeRestore }),
+  });
+  // This is the desired behavior assertion. The current source predicts RED.
+  await expect.soft(restore, 'Unrelated export failure must not block an intact Restore action').toBeEnabled();
+  if (disabledBeforeRecovery) {
+    // Baseline cleanup only. The soft assertion above remains a test failure.
+    // No retry, dismissal or rescan occurred before the measured assertion.
+    await page.getByRole('button', { name: 'Dismiss error', exact: true }).click();
+  }
+  const exportErrorPresentBeforeRestore = await page.getByRole('alert').count() > 0;
+  await tabTo(page, '[data-testid="safe-toggle"]');
+  await expect(restore).toBeFocused();
+  const restoreKeyboardFocused = await restore.evaluate(element => document.activeElement === element);
+  await page.keyboard.press('Enter');
+  await expect(restore).toHaveAttribute('aria-pressed', 'false');
+  expect(await sourceState()).toEqual(original);
+  await expect(portal.locator('input[type="checkbox"]')).toBeChecked();
+  await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
+  await testInfo.attach('restore-after-export-recovery', {
+    contentType: 'application/json',
+    body: JSON.stringify({
+      baselineDismissalUsed: disabledBeforeRecovery,
+      exportErrorPresentBeforeRestore,
+      restoreKeyboardFocused,
+      sourceExactlyRestored: JSON.stringify(await sourceState()) === JSON.stringify(original),
+      financialCheckedAfterRestore: await portal.locator('input[type="checkbox"]').isChecked(),
+      monthlyAfterRestore: await page.getByTestId('receipt-monthly').innerText(),
+      restorePressed: await restore.getAttribute('aria-pressed'),
+    }),
+  });
+});
+
+test('C95 export retry preserves an outstanding scan error until explicit recovery', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 420, height: 900 });
+  await page.goto('/');
+  const portal = page.getByTestId('portal-root');
+  const restore = page.getByTestId('safe-toggle');
+  const rescan = page.getByRole('button', { name: 'Rescan portal', exact: true });
+  const alert = page.getByRole('alert');
+  const scanFailure = 'C95 controlled analyzer query failure.';
+  const exportFailure = 'C95 controlled coexistence export failure.';
+  await expect(restore).toBeEnabled();
+  const sourceState = () => portal.evaluate(root => Array.from(root.querySelectorAll('*')).map(node => ({
+    tag: node.tagName,
+    attributes: Array.from(node.attributes).map(attribute => [attribute.name, attribute.value]),
+    checked: node instanceof HTMLInputElement ? node.checked : undefined,
+    value: node instanceof HTMLInputElement ? node.value : undefined,
+    text: node.children.length ? undefined : node.textContent,
+  })));
+  const original = await sourceState();
+  await restore.click();
+  const dialog = page.getByRole('dialog', { name: 'Choose what ClearView changes.' });
+  const financial = dialog.getByRole('checkbox', { name: /^Uncheck selected add-on/ });
+  await expect(financial).not.toBeChecked();
+  const financialProposalSelected = await financial.isChecked();
+  await dialog.getByRole('button', { name: 'Apply Selected Changes', exact: true }).click();
+  await expect(restore).toHaveAttribute('aria-pressed', 'true');
+  const applied = await sourceState();
+  expect(applied).not.toEqual(original);
+
+  // Arm only inside the real Rescan click, so pending background work cannot
+  // consume this one-use fault before the intended analyzer invocation.
+  await portal.evaluate((root, message) => {
+    const button = document.querySelector<HTMLButtonElement>('button[aria-label="Rescan portal"]');
+    if (!button) throw new Error('C95 fixture cannot find the actual Rescan control');
+    button.addEventListener('click', event => {
+      const query = root.querySelectorAll;
+      const probe = { activationTrusted: event.isTrusted, calls: 0, selector: '', methodRestored: false };
+      (window as Window & { c95ScanFault?: typeof probe }).c95ScanFault = probe;
+      root.querySelectorAll = ((selector: string) => {
+        // elements(root) in analyzer/dom.ts uses this exact selector.
+        if (selector !== '*') return query.call(root, selector);
+        root.querySelectorAll = query;
+        probe.calls++;
+        probe.selector = selector;
+        probe.methodRestored = root.querySelectorAll === query;
+        throw new Error(message);
+      }) as typeof query;
+    }, { once: true, capture: true });
+  }, scanFailure);
+  await rescan.click();
+  await expect(alert).toContainText(scanFailure);
+  // A pending passive scan may already have restored the report. The named
+  // app alert and consumed fault prove the failure without relying on that
+  // transient render. The operational guard must remain in either state.
+  const reportPresentImmediatelyAfterFault = await page.getByTestId('receipt-monthly').count() > 0;
+  await expect(restore).toBeDisabled();
+  const scanFault = await page.evaluate(() => (window as Window & { c95ScanFault?: { activationTrusted: boolean; calls: number; selector: string; methodRestored: boolean } }).c95ScanFault);
+  expect(scanFault).toEqual({ activationTrusted: true, calls: 1, selector: '*', methodRestored: true });
+
+  // A real resize runs the existing passive rescan, which restores the report
+  // without acknowledging the operational error.
+  await page.setViewportSize({ width: 421, height: 900 });
+  await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
+  await expect(restore).toHaveAttribute('aria-pressed', 'true');
+  await expect(restore).toBeDisabled();
+  await expect(alert).toContainText(scanFailure);
+  expect(await sourceState()).toEqual(applied);
+  const beforeExport = { alert: await alert.innerText(), restoreDisabled: await restore.isDisabled() };
+
+  await page.evaluate(message => {
+    const create = URL.createObjectURL;
+    URL.createObjectURL = function () {
+      URL.createObjectURL = create;
+      throw new Error(message);
+    };
+  }, exportFailure);
+  await page.getByLabel('Export report', { exact: true }).click();
+  await page.getByRole('button', { name: 'JSON · Reopen in ClearView', exact: true }).click();
+  await expect(alert).toHaveCount(1);
+  await expect(alert).toContainText(scanFailure);
+  await expect(alert).toContainText(exportFailure);
+  await expect(restore).toBeDisabled();
+  expect(await sourceState()).toEqual(applied);
+  const afterFailedExport = { alert: await alert.innerText(), restoreDisabled: await restore.isDisabled(), sourceUnchanged: JSON.stringify(await sourceState()) === JSON.stringify(applied) };
+
+  const exported = JSON.parse(await exportJson(page));
+  await expect(alert).toHaveCount(1);
+  await expect(alert).toContainText(scanFailure);
+  await expect(alert).not.toContainText(exportFailure);
+  await expect(restore).toBeDisabled();
+  await expect(page.getByLabel('Export report', { exact: true })).toBeFocused();
+  expect(await sourceState()).toEqual(applied);
+  expect(exported.report.safeModeActive).toBe(true);
+  const afterSuccessfulExport = { alert: await alert.innerText(), restoreDisabled: await restore.isDisabled(), sourceUnchanged: JSON.stringify(await sourceState()) === JSON.stringify(applied) };
+  await expect(portal.locator('input[type="checkbox"]')).toBeChecked();
+  await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
+
+  await rescan.click();
+  await expect(alert).toHaveCount(0);
+  await expect(restore).toBeEnabled();
+  await tabTo(page, '[data-testid="safe-toggle"]');
+  await expect(restore).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(restore).toHaveAttribute('aria-pressed', 'false');
+  expect(await sourceState()).toEqual(original);
+  await expect(portal.locator('input[type="checkbox"]')).toBeChecked();
+  await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
+  await testInfo.attach('scan-export-coexistence', {
+    contentType: 'application/json',
+    body: JSON.stringify({
+      model: 'Real Rescan/resize/export/Restore UI with one-use portal-query and report-file API faults; no React-state replacement',
+      scanFault, reportPresentImmediatelyAfterFault, financialProposalSelected, beforeExport, afterFailedExport, afterSuccessfulExport,
+      sourceExactlyRestored: JSON.stringify(await sourceState()) === JSON.stringify(original),
+      financialCheckedAfterRestore: await portal.locator('input[type="checkbox"]').isChecked(),
+      monthlyAfterRestore: await page.getByTestId('receipt-monthly').innerText(),
+    }),
+  });
+});
