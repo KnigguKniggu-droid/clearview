@@ -589,6 +589,33 @@ test('JSON export imports locally as read-only evidence and Markdown retains the
   await expect(page.getByTestId('safe-toggle')).toHaveAttribute('aria-pressed', 'false');
 });
 
+test('imported rule names render as read-only findings without inherited title lookups', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const data = parseAuditExport((await exportFile(page)).text);
+  const rules = ['__proto__', 'constructor', 'toString', 'CUSTOM-REVIEW', 'WCAG-1.4.3'];
+  data.report.findings = rules.map((ruleId, index) => ({
+    ...data.report.findings[0], id: `imported-rule-${index}`, clearviewId: `cv-${index + 1}`,
+    ruleId, category: 'accessibility', severity: 'warning', isAutoRepairable: true,
+    title: `Imported title for ${ruleId}`, evidenceText: `Recorded evidence for ${ruleId}`
+  }));
+  data.report.summary = { ...data.report.summary, totalFindings: rules.length, critical: 0, warning: rules.length, info: 0 };
+  await importFile(page, JSON.stringify(data));
+  await expect(page.locator('.review-state')).toHaveText('Saved report');
+  await expect(page.locator('.findings-feed article')).toHaveCount(rules.length);
+  for (const ruleId of rules) {
+    const title = ruleId === 'WCAG-1.4.3' ? 'Text is difficult to read' : `Imported title for ${ruleId}`;
+    const finding = page.locator('.findings-feed article').filter({ has: page.getByRole('heading', { name: title, exact: true }) });
+    await expect(finding).toHaveCount(1);
+    await expect(finding.locator('.finding-evidence')).toContainText(`Recorded evidence for ${ruleId}`);
+  }
+  await expect(page.getByTestId('portal-root')).toHaveCount(0);
+  await expect(page.getByTestId('safe-toggle')).toHaveCount(0);
+  await expect(page.locator('[data-cv-source]')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /^(Review Suggested Changes|Apply Selected Changes|Restore Original Page)$/ })).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
 test('invalid and oversized reports show an error without replacing evidence', async ({ page }) => {
   await importFile(page, '{broken');
   await expect(page.getByRole('alert')).toContainText(/JSON/i);
