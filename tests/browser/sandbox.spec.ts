@@ -757,3 +757,71 @@ test('normal interactions create no browser errors, remote requests, or submissi
   await expect(page.getByTestId('portal-root').getByRole('status')).toContainText('No application, payment, or tax filing');
   expect(errors).toEqual([]); expect(external).toEqual([]); expect(submissions).toEqual([]);
 });
+
+for (const width of [320, 1440]) {
+  test(`imported limitation references stay readable at ${width}px`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 1000 });
+    const value = parseAuditExport((await exportFile(page)).text);
+    const reference = 'REFCHECK'.repeat(64);
+    const limitation = 'Reference ' + reference + '. Confirm the current terms with the provider.';
+    expect(reference).toHaveLength(512);
+    value.report.limitations.push(limitation);
+    // Validate the ordinary exported source plus the new text before testing its layout.
+    const fixture = parseAuditExport(JSON.stringify(value));
+    await importFile(page, JSON.stringify(fixture));
+    await expect(page.locator('.review-state')).toHaveText('Saved report');
+    const card = page.locator('.snapshot-context');
+    const item = card.locator('li').filter({ hasText: reference });
+    await expect(item).toHaveCount(1);
+    await expect(item).toHaveText(limitation);
+    expect(await item.textContent()).toBe(limitation);
+    await expect(page.getByTestId('receipt-due')).toHaveText('$334.00');
+    await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
+    await expect(page.getByTestId('portal-root')).toHaveCount(0);
+    await expect(page.getByTestId('safe-toggle')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Apply Selected Changes', exact: true })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Find on Page', exact: true })).toHaveCount(0);
+    await expect(page.locator('[data-cv-source]')).toHaveCount(0);
+    expect(JSON.parse((await exportFile(page)).text)).toEqual(fixture);
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    const geometry = await item.evaluate(element => {
+      const card = element.closest('.snapshot-context') as HTMLElement;
+      const box = card.getBoundingClientRect();
+      const style = getComputedStyle(card);
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      const lines = [...range.getClientRects()].filter(rect => rect.width > 0 && rect.height > 0)
+        .map(rect => ({ left: rect.left + scrollX, right: rect.right + scrollX, top: rect.top + scrollY, bottom: rect.bottom + scrollY }));
+      return {
+        pageWidth: document.documentElement.clientWidth,
+        pageScrollWidth: document.documentElement.scrollWidth,
+        pageHeight: document.documentElement.scrollHeight,
+        contentTop: box.top + scrollY + parseFloat(style.borderTopWidth) + parseFloat(style.paddingTop),
+        contentBottom: box.bottom + scrollY - parseFloat(style.borderBottomWidth) - parseFloat(style.paddingBottom),
+        cardLeft: box.left + scrollX, cardRight: box.right + scrollX,
+        contentLeft: box.left + scrollX + parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft),
+        contentRight: box.right + scrollX - parseFloat(style.borderRightWidth) - parseFloat(style.paddingRight),
+        cardClientWidth: card.clientWidth, cardScrollWidth: card.scrollWidth,
+        itemClientWidth: element.clientWidth, itemScrollWidth: element.scrollWidth,
+        lines,
+      };
+    });
+    await testInfo.attach('imported-limitation-geometry-' + width + '.json', { body: JSON.stringify(geometry, null, 2), contentType: 'application/json' });
+    expect(geometry.lines.length, 'actual text line rectangles').toBeGreaterThan(0);
+    expect.soft(geometry.pageScrollWidth, 'saved report does not widen the page').toBeLessThanOrEqual(geometry.pageWidth + 1);
+    expect.soft(geometry.cardScrollWidth, 'source card has no horizontal overflow').toBeLessThanOrEqual(geometry.cardClientWidth + 1);
+    expect.soft(geometry.itemScrollWidth, 'limitation has no horizontal overflow').toBeLessThanOrEqual(geometry.itemClientWidth + 1);
+    expect.soft(geometry.cardLeft, 'source card starts inside the page').toBeGreaterThanOrEqual(-1);
+    expect.soft(geometry.cardRight, 'source card ends inside the page').toBeLessThanOrEqual(geometry.pageWidth + 1);
+    for (const [index, line] of geometry.lines.entries()) {
+      expect.soft(line.left, 'line ' + index + ' starts inside the source card').toBeGreaterThanOrEqual(geometry.contentLeft - 1);
+      expect.soft(line.right, 'line ' + index + ' ends inside the source card').toBeLessThanOrEqual(geometry.contentRight + 1);
+      expect.soft(line.left, 'line ' + index + ' starts inside the page').toBeGreaterThanOrEqual(-1);
+      expect.soft(line.right, 'line ' + index + ' ends inside the page').toBeLessThanOrEqual(geometry.pageWidth + 1);
+      expect.soft(line.top, 'line ' + index + ' starts inside the source card vertically').toBeGreaterThanOrEqual(geometry.contentTop - 1);
+      expect.soft(line.bottom, 'line ' + index + ' ends inside the source card vertically').toBeLessThanOrEqual(geometry.contentBottom + 1);
+      expect.soft(line.top, 'line ' + index + ' starts inside the document').toBeGreaterThanOrEqual(-1);
+      expect.soft(line.bottom, 'line ' + index + ' ends inside the document').toBeLessThanOrEqual(geometry.pageHeight + 1);
+    }
+  });
+}

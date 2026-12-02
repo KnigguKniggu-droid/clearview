@@ -1,6 +1,6 @@
 # ClearView — revised Devpost draft
 
-**Editorial status — December 2, 2026:** Not submitted. The published app is C103 runtime `ff1b7de12657754bb6a60c3a667600b4980cde3c`; the public extension build is `cv-f260b345e2f79733`. [Current release evidence](CURRENT_RELEASE.md) records its deployment and verification. C90 remains the current private film; C96 is a separate review candidate. The owner supplied Kartikeya Lathi as the participant name. Eligibility, final video review, public video hosting and final submission authorization remain pending. The recorded deadline has passed. Test counts are linked to dated evidence rather than frozen into marketing copy.
+**Editorial status — December 2, 2026:** Not submitted. The published app is C103 runtime `ff1b7de12657754bb6a60c3a667600b4980cde3c`; the public extension build is `cv-f260b345e2f79733`. [Current release evidence](CURRENT_RELEASE.md) records its deployment and verification. C106 is the latest private full-film review candidate; earlier C90/C96 films remain preserved. The owner supplied Kartikeya Lathi as the participant name. Eligibility, final video review, public video hosting and final submission authorization remain pending. The recorded deadline has passed. Test counts are linked to dated evidence rather than frozen into marketing copy.
 
 ## Tagline
 
@@ -63,7 +63,7 @@ TypeScript, React, Vite, Tailwind CSS, Lucide, npm workspaces, Vitest, JSDOM, Ch
 | Code/setup | https://github.com/KnigguKniggu-droid/clearview |
 | Context/screenshots | https://clearview-brown.vercel.app/review/ |
 | Extension preview | https://clearview-brown.vercel.app/downloads/clearview-extension.zip |
-| Video | [C90](GOAL_CYCLE_90.md) remains the current private 121.4-second, 1080p60 film with Liam narration and 83 caption cues. [C96](GOAL_CYCLE_96.md) is a separate private review candidate, not a promoted replacement. Known holds and the following Apply scale/crop limitation remain. Human listening, continuous full-film playback and reading comfort remain unestablished. Public video hosting remains pending authorization; no public upload. |
+| Video | C106 is the latest private 121.4-second, 1080p60 full-film review candidate with original Liam narration and 83 unchanged caption cues. See [current media evidence and limits](CURRENT_RELEASE.md). Technical checks and nine sampled transition-pair reviews passed. Known holds, scale changes and an older medical peripheral crop remain. Human listening, continuous full-film playback and reading comfort remain unestablished. Public video hosting remains pending authorization; no public upload. |
 | Team members | Kartikeya Lathi — supplied by the owner |
 | Eligibility | PENDING — each participant must confirm against current event rules |
 | Verification | https://github.com/KnigguKniggu-droid/clearview/blob/main/docs/VERIFICATION.md |
