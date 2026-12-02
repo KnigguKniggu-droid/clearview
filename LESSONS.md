@@ -1,3 +1,10 @@
+## Verified cycle89 lessons
+
+- Browser numeric IDs can change across tool sessions. The original Google audit profile was recovered with its stable extension instance identity after an upload failed through a different connection. The original profile already supported the upload. Do not expand permissions to repair a mistaken browser selection.
+- An attached MP4 does not establish audiovisual review. Google explicitly reported sampled still frames and a transcript, without raw audio playback. Check its timestamped allegations against the actual media before changing the edit. Treat a possible external-player caption layer as conditional unless observed.
+- A stale financial review must remain unauthorized even when the same checkbox node survives. Message-level tests now cover changed amount, cadence and label, a passive fresh scan, explicit fresh Apply and conflict-aware Restore. A failing label fixture used unrecognized vocabulary; correcting that fixture did not constitute a product fix.
+- GitHub run-list filtering returned no exact-commit result while the REST run and commit check existed. Confirm an already triggered run through its actual identity before rerunning CI or pushing again. The original run later passed all 21 steps.
+
 ## Verified cycle85 lessons
 
 - A rejected bound-tab lookup does not by itself establish permanent page closure. The same failure path handled a temporary rejection that recovered on explicit Retry. Conditional recovery wording preserves uncertainty without parsing Chrome error strings or granting another source authority.

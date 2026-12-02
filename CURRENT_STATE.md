@@ -1,3 +1,15 @@
+# Cycle89 verified tests and real-site coverage — December 2, 2026 UTC
+
+Goal ACTIVE. Published source/test-maintenance commit 97f3ef1436d2ee51caf06e0add285835c8426fe8 passed exact CI 46922743047: all 21 steps, annotations[], watcher 95183 terminal exit 0. Three new extension-message cases cover same-checkbox amount/cadence/label changes: stale Apply is rejected, fresh Scan stays passive, fresh explicit Apply/Restore preserves host-edited terms. All 48 content-script tests and lint passed. The first unsupported-vocabulary fixture failure remains preserved. No product defect was claimed or product runtime changed. Three immutable GitHub action refs replaced deprecated action runtimes.
+
+One actual CFPB article loaded HTTP 200 and passed a source-bound installed-extension Scan under unchanged guards. Zero findings are qualified as limited checks, not certification. All 14 source controls retained their digest; all 17 owned browser-job members closed. Root and independent review inspected both actual images. Wikipedia remains incomplete after HTTP 429. Read docs/GOAL_CYCLE_89.md and docs/evidence/goal-cycle-89/verification.json.
+
+The C86 runtime remains live: source 2d95da5251de861fb7c23dc29b4637d3ab26520e, build cv-c67dcef6724e7a3b. No redeploy was needed for C89. Do not repeat passed C86 release or C89 CI.
+
+The original Google AI conversation accepted the actual private C80 MP4. Its response self-reports sampled frames/transcript only, without audio playback. Initial upload refusal came through a different Chrome connection; the original profile worked with existing permissions. The earlier permission request is withdrawn. No settings changed. The task tab closed and absence was confirmed. Read work/goal-cycle-89/media/GOOGLE_C80_REVIEW.md. Root and independent review confirmed the tight framing, but found no label/caption collision in inspected frames. C90 will test a source-preserving two-second bridge relocation at 43.25 seconds. No full-film replacement or listening acceptance is claimed. C80 remains the private film, C81 remains separate audio. Public video hosting/final submission remain separately unauthorized.
+
+Next: prepare and verify the bounded C90 bridge edit. Root owns any browser/capture/render. Preserve Liam, 1080p60, sample labels, separate-take disclosure and the accepted source captures. No heavy child or CUA activity is live. Historical checkpoints below remain historical.
+
 # Cycle 86 published and publicly verified — December 2, 2026 UTC
 
 Goal ACTIVE. Source 2d95da5251de861fb7c23dc29b4637d3ab26520e and build cv-c67dcef6724e7a3b are live at https://clearview-brown.vercel.app/. Exact CI 46918988059 passed all 21 steps. Deployment dpl_65qZERnT43bAJWCLsunyqnnodasD is Ready; immutable URL https://clearview-hygak65yo-kartikeya-lathi.vercel.app. Public gate public-guarded-20261202T155453.868102Z passed 40 files, 8 routes, 3 expected missing routes and 2 financial cases. All 7 owned processes closed. Payload/input/HEAD bindings stayed unchanged. Local gate passed at 155205.495133Z after an earlier zero-child memory-admission failure. No guard was weakened and no unrelated app was stopped.

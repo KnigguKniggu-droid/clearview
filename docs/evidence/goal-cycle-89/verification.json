@@ -1,0 +1,320 @@
+{
+  "cycle": 89,
+  "status": "PASS_BOUNDED_SCAN_AND_MESSAGE_REGRESSIONS",
+  "runtime": {
+    "sourceCommit": "2d95da5251de861fb7c23dc29b4637d3ab26520e",
+    "build": "cv-c67dcef6724e7a3b",
+    "changed": false,
+    "redeploymentRequiredForThisEvidence": false
+  },
+  "nativeProbe": {
+    "status": "PASS_SOURCE_BOUND_SCAN",
+    "exitCode": 0,
+    "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-an-overdraft-en-1035/",
+    "httpStatus": 200,
+    "finalUrl": "https://www.consumerfinance.gov/ask-cfpb/what-is-an-overdraft-en-1035/",
+    "articleGate": {
+      "mainPresent": true,
+      "heading": "What is an overdraft?",
+      "articleChars": 2140,
+      "definitionAnchor": true,
+      "feeContextAnchor": true
+    },
+    "actions": {
+      "navigation": 1,
+      "toolbar": 1,
+      "scan": 1,
+      "locate": 0,
+      "review": 0,
+      "apply": 0,
+      "restore": 0,
+      "export": 0,
+      "forms": 0
+    },
+    "sourceBinding": {
+      "sameTabUrlDocumentTokenReportId": true,
+      "stableSourceFrameAndLoader": true
+    },
+    "report": {
+      "findings": 0,
+      "financialCommitments": 0,
+      "immediateTotal": 0,
+      "monthlyTotal": 0,
+      "heading": "No issues found in these checks",
+      "scope": "Implemented heuristic checks only; not accessibility, safety or financial-completeness certification."
+    },
+    "controls": {
+      "count": 14,
+      "sha256": "5406e4f9c3def5f97d67686d1fbfa5dccb8bb06da4f5db6228f5b9dbf05928df",
+      "unchangedBeforeAfterTerminal": true,
+      "sourceEvents": 0,
+      "sourceKeyEvents": 0,
+      "sourceScrollEvents": 0,
+      "droppedSourceEvents": 0,
+      "droppedPanelEvents": 0,
+      "droppedPanelStates": 0,
+      "allDomImmutabilityClaim": false
+    },
+    "captureErrorsFieldPresent": false,
+    "images": [
+      {
+        "file": "cfpb-source.png",
+        "bytes": 174778,
+        "sha256": "681560b20b8f1b766ad82680ce7fd7b59816fdf46afbccc49f55236674f55052"
+      },
+      {
+        "file": "cfpb-panel.png",
+        "bytes": 75438,
+        "sha256": "1a2b78945c113e3d074339ed34d94661e793efe831d5ef6f640e4c61a543a368"
+      }
+    ],
+    "visualReview": "Both actual viewport screenshots reviewed; no blocker for the bounded Scan result. Neither image is a full-page capture.",
+    "bindings": {
+      "terminalInputsUnchanged": true,
+      "currentPayloadMatches": 25,
+      "currentGuardMatches": 2,
+      "currentAdapterBindingsMatch": 45,
+      "currentAdapterBindingsTotal": 46,
+      "postRunTestFixtureChange": {
+        "file": "apps/extension/tests/contentScript.test.ts",
+        "boundSha256": "09339cd631ae678ea32317096ddd6bbce8990d2868b9528a1092a7226f0e8747",
+        "currentSha256": "e5234deae708f0b1052aa66ef3648fce0a076e06bba601793ccdda43917be4d1",
+        "runtimeSourceChanged": false
+      }
+    },
+    "closure": {
+      "browserClosed": true,
+      "directChildren": 3,
+      "directChildExitCodes": [
+        0,
+        0,
+        0
+      ],
+      "retainedJobMembers": 17,
+      "jobAccounting": {
+        "total": 17,
+        "active": 0,
+        "terminated": 0
+      },
+      "unobservedShortLivedMembers": 0,
+      "allRetainedExitZero": true,
+      "directAndJobCountsOverlap": true,
+      "cleanupErrors": []
+    },
+    "resources": {
+      "guardUnchanged": true,
+      "status": "PASS_OWNED_RUNTIME",
+      "maximumOwnedRssBytes": 1187454976,
+      "minimumAvailableBytes": 7954845696,
+      "minimumCommitHeadroomBytes": 18245488640,
+      "samples": 28,
+      "maximumSampleGapSeconds": 0.11288780000177212,
+      "sampleGapsOver250ms": 0
+    }
+  },
+  "messageLevelRegression": {
+    "newCases": [
+      "same-checkbox amount edit",
+      "same-checkbox cadence edit",
+      "same-checkbox label edit"
+    ],
+    "result": {
+      "passed": 48,
+      "failed": 0,
+      "files": 1,
+      "exitCode": 0
+    },
+    "assertions": [
+      "Old reviewed request rejects with STALE_REPORT without changing the same checkbox, host terms, markup or input/change event counts.",
+      "Explicit fresh Scan creates a new report without applying a choice.",
+      "Explicit newly reviewed Apply changes that choice; Restore returns the choice while preserving host-edited terms."
+    ],
+    "environment": "Vitest DOM/message-level tests; not a native consumer transaction.",
+    "priorFailure": {
+      "passed": 47,
+      "failed": 1,
+      "exitCode": 1,
+      "preserved": true,
+      "cause": "The label fixture Care plan $20/month did not match the implemented DP-001 add-on vocabulary. The test expected a fresh finding that the rule does not produce.",
+      "correction": "Priority membership $20/month retains a recognized option while changing its label.",
+      "productFix": false
+    },
+    "lint": {
+      "exitCode": 0
+    }
+  },
+  "pending": {
+    "independentMediaAllegationVerification": "BOUNDED_REVIEW_COMPLETE",
+    "audioListening": "NOT_ESTABLISHED",
+    "continuousNativePlayback": "NOT_ESTABLISHED",
+    "candidateMediaProof": "PLANNED_C90"
+  },
+  "limits": [
+    "One CFPB article and one Scan do not establish site-wide or repeated-session reliability.",
+    "No public-page Apply, Restore, Locate, financial choice or form action occurred.",
+    "No assistive-technology speech, human comprehension, full accessibility compliance or all-DOM/network audit is claimed.",
+    "The prior Wikipedia HTTP 429 observation remains incomplete.",
+    "The C86 public runtime remains unchanged; this is evidence and test maintenance, not a new runtime deployment."
+  ],
+  "provenance": [
+    {
+      "label": "native launcher receipt",
+      "sha256": "82f78700a95462fdfb37256e20b82af94787ab6971c092fe21216766ccfd04ad"
+    },
+    {
+      "label": "native flow receipt",
+      "sha256": "fbfdb9cace5014dc1171fcbfc9a85e5310dcaae00cd8104e6d81003b5b35bba1"
+    },
+    {
+      "label": "scan response",
+      "sha256": "35a86d682e15d1db863e4f66ca98043f816b7c5624cf5162555d9c6f851edfce"
+    },
+    {
+      "label": "native runtime summary",
+      "sha256": "ae6b686d3b1537eab8067e3deedea160597167b8022dd94883ca2dbca1299ff3"
+    },
+    {
+      "label": "private independent review",
+      "sha256": "dbaf740c9341b04af36c88723dd346e1cd3429c54eb9024b5081402ef9b7718c"
+    },
+    {
+      "label": "price-race source audit",
+      "sha256": "24b42564f4cbe56feabcf5d1ad986d70c3db0c3e9c2294de14442555b924ac5e"
+    },
+    {
+      "label": "preserved first fixture",
+      "sha256": "09339cd631ae678ea32317096ddd6bbce8990d2868b9528a1092a7226f0e8747"
+    },
+    {
+      "label": "preserved first test log",
+      "sha256": "358656f55f381370c7884dd329b9ab33e04522520fb07f189b068893004bbe43"
+    },
+    {
+      "label": "passing content-script-tests-v2.log",
+      "sha256": "2c3ddcf53094f7ea589943c4adc8b5cc713162efa1cb04be6940eeff66d3318e"
+    },
+    {
+      "label": "passing test exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "label": "lint log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "lint exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "label": "final test source",
+      "sha256": "e5234deae708f0b1052aa66ef3648fce0a076e06bba601793ccdda43917be4d1"
+    },
+    {
+      "label": "final CI run receipt",
+      "sha256": "59c4470d99ab6d4c6df5d4b4b57a0f9b2af60db6ec5f506905f9f99cdeb62041"
+    },
+    {
+      "label": "final CI jobs receipt",
+      "sha256": "e67f2be564206eab1086ce74613ebbdb2ad5a962d041a5e0ffa9fd15c4320a61"
+    },
+    {
+      "label": "final CI annotations",
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+    },
+    {
+      "label": "terminal CI watcher log",
+      "sha256": "207bda96203bd8a8cf09221799a6700c6e78a82fdca61d35c86fd6cde76c3bc3"
+    },
+    {
+      "label": "workflow action refs",
+      "sha256": "bb1980a54777ea73ae74d4ef3d600a0265b95895ea83ccdafeed49b6d1511c17"
+    },
+    {
+      "label": "saved actual-MP4 Google review",
+      "sha256": "b63d446b11deaa35cc06e5b6884e875c624ac1fb1570865e0d736f780b105be8"
+    }
+  ],
+  "ci": {
+    "status": "SUCCESS",
+    "runId": 46922743047,
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46922743047",
+    "headSha": "97f3ef1436d2ee51caf06e0add285835c8426fe8",
+    "jobCount": 1,
+    "successfulSteps": 21,
+    "totalSteps": 21,
+    "annotations": [],
+    "immutableActionRefs": [
+      {
+        "action": "actions/checkout",
+        "sha": "d23441a48e516b6c34aea4fa41551a30e30af803",
+        "version": "v6.1.0"
+      },
+      {
+        "action": "actions/setup-node",
+        "sha": "249970729cb0ef3589644e2896645e5dc5ba9c38",
+        "version": "v6.5.0"
+      },
+      {
+        "action": "actions/upload-artifact",
+        "sha": "b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+        "version": "v6.0.0"
+      }
+    ],
+    "workflowMaintenance": "COMPLETE",
+    "watcherExitCode": 0,
+    "watcherExitEvidence": "Root terminal observation; saved watcher log and API receipts corroborate completed success.",
+    "runtimeChanged": false,
+    "redeployed": false
+  },
+  "mediaReview": {
+    "attachment": "Actual private C80 MP4",
+    "attachmentObserved": true,
+    "responseObserved": true,
+    "existingConversation": true,
+    "newConversationCreated": false,
+    "initialUpload": {
+      "status": "REFUSED",
+      "context": "Different Chrome connection; preserved as the first failed attempt."
+    },
+    "successfulUpload": {
+      "status": "OBSERVED",
+      "context": "Original stable profile with existing permissions."
+    },
+    "permissionRequest": "WITHDRAWN",
+    "permissionSettingChanged": false,
+    "publicMovieHosting": false,
+    "accessStatement": {
+      "scope": "Sampled low-resolution frames and transcript",
+      "evidence": "Google self-report; internal sample count and access not independently established."
+    },
+    "audioListeningEstablished": false,
+    "continuousNativePlaybackEstablished": false,
+    "fullWorkflowAcceptance": false,
+    "allegations": [
+      {
+        "claim": "Caption/context lines may compete for attention.",
+        "status": "NOT_SUPPORTED_IN_INSPECTED_SAMPLES",
+        "externalPlayerThirdCaptionLayer": "Conditional, not observed current-player state."
+      },
+      {
+        "claim": "A cut may separate the monthly total from its checkbox context.",
+        "status": "TIGHT_CROP_CONFIRMED_TIMING_CORRECTED"
+      }
+    ],
+    "provenBug": false,
+    "filmChangeApproved": false,
+    "independentVisualCheck": {
+      "evidence": "Saved encoded C80 frames and frozen source timing; root and independent reviewer",
+      "tightFraming": "OBSERVED",
+      "wideBridgeStartFrame": 2837,
+      "wideBridgeStartSeconds": 47.28333333333333,
+      "labelCaptionCollision": "NOT_SUPPORTED_IN_INSPECTED_SAMPLES",
+      "contextFontPx": 44,
+      "captionFontPx": 52,
+      "proposedProof": "Relocate existing source interval [2837,2957) to [2595,2715); shift former [2595,2837) to [2715,2957); keep captions at original global frames.",
+      "candidateAccepted": false,
+      "filmChanged": false,
+      "audioChanged": false
+    }
+  }
+}
