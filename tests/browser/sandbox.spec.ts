@@ -364,6 +364,48 @@ test('telecom excludes the future rate and removes only opted-in add-ons', async
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$84.98');
 });
 
+for (const choice of [
+  { title: 'Whole-Home Device Shield', name: /Whole-Home Device Shield.*\$19\.99/, other: /Priority Router Care.*\$9\.99/, monthly: '$64.99' },
+  { title: 'Priority Router Care', name: /Priority Router Care.*\$9\.99/, other: /Whole-Home Device Shield.*\$19\.99/, monthly: '$74.99' },
+]) {
+  test(`telecom applies only the named ${choice.title} choice and restores both`, async ({ page }) => {
+    await page.getByTestId('scenario-subscription').click();
+    const portal = page.getByTestId('portal-root');
+    const sourceChoice = portal.getByRole('checkbox', { name: choice.name });
+    const otherSourceChoice = portal.getByRole('checkbox', { name: choice.other });
+    await expect(sourceChoice).toBeChecked();
+    await expect(otherSourceChoice).toBeChecked();
+    await expect(page.getByTestId('receipt-monthly')).toHaveText('$84.98');
+
+    const dialog = await review(page);
+    const proposal = dialog.getByRole('checkbox', { name: choice.name });
+    const otherProposal = dialog.getByRole('checkbox', { name: choice.other });
+    await expect(proposal).toHaveCount(1);
+    await expect(otherProposal).toHaveCount(1);
+    await expect(proposal).not.toBeChecked();
+    await expect(otherProposal).not.toBeChecked();
+    for (const proposedChange of await dialog.getByRole('checkbox').all()) await proposedChange.uncheck();
+    await proposal.check();
+    await expect(dialog.getByRole('checkbox', { checked: true })).toHaveCount(1);
+    await expect(otherProposal).not.toBeChecked();
+    await expect(sourceChoice).toBeChecked();
+    await expect(otherSourceChoice).toBeChecked();
+
+    await dialog.getByRole('button', { name: 'Apply Selected Changes', exact: true }).click();
+    await expect(dialog).not.toBeVisible();
+    await expect(sourceChoice).not.toBeChecked();
+    await expect(otherSourceChoice).toBeChecked();
+    await expect(page.getByTestId('receipt-monthly')).toHaveText(choice.monthly);
+    await expect(portal.getByTestId('portal-monthly')).toHaveText(choice.monthly + '/mo');
+
+    await page.getByRole('button', { name: 'Restore Original Page', exact: true }).click();
+    await expect(sourceChoice).toBeChecked();
+    await expect(otherSourceChoice).toBeChecked();
+    await expect(page.getByTestId('receipt-monthly')).toHaveText('$84.98');
+    await expect(portal.getByTestId('portal-monthly')).toHaveText('$84.98/mo');
+  });
+}
+
 test('senior sample exposes 88 due and 14.99 monthly without an eligibility claim', async ({ page }) => {
   await page.getByTestId('scenario-senior').click();
   await expect(page.getByTestId('receipt-due')).toHaveText('$88.00');

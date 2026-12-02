@@ -1,0 +1,45 @@
+{
+  "scope": "Two named single-choice web-sandbox regressions on fictional local data",
+  "status": "PASS",
+  "runtimeSource": "d98419b4d5a8cbe190e3542162cecbe07992ca85",
+  "extensionBuild": "cv-05e0afd2170e545c",
+  "testFile": "tests/browser/sandbox.spec.ts",
+  "testSha256": "c413b00a78830d3d23b569e4dcd378cf8e58dce0b2021e6180137c0100a1db25",
+  "cases": [
+    {
+      "restoreMonthly": 84.98,
+      "name": "Whole-Home Device Shield",
+      "otherChoiceUnchanged": true,
+      "remainingMonthly": 64.99,
+      "selectedPrice": 19.99
+    },
+    {
+      "restoreMonthly": 84.98,
+      "name": "Priority Router Care",
+      "otherChoiceUnchanged": true,
+      "remainingMonthly": 74.99,
+      "selectedPrice": 9.99
+    }
+  ],
+  "passed": 2,
+  "workers": 1,
+  "retries": 0,
+  "testExitCode": 0,
+  "eslintExitCode": 0,
+  "diffCheckExitCode": 0,
+  "unchangedWebFiles": 70,
+  "unchangedExtensionFiles": 25,
+  "webUnchanged": true,
+  "extensionUnchanged": true,
+  "serverClosed": true,
+  "jobAccounting": {
+    "total": 8,
+    "active": 0,
+    "terminated": 0
+  },
+  "limitations": [
+    "This run did not load or test the extension.",
+    "No human screen-reader or comprehension result.",
+    "No product code or production deployment changed."
+  ]
+}
