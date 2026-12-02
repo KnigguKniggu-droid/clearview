@@ -1,0 +1,328 @@
+{
+  "status": "PUBLISHED_VERIFIED",
+  "sourceRevision": "7c2117fbbd3eb1c123a4c6250fe21c68c05b72ce",
+  "predecessorRevision": "c5b305600e24e97d245f987b5db6947313c6836d",
+  "extensionBuild": "cv-656fb647b9b3d0cd",
+  "extensionUnchanged": true,
+  "url": "https://clearview-brown.vercel.app",
+  "immutableUrl": "https://clearview-adc6unr1y-kartikeya-lathi.vercel.app",
+  "deploymentId": "dpl_8FS8XtK3bE5t4ntXKQk3M2QEsCwD",
+  "deploymentState": "READY",
+  "ci": {
+    "runId": 46939493548,
+    "headSha": "7c2117fbbd3eb1c123a4c6250fe21c68c05b72ce",
+    "status": "completed",
+    "conclusion": "success",
+    "annotations": 0,
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46939493548",
+    "jobId": 143669882477,
+    "jobStatus": "completed",
+    "jobConclusion": "success",
+    "stepDetailStatus": "INCOMPLETE_API_RESPONSE",
+    "stepObservations": [
+      {
+        "number": 1,
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 2,
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 3,
+        "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 4,
+        "name": "Run npm ci",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 5,
+        "name": "Run npm run verify",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 6,
+        "name": "Run npm run test:coverage -w @clearview/analyzer",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 7,
+        "name": "Run npx playwright install --with-deps chromium",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 8,
+        "name": "Run npm run test:e2e",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 9,
+        "name": "Run npm run test:contrast-extension",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 10,
+        "name": "Run npm run test:extension-stale",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "number": 11,
+        "name": "Run npm run test:extension-association",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 12,
+        "name": "Run npm run test:reference-prices",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 13,
+        "name": "Run npm run test:fragmented-prices",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 14,
+        "name": "Run npm run test:issue-counts",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "number": 15,
+        "name": "Run npm run test:receipt-readability",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 16,
+        "name": "Run npm run test:receipt-zoom",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "number": 17,
+        "name": "Run npm run test:extension-receipt-zoom",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 18,
+        "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "number": 35,
+        "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "number": 36,
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "pending",
+        "conclusion": null
+      }
+    ],
+    "directJobReceipt": "work/goal-cycle-95/ci/job-reconciliation-20261202T183053.304277Z/job.json",
+    "directJobSha256": "607359c70d28d5b3f7fe95669a2670cedded8aa1757b83c8b004e00c25a34f89",
+    "firstCompletionJobsSha256": "bc511be114d630d2497cef51e91ce651bea108bc03c4ac23accc573429fb405a"
+  },
+  "artifacts": [
+    {
+      "file": "ClearView-Source-v1.0.0.zip",
+      "bytes": 102557656,
+      "sha256": "b5e1a79b84d20442d5626ff1e4481ebd3f972bdf017190093534bd26902a2ba0"
+    },
+    {
+      "file": "ClearView-Extension-v1.0.0.zip",
+      "bytes": 462595,
+      "sha256": "d884e14910f7e6d7325cdead5a402de8cb683b37530f0c2527666b954f0bcf16"
+    }
+  ],
+  "publicExtensionZip": {
+    "bytes": 465703,
+    "sha256": "103a39fc516a623932d2e7d2e46da933e5ce5b16404670100735d9c01eb9d9de"
+  },
+  "sourceFiles": 1510,
+  "extensionPayloadFiles": 25,
+  "local": {
+    "status": "PASS",
+    "counts": {
+      "files": 40,
+      "routes": 8,
+      "missing": 3,
+      "cases": 2
+    },
+    "jobAccounting": {
+      "total": 7,
+      "active": 0,
+      "terminated": 0
+    },
+    "inputsUnchanged": true,
+    "headUnchanged": true,
+    "receipt": "work/goal-cycle-95/release/local-guarded-20261202T182145.239801Z/launcher-receipt.json",
+    "receiptSha256": "165ed2ce02bc4831ad7256def0fded621cdc7715c5d31c3e1cc52cc8428419be"
+  },
+  "public": {
+    "status": "PASS",
+    "counts": {
+      "files": 40,
+      "routes": 8,
+      "missing": 3,
+      "cases": 2
+    },
+    "jobAccounting": {
+      "total": 7,
+      "active": 0,
+      "terminated": 0
+    },
+    "inputsUnchanged": true,
+    "headUnchanged": true,
+    "receipt": "work/goal-cycle-95/release/public-guarded-20261202T185650.649370Z/launcher-receipt.json",
+    "receiptSha256": "9b37d61816fa45cec500f90105443447b8e6a763d23cbcb58977b6c8df68a4ca"
+  },
+  "verification": {
+    "checks": 1040,
+    "reportFocusCases": 19,
+    "baselineExpectedFailures": 1
+  },
+  "deploymentEvidence": {
+    "inspectSha256": "f3c96292cae3a0f98592f74a1db195e774d4a09eabb609d0e6449763b144f3b8",
+    "logSha256": "18c256fd15aeb9fcb7e2304d38c0874dc78f90ba4d7e7bb080bf49efb5bd98f3"
+  },
+  "media": "C90 remains the current private film. C96 is a separate private full-film review candidate. Its completed technical checks and 345 encoded samples across 58 contact sheets passed bounded review. The known 95-frame hold and following Apply scale change with upper-interface cropping remain. Full playback, human listening, reading comfort and house-motion acceptance are not established. C96 is not promoted by this application release.",
+  "preservedPublicAdmissionFailure": {
+    "receipt": "work/goal-cycle-95/release/public-guarded-20261202T183053.413760Z/launcher-receipt.json",
+    "sha256": "a46e63cdc86a2827ff0db714f0cf9101c0c7f1ecd180e4f6c35e00750bc382d3",
+    "error": "MonitoringFailure('available RAM below 4.0 GiB admission requirement')",
+    "childrenStarted": 0
+  },
+  "preservedPublicFailures": [
+    {
+      "kind": "RESOURCE_ADMISSION",
+      "receipt": "work/goal-cycle-95/release/public-guarded-20261202T183053.413760Z/launcher-receipt.json",
+      "sha256": "a46e63cdc86a2827ff0db714f0cf9101c0c7f1ecd180e4f6c35e00750bc382d3",
+      "status": "FAIL",
+      "error": "MonitoringFailure('available RAM below 4.0 GiB admission requirement')",
+      "harnessExit": null,
+      "childrenStarted": 0,
+      "runtimeReceipt": "work/goal-cycle-95/release/public-guarded-20261202T183053.413760Z/runtime/memory-summary.json",
+      "runtimeSha256": "1ae75f3f099d4526953a87bd9036e37a59a3d64cd08ce44ce83bf6a7bbee8121",
+      "cleanupErrors": []
+    },
+    {
+      "kind": "NETWORK_TIMEOUT_BEFORE_BROWSER_CASES",
+      "receipt": "work/goal-cycle-95/release/public-guarded-20261202T183752.808616Z/launcher-receipt.json",
+      "sha256": "a4174d2f7fabfe6246ea947bce27f53c2730de871580ca10baa446c5e395b2e1",
+      "status": "FAIL",
+      "error": "AssertionError('Harness failed; preserve evidence and do not retry automatically')",
+      "harnessExit": 1,
+      "childrenStarted": 1,
+      "runtimeReceipt": "work/goal-cycle-95/release/public-guarded-20261202T183752.808616Z/runtime/memory-summary.json",
+      "runtimeSha256": "f432505bc3aea99c74baf04678732d872b4b9f19bf26179f6d7423cbc510ea55",
+      "cleanupErrors": [],
+      "harnessReceipt": "work/goal-cycle-95/release/public-guarded-20261202T183752.808616Z/release/receipt.json",
+      "harnessSha256": "991f9caf9067ef4b6395057061faa429e2f02751416cc6a84a6abdf2dc1dc4d7",
+      "completedCounts": {
+        "files": 14,
+        "routes": 0,
+        "missing": 0,
+        "cases": 0
+      },
+      "errorSummary": "apiRequestContext.get: Timeout 30000ms exceeded.",
+      "browserCasesExecuted": 0,
+      "browserClosed": true,
+      "childExitCodes": [
+        1
+      ]
+    },
+    {
+      "kind": "RESOURCE_ADMISSION",
+      "receipt": "work/goal-cycle-95/release/public-guarded-20261202T184853.007644Z/launcher-receipt.json",
+      "sha256": "a46e63cdc86a2827ff0db714f0cf9101c0c7f1ecd180e4f6c35e00750bc382d3",
+      "status": "FAIL",
+      "error": "MonitoringFailure('available RAM below 4.0 GiB admission requirement')",
+      "harnessExit": null,
+      "childrenStarted": 0,
+      "runtimeReceipt": "work/goal-cycle-95/release/public-guarded-20261202T184853.007644Z/runtime/memory-summary.json",
+      "runtimeSha256": "f8ede60b1f93361c2b2aa23f02577ecf3da4ba16d9226f98b693e044aff7d65b",
+      "cleanupErrors": []
+    }
+  ],
+  "preservedHttpOnlyFailures": [
+    {
+      "receipt": "work/goal-cycle-95/release/http-only/run-20261202T183607.860178Z/receipt.json",
+      "sha256": "0f6fa8dc8dcf12e46a9629b3db2a4dac1441e3caf7451b0eb791fc74c2124208",
+      "status": "FAIL_HTTP_ONLY_PUBLIC_INTERACTIONS_PENDING",
+      "completedResponsesInReceipt": 10,
+      "inheritedCompleteResponses": 0,
+      "newCompleteResponses": 10,
+      "partialResponse": {
+        "path": "/assets/index-BgaC24S2.js",
+        "httpStatus": 200,
+        "receivedBytes": 262144,
+        "expectedBytes": 365437,
+        "elapsedSeconds": 34.0168,
+        "completeBodyHashed": false,
+        "error": "HTTP request time budget exceeded"
+      },
+      "overallHttpParity": "INCOMPLETE",
+      "browserOrServerStarted": false,
+      "limit": "Preserved failed HTTP-only evidence; not substituted for the later strict public gate."
+    },
+    {
+      "receipt": "work/goal-cycle-95/release/http-only/continuation/run-20261202T184036.067327Z/receipt.json",
+      "sha256": "fe76e2f1d5ddcf5400f2c15d5948de4f35e9368f89882f0b77402d5c0fe2f3e9",
+      "status": "FAIL_HTTP_ONLY_CONTINUATION_PUBLIC_INTERACTIONS_PENDING",
+      "completedResponsesInReceipt": 12,
+      "inheritedCompleteResponses": 10,
+      "newCompleteResponses": 2,
+      "partialResponse": {
+        "path": "/downloads/clearview-extension-656fb647b9b3d0cde277900ddd06c705a04ebbed801be80b958b840a7b248a93.zip",
+        "httpStatus": 200,
+        "receivedBytes": 327680,
+        "expectedBytes": 465703,
+        "elapsedSeconds": 34.2994,
+        "completeBodyHashed": false,
+        "error": "HTTP request time budget exceeded"
+      },
+      "overallHttpParity": "INCOMPLETE",
+      "browserOrServerStarted": false,
+      "limit": "Preserved failed HTTP-only evidence; not substituted for the later strict public gate."
+    }
+  ],
+  "privateMediaCandidate": {
+    "cycle": 96,
+    "currentPrivateFilmCycle": 90,
+    "movieSha256": "74d00dbee07be2d43648402a6e52041d9d40f338a05afcd2a4321cf832f3a416",
+    "frames": 7284,
+    "qaSamples": 345,
+    "contactSheets": 58,
+    "technicalReceipt": "work/goal-cycle-96/integration/renders/render-20261202T184010.855933Z/REPORT.json",
+    "technicalReceiptSha256": "840e8e8da069eab19b9dee3d1a5ded3adb52917b5fd98d356d2e9d7249eef11c",
+    "independentSampledReview": "work/goal-cycle-96/review/ENCODED_REVIEW.md",
+    "independentSampledReviewSha256": "4b159f7ac552a93931770098a189edc1f044ea53ea1618fce7bcbce72efd69ec",
+    "promotionByThisRelease": false,
+    "fullPlayback": "UNKNOWN",
+    "humanListening": "UNKNOWN",
+    "houseMotionGate": "NOT_PASSED_KNOWN_HOLDS"
+  }
+}
