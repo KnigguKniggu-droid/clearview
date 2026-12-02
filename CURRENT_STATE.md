@@ -1,3 +1,13 @@
+## Cycle68 closure: current Liam demo candidate — December 2 UTC
+
+Runtime source cdf76a64999547a252a9c20226b3beb882436e42 is pushed. Local stage and exact-source archives are verified: 41 served files, eight routes, three missing-resource 404s, current/predecessor medical explicit-opt-in/Apply/exactRestore, 1,419 source files and 25 matching extension payload files. Public app/download remain C49. No new Vercel deployment or exact-source CI success is claimed.
+
+VoiceStudio was closed and reopened normally. The installed Dots-only memory option survived restart. Native generation completed and the corrected Liam paragraph returned one completed cached chapter with zero failures. Offline ASR matches all 65 words, including Three. This does not establish the memory option as the sole reason generation recovered. Human listening remains UNKNOWN.
+
+A separate current-build W3C capture passed Scan43, Locate, Review, Apply3/40 and Restore43, with all 43 tracked source property records restored and all 25 extension payload files unchanged. The new private full demo candidate uses this capture and corrected narration in the 75.4–99.4 second chapter. It is 121.4 seconds, 1920x1080, 60fps, 7,284 frames; full decode/timestamp checks and bounded encoded visual reviews passed. Final encoded audio measures -14.18 LUFS and -1.30 dBTP. SHA256 b44d82a29e30a05820f42bf5a78da1922297bbd7015e70d893c094f58f0b335b. The accepted earlier film remains unchanged. Full-film shot/readability targets and human listening remain pending; this is not complete workflow acceptance.
+
+Work resumed under the user's instruction, but the saved goal API still reports blocked and exposes no resume operation. The same Google conversation, Figma limit, Vercel account refresh, public film hosting and final submission limits remain as previously recorded. Private reports are under work/goal-cycle-68; current media is under the outer work/video-v18-cycle65/narrated-c68/prepared-20261202T040931Z. Earlier entries below record prior cutoffs.
+
 ## Cycle68 applied-result clarity — December 1 Central / December 2 UTC
 
 Locally verified build: cv-039367695b172f24. The extension promotes the actual changed-page-item count and labels smaller category counters Remaining possible issues. Stale reports keep historical wording and no prominent current-change count. Existing full/partial/expired states, source binding, financial opt-in and Restore logic are unchanged. The web already hides its category counters while applied; its layout was not changed. See docs/GOAL_CYCLE_68.md.

@@ -23,6 +23,10 @@ All 25 extension payload files remained byte-identical during the runtime probe.
 
 ## Media and release limits
 
-The accepted Liam 1080p60 film remains unchanged. New framing work alternates actual page overviews and complete detail sections. Its frozen C66 captures are explicitly labelled as historical framing material; they are not proof of this new interface build. Updated narration and current branded captures are required before promotion to a full film.
+The accepted earlier Liam 1080p60 film remains unchanged. A separate private candidate now replaces its extension/export chapter with verified current-build captures and corrected Liam narration. The actual W3C teaching-page sequence passed Scan43, Locate, Review, three nonfinancial page changes / 40 remaining findings and Restore43. All 43 tracked source property records restored and all 25 extension files remained unchanged. This is separate from the fictional local interface probe above.
+
+The corrected 22.4-second narration has an exact 65-word normalized ASR match, including Three. The new full candidate is 121.4 seconds, 1920x1080, 60fps and 7,284 frames. Full decode, frame timing and final encoded audio checks passed; measured loudness is -14.18 LUFS and true peak is -1.30 dBTP. Root reviewed actual encoded chapter and boundary frames. Candidate SHA256: `b44d82a29e30a05820f42bf5a78da1922297bbd7015e70d893c094f58f0b335b`.
+
+The replacement uses authored cuts and holds over genuine current captures. It is not a native60fps continuous browser recording. Earlier export imagery is labelled Earlier prototype. Human listening, reading-time/comprehension validation and the full-film readable/fullscreen/core-flow targets remain pending. The candidate is not publicly hosted or submitted.
 
 Source publication is authorized. Production Vercel deployment remains separately blocked by the pending same-account sign-in refresh. The same Google AI conversation remains reserved pending its connector update. No new Google audit or Figma board update is claimed. Public video hosting, final Devpost submission and eligibility remain pending.
