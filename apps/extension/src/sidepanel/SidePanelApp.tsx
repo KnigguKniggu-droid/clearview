@@ -13,6 +13,7 @@ import { installedBuild } from './installedBuild';
 type Filter = 'all' | 'money' | 'readability';
 type PendingFocus = { requestEpoch: number; trigger: HTMLButtonElement; cancelled: boolean };
 type PendingSourceLookupFocus = Omit<PendingFocus, 'trigger'> & { trigger: HTMLElement };
+type PendingRetryFocus = Omit<PendingFocus, 'requestEpoch'> & { requestEpoch: number | null };
 type PendingLocate = PendingFocus & { targetTabId: number; activating: boolean };
 type LocateSource = (id: string, trigger: HTMLButtonElement) => void;
 type ReportState = { tabId: number; documentToken: string; reportId: string; url: string; report: AuditReport; pageLoading: boolean; selectedMonthlyOptionIds: string[] };
@@ -194,7 +195,7 @@ export function SidePanelApp() {
   const failedLocateFocus = useRef<PendingLocate | null>(null);
   const errorMessage = useRef<HTMLParagraphElement>(null);
   const retryAction = useRef<HTMLButtonElement>(null);
-  const focusAfterLookup = useRef(false);
+  const retryFocus = useRef<PendingRetryFocus | null>(null);
   const focusAfterApply = useRef(false);
   const findingList = useRef<HTMLDivElement>(null);
   const otherPriceList = useRef<HTMLUListElement>(null);
@@ -256,10 +257,10 @@ export function SidePanelApp() {
     void run('scan');
   }
   useEffect(() => {
-    const pendingFocus = () => [recoveryFocus.current, applyFocus.current, locateFocus.current, failedLocateFocus.current, sourceLookupFocus.current];
+    const pendingFocus = () => [recoveryFocus.current, applyFocus.current, locateFocus.current, failedLocateFocus.current, sourceLookupFocus.current, retryFocus.current];
     const cancelFocus = () => { for (const pending of pendingFocus()) if (pending) pending.cancelled = true; };
     const cancelScrollFocus = () => {
-      for (const pending of [locateFocus.current, failedLocateFocus.current, sourceLookupFocus.current]) if (pending) pending.cancelled = true;
+      for (const pending of [locateFocus.current, failedLocateFocus.current, sourceLookupFocus.current, retryFocus.current]) if (pending) pending.cancelled = true;
     };
     const onFocus = (event: FocusEvent) => {
       // Disabling or removing the initiating button can send native focus to the body.
@@ -289,6 +290,7 @@ export function SidePanelApp() {
     return () => {
       recoveryFocus.current = null;
       sourceLookupFocus.current = null;
+      retryFocus.current = null;
       applyFocus.current = null;
       locateFocus.current = null;
       failedLocateFocus.current = null;
@@ -338,21 +340,33 @@ export function SidePanelApp() {
     target.focus();
   }, [tab, error, busy]);
   useEffect(() => {
-    if (!focusAfterLookup.current) return;
-    const target = tab ? scanAction.current : error ? retryAction.current : null;
-    if (target) {
-      focusAfterLookup.current = false;
-      target.focus();
+    const pending = retryFocus.current;
+    if (!pending || pending.requestEpoch === null) return;
+    if (pending.requestEpoch !== epoch.current) {
+      retryFocus.current = null;
+      return;
     }
+    const target = tab ? scanAction.current : error ? retryAction.current : null;
+    if (!target || target.disabled) return;
+    retryFocus.current = null;
+    if (pending.cancelled || document.hidden || !document.hasFocus()) return;
+    const focused = document.activeElement;
+    if (focused !== pending.trigger && focused !== document.body && focused !== document.documentElement) return;
+    target.focus();
   }, [tab, error]);
 
   useEffect(() => {
     let disposed = false;
-    async function updateTab(recoverReviewFocus = false) {
+    let ownedRetryFocus: PendingRetryFocus | null = null;
+    async function updateTab(recoverReviewFocus = false, retryIntent: PendingRetryFocus | null = null) {
       const focused = document.activeElement;
       const review = reviewRegion.current;
       const cancelled = sourceLookupFocus.current?.cancelled === true;
       const request = ++epoch.current;
+      // Only this effect's explicit Retry may acquire the actual lookup epoch.
+      // Later source events clear that intent instead of transferring it.
+      retryFocus.current = ownedRetryFocus = retryIntent;
+      if (retryIntent) retryIntent.requestEpoch = request;
       sourceLookupFocus.current = recoverReviewFocus && !cancelled && !document.hidden && document.hasFocus()
         && focused instanceof HTMLElement && review && !review.hidden && review.contains(focused)
         ? { requestEpoch: request, trigger: focused, cancelled: false }
@@ -392,6 +406,7 @@ export function SidePanelApp() {
       }
     }
     const onActivated = (activeInfo: chrome.tabs.TabActiveInfo) => {
+      if (retryFocus.current) retryFocus.current.cancelled = true;
       if (sourceLookupFocus.current) sourceLookupFocus.current.cancelled = true;
       if (recoveryFocus.current) recoveryFocus.current.cancelled = true;
       if (applyFocus.current) applyFocus.current.cancelled = true;
@@ -417,10 +432,13 @@ export function SidePanelApp() {
     chrome.tabs.onActivated.addListener(onActivated);
     chrome.tabs.onUpdated.addListener(onUpdated);
     chrome.tabs.onRemoved.addListener(onRemoved);
-    void updateTab();
+    const retryIntent = retryFocus.current;
+    void updateTab(false, retryIntent?.requestEpoch === null ? retryIntent : null);
     return () => {
       disposed = true;
       epoch.current += 1;
+      // A new click may already have queued the next effect's unbound intent.
+      if (retryFocus.current === ownedRetryFocus) retryFocus.current = null;
       chrome.tabs.onActivated.removeListener(onActivated);
       chrome.tabs.onUpdated.removeListener(onUpdated);
       chrome.tabs.onRemoved.removeListener(onRemoved);
@@ -628,7 +646,7 @@ export function SidePanelApp() {
       </details>
       {report && <p className="scan-snapshot"><strong>Scanned at <time dateTime={report.timestamp}>{new Date(report.timestamp).toLocaleTimeString()}</time>.</strong> {stale ? 'Scan again before using these results. The page’s current state is unknown.' : 'This report does not update automatically. Scan again after the page changes.'}</p>}
       {report && result?.pageLoading && <p className="scan-snapshot loading-snapshot">{PAGE_LOADING_NOTE}</p>}
-      {error && <div className="error" role="alert" aria-atomic="true"><AlertTriangle size={21} aria-hidden="true" /><div><p>{error}</p>{!tab && <button ref={retryAction} className="retry-page" onClick={() => { focusAfterLookup.current = true; setLookupRetry(current => current + 1); }}>Try finding page again</button>}</div></div>}
+      {error && <div className="error" role="alert" aria-atomic="true"><AlertTriangle size={21} aria-hidden="true" /><div><p>{error}</p>{!tab && <button ref={retryAction} className="retry-page" onClick={event => { retryFocus.current = { requestEpoch: null, trigger: event.currentTarget, cancelled: document.hidden || !document.hasFocus() || document.activeElement !== event.currentTarget }; setLookupRetry(current => current + 1); }}>Try finding page again</button>}</div></div>}
       {exportError && <div className="error export-error" role="alert" aria-atomic="true"><AlertTriangle size={21} aria-hidden="true" /><div><p>{exportError}</p></div></div>}
       <p className="notice" role="status" aria-live="polite" aria-atomic="true">{visibleNotice}{hasLoadingAnnouncement && <span className="sr-only"> {PAGE_LOADING_NOTE}</span>}</p>
       {!report && !error && <section className="intro card"><ShieldCheck size={30} aria-hidden="true" />

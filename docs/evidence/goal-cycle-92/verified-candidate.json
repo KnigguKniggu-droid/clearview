@@ -1,0 +1,337 @@
+{
+  "status": "PASS_VERIFIED_CANDIDATE_PUBLICATION_PENDING",
+  "tests": {
+    "analyzer": 594,
+    "reporting": 59,
+    "extension": 358,
+    "deployment": 29,
+    "total": 1040
+  },
+  "verifyExit": 0,
+  "componentExit": 0,
+  "componentCount": 233,
+  "redExit": 1,
+  "red": {
+    "failed": 2,
+    "passed": 2,
+    "skipped": 219
+  },
+  "source": {
+    "apps\\extension\\src\\sidepanel\\SidePanelApp.tsx": "8449fc975a05083433e3e1d6243418cc24795a20e83e25d4c2f93decc96f1a5d",
+    "apps\\extension\\tests\\sidepanel.test.ts": "17db198c36266c9c50512147f92c9e73b7926fefcdf37e8652c85ff7e548b1e8"
+  },
+  "distribution": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-656fb647b9b3d0cd",
+    "payloadSha256": "656fb647b9b3d0cde277900ddd06c705a04ebbed801be80b958b840a7b248a93",
+    "sha256": "103a39fc516a623932d2e7d2e46da933e5ce5b16404670100735d9c01eb9d9de",
+    "bytes": 465703,
+    "file": "clearview-extension-656fb647b9b3d0cde277900ddd06c705a04ebbed801be80b958b840a7b248a93.zip"
+  },
+  "limits": [
+    "Owner native toolbar current build is UNKNOWN; CUA geometry failed before input.",
+    "Native cases use headless installed Chromium at420px and disclosed API failure/latency simulation.",
+    "No screen-reader speech, human comprehension or whole-WCAG conformance claim.",
+    "V1 harness input setup failure remains retained.",
+    "C90 media remains unchanged; human listening and known holds remain open."
+  ],
+  "native": {
+    "baseline": {
+      "status": "FAIL_NATIVE_ASSERTIONS",
+      "exitCode": 1,
+      "allFourNormalComplete": true,
+      "inputsUnchanged": true,
+      "actions": {
+        "toolbar": 4,
+        "inspectorReload": 4,
+        "retry": 4,
+        "helpTabNavigation": 2,
+        "scan": 0,
+        "review": 0,
+        "apply": 0,
+        "restore": 0,
+        "locate": 0,
+        "export": 0
+      },
+      "cases": [
+        {
+          "name": "success-retained",
+          "status": "PASS",
+          "focusPassed": true,
+          "checks": [
+            {
+              "name": "exact current destination focus",
+              "pass": true
+            },
+            {
+              "name": "connected enabled destination",
+              "pass": true
+            },
+            {
+              "name": "visible and hittable destination",
+              "pass": true
+            },
+            {
+              "name": "same Help retained when selected",
+              "pass": true
+            }
+          ],
+          "runtimeStatus": "PASS_OWNED_RUNTIME",
+          "ownedMembers": 14,
+          "activeAfter": 0,
+          "terminated": 0,
+          "inputsUnchanged": true,
+          "browserClosed": true,
+          "serverClosed": true,
+          "cleanupErrors": [],
+          "receiptSha256": "ce03f164a6dd9c943d9f50f0ff5dbeb5cade121dfae170a8d0f05a30ca040d4c"
+        },
+        {
+          "name": "success-help",
+          "status": "FAIL_RETRY_ATTENTION",
+          "focusPassed": false,
+          "checks": [
+            {
+              "name": "exact current destination focus",
+              "pass": false
+            },
+            {
+              "name": "connected enabled destination",
+              "pass": true
+            },
+            {
+              "name": "visible and hittable destination",
+              "pass": true
+            },
+            {
+              "name": "same Help retained when selected",
+              "pass": false
+            }
+          ],
+          "runtimeStatus": "PASS_OWNED_RUNTIME",
+          "ownedMembers": 14,
+          "activeAfter": 0,
+          "terminated": 0,
+          "inputsUnchanged": true,
+          "browserClosed": true,
+          "serverClosed": true,
+          "cleanupErrors": [],
+          "receiptSha256": "ffd5b6fba36427b3232ba5f18049db7f1ce343c99c0cf4e5d01e1764df78c901"
+        },
+        {
+          "name": "rejection-retained",
+          "status": "PASS",
+          "focusPassed": true,
+          "checks": [
+            {
+              "name": "exact current destination focus",
+              "pass": true
+            },
+            {
+              "name": "connected enabled destination",
+              "pass": true
+            },
+            {
+              "name": "visible and hittable destination",
+              "pass": true
+            },
+            {
+              "name": "same Help retained when selected",
+              "pass": true
+            }
+          ],
+          "runtimeStatus": "PASS_OWNED_RUNTIME",
+          "ownedMembers": 15,
+          "activeAfter": 0,
+          "terminated": 0,
+          "inputsUnchanged": true,
+          "browserClosed": true,
+          "serverClosed": true,
+          "cleanupErrors": [],
+          "receiptSha256": "e85abc2f594cb7373b3c394aec50a7051bd333f544cbc79165562601e68c5482"
+        },
+        {
+          "name": "rejection-help",
+          "status": "FAIL_RETRY_ATTENTION",
+          "focusPassed": false,
+          "checks": [
+            {
+              "name": "exact current destination focus",
+              "pass": false
+            },
+            {
+              "name": "connected enabled destination",
+              "pass": true
+            },
+            {
+              "name": "visible and hittable destination",
+              "pass": true
+            },
+            {
+              "name": "same Help retained when selected",
+              "pass": false
+            }
+          ],
+          "runtimeStatus": "PASS_OWNED_RUNTIME",
+          "ownedMembers": 14,
+          "activeAfter": 0,
+          "terminated": 0,
+          "inputsUnchanged": true,
+          "browserClosed": true,
+          "serverClosed": true,
+          "cleanupErrors": [],
+          "receiptSha256": "fe185ae36c38429a4820df92b5963d475f276aa46f75ad398b66572498be80fc"
+        }
+      ]
+    },
+    "candidate": {
+      "status": "PASS",
+      "exitCode": 0,
+      "allFourNormalComplete": true,
+      "inputsUnchanged": true,
+      "actions": {
+        "toolbar": 4,
+        "inspectorReload": 4,
+        "retry": 4,
+        "helpTabNavigation": 2,
+        "scan": 0,
+        "review": 0,
+        "apply": 0,
+        "restore": 0,
+        "locate": 0,
+        "export": 0
+      },
+      "cases": [
+        {
+          "name": "success-retained",
+          "status": "PASS",
+          "focusPassed": true,
+          "checks": [
+            {
+              "name": "exact current destination focus",
+              "pass": true
+            },
+            {
+              "name": "connected enabled destination",
+              "pass": true
+            },
+            {
+              "name": "visible and hittable destination",
+              "pass": true
+            },
+            {
+              "name": "same Help retained when selected",
+              "pass": true
+            }
+          ],
+          "runtimeStatus": "PASS_OWNED_RUNTIME",
+          "ownedMembers": 15,
+          "activeAfter": 0,
+          "terminated": 0,
+          "inputsUnchanged": true,
+          "browserClosed": true,
+          "serverClosed": true,
+          "cleanupErrors": [],
+          "receiptSha256": "e3b8470859228c85d499917c1df394f3c5daef22d8b1ae2495c12f6b7705be85"
+        },
+        {
+          "name": "success-help",
+          "status": "PASS",
+          "focusPassed": true,
+          "checks": [
+            {
+              "name": "exact current destination focus",
+              "pass": true
+            },
+            {
+              "name": "connected enabled destination",
+              "pass": true
+            },
+            {
+              "name": "visible and hittable destination",
+              "pass": true
+            },
+            {
+              "name": "same Help retained when selected",
+              "pass": true
+            }
+          ],
+          "runtimeStatus": "PASS_OWNED_RUNTIME",
+          "ownedMembers": 15,
+          "activeAfter": 0,
+          "terminated": 0,
+          "inputsUnchanged": true,
+          "browserClosed": true,
+          "serverClosed": true,
+          "cleanupErrors": [],
+          "receiptSha256": "d3fb60170f5ac54a9ccda9381a0b13ae311b222d5a969dc000970157fc3524ae"
+        },
+        {
+          "name": "rejection-retained",
+          "status": "PASS",
+          "focusPassed": true,
+          "checks": [
+            {
+              "name": "exact current destination focus",
+              "pass": true
+            },
+            {
+              "name": "connected enabled destination",
+              "pass": true
+            },
+            {
+              "name": "visible and hittable destination",
+              "pass": true
+            },
+            {
+              "name": "same Help retained when selected",
+              "pass": true
+            }
+          ],
+          "runtimeStatus": "PASS_OWNED_RUNTIME",
+          "ownedMembers": 15,
+          "activeAfter": 0,
+          "terminated": 0,
+          "inputsUnchanged": true,
+          "browserClosed": true,
+          "serverClosed": true,
+          "cleanupErrors": [],
+          "receiptSha256": "1efc675c1ee15ddec0522ed1e9b75074ddc0333081786b515b9120fe21a1bb3c"
+        },
+        {
+          "name": "rejection-help",
+          "status": "PASS",
+          "focusPassed": true,
+          "checks": [
+            {
+              "name": "exact current destination focus",
+              "pass": true
+            },
+            {
+              "name": "connected enabled destination",
+              "pass": true
+            },
+            {
+              "name": "visible and hittable destination",
+              "pass": true
+            },
+            {
+              "name": "same Help retained when selected",
+              "pass": true
+            }
+          ],
+          "runtimeStatus": "PASS_OWNED_RUNTIME",
+          "ownedMembers": 14,
+          "activeAfter": 0,
+          "terminated": 0,
+          "inputsUnchanged": true,
+          "browserClosed": true,
+          "serverClosed": true,
+          "cleanupErrors": [],
+          "receiptSha256": "c0da80406cdfb2fc3c5d30d2389c3bd387054976a14141521abc6760fa614fa9"
+        }
+      ]
+    }
+  }
+}

@@ -251,6 +251,7 @@ it.each(['1.0.0', '1.0.0 (cv-ABCDEF0123456789)', '2.0.0 (cv-0123456789abcdef)', 
 });
 
 it.each([false, true])('retries a failed initial page lookup without scanning automatically (bound=%s)', async bound => {
+  vi.spyOn(document, 'hasFocus').mockReturnValue(true);
   const target = { id: bound ? 17 : 1, title: 'Checkout', url: 'https://example.test/checkout' };
   if (bound) {
     window.history.replaceState(null, '', '/?targetTabId=17');
@@ -267,6 +268,7 @@ it.each([false, true])('retries a failed initial page lookup without scanning au
   if (bound) expect(document.querySelector('.error p')?.textContent).toBe('ClearView could not reach the original page. If it is still open, select Try finding page again. If you closed it, open a webpage and select the ClearView toolbar icon.');
   expect(sendMessage).not.toHaveBeenCalled();
   expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+  await act(async () => { document.querySelector<HTMLButtonElement>('.retry-page')!.focus(); });
   await click('.retry-page');
   expect(document.querySelector('.error')).toBeNull();
   expect(document.querySelector('.page-context strong')?.textContent).toBe('Checkout');
@@ -284,12 +286,171 @@ it.each([false, true])('retries a failed initial page lookup without scanning au
   expect(sendMessage.mock.calls.at(-1)![0]).toBe(target.id);
 });
 
+async function c92PendingRetry() {
+  // This models a foreground panel and a pending Chrome API response, not native input.
+  const hasFocus = vi.spyOn(document, 'hasFocus').mockReturnValue(true);
+  const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(false);
+  window.history.replaceState(null, '', '/?targetTabId=17');
+  const source = { id: 17, windowId: 1, title: 'Original checkout', url: 'https://example.test/checkout' } as chrome.tabs.Tab;
+  let resolveLookup!: (tab: chrome.tabs.Tab) => void;
+  let rejectLookup!: (error: Error) => void;
+  const pendingLookup = new Promise<chrome.tabs.Tab>((resolve, reject) => { resolveLookup = resolve; rejectLookup = reject; });
+  const get = vi.fn().mockRejectedValueOnce(new Error('Temporary lookup failure')).mockReturnValueOnce(pendingLookup);
+  chrome.tabs.get = get;
+  sendMessage.mockClear();
+  vi.mocked(chrome.scripting.executeScript).mockClear();
+  vi.mocked(chrome.tabs.query).mockClear();
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'c92-delayed-explicit-retry' })); });
+  const retry = document.querySelector<HTMLButtonElement>('.retry-page')!;
+  const help = document.querySelector<HTMLElement>('.how-to-help > summary')!;
+  expect(retry).not.toBeNull();
+  await act(async () => { retry.focus(); });
+  expect(document.activeElement).toBe(retry);
+  await click('.retry-page');
+  expect(retry.isConnected).toBe(false);
+  expect(document.querySelector('.retry-page')).toBeNull();
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')!.disabled).toBe(true);
+  expect(document.activeElement).toBe(document.body);
+  return { source, get, help, hasFocus, hidden, resolveLookup, rejectLookup };
+}
+
+it.each([
+  { outcome: 'success', attention: 'Help' },
+  { outcome: 'failure', attention: 'Help' },
+  { outcome: 'success', attention: 'untouched' },
+  { outcome: 'failure', attention: 'untouched' },
+] as const)('C92 delayed explicit Retry: $outcome with $attention attention', async ({ outcome, attention }) => {
+  const { source, get, help, resolveLookup, rejectLookup } = await c92PendingRetry();
+  if (attention === 'Help') {
+    await act(async () => { help.focus(); });
+    expect(document.activeElement).toBe(help);
+  }
+  await act(async () => {
+    if (outcome === 'success') resolveLookup(source);
+    else rejectLookup(new Error('Temporary lookup failure'));
+  });
+  const scan = document.querySelector<HTMLButtonElement>('.scan-button')!;
+  const nextRetry = document.querySelector<HTMLButtonElement>('.retry-page');
+  expect(get.mock.calls).toEqual([[17], [17]]);
+  expect(chrome.tabs.query).not.toHaveBeenCalled();
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+  expect(document.querySelector('#summary-title, #change-review, .apply-button')).toBeNull();
+  expect(document.querySelector('.how-to-help > summary')).toBe(help);
+  if (outcome === 'success') {
+    expect(document.querySelector('.page-context strong')?.textContent).toBe(source.title);
+    expect(scan.disabled).toBe(false);
+    expect(document.querySelector('.error')).toBeNull();
+    expect(nextRetry).toBeNull();
+  } else {
+    expect(scan.disabled).toBe(true);
+    expect(nextRetry).not.toBeNull();
+    expect(document.querySelector('.error p')?.textContent).toContain('could not reach the original page');
+  }
+  expect(document.activeElement).toBe(attention === 'Help' ? help : outcome === 'success' ? scan : nextRetry);
+});
+
+it.each(['Tab', 'nonzero wheel', 'scroll key', 'outside pointer', 'window blur', 'hidden', 'other tab'] as const)(
+  'C92 delayed explicit Retry cancels recovery after %s and permits a fresh Retry', async movement => {
+    const pending = await c92PendingRetry();
+    await act(async () => {
+      if (movement === 'Tab' || movement === 'scroll key') {
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: movement === 'Tab' ? 'Tab' : 'PageDown', bubbles: true }));
+      } else if (movement === 'nonzero wheel') {
+        document.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, bubbles: true }));
+      } else if (movement === 'outside pointer') {
+        pending.help.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+      } else if (movement === 'window blur') {
+        pending.hasFocus.mockReturnValue(false);
+        window.dispatchEvent(new Event('blur'));
+        pending.hasFocus.mockReturnValue(true);
+      } else if (movement === 'hidden') {
+        pending.hidden.mockReturnValue(true);
+        document.dispatchEvent(new Event('visibilitychange'));
+        pending.hidden.mockReturnValue(false);
+      } else {
+        const activated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls.at(-1)![0];
+        activated({ tabId: 99, windowId: 1 });
+      }
+    });
+    await act(async () => { pending.rejectLookup(new Error('Temporary lookup failure')); });
+    const retry = document.querySelector<HTMLButtonElement>('.retry-page')!;
+    expect(retry).not.toBeNull();
+    expect(document.activeElement).toBe(document.body);
+    expect(pending.get.mock.calls).toEqual([[17], [17]]);
+    expect(sendMessage).not.toHaveBeenCalled();
+    expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+    pending.get.mockResolvedValueOnce(pending.source);
+    await act(async () => { retry.focus(); });
+    await click('.retry-page');
+    expect(document.activeElement).toBe(document.querySelector('.scan-button'));
+    expect(document.querySelector<HTMLButtonElement>('.scan-button')!.disabled).toBe(false);
+    expect(pending.get.mock.calls).toEqual([[17], [17], [17]]);
+    expect(chrome.tabs.query).not.toHaveBeenCalled();
+    expect(sendMessage).not.toHaveBeenCalled();
+    expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+  }
+);
+
+it('C92 delayed explicit Retry ignores a zero-delta wheel without discarding its focus intent', async () => {
+  const pending = await c92PendingRetry();
+  await act(async () => { document.dispatchEvent(new WheelEvent('wheel', { deltaX: 0, deltaY: 0, deltaZ: 0, bubbles: true })); });
+  await act(async () => { pending.resolveLookup(pending.source); });
+  expect(document.activeElement).toBe(document.querySelector('.scan-button'));
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+});
+
+it('C92 delayed explicit Retry cannot transfer its focus intent to a replacement panel', async () => {
+  const pending = await c92PendingRetry();
+  const replacement = { ...pending.source, id: 23, title: 'Replacement source', url: 'https://example.test/replacement' };
+  window.history.replaceState(null, '', '/?targetTabId=23');
+  pending.get.mockResolvedValueOnce(replacement);
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'c92-replacement-panel' })); });
+  const help = document.querySelector<HTMLElement>('.how-to-help > summary')!;
+  await act(async () => { help.focus(); });
+  await act(async () => { pending.resolveLookup(pending.source); });
+  expect(document.activeElement).toBe(help);
+  expect(document.querySelector('.page-context strong')?.textContent).toBe(replacement.title);
+  expect(pending.get.mock.calls).toEqual([[17], [17], [23]]);
+  expect(chrome.tabs.query).not.toHaveBeenCalled();
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+});
+
+it('C92 delayed explicit Retry cannot transfer its focus intent to a later active-tab lookup', async () => {
+  vi.spyOn(document, 'hasFocus').mockReturnValue(true);
+  vi.spyOn(document, 'hidden', 'get').mockReturnValue(false);
+  let resolveRetry!: (tabs: chrome.tabs.Tab[]) => void;
+  const pendingRetry = new Promise<chrome.tabs.Tab[]>(resolve => { resolveRetry = resolve; });
+  const next = { id: 23, windowId: 1, title: 'New active page', url: 'https://example.test/new' } as chrome.tabs.Tab;
+  vi.mocked(chrome.tabs.query).mockReset().mockRejectedValueOnce(new Error('Temporary lookup failure'))
+    .mockReturnValueOnce(pendingRetry).mockResolvedValueOnce([next]);
+  sendMessage.mockClear();
+  vi.mocked(chrome.scripting.executeScript).mockClear();
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'c92-active-tab-retry' })); });
+  await act(async () => { document.querySelector<HTMLButtonElement>('.retry-page')!.focus(); });
+  await click('.retry-page');
+  const activated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls.at(-1)![0];
+  await act(async () => { activated({ tabId: next.id!, windowId: 1 }); });
+  expect(document.querySelector('.page-context strong')?.textContent).toBe(next.title);
+  expect(document.activeElement).toBe(document.body);
+  await act(async () => { resolveRetry([{ id: 17, windowId: 1, title: 'Late old page', url: 'https://example.test/old' } as chrome.tabs.Tab]); });
+  expect(document.querySelector('.page-context strong')?.textContent).toBe(next.title);
+  expect(document.activeElement).toBe(document.body);
+  expect(chrome.tabs.query).toHaveBeenCalledTimes(3);
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+});
+
 it('keeps a failed bound lookup on the original source instead of switching to a working active tab', async () => {
+  vi.spyOn(document, 'hasFocus').mockReturnValue(true);
   window.history.replaceState(null, '', '/?targetTabId=17');
   chrome.tabs.get = vi.fn().mockRejectedValue(new Error('No tab with id: 17'));
   await act(async () => { root.render(createElement(SidePanelApp, { key: 'missing-bound-source' })); });
   vi.mocked(chrome.tabs.query).mockClear();
   sendMessage.mockClear();
+  await act(async () => { document.querySelector<HTMLButtonElement>('.retry-page')!.focus(); });
   await click('.retry-page');
   expect(chrome.tabs.get).toHaveBeenCalledTimes(2);
   expect(chrome.tabs.get).toHaveBeenLastCalledWith(17);
@@ -2557,6 +2718,7 @@ it('C86 disabled Scan does not take later Help attention when source lookup fail
 });
 
 it('C86 disabled Scan restores its bound ready label after explicit transient Retry without auto-scanning', async () => {
+  vi.spyOn(document, 'hasFocus').mockReturnValue(true);
   window.history.replaceState(null, '', '/?targetTabId=17');
   const source = { id: 17, windowId: 1, title: 'Checkout', url: 'https://example.test/checkout' };
   const get = vi.fn().mockRejectedValueOnce(new Error('Temporary lookup failure')).mockResolvedValue(source);
@@ -2571,6 +2733,7 @@ it('C86 disabled Scan restores its bound ready label after explicit transient Re
   expect(document.querySelector('.retry-page')?.textContent).toBe('Try finding page again');
   expect(sendMessage).not.toHaveBeenCalled();
   expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+  await act(async () => { document.querySelector<HTMLButtonElement>('.retry-page')!.focus(); });
   await click('.retry-page');
   expect(get).toHaveBeenCalledTimes(2);
   expect(get.mock.calls.every(([id]) => id === 17)).toBe(true);
