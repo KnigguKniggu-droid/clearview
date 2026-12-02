@@ -1,3 +1,9 @@
+# Cycle86 verified candidate — December 2, 2026 UTC
+
+Goal ACTIVE. C86 now labels an unavailable Scan explicitly and removes the transitional active border while disabled. Build cv-c67dcef6724e7a3b passed1023 full checks, lint/types/build/package, and all4 fresh-session native cases/18Scan/21copy-geometry checks. Actual420/320images were inspected; original Google AI conversation re-audited those exact captures and found the previous visual concern resolved. Treat its response as critique only. The baseline failed all4 expected Scan checks. Original combined-browser RSS/transition failures remain preserved. Financial/source/focus/Help/Restore logic unchanged.
+
+Read docs/GOAL_CYCLE_86.md and docs/evidence/goal-cycle-86/verified-candidate.json. Candidate source commit,CI and release gates are pending. C85 is still the verified public runtime. Final independent visual/evidence review is finishing. Native V2 PASS is work/goal-cycle-86/browser/v2/native-run/batch-2026-12-02T15-45-30.786756Z; all owned processes closed. No heavy process is running. C80/C81 and their perceptual limits remain unchanged. Earlier entries below are historical.
+
 # Cycle85 published and publicly verified — December 2, 2026 UTC
 
 Goal ACTIVE after user resumption. Source549f88a8421405c6ced02690aa0e6ffe02a37b71 / buildcv-ee0bbceab82da282 is deployed Ready and publicly verified. Exact CI46893752793 passed21steps. The original frozen public gate public-guarded-20261202T153155.325245Z passed40files/8routes/3missing/2current-C84financialcases; all7ownedprocesses closed, browser closed, input/HEAD bindings unchanged. Session19318 is terminal exit0. No redeployment or guard change. The local memory constraint resolved naturally; earlier admission failure and HTTP-only proof remain preserved.

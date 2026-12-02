@@ -2458,3 +2458,124 @@ it('C84 source closure delivers owned recovery after lookup timeout and ignores 
   expect(pending.get).toHaveBeenCalledTimes(1);
   expect(chrome.tabs.query).not.toHaveBeenCalled();
 });
+
+it('C86 disabled Scan labels pending and closed-source states without changing Retry authority', async () => {
+  const pending = await c84PendingSourceClosure();
+  const scan = document.querySelector<HTMLButtonElement>('.scan-button')!;
+  try {
+    expect(scan.disabled).toBe(true);
+    expect(scan.textContent).toBe('Scan unavailable');
+    expect(scan.getAttribute('aria-label')).toBeNull();
+    expect(scan.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+    await click('.scan-button');
+    expect(sendMessage.mock.calls.map(([id, request]) => [id, request.action])).toEqual([[17, 'scan']]);
+    expect(chrome.scripting.executeScript).toHaveBeenCalledTimes(1);
+  } finally {
+    await act(async () => { pending.rejectLookup(new Error('No tab with id: 17')); });
+  }
+  const retry = document.querySelector<HTMLButtonElement>('.retry-page')!;
+  expect(scan.textContent).toBe('Scan unavailable');
+  expect(scan.disabled).toBe(true);
+  expect(retry.textContent).toBe('Try finding page again');
+  expect(document.activeElement).toBe(retry);
+  pending.get.mockRejectedValueOnce(new Error('No tab with id: 17'));
+  await click('.retry-page');
+  expect(pending.get).toHaveBeenCalledTimes(2);
+  expect(pending.get.mock.calls.every(([id]) => id === 17)).toBe(true);
+  expect(chrome.tabs.query).not.toHaveBeenCalled();
+  expect(retry.isConnected).toBe(false);
+  const currentRetry = document.querySelector<HTMLButtonElement>('.retry-page')!;
+  expect(currentRetry).not.toBeNull();
+  expect(currentRetry.isConnected).toBe(true);
+  expect(currentRetry.disabled).toBe(false);
+  expect(currentRetry.textContent).toBe('Try finding page again');
+  expect(document.activeElement).toBe(currentRetry);
+  expect(scan.textContent).toBe('Scan unavailable');
+  expect(scan.disabled).toBe(true);
+  expect(sendMessage.mock.calls.map(([id, request]) => [id, request.action])).toEqual([[17, 'scan']]);
+  expect(chrome.scripting.executeScript).toHaveBeenCalledTimes(1);
+});
+
+it('C86 disabled Scan preserves ready, busy and rescan labels in active, bound and popup modes', async () => {
+  for (const mode of ['active', 'bound', 'popup'] as const) {
+    const bound = mode !== 'active';
+    window.history.replaceState(null, '', bound ? '/?targetTabId=17' + (mode === 'popup' ? '&presentation=popup' : '') : '/');
+    chrome.tabs.get = vi.fn().mockResolvedValue({ id: 17, windowId: 1, title: 'Checkout', url: 'https://example.test/checkout' });
+    sendMessage.mockClear();
+    vi.mocked(chrome.scripting.executeScript).mockClear();
+    await act(async () => { root.render(createElement(SidePanelApp, { key: 'c86-labels-' + mode })); });
+    const scan = document.querySelector<HTMLButtonElement>('.scan-button')!;
+    const readyLabel = bound ? 'Scan this page' : 'Scan active tab';
+    expect(scan.disabled).toBe(false);
+    expect(scan.textContent).toBe(readyLabel);
+    expect(document.querySelector('.how-to-help li:first-child strong')?.textContent).toBe(readyLabel + '.');
+    expect(sendMessage).not.toHaveBeenCalled();
+    expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+    let finishScan!: (value: GuardResponse) => void;
+    sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finishScan = resolve; }));
+    await click('.scan-button');
+    try {
+      expect(scan.disabled).toBe(true);
+      expect(scan.textContent).toBe('Checking this page…');
+      expect(document.querySelector('.how-to-help li:first-child')?.textContent).toBe('Checking this page… Wait for the result before starting another scan.');
+      await click('.scan-button');
+      expect(sendMessage.mock.calls.map(([id, request]) => [id, request.action])).toEqual([[bound ? 17 : 1, 'scan']]);
+    } finally {
+      await act(async () => { finishScan(response()); });
+    }
+    expect(scan.disabled).toBe(false);
+    expect(scan.textContent).toBe('Scan this page again');
+    expect(document.querySelector('.how-to-help li:first-child strong')?.textContent).toBe('Scan this page again.');
+    expect(chrome.scripting.executeScript).toHaveBeenCalledTimes(1);
+    await click('.safe-button');
+    expect(document.querySelector<HTMLInputElement>('#change-review [data-rule="DP-001"] input')?.checked).toBe(false);
+    expect(sendMessage.mock.calls.map(([id, request]) => [id, request.action])).toEqual([[bound ? 17 : 1, 'scan']]);
+  }
+});
+
+it('C86 disabled Scan does not take later Help attention when source lookup fails', async () => {
+  const pending = await c84PendingSourceClosure();
+  await act(async () => { pending.help.focus(); });
+  expect(document.activeElement).toBe(pending.help);
+  await act(async () => { pending.rejectLookup(new Error('No tab with id: 17')); });
+  const scan = document.querySelector<HTMLButtonElement>('.scan-button')!;
+  expect(scan.disabled).toBe(true);
+  expect(scan.textContent).toBe('Scan unavailable');
+  expect(document.querySelector('.how-to-help > summary')).toBe(pending.help);
+  expect(document.activeElement).toBe(pending.help);
+  expect(document.querySelector('.retry-page')?.textContent).toBe('Try finding page again');
+  expect(sendMessage.mock.calls.map(([id, request]) => [id, request.action])).toEqual([[17, 'scan']]);
+  expect(chrome.scripting.executeScript).toHaveBeenCalledTimes(1);
+  expect(chrome.tabs.query).not.toHaveBeenCalled();
+});
+
+it('C86 disabled Scan restores its bound ready label after explicit transient Retry without auto-scanning', async () => {
+  window.history.replaceState(null, '', '/?targetTabId=17');
+  const source = { id: 17, windowId: 1, title: 'Checkout', url: 'https://example.test/checkout' };
+  const get = vi.fn().mockRejectedValueOnce(new Error('Temporary lookup failure')).mockResolvedValue(source);
+  chrome.tabs.get = get;
+  sendMessage.mockClear();
+  vi.mocked(chrome.scripting.executeScript).mockClear();
+  vi.mocked(chrome.tabs.query).mockClear();
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'c86-transient-retry' })); });
+  const scan = document.querySelector<HTMLButtonElement>('.scan-button')!;
+  expect(scan.disabled).toBe(true);
+  expect(scan.textContent).toBe('Scan unavailable');
+  expect(document.querySelector('.retry-page')?.textContent).toBe('Try finding page again');
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+  await click('.retry-page');
+  expect(get).toHaveBeenCalledTimes(2);
+  expect(get.mock.calls.every(([id]) => id === 17)).toBe(true);
+  expect(chrome.tabs.query).not.toHaveBeenCalled();
+  expect(scan.disabled).toBe(false);
+  expect(scan.textContent).toBe('Scan this page');
+  expect(document.activeElement).toBe(scan);
+  expect(document.querySelector('.retry-page')).toBeNull();
+  expect(document.querySelector('.how-to-help li:first-child strong')?.textContent).toBe('Scan this page.');
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+  await click('.scan-button');
+  expect(sendMessage.mock.calls.map(([id, request]) => [id, request.action])).toEqual([[17, 'scan']]);
+  expect(chrome.scripting.executeScript).toHaveBeenCalledTimes(1);
+});

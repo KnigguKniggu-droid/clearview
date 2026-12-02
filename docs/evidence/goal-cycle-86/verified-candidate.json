@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "cycle": 86,
+  "status": "VERIFIED_CANDIDATE_NOT_RELEASED",
+  "verificationDate": "2026-12-02",
+  "publication": {
+    "candidateSourceCommit": null,
+    "releaseGate": "PENDING",
+    "currentPublicCycleAtVerification": 85
+  },
+  "candidate": {
+    "build": "cv-c67dcef6724e7a3b",
+    "payloadSha256": "c67dcef6724e7a3b11d6b37847d97504fc5076b3135f07f6557a67941371b708",
+    "sourceParent": "98eb513",
+    "uncommittedAtVerification": true,
+    "publicDownloadZip": {
+      "bytes": 465367,
+      "sha256": "69e0ba8e314de7c7f7c25bc50175fe832989098597fccf1a7016ffd2310bf149"
+    },
+    "sourceHashes": {
+      "apps/extension/src/sidepanel/SidePanelApp.tsx": "65188b7ae3831025b8d055e0b34cf38cd6efc32657e706c93f1813c718cbfb5c",
+      "apps/extension/src/sidepanel/index.css": "81eb531a7fd3d4deac100a76f49f56f57ea77d9fcc77bbbd7ba099162c137bd9",
+      "apps/extension/tests/sidepanel.test.ts": "497ddcf491678548f94508678fbc970ebf44bc5d923842ae3f17c2cab21f6855"
+    }
+  },
+  "change": {
+    "labelPriority": [
+      "busy: Checking this page…",
+      "no bound ready page: Scan unavailable",
+      "ready: existing Scan this page / Scan this page again"
+    ],
+    "disabledBorder": "#64748B",
+    "disabledTransition": "none",
+    "scope": "Displayed Scan label and disabled appearance only; source identity, disabled predicate, handlers, focus, permissions, financial defaults and Restore logic unchanged."
+  },
+  "verification": {
+    "full": {
+      "command": "npm run verify",
+      "exitCode": 0,
+      "analyzer": 594,
+      "reporting": 59,
+      "extension": 341,
+      "deployment": 29,
+      "total": 1023,
+      "lint": "PASS",
+      "typecheck": "PASS",
+      "build": "PASS",
+      "package": "PASS"
+    },
+    "privateComponent": {
+      "baselineSelected": 4,
+      "baselineFailed": 3,
+      "baselinePassed": 1,
+      "baselineUnselected": 215,
+      "candidatePassed": 229,
+      "candidateFailed": 0,
+      "sidepanel": 219,
+      "targetTab": 10,
+      "scope": "Private component copies. No native CSS/AX evidence from these unit results.",
+      "preservedVerifierFailure": "Initial candidate228/229. The old Retry node disconnects during explicit Retry; corrected verifier requires the current connected/enabled Retry and exact focus. Product bytes were unchanged for that test correction."
+    },
+    "installedBaseline": {
+      "build": "cv-ee0bbceab82da282",
+      "status": "FAIL_NATIVE_ASSERTIONS",
+      "exitCode": 1,
+      "cases": 4,
+      "scanAppearanceFailed": 4,
+      "focusPassed": 4,
+      "copyPassed": 4,
+      "allFourNormalComplete": true,
+      "inputsUnchanged": true
+    },
+    "installedCandidate": {
+      "status": "PASS",
+      "exitCode": 0,
+      "caseMethod": "Four sequential fresh Playwright-installed headless Chromium sessions with the actual unpacked extension; one owned Windows Job and guard per case.",
+      "cases": [
+        {
+          "name": "closed-retained",
+          "status": "PASS",
+          "focusControl": ".retry-page",
+          "exactFocus": true,
+          "focusControlFullyVisible": true,
+          "focusCenterHit": true,
+          "copyChecksPassed": 9,
+          "scanChecksPassed": 6,
+          "windowsJobMembers": 15,
+          "observedMembers": 15,
+          "activeMembers": 0,
+          "terminatedMembers": 0,
+          "unobservedShortLivedMembers": 0,
+          "adapterExit": 0,
+          "runtimeStatus": "PASS_OWNED_RUNTIME",
+          "cleanupErrors": [],
+          "minimumAvailableBytes": 5370236928,
+          "minimumCommitHeadroomBytes": 18098462720,
+          "maximumSampledOwnedRssBytes": 1042325504
+        },
+        {
+          "name": "closed-help",
+          "status": "PASS",
+          "focusControl": ".how-to-help > summary",
+          "exactFocus": true,
+          "focusControlFullyVisible": true,
+          "focusCenterHit": true,
+          "copyChecksPassed": 4,
+          "scanChecksPassed": 4,
+          "windowsJobMembers": 15,
+          "observedMembers": 15,
+          "activeMembers": 0,
+          "terminatedMembers": 0,
+          "unobservedShortLivedMembers": 0,
+          "adapterExit": 0,
+          "runtimeStatus": "PASS_OWNED_RUNTIME",
+          "cleanupErrors": [],
+          "minimumAvailableBytes": 5338484736,
+          "minimumCommitHeadroomBytes": 18060791808,
+          "maximumSampledOwnedRssBytes": 1049186304
+        },
+        {
+          "name": "navigated-retained",
+          "status": "PASS",
+          "focusControl": ".scan-button",
+          "exactFocus": true,
+          "focusControlFullyVisible": true,
+          "focusCenterHit": true,
+          "copyChecksPassed": 4,
+          "scanChecksPassed": 4,
+          "windowsJobMembers": 14,
+          "observedMembers": 14,
+          "activeMembers": 0,
+          "terminatedMembers": 0,
+          "unobservedShortLivedMembers": 0,
+          "adapterExit": 0,
+          "runtimeStatus": "PASS_OWNED_RUNTIME",
+          "cleanupErrors": [],
+          "minimumAvailableBytes": 5107171328,
+          "minimumCommitHeadroomBytes": 17833611264,
+          "maximumSampledOwnedRssBytes": 1083363328
+        },
+        {
+          "name": "navigated-help",
+          "status": "PASS",
+          "focusControl": ".how-to-help > summary",
+          "exactFocus": true,
+          "focusControlFullyVisible": true,
+          "focusCenterHit": true,
+          "copyChecksPassed": 4,
+          "scanChecksPassed": 4,
+          "windowsJobMembers": 14,
+          "observedMembers": 14,
+          "activeMembers": 0,
+          "terminatedMembers": 0,
+          "unobservedShortLivedMembers": 0,
+          "adapterExit": 0,
+          "runtimeStatus": "PASS_OWNED_RUNTIME",
+          "cleanupErrors": [],
+          "minimumAvailableBytes": 4989984768,
+          "minimumCommitHeadroomBytes": 17750716416,
+          "maximumSampledOwnedRssBytes": 1042128896
+        }
+      ],
+      "scanChecksPassed": 18,
+      "scanChecksTotal": 18,
+      "copyChecksPassed": 21,
+      "copyChecksTotal": 21,
+      "disabledObservations": 8,
+      "disabledAXName": "Scan unavailable",
+      "disabledAXAndDOMState": true,
+      "disabledFontSizeCssPx": 16,
+      "disabledOpaqueCssTextContrastRatio": 8.3252023126051,
+      "disabledForeground": "#374151",
+      "disabledFill": "#E5E7EB",
+      "allDisabledBordersMatchNeutral": true,
+      "retainedControlWidthsCssPx": [
+        420,
+        320
+      ],
+      "trustedSameSourceRetryCount": 1,
+      "sourceEventTypes": [
+        "actual tab removal",
+        "actual source navigation"
+      ],
+      "controlledConditions": [
+        "sidePanel.open capability rejection",
+        "one-shot delay before invoking the exact real tabs.get; original result/error preserved"
+      ],
+      "actionTotals": {
+        "toolbar": 4,
+        "scan": 4,
+        "review": 4,
+        "sourceClose": 2,
+        "sourceNavigation": 2,
+        "helpClick": 2,
+        "retry": 1,
+        "apply": 0,
+        "restore": 0,
+        "locate": 0,
+        "export": 0
+      },
+      "sourceSafety": {
+        "financialProposalUnchecked": true,
+        "sourceFieldEvents": 0,
+        "onlyOneSetupScanPerCase": true,
+        "staleReportReviewApplyExportRemoved": true,
+        "noActiveTabFallbackDuringRetry": true,
+        "closedSourceDomAfterRemoval": "UNAVAILABLE; last live snapshot and observed events retained"
+      },
+      "browserAndServerClosedAllCases": true,
+      "allInputsUnchanged": true,
+      "guardPolicy": {
+        "admissionAvailableBytes": 4294967296,
+        "admissionCommitHeadroomBytes": 3221225472,
+        "maximumOwnedRssBytes": 1342177280,
+        "sustainedAvailableFloorBytes": 2147483648,
+        "sustainedSeconds": 0.5,
+        "immediateAvailableFloorBytes": 1610612736,
+        "immediateCommitHeadroomBytes": 1610612736,
+        "sampleIntervalSeconds": 0.1
+      },
+      "minimumAvailableBytes": 4989984768,
+      "minimumCommitHeadroomBytes": 17750716416,
+      "maximumSampledOwnedRssBytes": 1083363328,
+      "runtimeCleanupErrors": [],
+      "sourceAdapterBindingsChecked": 48,
+      "sourceAdapterBindingsMatched": 48,
+      "productSourceInventoryEntries": 29,
+      "distributionFilesChecked": 25,
+      "distributionFilesMatched": 25
+    }
+  },
+  "preservedFailures": [
+    {
+      "scope": "First installed candidate, one persistent browser",
+      "status": "FAIL",
+      "reason": "Owned RSS cap",
+      "maximumSampledOwnedRssBytes": 1345597440,
+      "limitBytes": 1342177280,
+      "completedCaseFiles": 3,
+      "observation": "All three exposed pending disabled-border transition; later settled borders passed. No fourth case or terminal flow success is claimed."
+    },
+    {
+      "scope": "Native V2 static preflight",
+      "status": "BLOCKED_THEN_CORRECTED_BEFORE_RUN",
+      "corrections": [
+        "Use exact PASS_OWNED_RUNTIME status.",
+        "Correlate actual adapter exit and terminal flow status/exitCode with the case result."
+      ],
+      "originalAssertions": "Exact helper/case text retained after CRLF-to-LF normalization."
+    }
+  ],
+  "limitations": [
+    "Four fresh sessions do not prove four-case persistent-browser lifetime or lower product memory usage.",
+    "Busy-state priority and transient Retry control include component-test evidence; the native fixture does not hold a busy Scan.",
+    "Enabled-state border transitions are recorded, not certified by the neutral disabled-border assertion.",
+    "Measured opaque CSS text contrast and AX state are not screen-reader speech or full WCAG/AAA certification.",
+    "No owner-profile Chrome, physical-window focus, all viewport/zoom or human comprehension claim.",
+    "No media change, test rerun or publication was performed by the documentation reviewer."
+  ],
+  "privateReceiptHashes": {
+    "work/goal-cycle-86/BUILD_READY_V3.json": "4f352a5300f78d2cffa358f796180a1f8fe2036134850e0b71acdd37b4cf8243",
+    "work/goal-cycle-86/verify-v3.log": "eb22c423211b4e74b558e92feb877a17a785e57e58f3439f8db00f68924aee4a",
+    "work/goal-cycle-86/verify-v3-exit.txt": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "work/goal-cycle-86/component-proof-v2/EXECUTION.json": "c08bc292fb91982ae30847e82d1c0be9d52fbeb11bd2255770b2f9150b71d99f",
+    "work/goal-cycle-86/browser/v2/PREPARATION.json": "53beea281a86bb6119c4cd7cabf59ca6b5f528725af5927d0bab4caab6304208",
+    "work/goal-cycle-86/browser/v2/candidate-bindings.json": "f0e0356bc003850817bcd01f068ae2694ad40f6000e082a3c75d192f5a3a40e6",
+    "work/goal-cycle-86/browser/v2/baseline-bindings.json": "ee891e168b66586f08e78096af2f5a3c5d22dab023a6f90010826684c44708ec",
+    "work/goal-cycle-86/browser/v2/native-run/batch-2026-12-02T15-45-09.485466Z/AGGREGATE.json": "3038b98615542cbc3248255feff53600b375a32521b74f9d64e215541e0920d4",
+    "work/goal-cycle-86/browser/v2/native-run/batch-2026-12-02T15-45-30.786756Z/AGGREGATE.json": "5ae1f4d518e340f1d005e1dbf1b486bd8390f99ba5aa00d32bf9126b1ae57b2b"
+  }
+}

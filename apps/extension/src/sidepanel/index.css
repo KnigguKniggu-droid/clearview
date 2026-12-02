@@ -42,6 +42,7 @@ main { padding: 18px 16px 0; }
 .host { display: flex; gap: 7px; align-items: center; color: var(--secondary); font-size: 14px; overflow-wrap: anywhere; }
 .source-return-help { margin-bottom: 16px; font-size: 16px; color: var(--secondary); overflow-wrap: anywhere; }
 .scan-button, .export-button, .retry-page, .cancel-review { display: flex; width: 100%; justify-content: center; align-items: center; gap: 9px; min-height: 48px; border: 1.5px solid var(--primary); border-radius: 8px; color: var(--primary); background: var(--card); font-weight: 600; padding: 10px 12px; }
+.scan-button:disabled { border-color: var(--control-border); transition: none; }
 .notice { color: var(--secondary); font-size: 16px; padding-top: 12px; overflow-wrap: anywhere; }
 .notice:empty { padding-top: 0; }
 .scan-snapshot { color: var(--secondary); font-size: 16px; margin-top: 12px; overflow-wrap: anywhere; }
