@@ -1,0 +1,85 @@
+{
+  "status": "PASS_TECHNICAL_AND_BOUNDED_ENCODED_VISUAL_REVIEW",
+  "scope": "Private 40-second medical chapter; no full-film assembly or public movie hosting",
+  "runtimeSource": "d98419b4d5a8cbe190e3542162cecbe07992ca85",
+  "productCodeChanged": false,
+  "movie": {
+    "name": "ClearView-C72-Medical-Core-Flow-Candidate-1080p60.mp4",
+    "sha256": "416541c4a6b010b6635a7b75970ccb270859a759d87a5afce7682d3c1f6535fb",
+    "bytes": 5447553,
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "frames": 2400,
+    "durationSeconds": 40,
+    "allFrameTimestampsVerified": true,
+    "fullDecode": "PASS",
+    "unexpectedBlackInterval": false
+  },
+  "source": {
+    "rawSha256": "cc144b16527aac3c31eaf4d73f082b265d799c8f33dae0593350fd8699634b11",
+    "width": 1920,
+    "height": 1080,
+    "durationSeconds": 74.432733,
+    "variableRateFrames": 1199,
+    "sessions": 1,
+    "selectedNativeImages": 222,
+    "segmentsAtRecordedSpeed": 15,
+    "mappedOutputFrames": 2400,
+    "sourceVersionMix": false,
+    "earlierReceiptExplicitlyLabeledBeforeApply": true,
+    "trackedSourceRecordsExactlyRestored": 77,
+    "requiredSafeAreaStates": 18,
+    "webFilesUnchanged": 70,
+    "extensionFilesUnchanged": 25
+  },
+  "bindings": {
+    "planSha256": "a7e16e4d232f85353fc26a8e19ecc71c641c85d7557869dd3b04af25dd1a3c17",
+    "encoderSha256": "02163d4df9605b26e29326c50df76330a40bd77a018bc06c331d3dd7411f51d3",
+    "verifiedFiles": 241,
+    "sourcePixelsAboveRow936IdenticalBeforeEncodingFrames": 2400,
+    "inputsUnchanged": true
+  },
+  "audio": {
+    "voice": "Existing approved Liam narration",
+    "mixSha256": "996c42fe66dc73264dbbd8f27c39facb826577b9b17259e0da3b1c0c1b5d9357",
+    "sampleRate": 48000,
+    "channels": 2,
+    "trimSamplesStartInclusive": 691200,
+    "trimSamplesEndExclusive": 2611200,
+    "integratedLufs": -13.75,
+    "truePeakDbtp": -1.45,
+    "loudnessRangeLu": 2.3,
+    "measurementScope": "Final encoded excerpt; not a new full-film normalization",
+    "newVoiceGainRemixOrRetiming": false
+  },
+  "captions": {
+    "cues": 26,
+    "unchangedSourceSha256": "c732a358fc04c45e4b2ca94b71332e982324b4ec31887fa6731980c8441b4317",
+    "laneHeightPixels": 144
+  },
+  "review": {
+    "independentPreparedImages": 47,
+    "independentEncodedImages": 69,
+    "rootEncodedImages": 24,
+    "actualSourcePulseObserved": true,
+    "financialProposalDefaultOffObserved": true,
+    "explicitSelectionApplyAndRestoreObserved": true,
+    "completeReviewInstructionSettledDwellSeconds": 1.82,
+    "disputedRestoreLabel": "Root withdrew a reduced-image misreading after native encoded-frame verification. No correction or second encode occurred."
+  },
+  "cleanup": {
+    "encoderAndVerificationChildren": 7,
+    "allChildrenExitCodeZero": true,
+    "errors": []
+  },
+  "limits": [
+    "Source is variable-rate; output 60 fps does not establish constant native 60 fps.",
+    "Repeated source frames preserve recorded holds; not every frame contains independent motion.",
+    "The chapter is edited and contains an explicitly labeled earlier receipt, not an uncut session.",
+    "Dense Review instructions are pause-readable context, not a proven full reading interval.",
+    "Human listening, comprehension and continuous-playback comfort remain UNKNOWN.",
+    "Whole-film readable-product and motion targets are not passed by this chapter.",
+    "Public movie hosting and final submission remain separately gated."
+  ]
+}

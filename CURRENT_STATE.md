@@ -1,3 +1,15 @@
+## Cycle72: public-page follow-up and recorded medical flow verified
+
+Goal ACTIVE. Runtime source remains d98419b4d5a8cbe190e3542162cecbe07992ca85 on the existing production deployment. Extension remains cv-05e0afd2170e545c. No product code changed in this cycle. Documentation publication does not require a new runtime build, archive or deployment.
+
+The isolated installed-extension follow-up verified NHS access recovery after a second explicit toolbar action on the completed document. A separate W3C diagnostic recorded trusted input reaching Scan, one source-bound result and heading focus. Wikipedia returned HTTP 429; no extension action or bypass followed. The first W3C activation timeout remains unexplained. The original six-site matrix remains incomplete. All 25 extension files stayed unchanged and the two actual browser runs closed their 21 and 15 owned processes. See docs/GOAL_CYCLE_72.md and its sanitized evidence.
+
+The new private medical chapter uses one current recorded session for Find, Review, default-off financial selection, explicit opt-in, Apply and Restore. The source run restored all 77 tracked source records and amounts. The output is 40 seconds, 1920×1080, 60 fps, with 2,400 verified timestamps and full decoding. The independent critic inspected 69 encoded samples; root inspected 24. Final audio measured -13.75 LUFS and -1.45 dBTP. Exact Liam audio and 26 approved captions remain unchanged. Movie SHA-256: 416541c4a6b010b6635a7b75970ccb270859a759d87a5afce7682d3c1f6535fb. Size: 5,447,553 bytes. Private artifact: outer work/video-v22-cycle72/chapter-render-20261202T062351Z/ClearView-C72-Medical-Core-Flow-Candidate-1080p60.mp4.
+
+All 2,400 output frames map to genuine intervals in the single native variable-rate source, using 222 actual source images. Fifteen segments run at 1x speed. Recorded holds remain; this is not constant native 60 fps or an uncut session. The earlier receipt is explicitly labeled Before Apply. Complete Review instructions have only 1.82 seconds of measured settled dwell. Full reading, human listening, continuous-playback comfort and whole-film coverage remain unverified. All seven encoder/verification children closed. Earlier films and failed attempts remain preserved. No full-film assembly or public film hosting occurred.
+
+Same Google conversation access and Figma capacity remain pending. Public film hosting and final submission require separate authorization and eligibility confirmation. Read work/goal-cycle-72/HANDOFF.md for exact evidence, publication closure and the next bounded cycle. Earlier entries describe historical cutoffs.
+
 ## Cycle71: current production release and medical chapter verified
 
 The production site https://clearview-brown.vercel.app/ now serves runtime source d98419b4d5a8cbe190e3542162cecbe07992ca85. Deployment dpl_7vA1TqsoXLfemX5p76vTujTfZgFY completed with the existing Vercel session. No account, permission or login change occurred. Historical public-C49 and account-recovery requirements are superseded. The cause of the earlier authorization failure remains UNKNOWN.

@@ -1,3 +1,12 @@
+## Verified cycle72 lessons
+
+- A timed-out Scan observation with no recorded request does not establish an analyzer failure. Record the actual input target, center hit, trusted events and panel transition. The measured W3C follow-up proved a working path, while the original activation cause remains unknown. Settling fonts and layout improves the test method without proving which missing observation caused an earlier failure.
+- A fixed delay can expire before a long smooth scroll finishes. Save the full target and ancestor geometry before checking feasibility. In this capture, the corrected final membership view needed 1,903 ms to settle and then fit the unchanged safe area. The earlier missing geometry cannot be reconstructed as an intrinsic layout defect.
+- Successful FFmpeg exit status does not prove every requested review frame was written. Check output count and exact native index/timestamp bindings. The first VFR extraction produced 58 of 59 requested images; separate passthrough extraction preserved all 59. Keep the failed images unaccepted and preserve the source recording.
+- Read an admission helper's return contract before using it in an observer. This guard returns a reason string, not an exception. One root observer incorrectly labeled a low-memory sample as passing; its numeric telemetry was preserved and its decision corrected before any job was authorized from that sample. The actual job guards were unchanged.
+- A long frame-selector expression can fail during parsing before extraction begins. The 222-term selector failed; 15 disjoint ranges with identical independently checked membership passed. Preserve the error and distinguish parser evidence from host-memory evidence. Keep count, timestamp and input-hash checks unchanged.
+- Confirm disputed wording in a native encoded frame before changing a verified movie. Root misread Restore as Restored in a reduced contact sheet. The unchanged frozen plan and full-resolution output disproved the observation. The correction request was withdrawn before any edit or extra encode.
+
 ## Verified cycle71 lessons
 
 - An earlier deployment authorization error does not prove that account permissions must change. Verify the existing identity, project and role with read-only evidence. A later authorized deployment with the unchanged session can resolve publication without an account change; keep the earlier error's root cause unknown when no endpoint/status evidence exists.

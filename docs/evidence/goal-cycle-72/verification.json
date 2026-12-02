@@ -1,0 +1,155 @@
+{
+  "status": "BOUNDED_PROGRESS_ORIGINAL_MATRIX_INCOMPLETE",
+  "runtimeSource": "d98419b4d5a8cbe190e3542162cecbe07992ca85",
+  "extensionBuild": "cv-05e0afd2170e545c",
+  "productCodeChanged": false,
+  "priorAdmissionFailure": "Before browser launch; unchanged3GiB commit headroom requirement not met",
+  "originalThreeSiteExit": 1,
+  "sites": [
+    {
+      "url": "https://www.nhs.uk/",
+      "status": "RECOVERED_ACCESS_AND_SCAN",
+      "httpStatus": 200,
+      "toolbarActions": 2,
+      "scanCommands": 1,
+      "findings": 0,
+      "identifiedCommitments": 0,
+      "locate": "N/A",
+      "scope": "Same-document completed-state explicit second-toolbar recovery"
+    },
+    {
+      "url": "https://www.w3.org/WAI/demos/bad/after/home.html",
+      "initialStatus": "ACTIVATION_UNVERIFIED",
+      "initialCause": "UNKNOWN",
+      "followupStatus": "PASS_BOUNDED_W3C_COMPLETE_INPUT_DIAGNOSTIC",
+      "followupExit": 0,
+      "input": {
+        "selector": ".scan-button",
+        "at": 1796191475831,
+        "point": {
+          "x": 180,
+          "y": 291.3125
+        },
+        "rect": {
+          "x": 16,
+          "y": 267.3125,
+          "width": 328,
+          "height": 48,
+          "top": 267.3125,
+          "right": 344,
+          "bottom": 315.3125,
+          "left": 16
+        },
+        "hit": {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "Scan active tab"
+        },
+        "trustedEvents": [
+          {
+            "at": 1796191475833,
+            "type": "pointerdown",
+            "isTrusted": true,
+            "targetIsExpected": true,
+            "clientX": 180,
+            "clientY": 291.3125,
+            "hasFocus": true
+          },
+          {
+            "at": 1796191475837,
+            "type": "pointerup",
+            "isTrusted": true,
+            "targetIsExpected": true,
+            "clientX": 180,
+            "clientY": 291.3125,
+            "hasFocus": true
+          },
+          {
+            "at": 1796191475837,
+            "type": "click",
+            "isTrusted": true,
+            "targetIsExpected": true,
+            "clientX": 180,
+            "clientY": 291,
+            "hasFocus": true
+          }
+        ],
+        "beforeDocumentFocus": true,
+        "afterDocumentFocus": true,
+        "afterScanDisabled": true
+      },
+      "counts": {
+        "findings": 0,
+        "financialCommitments": 0,
+        "immediate": 0,
+        "monthly": 0
+      },
+      "observationDrops": {
+        "droppedEvents": 0,
+        "droppedStates": 0
+      },
+      "locate": {
+        "status": "N/A",
+        "reason": "No enabled source control in accepted rendered report"
+      },
+      "cleanup": {
+        "browserClosed": true,
+        "jobAccounting": {
+          "total": 15,
+          "active": 0,
+          "terminated": 0
+        },
+        "cleanupErrors": [],
+        "serverStarted": false
+      },
+      "initialToolbarActions": 1,
+      "initialScanCommands": 0,
+      "followupToolbarActions": 1,
+      "followupCommands": [
+        "scan"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Web_accessibility",
+      "status": "UNAVAILABLE",
+      "httpStatus": 429,
+      "toolbarActions": 0,
+      "scanCommands": 0,
+      "retry": false
+    }
+  ],
+  "extensionFilesUnchanged": 25,
+  "originalRunCleanup": {
+    "browserCloseRequested": true,
+    "browserClosed": true,
+    "ownedJobAccounting": {
+      "total": 21,
+      "active": 0,
+      "terminated": 0
+    },
+    "cleanupErrors": [],
+    "serverStarted": false
+  },
+  "limits": [
+    "No physical owner-browser or human input claim.",
+    "No Locate actions ran in accepted empty reports.",
+    "No Apply, Restore, form entry, export, account action or transaction ran on these public sites.",
+    "Empty reports do not certify accessibility or zero financial liability.",
+    "Original W3C activation failure remains unexplained.",
+    "The original six-site matrix remains incomplete."
+  ],
+  "images": [
+    "nhs-recovered-scan.png",
+    "w3c-complete-scan.png"
+  ],
+  "imageHashes": [
+    {
+      "path": "nhs-recovered-scan.png",
+      "sha256": "7c69ce1a6222fb0bc349f55c1730f5251612635525e91fb557c84a56c09e9d2d"
+    },
+    {
+      "path": "w3c-complete-scan.png",
+      "sha256": "6ec9d2f86596b72ea81bc8501beb65fdc2c67cb0f137aaf3581f4b295f60d86c"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Current verified release — Cycle71
+# Current verified release — Cycle72 evidence update
 
 The [live ClearView app](https://clearview-brown.vercel.app/) now serves runtime source [d98419b](https://github.com/KnigguKniggu-droid/clearview/commit/d98419b4d5a8cbe190e3542162cecbe07992ca85). Production deployment `dpl_7vA1TqsoXLfemX5p76vTujTfZgFY` is READY. Its [immutable deployment](https://clearview-97mjngmy6-kartikeya-lathi.vercel.app) contains the same verified release.
 
@@ -21,6 +21,8 @@ See [Cycle70](GOAL_CYCLE_70.md) for the reproduced defects and changes, [Cycle69
 
 See [sanitized release evidence](evidence/goal-cycle-71/release-verification.json). These are bounded checks of simulated ClearView samples in isolated Chromium. They do not establish all-site correctness, physical owner-browser behavior, human assistive-technology speech or whole-WCAG conformance. The earlier [six-site audit](GOAL_CYCLE_64.md) remains INCOMPLETE; this deployment does not relabel it as a pass.
 
+[Cycle72](GOAL_CYCLE_72.md) adds public-page extension observations without changing runtime source. NHS recovered source access after an explicit second toolbar action on the completed document. A separate W3C diagnostic recorded a successful Scan and result-heading focus. Wikipedia returned HTTP 429 before extension actions. The earlier W3C activation timeout remains unexplained. Empty reports do not certify accessibility or a zero bill; the six-site matrix remains incomplete.
+
 ## Extension download and installation
 
 The public download is **cv-05e0afd2170e545c**. Its ZIP is **463,001 bytes**, SHA-256 `0e67140f2870012c46063c1ee13012f22c6363d0c530a228c240cf84c3cb1af4`. No extension code changed during Cycle71.
@@ -31,7 +33,9 @@ The next deployment's staging predecessor is the now-published `work/vercel-goal
 
 ## Demo and remaining limits
 
-The original accepted 121.4-second Liam 1080p60 film is preserved. The private Cycle68 full-film candidate includes current extension footage and corrected narration. The private Cycle71 work adds native 1920×1080 medical Locate motion and improved caption timing. Raw variable-rate recording does not establish constant native 60 fps or comfortable continuous playback. Current chapter integration status is recorded in [Cycle71](GOAL_CYCLE_71.md); no full-workflow acceptance or human listening result is claimed.
+The original accepted 121.4-second Liam 1080p60 film is preserved. The private Cycle68 full-film candidate includes current extension footage and corrected narration. The new private Cycle72 medical chapter uses one current session for Find, Review, explicit financial opt-in, Apply and Restore. It passed 40-second 1080p60 output checks, full decoding, all 2,400 timestamps and independent review of 69 encoded samples. Liam and the 26 approved captions remain unchanged. The earlier Cycle71 chapter is preserved.
+
+The Cycle72 chapter is not yet integrated into the full film. Raw variable-rate recording does not establish constant native 60 fps or comfortable continuous playback. Complete Review instructions have only 1.82 seconds of measured settled dwell; they are pause-readable context. No full-workflow acceptance, human listening result or whole-film coverage pass is claimed. See [Cycle72 media evidence](evidence/goal-cycle-72/media-verification.json).
 
 The same Google AI conversation remains reserved while its connector recovery is pending. Figma capacity, strict full-film readable-product coverage, human listening and owner-installed multi-site operation remain unresolved or UNKNOWN. Public film hosting and final submission remain pending separate authorization and eligibility confirmation. The [continuous audit plan](CONTINUOUS_AUDIT_PLAN.md) and goal remain active.
 
