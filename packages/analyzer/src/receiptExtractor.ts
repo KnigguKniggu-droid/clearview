@@ -1,7 +1,7 @@
 import { isLowVisibility } from './contrast';
 import { elementId } from './dom';
 import { AMBIGUOUS_PRICE_CHOICE_REASON, resolvePriceChoice } from './priceChoice';
-import { priceToken as price } from './priceToken';
+import { isCompletePriceToken, priceToken as price } from './priceToken';
 import { isPreviousPrice } from './pricePresentation';
 import { collectPriceCandidates, priceContexts } from './priceFragments';
 import type { AuditRoot, BillingCadence, FinancialCommitment } from './types';
@@ -19,7 +19,7 @@ function currencyOf(token: string): FinancialCommitment['currency'] {
 }
 
 function amountContext(context: string, offset: number, token: string): { local: string; before: string; future: boolean } {
-  const matches = [...context.matchAll(price)];
+  const matches = [...context.matchAll(price)].filter(match => isCompletePriceToken(context, match[0], match.index));
   const index = matches.findIndex(match => match.index === offset);
   const previousEnd = index > 0 ? matches[index - 1].index + matches[index - 1][0].length : 0;
   const nextStart = index >= 0 && index + 1 < matches.length ? matches[index + 1].index : context.length;

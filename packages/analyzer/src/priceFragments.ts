@@ -1,5 +1,5 @@
 import { elements, isVisible, normalize, styleOf } from './dom';
-import { priceToken } from './priceToken';
+import { isCompletePriceToken, priceToken } from './priceToken';
 import type { AuditRoot } from './types';
 
 interface TextRange { node: Text; start: number; end: number }
@@ -56,6 +56,8 @@ function overlaps(a: TextRange[], b: TextRange[]): boolean {
 export function collectPriceCandidates(root: AuditRoot): PriceCandidate[] {
   const plain: PriceCandidate[] = [];
   const composite: PriceCandidate[] = [];
+  const rejected = new Map<Text, TextRange[]>();
+  const overlapsRejected = (ranges: TextRange[]): boolean => ranges.some(range => overlaps([range], rejected.get(range.node) ?? []));
   const compositeStarts = new Map<Text, Set<number>>();
   const wrappers = new Map<HTMLElement, Text[] | null>();
   // This collector performs reads only. Discard these results before source-ID
@@ -120,13 +122,8 @@ export function collectPriceCandidates(root: AuditRoot): PriceCandidate[] {
       canonical += source[index]; sourceIndices.push(index);
     }
     const matches = [...canonical.matchAll(priceToken)];
-    let end = 0;
-    for (const match of matches) {
-      if (canonical.slice(end, match.index).trim()) return;
-      end = match.index + match[0].length;
-    }
-    if (!matches.length || canonical.slice(end).trim()) return;
-    for (const match of matches) {
+    if (!matches.length) return;
+    for (const [matchIndex, match] of matches.entries()) {
       const from = sourceIndices[match.index];
       const to = sourceIndices[match.index + match[0].length - 1] + 1;
       const ranges: TextRange[] = [];
@@ -141,7 +138,20 @@ export function collectPriceCandidates(root: AuditRoot): PriceCandidate[] {
         else ranges.push({ node: point.node, start: point.offset, end: point.offset + 1 });
         previous = point;
       }
-      if (digitJoin || ranges.length < 2) continue;
+      const nextStart = matches[matchIndex + 1]?.index ?? canonical.length;
+      const unmatchedAfter = canonical.slice(match.index + match[0].length, nextStart).trim();
+      const unmatchedBefore = matchIndex === 0 && canonical.slice(0, match.index).trim();
+      const ambiguousAfter = unmatchedAfter && !/^[.,]+$/.test(unmatchedAfter);
+      const ambiguousBefore = unmatchedBefore && !/^[.,]+$/.test(unmatchedBefore);
+      if (!isCompletePriceToken(canonical, match[0], match.index) || digitJoin || ambiguousAfter || ambiguousBefore) {
+        // A rejected whole expression must not leave its own smaller plain or
+        // nested composite price behind. A separate next price keeps its ranges.
+        for (const range of ranges) rejected.set(range.node, [...(rejected.get(range.node) ?? []), range]);
+        continue;
+      }
+      // Completeness belongs to this currency-delimited expression, not every
+      // price in the inline run. A rejected neighbor cannot suppress this one.
+      if (ranges.length < 2) continue;
       const first = ranges[0];
       const seen = compositeStarts.get(first.node) ?? new Set<number>();
       if (seen.has(first.start)) continue;
@@ -157,8 +167,10 @@ export function collectPriceCandidates(root: AuditRoot): PriceCandidate[] {
     for (const node of element.childNodes) {
       if (node.nodeType === 3) {
         const text = normalize(node.textContent);
-        for (const match of text.matchAll(priceToken)) plain.push({ element, amountText: match[0], token: match[0],
-          ranges: [{ node: node as Text, start: match.index, end: match.index + match[0].length }], idOffset: String(ownOffset + match.index) });
+        for (const match of text.matchAll(priceToken)) {
+          if (isCompletePriceToken(text, match[0], match.index)) plain.push({ element, amountText: match[0], token: match[0],
+            ranges: [{ node: node as Text, start: match.index, end: match.index + match[0].length }], idOffset: String(ownOffset + match.index) });
+        }
         if (text) ownOffset += text.length + 1;
         if (isComponent(node.textContent ?? '')) group.push(node as Text); else flush();
       } else if (node.nodeType === 1) {
@@ -170,9 +182,11 @@ export function collectPriceCandidates(root: AuditRoot): PriceCandidate[] {
     }
     flush();
   }
+  const acceptedComposite = composite.filter(candidate => !overlapsRejected(candidate.ranges));
   const consumed = new Map<Text, TextRange[]>();
-  for (const candidate of composite) for (const range of candidate.ranges) consumed.set(range.node, [...(consumed.get(range.node) ?? []), range]);
-  return [...plain.filter(candidate => !candidate.ranges.some(range => overlaps([range], consumed.get(range.node) ?? []))), ...composite]
+  for (const candidate of acceptedComposite) for (const range of candidate.ranges) consumed.set(range.node, [...(consumed.get(range.node) ?? []), range]);
+  return [...plain.filter(candidate => !overlapsRejected(candidate.ranges)
+    && !candidate.ranges.some(range => overlaps([range], consumed.get(range.node) ?? []))), ...acceptedComposite]
     .sort((a, b) => a.ranges[0].node === b.ranges[0].node ? a.ranges[0].start - b.ranges[0].start
       : a.ranges[0].node.compareDocumentPosition(b.ranges[0].node) & 4 ? -1 : 1);
 }

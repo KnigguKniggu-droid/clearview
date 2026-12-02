@@ -1,3 +1,19 @@
+# C108 — incomplete numeric prefixes corrected; publication pending
+
+Goal ACTIVE. Resume from work/goal-cycle-108/TEAM_MEMORY.md. The parser now rejects incomplete whole/fragmented amounts while preserving separate valid prices and source binding. V2 passed142focusedchecks. Complete verify and coverage commands passed1081checks plus lint/types/build/package;612analyzercoveragecases passed. The wrapper preserves a generated-ZIP input-classification FAIL. Separate reconciliation verifies221unchanged inputs and25generated extension payload files. Native candidatecv-bd7091026d556bc1 passed97checks across15controlledChromiumcases with source text/citations and default-OFF financial changes preserved.
+
+C107commit3455b57 was pushed and exact CI succeeded, superseding its older NOT pushed status below. It was not deployed because the parser defect was confirmed. C108 source commit, exact-source CI and publication are pending. Public runtime remains C103ff1b7de with extensioncv-f260b345e2f79733. Do not use the unpublished C107 stage as predecessor. No runtime job is currently live at this checkpoint.
+
+Browser takeover remains pending; no new Google review is claimed. C106 remains the latest private1080p60Liam film. Opening capture has static preparation only. Public video hosting and final submission remain separately pending. Local correspondence remains in ignored work files.
+
+# C107 — local report fix verified; organizer email pending browser return
+
+Goal ACTIVE. Resume from work/goal-cycle-107/TEAM_MEMORY.md. The user requests help contacting the Code for Change organizer about a late submission. Private correspondence details remain in the local draft. Draft is work/goal-cycle-107/CODE_FOR_CHANGE_LATE_SUBMISSION_EMAIL.md. NOT SENT. Verify recipient using the official event contact link after browser control returns. An async control-return question is pending. No CUA or browser completion while the C106 takeover remains pending. No extension or eligibility approval is established.
+
+Local commit3455b57cdc2c15260df027b66e23405d54c7584e fixes long imported limitation overflow. Two real browser baseline cases failed; same tests passed after two CSS rules. Full single-worker npmverify passed1063checks plus lint/types/build/package under unchanged guards. Original default-worker memory failure is preserved. No runtime job remains live. Commit is NOT pushed/deployed; public runtime remains C103 ff1b7de and extensioncv-f260b345e2f79733. Release preparation instructions are in work/goal-cycle-107/RELEASE_NEXT.md.
+
+Opening-capture has static READY only. Do not claim recording or new film. C106 remains the latest private full-film review candidate. Root alone runs all runtime jobs sequentially. Public video hosting and final submission remain separately pending.
+
 # C106 — full video integration passed; current review link repaired
 
 Goal ACTIVE. Resume from work/goal-cycle-106/TEAM_MEMORY.md. The previous cycle and this cycle made concrete progress. The full C106 candidate now integrates both reviewed edits. Root exec 3653 closed with exit 0. All 13 media commands, the complete 7,284-frame decode, 194 input bindings, 83 captions and complete original Liam AAC/PCM comparisons passed. The unchanged guard passed. Nine actual encoded transition pairs showed no new blocking picture defect. See work/goal-cycle-106/FILM_RESULT.md for exact evidence and remaining viewing limits.

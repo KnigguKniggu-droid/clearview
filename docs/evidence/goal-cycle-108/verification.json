@@ -1,0 +1,59 @@
+{
+  "status": "VERIFIED_LOCAL_CANDIDATE",
+  "extensionBuild": "cv-bd7091026d556bc1",
+  "focused": {
+    "tests": 142,
+    "files": 6,
+    "exitCode": 0
+  },
+  "verify": {
+    "commandExit": 0,
+    "analyzer": 612,
+    "reporting": 59,
+    "extension": 381,
+    "deployment": 29,
+    "lint": true,
+    "types": true,
+    "build": true,
+    "package": true,
+    "wrapperStatus": "FAIL_GENERATED_ZIP_MISCLASSIFIED_AS_INPUT",
+    "reconciliation": "221 other inputs unchanged; all25 rebuilt extension payload files match the generated public/dist ZIPs; original FAIL preserved",
+    "memoryThresholdFailure": null
+  },
+  "coverage": {
+    "tests": 612,
+    "linesPercent": 98.55,
+    "branchesPercent": 95.69
+  },
+  "native": {
+    "status": "PASS",
+    "checks": 97,
+    "cases": 15,
+    "browser": "Chrome/159.0.8154.6",
+    "method": "Actual unpacked extension and side-panel UI in fresh Playwright Chromium; normal Extensions.triggerAction activeTab grant; owned local fictional forms. No permission expansion, personal profiles or account access.",
+    "limits": [
+      "Controlled local fixture, not broad website or owner-installed Chrome validation.",
+      "No human assistive-technology or comprehension claim.",
+      "Profiles and evidence are preserved, not deleted."
+    ],
+    "wrapperClosed": true
+  },
+  "evidenceHashes": {
+    "work/goal-cycle-108/price-candidate-second-retry/command.log": "2113639c22d67779f60e2a3ff2dd635d018562360a63d14be30bdb0f2f98fb67",
+    "work/goal-cycle-108/final-v3/command.log": "c6a41b284726b37299e11178f038f5732814a26708a509225faa75e20038872c",
+    "work/goal-cycle-108/final-v3/receipt.json": "2565754a988ad70a2b992ddd8bc652190e02de28a650d2c00615453d91e23aee",
+    "work/goal-cycle-108/FINAL_RECONCILIATION.json": "6323c39fa93110ccabc82922ace4d3e1cb13c2633cdf48efd0193102efffb980",
+    "work/goal-cycle-108/BUILT_ZIP_RECONCILIATION.json": "0eddecdfbec16f52350bf72616411d2481f41f3dc326f90ef8192014d3b02a12",
+    "work/goal-cycle-108/native-candidate/receipt.json": "501ad037e29c9d8cdc3e7d240ecb50ef51113514d5159d57ffe1c8135a8e7121",
+    "work/goal-cycle-35/browser/fragmented-price-2026-12-02T22-38-53.883Z/receipt.json": "809a407f221ca48b2914466cb59a3b4722ba4aa4582df313cdbc1f2fd854a00b"
+  },
+  "sourceHashes": {
+    "packages\\analyzer\\src\\priceToken.ts": "00e6a3668bbda087fdedf91d44fddfc28fcedb25bc82383765325c0cf5602d53",
+    "packages\\analyzer\\src\\priceFragments.ts": "1c8a4fe534ec974947165012e38e45de8f9afb0902289dc123b3d1f938a90c12",
+    "packages\\analyzer\\src\\receiptExtractor.ts": "cb43668a639c2153ac3aad5d8b46e93b02fffba3aa9523d1ca1fd4d366fb3139",
+    "packages\\analyzer\\tests\\priceTokenBoundaries.test.ts": "da0a6ca9764fc834d0aba23a3aa3a70cbbf0c594f766e086445a93a6e2fb7c20",
+    "tests\\browser\\receipt-fragmented-price.mjs": "6861ea5ff82a3fbe04e777406c415a9f893aacec728a7a398a2ae832dccdc290"
+  },
+  "publication": "Not established by local evidence",
+  "sourceBinding": "The tested source is identified by sourceHashes. Consult CURRENT_RELEASE.md for the deployed revision."
+}

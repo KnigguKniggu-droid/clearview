@@ -30,6 +30,9 @@ const variants = {
   'hidden-boundary': { markup:'<p data-charge><span>$</span><span hidden>29</span><span>.99/mo</span></p><p hidden>$77.00/mo</p>', total:0, amounts:[] },
   'editable-boundary': { markup:'<p data-charge><span>$</span><span contenteditable="true">29</span><span>.99/mo</span></p><div contenteditable="true">$88.00/mo</div>', total:0, amounts:[] },
   'old-current': { markup:`<p data-charge>Monthly service <del>${split('price-b','99','00')}</del> ${split('price-a','55','00')}</p>`, total:55, amounts:['$99.00/mo','$55.00/mo'], source:'#price-a', excluded:{amount:'$99.00/mo',reason:'Previous or crossed-out price; confirm the current charge.'} },
+  'localized-numeric-prefixes': { markup:'<p data-charge>Monthly fee <span id="unsupported-dot">$1.234,56</span></p><p data-charge>Monthly fee <span id="unsupported-space">$1 234.56</span></p><p data-charge>Monthly fee <span id="unsupported-nbsp">$1\u00a0234.56</span></p><p data-charge>Monthly fee <span id="unsupported-narrow">$1\u202f234.56</span></p><p data-charge>Separate service <span id="price-a">$5/mo</span></p>', total:5, amounts:['$5/mo'], source:'#price-a', rejectedSources:[{selector:'#unsupported-dot',text:'$1.234,56'},{selector:'#unsupported-space',text:'$1 234.56'},{selector:'#unsupported-nbsp',text:'$1\u00a0234.56'},{selector:'#unsupported-narrow',text:'$1\u202f234.56'}] },
+  'cross-node-digit-prefix': { markup:'<p data-charge>Monthly fee <span id="unsupported-fragment"><span>$1</span><span>234.56</span></span></p><p data-charge>Separate service <span id="price-a">$5/mo</span></p>', total:5, amounts:['$5/mo'], source:'#price-a', rejectedSources:[{selector:'#unsupported-fragment',text:'$1234.56'}] },
+  'localized-prefix-with-split-neighbor': { markup:'<p id="price-a" data-charge>Monthly fees <span id="bad-number">$1 234.56</span> <b>$</b><i>5</i><b>/mo</b></p>', total:5, amounts:['$5/mo'], source:'#price-a', rejectedSources:[{selector:'#bad-number',text:'$1 234.56'},{selector:'#price-a',text:'Monthly fees $1 234.56 $5/mo'}] },
   'clipped-duplicate': { markup:`<p data-charge>Monthly service <span id="screen-reader-copy" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">$29.99/mo</span>${split('price-a','29')}</p>`, total:29.99, amounts:['$29.99/mo'], source:'#price-a' },
 };
 function fixture(kind) {
@@ -126,15 +129,22 @@ try {
     try {
       record.scan = await openFixture(name);
       record.source = await sourceState();
+      if (variant.rejectedSources) {
+        record.rejectedSources = await source.evaluate(items => items.map(item => ({ ...item, actualText: document.querySelector(item.selector)?.textContent, original: window.originalNodes.includes(document.querySelector(item.selector)) })), variant.rejectedSources);
+        check(`${name}: unsupported whole expressions stay exact in their original source nodes`, record.rejectedSources.every(item => item.original && item.actualText === item.text), { sources: record.rejectedSources });
+      }
       if (name === 'clipped-duplicate') record.clipping = await source.locator('#screen-reader-copy').evaluate(e => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return { text:e.textContent,position:s.position,width:s.width,height:s.height,overflow:s.overflow,clip:s.clip,rect:{width:r.width,height:r.height},ariaHidden:e.getAttribute('aria-hidden') }; });
       const prices = record.scan.report.financialCommitments;
       record.prices = prices;
+      if (variant.rejectedSources) {
+        check(`${name}: malformed numeric prefixes contribute nothing while the valid separate charge survives`, prices.length === 1 && prices[0].amountText === '$5/mo' && prices[0].numericValue === 5 && prices[0].includedInTotals && record.scan.report.summary.totalRecurringMonthly === 5 && record.scan.report.summary.totalImmediateDue === 0, { prices, summary: record.scan.report.summary });
+      }
       check(`${name}: current total and exact citations respect fragment boundaries`, record.scan.report.summary.totalRecurringMonthly === variant.total && JSON.stringify(prices.map(item=>item.amountText).sort()) === JSON.stringify([...variant.amounts].sort()), { expectedTotal:variant.total, expectedAmounts:variant.amounts, summary:record.scan.report.summary,prices });
       check(`${name}: original nodes, quotes and page choices survive scan`, record.source.originalNodes && record.source.originalTexts && record.source.checked && !record.source.events.length && !record.source.submissions, {state:record.source});
       record.rows = await panel.evaluate(`(()=>{return [...document.querySelectorAll('.receipt-line')].map(row=>({amount:row.querySelector('.receipt-meta strong')?.textContent,quote:row.querySelector('.source-link span')?.textContent,reason:row.querySelector('.exclusion')?.textContent,separate:Boolean(row.closest('.other-prices')),name:row.querySelector('.source-link')?.getAttribute('aria-label')}))})()`);
       check(`${name}: visible receipt keeps exact cited amount and source quote`, record.rows.length === prices.length && record.rows.every(row=>prices.some(item=>row.amount===item.amountText&&row.quote===item.label&&row.name===`Find on Page: ${item.label}`)), {rows:record.rows});
       if(variant.excluded){const excluded=prices.find(item=>item.amountText===variant.excluded.amount);check(`${name}: future or previous amount remains separately explained`, Boolean(excluded)&&!excluded.includedInTotals&&excluded.exclusionReason===variant.excluded.reason&&record.rows.some(row=>row.amount===excluded.amountText&&row.separate&&row.reason===excluded.exclusionReason),{expected:variant.excluded,excluded});}
-      if(['split','control-boundary','old-current','clipped-duplicate'].includes(name)){
+      if(['split','control-boundary','old-current','clipped-duplicate'].includes(name) || variant.rejectedSources){
         await screenshot(`${name}-receipt`);
         const sourceImage=await source.screenshot();await writeFile(resolve(work,`${name}-source.png`),sourceImage);receipt.screenshots.push(relative(root,resolve(work,`${name}-source.png`)).replaceAll('\\','/'));
       }
@@ -161,6 +171,10 @@ try {
       await until(() => panel.evaluate(`document.querySelector('#change-review')?.hidden===false`), 'review open');
       record.review = await panel.evaluate(`[...document.querySelectorAll('.repair-option[data-rule="DP-001"] input')].map(e=>({checked:e.checked,disabled:e.disabled}))`);
       record.afterReview = await sourceState();
+      if (variant.rejectedSources) {
+        record.rejectedSourcesAfterReview = await source.evaluate(items => items.map(item => ({ ...item, actualText: document.querySelector(item.selector)?.textContent, original: window.originalNodes.includes(document.querySelector(item.selector)) })), variant.rejectedSources);
+        check(`${name}: source text remains exact through Locate, export and financial review`, JSON.stringify(record.rejectedSourcesAfterReview) === JSON.stringify(record.rejectedSources), { sources: record.rejectedSourcesAfterReview });
+      }
       check(`${name}: review leaves financial choice opt-in and applies no change`, record.review.length > 0 && record.review.every(item => !item.checked) && JSON.stringify(record.afterReview) === JSON.stringify(record.source), { review: record.review, source: record.afterReview });
       record.completed = true;
     } catch (error) { record.completed = false; record.error = error.stack; note(`${name}: ${error.stack}`); check(`${name}: controlled journey completed`, false, { error: error.stack }); if (panel) await screenshot(`${name}-failure`, '.panel').catch(() => {}); }

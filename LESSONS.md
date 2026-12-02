@@ -1,3 +1,11 @@
+# C108 — complete numeric boundaries and independent neighboring prices
+
+Reject a maximal currency match when its number continues in an unsupported grouping or decimal format. A rejected composite must suppress its overlapping plain-token and nested-composite prefixes. Preserve broad price-presence checks for checkbox association: an unsupported priced label must not lend its choice to an unrelated amount.
+
+Evaluate independent prices separately. A whole-run completeness gate caused a valid unwrapped split `$5/mo` to disappear beside `$1 234.56`. A wrapper around only the valid price concealed this defect in an earlier fixture. Use the exact unwrapped layout in the regression. V2 passed 142 focused tests and 97 installed-extension checks across 15 controlled cases.
+
+The full verification commands passed, but the helper again bound the generated public ZIP as immutable. The separate reconciliation verified all221 real inputs and all25 generated payload files. The wrapper FAIL remains preserved. Future verification preparation must exclude generated outputs from immutable inputs and reconcile them separately; a source change that rebuilds the extension makes this distinction necessary. Do not repeat a successful build merely to erase the evidence-classification error.
+
 # C106 — update the review entry point with the actual artifact
 
 The full C106 integration passed complete frame, source, caption, audio and resource checks. The local START-HERE index still pointed at an old Cycle25 video and old extension artifacts. Correct the review entry point when a new candidate exists; label historical links explicitly and use the live install guide for current builds. Keep a private review candidate distinct from full listening/viewing acceptance and public hosting.
