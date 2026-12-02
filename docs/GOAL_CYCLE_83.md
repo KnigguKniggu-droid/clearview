@@ -37,3 +37,17 @@ This case covers a loaded inspector after forced worker restart. It does not mea
 No new full built-web suite, screen-reader speech, owner Google Chrome, WCAG AAA certification, movie change, human listening or complete demo-workflow result is claimed. The existing media remains unchanged. CI and deployment are separate publication gates.
 
 Evidence: [verified-candidate.json](evidence/goal-cycle-83/verified-candidate.json), SHA-256 `7ddbb7614919411580224b44a178f1d4e07f77d32213be04df11671ec0061b7b`.
+
+## Release closure
+
+This release is now verified at [clearview-brown.vercel.app](https://clearview-brown.vercel.app/). This section supersedes the pending-publication statements above. The candidate evidence remains unchanged.
+
+Source commit `61bc64c28937a77770de8c7209931584f55f7889` passed [CI run 46883666424](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46883666424). All 21 steps succeeded. Saved inspection confirms Ready production deployment `dpl_F9gRjLc8Eof6NbqRuETatSSba6tj` and the public alias.
+
+Archive QA passed for 1,480 source files at that exact commit. The source ZIP is 102,054,666 bytes, SHA-256 `eae4fc56d38c75f8474e4812a549f484cd642c759490aad1ae7a2c330911ddaf`. The local packaged extension ZIP is 462,035 bytes, SHA-256 `8be2cd0eee568d9d230bcaedc79163623be874d5e79df0a2b2b53cbcbeca6814`. The public download ZIP is the separately packaged 465,122-byte artifact recorded above. Their container bytes differ; independent inspection confirms both contain the same 25 distribution files. All 120 release bindings match.
+
+Both local and public release checks passed: 40 served files, eight routes, three expected missing-file responses and two document cases. The compatibility case substitutes the saved C82 document once and loads its resources from the tested origin. Both cases retain financial opt-in=false and restore the exact captured source after their bounded Apply/Restore check.
+
+Both release guards passed with seven observed job members each, zero active, zero terminated and no cleanup errors. Both browsers closed; the local server closed, and the public check owned no server. An earlier local attempt failed memory admission before any child launched and remains preserved. The archive receipt's earlier candidate-only annotations remain unchanged; the later CI, deployment and public-check receipts establish release closure.
+
+No new media or broader accessibility guarantee follows from this release. Evidence: [release-verification.json](evidence/goal-cycle-83/release-verification.json), SHA-256 `deca2a8658902f229419bfaadb9e7b3e0df71c8d9e6448d1f55bf2a188a40754`.

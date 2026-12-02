@@ -1,4 +1,14 @@
-# Cycle83 verified candidate — December 2, 2026 UTC
+# Cycle83 published release — December 2, 2026 UTC
+
+Goal ACTIVE. Source61bc64c28937a77770de8c7209931584f55f7889 is deployed at https://clearview-brown.vercel.app/. Production dpl_F9gRjLc8Eof6NbqRuETatSSba6tj is Ready; immutable URL https://clearview-l7lyftnu9-kartikeya-lathi.vercel.app. Exact-source CI46883666424 passed all21steps. Extension buildcv-b4c935a96a093566 fixes duplicate fallback inspectors after worker restart. The web interface retains C82 behavior.
+
+Local run local-guarded-20261202T125331.926575Z and public run public-guarded-20261202T125357.984238Z each passed40files,8routes,3expected404s and2current/C82-predecessor financial opt-in/Apply/exact Restore cases. Each closed all7owned processes; guardPASS,cleanup[]. Source and payload bindings stayed unchanged. Admission initially failed under memory pressure; Ollama later unloaded naturally. Root did not stop it or weaken limits.
+
+The public extension ZIP is465122bytes,SHAcd6b4b7ba5055953e9a5f2592a95c3edfc8aeb0db33c4b35d0f5c24c056aa05a. Source archive1480files,102054666bytes,SHAeae4fc56d38c75f8474e4812a549f484cd642c759490aad1ae7a2c330911ddaf. Next staging predecessor: outerwork/vercel-goal-cycle-83. Existing unpacked installations require file replacement and Reload; downloading alone does not update them.
+
+C84 now has a bounded component-level RED: closing/navigating the bound source removes a focused Review but leaves focus on body. Two retained-attention cases fail; two moved-to-Help controls pass. Source authority clears immediately and only the explicit setup Scan is sent. Log: work/goal-cycle-84/source-closure-audit/unit-red.log,exit1. No native C84 result or product fix exists at this checkpoint. A guarded proposal and native adapter are in preparation. C80 movie/C81 separate audio remain unchanged. Same Google AI conversation persists; no replacement. Owner Chrome, human listening, Figma quota, public video and final submission limits remain.
+
+# Historical Cycle83 verified candidate — December 2, 2026 UTC
 
 Goal ACTIVE. The fallback inspector now rediscovers its existing exact source-bound tab after a worker restart. Discovery adds no permissions and preserves current-attempt, attention and timeout protections. Financial choices, report source binding and repair/Restore code are unchanged. Production remains C82 until publication closure is recorded.
 

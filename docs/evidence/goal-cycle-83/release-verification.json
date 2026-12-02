@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "cycle": 83,
+  "date": "2026-12-02",
+  "status": "VERIFIED_PUBLIC_RELEASE",
+  "sourceRevision": "61bc64c28937a77770de8c7209931584f55f7889",
+  "extensionBuild": "cv-b4c935a96a093566",
+  "predecessorRevision": "b8a5dbeec2d6270424e2cf69848070466351a4f5",
+  "candidateEvidenceSha256": "7ddbb7614919411580224b44a178f1d4e07f77d32213be04df11671ec0061b7b",
+  "ci": {
+    "runId": 46883666424,
+    "jobId": 143469039273,
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46883666424",
+    "workflow": ".github/workflows/verify.yml",
+    "headSha": "61bc64c28937a77770de8c7209931584f55f7889",
+    "status": "completed",
+    "conclusion": "success",
+    "successfulSteps": 21,
+    "otherStepConclusions": 0
+  },
+  "archives": {
+    "qaStatus": "PASS",
+    "sourceBlobsMatchExactCommitAccordingToArchiveQa": true,
+    "source": {
+      "file": "ClearView-Source-v1.0.0.zip",
+      "files": 1480,
+      "bytes": 102054666,
+      "sha256": "eae4fc56d38c75f8474e4812a549f484cd642c759490aad1ae7a2c330911ddaf"
+    },
+    "localPackagedExtension": {
+      "file": "ClearView-Extension-v1.0.0.zip",
+      "payloadFiles": 25,
+      "bytes": 462035,
+      "sha256": "8be2cd0eee568d9d230bcaedc79163623be874d5e79df0a2b2b53cbcbeca6814"
+    },
+    "publicDownloadExtension": {
+      "file": "clearview-extension.zip",
+      "payloadFiles": 25,
+      "bytes": 465122,
+      "sha256": "cd6b4b7ba5055953e9a5f2592a95c3edfc8aeb0db33c4b35d0f5c24c056aa05a",
+      "payloadSha256": "b4c935a96a0935664b3b9b382cf81f60dd3b47b46032c9a5d18d78a94bcc6cfe"
+    },
+    "independentArchiveHashesAndEntryCountsMatch": true,
+    "independentBothExtensionZipPayloadsMatchDistribution": true,
+    "containerBytesAreDifferent": true,
+    "scope": "Source and extension archives. No film is contained or newly verified."
+  },
+  "deployment": {
+    "id": "dpl_F9gRjLc8Eof6NbqRuETatSSba6tj",
+    "target": "production",
+    "status": "Ready",
+    "immutableUrl": "https://clearview-l7lyftnu9-kartikeya-lathi.vercel.app",
+    "verifiedAlias": "https://clearview-brown.vercel.app",
+    "deployExitCode": 0
+  },
+  "releaseChecks": {
+    "sharedAssertions": {
+      "servedFiles": 40,
+      "routes": 8,
+      "expectedMissingResponses": 3,
+      "documentCases": 2,
+      "predecessorFilesVerified": 40,
+      "cases": ["current-document", "previous-document"],
+      "compatibilityMethod": "Substitute the saved C82 document once and load its resources from the tested origin.",
+      "financialOptInDefault": false,
+      "capturedSourceExactlyRestored": true,
+      "caseErrorsOrFailures": 0,
+      "extensionDistributionFiles": 25
+    },
+    "local": {
+      "status": "PASS",
+      "harnessExitCode": 0,
+      "browserClosed": true,
+      "ownedServerClosed": true,
+      "inputsUnchanged": true,
+      "sourceHeadUnchanged": true,
+      "guardStatus": "PASS_OWNED_RUNTIME",
+      "jobMembers": 7,
+      "observedMembers": 7,
+      "activeAtClosure": 0,
+      "terminatedByJob": 0,
+      "unobservedShortLivedMembers": 0,
+      "minimumAvailableBytes": 11924684800,
+      "minimumCommitHeadroomBytes": 18386264064,
+      "maximumSampledOwnedRssBytes": 561164288,
+      "cleanupErrors": []
+    },
+    "public": {
+      "status": "PASS",
+      "origin": "https://clearview-brown.vercel.app",
+      "harnessExitCode": 0,
+      "browserClosed": true,
+      "ownedServer": "NONE",
+      "inputsUnchanged": true,
+      "sourceHeadUnchanged": true,
+      "guardStatus": "PASS_OWNED_RUNTIME",
+      "jobMembers": 7,
+      "observedMembers": 7,
+      "activeAtClosure": 0,
+      "terminatedByJob": 0,
+      "unobservedShortLivedMembers": 0,
+      "minimumAvailableBytes": 11910545408,
+      "minimumCommitHeadroomBytes": 18270601216,
+      "maximumSampledOwnedRssBytes": 565071872,
+      "cleanupErrors": []
+    }
+  },
+  "independentBindingReview": {"payloads": 113, "dependencies": 7, "total": 120, "mismatches": 0},
+  "preservedEarlierReleaseAttempt": {
+    "status": "FAIL_ADMISSION",
+    "reason": "Available RAM below the unchanged 4 GiB admission requirement.",
+    "childrenLaunched": 0,
+    "cleanupErrors": []
+  },
+  "historicalAnnotations": "The immutable archive QA says CANDIDATE_NOT_LIVE, NOT_PERFORMED_BY_ARCHIVE_QA and NOT_CHECKED_BY_ARCHIVE_QA. Those fields describe that earlier archive-only operation. Separate CI, deployment and release-check evidence establishes this closure; the earlier receipt was not rewritten.",
+  "evidenceSha256": {
+    "ciFinal": "8b7a43d5277341e140c023c831ee433b629a24e1020840106241dae7a2b25f5f",
+    "ciJobsFinal": "870631c7d9c96ef3e75be90b390dfd04bd07c26fa0bcfe9cd471d6217fe94546",
+    "archiveQa": "429a52bb23328724e4535878715949d273cb36d7a94e62a9c5a9282c6d974e78",
+    "archiveManifest": "7dcc1f1b0583dd0b07828a49b8272550fd69c2192633eb4b106a52135c40603c",
+    "releaseBinding": "9ebfd30e4e6919fa3e765b4573ac461d129e64d286e9dec5df0e61647fc7cd57",
+    "localReceipt": "56e6b64421f935fc7f667fcbca0c56dc2c0367baed37609e704adf1d09f68119",
+    "localLauncher": "3bd65cb50d95843782c9aa43da2f87293d4304f5ca6daa71b83e0192de324340",
+    "publicReceipt": "d7de60c6e6410e3d819125583370b124cce3823e4b30c6d2fe244f3ec8252f9a",
+    "publicLauncher": "1cf0f8f4109c739d61962319a207a7299dd94469a97f809441653cafb07dff25",
+    "deployLog": "8d866d44c1ec6453b996f54178e3d1fd549926e6cd76fad8434736efe1a34dd0",
+    "deployInspection": "58b9cf33aee8919eda2cf687fceb9d076ed152e143e9371aebd8f2e768210b84"
+  },
+  "limits": [
+    "Independent review used saved receipts and local hash/ZIP inspection. It did not rerun CI, tests, builds, browsers or deployment.",
+    "The 40-file release check is distinct from earlier cycles with different file counts.",
+    "The public check owned no local server; its false ownedServerClosed field is not a cleanup failure.",
+    "The sampled resource measurements do not establish continuous peak RSS.",
+    "The release checks do not expand the candidate's installed-runtime, owner-browser, accessibility or media scope."
+  ]
+}
