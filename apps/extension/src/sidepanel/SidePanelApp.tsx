@@ -17,6 +17,7 @@ type PendingRetryFocus = Omit<PendingFocus, 'requestEpoch'> & { requestEpoch: nu
 type PendingLocate = PendingFocus & { targetTabId: number; activating: boolean };
 type LocateSource = (id: string, trigger: HTMLButtonElement) => void;
 type ReportState = { tabId: number; documentToken: string; reportId: string; url: string; report: AuditReport; pageLoading: boolean; selectedMonthlyOptionIds: string[] };
+type PendingExportReveal = PendingFocus & { result: ReportState; attempt: number; message: string };
 type LocateError = { message: string; pending: PendingLocate; result: ReportState };
 type LocateFeedbackProps = { locateError: LocateError | null; errorMessage: RefObject<HTMLParagraphElement | null> };
 const filters: { value: Filter; label: string }[] = [
@@ -65,7 +66,7 @@ function SourceConfirmation({ sourceHint }: { sourceHint?: string }) {
   return <p className="source-location-confirmation">Matching source found. ClearView tried to scroll to it and briefly added an outline. No fees or choices changed.{sourceHint && <> {sourceHint}</>} You can use Find on Page again.</p>;
 }
 
-function revealLocateError(trigger: HTMLElement, message: HTMLElement) {
+function revealLocalFeedback(trigger: HTMLElement, message: HTMLElement, keepTriggerVisible = false, inset = 0): void {
   const buttonRect = trigger.getBoundingClientRect();
   const messageRect = message.getBoundingClientRect();
   const top = Math.min(buttonRect.top, messageRect.top);
@@ -78,9 +79,14 @@ function revealLocateError(trigger: HTMLElement, message: HTMLElement) {
     clipTop = Math.max(clipTop, rect.top + parent.clientTop);
     clipBottom = Math.min(clipBottom, rect.top + parent.clientTop + parent.clientHeight);
   }
+  clipTop += inset;
+  clipBottom -= inset;
   // Keep the initiating control visible too. A tall message must not force it away.
   if (bottom > top && bottom - top <= clipBottom - clipTop && (top < clipTop || bottom > clipBottom)) {
     message.scrollIntoView?.({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+  } else if (keepTriggerVisible && bottom - top > clipBottom - clipTop) {
+    // An oversized export message cannot fit with Save. Keep its existing focus in view.
+    revealLocalFeedback(trigger, trigger, false, inset);
   }
 }
 
@@ -168,6 +174,7 @@ export function SidePanelApp() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [exportError, setExportError] = useState('');
+  const [exportNotice, setExportNotice] = useState('');
   const [notice, setNotice] = useState('');
   const [locatedId, setLocatedId] = useState<string | null>(null);
   const [locateError, setLocateError] = useState<LocateError | null>(null);
@@ -181,6 +188,8 @@ export function SidePanelApp() {
   const [removedExtras, setRemovedExtras] = useState<FinancialCommitment[]>([]);
   const epoch = useRef(0);
   const exportAttempt = useRef(0);
+  const exportReveal = useRef<PendingExportReveal | null>(null);
+  const exportActions = useRef<HTMLDivElement>(null);
   const tabId = useRef<number | null>(null);
   const tabWindowId = useRef<number | null>(null);
   const reviewRegion = useRef<HTMLElement>(null);
@@ -218,8 +227,20 @@ export function SidePanelApp() {
     const focused = document.activeElement;
     if (focused !== pending.trigger && focused !== document.body && focused !== document.documentElement) return;
     pending.trigger.focus({ preventScroll: true });
-    revealLocateError(pending.trigger, errorMessage.current);
+    revealLocalFeedback(pending.trigger, errorMessage.current);
   });
+
+  useEffect(() => {
+    const pending = exportReveal.current;
+    if (!pending) return;
+    exportReveal.current = null;
+    const actions = exportActions.current;
+    if (busy || pending.cancelled || pending.result !== result || pending.requestEpoch !== epoch.current
+      || pending.attempt !== exportAttempt.current || pending.message !== (exportError || exportNotice)
+      || document.hidden || !document.hasFocus() || document.activeElement !== pending.trigger
+      || !pending.trigger.isConnected || pending.trigger.disabled || !actions?.contains(pending.trigger)) return;
+    revealLocalFeedback(pending.trigger, actions, true, 6);
+  }, [busy, exportError, exportNotice, result]);
 
   useEffect(() => {
     if (nextFindingFocus.current === null) return;
@@ -257,10 +278,10 @@ export function SidePanelApp() {
     void run('scan');
   }
   useEffect(() => {
-    const pendingFocus = () => [recoveryFocus.current, applyFocus.current, locateFocus.current, failedLocateFocus.current, sourceLookupFocus.current, retryFocus.current];
+    const pendingFocus = () => [recoveryFocus.current, applyFocus.current, locateFocus.current, failedLocateFocus.current, sourceLookupFocus.current, retryFocus.current, exportReveal.current];
     const cancelFocus = () => { for (const pending of pendingFocus()) if (pending) pending.cancelled = true; };
     const cancelScrollFocus = () => {
-      for (const pending of [locateFocus.current, failedLocateFocus.current, sourceLookupFocus.current, retryFocus.current]) if (pending) pending.cancelled = true;
+      for (const pending of [locateFocus.current, failedLocateFocus.current, sourceLookupFocus.current, retryFocus.current, exportReveal.current]) if (pending) pending.cancelled = true;
     };
     const onFocus = (event: FocusEvent) => {
       // Disabling or removing the initiating button can send native focus to the body.
@@ -273,6 +294,9 @@ export function SidePanelApp() {
         if (pending && (!(event.target instanceof Node) || !pending.trigger.contains(event.target))) pending.cancelled = true;
       }
     };
+    const onExportFocusOut = (event: FocusEvent) => {
+      if (exportReveal.current?.trigger === event.target) exportReveal.current.cancelled = true;
+    };
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Tab') cancelFocus();
       else if (['PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(event.key)) cancelScrollFocus();
@@ -282,6 +306,7 @@ export function SidePanelApp() {
     };
     const onVisibility = () => { if (document.hidden) cancelFocus(); };
     document.addEventListener('focusin', onFocus, true);
+    document.addEventListener('focusout', onExportFocusOut, true);
     document.addEventListener('pointerdown', onPointer, true);
     document.addEventListener('keydown', onKey, true);
     document.addEventListener('wheel', onWheel, { capture: true, passive: true });
@@ -294,7 +319,9 @@ export function SidePanelApp() {
       applyFocus.current = null;
       locateFocus.current = null;
       failedLocateFocus.current = null;
+      exportReveal.current = null;
       document.removeEventListener('focusin', onFocus, true);
+      document.removeEventListener('focusout', onExportFocusOut, true);
       document.removeEventListener('pointerdown', onPointer, true);
       document.removeEventListener('keydown', onKey, true);
       document.removeEventListener('wheel', onWheel, true);
@@ -376,6 +403,8 @@ export function SidePanelApp() {
       setBefore(null);
       setError('');
       setExportError('');
+      setExportNotice('');
+      exportReveal.current = null;
       exportAttempt.current = 0;
       setNotice('');
       setLocatedId(null);
@@ -411,6 +440,7 @@ export function SidePanelApp() {
       if (recoveryFocus.current) recoveryFocus.current.cancelled = true;
       if (applyFocus.current) applyFocus.current.cancelled = true;
       if (failedLocateFocus.current) failedLocateFocus.current.cancelled = true;
+      if (exportReveal.current) exportReveal.current.cancelled = true;
       const locating = locateFocus.current;
       if (locating && (!locating.activating || activeInfo.tabId !== locating.targetTabId)) locating.cancelled = true;
       if (boundToPage) return;
@@ -452,6 +482,8 @@ export function SidePanelApp() {
     setBusy(true);
     setError('');
     setExportError('');
+    setExportNotice('');
+    exportReveal.current = null;
     setNotice('');
     setLocatedId(null);
     setLocateError(null); failedLocateFocus.current = null;
@@ -575,11 +607,15 @@ export function SidePanelApp() {
     locateFocus.current = { requestEpoch: epoch.current + 1, trigger, cancelled: document.activeElement !== trigger, targetTabId: result.tabId, activating: false };
     void run('locate', id);
   };
-  function downloadReport() {
+  function downloadReport(trigger: HTMLButtonElement) {
     if (!result) return;
     setLocateError(null); failedLocateFocus.current = null;
     const attempt = ++exportAttempt.current;
+    const pending = { requestEpoch: epoch.current, trigger, result, attempt, message: '',
+      cancelled: document.hidden || !document.hasFocus() || document.activeElement !== trigger };
+    exportReveal.current = pending;
     setExportError('');
+    setExportNotice('');
     setNotice('');
     try {
       const data = createAuditExport(result.report, { sourceLabel: hostname(result.url), sourceKind: 'extension', origin: result.url });
@@ -589,8 +625,12 @@ export function SidePanelApp() {
       link.download = `clearview-report-${new Date().toISOString().slice(0, 10)}.json`;
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setNotice(`JSON report prepared. Check your browser’s downloads. Export attempt ${attempt}.`);
-    } catch (failure) { setExportError(`JSON export failed. ${friendlyError(failure)} Try exporting the report again. Export attempt ${attempt}.`); }
+      pending.message = `JSON report prepared. Check your browser’s downloads. Export attempt ${attempt}.`;
+      setExportNotice(pending.message);
+    } catch (failure) {
+      pending.message = `JSON export failed. ${friendlyError(failure)} Try exporting the report again. Export attempt ${attempt}.`;
+      setExportError(pending.message);
+    }
   }
   const choose = (id: string, checked: boolean) => setSelection(current => checked ? [...new Set([...current, id])] : current.filter(item => item !== id));
   const matching = report?.findings.filter(item => filter === 'all' || (filter === 'money' ? item.category !== 'accessibility' : item.category === 'accessibility' || item.ruleId === 'DP-002')) ?? [];
@@ -647,7 +687,6 @@ export function SidePanelApp() {
       {report && <p className="scan-snapshot"><strong>Scanned at <time dateTime={report.timestamp}>{new Date(report.timestamp).toLocaleTimeString()}</time>.</strong> {stale ? 'Scan again before using these results. The page’s current state is unknown.' : 'This report does not update automatically. Scan again after the page changes.'}</p>}
       {report && result?.pageLoading && <p className="scan-snapshot loading-snapshot">{PAGE_LOADING_NOTE}</p>}
       {error && <div className="error" role="alert" aria-atomic="true"><AlertTriangle size={21} aria-hidden="true" /><div><p>{error}</p>{!tab && <button ref={retryAction} className="retry-page" onClick={event => { retryFocus.current = { requestEpoch: null, trigger: event.currentTarget, cancelled: document.hidden || !document.hasFocus() || document.activeElement !== event.currentTarget }; setLookupRetry(current => current + 1); }}>Try finding page again</button>}</div></div>}
-      {exportError && <div className="error export-error" role="alert" aria-atomic="true"><AlertTriangle size={21} aria-hidden="true" /><div><p>{exportError}</p></div></div>}
       <p className="notice" role="status" aria-live="polite" aria-atomic="true">{visibleNotice}{hasLoadingAnnouncement && <span className="sr-only"> {PAGE_LOADING_NOTE}</span>}</p>
       {!report && !error && <section className="intro card"><ShieldCheck size={30} aria-hidden="true" />
         <h2>{!tab ? 'Finding a page…' : 'Start with a scan.'}</h2>
@@ -714,7 +753,16 @@ export function SidePanelApp() {
           {nextCount > 0 && <button className="show-more show-more-findings" onClick={() => { nextFindingFocus.current = shownCount; setVisibleCount(current => current + PAGE_SIZE); }}>Show next {nextCount} {nextCount === 1 ? 'issue' : 'issues'}</button>}
         </section>
         <details className="score-details card"><summary>{stale ? 'View last-scanned check scores' : 'View automated check scores'}</summary><section className="scores" aria-label={stale ? 'Last-scanned page scores' : 'Page scores'}><Score label="Trust checks" value={report.summary.trustScore} before={before?.trustScore} /><Score label="Access checks" value={report.summary.accessibilityScore} before={before?.accessibilityScore} /></section><p className="score-note">These heuristic scores are not a safety or accessibility certification.</p></details>
-        <div className="report-tools"><p className="footnote">{stale ? 'Please rescan this changed page.' : 'Relevant page changes are checked again before applying.'}</p><button className="export-button" disabled={busy} onClick={downloadReport}><Download size={19} aria-hidden="true" />{stale ? ' Save last-scanned report JSON' : ' Save report JSON'}</button></div>
+        <div className="report-tools">
+          <p className="footnote">{stale ? 'Please rescan this changed page.' : 'Relevant page changes are checked again before applying.'}</p>
+          <div ref={exportActions} className="export-actions">
+            <div id="export-feedback" className="export-feedback">
+              {exportError && <div className="error export-error" role="alert" aria-atomic="true"><AlertTriangle size={21} aria-hidden="true" /><div><p>{exportError}</p></div></div>}
+              <p className="notice export-notice" role="status" aria-live="polite" aria-atomic="true">{exportNotice}</p>
+            </div>
+            <button className="export-button" disabled={busy} aria-describedby={exportError || exportNotice ? 'export-feedback' : undefined} onClick={event => downloadReport(event.currentTarget)}><Download size={19} aria-hidden="true" />{stale ? ' Save last-scanned report JSON' : ' Save report JSON'}</button>
+          </div>
+        </div>
         <details className="limitations"><summary><Info size={19} aria-hidden="true" /> What this scan can tell you</summary><ul>{report.limitations.map(line => <li key={line}>{line}</li>)}<li>Changes stay on the current page. The site may reject or replace them.</li><li>Restore changes only recorded properties that still match the applied value. Later edits can be skipped.</li></ul></details>
       </>}
     </main>

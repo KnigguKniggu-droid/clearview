@@ -587,3 +587,8 @@ For live report exports, compare the complete evidence separately from the inten
 
 - An export exception must not disable Restore for an intact applied snapshot. Conversely, a successful download must not erase an outstanding scan error. Keep export feedback separate from operational eligibility state and verify both directions through real controls.
 - Test recovery before dismissing the message. Baseline cleanup can restore the original page without changing the failed assertion into a pass. Record the financial proposal, source selection and amount separately from screenshots of other scenarios.
+
+
+## Export feedback must preserve visible access to its action (C97)
+
+A real long-report test placed an export error more than6,500px above focused Save. Moving the error immediately before Save made the message visible but pushed Save below the900px viewport. Check the message and initiating control together after failure and retry; DOM adjacency and retained focus do not prove visible access. Preserve the failed native run, source state and unchanged financial choices. The action-scoped reveal revision passed unit/full verification; its native acceptance is still pending at this checkpoint.

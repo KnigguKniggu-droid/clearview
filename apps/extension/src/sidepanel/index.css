@@ -194,6 +194,10 @@ details { margin-top: 16px; }
 .score-segments { display: none; }
 .score-note { font-size: 16px; color: var(--secondary); }
 .report-tools { display: grid; gap: 14px; margin-top: 24px; }
+.export-feedback .error { margin: 0 0 14px; }
+.export-actions, .export-actions .export-button { scroll-margin-block: 6px; }
+.export-notice { padding-top: 0; }
+.export-notice:not(:empty) { margin-bottom: 14px; }
 .limitations { border-top: 1.5px solid var(--border); padding-top: 12px; margin-top: 24px; }
 .limitations summary { display: flex; align-items: flex-start; gap: 8px; }
 .limitations ul { padding-left: 20px; margin: 12px 0; color: var(--secondary); }

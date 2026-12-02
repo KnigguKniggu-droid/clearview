@@ -863,7 +863,7 @@ function mockReportExport() {
 
 it('updates the same atomic status region for repeated JSON export attempts without moving focus', async () => {
   const { download } = mockReportExport();
-  const status = document.querySelector('.notice')!;
+  const status = document.querySelector('.export-notice')!;
   const trigger = document.querySelector<HTMLButtonElement>('.export-button')!;
   trigger.focus();
   const changes: string[] = [];
@@ -877,7 +877,7 @@ it('updates the same atomic status region for repeated JSON export attempts with
     'JSON report prepared. Check your browser’s downloads. Export attempt 1.',
     'JSON report prepared. Check your browser’s downloads. Export attempt 2.',
   ]);
-  expect(document.querySelector('.notice')).toBe(status);
+  expect(document.querySelector('.export-notice')).toBe(status);
   expect(status.getAttribute('aria-atomic')).toBe('true');
   expect(document.activeElement).toBe(trigger);
   expect(download).toHaveBeenCalledTimes(2);
@@ -885,20 +885,213 @@ it('updates the same atomic status region for repeated JSON export attempts with
 
 it('updates an atomic alert for repeated identical JSON export failures', async () => {
   const { createUrl, download } = mockReportExport();
+  const trigger = document.querySelector<HTMLButtonElement>('.export-button')!;
+  trigger.focus();
   createUrl.mockImplementation(() => { throw new Error('Local report preparation failed.'); });
   await click('.export-button');
-  const alert = document.querySelector('.error')!;
+  const alert = document.querySelector('.export-error')!;
   expect.soft(alert.textContent).toBe('JSON export failed. Local report preparation failed. Try exporting the report again. Export attempt 1.');
   const changes: string[] = [];
   const observer = new MutationObserver(() => changes.push(alert.textContent ?? ''));
   observer.observe(alert, { childList: true, characterData: true, subtree: true });
   try { await click('.export-button'); } finally { observer.disconnect(); }
-  expect(document.querySelector('.error')).toBe(alert);
+  expect(document.querySelector('.export-error')).toBe(alert);
   expect.soft(changes).toEqual(['JSON export failed. Local report preparation failed. Try exporting the report again. Export attempt 2.']);
   expect(alert.getAttribute('role')).toBe('alert');
   expect.soft(alert.getAttribute('aria-atomic')).toBe('true');
-  expect.soft(document.querySelector('.notice')?.textContent).toBe('');
+  expect.soft(document.querySelector('.export-notice')?.textContent).toBe('');
+  expect(document.activeElement).toBe(trigger);
   expect(download).not.toHaveBeenCalled();
+});
+
+it('keeps one export message beside the same focused Save control through failure and recovery', async () => {
+  const { createUrl, download } = mockReportExport();
+  const trigger = document.querySelector<HTMLButtonElement>('.export-button')!;
+  const feedback = document.querySelector('#export-feedback')!;
+  const status = feedback.querySelector('.export-notice')!;
+  const reportContent = () => Array.from(document.querySelectorAll('.summary-card,.receipt,.finding-list,.score-details,#change-review'), element => element.outerHTML);
+  const beforeReport = reportContent();
+  const financialChoice = document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')!;
+  const beforeRequests = sendMessage.mock.calls.length;
+  const beforeInjections = vi.mocked(chrome.scripting.executeScript).mock.calls.length;
+  const exportAnnouncements = () => Array.from(document.querySelectorAll('[role="alert"],[role="status"]')).filter(element => element.textContent?.includes('Export attempt'));
+  expect(feedback.closest('.report-tools')).not.toBeNull();
+  expect(feedback.nextElementSibling).toBe(trigger);
+  expect(feedback.hasAttribute('role')).toBe(false);
+  expect(feedback.hasAttribute('aria-live')).toBe(false);
+  expect(trigger.hasAttribute('aria-describedby')).toBe(false);
+  expect(financialChoice.checked).toBe(false);
+  trigger.focus();
+  createUrl.mockImplementationOnce(() => { throw new Error('Local report preparation failed.'); });
+
+  await click('.export-button');
+
+  const alert = feedback.querySelector('.export-error')!;
+  expect(alert.textContent).toContain('Export attempt 1.');
+  expect(exportAnnouncements()).toEqual([alert]);
+  expect(trigger.getAttribute('aria-describedby')).toBe(feedback.id);
+  expect(document.querySelector('.export-button')).toBe(trigger);
+  expect(document.activeElement).toBe(trigger);
+  expect(trigger.disabled).toBe(false);
+  expect(document.querySelector('.notice')?.textContent).toBe('');
+  expect(status.textContent).toBe('');
+  expect(download).not.toHaveBeenCalled();
+  expect(reportContent()).toEqual(beforeReport);
+
+  await click('.export-button');
+
+  expect(feedback.querySelector('.export-error')).toBeNull();
+  expect(feedback.querySelector('.export-notice')).toBe(status);
+  expect(status.textContent).toContain('Export attempt 2.');
+  expect(status.getAttribute('role')).toBe('status');
+  expect(status.getAttribute('aria-live')).toBe('polite');
+  expect(status.getAttribute('aria-atomic')).toBe('true');
+  expect(exportAnnouncements()).toEqual([status]);
+  expect(trigger.getAttribute('aria-describedby')).toBe(feedback.id);
+  expect(document.querySelector('.export-button')).toBe(trigger);
+  expect(document.activeElement).toBe(trigger);
+  expect(trigger.disabled).toBe(false);
+  expect(document.querySelector('.notice')?.textContent).toBe('');
+  expect(download).toHaveBeenCalledOnce();
+  expect(reportContent()).toEqual(beforeReport);
+  expect(financialChoice.checked).toBe(false);
+  expect(sendMessage).toHaveBeenCalledTimes(beforeRequests);
+  expect(chrome.scripting.executeScript).toHaveBeenCalledTimes(beforeInjections);
+
+  await click('.scan-button');
+
+  expect(document.querySelector('.export-notice')?.textContent).toBe('');
+  expect(document.querySelector('.export-error')).toBeNull();
+  expect(document.querySelector('.export-button')?.hasAttribute('aria-describedby')).toBe(false);
+  expect(document.querySelector('.notice')?.textContent).toContain('Scanning did not apply changes.');
+});
+
+function mockExportRevealGeometry(layout: 'outside' | 'visible' | 'oversized' | 'edge' = 'outside') {
+  const exporter = mockReportExport();
+  const trigger = document.querySelector<HTMLButtonElement>('.export-button')!;
+  const actions = document.querySelector<HTMLDivElement>('.export-actions')!;
+  const hasFocus = vi.spyOn(document, 'hasFocus').mockReturnValue(true);
+  const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(false);
+  const groupScroll = vi.fn();
+  const buttonScroll = vi.fn();
+  actions.scrollIntoView = groupScroll;
+  trigger.scrollIntoView = buttonScroll;
+  // Only the reveal decision is measured here. Native checks establish real layout and scrolling.
+  vi.spyOn(actions, 'getBoundingClientRect').mockReturnValue(layout === 'oversized'
+    ? new DOMRect(10, 100, 300, window.innerHeight + 200)
+    : new DOMRect(10, layout === 'visible' ? 100 : window.innerHeight - (layout === 'edge' ? 192 : 140), 300, 190));
+  vi.spyOn(trigger, 'getBoundingClientRect').mockReturnValue(new DOMRect(10,
+    layout === 'oversized' ? window.innerHeight + 252 : layout === 'visible' ? 242 : layout === 'edge' ? window.innerHeight - 50 : window.innerHeight + 2, 300, 48));
+  trigger.focus();
+  return { ...exporter, trigger, actions, hasFocus, hidden, groupScroll, buttonScroll };
+}
+
+it.each(['success', 'failure'] as const)('reveals committed export %s and Save together without changing focus', async outcome => {
+  const pending = mockExportRevealGeometry();
+  const beforeRequests = sendMessage.mock.calls.length;
+  const observed: { text: string; focused: Element | null }[] = [];
+  pending.groupScroll.mockImplementation(() => observed.push({ text: pending.actions.textContent ?? '', focused: document.activeElement }));
+  if (outcome === 'failure') pending.createUrl.mockImplementationOnce(() => { throw new Error('Local report preparation failed.'); });
+
+  await click('.export-button');
+
+  expect(pending.groupScroll).toHaveBeenCalledOnce();
+  expect(pending.groupScroll).toHaveBeenCalledWith({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+  expect(pending.buttonScroll).not.toHaveBeenCalled();
+  expect(observed[0].text).toContain(outcome === 'failure' ? 'JSON export failed.' : 'JSON report prepared.');
+  expect(observed[0].text).toContain('Export attempt 1.');
+  expect(observed[0].focused).toBe(pending.trigger);
+  expect(document.activeElement).toBe(pending.trigger);
+  expect(sendMessage).toHaveBeenCalledTimes(beforeRequests);
+  expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')!.checked).toBe(false);
+  // A later unrelated render cannot repeat the one-shot reveal.
+  await click('.filters button[data-filter="money"]');
+  expect(pending.groupScroll).toHaveBeenCalledOnce();
+});
+
+it.each(['visible', 'oversized'] as const)('keeps export feedback %s without forcing the whole group into view', async layout => {
+  const pending = mockExportRevealGeometry(layout);
+  pending.createUrl.mockImplementationOnce(() => { throw new Error('Local report preparation failed.'); });
+  await click('.export-button');
+  expect(pending.groupScroll).not.toHaveBeenCalled();
+  if (layout === 'oversized') {
+    expect(pending.buttonScroll).toHaveBeenCalledOnce();
+    expect(pending.buttonScroll).toHaveBeenCalledWith({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+  } else expect(pending.buttonScroll).not.toHaveBeenCalled();
+  expect(document.activeElement).toBe(pending.trigger);
+  expect(document.querySelector('.export-error')?.textContent).toContain('Export attempt 1.');
+});
+
+it.each(['edge', 'oversized'] as const)('preserves export focus-ring room for a viewport-edge Save with an %s group', async layout => {
+  const pending = mockExportRevealGeometry(layout);
+  // The button border fits, but its outline plus offset needs six additional pixels.
+  vi.mocked(pending.trigger.getBoundingClientRect).mockReturnValue(new DOMRect(10, window.innerHeight - 50, 300, 48));
+  pending.createUrl.mockImplementationOnce(() => { throw new Error('Local report preparation failed.'); });
+  await click('.export-button');
+  expect(layout === 'edge' ? pending.groupScroll : pending.buttonScroll).toHaveBeenCalledOnce();
+  expect(layout === 'edge' ? pending.buttonScroll : pending.groupScroll).not.toHaveBeenCalled();
+  expect(document.activeElement).toBe(pending.trigger);
+});
+
+it.each(['other focus', 'body focus', 'Tab', 'nonzero wheel', 'scroll key', 'outside pointer', 'window blur', 'hidden', 'other tab'] as const)(
+  'cancels an export reveal after %s even if Save regains attention before commit', async movement => {
+    const pending = mockExportRevealGeometry();
+    const help = document.querySelector<HTMLElement>('.how-to-help summary')!;
+    pending.createUrl.mockImplementationOnce(() => {
+      if (movement === 'other focus') { help.focus(); pending.trigger.focus(); }
+      else if (movement === 'body focus') { pending.trigger.blur(); pending.trigger.focus(); }
+      else if (movement === 'Tab' || movement === 'scroll key') document.dispatchEvent(new KeyboardEvent('keydown', { key: movement === 'Tab' ? 'Tab' : 'PageDown', bubbles: true }));
+      else if (movement === 'nonzero wheel') document.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, bubbles: true }));
+      else if (movement === 'outside pointer') help.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+      else if (movement === 'window blur') {
+        pending.hasFocus.mockReturnValue(false); window.dispatchEvent(new Event('blur')); pending.hasFocus.mockReturnValue(true);
+      } else if (movement === 'hidden') {
+        pending.hidden.mockReturnValue(true); document.dispatchEvent(new Event('visibilitychange')); pending.hidden.mockReturnValue(false);
+      } else {
+        const activated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls.at(-1)![0];
+        activated({ tabId: 99, windowId: 90 });
+      }
+      throw new Error('Local report preparation failed.');
+    });
+
+    await click('.export-button');
+
+    expect(pending.groupScroll).not.toHaveBeenCalled();
+    expect(pending.buttonScroll).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(pending.trigger);
+    expect(document.querySelector('.export-error')?.textContent).toContain('Export attempt 1.');
+  },
+);
+
+it.each(['not focused', 'background', 'hidden'] as const)('does not acquire export reveal intent from a %s activation', async initial => {
+  const pending = mockExportRevealGeometry();
+  if (initial === 'not focused') document.querySelector<HTMLElement>('.how-to-help summary')!.focus();
+  else if (initial === 'background') pending.hasFocus.mockReturnValue(false);
+  else pending.hidden.mockReturnValue(true);
+  pending.createUrl.mockImplementationOnce(() => {
+    pending.hasFocus.mockReturnValue(true); pending.hidden.mockReturnValue(false); pending.trigger.focus();
+    throw new Error('Local report preparation failed.');
+  });
+  await click('.export-button');
+  expect(pending.groupScroll).not.toHaveBeenCalled();
+  expect(pending.buttonScroll).not.toHaveBeenCalled();
+  expect(document.activeElement).toBe(pending.trigger);
+});
+
+it.each(['new scan', 'source navigation'] as const)('discards export reveal intent superseded by %s', async supersession => {
+  const pending = mockExportRevealGeometry();
+  pending.createUrl.mockImplementationOnce(() => {
+    if (supersession === 'new scan') document.querySelector<HTMLButtonElement>('.scan-button')!.click();
+    else {
+      const updated = vi.mocked(chrome.tabs.onUpdated.addListener).mock.calls.at(-1)![0];
+      updated(1, { status: 'loading' }, {} as chrome.tabs.Tab);
+    }
+    throw new Error('Local report preparation failed.');
+  });
+  await click('.export-button');
+  expect(pending.groupScroll).not.toHaveBeenCalled();
+  expect(pending.buttonScroll).not.toHaveBeenCalled();
+  expect(sendMessage.mock.calls.every(([, request]) => request.action === 'scan')).toBe(true);
 });
 
 it('replaces export success and failure feedback on each attempt while retaining operation history', async () => {
@@ -906,14 +1099,14 @@ it('replaces export success and failure feedback on each attempt while retaining
   const history = document.querySelector('.operation-result')?.textContent;
   const { createUrl, download } = mockReportExport();
   await click('.export-button');
-  expect.soft(document.querySelector('.notice')?.textContent).toContain('Export attempt 1.');
+  expect.soft(document.querySelector('.export-notice')?.textContent).toContain('Export attempt 1.');
   createUrl.mockImplementationOnce(() => { throw new Error('Local report preparation failed.'); });
   await click('.export-button');
-  expect.soft(document.querySelector('.notice')?.textContent).toBe('');
-  expect.soft(document.querySelector('.error')?.textContent).toContain('Export attempt 2.');
+  expect.soft(document.querySelector('.export-notice')?.textContent).toBe('');
+  expect.soft(document.querySelector('.export-error')?.textContent).toContain('Export attempt 2.');
   await click('.export-button');
-  expect.soft(document.querySelector('.error')).toBeNull();
-  expect.soft(document.querySelector('.notice')?.textContent).toBe('JSON report prepared. Check your browser’s downloads. Export attempt 3.');
+  expect.soft(document.querySelector('.export-error')).toBeNull();
+  expect.soft(document.querySelector('.export-notice')?.textContent).toBe('JSON report prepared. Check your browser’s downloads. Export attempt 3.');
   expect(document.querySelector('.operation-result')?.textContent).toBe(history);
   expect(document.querySelector<HTMLButtonElement>('.safe-button')?.disabled).toBe(false);
   expect(download).toHaveBeenCalledTimes(2);
@@ -937,7 +1130,7 @@ it('preserves page-change errors, stale guards and operation history through exp
   expect(document.querySelector('.export-button')?.textContent).toContain('Save last-scanned report JSON');
   expect(document.querySelector('.safe-button')).toBeNull();
   expect(document.querySelector<HTMLButtonElement>('.recovery-scan')?.disabled).toBe(false);
-  expect(document.querySelector('.notice')?.textContent).toContain('Export attempt 2.');
+  expect(document.querySelector('.export-notice')?.textContent).toContain('Export attempt 2.');
 });
 
 it('preserves an unrelated generic page error after a successful export', async () => {
@@ -946,7 +1139,7 @@ it('preserves an unrelated generic page error after a successful export', async 
   mockReportExport();
   await click('.export-button');
   expect(document.querySelector('.error')?.textContent).toContain('Could not refresh this scan.');
-  expect(document.querySelector('.notice')?.textContent).toContain('Export attempt 1.');
+  expect(document.querySelector('.export-notice')?.textContent).toContain('Export attempt 1.');
 });
 
 it('keeps export attempt numbering across rescans and does not count a disabled busy click', async () => {
@@ -962,7 +1155,7 @@ it('keeps export attempt numbering across rescans and does not count a disabled 
   expect(createUrl).toHaveBeenCalledOnce();
   await act(async () => { finish(response()); });
   await click('.export-button');
-  expect(document.querySelector('.notice')?.textContent).toContain('Export attempt 2.');
+  expect(document.querySelector('.export-notice')?.textContent).toContain('Export attempt 2.');
 });
 
 it('resets export attempts only when the existing tab-context reset runs', async () => {
@@ -974,8 +1167,10 @@ it('resets export attempts only when the existing tab-context reset runs', async
   expect(document.querySelector('.export-button')).toBeNull();
   expect(document.querySelector('.notice')?.textContent).toBe('');
   await click('.scan-button');
+  expect(document.querySelector('.export-notice')?.textContent).toBe('');
+  expect(document.querySelector('.export-button')?.hasAttribute('aria-describedby')).toBe(false);
   await click('.export-button');
-  expect(document.querySelector('.notice')?.textContent).toContain('Export attempt 1.');
+  expect(document.querySelector('.export-notice')?.textContent).toContain('Export attempt 1.');
 });
 
 it('keeps an applied report and Restore when a different window activates a tab', async () => {
@@ -1008,7 +1203,7 @@ it.each([1, 99])('keeps review consent and export history when activation does n
   expect(document.querySelector('.filters button[data-filter="money"]')?.getAttribute('aria-pressed')).toBe('true');
   expect(sendMessage).not.toHaveBeenCalled();
   await click('.export-button');
-  expect(document.querySelector('.notice')?.textContent).toContain('Export attempt 2.');
+  expect(document.querySelector('.export-notice')?.textContent).toContain('Export attempt 2.');
 });
 
 it('accepts a pending Apply reply when another window activates a tab', async () => {
@@ -1799,7 +1994,7 @@ it.each([
   });
   vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
   await click('.export-button');
-  expect(document.querySelector('.notice')?.textContent).toContain('JSON report prepared. Check your browser’s downloads. Export attempt 1.');
+  expect(document.querySelector('.export-notice')?.textContent).toContain('JSON report prepared. Check your browser’s downloads. Export attempt 1.');
   expect(document.querySelector('.operation-result')?.textContent).toBe(text);
   await act(async () => { await vi.advanceTimersByTimeAsync(1000); });
   expect(revoke).toHaveBeenCalledOnce();
