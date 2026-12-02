@@ -1,3 +1,9 @@
+## Verified cycle74 lessons
+
+- A successful encode and explicit output arguments do not prove that the file carries those color tags. The first full candidate reports limited range and BT.709 matrix but unspecified transfer and primaries in its actual H.264 metadata. Probe the output and preserve the failed result. Do not replace a missing-field failure with a permissive default.
+- Keep prepared coverage separate from encoded acceptance. Exact source maps and pre-encode hashes establish the planned pixels; decoded output and final timestamps establish the delivered file. Neither establishes human comprehension or listening quality.
+- Do not add a new duration requirement while interpreting a workflow gate. The edited core-flow block and the uninterrupted single-task take have separate evidence. Readable-product duration is another check.
+
 ## Verified cycle73 lessons
 
 - A successful test that removes both add-ons cannot detect crossed associations between their individual review controls. Select each proposal separately by its source name and price. Verify the untouched source choice, both totals, and Restore. The new Internet cases pass with $64.99 and $74.99 remaining respectively.

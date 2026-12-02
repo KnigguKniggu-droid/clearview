@@ -1,6 +1,6 @@
 # Submission and release evidence
 
-See [the current verified release](CURRENT_RELEASE.md) for the authoritative app runtime, extension build, evidence and limits. The accepted cycle22 Liam 1080p60 film is unchanged. The cycle25 caption comparison remains private and separate from the accepted movie. Eligibility, public video hosting and final submission authorization remain pending.
+See [the current verified release](CURRENT_RELEASE.md) for the authoritative app runtime, extension build, evidence and limits. The preserved accepted cycle22 film is unchanged. The newer [Cycle74 private review candidate](GOAL_CYCLE_74.md) integrates medical and Internet chapters, wider workspace views, Liam narration and revised captions at 1080p60. It remains a review candidate with explicit perceptual limits. Eligibility, public video hosting and final submission authorization remain pending. The older dated entries below describe historical cutoffs.
 
 ## Current release and submission state — December 1, 2026
 

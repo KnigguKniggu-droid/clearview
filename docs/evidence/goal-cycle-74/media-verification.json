@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "cycle": 74,
+  "status": "PASS_BOUNDED_ENCODED_REVIEW_WITH_EXPLICIT_OPEN_WORKFLOW_GATES",
+  "movie": {
+    "sha256": "62783800c3bdee4430d80fa205fa9397268caad4d7319af489d530f43b9a1ec7",
+    "bytes": 15985268,
+    "raster": [1920, 1080],
+    "frames": 7284,
+    "outputFps": 60,
+    "seconds": 121.4,
+    "nativeConstant60Claim": false
+  },
+  "bindings": {
+    "technicalReportSha256": "b2fb0f0c289b636c073e7407667d3f448cd9cfe95d29a33823aa89dcc3645e58",
+    "selectedImageIndexSha256": "970cdd5a4c0383b28772e6b97db7a29282dbcbababbf7c3633ec874ce0b2131a",
+    "preEncodeLedgerSha256": "a80c9953c3be7e245347954435aac3a2d96eaba8bf77c24d1839329c6700a1fc",
+    "medicalPlanSha256": "a7e16e4d232f85353fc26a8e19ecc71c641c85d7557869dd3b04af25dd1a3c17",
+    "internetPlanSha256": "dd8d611c6921d6ed60e63b42eeb1c09dfc2ac227050954c1951bb2ead819d843",
+    "outerPlanSha256": "9627f3a962d259c63f069ef5336e009683dabaec5c2b83f4af82d3d5f9fb0608",
+    "captionTrackSha256": "31a824b5f44656ba0e509b713406f1c3f9c1b77c09854bac78ee82ca65925aa4",
+    "unchangedLiamMixSha256": "996c42fe66dc73264dbbd8f27c39facb826577b9b17259e0da3b1c0c1b5d9357"
+  },
+  "technicalVerification": {
+    "allOutputTimestampsExactlyIOver60": true,
+    "completeDecodedFrames": 7284,
+    "metadataCorrectionOnly": true,
+    "decodedYuvFramesEqualToOriginalEncode": 7284,
+    "aacPacketsAndInitializationEqualToOriginalEncode": 5692,
+    "independentSPSAndContainerColor": "BT.709 primaries/transfer/matrix 1/1/1, limited range",
+    "originalMetadataFailurePreserved": true,
+    "currentInputBindingsChecked": 585,
+    "integratedLUFS": -14.18,
+    "truePeakDBTP": -1.30,
+    "loudnessRangeLU": 3.8,
+    "blackDetectionThresholdSeconds": 0.1,
+    "blackDetectionPixelThreshold": 0.05,
+    "blackIntervalsAtThreshold": 0,
+    "continuationOwnedChildrenExitedZero": 10,
+    "cleanupErrors": []
+  },
+  "visualReview": {
+    "independentSelectedImagesViewed": 147,
+    "independentContactSheetsViewed": 25,
+    "additionalNativeResolutionInspectionGlobalFrame": 3000,
+    "rootSelectedImagesViewed": 39,
+    "everyEncodedFrameVisuallyInspected": false,
+    "newSampledCaptionSourceOrTemporalLabelBlockers": 0,
+    "sourceContext": "Current medical and Internet recordings; earlier extension pictures explicitly identified.",
+    "financialEvidence": "Explicit optional selections, local page changes, identified amounts, future price separation and non-cancellation qualifications preserved.",
+    "exportEvidence": "Available export options only; no completed download is depicted.",
+    "URLVisibleThroughFinalFrame": true,
+    "URLAfterLastMeasuredWordSeconds": 2.26
+  },
+  "conservativeCoverage": {
+    "readableFrames": 4720,
+    "readableSeconds": 78.66666666666667,
+    "readableMinimumFrames": 4371,
+    "coherentWideFrames": 2322,
+    "coherentWideSeconds": 38.7,
+    "coherentWideMinimumFrames": 2186,
+    "outerCreditedRangesHalfOpen": [[0, 372], [534, 864], [5724, 7284]],
+    "outerTransitionFramesNotCredited": 198,
+    "extensionCreditUsed": false,
+    "method": "Claim-specific settled-image eligibility linked by exact source identity, accepted chapter RGB retention, full frame ledger and sampled final encoded validation. No interpolation through unreviewed transitions.",
+    "comfortableFullParagraphReadingClaim": false
+  },
+  "coreFlow": {
+    "editedMedicalTaskBlockSeconds": 40,
+    "uncutFullRepairTakeClaim": false,
+    "oneUncutSourceLocationTaskGlobalFramesHalfOpen": [1367, 1593],
+    "sampledCorrectPulseByGlobalSeconds": 24.566666666666666,
+    "earlyTaskScope": "Find a charge source; distinct from the edited full repair demonstration."
+  },
+  "openLimits": {
+    "sameCodeAndScaleShotSequence": "OPEN",
+    "firstTenSecondShotChangeRequirement": "NOT_ESTABLISHED",
+    "qualifyingMechanismDiagram": "NOT_ESTABLISHED",
+    "continuousPlayback": "UNKNOWN",
+    "comfortableContinuousReading": "UNKNOWN",
+    "humanListening": "UNKNOWN",
+    "perceptualAudioQuality": "UNKNOWN",
+    "medicalFullInstructionDwellSecondsApproximate": 1.82,
+    "completeHouseWorkflowAcceptance": false,
+    "universalAccessibilityOrComprehensionCertification": false
+  },
+  "publicationScope": "This sanitized receipt contains evidence only. It does not publish the private film."
+}
