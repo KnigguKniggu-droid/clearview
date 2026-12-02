@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "cycle": 82,
+  "status": "PASS_PUBLIC_RELEASE_WITH_SCOPED_VERIFICATION",
+  "supersedes": "Pending publication in verified-candidate.json and the candidate section of GOAL_CYCLE_82.md. Historical receipts remain unchanged.",
+  "sourceRevision": "b8a5dbeec2d6270424e2cf69848070466351a4f5",
+  "predecessorRevision": "1e6683df687b38f33c253203ff6f54d7fc9952e9",
+  "ci": {
+    "runId": 46878569597,
+    "jobId": 143451196598,
+    "workflow": ".github/workflows/verify.yml",
+    "headSha": "b8a5dbeec2d6270424e2cf69848070466351a4f5",
+    "event": "push",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "successfulSteps": 21,
+    "failedOrSkippedSteps": 0,
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46878569597",
+    "runReceiptSha256": "923e1fbef6771c8f58b2b6004e98c201d3f78b9d5477c77cb7a0269482fe5c95",
+    "jobsReceiptSha256": "238a0beffbf03850b7a9a8283a1b4a8f86f22ebc2137cbf0dd3f2914f9487239"
+  },
+  "archives": {
+    "status": "PASS",
+    "sourceFiles": 1477,
+    "sourceBlobsMatchExactCommit": "CONFIRMED_BY_PRESERVED_ARCHIVE_QA",
+    "independentSourceZipHashAndEntryCountMatch": true,
+    "sourceZip": {
+      "file": "ClearView-Source-v1.0.0.zip",
+      "bytes": 102039736,
+      "sha256": "ec39b6981a3d6eb6c95ca198063bcd06faa1142c982c25bc05f9c5cb41b8093b"
+    },
+    "localExtensionZip": {
+      "file": "ClearView-Extension-v1.0.0.zip",
+      "bytes": 461883,
+      "sha256": "9973b9b70edf27d5623f2475fcc3463dcf564631f57503282ed1af267a609a81",
+      "independentPayloadMatches": 25
+    },
+    "differentZipBytesDoNotMeanDifferentPayload": true,
+    "archiveQaSha256": "83b1240ce24eebc3eaafe1b8495b7dbfa8d26e79308e1693205e65ef56134a64",
+    "historicalStatusAnnotationsPreserved": true,
+    "filmIncluded": false
+  },
+  "extension": {
+    "buildId": "cv-bbba3ff383673026",
+    "payloadSha256": "bbba3ff383673026baa552571cff74d7945020b8ecd90965fd52b901fda5bfdf",
+    "payloadFiles": 25,
+    "unchanged": true,
+    "servedZip": {
+      "bytes": 464969,
+      "sha256": "e37a306720b0b01079f9249fc4c95f818c0423aa0ccf6f291d5ef48dcf84f165",
+      "stablePath": "/downloads/clearview-extension.zip",
+      "versionedPath": "/downloads/clearview-extension-bbba3ff383673026baa552571cff74d7945020b8ecd90965fd52b901fda5bfdf.zip",
+      "publicStatus": 200,
+      "contentType": "application/zip",
+      "attachmentDispositionVerified": true
+    }
+  },
+  "bindings": {
+    "manifestSha256": "f23d7cb9b0a6447f77cd5e891828505912060de60896430f3d1b910f55eb768a",
+    "payloads": 115,
+    "dependencies": 7,
+    "independentCurrentMatches": 122,
+    "mismatches": 0
+  },
+  "deployment": {
+    "firstAttempt": {
+      "exitCode": 1,
+      "message": "Not authorized",
+      "preserved": true,
+      "logSha256": "d125c29e450f2562e111ab45b5ce58bad02b2dff3056cbc288f6a9c1e7944217"
+    },
+    "retry": {
+      "exitCode": 0,
+      "method": "Existing staged directory and explicit existing scope kartikeya-lathi",
+      "logSha256": "2d55025d1004144e17889d9a6cf7550412e1c64ffaec201b2dbd98c98f06b745"
+    },
+    "id": "dpl_4yY8jmN3oiTGSKyViZjX2TDBeLVw",
+    "state": "Ready",
+    "target": "production",
+    "url": "https://clearview-dvyojkvgg-kartikeya-lathi.vercel.app",
+    "alias": "https://clearview-brown.vercel.app",
+    "aliasInspectionSha256": "8cfce2459843a8d92b92c9f91f5ca4829dc251716d249fa6a0c0052284fe962f",
+    "accountOrSettingsChange": "NONE_REPORTED_BY_DEPLOYING_AGENT",
+    "firstFailureCause": "UNISOLATED"
+  },
+  "local": {
+    "runId": "local-guarded-20261202T121128.362553Z",
+    "status": "PASS",
+    "harnessExitCode": 0,
+    "public": false,
+    "servedFiles": 40,
+    "routes": 8,
+    "expectedMissingResponses": 3,
+    "documentCases": 2,
+    "predecessorLocalInventoryFiles": 42,
+    "cases": [
+      {
+        "name": "current-document",
+        "status": "PASS",
+        "interceptedDocuments": 0,
+        "defaultFinancialOptIn": false,
+        "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+        "exactCapturedSourceRestore": true,
+        "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+        "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+        "errors": [],
+        "failures": []
+      },
+      {
+        "name": "previous-document",
+        "status": "PASS",
+        "interceptedDocuments": 1,
+        "defaultFinancialOptIn": false,
+        "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+        "exactCapturedSourceRestore": true,
+        "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+        "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+        "errors": [],
+        "failures": []
+      }
+    ],
+    "browser": "Playwright-managed headless Chromium",
+    "browserVersion": "159.0.8154.6",
+    "browserClosed": true,
+    "ownedServer": true,
+    "ownedServerClosed": true,
+    "inputsUnchanged": true,
+    "headUnchanged": true,
+    "guard": {
+      "status": "PASS_OWNED_RUNTIME",
+      "jobMembersTotal": 7,
+      "jobMembersObserved": 7,
+      "jobMembersUnobserved": 0,
+      "jobMembersActive": 0,
+      "jobMembersTerminated": 0,
+      "minimumAvailableBytes": 5926707200,
+      "maximumSampledOwnedRssBytes": 575688704,
+      "directChildExitCodes": [
+        0
+      ],
+      "cleanupErrors": []
+    },
+    "receiptSha256": "8468abd382374630c99c5c8b74649f55edf2f22c3a98eca112a707e818a99331",
+    "launcherReceiptSha256": "0a926ce4875fd6721ab250ffeb33dba96efae06674b240b7c15b13752927fb5a",
+    "runtimeSummarySha256": "e2b8439c6021144f7f07cd696fd7117bb9f1fcf712faffe7a7a85c63007d6373"
+  },
+  "public": {
+    "runId": "public-guarded-20261202T122108.649809Z",
+    "status": "PASS",
+    "harnessExitCode": 0,
+    "public": true,
+    "servedFiles": 40,
+    "routes": 8,
+    "expectedMissingResponses": 3,
+    "documentCases": 2,
+    "predecessorLocalInventoryFiles": 42,
+    "cases": [
+      {
+        "name": "current-document",
+        "status": "PASS",
+        "interceptedDocuments": 0,
+        "defaultFinancialOptIn": false,
+        "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+        "exactCapturedSourceRestore": true,
+        "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+        "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+        "errors": [],
+        "failures": []
+      },
+      {
+        "name": "previous-document",
+        "status": "PASS",
+        "interceptedDocuments": 1,
+        "defaultFinancialOptIn": false,
+        "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+        "exactCapturedSourceRestore": true,
+        "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+        "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+        "errors": [],
+        "failures": []
+      }
+    ],
+    "browser": "Playwright-managed headless Chromium",
+    "browserVersion": "159.0.8154.6",
+    "browserClosed": true,
+    "ownedServer": false,
+    "ownedServerClosed": "NOT_APPLICABLE",
+    "inputsUnchanged": true,
+    "headUnchanged": true,
+    "guard": {
+      "status": "PASS_OWNED_RUNTIME",
+      "jobMembersTotal": 7,
+      "jobMembersObserved": 7,
+      "jobMembersUnobserved": 0,
+      "jobMembersActive": 0,
+      "jobMembersTerminated": 0,
+      "minimumAvailableBytes": 6346911744,
+      "maximumSampledOwnedRssBytes": 580354048,
+      "directChildExitCodes": [
+        0
+      ],
+      "cleanupErrors": []
+    },
+    "receiptSha256": "5fc554b6b6d6000c44e6e7835115af49b2dfd2cc08125014f9d8dcfb9716c4b7",
+    "launcherReceiptSha256": "99305eac60be89a0168dbd2c8478c775dcd1af3bc51e1b4017794fc9f3572654",
+    "runtimeSummarySha256": "24837caa8fc5a7caf3d2aff6a87581cb1e2b4cb247385ef679d679195cfc0ffd"
+  },
+  "compatibilityMethod": "One saved C79 HTML document is substituted; its entry assets load from the tested current origin. Current HTML uses no substitution.",
+  "countDefinitions": {
+    "currentStageFiles": 39,
+    "retainedPredecessorFiles": 1,
+    "servedFiles": 40,
+    "predecessorLocalInventory": 42,
+    "predecessorInventoryIsNotCurrentServedCount": true
+  },
+  "existingCandidateVerification": {
+    "unitAndDeploymentPasses": 990,
+    "builtBrowserPasses": 125,
+    "receipt": "verified-candidate.json",
+    "sha256": "b17be93452552972b1cbae0681bf0a45f95a68ba0a223073a531d3f6c9cb14b5",
+    "historicalPendingStatusPreserved": true
+  },
+  "limits": [
+    "Saved release receipts and current hashes were reviewed; no independent browser/test/build/deploy rerun.",
+    "Compatibility checks cover current and C79 predecessor documents, not every historical release.",
+    "Aggregate memory is sampled; zero active members is recorded terminal accounting.",
+    "No extension permissions, media audio/video or financial authority changed.",
+    "No universal focus, accessibility, physical input, screen-reader or media listening claim."
+  ]
+}

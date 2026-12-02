@@ -1,5 +1,7 @@
 ## Verified cycle82 lessons
 
+- A Vercel deployment denial did not prove the account was signed out. whoami and production inspection worked, and both stage associations matched. Retrying from the staged directory with the explicit existing workspace succeeded. Preserve both attempts and do not claim which changed invocation detail caused recovery without isolating it.
+
 - The extension's tested wheel-attention behavior did not prove the web import path behaved the same way. A real delayed File.text result reproduced the web bug: wheel scroll reached y700, then old recovery focused Open another and returned to y354. Cover each asynchronous entry point instead of transferring a related path's pass.
 - Preserving reading position does not require identical scrollY. After the fix, inserting the error moved scrollY from 700 to 852 while the opener's screen position stayed near -64 pixels and focus stayed unchanged. Verify focus identity, actual user displacement and visible layout position together.
 - Cancel obsolete recovery on user input, not a generic scroll event. The passive wheel listener advances the existing intent counter without preventing scrolling. This preserves normal control recovery and existing removed-control recovery while avoiding cancellation caused solely by layout or app scrolling.

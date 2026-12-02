@@ -40,3 +40,17 @@ The new regression verifies vertical wheel diversion during a failed import at o
 No browser, test or build was rerun by the independent reviewer. No demo audio or movie changed. This document describes a verified candidate, not a deployed release.
 
 Evidence: [verified-candidate.json](evidence/goal-cycle-82/verified-candidate.json), SHA-256 `b17be93452552972b1cbae0681bf0a45f95a68ba0a223073a531d3f6c9cb14b5`.
+
+## Release closure
+
+The release is now verified at [clearview-brown.vercel.app](https://clearview-brown.vercel.app/). This section supersedes the pending-publication statements above. The candidate receipt remains unchanged as historical evidence.
+
+Source commit `b8a5dbeec2d6270424e2cf69848070466351a4f5` passed [CI run 46878569597](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46878569597). All 21 steps succeeded. Archive QA verified 1,477 source files against that exact commit. The source ZIP is 102,039,736 bytes, SHA-256 `ec39b6981a3d6eb6c95ca198063bcd06faa1142c982c25bc05f9c5cb41b8093b`. Independent review matched the archive hash/count and all 122 release bindings.
+
+Both local and public release checks passed: 40 served files, eight routes, three expected missing-file responses and two document cases. The new count is 40; the separately bound C79 predecessor inventory has 42 files. The compatibility case substitutes the saved C79 document once and loads its assets from the tested origin. Both document cases retain default financial opt-in=false and restore the exact captured source after the bounded Apply/Restore check.
+
+The first deployment attempt remains preserved as exit 1, `Not authorized`. A retry from the staged directory with the existing explicit scope succeeded without an account/settings change. The cause of the first failure remains unisolated. Saved inspection confirms Ready production deployment `dpl_4yY8jmN3oiTGSKyViZjX2TDBeLVw` and the public alias.
+
+The public check exited 0 and closed its browser. Both release guards passed with seven observed job members each, zero active, zero terminated and no cleanup errors. The local owned server closed; the public check owned no server. The extension remains `cv-bbba3ff383673026`. The served ZIP is unchanged at 464,969 bytes, SHA-256 `e37a306720b0b01079f9249fc4c95f818c0423aa0ccf6f291d5ef48dcf84f165`.
+
+No new media or broader accessibility guarantee follows from release closure. Evidence: [release-verification.json](evidence/goal-cycle-82/release-verification.json), SHA-256 `796e8efaf151c45698c4496e732c0913773138e46c924b3667819b1264aa482a`.

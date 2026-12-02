@@ -1,3 +1,11 @@
+# Cycle82 published release — December 2, 2026 UTC
+
+Goal ACTIVE. Runtime source b8a5dbeec2d6270424e2cf69848070466351a4f5 is published at https://clearview-brown.vercel.app/. Production dpl_4yY8jmN3oiTGSKyViZjX2TDBeLVw is Ready; immutable URL https://clearview-dvyojkvgg-kartikeya-lathi.vercel.app. Exact-source GitHub run46878569597 passed all21 steps. The extension payload remains cv-bbba3ff383673026. No financial authority, permission or account changed.
+
+Local and public release checks passed40 exact files,8 routes,3 expected missing assets and2 current/C79-predecessor financial opt-in/Apply/exact Restore cases. Public run public-guarded-20261202T122108.649809Z exited0. It served the new index-CsxCo9V7.js and retained predecessor index-nNqcnhWy.js. The first deployment attempt failed Not authorized; existing whoami/inspect worked and stage project/org matched. A retry from the staged directory with explicit existing workspace succeeded. Both attempts remain recorded; no definitive root cause beyond that observed recovery is claimed.
+
+The source archive has1477 exact committed files,102039736bytes,SHAec39b6981a3d6eb6c95ca198063bcd06faa1142c982c25bc05f9c5cb41b8093b. Next staging predecessor is outerwork/vercel-goal-cycle-82. Read work/goal-cycle-82/HANDOFF.md and docs/CURRENT_RELEASE.md. No heavy process is live. C80 remains the latest private full movie; C81 audio remains separate pending listening. Same Google AI access and Figma quota limits remain unresolved. Public movie hosting and final submission remain pending separate authorization and eligibility.
+
 # Cycle82 verified candidate — December 2, 2026 UTC
 
 Goal ACTIVE. The web report-import focus bug was reproduced and fixed. An actual delayed invalid-file read previously refocused Open another after a trusted wheel moved the reader down 700 pixels. The old build returned to y354. The six-line fix makes nonzero wheel input advance the existing focus-intent counter. It adds a passive capture listener and matching cleanup. It does not modify report parsing, financial choices, source binding, repair or Restore.
