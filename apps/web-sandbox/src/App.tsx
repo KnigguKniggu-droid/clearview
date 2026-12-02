@@ -104,9 +104,12 @@ function Workspace() {
   const importOpener = useRef<HTMLElement | null>(null);
   const errorOpener = useRef<HTMLElement | null>(null);
   const focusIntent = useRef(0);
-  const pendingFocus = useRef<{ sequence: number; intent: number; target: () => HTMLElement | null; removedTarget?: RemovedFocusTarget } | null>(null);
+  const importDepartureGeneration = useRef(0);
+  const pendingFocus = useRef<{ sequence: number; intent: number; target: () => HTMLElement | null; removedTarget?: RemovedFocusTarget; departureGeneration?: number } | null>(null);
   useEffect(() => {
     const moved = () => { focusIntent.current++; };
+    const departed = () => { importDepartureGeneration.current++; };
+    const visibilityChanged = () => { if (document.hidden) departed(); };
     const wheeled = (event: WheelEvent) => {
       // Scrolling can move attention without changing keyboard focus.
       if (event.deltaX !== 0 || event.deltaY !== 0 || event.deltaZ !== 0) moved();
@@ -119,17 +122,25 @@ function Workspace() {
     document.addEventListener('pointerdown', moved, true);
     document.addEventListener('focusin', focused, true);
     document.addEventListener('wheel', wheeled, { capture: true, passive: true });
+    window.addEventListener('blur', departed);
+    document.addEventListener('visibilitychange', visibilityChanged);
     return () => {
       document.removeEventListener('keydown', moved, true);
       document.removeEventListener('pointerdown', moved, true);
       document.removeEventListener('focusin', focused, true);
       document.removeEventListener('wheel', wheeled, true);
+      window.removeEventListener('blur', departed);
+      document.removeEventListener('visibilitychange', visibilityChanged);
     };
   }, []);
   useLayoutEffect(() => {
     const request = pendingFocus.current;
     pendingFocus.current = null;
     if (!request || request.sequence !== importSequence.current) return;
+    // Import completion must not reclaim attention after leaving the document,
+    // including through removed-target recovery after the person returns.
+    if (request.departureGeneration !== undefined && (request.departureGeneration !== importDepartureGeneration.current
+      || document.hidden || !document.hasFocus())) return;
     const removed = request.removedTarget;
     // A successful import can remove a control the user chose while reading.
     // Recover only that lost target; leave surviving or newer attention alone.
@@ -159,8 +170,8 @@ function Workspace() {
   const contentStart = useCallback(() => main.current?.querySelector<HTMLElement>('h1') ?? main.current, []);
   const recoveryControl = (opener: HTMLElement | null) => opener?.isConnected && !opener.matches(':disabled') && opener.getClientRects().length
     ? opener : main.current?.querySelector<HTMLElement>('.toolbar-actions > button:not(:disabled), .report-empty > .primary-button:not(:disabled)') ?? contentStart();
-  const queueFocus = useCallback((target: () => HTMLElement | null, sequence = importSequence.current, intent = focusIntent.current, removedTarget?: RemovedFocusTarget) => {
-    pendingFocus.current = { sequence, intent, target, removedTarget };
+  const queueFocus = useCallback((target: () => HTMLElement | null, sequence = importSequence.current, intent = focusIntent.current, removedTarget?: RemovedFocusTarget, departureGeneration?: number) => {
+    pendingFocus.current = { sequence, intent, target, removedTarget, departureGeneration };
   }, []);
   const openReport = (opener: HTMLElement) => { setLocateError(null); importOpener.current = opener; upload.current?.click(); };
   const dismissError = () => { queueFocus(() => recoveryControl(errorOpener.current)); setError(''); };
@@ -337,6 +348,8 @@ function Workspace() {
     if (!file) return;
     const sequence = ++importSequence.current;
     const intent = focusIntent.current;
+    // Picker blur before a file arrives does not cancel this new import.
+    const departureGeneration = importDepartureGeneration.current;
     const opener = importOpener.current;
     importOpener.current = null;
     let opened = false;
@@ -355,7 +368,7 @@ function Workspace() {
       if (sequence === importSequence.current) { errorOpener.current = opener; setError(cause instanceof Error ? cause.message : 'This file could not be opened.'); }
     } finally {
       if (sequence === importSequence.current) {
-        queueFocus(opened ? contentStart : () => recoveryControl(opener), sequence, intent, opened ? removedTarget : undefined);
+        queueFocus(opened ? contentStart : () => recoveryControl(opener), sequence, intent, opened ? removedTarget : undefined, departureGeneration);
         setLoadingFile(false); if (upload.current) upload.current.value = '';
       }
     }

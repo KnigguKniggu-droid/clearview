@@ -359,3 +359,109 @@ for (const input of ['control', 'trusted wheel'] as const) {
     }
   });
 }
+
+async function syntheticDepartureAndReturn(page: Page) {
+  // Regular Playwright focus emulation is retained. These untrusted events test
+  // cancellation logic, not actual browser deactivation or OS picker ordering.
+  const observation = await page.evaluate(() => {
+    const initial = document.activeElement;
+    const before = { hidden: document.hidden, hasFocus: document.hasFocus(), activeTag: initial?.tagName };
+    const events: Array<{ type: string; trusted: boolean }> = [];
+    const observe = (event: Event) => { events.push({ type: event.type, trusted: event.isTrusted }); };
+    const contentTypes = ['keydown', 'pointerdown', 'focusin', 'wheel'];
+    for (const type of contentTypes) document.addEventListener(type, observe, true);
+    window.addEventListener('blur', observe);
+    window.addEventListener('focus', observe);
+    try {
+      window.dispatchEvent(new FocusEvent('blur'));
+      window.dispatchEvent(new FocusEvent('focus'));
+      return { before, events, after: { hidden: document.hidden, hasFocus: document.hasFocus(), sameActive: document.activeElement === initial } };
+    } finally {
+      for (const type of contentTypes) document.removeEventListener(type, observe, true);
+      window.removeEventListener('blur', observe);
+      window.removeEventListener('focus', observe);
+    }
+  });
+  expect(observation.before.hidden).toBe(false);
+  expect(observation.before.hasFocus).toBe(true);
+  expect(observation.after).toEqual({ hidden: false, hasFocus: true, sameActive: true });
+  expect(observation.events).toEqual([{ type: 'blur', trusted: false }, { type: 'focus', trusted: false }]);
+  return observation;
+}
+
+test('C93 synthetic departure-and-return cancels ordinary import error focus', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 320, height: 800 }); await page.goto('/');
+  const json = await exportJson(page); await footer(page, 'Open report');
+  // Earlier departure, including any blur before import starts, must not poison a new import.
+  const beforeImport = await syntheticDepartureAndReturn(page);
+  await chooseFile(page, 'Open a ClearView report', json);
+  await expect(page.locator('.workspace-toolbar h1')).toBeFocused();
+  const original = {
+    title: await page.locator('.workspace-toolbar h1').textContent(),
+    due: await page.getByTestId('receipt-due').textContent(),
+    monthly: await page.getByTestId('receipt-monthly').textContent(),
+    findings: await page.locator('.finding').allTextContents(),
+  };
+  const opener = page.getByRole('button', { name: 'Open another', exact: true });
+  await delayActualReportRead(page);
+  try {
+    await chooseFile(page, 'Open another', '{broken');
+    await expect(opener).toBeDisabled();
+    await page.waitForFunction(() => (window as Window & { reportImportAttention?: ReportImportAttentionProbe }).reportImportAttention?.outcome === 'fulfilled');
+    expect(await page.evaluate(() => (window as Window & { reportImportAttention?: ReportImportAttentionProbe }).reportImportAttention?.actualText)).toBe('{broken');
+    expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
+    const departure = await syntheticDepartureAndReturn(page);
+    await page.evaluate(() => (window as Window & { reportImportAttention: ReportImportAttentionProbe }).reportImportAttention.release());
+    await expect(page.getByRole('alert')).toContainText('not valid JSON');
+    await expect(opener).toBeEnabled();
+    const after = await page.evaluate(() => ({ activeTag: document.activeElement?.tagName, activeText: document.activeElement === document.body ? null : document.activeElement?.textContent, hidden: document.hidden, hasFocus: document.hasFocus(), scrollY }));
+    await testInfo.attach('synthetic-import-departure', { body: JSON.stringify({ model: 'Synthetic window events; real File.text result with delayed delivery; foreground focus emulation retained', beforeImport, departure, after }, null, 2), contentType: 'application/json' });
+    expect(after.activeTag).toBe('BODY');
+    await expect(opener).not.toBeFocused();
+    expect(await page.locator('.workspace-toolbar h1').textContent()).toBe(original.title);
+    expect(await page.getByTestId('receipt-due').textContent()).toBe(original.due);
+    expect(await page.getByTestId('receipt-monthly').textContent()).toBe(original.monthly);
+    expect(await page.locator('.finding').allTextContents()).toEqual(original.findings);
+    await expect(page.getByRole('button', { name: /^(Apply Selected Changes|Restore Original Page|Find on Page)/ })).toHaveCount(0);
+    // Cancellation is request-local. A fresh explicit import still owns normal recovery.
+    await chooseFile(page, 'Open another', json);
+    await expect(page.getByRole('alert')).toHaveCount(0);
+    await expect(page.locator('.workspace-toolbar h1')).toBeFocused();
+  } finally {
+    await page.evaluate(() => (window as Window & { reportImportAttention?: ReportImportAttentionProbe }).reportImportAttention?.cleanup());
+  }
+});
+
+test('C93 synthetic departure-and-return cannot bypass cancellation through removed-target recovery', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 320, height: 800 }); await page.goto('/');
+  const json = await exportJson(page); await footer(page, 'Open report');
+  const expected = JSON.parse(json);
+  await delayActualReportRead(page);
+  try {
+    await chooseFile(page, 'Open a ClearView report', json);
+    await page.waitForFunction(() => (window as Window & { reportImportAttention?: ReportImportAttentionProbe }).reportImportAttention?.outcome === 'fulfilled');
+    expect(await page.evaluate(() => (window as Window & { reportImportAttention?: ReportImportAttentionProbe }).reportImportAttention?.actualText)).toBe(json);
+    await tabTo(page, '.report-empty .text-link');
+    const help = page.getByRole('button', { name: 'Need the extension?' });
+    await expect(help).toBeFocused();
+    const chosen = await help.elementHandle();
+    expect(chosen).not.toBeNull();
+    expect(await chosen!.evaluate(element => element.isConnected)).toBe(true);
+    const departure = await syntheticDepartureAndReturn(page);
+    await page.evaluate(() => (window as Window & { reportImportAttention: ReportImportAttentionProbe }).reportImportAttention.release());
+    await expect(page.locator('.review-state')).toHaveText('Saved report');
+    await expect(page.locator('.workspace-toolbar h1')).toHaveText(expected.source.label);
+    const after = await page.evaluate(() => ({ activeTag: document.activeElement?.tagName, activeText: document.activeElement === document.body ? null : document.activeElement?.textContent, hidden: document.hidden, hasFocus: document.hasFocus(), scrollY }));
+    const chosenConnected = await chosen!.evaluate(element => element.isConnected);
+    await testInfo.attach('synthetic-import-removed-target', { body: JSON.stringify({ model: 'Synthetic window events; real File.text result with delayed delivery; foreground focus emulation retained', departure, chosenConnected, after }, null, 2), contentType: 'application/json' });
+    expect(chosenConnected).toBe(false);
+    expect(after.activeTag).toBe('BODY');
+    await expect(page.locator('.workspace-toolbar h1')).not.toBeFocused();
+    await expect(page.getByTestId('safe-toggle')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^(Apply Selected Changes|Restore Original Page|Find on Page)/ })).toHaveCount(0);
+    // Reading the saved report has not silently rewritten its contents.
+    expect(JSON.parse(await exportJson(page))).toEqual(expected);
+  } finally {
+    await page.evaluate(() => (window as Window & { reportImportAttention?: ReportImportAttentionProbe }).reportImportAttention?.cleanup());
+  }
+});
