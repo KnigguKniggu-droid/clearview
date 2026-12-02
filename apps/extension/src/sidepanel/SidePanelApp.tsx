@@ -626,7 +626,11 @@ export function SidePanelApp() {
       {error && <div className="error" role="alert" aria-atomic="true"><AlertTriangle size={21} aria-hidden="true" /><div><p>{error}</p>{!tab && <button ref={retryAction} className="retry-page" onClick={() => { focusAfterLookup.current = true; setLookupRetry(current => current + 1); }}>Try finding page again</button>}</div></div>}
       {exportError && <div className="error export-error" role="alert" aria-atomic="true"><AlertTriangle size={21} aria-hidden="true" /><div><p>{exportError}</p></div></div>}
       <p className="notice" role="status" aria-live="polite" aria-atomic="true">{visibleNotice}{hasLoadingAnnouncement && <span className="sr-only"> {PAGE_LOADING_NOTE}</span>}</p>
-      {!report && <section className="intro card"><ShieldCheck size={30} aria-hidden="true" /><h2>Start with a scan.</h2><p>{busy ? <>ClearView is checking this page. Wait for the result before starting another scan.</> : <>Select <strong>{scanActionLabel}</strong> above to check identified charges, selected extras, and possible reading or control issues.</>}</p><p>Scanning does not apply suggested changes. You review the source and choose what to apply.</p><p>Page analysis runs on your device.</p></section>}
+      {!report && !error && <section className="intro card"><ShieldCheck size={30} aria-hidden="true" />
+        <h2>{!tab ? 'Finding a page…' : 'Start with a scan.'}</h2>
+        <p>{!tab ? <>Wait while ClearView finds the page. Scan is not available yet.</> : busy ? <>ClearView is checking this page. Wait for the result before starting another scan.</> : <>Select <strong>{scanActionLabel}</strong> above to check identified charges, selected extras, and possible reading or control issues.</>}</p>
+        <p>Scanning does not apply suggested changes. You review the source and choose what to apply.</p><p>Page analysis runs on your device.</p>
+      </section>}
       {report && <>
         <section className={`summary-card card ${report.safeModeActive && !stale ? 'applied' : ''}`} aria-labelledby="summary-title">
           <div className="summary-heading">{stale ? <AlertTriangle size={26} aria-hidden="true" /> : report.safeModeActive ? <Check size={26} aria-hidden="true" /> : <ShieldCheck size={26} aria-hidden="true" />}

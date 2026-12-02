@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "cycle": 85,
+  "status": "VERIFIED_CANDIDATE_NOT_PUBLISHED",
+  "publicReleaseAtVerification": "C84",
+  "change": {
+    "lookupError": "ClearView could not reach the original page. If it is still open, select Try finding page again. If you closed it, open a webpage and select the ClearView toolbar icon.",
+    "introCondition": "!report && !error",
+    "pendingHeading": "Finding a page…",
+    "pendingInstruction": "Wait while ClearView finds the page. Scan is not available yet.",
+    "scope": "Two display paths only. Existing source, focus, Retry, Help, deadlines, permission, financial and Restore logic is unchanged."
+  },
+  "source": {
+    "targetTabSha256": "6ee686b2610542dd2ee7d05aee10861c3ad92995182e271e83dd13de9f5e2279",
+    "sidePanelSha256": "e6fa58340f1374894b654c1c14988d29b5149b99fa0b6fdcef4cffd495a47810",
+    "sidePanelTestSha256": "c6f206c1142c91fec7988fc2e34797f06d868415888014ee4e1fa57cd95ba3f3",
+    "proposalV3Sha256": "6f5f210f3655084dae51f8ad43e8e3ac66b406b055a5633292e3161bfbd6af93",
+    "independentReview": "PASS"
+  },
+  "build": {
+    "id": "cv-ee0bbceab82da282",
+    "payloadSha256": "ee0bbceab82da28273433713decb10da1c59dda2e2bb663257f6738d2d732c92",
+    "candidateDownloadZip": {
+      "bytes": 465373,
+      "sha256": "d484ef65eb1c7131a9f36dc0951599b4f0ad0558ab82650274efb36b52f28e1d"
+    }
+  },
+  "componentEvidence": {
+    "focusedRed": {
+      "failed": 11,
+      "unselected": 214,
+      "exitCode": 1
+    },
+    "fullGreen": {
+      "sidePanel": 215,
+      "targetTab": 10,
+      "total": 225,
+      "exitCode": 0
+    },
+    "testCorrection": "V3 changes one old PAGE_NOT_READY intro expectation across active/bound/popup cases to intro absent. It retains exact Scan/Help labels, authority, command and retry checks. Product bytes are unchanged from V2."
+  },
+  "fullVerification": {
+    "command": "npm run verify",
+    "exitCode": 0,
+    "analyzer": 594,
+    "reporting": 59,
+    "extension": 337,
+    "deployment": 29,
+    "total": 1019,
+    "lint": "PASS",
+    "types": "PASS",
+    "build": "PASS",
+    "package": "PASS"
+  },
+  "installedRuntime": {
+    "engine": "Playwright-installed headless Chromium with actual unpacked extension",
+    "simulation": [
+      "sidePanel.open capability rejection selects fallback inspector",
+      "One exact tabs.get invocation waits for explicit release; real result or error is preserved"
+    ],
+    "baseline": {
+      "build": "cv-0ef6d6fc9817487c",
+      "adapterExit": 1,
+      "copyCasesFailed": 4,
+      "focusCasesPassed": 4,
+      "copyAndGeometryChecks": {
+        "total": 21,
+        "failed": 14,
+        "passed": 7
+      },
+      "interpretation": "Expected copy RED; not a focus regression. All four cases and the actual 320px Retry completed."
+    },
+    "candidate": {
+      "adapterExit": 0,
+      "casesPassed": 4,
+      "copyAndGeometryChecksPassed": 21,
+      "cases": [
+        {
+          "name": "closed-retained",
+          "status": "PASS",
+          "focusPassed": true,
+          "copyPassed": true,
+          "copyChecks": 9,
+          "expectedFocus": true,
+          "fullyVisible": true,
+          "centerHit": true,
+          "lookupTimedOut": false,
+          "initialFinancialProposalChecked": false,
+          "sourceEvents": 0,
+          "setupScanCommands": 1,
+          "activeTabQueries": 0
+        },
+        {
+          "name": "closed-help",
+          "status": "PASS",
+          "focusPassed": true,
+          "copyPassed": true,
+          "copyChecks": 4,
+          "expectedFocus": true,
+          "fullyVisible": true,
+          "centerHit": true,
+          "lookupTimedOut": false,
+          "initialFinancialProposalChecked": false,
+          "sourceEvents": 0,
+          "setupScanCommands": 1,
+          "activeTabQueries": 0
+        },
+        {
+          "name": "navigated-retained",
+          "status": "PASS",
+          "focusPassed": true,
+          "copyPassed": true,
+          "copyChecks": 4,
+          "expectedFocus": true,
+          "fullyVisible": true,
+          "centerHit": true,
+          "lookupTimedOut": false,
+          "initialFinancialProposalChecked": false,
+          "sourceEvents": 0,
+          "setupScanCommands": 1,
+          "activeTabQueries": 0
+        },
+        {
+          "name": "navigated-help",
+          "status": "PASS",
+          "focusPassed": true,
+          "copyPassed": true,
+          "copyChecks": 4,
+          "expectedFocus": true,
+          "fullyVisible": true,
+          "centerHit": true,
+          "lookupTimedOut": false,
+          "initialFinancialProposalChecked": false,
+          "sourceEvents": 0,
+          "setupScanCommands": 1,
+          "activeTabQueries": 0
+        }
+      ],
+      "retainedErrorGeometry": [
+        {
+          "state": "recoveryGeometry420",
+          "fontPx": 16,
+          "lines": 5,
+          "paragraphTop": 477.90625,
+          "paragraphBottom": 601.890625,
+          "buttonTop": 613.890625,
+          "buttonBottom": 661.890625,
+          "buttonHeight": 48,
+          "fullyVisible": true,
+          "horizontalOverflow": false
+        },
+        {
+          "state": "recoveryGeometry320BeforeRetry",
+          "fontPx": 16,
+          "lines": 6,
+          "paragraphTop": 546.6875,
+          "paragraphBottom": 695.46875,
+          "buttonTop": 707.46875,
+          "buttonBottom": 755.46875,
+          "buttonHeight": 48,
+          "fullyVisible": true,
+          "horizontalOverflow": false
+        },
+        {
+          "state": "recoveryGeometry320AfterRetry",
+          "fontPx": 16,
+          "lines": 6,
+          "paragraphTop": 546.6875,
+          "paragraphBottom": 695.46875,
+          "buttonTop": 707.46875,
+          "buttonBottom": 755.46875,
+          "buttonHeight": 48,
+          "fullyVisible": true,
+          "horizontalOverflow": false
+        }
+      ],
+      "retry": {
+        "trustedClick": true,
+        "sameClosedSourceId": true,
+        "totalRealGetCalls": 2,
+        "bothCallsRejected": true,
+        "activeTabQueries": 0,
+        "exactRetryFocus": true,
+        "noAdditionalScan": true
+      }
+    },
+    "independentSavedImageReview": {
+      "baseline": 5,
+      "candidate": 5,
+      "scope": "Four 420px final states and one 320px post-Retry screenshot in each run; not continuous interaction or comprehension testing."
+    }
+  },
+  "safety": {
+    "financialProposalsDefaultOff": true,
+    "sourceFieldsUnchangedBeforeTransition": true,
+    "noApplyRestoreLocateOrExport": true,
+    "oldAuthorityClearedBeforeLookupSettlement": true,
+    "noActiveTabFallback": true,
+    "noAutomaticScan": true,
+    "closedTabPostEventDom": "UNAVAILABLE; last live snapshot and event observation only",
+    "navigation": "Actual new fictional document and source invariants checked",
+    "permissions": [
+      "sidePanel",
+      "activeTab",
+      "scripting"
+    ]
+  },
+  "bindings": {
+    "sha256": "31d223a0bdc67fa272079a1f4d9ce80b96f931347cc7d012b531cc8af03157cd",
+    "adapterAndDependencyEntries": 44,
+    "productSourceEntries": 30,
+    "distFiles": 25,
+    "currentMatches": true,
+    "runtimeUnchanged": true,
+    "countsOverlap": true
+  },
+  "closure": {
+    "browserClosed": true,
+    "serverClosed": true,
+    "guard": "PASS",
+    "children": [
+      {
+        "role": "resolve-owned-browser",
+        "exitCode": 0
+      },
+      {
+        "role": "actual-recovery-copy-adapter",
+        "exitCode": 0
+      },
+      {
+        "role": "isolated-chrome-job",
+        "exitCode": 0
+      }
+    ],
+    "job": {
+      "total": 20,
+      "active": 0,
+      "terminated": 0,
+      "observed": 19,
+      "unobservedShortLived": 1,
+      "unobservedIndividualOsPeak": "UNKNOWN"
+    },
+    "minimumAvailableBytes": 10410885120,
+    "minimumCommitHeadroomBytes": 14292111360,
+    "maximumSampledOwnedRssBytes": 1311813632,
+    "cleanupErrors": [],
+    "policy": {
+      "admissionAvailableBytes": 4294967296,
+      "admissionCommitHeadroomBytes": 3221225472,
+      "maximumOwnedRssBytes": 1342177280,
+      "sustainedAvailableFloorBytes": 2147483648,
+      "sustainedSeconds": 0.5,
+      "immediateAvailableFloorBytes": 1610612736,
+      "immediateCommitHeadroomBytes": 1610612736,
+      "sampleIntervalSeconds": 0.1
+    }
+  },
+  "googleContext": {
+    "status": "Observed reply in original conversation; design hypothesis only",
+    "accepted": "Avoid duplicated recovery instructions and verify wrapping.",
+    "rejected": [
+      "Do not assume an initial lookup already scanned the page.",
+      "Do not rename the actual control Retry.",
+      "Do not infer confirmed closure from an arbitrary lookup rejection."
+    ],
+    "notProof": "No Google-measured user comprehension, live product inspection or release validation claimed."
+  },
+  "limits": [
+    "Candidate verification only; C85 publication is not established.",
+    "No owner Chrome profile, physical-window, screen-reader speech, full AAA or broad WCAG conformance claim.",
+    "The actual native fixture covers source closure/navigation, not every transient API failure; unit tests cover neutral transient rejection and timeout.",
+    "Complete error/Retry geometry is measured only in the retained closed-source case at 420/320; expanded Help remains the user-selected focus content.",
+    "No arbitrary viewport or zoom guarantee.",
+    "No media changes or listening claim."
+  ],
+  "evidenceHashes": {
+    "baselineReceipt": {
+      "sha256": "18ac3a8e5628dc6f727c96a1c4300e74619a4ba67a3c8d4ed683087b07df8ccf",
+      "bytes": 209466
+    },
+    "baselineLauncher": {
+      "sha256": "b80774c7fa46bbf3205da31a6e4aa9ad6e1e9e5460e5aeec49c47c6b06a8bcaf",
+      "bytes": 12719
+    },
+    "candidateReceipt": {
+      "sha256": "3a14557d3de93bfc1cd0ed8b8c61892e3b0cd7d7a7af33f887e0505861b262cd",
+      "bytes": 212741
+    },
+    "candidateLauncher": {
+      "sha256": "93a51f6a2b4151e5a11b1e58416ab9c25fefee05e6a600da6cac9cb589da0de2",
+      "bytes": 13065
+    },
+    "candidateMemory": {
+      "sha256": "73245b26576f8ba2e4cef56b92c3c8c5b3537cd9ce57861eba452eb87a8a21a3",
+      "bytes": 9933
+    },
+    "candidateBinding": {
+      "sha256": "31d223a0bdc67fa272079a1f4d9ce80b96f931347cc7d012b531cc8af03157cd",
+      "bytes": 20378
+    },
+    "componentRed": {
+      "sha256": "e523bc04362ae29bcc845bf20508cdd09aca6ab7b901b761e8cba734460940a7",
+      "bytes": 13094
+    },
+    "componentGreen": {
+      "sha256": "1e705ce601cc49130b6564f9a3e4ed705b7fc2375230dc856d068a00b48435b0",
+      "bytes": 526
+    },
+    "verify": {
+      "sha256": "f381c389f5b2bfae6ded6a9645c506fd68f74141940bb673697956eb214e93db",
+      "bytes": 124237
+    },
+    "verifyExit": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    }
+  },
+  "candidateScreenshotHashes": {
+    "1-closed-retained.png": "02495df6ed59c3bd42d76050f3a381cfc3725a0f3fffe99525df65cbf2690ea4",
+    "2-closed-help.png": "fec8cff17183dd519fca94744e63c7659a1d2e490af69c69c99203c3b64c9f7c",
+    "3-navigated-retained.png": "40c3b145e25d78537a4c8dc56f5f5bfb091af26fc0a7c58a71983f2a4db3b3f3",
+    "4-navigated-help.png": "68ea075e0849c69946425c41fe1c3482d66e748887c119d1e6e1cb463ae231cf",
+    "closed-retained-retry-320.png": "ac3584ba3b822ba36a3ae0dd994279cb1c76a61af9d68f8dc1a3d0f6ec2f3c96"
+  }
+}

@@ -1,3 +1,9 @@
+## Verified cycle85 lessons
+
+- A rejected bound-tab lookup does not by itself establish permanent page closure. The same failure path handled a temporary rejection that recovered on explicit Retry. Conditional recovery wording preserves uncertainty without parsing Chrome error strings or granting another source authority.
+- Generic scan instructions can contradict an error that leaves Scan unavailable. Show one recovery message during a no-report error, and show pending lookup guidance before the page is known. Verify the actual control label, same-source Retry, late-response rejection and absence of automatic commands together.
+- Longer recovery text needs actual narrow-panel checks. The installed candidate retained the original four focus outcomes and showed the complete paragraph and Retry at420px and320px, with no horizontal overflow. These measurements do not establish screen-reader speech, 400percent zoom or human comprehension.
+
 ## Verified cycle84 lessons
 
 - Clearing stale report authority does not establish usable focus recovery. Source closure/navigation correctly removed Review, yet both component and installed-extension regressions left BODY focused. Capture the removed Review's owned focus before clearing it, bind recovery to the new lookup epoch, and cancel after later user attention. Do not reuse an unconditional delayed-focus flag.

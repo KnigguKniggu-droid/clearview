@@ -33,9 +33,12 @@ it.each(['', '-1', '12oops', '1.5', '9007199254740992'])('rejects invalid bound 
   expect(get).not.toHaveBeenCalled();
 });
 
-it('does not select another tab after the bound page closes', async () => {
+it.each(['No tab with id: 17', 'Temporary lookup failure'])('C85 bound lookup stays uncertain and does not select another tab: %s', async failure => {
   const query = vi.fn();
-  vi.stubGlobal('chrome', { tabs: { query, get: vi.fn().mockRejectedValue(new Error('No tab with id: 17')) } });
-  await expect(inspectionTab('?targetTabId=17')).rejects.toThrow('original page');
+  const get = vi.fn().mockRejectedValue(new Error(failure));
+  vi.stubGlobal('chrome', { tabs: { query, get } });
+  await expect(inspectionTab('?targetTabId=17')).rejects.toThrow('ClearView could not reach the original page. If it is still open, select Try finding page again. If you closed it, open a webpage and select the ClearView toolbar icon.');
+  expect(get).toHaveBeenCalledTimes(1);
+  expect(get).toHaveBeenCalledWith(17);
   expect(query).not.toHaveBeenCalled();
 });

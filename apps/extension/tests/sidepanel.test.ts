@@ -123,7 +123,7 @@ it.each(['active', 'bound', 'popup'] as const)('keeps first-scan recovery instru
   await act(async () => { finish({ ok: false, code: 'PAGE_NOT_READY', error: 'This page is still loading. Then select the scan button to start a new scan.' }); });
   expect(button.disabled).toBe(false);
   expect(button.textContent).toBe('Scan this page again');
-  expect(document.querySelector('.intro strong')?.textContent).toBe(button.textContent);
+  expect(document.querySelector('.intro')).toBeNull();
   expect(document.querySelector('.how-to-help li:first-child strong')?.textContent).toBe(`${button.textContent}.`);
   expect(document.querySelector('#summary-title')).toBeNull();
   expect(document.querySelector('.totals')).toBeNull();
@@ -256,16 +256,23 @@ it.each([false, true])('retries a failed initial page lookup without scanning au
     window.history.replaceState(null, '', '/?targetTabId=17');
     chrome.tabs.get = vi.fn().mockRejectedValueOnce(new Error('Temporary lookup failure')).mockResolvedValue(target);
   } else vi.mocked(chrome.tabs.query).mockRejectedValueOnce(new Error('Temporary lookup failure')).mockResolvedValue([target]);
-  await act(async () => { root.render(createElement(SidePanelApp, { key: 'lookup-failure' })); });
-  expect(document.querySelector('.page-context strong')?.textContent).toBe('Page unavailable');
-  expect(document.querySelector<HTMLButtonElement>('.scan-button')?.disabled).toBe(true);
   sendMessage.mockClear();
   vi.mocked(chrome.scripting.executeScript).mockClear();
   vi.mocked(chrome.tabs.query).mockClear();
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'lookup-failure' })); });
+  expect(document.querySelector('.page-context strong')?.textContent).toBe('Page unavailable');
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')?.disabled).toBe(true);
+  expect(document.querySelector('.intro')).toBeNull();
+  expect(document.querySelector('.error')?.textContent).not.toContain('no longer available');
+  if (bound) expect(document.querySelector('.error p')?.textContent).toBe('ClearView could not reach the original page. If it is still open, select Try finding page again. If you closed it, open a webpage and select the ClearView toolbar icon.');
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
   await click('.retry-page');
   expect(document.querySelector('.error')).toBeNull();
   expect(document.querySelector('.page-context strong')?.textContent).toBe('Checkout');
   expect(document.querySelector<HTMLButtonElement>('.scan-button')?.disabled).toBe(false);
+  expect(document.querySelector('.intro h2')?.textContent).toBe('Start with a scan.');
+  expect(document.querySelector('.intro strong')?.textContent).toBe(bound ? 'Scan this page' : 'Scan active tab');
   expect(document.activeElement).toBe(document.querySelector('.scan-button'));
   expect(sendMessage).not.toHaveBeenCalled();
   expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
@@ -289,7 +296,8 @@ it('keeps a failed bound lookup on the original source instead of switching to a
   expect(chrome.tabs.query).not.toHaveBeenCalled();
   expect(sendMessage).not.toHaveBeenCalled();
   expect(document.querySelector<HTMLButtonElement>('.scan-button')?.disabled).toBe(true);
-  expect(document.querySelector('.error')?.textContent).toContain('original page is no longer available');
+  expect(document.querySelector('.error p')?.textContent).toBe('ClearView could not reach the original page. If it is still open, select Try finding page again. If you closed it, open a webpage and select the ClearView toolbar icon.');
+  expect(document.querySelector('.intro')).toBeNull();
   expect(document.activeElement).toBe(document.querySelector('.retry-page'));
 });
 
@@ -297,14 +305,27 @@ it('retries an expired initial lookup and ignores its late response', async () =
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
   let finish: (value: chrome.tabs.Tab[]) => void = () => {};
   vi.mocked(chrome.tabs.query).mockImplementationOnce(() => new Promise<chrome.tabs.Tab[]>(resolve => { finish = resolve; }));
+  sendMessage.mockClear();
+  vi.mocked(chrome.scripting.executeScript).mockClear();
   await act(async () => { root.render(createElement(SidePanelApp, { key: 'lookup-timeout' })); });
+  expect(document.querySelector('.intro h2')?.textContent).toBe('Finding a page…');
+  expect(document.querySelector('.intro p')?.textContent).toBe('Wait while ClearView finds the page. Scan is not available yet.');
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')?.disabled).toBe(true);
+  expect(document.querySelector('.intro strong')).toBeNull();
   await act(async () => { await vi.advanceTimersByTimeAsync(15001); });
   expect(document.querySelector('.retry-page')).not.toBeNull();
+  expect(document.querySelector('.error')?.textContent).toContain('The page did not respond in time.');
+  expect(document.querySelector('.error')?.textContent).not.toContain('no longer available');
+  expect(document.querySelector('.intro')).toBeNull();
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
   await click('.retry-page');
   expect(document.querySelector('.page-context strong')?.textContent).toBe('Checkout');
   await act(async () => { finish([{ id: 99, title: 'Late unrelated page', url: 'https://wrong.test/' } as chrome.tabs.Tab]); });
   expect(document.querySelector('.page-context strong')?.textContent).toBe('Checkout');
-  sendMessage.mockClear();
+  expect(document.querySelector('.intro h2')?.textContent).toBe('Start with a scan.');
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
   await click('.scan-button');
   expect(sendMessage.mock.calls.at(-1)![0]).toBe(1);
 });
@@ -475,6 +496,7 @@ it('explains missing page access without calling an ordinary webpage restricted'
   expect(document.querySelector('.error')?.textContent).toContain('Use the scan button in the inspector.');
   expect(document.querySelector('.error')?.textContent).not.toContain('Browser pages cannot');
   expect(document.querySelector('.page-access-help')).toBeNull();
+  expect(document.querySelector('.intro')).toBeNull();
   expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
   expect(sendMessage).not.toHaveBeenCalled();
 });
@@ -494,9 +516,16 @@ it('keeps known browser-page rejection separate from missing-access recovery', a
   vi.mocked(chrome.tabs.query).mockResolvedValue([{ id: 1, title: 'New tab', url: 'chrome://newtab/' } as chrome.tabs.Tab]);
   sendMessage.mockClear();
   vi.mocked(chrome.scripting.executeScript).mockClear();
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'known-browser-page' })); });
+  expect(document.querySelector('.intro')).not.toBeNull();
+  expect(document.querySelector('.error')).toBeNull();
+  expect(document.querySelector('#summary-title')).toBeNull();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+  expect(sendMessage).not.toHaveBeenCalled();
   await click('.scan-button');
   expect(document.querySelector('.error')?.textContent).toContain('Browser pages cannot be audited.');
   expect(document.querySelector('.error')?.textContent).not.toContain('If the page is still loading');
+  expect(document.querySelector('.intro')).toBeNull();
   expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
   expect(sendMessage).not.toHaveBeenCalled();
 });
@@ -2291,7 +2320,7 @@ it.each([
   if (sourceEvent === 'closed') {
     const retry = document.querySelector<HTMLButtonElement>('.retry-page')!;
     expect(retry).not.toBeNull();
-    expect(document.querySelector('.error')?.textContent).toContain('original page is no longer available');
+    expect(document.querySelector('.error p')?.textContent).toBe('ClearView could not reach the original page. If it is still open, select Try finding page again. If you closed it, open a webpage and select the ClearView toolbar icon.');
     expect(scan.disabled).toBe(true);
     expectedRecovery = retry;
   } else {

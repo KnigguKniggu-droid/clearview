@@ -8,7 +8,7 @@ export async function inspectionTab(search = window.location.search): Promise<Ta
       throw new Error('This inspector has an invalid page reference. Close it and click ClearView on the page again.');
     }
     try { tab = await chrome.tabs.get(Number(target)); }
-    catch { throw new Error('The original page is no longer available. Close this inspector and click ClearView on the page you want to check.'); }
+    catch { throw new Error('ClearView could not reach the original page. If it is still open, select Try finding page again. If you closed it, open a webpage and select the ClearView toolbar icon.'); }
   } else {
     [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   }

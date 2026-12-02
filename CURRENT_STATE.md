@@ -1,3 +1,13 @@
+# Cycle85 verified candidate — December 2, 2026 UTC
+
+Goal ACTIVE. C85 now gives neutral, conditional bound-page recovery instructions using the actual Try finding page again control name. It does not infer permanent closure from a generic lookup failure. The generic intro is hidden during a no-report error. Pending lookup uses Finding a page/wait guidance; ready and busy instructions remain. No source selection, Retry/focus handler, Help order, permission, financial choice or repair/Restore logic changed.
+
+Actual tracked component RED:11failed/214unselected225. After exact V3 product application all225panel/targettests passed. Full npmverify passed594analyzer+59reporting+337extension+29deployment=1019tests, lint/types/build/package. Nativebaseline4copyFAIL retainedall4C84focuspasses. Candidate native run recovery-copy-v2-guarded-2026-12-02T13-35-23.537132Z passedall4cases/all21copygeometrychecks, includingcompleteerrorparagraph/Retry420+320andrealRetryagainstthesameclosedsource. Rootinspected420/320images. Browser/serverclosed;cleanup[]. This is isolatedheadlessChromium, notownerChrome/screenreader/comprehension/fullAAA.
+
+Buildcv-ee0bbceab82da282; payloadSHAee0bbceab82da28273433713decb10da1c59dda2e2bb663257f6738d2d732c92; publicZIP465373bytes,SHAd484ef65eb1c7131a9f36dc0951599b4f0ad0558ab82650274efb36b52f28e1d. C85publicationawaitsindependentcandidateclosure,sourcecommit/CIandreleasegates. C84sourcee234319remainsverifiedpublicrelease;docsclosure133b484ispushed. Read work/goal-cycle-85/HANDOFF.md. Noheavyprocessisrunning.
+
+The sameGoogleAIconversationproducedanactualcopycritique. Rootkepttheduplicationhypothesisandrejectedfalseassumedscan/wrongbuttonwording. PrimaryW3C/GOV.UKguidancewascheckedwithscopequalifications. Adviceisnotverification. Theprivatecomponentfixturepreparedwhilememorywaslowwasnotexecuted;actualrepositorytestsranonceC84closed. C80movie/C81audioandtheirhumanreviewlimitsremainunchanged. Earlierentriesbelowarehistorical.
+
 # Cycle84 published release — December 2, 2026 UTC
 
 Goal ACTIVE. Runtime source e234319a89ee0004e043bfac0568668e9d350c60 is deployed and publicly verified at https://clearview-brown.vercel.app/. Deployment dpl_7vvt1sxegZrrfrm5idqKp2XyBFxb is Ready; immutable https://clearview-hyfpvdmvf-kartikeya-lathi.vercel.app. Exact CI46888187445 passed all21steps. Public run public-guarded-20261202T133010.405871Z passed40files/8routes/3expectedmissing/2current-C83optinApplyRestorecases; all7ownedmembers closed, bindings/HEAD unchanged. Preserve the initial zero-child memory-admission failure and separate40fileHTTPonly proof. The successful interactive gate used unchanged resource limits after memory recovered. No unrelated model/app was stopped.
