@@ -1,3 +1,10 @@
+## Verified cycle71 lessons
+
+- An earlier deployment authorization error does not prove that account permissions must change. Verify the existing identity, project and role with read-only evidence. A later authorized deployment with the unchanged session can resolve publication without an account change; keep the earlier error's root cause unknown when no endpoint/status evidence exists.
+- A high-DPR screenshot and a native recording can use different output rasters. In this capture route, a real1920x1080 content surface plus native300% browser zoom produced measured640x360 CSS/DPR3 and an actual1080 recording. Verify geometry and encoded dimensions separately. This is one tested route, not a guarantee for every recorder.
+- VFR timestamp cadence, output frame rate and perceived smoothness are different facts. Preserve native timestamps, report active-motion and static intervals separately, and disclose frame duplication when mapping real-time VFR to CFR. A nominal60fps file does not prove60 independent native samples per second.
+- Passing browser assertions do not guarantee that the reporter retained their raw attachments. Inspect saved artifacts before citing numeric geometry. Retain the passing assertion result and screenshots while marking unavailable raw values as unrecorded.
+
 ## Verified cycle70 lessons
 
 - A visible source explanation does not prove that Locate revealed the bound element. In this workspace, two scroll requests plus newly inserted source context left the actual fee offscreen in normal motion. Scroll the exact bound element after that layout commits. Verify its rectangle against the viewport and clipping ancestors, its center hit target, and the return path. Preserve reduced-motion and financial state checks.

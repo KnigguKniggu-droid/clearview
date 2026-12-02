@@ -1,0 +1,99 @@
+{
+  "status": "PASS",
+  "runtimeSource": "d98419b4d5a8cbe190e3542162cecbe07992ca85",
+  "publicOrigin": "https://clearview-brown.vercel.app",
+  "deploymentId": "dpl_7vA1TqsoXLfemX5p76vTujTfZgFY",
+  "deploymentExit": 0,
+  "accountChanges": false,
+  "firstPublicObservation": {
+    "url": "https://clearview-brown.vercel.app/",
+    "status": 200,
+    "asset": "/assets/index-C7hBJfbq.js",
+    "buildId": "cv-05e0afd2170e545c",
+    "bytes": 463001,
+    "sha256": "0e67140f2870012c46063c1ee13012f22c6363d0c530a228c240cf84c3cb1af4"
+  },
+  "exactSourceCI": {
+    "id": 46817736902,
+    "name": "Verify ClearView",
+    "head_sha": "d98419b4d5a8cbe190e3542162cecbe07992ca85",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-02T05:31:30Z",
+    "updated_at": "2026-12-02T05:36:54Z",
+    "html_url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46817736902"
+  },
+  "releaseFiles": 41,
+  "routes": 8,
+  "expected404s": 3,
+  "flows": [
+    {
+      "name": "current-document",
+      "status": "PASS",
+      "defaultFinancialOptIn": false,
+      "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+      "exactCapturedSourceRestore": true,
+      "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+      "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d"
+    },
+    {
+      "name": "previous-document",
+      "status": "PASS",
+      "defaultFinancialOptIn": false,
+      "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+      "exactCapturedSourceRestore": true,
+      "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+      "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d"
+    }
+  ],
+  "behavior": {
+    "testsPassed": 9,
+    "seconds": 38.6,
+    "exit": 0,
+    "locateCases": 6,
+    "importCases": 3,
+    "workerCount": 1,
+    "lastRun": {
+      "status": "passed",
+      "failedTests": []
+    },
+    "rawGeometryRetention": "Assertions passed; inline testInfo attachments were not persisted by the line-only reporter. Screenshots are retained. No numeric geometry values are invented."
+  },
+  "extensionPayloadFilesUnchanged": 25,
+  "cleanup": {
+    "releaseBrowserClosed": true,
+    "releaseOwnedServerStarted": false,
+    "behaviorRunnerExited": true,
+    "behaviorWorkerPid": 29596,
+    "behaviorWorkerObservedAbsentAfterExit": true,
+    "behaviorNativeChromeProcessCensus": "NOT_MEASURED; Playwright runner fixture teardown completed normally"
+  },
+  "limits": [
+    "Owned isolated Chromium against ClearView simulated public samples; no provider transaction or real form.",
+    "No whole-WCAG, physical owner Chrome, human AT speech or media acceptance claim.",
+    "Predecessor HTML was intentionally served by the verification harness while fetching retained production resources; arbitrary older sessions are not covered."
+  ],
+  "medicalChapter": {
+    "status": "PASS_TECHNICAL_AND_BOUNDED_ENCODED_REVIEW",
+    "publicFilmHosting": false,
+    "fullAssembly": false,
+    "seconds": 40,
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "frames": 2400,
+    "bytes": 4834813,
+    "sha256": "8cc4ff3386a304034180c84f1576266724e750a3fbba2efa12240da26949beb3",
+    "captions": 26,
+    "audio": "Unchanged Liam mix trim14.4–54.4 seconds; AAC re-encoded",
+    "lufs": -13.75,
+    "truePeakDbtp": -1.45,
+    "independentlyReviewedEncodedSamples": 50,
+    "nativeMappedOutputFrames": 205,
+    "heldStateOutputFrames": 2195,
+    "fullFilmMotionAndReadableCoverage": "UNMET",
+    "humanListening": "UNKNOWN",
+    "ownedChildProcessesExited": 7,
+    "cleanupErrors": []
+  }
+}

@@ -1,3 +1,14 @@
+## Cycle71: current production release and medical chapter verified
+
+The production site https://clearview-brown.vercel.app/ now serves runtime source d98419b4d5a8cbe190e3542162cecbe07992ca85. Deployment dpl_7vA1TqsoXLfemX5p76vTujTfZgFY completed with the existing Vercel session. No account, permission or login change occurred. Historical public-C49 and account-recovery requirements are superseded. The cause of the earlier authorization failure remains UNKNOWN.
+
+Public verification passed 41 exact files, eight routes, three expected 404s, current and controlled C49 predecessor financial opt-in/Apply/exact Restore, and nine Locate/import-focus browser tests. Exact-source GitHub CI run46817736902 completed successfully. Extension payload remains cv-05e0afd2170e545c; all 25 files stayed unchanged. See docs/GOAL_CYCLE_71.md and work/goal-cycle-71/public-verification. Runtime source remains d98419b even if a later documentation-only commit records these results.
+
+The separate medical chapter passed technical and bounded encoded visual checks: 40 seconds, 1920×1080, 60 fps, 2,400 frames, full decode/timestamps, 50 independently reviewed encoded samples, -13.75 LUFS and -1.45 dBTP. Movie SHA256: 8cc4ff3386a304034180c84f1576266724e750a3fbba2efa12240da26949beb3. Size: 4,834,813 bytes. The approved 26 captions and exact Liam mix trim from 14.4–54.4 seconds are retained. The artifact is in outer work/video-v21-cycle71/chapter-render-20261202T055001Z.
+
+Only 205 output frames use the real native Locate recording; 2,195 remain held source states. Historical C68 stills and current C70 motion are disclosed. Raw native footage is variable-rate, not constant native60. Whole-film motion, readable-product coverage and human listening remain unaccepted. All seven owned encoder/verification children closed. No full-film assembly or public film hosting occurred. The app preview opener returned Transport closed; no opened viewer or playback result is claimed.
+
+Goal ACTIVE. The same Google conversation and Figma capacity remain pending. Public film hosting and final submission require separate authorization and eligibility confirmation. Read work/goal-cycle-71/HANDOFF.md for exact evidence and next steps. Earlier entries record historical cutoffs.
 ## Cycle70: selected-source visibility and import focus verified
 
 The web app now scrolls to the exact selected source after its explanation renders. It no longer starts a competing ancestor scroll. Real capture exposed the previous offscreen fee; native RED reproduced it at 640x360 and 320x640 with ordinary motion. The fix passed all six viewport/motion cases, including repeated Locate, clipping and center-hit checks, unchanged inputs/totals/events, and return focus. The delayed-import fix also recovers focus when import removes the chosen help control while preserving surviving or newer attention.
