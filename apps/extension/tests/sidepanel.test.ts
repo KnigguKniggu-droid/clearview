@@ -1476,6 +1476,8 @@ it('marks stale Locate evidence historical and restores access to retained repai
   expect(document.querySelector('.operation-result')?.textContent).toContain('Previous operation.');
   expect(document.querySelector('.summary-card')?.classList.contains('applied')).toBe(false);
   expect(document.querySelector('.source-location-confirmation')).toBeNull();
+  expect(document.querySelector('.repair-count')).toBeNull();
+  expect(document.querySelector('#summary-issues-label')?.textContent).toBe('Possible issues at the last scan');
   expect(document.querySelector('.safe-button')).toBeNull();
   expect((sendMessage.mock.calls[0][1] as GuardRequest).action).toBe('locate');
   expect(sendMessage).toHaveBeenCalledTimes(1);
@@ -1484,6 +1486,8 @@ it('marks stale Locate evidence historical and restores access to retained repai
   expect(document.querySelector('.error')).toBeNull();
   expect(document.querySelector('.safe-button')?.textContent).toBe('Restore Original Page');
   expect(document.querySelector('#summary-title')?.textContent).toBe('Some selected changes were applied');
+  expect(document.querySelector('.repair-count strong')?.textContent).toBe('6');
+  expect(document.querySelector('#summary-issues-label')?.textContent).toBe('Remaining possible issues');
   const restored = { ...report, safeModeActive: false, repairState: 'inactive' as const, repairSummary: { applied: 0, nodes: 0, skipped: 0, conflicted: 0 } };
   sendMessage.mockResolvedValueOnce({ ...response({ action: 'revert', restored: 6, conflicted: 1, detached: 0 }), report: restored });
   await click('.safe-button');
@@ -1501,6 +1505,12 @@ it('shows a complete Apply result once while preserving its mounted polite annou
   expect(status?.textContent).toBe('7 page targets changed for 10 findings. 0 skipped. 0 could not be applied. Before you pay or agree, check the site’s final checkout or payment summary for the amount due now and each recurring charge, including its billing period.');
   expect(document.querySelector('.operation-result')).toBeNull();
   expect(document.querySelector('.summary-card')?.textContent).toContain('At the last scan, 7 page items had ClearView changes. These changes do not make the entire page safe or certified.');
+  // The operation repaired 10 findings on 7 owned page items. Do not show the finding count as changed items.
+  expect(document.querySelector('.repair-count strong')?.textContent).toBe('7');
+  expect(document.querySelector('#summary-issues-label')?.textContent).toBe('Remaining possible issues');
+  expect(document.querySelector('.review-summary')?.getAttribute('aria-labelledby')).toBe('summary-issues-label');
+  const remaining = Array.from(document.querySelectorAll('.review-summary dd'), node => Number(node.textContent));
+  expect(remaining.reduce((total, count) => total + count, 0)).toBe(report.findings.length);
   expect(document.querySelector('.receipt-scope')?.textContent).toContain('Amounts found on this page, not a verified bill.');
   expect(document.querySelector('.action-scope')?.textContent).toContain('Later conflicting changes are preserved.');
   expect(document.activeElement).toBe(document.querySelector('.safe-button'));
@@ -1527,6 +1537,10 @@ it.each([
   if (result.repairState === 'partial' || result.repairState === 'expired') {
     expect(document.querySelector('.session-warning')?.getAttribute('role')).toBe('status');
     expect(document.querySelector('.session-warning')?.textContent).toContain(result.repairState === 'partial' ? 'Some recorded repairs changed or disappeared' : 'The site changed the recorded repairs');
+  }
+  if (result.safeModeActive === false) {
+    expect(document.querySelector('.repair-count')).toBeNull();
+    expect(document.querySelector('#summary-issues-label')).toBeNull();
   }
 });
 
@@ -1599,6 +1613,8 @@ it.each([
   expect(document.querySelector('#summary-title')?.textContent).toBe('Previous scan — rescan needed');
   expect(document.querySelector('.summary-card')?.textContent).toContain('Last scan recorded 7 repaired page items. Their current state is unknown. Scan again before relying on this report.');
   expect(document.querySelector('.summary-card')?.textContent).not.toContain('currently repaired');
+  expect(document.querySelector('.repair-count')).toBeNull();
+  expect(document.querySelector('#summary-issues-label')?.textContent).toBe('Possible issues at the last scan');
   expect(document.querySelector('.summary-card')?.classList.contains('applied')).toBe(false);
   expect(document.querySelector('.action-scope')?.textContent).toContain('Scan again before applying or restoring changes.');
   expect(document.querySelector('#receipt-title')?.textContent).toBe('Last-Scanned Amounts');

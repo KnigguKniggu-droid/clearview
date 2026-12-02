@@ -1,3 +1,10 @@
+## Verified cycle68 lessons
+
+- Keep the changed-page-item count distinct from applied finding outcomes. The analyzer counts currently owned page items separately; multiple outcomes can concern one item. Promote the count with its noun and retain snapshot timing. Label unresolved category counts explicitly. Current, partial, stale and expired states require different wording.
+- A passing hierarchy check is not a complete keyboard audit. The bounded native run observed correct Apply and recovery focus, but an ordinary later Scan ended on BODY. Preserve that observation for a discriminating baseline comparison instead of claiming every keyboard path passed.
+- Hash equality proves capture identity, not image quality. A preserved C66 panel-identity raster had repeated strips despite matching its manifest. Reject it visibly; do not repair the screenshot into invented product evidence. Complete-section details and source overviews solve different framing needs.
+- This VoiceStudio installation recopies its unpacked Python backend during normal startup. A runtime-only patch was overwritten. Verify the actual staged source after restart and distinguish configured, loaded and successfully generated states. Do not generalize this installation behavior to other apps.
+
 ## Verified cycle65 lessons
 
 - An actual toolbar callback can lack source URL/title while a controlled page is interactive. Completed-document controls and a same-document second-toolbar recovery distinguish observed timing cases. They do not identify Chrome's internal grant cause or prove physical-toolbar equivalence. Give explicit retry guidance without weakening source identity or scanning automatically.

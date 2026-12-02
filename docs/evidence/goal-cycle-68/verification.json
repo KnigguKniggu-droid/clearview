@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "build": "cv-039367695b172f24",
+  "checksPassed": 155,
+  "actualRunReceiptSha256": "929ae847afbd104aff3a6c0a2fa1f51d08352c7ff368bc0142850e1ce8756edd",
+  "source": "Fictional local page; actual extension commands and controlled host mutations, no mocked reports",
+  "states": [
+    {
+      "name": "complete",
+      "expected": {
+        "nodes": 3,
+        "findings": 40,
+        "heading": "Your selected changes were applied"
+      }
+    },
+    {
+      "name": "stale",
+      "expected": {
+        "stale": true,
+        "findings": 40,
+        "heading": "Previous scan \u00e2\u20ac\u201d rescan needed"
+      }
+    },
+    {
+      "name": "partial",
+      "expected": {
+        "nodes": 2,
+        "findings": 41,
+        "heading": "Some selected changes were applied"
+      }
+    },
+    {
+      "name": "expired",
+      "expected": {
+        "findings": 43,
+        "heading": "43 possible issues to review"
+      }
+    }
+  ],
+  "widths": [
+    320,
+    360,
+    420
+  ],
+  "minimumMeasuredContrast": 7.294077894689702,
+  "minimumMeasuredActionHeight": 52,
+  "screenshots": [
+    {
+      "file": "complete-320.png",
+      "sha256": "b6514e6517369a6c1615d1b22291b259b98acc10bf15335ea45c8bcf92bc8427"
+    },
+    {
+      "file": "partial-320.png",
+      "sha256": "3d1236faa246c7294d1d129228419bf79a3e2b782520578ae8dcbc117234dd82"
+    },
+    {
+      "file": "stale-420.png",
+      "sha256": "c75b86e3210a14613a935416dca05cfb6b9be815590075334fa0588e95f594b5"
+    },
+    {
+      "file": "expired-320.png",
+      "sha256": "aa55b7f00b08030d6719f220f5f9e82f7ab6cf006eee0503c9613359ba8c5808"
+    }
+  ],
+  "distFilesUnchanged": 25,
+  "contextClosed": true,
+  "serverClosed": true,
+  "fullVerifyTests": 885,
+  "focusedBuiltWebTests": 6,
+  "limitation": "Ordinary top Scan into expired state left focus on BODY; no baseline comparison. No whole-WCAG, screen-reader, real-user, physical-toolbar or Restore-operation claim."
+}
