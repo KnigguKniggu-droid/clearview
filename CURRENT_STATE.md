@@ -1,4 +1,14 @@
-# C105 — completed review artifacts and encoded crop proof
+# C106 — full video integration passed; current review link repaired
+
+Goal ACTIVE. Resume from work/goal-cycle-106/TEAM_MEMORY.md. The previous cycle and this cycle made concrete progress. The full C106 candidate now integrates both reviewed edits. Root exec 3653 closed with exit 0. All 13 media commands, the complete 7,284-frame decode, 194 input bindings, 83 captions and complete original Liam AAC/PCM comparisons passed. The unchanged guard passed. Nine actual encoded transition pairs showed no new blocking picture defect. See work/goal-cycle-106/FILM_RESULT.md for exact evidence and remaining viewing limits.
+
+The local outputs/START-HERE.md video link was stale and now points to the C106 full film. Its older app links/metrics are explicitly historical; the live setup guide supplies the current extension. The public release document now identifies the latest private candidate. No app runtime change or deployment occurred.
+
+The new real panel/content-script regression in apps/extension/tests/retainedReport.test.ts passed, along with file-specific ESLint. It verifies that changed-price Apply is rejected after a failed rescan, without source mutation or input events, then checks fresh-scan consent reset. The first attempt failed RAM admission before spawning a child. A later 30-sample observation stayed above admission, and the separate retry passed unchanged guards with all 52 bindings intact and all 11 job members closed. Both original failure and successful retry remain recorded. No production behavior changed.
+
+Google's original conversation was reopened, but the image-upload tool requires Allow access to file URLs. Browser control is handed to the user on tab 416372655. Do not call CUA or emit completion until the user returns control or cancels. No new C106 Google prompt or critique exists. No resource guard or security setting was weakened. Public video hosting and final submission remain separately pending.
+
+# C105 — completed review artifacts and encoded crop proof (historical)
 
 Goal ACTIVE. Resume from work/goal-cycle-105/TEAM_MEMORY.md. This supersedes C104's pending review artifacts and still-only crop state. No root runtime job or browser activity is live. Public app source is unchanged.
 

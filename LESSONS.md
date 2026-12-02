@@ -1,3 +1,9 @@
+# C106 — update the review entry point with the actual artifact
+
+The full C106 integration passed complete frame, source, caption, audio and resource checks. The local START-HERE index still pointed at an old Cycle25 video and old extension artifacts. Correct the review entry point when a new candidate exists; label historical links explicitly and use the live install guide for current builds. Keep a private review candidate distinct from full listening/viewing acceptance and public hosting.
+
+The app-test admission guard is stricter than the media guard. A completed media PASS did not establish enough headroom for the following test job: it spawned no child below 4 GiB, and the subsequent 30-sample watch fell below 1 GiB. Preserve the failed admission receipt and prepared test. Retry only after a real resource-condition change, without weakening either guard. The Google upload tool's file-access refusal also requires an explicit handoff; a previous successful upload is not evidence that access remains available.
+
 # C105 — complete residual QA without repeating the encode
 
 The unchanged C104 continuation passed after a 30-sample observation showed recovered resources. It completed the missing contacts, joins, index and before/after binding checks with zero media children. Preserve the prior FAIL receipts and record the separate continuation PASS. That result closes the residual artifact work without claiming full listening or visual acceptance.
