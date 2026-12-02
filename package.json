@@ -23,6 +23,7 @@
     "test:extension-fallback": "node tests/browser/extension-fallback-runtime.mjs",
     "test:extension-stale": "node tests/browser/extension-stale-evidence.mjs",
     "test:extension-association": "node tests/browser/extension-price-association.mjs",
+    "test:extension-export-feedback": "node tests/browser/extension-export-feedback.mjs",
     "test:reference-prices": "node tests/browser/receipt-reference-price.mjs",
     "test:fragmented-prices": "node tests/browser/receipt-fragmented-price.mjs",
     "test:issue-counts": "node tests/browser/receipt-issue-counts.mjs",

@@ -1,0 +1,148 @@
+{
+  "status": "PUBLISHED_VERIFIED",
+  "sourceRevision": "2dd90ae66e6ed5a0e6db37ed5001eeb8621045e4",
+  "predecessorRevision": "7c2117fbbd3eb1c123a4c6250fe21c68c05b72ce",
+  "extensionBuild": "cv-447792b735b664b1",
+  "url": "https://clearview-brown.vercel.app",
+  "immutableUrl": "https://clearview-jf1h257w0-kartikeya-lathi.vercel.app",
+  "deploymentId": "dpl_6TLuJfKALvKXPcQLquRuLxdZBE63",
+  "deploymentState": "READY",
+  "ci": {
+    "runId": 46955392349,
+    "jobId": 143728131495,
+    "headSha": "2dd90ae66e6ed5a0e6db37ed5001eeb8621045e4",
+    "status": "completed",
+    "conclusion": "success",
+    "stepsCompletedSuccessfully": 21,
+    "annotations": 0,
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46955392349"
+  },
+  "localGate": {
+    "status": "PASS",
+    "runPath": "work/goal-cycle-97/release-v2/local-guarded-20261202T194416.407589Z",
+    "launcherSha256": "3da002a499bc97ede1ab54fd15d598e17cad5ddea8a2c36d0882a72203e9edac",
+    "flowReceiptSha256": "28d8000bf6e394994ff32bd144d048a177d0aa621a12c8a3e0891e4dd56afde4",
+    "counts": {
+      "files": 40,
+      "routes": 8,
+      "missing": 3,
+      "cases": 2
+    },
+    "ownedProcesses": {
+      "total": 7,
+      "active": 0,
+      "terminated": 0
+    },
+    "browserClosed": true,
+    "localServer": "CLOSED",
+    "inputsUnchanged": true,
+    "headUnchanged": true,
+    "cases": [
+      {
+        "name": "current-document",
+        "status": "PASS",
+        "defaultFinancialOptIn": false,
+        "exactCapturedSourceRestore": true,
+        "install": {
+          "buildId": "cv-447792b735b664b1",
+          "href": "/downloads/clearview-extension-447792b735b664b1dbf2954559dbb893c7eaa1030a005acb6649c862315d328e.zip",
+          "expectedBuildId": "cv-447792b735b664b1",
+          "addressedZipSha256": "3486dac966d5ea7f47d35b40bee65dcd1bbb0402924326483a7694ce7b828459",
+          "status": "PASS"
+        }
+      },
+      {
+        "name": "previous-document",
+        "status": "PASS",
+        "defaultFinancialOptIn": false,
+        "exactCapturedSourceRestore": true,
+        "install": {
+          "buildId": "cv-447792b735b664b1",
+          "href": "/downloads/clearview-extension-447792b735b664b1dbf2954559dbb893c7eaa1030a005acb6649c862315d328e.zip",
+          "expectedBuildId": "cv-447792b735b664b1",
+          "addressedZipSha256": "3486dac966d5ea7f47d35b40bee65dcd1bbb0402924326483a7694ce7b828459",
+          "status": "PASS"
+        }
+      }
+    ]
+  },
+  "publicGate": {
+    "status": "PASS",
+    "runPath": "work/goal-cycle-97/release-v2/public-guarded-20261202T195245.150220Z",
+    "launcherSha256": "4fd807e84129ae5b5c2488fd9707bafe421f9ba06467dac5680818b10f873b35",
+    "flowReceiptSha256": "77c27b9c08a662aa8141ff9339b65d093caaf3ab0a32682319dbf36976e1d207",
+    "counts": {
+      "files": 40,
+      "routes": 8,
+      "missing": 3,
+      "cases": 2
+    },
+    "ownedProcesses": {
+      "total": 7,
+      "active": 0,
+      "terminated": 0
+    },
+    "browserClosed": true,
+    "localServer": "NOT_STARTED_PUBLIC_MODE",
+    "inputsUnchanged": true,
+    "headUnchanged": true,
+    "cases": [
+      {
+        "name": "current-document",
+        "status": "PASS",
+        "defaultFinancialOptIn": false,
+        "exactCapturedSourceRestore": true,
+        "install": {
+          "buildId": "cv-447792b735b664b1",
+          "href": "/downloads/clearview-extension-447792b735b664b1dbf2954559dbb893c7eaa1030a005acb6649c862315d328e.zip",
+          "expectedBuildId": "cv-447792b735b664b1",
+          "addressedZipSha256": "3486dac966d5ea7f47d35b40bee65dcd1bbb0402924326483a7694ce7b828459",
+          "status": "PASS"
+        }
+      },
+      {
+        "name": "previous-document",
+        "status": "PASS",
+        "defaultFinancialOptIn": false,
+        "exactCapturedSourceRestore": true,
+        "install": {
+          "buildId": "cv-447792b735b664b1",
+          "href": "/downloads/clearview-extension-447792b735b664b1dbf2954559dbb893c7eaa1030a005acb6649c862315d328e.zip",
+          "expectedBuildId": "cv-447792b735b664b1",
+          "addressedZipSha256": "3486dac966d5ea7f47d35b40bee65dcd1bbb0402924326483a7694ce7b828459",
+          "status": "PASS"
+        }
+      }
+    ]
+  },
+  "publicZip": {
+    "bytes": 466066,
+    "sha256": "3486dac966d5ea7f47d35b40bee65dcd1bbb0402924326483a7694ce7b828459"
+  },
+  "sourceFiles": 1515,
+  "archives": [
+    {
+      "file": "ClearView-Source-v1.0.0.zip",
+      "bytes": 102576472,
+      "sha256": "1971c80dff34e4cfa0bf5c962fd945689be96a7faced87db8e50256318b27d9d"
+    },
+    {
+      "file": "ClearView-Extension-v1.0.0.zip",
+      "bytes": 462966,
+      "sha256": "1116005a10fb966882ad5abfc06516a2c40543337cc03210e3f051c39f451968"
+    }
+  ],
+  "nativeEvidence": {
+    "path": "docs/evidence/goal-cycle-97/native-export-feedback.json",
+    "sha256": "33c44b01e6c26f5aefc1efbfb116961c59c909a226e4be7829a4532ad37e264a"
+  },
+  "nextPredecessorStage": "work/vercel-goal-cycle-97",
+  "limits": [
+    "The installed native test is one 420x900 headless Chromium source-bound fallback case, with disclosed one-use sidePanel and export faults.",
+    "Release financial flows explicitly opt in and restore captured source state; they do not change provider account records.",
+    "Download verification and install labels do not prove the owner installed or reloaded the new extension.",
+    "No whole-WCAG, screen-reader speech or physical picker claim.",
+    "C90 remains current private film; C96 remains private candidate. C98 rehearsal is separate and does not render or accept a new film.",
+    "Public video hosting, eligibility and final submission remain separate."
+  ]
+}

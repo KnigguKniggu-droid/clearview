@@ -12,7 +12,7 @@ The current direction is **Warm Civic Daylight**: readable Inter text, plain exp
 
 The [cycle 38 wording update](docs/GOAL_CYCLE_38.md) distinguishes possible issues from identified charges in live and saved reports. Actual panel screenshots and regression results are recorded.
 
-**Release status:** The app and source are published. See [the current verified release](docs/CURRENT_RELEASE.md) for the exact runtime, deployment, test results, and remaining limits. Select **Get extension** for installation, updates, and troubleshooting. The interface preserves explicit choices and explains local changes. Google AI critique informs the work; it is model advice, not a user study.
+**Release status:** C97 is published and verified. Extension build `cv-447792b735b664b1` keeps export feedback beside the Save control while preserving later user attention. See [the current verified release](docs/CURRENT_RELEASE.md) for the exact runtime, deployment, test results, and remaining limits. Select **Get extension** for installation, updates, and troubleshooting. The interface preserves explicit choices and explains local changes. Google AI critique informs the work; it is model advice, not a user study.
 
 The [cycle 36 scan update](docs/GOAL_CYCLE_36.md) reduces repeated price visibility checks within a bounded read-only pass. Synthetic timing limits and correctness evidence are recorded. The [cycle 35 update](docs/GOAL_CYCLE_35.md) identifies supported prices split across inline elements, retains their visible source, and states shadow/frame scan limits. The [cycle 34 reference-price safeguards](docs/GOAL_CYCLE_34.md) remain intact. The [cycle 32 amount readability improvements](docs/GOAL_CYCLE_32.md) and [price-choice safeguards](docs/GOAL_CYCLE_30.md) remain intact. Existing unpacked installations need an update and reload; compare the running build with the installation guide.
 
@@ -39,10 +39,11 @@ npm run verify
 npx playwright install chromium
 npm run test:e2e
 npm run test:extension-stale
+npm run test:extension-export-feedback
 npm run test:coverage -w @clearview/analyzer
 ```
 
-`npm test` runs the analyzer, reporting, extension, and deployment suites. `npm run verify` runs tests, lint, workspace type checks, and production builds. Playwright checks real browser interactions separately. A successful command is evidence only for that check; it does not establish complete browser compatibility or WCAG conformance.
+`npm test` runs the analyzer, reporting, extension, and deployment suites. `npm run verify` runs tests, lint, workspace type checks, and production builds. Playwright checks real browser interactions separately. A successful command is evidence only for that check; it does not establish complete browser compatibility or WCAG conformance. The newly maintained `test:extension-export-feedback` command is pending its first execution. It is additional browser coverage, not part of the completed C97 release evidence.
 
 ## Judge walkthrough
 
@@ -72,7 +73,7 @@ To test the extension against an isolated sample, select **Open sample** above t
 
 ## Load the Chrome extension
 
-For the packaged preview, select **Get extension** on [the live sandbox](https://clearview-brown.vercel.app/). Download and extract the ZIP. Keep the extracted folder in a permanent location. Follow the installation guide, then use the fictional medical sample for the first scan. The folder selected in **Load unpacked** must contain `manifest.json`. The guide also explains updating an existing installation.
+For the packaged preview, select **Get extension** on [the live sandbox](https://clearview-brown.vercel.app/). Download and extract the ZIP. Keep the extracted folder in a permanent location. Follow the installation guide, then use the fictional medical sample for the first scan. The folder selected in **Load unpacked** must contain `manifest.json`. For an existing installation, restore page changes where possible, replace files in the same permanent folder with the new ZIP contents, and select **Reload** on its Chrome extension card. Reopen the inspector, compare Installed build with Download build, then refresh the webpage and rescan. Reload can end the previous repair session. Downloading the ZIP does not update the extension automatically.
 
 To build the extension from source:
 

@@ -1,27 +1,41 @@
-# Current release - Cycle 95 export-error recovery
+# Current release - Cycle 97 export feedback
 
-The [ClearView app](https://clearview-brown.vercel.app/) serves runtime source [`7c2117f`](https://github.com/KnigguKniggu-droid/clearview/commit/7c2117fbbd3eb1c123a4c6250fe21c68c05b72ce). Deployment `dpl_8FS8XtK3bE5t4ntXKQk3M2QEsCwD` is Ready in production. The [immutable deployment](https://clearview-adc6unr1y-kartikeya-lathi.vercel.app) contains the same release.
+The [ClearView app](https://clearview-brown.vercel.app/) serves runtime source [`2dd90ae`](https://github.com/KnigguKniggu-droid/clearview/commit/2dd90ae66e6ed5a0e6db37ed5001eeb8621045e4). Deployment `dpl_6TLuJfKALvKXPcQLquRuLxdZBE63` is Ready in production. The [immutable deployment](https://clearview-jf1h257w0-kartikeya-lathi.vercel.app) contains the same release. The extension build is **cv-447792b735b664b1**.
 
-A report-export failure no longer disables Restore when the applied snapshot remains valid. Export errors are separate from operational errors. Successful export does not clear a scan error. Existing source binding, financial opt-in, conflict-aware Restore and C93 focus rules remain unchanged. The extension remains **cv-656fb647b9b3d0cd**.
+Extension export feedback now appears immediately before **Save report JSON**. A guarded reveal keeps the feedback and Save control visible while the same export attempt still owns focus. Later user attention cancels that reveal. Oversized messages retain a visible Save control; this does not guarantee that every message fits every viewport. Source binding, financial opt-in and Restore behavior remain unchanged.
 
 ## Verification
 
-- Full verification passed **1,040 checks**, lint, types, builds and packaging. All **19 report-focus cases** passed without skips or retries.
-- The C93 baseline failed the intended Restore assertion. Its 9 owned members closed after explicit cleanup. The candidate's 27 members closed. The new cases kept financial removal unselected and the source membership checked at $29.99/month. Keyboard Restore returned the exact source without dismissing the export error. Operational-error coexistence remained guarded until explicit recovery.
-- [Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46939493548) and its verify job completed successfully, with no annotations. Step-detail status is **INCOMPLETE_API_RESPONSE**. The saved direct job response retains its exact step observations; no complete step-count claim is made from an incomplete API response.
-- Local and public gates each passed **40 file checks, 8 routes, 3 expected 404s and 2 current/C93-predecessor financial flows**. These separate release flows explicitly selected financial removal and verified exact Restore. Each gate closed all 7 owned members with none active or terminated. Inputs and source bindings remained unchanged.
+- Full verification passed **1,061 checks**, lint, types, builds and packaging. The 254 focused side-panel checks also passed; they overlap the full suite and are not an additional total.
+- A controlled installed-Chromium check at **420×900** passed one toolbar opening, one Scan and two keyboard Save actions. The first export failed through a disclosed one-use fault. The complete error, later success message and same focused Save control remained visible. The downloaded JSON matched the actual Scan report. Financial removal stayed unselected, source state stayed unchanged, and no Apply or Restore action ran in this export test.
+- [Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46955392349), job `143728131495`, completed successfully. All **21 steps** succeeded, with **0 annotations**.
+- Local and public release gates each passed **40 file checks, 8 routes, 3 expected 404s and 2 current/C95-predecessor flows**. These separate flows explicitly selected financial removal and verified exact source Restore. Each gate closed all **7 owned members**, with none active or terminated. Inputs and source bindings remained unchanged. Public mode started no local server.
 
-Three earlier strict public attempts remain preserved: two stopped at resource admission before children, and one timed out on the extension ZIP after 14 file checks and before any browser case. Separate HTTP-only attempts remain incomplete: the first completed 10 responses before a partial JavaScript timeout; the continuation completed two additional responses before a partial ZIP timeout. Neither HTTP attempt substitutes for the later complete strict public gate. The controlled faults do not establish a naturally occurring browser failure. Earlier responsive $0 screenshots reflect explicit financial opt-in; they are not the new $29.99 interaction. No owner-browser, physical-picker, assistive-technology or whole-WCAG claim is made. See [Cycle 95](GOAL_CYCLE_95.md), [candidate evidence](evidence/goal-cycle-95/verified-candidate.json) and [release evidence](evidence/goal-cycle-95/release.json).
+The reproduced baseline failure and the first candidate's Save-visibility failure remain preserved. Controlled faults do not establish natural failure frequency. These checks do not establish owner-Chrome installation, assistive-technology speech or whole-WCAG conformance. See [Cycle 97](GOAL_CYCLE_97.md), [native export evidence](evidence/goal-cycle-97/native-export-feedback.json) and [release evidence](evidence/goal-cycle-97/release.json).
 
-## Download and archives
+## Download and manual update
 
-The [extension download](https://clearview-brown.vercel.app/downloads/clearview-extension.zip) remains **465,703 bytes**, SHA-256 `103a39fc516a623932d2e7d2e46da933e5ce5b16404670100735d9c01eb9d9de`. Its 25 payload files match the unchanged extension build. This web-only change does not require an extension update.
+The [extension download](https://clearview-brown.vercel.app/downloads/clearview-extension.zip) is **466,066 bytes**, SHA-256 `3486dac966d5ea7f47d35b40bee65dcd1bbb0402924326483a7694ce7b828459`. Its 25 payload files match the released extension build.
 
-- ClearView-Source-v1.0.0.zip: 102,557,656 bytes, SHA-256 `b5e1a79b84d20442d5626ff1e4481ebd3f972bdf017190093534bd26902a2ba0`.
-- ClearView-Extension-v1.0.0.zip: 462,595 bytes, SHA-256 `d884e14910f7e6d7325cdead5a402de8cb683b37530f0c2527666b954f0bcf16`.
+For an existing unpacked installation:
 
-The source archive contains 1,510 exact-HEAD files. Its documentation is the runtime commit's checkpoint. ZIP containers can differ while verified payloads match. Historical C76 movie integrity in archive QA does not establish C90/C96 media acceptance. The next stage predecessor is outer `work/vercel-goal-cycle-95`, runtime `7c2117f`.
+1. Restore existing page changes before updating, where possible.
+2. Download and extract the new ZIP. Replace files in the same permanent extension folder, with `manifest.json` at its top level.
+3. Open `chrome://extensions` and select **Reload** on ClearView's card.
+4. Reopen the inspector. Compare **Installed build** with **Download build** in the [installation guide](https://clearview-brown.vercel.app/?view=install).
+5. Refresh the inspected webpage and run a fresh scan. Reload can end a repair session; do not rely on its previous report or Restore state.
+
+The website does not install or update the extension automatically. An update in the owner's Chrome is not claimed.
+
+## Archives
+
+- ClearView-Source-v1.0.0.zip: 102,576,472 bytes, SHA-256 `1971c80dff34e4cfa0bf5c962fd945689be96a7faced87db8e50256318b27d9d`.
+- ClearView-Extension-v1.0.0.zip: 462,966 bytes, SHA-256 `1116005a10fb966882ad5abfc06516a2c40543337cc03210e3f051c39f451968`.
+
+The source archive contains **1,515 exact-HEAD files**. Its documentation is the runtime commit's checkpoint. ZIP containers differ while verified extension payloads match. Archive QA's historical C76 movie-integrity check does not establish current media acceptance, and the source archive contains no film. The next stage predecessor is outer `work/vercel-goal-cycle-97`, runtime `2dd90ae`.
 
 ## Separate media scope
 
-C90 remains the current private film. C96 is a separate private full-film review candidate. Its completed technical checks and 345 encoded samples across 58 contact sheets passed bounded review. The known 95-frame hold and following Apply scale change with upper-interface cropping remain. Full playback, human listening, reading comfort and house-motion acceptance are not established. C96 is not promoted by this application release. Public hosting and final submission remain outside this application release.
+C90 remains the current private film. C96 remains a separate private full-film review candidate. Its technical checks and 345 encoded samples passed bounded review. The known 95-frame hold and following Apply scale change with upper-interface cropping remain. C98's second and third framing probes were rejected. Its fourth read-only probe passed narrow geometry checks, but image review still found clipped instructions, clipped amounts and missing product headers in other states. It does not establish a replacement sequence. No new film or narration was rendered for C98.
+
+Full-film playback, human listening, reading comfort and house-motion acceptance remain unestablished. This application release does not promote C96, host a public video or authorize final submission.

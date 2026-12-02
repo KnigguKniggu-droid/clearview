@@ -32,7 +32,7 @@ The aggregate returned `PASS_CANDIDATE_EXPORT_FEEDBACK`, exit 0, with `normalCom
 
 ## Publication status and limits
 
-These results verify a local candidate. They do not record a C97 release, deployment or public download update. At this checkpoint, the public app remains C95 and its extension remains `cv-656fb647b9b3d0cd`.
+The verified candidate was published as runtime source `2dd90ae66e6ed5a0e6db37ed5001eeb8621045e4` and extension `cv-447792b735b664b1`. Exact-source CI passed all 21 reported steps. Local and public release gates each passed 40 file checks, eight routes, three expected missing routes and two current/predecessor financial opt-in and Restore flows. Both gates verified the new installation build label and content-addressed ZIP link. Each closed all seven owned process members. See [release evidence](evidence/goal-cycle-97/release.json) and [current release](CURRENT_RELEASE.md). Download verification does not establish that an owner's unpacked extension has been updated.
 
 The existing Google AI conversation reviewed the supplied measured failure. It suggested cancellation and oversized-viewport checks. Its asynchronous-export premise does not describe the synchronous local handler. Its video advice was to retain a complete card and full Apply scope at a consistent scale. No new images or video were uploaded for this review. Feedback remains untrusted review input, not independent execution.
 

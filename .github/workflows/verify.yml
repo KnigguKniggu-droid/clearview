@@ -21,6 +21,7 @@ jobs:
       - run: npm run test:contrast-extension
       - run: npm run test:extension-stale
       - run: npm run test:extension-association
+      - run: npm run test:extension-export-feedback
       - run: npm run test:reference-prices
       - run: npm run test:fragmented-prices
       - run: npm run test:issue-counts

@@ -591,4 +591,8 @@ For live report exports, compare the complete evidence separately from the inten
 
 ## Export feedback must preserve visible access to its action (C97)
 
-A real long-report test placed an export error more than6,500px above focused Save. Moving the error immediately before Save made the message visible but pushed Save below the900px viewport. Check the message and initiating control together after failure and retry; DOM adjacency and retained focus do not prove visible access. Preserve the failed native run, source state and unchanged financial choices. The action-scoped reveal revision passed unit/full verification; its native acceptance is still pending at this checkpoint.
+A real long-report test placed an export error more than6,500px above focused Save. Moving the error immediately before Save made the message visible but pushed Save below the900px viewport. Check the message and initiating control together after failure and retry; DOM adjacency and retained focus do not prove visible access. Preserve the failed native run, source state and unchanged financial choices. The action-scoped reveal revision then passed the native failure/retry/download flow, with both complete messages and the same focused Save visible. It is published as C97.
+
+## Video framing needs actual clip measurements (C98)
+
+Native2× was too short for complete final cards and Apply. Native1.5× exposed part of an earlier card even at maximum scroll. Neither a viewport-height calculation nor another scroll solved the actual clip constraint. The measured card gaps supported a separate1.65× rehearsal, whose Apply composition passed. Its financial-choice frame still contains a chopped instruction. Keep technical geometry acceptance separate from whole-sequence visual quality, caption competition, timing and reading comfort.
