@@ -107,6 +107,10 @@ function Workspace() {
   const pendingFocus = useRef<{ sequence: number; intent: number; target: () => HTMLElement | null; removedTarget?: RemovedFocusTarget } | null>(null);
   useEffect(() => {
     const moved = () => { focusIntent.current++; };
+    const wheeled = (event: WheelEvent) => {
+      // Scrolling can move attention without changing keyboard focus.
+      if (event.deltaX !== 0 || event.deltaY !== 0 || event.deltaZ !== 0) moved();
+    };
     const focused = (event: FocusEvent) => {
       // Disabling a file button can move focus to BODY without a user choice.
       if (event.target instanceof HTMLElement && event.target !== document.body && event.target !== upload.current) moved();
@@ -114,10 +118,12 @@ function Workspace() {
     document.addEventListener('keydown', moved, true);
     document.addEventListener('pointerdown', moved, true);
     document.addEventListener('focusin', focused, true);
+    document.addEventListener('wheel', wheeled, { capture: true, passive: true });
     return () => {
       document.removeEventListener('keydown', moved, true);
       document.removeEventListener('pointerdown', moved, true);
       document.removeEventListener('focusin', focused, true);
+      document.removeEventListener('wheel', wheeled, true);
     };
   }, []);
   useLayoutEffect(() => {

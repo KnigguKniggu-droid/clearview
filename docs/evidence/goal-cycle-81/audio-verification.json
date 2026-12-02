@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 1,
+  "cycle": 81,
+  "status": "PASS_BOUNDED_TECHNICAL_PROOF_WITH_UNRESOLVED_SEPARATION_LIMITS",
+  "runId": "proof-20261202T115820.181408Z",
+  "candidate": {
+    "fileName": "music-minus3-proof.m4a",
+    "sha256": "756f30ce71c2482b6c38ba7bbf5bfcaaaa5e3384460f22fae1b474ea6b7ded4a",
+    "bytes": 3894854,
+    "durationSeconds": 121.4,
+    "sampleRateHz": 48000,
+    "channels": 2,
+    "codec": "aac",
+    "privateReviewOnly": true,
+    "adoptedIntoFilm": false
+  },
+  "unchangedLatestMovie": {
+    "cycle": 80,
+    "fileName": "ClearView-C80-1080p60.mp4",
+    "sha256": "4162cba0112f4f4024d0d140b9cf7e58cec75afbc96dbb358ac99c0fe1261277",
+    "bytes": 15908152,
+    "audioReference": "Accepted C74 whole track, previously AAC-reencoded from original C68 M4A.",
+    "changedByThisProof": false
+  },
+  "source": {
+    "recipe": "Saved C68 dry Liam and post-envelope music stems",
+    "dryVoiceByteIdentical": true,
+    "dryStereoSamplesMatchOriginalMonoTimeline": true,
+    "frames": 5827200,
+    "musicGainDb": -3,
+    "musicGain": 0.7079457843841379,
+    "maximumMusicFloatRoundingError": 9.289008555402045E-10,
+    "newVoiceGeneration": false,
+    "newDuckingEnvelope": false,
+    "newSeparateSfx": false,
+    "retimed": false,
+    "captionsUnchanged": 83,
+    "captionJsonSha256": "31a824b5f44656ba0e509b713406f1c3f9c1b77c09854bac78ee82ca65925aa4",
+    "dryInputPreservationIsNotFinalMasterAmplitudeIdentity": true
+  },
+  "mastering": {
+    "mode": "dynamic-loudnorm",
+    "requiredSharedGainDb": 9.91,
+    "predictedLinearTruePeakDbTP": 6.37,
+    "linearFeasibleForTarget": false,
+    "finalIntegratedLufs": -14.18,
+    "finalTruePeakDbTP": -1.35,
+    "finalLraLu": 3.9,
+    "masterFrames": 5827200,
+    "decodedFrames": 5827200,
+    "decodedFullScaleSampleCount": 0,
+    "finalIsolatedSourceSeparation": "UNMEASURED",
+    "packetOrPcmIdentityToC74C80": "NOT_CLAIMED_NEW_MIX_AND_AAC_ENCODE"
+  },
+  "separation": {
+    "stage": "Pre-master isolated saved/new stems",
+    "gridWindowSeconds": 0.4,
+    "gridHopSeconds": 0.1,
+    "gridCount": 1211,
+    "wordRecords": 302,
+    "positiveWordSpans": 301,
+    "unmeasurableZeroDurationWordIndices": [
+      46
+    ],
+    "originalEligibleBaseline": {
+      "count": 847,
+      "minimumDb": 18.049999145796505,
+      "below20Count": 97
+    },
+    "currentSummaries": {
+      "eligible": {
+        "count": 847,
+        "finiteAboveFloorCount": 847,
+        "below20Count": 0,
+        "minimumDb": 21.049999144901804,
+        "medianDb": 27.377168639399684
+      },
+      "quiet-word-center": {
+        "count": 64,
+        "finiteAboveFloorCount": 64,
+        "below20Count": 49,
+        "minimumDb": -19.574687674364206,
+        "medianDb": 16.9040922676157
+      },
+      "center-outside-measured-word": {
+        "count": 300,
+        "finiteAboveFloorCount": 242,
+        "below20Count": 177,
+        "minimumDb": -64.49391393990547,
+        "medianDb": 12.245895314320052
+      }
+    },
+    "allPositiveWordSpans": {
+      "count": 301,
+      "finiteAboveFloorCount": 301,
+      "below20Count": 14,
+      "minimumDb": 7.111337151295423,
+      "medianDb": 27.29886805510447
+    },
+    "positiveWordSpansBelow18": 6,
+    "below20WordSpans": [
+      {
+        "wordIndex": 2,
+        "text": "a",
+        "startSeconds": 1.4,
+        "endSeconds": 1.5,
+        "voiceRmsDbFS": -47.187344495107446,
+        "musicRmsDbFS": -54.29868164640287,
+        "separationDb": 7.111337151295423,
+        "proposedListeningWindowSeconds": [
+          1.0,
+          2.8
+        ]
+      },
+      {
+        "wordIndex": 6,
+        "text": "for",
+        "startSeconds": 2.28,
+        "endSeconds": 2.5,
+        "voiceRmsDbFS": -31.254324713944428,
+        "musicRmsDbFS": -50.88527831997461,
+        "separationDb": 19.630953606030182,
+        "proposedListeningWindowSeconds": [
+          1.0,
+          2.8
+        ]
+      },
+      {
+        "wordIndex": 13,
+        "text": "impact.",
+        "startSeconds": 4.44,
+        "endSeconds": 4.92,
+        "voiceRmsDbFS": -37.12878866485723,
+        "musicRmsDbFS": -56.89969033951105,
+        "separationDb": 19.770901674653814,
+        "proposedListeningWindowSeconds": [
+          4.1,
+          5.3
+        ]
+      },
+      {
+        "wordIndex": 38,
+        "text": "them.",
+        "startSeconds": 13.34,
+        "endSeconds": 13.54,
+        "voiceRmsDbFS": -40.991375737912314,
+        "musicRmsDbFS": -55.55786948487034,
+        "separationDb": 14.566493746958024,
+        "proposedListeningWindowSeconds": [
+          13.0,
+          15.5
+        ]
+      },
+      {
+        "wordIndex": 66,
+        "text": "so",
+        "startSeconds": 24.32,
+        "endSeconds": 24.84,
+        "voiceRmsDbFS": -37.754295255685314,
+        "musicRmsDbFS": -55.275081050189115,
+        "separationDb": 17.5207857945038,
+        "proposedListeningWindowSeconds": [
+          24.0,
+          25.2
+        ]
+      },
+      {
+        "wordIndex": 110,
+        "text": "from",
+        "startSeconds": 41.24,
+        "endSeconds": 41.5,
+        "voiceRmsDbFS": -34.875194414976846,
+        "musicRmsDbFS": -54.17848171494608,
+        "separationDb": 19.303287299969234,
+        "proposedListeningWindowSeconds": [
+          40.9,
+          41.9
+        ]
+      },
+      {
+        "wordIndex": 115,
+        "text": "The",
+        "startSeconds": 44.02,
+        "endSeconds": 45.02,
+        "voiceRmsDbFS": -37.45775002940333,
+        "musicRmsDbFS": -57.276747873946654,
+        "separationDb": 19.818997844543325,
+        "proposedListeningWindowSeconds": [
+          43.7,
+          45.4
+        ]
+      },
+      {
+        "wordIndex": 165,
+        "text": "visible.",
+        "startSeconds": 66.2,
+        "endSeconds": 66.54,
+        "voiceRmsDbFS": -37.31478135597222,
+        "musicRmsDbFS": -56.180833860693525,
+        "separationDb": 18.866052504721303,
+        "proposedListeningWindowSeconds": [
+          65.9,
+          66.9
+        ]
+      },
+      {
+        "wordIndex": 192,
+        "text": "extension.",
+        "startSeconds": 77.24,
+        "endSeconds": 77.76,
+        "voiceRmsDbFS": -36.75715389765081,
+        "musicRmsDbFS": -54.599283990743544,
+        "separationDb": 17.842130093092734,
+        "proposedListeningWindowSeconds": [
+          77.0,
+          78.1
+        ]
+      },
+      {
+        "wordIndex": 201,
+        "text": "page.",
+        "startSeconds": 81.66,
+        "endSeconds": 82.0,
+        "voiceRmsDbFS": -37.16640072480451,
+        "musicRmsDbFS": -57.00243060406909,
+        "separationDb": 19.83602987926458,
+        "proposedListeningWindowSeconds": [
+          81.3,
+          82.4
+        ]
+      },
+      {
+        "wordIndex": 214,
+        "text": "to",
+        "startSeconds": 85.82,
+        "endSeconds": 85.94,
+        "voiceRmsDbFS": -40.95458409445293,
+        "musicRmsDbFS": -55.664838393813014,
+        "separationDb": 14.71025429936008,
+        "proposedListeningWindowSeconds": [
+          85.5,
+          86.3
+        ]
+      },
+      {
+        "wordIndex": 264,
+        "text": "the",
+        "startSeconds": 105.92,
+        "endSeconds": 106.1,
+        "voiceRmsDbFS": -35.050502860610855,
+        "musicRmsDbFS": -53.2274972620267,
+        "separationDb": 18.176994401415847,
+        "proposedListeningWindowSeconds": [
+          105.6,
+          106.5
+        ]
+      },
+      {
+        "wordIndex": 270,
+        "text": "terms.",
+        "startSeconds": 107.8,
+        "endSeconds": 108.26,
+        "voiceRmsDbFS": -37.73000826447359,
+        "musicRmsDbFS": -54.34659992239965,
+        "separationDb": 16.616591657926058,
+        "proposedListeningWindowSeconds": [
+          107.5,
+          108.6
+        ]
+      },
+      {
+        "wordIndex": 301,
+        "text": "agree.",
+        "startSeconds": 118.86,
+        "endSeconds": 119.14,
+        "voiceRmsDbFS": -36.50252326149383,
+        "musicRmsDbFS": -54.54852909124916,
+        "separationDb": 18.04600582975533,
+        "proposedListeningWindowSeconds": [
+          118.5,
+          119.5
+        ]
+      }
+    ],
+    "below20WordIndicesWithVoiceRmsAboveMinus36": [
+      6,
+      110,
+      264
+    ],
+    "outsideWordRowsAtMeasurementFloor": 58,
+    "floorRowsExcludedFromSummaryMinimumAndBelowCount": true,
+    "allRowsRetained": true,
+    "overlappingWindowsAreAdditiveDuration": false,
+    "asrBoundariesAreEstimates": true,
+    "quietOnsetAmbiguity": {
+      "chapterStartsSeconds": [
+        14.4,
+        54.4,
+        68.4,
+        75.4,
+        99.4
+      ],
+      "proposedListeningWindowsSeconds": [
+        [
+          14.1,
+          15.8
+        ],
+        [
+          54.1,
+          55.8
+        ],
+        [
+          68.1,
+          69.8
+        ],
+        [
+          75.1,
+          76.8
+        ],
+        [
+          99.1,
+          100.8
+        ]
+      ],
+      "explanation": "Possible onset silence or ASR-boundary effects; not verified.",
+      "maskingOrIntelligibilityConclusion": "UNKNOWN"
+    }
+  },
+  "aacTiming": {
+    "timeBase": "1/48000",
+    "startPts": 0,
+    "durationTs": 5827200,
+    "packetCount": 5692,
+    "allPacketPtsEqualDts": true,
+    "allPacketIntervalsContiguous": true,
+    "firstPacket": {
+      "pts": -1024,
+      "duration": 1024,
+      "skipSamples": 1024
+    },
+    "lastPacket": {
+      "pts": 5826560,
+      "duration": 640,
+      "discardPadding": 384,
+      "endPts": 5827200
+    },
+    "decodedFrames": 5827200,
+    "decodedFramesBeyondContainer": 0
+  },
+  "diagnostics": {
+    "maximumReportedShortTermLufs": -12.6,
+    "silenceThresholdDb": -60,
+    "silenceMinimumSeconds": 0.5,
+    "silenceEventCount": 0,
+    "scope": "Signal diagnostics only; not perceptual listening or uninterrupted speech proof."
+  },
+  "verification": {
+    "preparedInputBindings": 23,
+    "runtimeInputBindingsIncludingManifest": 24,
+    "independentRuntimeInputMatches": 24,
+    "independentOutputHashAndSizeMatches": 22,
+    "inputAndOutputMismatches": 0,
+    "inputsUnchanged": true,
+    "proofScriptSha256": "28f958ccef0463b50636b0026201a0d8bc79f1f1e381f7f731b2196162a6aa13",
+    "preparationSha256": "6818ebb0bd20dcd92592196e031ff33a5fc3001105021def3ebf352f76cb06c3",
+    "reportSha256": "d768a49105ae66ded70e80858a4d90fb209029eac762c7b5b92e8b45c5b373cc",
+    "windowsSha256": "d34afe63c34f2a5b8340f4884c4a84d5f2a8d229aa4e8f36c54b899e3634f8e4",
+    "runtimeSummarySha256": "33d9a94feb90f44dc837fc8ea5fb5759e99bec35127cce73662311c31039e348"
+  },
+  "runtime": {
+    "status": "PASS_OWNED_RUNTIME",
+    "policy": {
+      "admissionAvailableBytes": 3221225472,
+      "admissionCommitHeadroomBytes": 2147483648,
+      "maximumOwnedRssBytes": 805306368,
+      "sustainedAvailableFloorBytes": 2147483648,
+      "sustainedSeconds": 0.5,
+      "immediateAvailableFloorBytes": 1610612736,
+      "immediateCommitHeadroomBytes": 1610612736,
+      "sampleIntervalSeconds": 0.1
+    },
+    "sequentialChildren": 7,
+    "childRolesAndExits": [
+      {
+        "role": "premaster-measure",
+        "exitCode": 0
+      },
+      {
+        "role": "master",
+        "exitCode": 0
+      },
+      {
+        "role": "encode-aac",
+        "exitCode": 0
+      },
+      {
+        "role": "encoded-measure",
+        "exitCode": 0
+      },
+      {
+        "role": "encoded-probe",
+        "exitCode": 0
+      },
+      {
+        "role": "decode-samples",
+        "exitCode": 0
+      },
+      {
+        "role": "audio-diagnostics",
+        "exitCode": 0
+      }
+    ],
+    "cleanupErrors": [],
+    "minimumAvailableBytes": 7290482688,
+    "minimumCommitHeadroomBytes": 17547870208,
+    "maximumSampledSimultaneousOwnedRssBytes": 110858240,
+    "maximumSampleGapSeconds": 0.11211629997706041,
+    "sampleGapsOver250ms": 0,
+    "scope": "Saved retained-process closure and resource records; per-process OS peaks are not additive simultaneous peaks."
+  },
+  "remaining": {
+    "humanListening": "UNKNOWN",
+    "perceptualQuality": "UNKNOWN",
+    "allSpeech20Db": "NOT_ESTABLISHED",
+    "finalMasteredAacSourceSeparation": "UNMEASURED",
+    "filmAdoption": "NOT_DONE",
+    "publicMediaHosting": "NOT_DONE",
+    "fullAaaClaim": false,
+    "automaticSc147VideoFailureClaim": false,
+    "recommendedNextStep": "Review the 14 listed spans and chapter onsets against unchanged dry Liam and the candidate. Preserve exceptions. Do not blindly render another global-gain change."
+  },
+  "references": [
+    {
+      "title": "W3C Making Audio and Video Media Accessible",
+      "url": "https://www.w3.org/WAI/media/av/av-content/"
+    },
+    {
+      "title": "Understanding SC 1.4.7: Low or No Background Audio",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/low-or-no-background-audio.html",
+      "scope": "Prerecorded audio-only; not an automatic video failure or full AAA verdict."
+    }
+  ]
+}

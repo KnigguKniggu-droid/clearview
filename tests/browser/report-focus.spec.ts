@@ -232,3 +232,130 @@ test('invalid import and dismissal preserve an applied sample and its Restore ac
   await expect(page.getByTestId('safe-toggle')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
 });
+
+
+interface ReportImportAttentionProbe {
+  outcome: 'pending' | 'fulfilled' | 'rejected';
+  actualText?: string;
+  initialFocus: Element | null;
+  events: Array<{ type: string; trusted: boolean; deltaY?: number }>;
+  samples: Array<{ y: number; innerY: number; openerBottom: number; sameFocus: boolean }>;
+  release: () => void;
+  arm: () => void;
+  sample: () => { y: number; innerY: number; openerBottom: number; sameFocus: boolean };
+  cleanup: () => void;
+}
+
+async function delayActualReportRead(page: Page) {
+  await page.evaluate(() => {
+    const original = File.prototype.text;
+    let release = () => {};
+    const gate = new Promise<void>(resolve => { release = resolve; });
+    let armed = false;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const probe: ReportImportAttentionProbe = {
+      outcome: 'pending', initialFocus: null, events: [], samples: [], release,
+      arm: () => {
+        probe.initialFocus = document.activeElement;
+        probe.events = []; probe.samples = []; armed = true;
+        timer = setInterval(() => { probe.samples.push(probe.sample()); }, 50);
+      },
+      sample: () => ({
+        y: window.scrollY,
+        innerY: document.querySelector('.hud-scroll')?.scrollTop ?? 0,
+        openerBottom: [...document.querySelectorAll('button')].find(button => button.textContent?.trim() === 'Open another')!.getBoundingClientRect().bottom,
+        sameFocus: document.activeElement === probe.initialFocus
+      }),
+      cleanup: () => {
+        armed = false; clearInterval(timer);
+        for (const type of ['wheel', 'keydown', 'pointerdown', 'focusin']) document.removeEventListener(type, observe, true);
+        if (File.prototype.text === delayed) File.prototype.text = original;
+        release();
+      }
+    };
+    const observe = (event: Event) => {
+      if (armed) probe.events.push({ type: event.type, trusted: event.isTrusted, ...(event instanceof WheelEvent ? { deltaY: event.deltaY } : {}) });
+    };
+    for (const type of ['wheel', 'keydown', 'pointerdown', 'focusin']) document.addEventListener(type, observe, true);
+    const delayed = function (this: File) {
+      File.prototype.text = original;
+      // Preserve the actual read's fulfilled value or rejected reason. Only delivery is delayed.
+      return original.call(this).then(
+        value => { probe.outcome = 'fulfilled'; probe.actualText = value; return gate.then(() => value); },
+        reason => { probe.outcome = 'rejected'; return gate.then(() => { throw reason; }); }
+      );
+    };
+    File.prototype.text = delayed;
+    (window as Window & { reportImportAttention?: ReportImportAttentionProbe }).reportImportAttention = probe;
+  });
+}
+
+for (const input of ['control', 'trusted wheel'] as const) {
+  test('C82 delayed report ' + input + ' preserves the appropriate recovery focus', async ({ page }, testInfo) => {
+    await page.setViewportSize({ width: 320, height: 800 }); await page.goto('/');
+    const json = await exportJson(page); await footer(page, 'Open report');
+    await chooseFile(page, 'Open a ClearView report', json);
+    await expect(page.locator('.review-state')).toHaveText('Saved report');
+    const original = {
+      title: await page.locator('.workspace-toolbar h1').textContent(),
+      due: await page.getByTestId('receipt-due').textContent(),
+      monthly: await page.getByTestId('receipt-monthly').textContent(),
+      findings: await page.locator('.finding').allTextContents()
+    };
+    expect(original.findings.length).toBeGreaterThan(0);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBeGreaterThan(200);
+    const opener = page.getByRole('button', { name: 'Open another', exact: true });
+    await delayActualReportRead(page);
+    try {
+      await chooseFile(page, 'Open another', '{broken');
+      await expect(opener).toBeDisabled();
+      await page.waitForFunction(() => (window as Window & { reportImportAttention?: ReportImportAttentionProbe }).reportImportAttention?.outcome === 'fulfilled');
+      expect(await page.evaluate(() => (window as Window & { reportImportAttention?: ReportImportAttentionProbe }).reportImportAttention?.actualText)).toBe('{broken');
+      const before = await page.evaluate(() => {
+        const probe = (window as Window & { reportImportAttention: ReportImportAttentionProbe }).reportImportAttention;
+        probe.arm(); return probe.sample();
+      });
+      if (input === 'trusted wheel') {
+        // The outer margin is outside the nested inspector scroller. Do not click or focus.
+        await page.mouse.move(2, 400); await page.mouse.wheel(0, 700);
+        await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before.y + 100);
+        await expect.poll(() => opener.evaluate(element => element.getBoundingClientRect().bottom)).toBeLessThan(0);
+        await page.waitForTimeout(200);
+      }
+      const afterInput = await page.evaluate(() => {
+        const probe = (window as Window & { reportImportAttention: ReportImportAttentionProbe }).reportImportAttention;
+        return { ...probe.sample(), events: [...probe.events] };
+      });
+      expect(afterInput.sameFocus).toBe(true);
+      expect(afterInput.events.filter(event => ['keydown', 'pointerdown', 'focusin'].includes(event.type))).toEqual([]);
+      if (input === 'trusted wheel') expect(afterInput.events.some(event => event.type === 'wheel' && event.trusted && event.deltaY !== 0)).toBe(true);
+      else expect(afterInput.events).toEqual([]);
+      await page.evaluate(() => (window as Window & { reportImportAttention: ReportImportAttentionProbe }).reportImportAttention.release());
+      await expect(page.getByRole('alert')).toContainText('not valid JSON');
+      await expect(opener).toBeEnabled();
+      await page.waitForTimeout(600);
+      const after = await page.evaluate(() => {
+        const probe = (window as Window & { reportImportAttention: ReportImportAttentionProbe }).reportImportAttention;
+        return { ...probe.sample(), events: [...probe.events], samples: [...probe.samples], outcome: probe.outcome };
+      });
+      await testInfo.attach('import-attention-observation', { body: JSON.stringify({ input, before, afterInput, after }, null, 2), contentType: 'application/json' });
+      await page.screenshot({ path: testInfo.outputPath('import-attention-after.png'), fullPage: false });
+      if (input === 'control') {
+        await expect(opener).toBeFocused();
+      } else {
+        // Error insertion may shift layout. A late focus jump to the old opener must not undo the wheel input.
+        expect.soft(after.sameFocus).toBe(true);
+        await expect.soft(opener).not.toBeFocused();
+        expect.soft(after.y).toBeGreaterThanOrEqual(afterInput.y - 40);
+        expect.soft(after.openerBottom).toBeLessThan(0);
+      }
+      expect(await page.locator('.workspace-toolbar h1').textContent()).toBe(original.title);
+      expect(await page.getByTestId('receipt-due').textContent()).toBe(original.due);
+      expect(await page.getByTestId('receipt-monthly').textContent()).toBe(original.monthly);
+      expect(await page.locator('.finding').allTextContents()).toEqual(original.findings);
+      await expect(page.getByRole('button', { name: /^(Apply Selected Changes|Restore Original Page)$/ })).toHaveCount(0);
+    } finally {
+      await page.evaluate(() => (window as Window & { reportImportAttention?: ReportImportAttentionProbe }).reportImportAttention?.cleanup());
+    }
+  });
+}

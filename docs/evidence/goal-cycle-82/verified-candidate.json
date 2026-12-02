@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "cycle": 82,
+  "status": "VERIFIED_CANDIDATE_NOT_YET_PUBLISHED",
+  "publication": "PENDING",
+  "source": {
+    "appFile": "apps/web-sandbox/src/App.tsx",
+    "appBeforeSha256": "1924232cd9dc84a0b341a1218c857195d07679617dcc21b0c555f49a623e17c0",
+    "appAfterSha256": "2355abe04bd5c7768a33d0dda1b72f7217778a3581fea85b8f92a8a414392599",
+    "testFile": "tests/browser/report-focus.spec.ts",
+    "testSha256": "fe561833ffe29e343d7f2eb9f2d7008b2c3dc6c773e5677acccfd132ca145d93",
+    "newRegressionCases": 2,
+    "sourceReview": "NO_CONCRETE_BLOCKER",
+    "sourceReviewSha256": "546df170c10717e5392ad4fc791d9038902c7563c692d223d5fe2d21ced43c90",
+    "fix": "Passive capture wheel listener increments existing attention token for any nonzero delta; matching cleanup.",
+    "noScrollEventListener": true,
+    "noPreventDefault": true,
+    "removedFocusRecoveryPreserved": true,
+    "reportParsingAndFinancialAuthorityUnchanged": true
+  },
+  "runtimeScope": {
+    "browser": "Playwright-managed headless Chromium",
+    "ownerChromeOrPhysicalInput": false,
+    "viewport": [
+      320,
+      800
+    ],
+    "input": "Trusted browser wheel event from Playwright mouse.wheel",
+    "delay": "Actual File.text result is preserved; only delivery is delayed.",
+    "productFiltersIsTrusted": false
+  },
+  "red": {
+    "runId": "run-20261202T120238.684719Z",
+    "passed": 1,
+    "failed": 1,
+    "skipped": 0,
+    "flaky": 0,
+    "control": {
+      "passed": true,
+      "beforeY": 0,
+      "afterY": 0,
+      "openerFocused": true,
+      "initialFocusIdentityPreserved": false
+    },
+    "wheel": {
+      "passed": false,
+      "trustedDeltaY": 700,
+      "beforeY": 0,
+      "afterInputY": 700,
+      "afterCompletionY": 354,
+      "afterInputOpenerBottom": -63.90625,
+      "afterCompletionOpenerBottom": 434.46875,
+      "initialFocusIdentityPreserved": false,
+      "openerRefocused": true,
+      "failedAssertions": 4
+    },
+    "reportSha256": "8fa6c41b5c68bb6ed5355ca6f019c827ef7ebca93b340557aef8c9bf8fe988a1"
+  },
+  "green": {
+    "runId": "run-20261202T120514.548832Z",
+    "control": {
+      "passed": true,
+      "beforeY": 0,
+      "afterY": 0,
+      "openerFocused": true,
+      "initialFocusIdentityPreserved": false,
+      "focusChangeExpected": true,
+      "intermediateSamples": 12
+    },
+    "wheel": {
+      "passed": true,
+      "trustedWheelEvents": 1,
+      "trustedDeltaY": 700,
+      "beforeY": 0,
+      "afterInputY": 700,
+      "afterCompletionY": 852,
+      "innerScrollY": 0,
+      "afterInputOpenerBottom": -63.90625,
+      "afterCompletionOpenerBottom": -63.53125,
+      "initialFocusIdentityPreserved": true,
+      "postArmKeydownPointerdownFocusinEvents": 0,
+      "intermediateSamples": 20,
+      "identicalNumericScrollYClaimed": false,
+      "explanation": "Error insertion changes layout; opener stays above viewport and user focus identity remains."
+    },
+    "observationMilliseconds": 600,
+    "continuousEveryInstantStateClaimed": false,
+    "savedReport": {
+      "titleFindingsAndAmountsUnchanged": true,
+      "oneTimeAmount": 334.0,
+      "monthlyAmount": 29.99,
+      "readOnly": true,
+      "applyOrRestoreControlsExposed": false
+    },
+    "independentScreenshotReview": {
+      "count": 2,
+      "viewport": [
+        320,
+        800
+      ],
+      "finding": "Wheel screenshot retains saved charges and read-only context. Control screenshot shows error and focused opener."
+    }
+  },
+  "verification": {
+    "npmVerifyExitCode": 0,
+    "analyzerPasses": 594,
+    "reportingPasses": 59,
+    "extensionPasses": 308,
+    "deploymentPasses": 29,
+    "totalPasses": 990,
+    "lint": "PASS",
+    "typecheck": "PASS",
+    "build": "PASS",
+    "extensionPackaging": "PASS",
+    "browser": {
+      "status": "PASS",
+      "exitCode": 0,
+      "expected": 125,
+      "passed": 125,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "workers": 1,
+      "configuredRetries": 0
+    },
+    "serverClosed": true,
+    "webDist": {
+      "files": 74,
+      "beforeAfterUnchanged": true,
+      "independentCurrentHashMatches": 74
+    },
+    "extensionDist": {
+      "build": "cv-bbba3ff383673026",
+      "files": 25,
+      "beforeAfterUnchanged": true,
+      "independentCurrentHashMatches": 25,
+      "unchangedByFix": true
+    },
+    "boundInputs": {
+      "files": 112,
+      "beforeAfterUnchanged": true,
+      "independentCurrentHashMatches": 112
+    },
+    "bindingManifestSha256": "3db2d16e077a9b13d6d813f5216f3aa1bd50bd0c3ae180de91cfa031ca0abafe",
+    "browserReceiptSha256": "ef4b09c399d2cfe12395ff34afa72da87260b50797743277aedf08f00b68a3a1",
+    "browserReportSha256": "72da066d70c2550a104ec32705fb6c91df06b385a33755a5ade28a1df1cc520b",
+    "runtimeSummarySha256": "e06294d20ea6051e9ef23774e3de3c5dd3f10ceabd5f0eb45deac2c930104143",
+    "verifyLogSha256": "10f6daa09749ddbfe1daba816da1a2e16ceffef99ad600aa410336a23a343fae",
+    "verifyExitReceiptSha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  "guard": {
+    "status": "PASS_OWNED_RUNTIME",
+    "policy": {
+      "admissionAvailableBytes": 4294967296,
+      "admissionCommitHeadroomBytes": 3221225472,
+      "maximumOwnedRssBytes": 1342177280,
+      "sustainedAvailableFloorBytes": 2147483648,
+      "sustainedSeconds": 0.5,
+      "immediateAvailableFloorBytes": 1610612736,
+      "immediateCommitHeadroomBytes": 1610612736,
+      "sampleIntervalSeconds": 0.1
+    },
+    "minimumAvailableBytes": 5623742464,
+    "minimumCommitHeadroomBytes": 15248371712,
+    "maximumSampledSimultaneousOwnedRssBytes": 1112735744,
+    "maximumSampleGapSeconds": 0.17304240001249127,
+    "sampleGapsOver250ms": 0,
+    "jobMembersTotal": 154,
+    "jobMembersObserved": 154,
+    "jobMembersUnobserved": 0,
+    "jobMembersActive": 0,
+    "jobMembersTerminated": 0,
+    "directTestProcessExitCode": 0,
+    "cleanupErrors": [],
+    "limit": "Aggregate RSS is sampled; individual OS peaks are not summed."
+  },
+  "limits": [
+    "New regression covers vertical wheel diversion during failed import at 320x800, not every device or successful-import combination.",
+    "Post-completion assertions and retained samples do not certify continuous state at every instant.",
+    "Screen-reader speech remains unmeasured.",
+    "Product also accepts dispatched nonzero WheelEvents; trusted-input discrimination is not claimed.",
+    "No independent rerun, media change, deployment or publication is claimed by this candidate receipt."
+  ]
+}

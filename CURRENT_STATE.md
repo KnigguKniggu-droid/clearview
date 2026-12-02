@@ -1,3 +1,21 @@
+# Cycle82 verified candidate — December 2, 2026 UTC
+
+Goal ACTIVE. The web report-import focus bug was reproduced and fixed. An actual delayed invalid-file read previously refocused Open another after a trusted wheel moved the reader down 700 pixels. The old build returned to y354. The six-line fix makes nonzero wheel input advance the existing focus-intent counter. It adds a passive capture listener and matching cleanup. It does not modify report parsing, financial choices, source binding, repair or Restore.
+
+The original control passed and wheel case failed four assertions. The rebuilt full suite passed all 125 browser tests with no retry, skip or flaky result. The wheel case retained the original focus and visual reading position: y700 became y852 when the error expanded layout, while the offscreen opener stayed at approximately -64 pixels. The control recovered Open another focus. Both retained saved amounts/findings and read-only authority. This is isolated Playwright headless Chromium, not owner Chrome or screen-reader verification.
+
+npm run verify passed 990 unit/deployment tests, lint, types, build and packaging. App working-file SHA2355abe04bd5c7768a33d0dda1b72f7217778a3581fea85b8f92a8a414392599; test SHAfe561833ffe29e343d7f2eb9f2d7008b2c3dc6c773e5677acccfd132ca145d93. Full browser run work/goal-cycle-82/browser/full/run-20261202T120514.548832Z passed its unchanged resource guard and closed all 154 job members. Independent source review found no blocker. C82 publication is pending exact-source commit, CI and release checks. Current public runtime remains C79 until closure is recorded.
+
+The extension payload remains cv-bbba3ff383673026. C80 remains the latest private full movie. C81's quieter-music candidate remains separate pending listening review. Read work/goal-cycle-81/HANDOFF.md for audio limits. No heavy process is live after the completed browser suite. Earlier entries below are historical.
+
+# Cycle81 audio proof — December 2, 2026 UTC
+
+Goal ACTIVE. Read work/goal-cycle-81/HANDOFF.md. The separate -3 dB music proof passed its bounded signal checks and independent review. Run proof-20261202T115820.181408Z exited 0. All seven children exited 0 and cleanup errors are empty. The dry Liam samples, original timeline and 83 caption cues remain unchanged. Dynamic mastering produced -14.18 LUFS, -1.35 dBTP and exactly 5,827,200 decoded stereo frames at 48 kHz, with no clipped samples. The candidate SHA is 756f30ce71c2482b6c38ba7bbf5bfcaaaa5e3384460f22fae1b474ea6b7ded4a.
+
+The 847 original eligible pre-master windows now have a minimum 21.05 dB separation. Broader measurement found 14 of 301 positive-duration word spans and 49 of 64 quiet-word-center windows below 20 dB. This is not universal speech coverage, final isolated-source separation or a listening pass. The ASR-conditioned exceptions require targeted listening before another mix decision. Keep the candidate separate at outer outputs/ClearView-C81-audio-review. C80 remains the latest private full movie. No movie integration or public video hosting occurred.
+
+The next bounded product task is C82: reproduce possible delayed report-import focus recovery after wheel-only scrolling, then fix and verify only if reproduced. The current public app remains the verified C79 build. Earlier entries below are historical.
+
 # Cycle80 completed checkpoint — December 2, 2026 UTC
 
 Goal ACTIVE. Resume `work/goal-cycle-80/HANDOFF.md`. Runtime remains C79 source `1e6683df687b38f33c253203ff6f54d7fc9952e9`, extension `cv-bbba3ff383673026`, production `dpl_4Mk46mDP7d9TeRYimRMjkg76UsRZ`. C80 changed verification, private media and current-release/submission documents. No runtime or permission change occurred.

@@ -1,3 +1,15 @@
+## Verified cycle82 lessons
+
+- The extension's tested wheel-attention behavior did not prove the web import path behaved the same way. A real delayed File.text result reproduced the web bug: wheel scroll reached y700, then old recovery focused Open another and returned to y354. Cover each asynchronous entry point instead of transferring a related path's pass.
+- Preserving reading position does not require identical scrollY. After the fix, inserting the error moved scrollY from 700 to 852 while the opener's screen position stayed near -64 pixels and focus stayed unchanged. Verify focus identity, actual user displacement and visible layout position together.
+- Cancel obsolete recovery on user input, not a generic scroll event. The passive wheel listener advances the existing intent counter without preventing scrolling. This preserves normal control recovery and existing removed-control recovery while avoiding cancellation caused solely by layout or app scrolling.
+
+## Verified cycle81 lessons
+
+- A passing eligible-window audio result can hide quiet speech. Lowering the saved music by 3 dB improved all 847 earlier windows above 20 dB, but 14 of 301 positive-duration ASR word spans and 49 of 64 quiet-word-center windows still fell below 20 dB. Retain those exclusions. Do not infer audible masking or full intelligibility from ASR-conditioned RMS measurements alone.
+- Preserve the distinction between the unchanged dry recording and a changed combined master. The C81 dry Liam file and samples match the original exactly; dynamic mastering and a new AAC encode mean the final mixed waveform is different.
+- Inspect actual AAC packet side data and decoded length. C81's 1,024 priming samples and 384 terminal padding samples were correctly skipped, giving exactly 5,827,200 decoded frames and no added timeline duration. A permitted padding bound alone would not prove this result.
+
 ## Verified cycle80 lessons
 
 - Freeze public JSON evidence with explicit LF line endings. Git normalized the initial CRLF copies, so their local file digests would not identify the published blobs. Preserve the prior copies, verify unchanged JSON values, update the published hashes and compare the exact staged bytes.
