@@ -1,36 +1,29 @@
-# Current release â€” Cycle 92 Retry focus
+# Current release - Cycle 93 report-import focus
 
-The verified [ClearView app](https://clearview-brown.vercel.app/) serves source [`3463734`](https://github.com/KnigguKniggu-droid/clearview/commit/34637340fa12e6705a2c098c95c0600f39241cf9), build **cv-656fb647b9b3d0cd**. Deployment `dpl_38r9XtBg9hzkHBwjWfNLfdB9eSYg` is Ready in production. The [immutable deployment](https://clearview-o5bmtr88i-kartikeya-lathi.vercel.app) contains the same release. Public verification passed on December 2, 2026.
+The [ClearView app](https://clearview-brown.vercel.app/) serves runtime source [`c5b3056`](https://github.com/KnigguKniggu-droid/clearview/commit/c5b305600e24e97d245f987b5db6947313c6836d). Deployment `dpl_FcFsZkrFJ9obxV3q1rsmg8mbgaPh` is Ready in production. The [immutable deployment](https://clearview-77xollnn6-kartikeya-lathi.vercel.app) contains the same release.
 
-## What changed
-
-A delayed **Try finding page again** response now preserves the user's later choice of focus. If the user moves to Help, completion leaves focus there. If attention stays with Retry, completion focuses Scan on success or the new Retry button on failure. Later source requests and disposed panels cannot reuse the focus intent.
-
-Source selection, scanning, financial opt-in, repair and conflict-aware Restore are unchanged. Imported reports remain read-only. The Help installation/update guide link from Cycle 91 remains available.
+A delayed saved-report import now respects departure from its tab. Reports still open or show their validation error in the background. Completion no longer moves focus there or leaves stale recovery focus when the person returns. Ordinary foreground recovery remains available. The extension and its build **cv-656fb647b9b3d0cd** are unchanged.
 
 ## Verification
 
-- All **1,040 checks** passed: 594 analyzer, 59 reporting, 358 extension and 29 deployment. Lint, types, build and packaging passed.
-- Four native installed-extension cases at 420px passed. The old build reproduced both Help-focus failures while passing both untouched controls. The new build passed all four using the same assertions and trusted keyboard input. No Scan, repair, injection or source change occurred. All 57 baseline and 59 candidate owned process members closed normally.
-- [Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46931918489) passed all **21 steps**, with no annotations.
-- Local and public release gates each passed **40 files, eight routes, three expected 404s and two current/C91-predecessor interaction cases**. Each case began with financial opt-in off, applied explicitly selected sample changes and restored the captured source state. Each gate closed its seven owned process members. Bound inputs and HEAD stayed unchanged.
+- Full verification passed **1,040 checks**, lint, types, builds and packaging.
+- All **17 report-focus tests** passed. Two new synthetic regressions first reproduced the ordinary and removed-target failures.
+- The native baseline passed two foreground controls and failed both background cases. The candidate passed all four with the same adapter. Native hidden/unfocused state was measured; no focus emulation was used for those cases. All 59 baseline and 60 candidate owned process members closed. No scroll jump or browser-window activation was observed.
+- [Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46933902304) passed all **21 steps**, with no annotations.
+- Local and public gates each passed **41 files, eight routes, three expected 404s and two current/C92-predecessor financial flows**. Financial changes began unselected and required explicit choice. Restore returned the exact captured source. Each gate closed seven owned members. Inputs and HEAD stayed bound.
 
-The first native harness failed before activating Retry because Enter lacked its generated carriage return. Its failure remains preserved. A separately reviewed adapter corrected the input and failed-attempt accounting without relaxing assertions or guards. The first staging attempt also stopped before creating outputs because the verified public ZIP was still uncommitted; the final source commit includes it.
+The invalid initial fictional fixture and the separate unparsed wrapper attempt remain preserved. They are setup failures, not product reproductions. The existing Google AI audit conversation reviewed the design and supplied results; it did not independently execute the tests.
 
-These checks use isolated automated Chromium and disclosed failure/latency simulation. They do not prove owner-profile Chrome behavior, natural failure frequency, assistive-technology speech, human comprehension, arbitrary-site compatibility or whole-WCAG conformance. The owner-browser check stopped at a CUA input-geometry limitation before toolbar or Scan. The original Google AI conversation reviewed this cycle; its critique is not proof.
-
-See [Cycle 92](GOAL_CYCLE_92.md), [candidate evidence](evidence/goal-cycle-92/verified-candidate.json) and [release evidence](evidence/goal-cycle-92/release.json).
+These checks do not establish physical OS-picker ordering, the owner's installed browser state, assistive-technology speech, human comprehension, arbitrary-site compatibility or whole-WCAG conformance. See [Cycle 93](GOAL_CYCLE_93.md), [candidate evidence](evidence/goal-cycle-93/verified-candidate.json) and [release evidence](evidence/goal-cycle-93/release.json).
 
 ## Download and archives
 
-The [extension download](https://clearview-brown.vercel.app/downloads/clearview-extension.zip) is version 1.0.0, build **cv-656fb647b9b3d0cd**: **465,703 bytes**, SHA-256 `103a39fc516a623932d2e7d2e46da933e5ce5b16404670100735d9c01eb9d9de`. Its 25 payload files match the installed test build.
+The [extension download](https://clearview-brown.vercel.app/downloads/clearview-extension.zip) remains **465,703 bytes**, SHA-256 `103a39fc516a623932d2e7d2e46da933e5ce5b16404670100735d9c01eb9d9de`. Its 25 payload files match the verified build. This web-only change does not require an extension update.
 
-Downloading does not update an unpacked installation. Follow the [installation guide](https://clearview-brown.vercel.app/?view=install). Replace its files, select Reload on Chrome's extension page, refresh the inspected page, and compare Installed build with Download build.
+The source archive contains **1,503 files**, **102,533,401 bytes**, SHA-256 `18739ef26f1d2c3fef88afdc188488c8054d9b1bbd13f44d227b635a10019754`. The local extension archive is **462,595 bytes**, SHA-256 `638eb798db71ee951f715c4b7e75d2196c72415fe83131d2ff56ad2bab7bce9b`. Its container differs from the public ZIP; payloads match. The source archive contains the runtime commit's documentation checkpoint.
 
-The source archive contains 1,502 files from runtime source 3463734: 102,529,792 bytes, SHA-256 `93c6cf77344a2c16e182bee651c5c83ac946ef7a311acd133e9149d7d1a27926`. Its documents retain the pre-publication checkpoint. The local extension archive is 462,595 bytes, SHA-256 `71987e6de64454c8162270047f536674dbba6ea0118ee3037c5db2fca2669404`. Its container differs from the public ZIP, but all payload files match.
-
-The next staging predecessor is outer `work/vercel-goal-cycle-92`, runtime source 3463734. A later documentation-only commit is not that runtime predecessor.
+The next staging predecessor is outer `work/vercel-goal-cycle-93`, runtime source `c5b3056`. A later documentation-only commit is not that runtime predecessor.
 
 ## Separate media scope
 
-C90 remains the private 1080p60/Liam film. Known holds, continuous viewing/listening and complete creator-workflow acceptance remain unresolved. Archive QA preserves the historical C76 hash only; it does not approve C90. No film is in these archives. Public video hosting and final submission remain pending separate authorization and eligibility confirmation.
+C90 remains the private 1080p60/Liam film. Known holds, human listening and full-workflow acceptance remain open. C94 has only a proposed framing comparison for 56.4-59.0 seconds. No new film is claimed. Public video hosting and final submission remain pending separate authorization and eligibility confirmation.

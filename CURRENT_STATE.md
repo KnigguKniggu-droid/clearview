@@ -1,3 +1,13 @@
+# Cycle 93 published - December 2, 2026 UTC
+
+Goal ACTIVE. Runtime c5b305600e24e97d245f987b5db6947313c6836d is live at https://clearview-brown.vercel.app/; extension remains cv-656fb647b9b3d0cd. The import-only departure guard prevents delayed report completion from moving focus after leaving the tab. Full verify1040, report-focus17, native candidate4/4 and exact CI46933902304 all passed. Native baseline2PASS/2FAIL; syntheticRED2; failed fixture/parse attempts preserved. All owned processes closed. No source/report/financial authority changed.
+
+Deployment dpl_FcFsZkrFJ9obxV3q1rsmg8mbgaPh is READY production; immutable https://clearview-77xollnn6-kartikeya-lathi.vercel.app. Local173542.156537Z/public173648.889021Z gates each PASS41files/8routes/3expected404/2financial flows;7membersclosed each. Source and payload bindings stayed unchanged. CI46933902304 passed21steps/annotations[]. Do not repeat passed checks/builds/deployment. Next stage predecessor: outerwork/vercel-goal-cycle-93, runtimec5b3056. See docs/CURRENT_RELEASE.md, docs/GOAL_CYCLE_93.md and docs/evidence/goal-cycle-93/.
+
+Same Google AI conversation etcMa4HAC72mmtkPnLLmiAQ reviewed design, baseline and final evidence. Tasktab1396074759 closed/absence verified. Its advice is not proof. Physical OS-picker order, owner-installed context, AT/human limits remain open. No heavy job or CUA activity remains after the CI watcher finishes.
+
+Next bounded work: work/goal-cycle-94/preflight/MEDIA_CANDIDATE.md proposes one A/B style-frame test at56.4-59.0s of C90, keeping both real choice cards at1:1 while removing peripheral clipped text. Preparation only; native states/mapping/pixels and joins must pass before a motion proof. Preserve Liam,83captions,1080p60 and duration. C90 remains unchanged with known holds; listening/fullcreator-workflow acceptance UNKNOWN. Public video/final submission remain separately pending. Older checkpoints below are historical.
+
 # Cycle 92 published — December 2, 2026 UTC
 
 Goal ACTIVE. Runtime source34637340fa12e6705a2c098c95c0600f39241cf9 / build cv-656fb647b9b3d0cd is live at https://clearview-brown.vercel.app/. Delayed explicit Retry now respects later Help focus and cancels stale attention intent. Full verification passed1,040checks; panel233. Native baseline reproduced2Help failures/2retained passes; candidate passed all4. Independent source and actual-image review passed. All57baseline/59candidateownedprocess members closed. V1input-harness failure remains preserved.

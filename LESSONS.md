@@ -1,3 +1,9 @@
+# Cycle 93 verified lessons - December 2, 2026
+
+- An async import needs attention permission separate from data freshness. The unchanged-intent branch and removed-target recovery both need the import-specific departure gate. Capture after file arrival so earlier picker blur does not poison a new request. Keep importSequence as the independent stale-data/error/focus guard.
+- Playwright1.65.1 normally enables Chromium focus emulation. The supported connectOverCDP noDefaults:true option on the existing default context avoids it. Still require positive native hidden/unfocused observations; a missing observation is a runtime limit. Synthetic blur tests cover logic and do not prove native departure.
+- Fixture totals must satisfy the real parser contract. C93's first fixture counted unselected commitments and was invalid. Preserve that failed attempt; fix the fixture without relaxing validation. Run a syntax parse before scheduling a generated wrapper.
+
 ## Verified cycle 92 lessons
 
 - Explicit Retry needs the same attention guards as automatic recovery. Bind its intent to the actual request epoch. Preserve a new click's unbound intent across cleanup by identity, and clear the previous request on source changes or disposal.

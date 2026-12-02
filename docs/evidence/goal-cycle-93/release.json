@@ -1,0 +1,75 @@
+{
+  "status": "PUBLISHED_VERIFIED",
+  "sourceRevision": "c5b305600e24e97d245f987b5db6947313c6836d",
+  "predecessorRevision": "34637340fa12e6705a2c098c95c0600f39241cf9",
+  "extensionBuild": "cv-656fb647b9b3d0cd",
+  "extensionUnchanged": true,
+  "url": "https://clearview-brown.vercel.app",
+  "immutableUrl": "https://clearview-77xollnn6-kartikeya-lathi.vercel.app",
+  "deploymentId": "dpl_FcFsZkrFJ9obxV3q1rsmg8mbgaPh",
+  "deploymentState": "READY",
+  "ci": {
+    "runId": 46933902304,
+    "headSha": "c5b305600e24e97d245f987b5db6947313c6836d",
+    "status": "completed",
+    "conclusion": "success",
+    "steps": 21,
+    "annotations": 0,
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46933902304"
+  },
+  "artifacts": [
+    {
+      "file": "ClearView-Source-v1.0.0.zip",
+      "bytes": 102533401,
+      "sha256": "18739ef26f1d2c3fef88afdc188488c8054d9b1bbd13f44d227b635a10019754"
+    },
+    {
+      "file": "ClearView-Extension-v1.0.0.zip",
+      "bytes": 462595,
+      "sha256": "638eb798db71ee951f715c4b7e75d2196c72415fe83131d2ff56ad2bab7bce9b"
+    }
+  ],
+  "publicExtensionZip": {
+    "bytes": 465703,
+    "sha256": "103a39fc516a623932d2e7d2e46da933e5ce5b16404670100735d9c01eb9d9de"
+  },
+  "sourceFiles": 1503,
+  "extensionPayloadFiles": 25,
+  "media": "C90 private film unchanged; public hosting and final submission remain separately pending",
+  "local": {
+    "status": "PASS",
+    "counts": {
+      "files": 41,
+      "routes": 8,
+      "missing": 3,
+      "cases": 2
+    },
+    "jobAccounting": {
+      "total": 7,
+      "active": 0,
+      "terminated": 0
+    },
+    "inputsUnchanged": true,
+    "headUnchanged": true,
+    "receipt": "work/goal-cycle-93/release/local-guarded-20261202T173542.156537Z/launcher-receipt.json",
+    "receiptSha256": "b326655a32a6e2249c65c37bb92a0d6caf6ad37081b997c63ad6f5b6d42b7e86"
+  },
+  "public": {
+    "status": "PASS",
+    "counts": {
+      "files": 41,
+      "routes": 8,
+      "missing": 3,
+      "cases": 2
+    },
+    "jobAccounting": {
+      "total": 7,
+      "active": 0,
+      "terminated": 0
+    },
+    "inputsUnchanged": true,
+    "headUnchanged": true,
+    "receipt": "work/goal-cycle-93/release/public-guarded-20261202T173648.889021Z/launcher-receipt.json",
+    "receiptSha256": "c49daab978285d4ac1e177cad804c1da74698be291349ac998d286dd804cc89c"
+  }
+}

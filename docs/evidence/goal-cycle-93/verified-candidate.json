@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_LOCAL_PUBLIC_AND_EXACT_SOURCE_CI",
+  "sourceRevision": "c5b305600e24e97d245f987b5db6947313c6836d",
+  "sourceSha256": {
+    "apps/web-sandbox/src/App.tsx": "9013afcac95c18520779ff1a3531f4c33b2e0c51688d6d1c5958432462f16e95",
+    "tests/browser/report-focus.spec.ts": "8b656eb3e9198566ec34a9eb4a1254584b70c6155e94ea5535d91deb011ac210"
+  },
+  "verification": {
+    "exitCode": 0,
+    "analyzer": 594,
+    "reporting": 59,
+    "extension": 358,
+    "deployment": 29,
+    "total": 1040,
+    "lintTypesBuildPackage": "PASS",
+    "log": "work/goal-cycle-93/verify.log"
+  },
+  "reportFocusRegression": {
+    "red": {
+      "exitCode": 1,
+      "unexpected": 2,
+      "skipped": 0,
+      "flaky": 0,
+      "failure": "Expected BODY; observed BUTTON and H1",
+      "receipt": "work/goal-cycle-93/browser/regression/run-c93-20261202T173128.179176Z/receipt.json",
+      "receiptSha256": "428e78e40c21c23feae7df69473691d2da30d4c38bbe3304e305a391c2ca2b90"
+    },
+    "green": {
+      "exitCode": 0,
+      "passed": 17,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "inputsUnchanged": true,
+      "serverClosed": true,
+      "receipt": "work/goal-cycle-93/browser/regression/run-full-20261202T173346.987856Z/receipt.json",
+      "receiptSha256": "f123ce9ac3d0b52e6dac16a3fabb9499d28cdcb41b0301c7a6b4829cb4625861"
+    },
+    "newCaseMethod": "Two synthetic untrusted window blur/focus tests under regular Playwright focus emulation; real File.text results with delayed delivery. This is distinct from actual inactive-document evidence."
+  },
+  "native": {
+    "method": "Four fresh sequential owned headless Chromium sessions per batch, 420x900 CSS pixels; actual second-tab activation with focus emulation omitted, positively observed hidden/unfocused original document, real file bytes and parser, gated delivery only.",
+    "caseOrder": [
+      "success-control",
+      "rejection-control",
+      "success-background",
+      "rejection-background"
+    ],
+    "baseline": {
+      "status": "FAIL_NATIVE_ASSERTIONS",
+      "exitCode": 1,
+      "cases": [
+        "PASS",
+        "PASS",
+        "FAIL_IMPORT_ATTENTION",
+        "FAIL_IMPORT_ATTENTION"
+      ],
+      "allFourNormalComplete": true,
+      "inputsUnchanged": true,
+      "ownedMembers": 59,
+      "activeAfter": 0,
+      "terminated": 0,
+      "receipt": "work/goal-cycle-93/browser/v2/native-run/batch-2026-12-02T17-27-32.178033Z/AGGREGATE.json",
+      "receiptSha256": "b458c963059a73854445066f1a8bc951fb7a05b0c024bdc5edb6f5263acb22bb",
+      "bindingSha256": "56deccd4d5f303279376aec17f847ddde586bc8b262c004451dfebe96b6a0582"
+    },
+    "candidate": {
+      "status": "PASS",
+      "exitCode": 0,
+      "cases": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "allFourNormalComplete": true,
+      "inputsUnchanged": true,
+      "ownedMembers": 60,
+      "activeAfter": 0,
+      "terminated": 0,
+      "receipt": "work/goal-cycle-93/browser/v2/native-run/batch-2026-12-02T17-34-33.663769Z/AGGREGATE.json",
+      "receiptSha256": "582dee228c1e7c4423e5f16e6661dbe9d20f2ef233712f2fc34a53771517ced7",
+      "bindingSha256": "0344ba11438307da445ea6e3c6e4a728b98db1f320cb487edfe34ced6b8b55dd"
+    },
+    "perBatchActions": {
+      "initialImport": 4,
+      "delayedImport": 4,
+      "otherTabActivation": 2,
+      "returnTabActivation": 2,
+      "scan": 0,
+      "apply": 0,
+      "restore": 0,
+      "locate": 0
+    },
+    "completedRuntimeGuards": "PASS_OWNED_RUNTIME",
+    "browserAndServerClosure": "All four cases in each batch closed; no cleanup errors",
+    "observedDifference": "Baseline inactive BODY became H1 or Open another and persisted after return. Candidate retained BODY while preserving foreground recovery and actual report acceptance/error handling.",
+    "unchangedObservations": "Other tab remained foreground until explicit return. Outer and inner scroll were zero. Saved report stayed read-only; checked immediate and monthly amounts were $149.00 and $29.99."
+  },
+  "preservedFailures": [
+    {
+      "path": "work/goal-cycle-93/browser/native-run/batch-2026-12-02T17-25-22.317437Z",
+      "scope": "Invalid fictional selection/totals fixture; failed before attention experiment",
+      "ownedMembers": 22,
+      "activeAfter": 0,
+      "terminated": 0
+    },
+    {
+      "path": "work/goal-cycle-93/browser/regression/PARSE_FAILURE.md",
+      "scope": "Wrapper syntax error before binding or runtime jobs; original retained separately"
+    }
+  ],
+  "review": {
+    "independentSource": "work/goal-cycle-93/review/PRODUCTION_STATIC_REVIEW.md",
+    "independentNative": "work/goal-cycle-93/review/CANDIDATE_NATIVE_REVIEW.md",
+    "google": "Existing conversation supplied design/baseline/final critique. No evidence-supported blocker reported; not independent execution or proof."
+  },
+  "release": {
+    "predecessorRevision": "34637340fa12e6705a2c098c95c0600f39241cf9",
+    "local": {
+      "status": "PASS",
+      "exitCode": 0,
+      "files": 41,
+      "routes": 8,
+      "expected404s": 3,
+      "financialCases": 2,
+      "ownedMembers": 7,
+      "activeAfter": 0,
+      "terminated": 0,
+      "inputsUnchanged": true,
+      "receipt": "work/goal-cycle-93/release/local-guarded-20261202T173542.156537Z/launcher-receipt.json"
+    },
+    "public": {
+      "status": "PASS",
+      "exitCode": 0,
+      "files": 41,
+      "routes": 8,
+      "expected404s": 3,
+      "financialCases": 2,
+      "ownedMembers": 7,
+      "activeAfter": 0,
+      "terminated": 0,
+      "inputsUnchanged": true,
+      "receipt": "work/goal-cycle-93/release/public-guarded-20261202T173648.889021Z/launcher-receipt.json"
+    },
+    "financialDefaultOptIn": false,
+    "exactCapturedSourceRestore": true,
+    "deploymentId": "dpl_FcFsZkrFJ9obxV3q1rsmg8mbgaPh",
+    "deploymentState": "READY",
+    "immutableUrl": "https://clearview-77xollnn6-kartikeya-lathi.vercel.app",
+    "alias": "https://clearview-brown.vercel.app",
+    "extensionUnchanged": true,
+    "extensionBuild": "cv-656fb647b9b3d0cd",
+    "extensionZipBytes": 465703,
+    "extensionZipSha256": "103a39fc516a623932d2e7d2e46da933e5ce5b16404670100735d9c01eb9d9de"
+  },
+  "ci": {
+    "runId": 46933902304,
+    "headSha": "c5b305600e24e97d245f987b5db6947313c6836d",
+    "status": "completed",
+    "conclusion": "success",
+    "steps": 21,
+    "annotations": 0,
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46933902304"
+  },
+  "limits": [
+    "Headless owned Chromium is not the owner's browser or physical window behavior.",
+    "Chooser interception and setFiles do not establish physical OS-picker dismissal ordering.",
+    "Synthetic regressions test logic; native hidden/focus observations are separate.",
+    "No measured scroll jump or browser-window activation effect is claimed.",
+    "No AT speech, human comprehension, listening, or full WCAG conformance claim.",
+    "Media files and their independent acceptance limits are unchanged."
+  ]
+}
