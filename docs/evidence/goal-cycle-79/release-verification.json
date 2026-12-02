@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_BOUNDED_RELEASE_CHECKS",
+  "sourceRevision": "1e6683df687b38f33c253203ff6f54d7fc9952e9",
+  "predecessorRevision": "f9fd86a5413370c0116d6d9ef3c347b02b948920",
+  "production": {
+    "id": "dpl_4Mk46mDP7d9TeRYimRMjkg76UsRZ",
+    "state": "READY",
+    "url": "https://clearview-brown.vercel.app/",
+    "immutableUrl": "https://clearview-cd08czzyi-kartikeya-lathi.vercel.app",
+    "existingAuthorizationAndSession": true
+  },
+  "ci": {
+    "id": 46868284088,
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46868284088",
+    "conclusion": "success",
+    "successfulSteps": 21,
+    "successfulJobs": 1
+  },
+  "candidateEvidence": {
+    "file": "verified-candidate.json",
+    "sha256": "320a9a581289c4ab675d5b84746d897a61aa852f3d09e0ea5bf7c007d2a573db",
+    "unitAndDeploymentTests": 990,
+    "fullWeb": {
+      "startTime": "2026-12-02T11:03:40.583Z",
+      "duration": 159976.293,
+      "expected": 123,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "focusedWeb": {
+      "startTime": "2026-12-02T11:03:01.258Z",
+      "duration": 13396.965,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "localRelease": {
+    "exactFiles": 42,
+    "routes": 8,
+    "expectedMissing404s": 3,
+    "cases": [
+      {
+        "name": "current-document",
+        "status": "PASS",
+        "defaultFinancialOptIn": false,
+        "exactCapturedSourceRestore": true
+      },
+      {
+        "name": "previous-document",
+        "status": "PASS",
+        "defaultFinancialOptIn": false,
+        "exactCapturedSourceRestore": true
+      }
+    ],
+    "browserClosed": true,
+    "ownedServerClosed": true,
+    "jobAccounting": {
+      "total": 7,
+      "active": 0,
+      "terminated": 0
+    },
+    "inputsUnchanged": true,
+    "headUnchanged": true,
+    "minimumAvailableBytes": 8983015424,
+    "maximumOwnedRssBytes": 571727872
+  },
+  "publicRelease": {
+    "exactFiles": 42,
+    "routes": 8,
+    "expectedMissing404s": 3,
+    "cases": [
+      {
+        "name": "current-document",
+        "status": "PASS",
+        "defaultFinancialOptIn": false,
+        "exactCapturedSourceRestore": true
+      },
+      {
+        "name": "previous-document",
+        "status": "PASS",
+        "defaultFinancialOptIn": false,
+        "exactCapturedSourceRestore": true
+      }
+    ],
+    "browserClosed": true,
+    "ownedServerClosed": false,
+    "jobAccounting": {
+      "total": 7,
+      "active": 0,
+      "terminated": 0
+    },
+    "inputsUnchanged": true,
+    "headUnchanged": true,
+    "minimumAvailableBytes": 8963133440,
+    "maximumOwnedRssBytes": 578850816
+  },
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-bbba3ff383673026",
+    "payloadSha256": "bbba3ff383673026baa552571cff74d7945020b8ecd90965fd52b901fda5bfdf",
+    "sha256": "e37a306720b0b01079f9249fc4c95f818c0423aa0ccf6f291d5ef48dcf84f165",
+    "bytes": 464969,
+    "file": "clearview-extension-bbba3ff383673026baa552571cff74d7945020b8ecd90965fd52b901fda5bfdf.zip"
+  },
+  "sourceArchive": {
+    "files": 1467,
+    "exactHeadBlobsVerified": true,
+    "artifact": {
+      "file": "ClearView-Source-v1.0.0.zip",
+      "bytes": 102002964,
+      "sha256": "bdd398a437ae3495b41a305bf8c3c54d40c1c77c7d0709be1b89c3b8eba63236"
+    }
+  },
+  "privateMovie": {
+    "sha256": "0545b260580872c30ae92226e79a45e81fed6dc80fe6842cdfb969b03bb11e5f",
+    "unchangedDuringPackaging": true,
+    "newFindFeatureDemonstrated": false
+  },
+  "preservedFailure": {
+    "attempt": "local-guarded-20261202T110846.640779Z",
+    "status": "FAIL",
+    "error": "MonitoringFailure('available RAM below immediate 1.5 GiB floor')",
+    "scope": "Initialization failed before browser/server/child launch; no release-test pass."
+  },
+  "limits": [
+    "Current and one controlled C76 predecessor document; arbitrary old tabs are not covered.",
+    "Bounded automated Chromium/sample checks, not universal public-site or owner-profile compatibility.",
+    "Native wheel diversion remains unit-tested rather than demonstrated by the installed-Chrome fixture.",
+    "No assistive-technology speech, human comprehension, whole-WCAG or human listening certification.",
+    "Accepted private film predates this feature; later internal proofs do not replace that film.",
+    "No public video upload or final Devpost submission."
+  ],
+  "evidenceHashes": {
+    "docs/evidence/goal-cycle-79/verified-candidate.json": "320a9a581289c4ab675d5b84746d897a61aa852f3d09e0ea5bf7c007d2a573db",
+    "work/goal-cycle-79/release/source-ci-final.json": "5481c13e52dfc6a6237769cbbb81fac40c56fc93ebb51bb0e423cf689792df54",
+    "work/goal-cycle-79/release/source-ci-jobs-final.json": "ad87b0bfdefb3883e0700ee318fe01e26bc6002e35a2efe5bb770ca2aec3642b",
+    "work/goal-cycle-79/release/production-after.json": "32e81d14794503c124468e7c04af018634e7ba50489344a2cbddea44e4df1c55",
+    "work/goal-cycle-79/release/deploy.log": "9a06050e8e38181ac4add70df7716b47b99eb3486ac96e45d8c5b3c82d3bc251",
+    "work/goal-cycle-79/release/artifacts/ARCHIVE_QA.json": "b29210b06ab969113d4f71322401f7280c5e287376e308ad0296bc9fff18a2f9",
+    "work/goal-cycle-79/release/release-binding-20261202T110823.325235Z.json": "b999943ceb1eb213e296de8924790bd2636fb1d526b5a97db6e950b81ce7e092",
+    "work/goal-cycle-79/release/local-guarded-20261202T111438.485084Z/launcher-receipt.json": "2fae8d0c5833671f59f44c7e4704b69e792265640cf892a3b50971168075e376",
+    "work/goal-cycle-79/release/local-guarded-20261202T111438.485084Z/release/receipt.json": "56a969804bb63f625873ee565b965dd468665bc57f5b14e16f1dda80444d5259",
+    "work/goal-cycle-79/release/local-guarded-20261202T111438.485084Z/runtime/memory-summary.json": "aa2ad414a75ad69920487a7c603ef52fdcf4900acdc1f4cc3b7317fd2f0764e4",
+    "work/goal-cycle-79/release/public-guarded-20261202T111611.112391Z/launcher-receipt.json": "303fced3c038e90ecbe14161c6d9c5ccc003b02e243e25a5f87569119a73fcf2",
+    "work/goal-cycle-79/release/public-guarded-20261202T111611.112391Z/release/receipt.json": "5bc533484e21a700b5d432c21685650827dcd95487ae6efc8b49d13bb55bb9c4",
+    "work/goal-cycle-79/release/public-guarded-20261202T111611.112391Z/runtime/memory-summary.json": "d8f79585f8dc87e9ba5c5324677b1281f6c380e41ac4d9755c241b20b37debbd"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_BOUNDED_SILENT_TECHNICAL_AND_SAMPLED_VISUAL_CHECKS",
+  "userDelivery": false,
+  "publicUpload": false,
+  "fullFilmChanged": false,
+  "movie": {
+    "sha256": "29273cc83e00f97d860921ac1048ca9e5d2a59d69ad28dacfdf8b9392d0ff095",
+    "bytes": 1204519,
+    "frames": 420,
+    "durationSeconds": 7,
+    "outputFPS": 60,
+    "audioStreams": 0
+  },
+  "technical": {
+    "raster": [
+      1920,
+      1080
+    ],
+    "exactTimestamps": 420,
+    "fullDecode": "PASS",
+    "runtimeBindingsUnchanged": 704,
+    "firstComposedFramesUnchanged": 295,
+    "ownedChildrenClosed": 7,
+    "cleanupErrors": []
+  },
+  "visual": {
+    "independentEncodedSamples": 118,
+    "contactSheets": 20,
+    "joins": 2,
+    "rootSamples": [
+      4399,
+      4456,
+      4462
+    ],
+    "rootContacts": [
+      18,
+      19
+    ],
+    "rootFinalJoin": [
+      4523,
+      4524
+    ],
+    "completeQualificationVerifiedByUnscaledCrops": [
+      4399,
+      4456,
+      4462,
+      4523
+    ]
+  },
+  "action": {
+    "sourceScope": "Historical C73 internet sample",
+    "intervalGlobalFrames": [
+      4399,
+      4524
+    ],
+    "bothProposalsInitiallyOff": true,
+    "firstOnFrame": 4456,
+    "secondRemainsOff": true,
+    "offFrames": 57,
+    "onFrames": 68,
+    "applyShown": false,
+    "context": "Diagram · Earlier internet sample · Earlier Review"
+  },
+  "houseMotionGate": {
+    "status": "FAIL",
+    "holdsGlobalFrames": [
+      [
+        4104,
+        4179
+      ],
+      [
+        4462,
+        4524
+      ]
+    ],
+    "holdSeconds": [
+      1.25,
+      1.0333333333333334
+    ]
+  },
+  "bindingRecovery": {
+    "initialCheck": {
+      "exitCode": 1,
+      "reason": "Current TEAM_MEMORY.md did not match frozen manifest; retained, not hidden"
+    },
+    "finalCheck": {
+      "utc": "2026-12-02T11:21:59.854408+00:00",
+      "matched": 704,
+      "mismatches": [],
+      "originalMemorySha256": "b5db2497f8749f6db02d107a7c04929c6153f997df9f568594cbea40188f01df",
+      "preservedPostrunSha256": "c3680c1f82f93562282d50fc4c9eedfe8156b6bbbf623de5dbd0b9020b83c965",
+      "recoveryReceiptSha256": "a4c14b13c2b1881a8e784f8242e5a8980ae6fcad138c4e694a57513d17a1ff2c",
+      "scope": "Full frozen704 current inventory after exact memory restoration; prior failure retained",
+      "exitCode": 0
+    },
+    "cause": "Root wrote post-run notes into a frozen metadata input after execution.",
+    "postrunNotePreserved": true,
+    "exactOriginalRestored": true,
+    "rerendered": false
+  },
+  "limits": [
+    "Silent internal visual proof, not the delivered demo or a new full film.",
+    "Variable-rate native footage mapped to output60; no constant-native60 claim.",
+    "Top introductory fragment, dialog heading and Apply footer are not a complete-dialog presentation.",
+    "Two complete financial cards are visible, but full reading at playback speed remains UNKNOWN.",
+    "Joins combine new encoded inside frames with frozen pre-encode outside references; no continuous-film check.",
+    "No human listening, continuous playback, full workflow score or whole-film quota acceptance.",
+    "Original Liam and accepted C76 film remain unchanged. Failed C78 AAC excerpt remains unaccepted."
+  ],
+  "evidenceHashes": {
+    "renders/render-20261202T111626.968177Z/REPORT.json": "42c5750e4252a179fe1759be858693588b99db4fb1fc1c2f7b45290a9c91e227",
+    "renders/render-20261202T111626.968177Z/runtime/memory-summary.json": "d00471806b1d3325bbed709391e78cd01071a8a9c1126d9b2d2a2a63ed6415d5",
+    "renders/render-20261202T111626.968177Z/qa/INDEX.json": "1048719564073946b98769b5cd3c85e577054d8f7d1418ef17503c8d44dc2fc9",
+    "INDEPENDENT_REVIEW.md": "5593345b6d6cd84b49832e72f247f487dd6c7e2fe9b4d6600ceec1992bed5328",
+    "INDEPENDENT_EVIDENCE.json": "391353626a1b6f25b732ae406d6584d698ea1cf3ecd5f611bffda330d646943f",
+    "MEMORY_RECOVERY.json": "a4c14b13c2b1881a8e784f8242e5a8980ae6fcad138c4e694a57513d17a1ff2c",
+    "qualification-native-crops.png": "c36257276ce3aa863114de1bf205b1929d44edfb0636904eb78bb42ae43c5565",
+    "PREPARATION.json": "05c9c172b5da59a97ff8fc8b08bdf3904ca5e7f07f1e9ab3afd0059c502a7652"
+  }
+}

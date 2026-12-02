@@ -5,6 +5,8 @@
 - A delayed action can reclaim focus after wheel-only scrolling even when existing guards cover Tab, pointer presses and focus changes. The C79 unit counterexample observed both focus and nearest-scroll calls. Cancel on user input, not generic scroll events that the app can produce itself. Twelve new input-cancellation tests passed in the final201-case panel run.
 - A scheduled background scan can erase a valid instruction before the reader can use it. Retain the same clipped-error object only after exact root/element/ID and fresh-report/clipping revalidation. The C79 browser regression observes an actual new finding to prove a scan occurred, then checks retention and automatic clearing after expansion. It does not hide the race with a fixture delay.
 - Specify UTF-8 when reading and writing UI source. An implicit Windows encoding roundtrip corrupted punctuation and caused 31 panel-test failures. Restoring the original text fixed those encoding errors; changing expected strings would have hidden the defect. Preserve failed logs and compare Unicode inventories.
+- Verify an apparent text cut against an unscaled crop of the saved encoded image before editing the scene. The C79 first-opt-in preview appeared to lose the end of its qualification; four native crops showed the full sentence with space before the scrollbar. The preview concern was not a confirmed encoding defect.
+- Keep post-run notes outside a frozen renderer's input inventory. A root-written team-memory update after the C79 render caused a current-binding mismatch even though the recorded run-time checks passed. Preserve the mismatch and the new note; recover original bytes only against the recorded hash.
 
 ## Verified cycle78 lessons
 
