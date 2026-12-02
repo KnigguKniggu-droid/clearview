@@ -1,3 +1,13 @@
+# Cycle 91 published; Cycle 90 private review ready — December 2, 2026 UTC
+
+Goal ACTIVE. Runtime source d9f720212b803a6d2fd42f6a600f34a9624c72e0 / build cv-a9641833fc164b7d is live at https://clearview-brown.vercel.app/. Extension Help now opens the installation/update guide and explains that downloading alone does not update an unpacked extension. Full verification passed 1,026 checks plus lint/types/build/package. Exact CI46927490815 passed all21steps with annotations[]. Native320/420px checks passed keyboard opening of one guide tab,48px target,16px text,3px focus and8.8567:1 contrast. No Scan or repair occurred. Preserve the original420 admission failure and its separate continuation.
+
+Deployment dpl_6uZFL5AxqvK5RZycV67mcwjFTn1r is Ready. Local/public gates each passed40files/8routes/3expectedmissing/2financialflows. All7owned members closed in each. Source/payload bindings stayed unchanged. See docs/CURRENT_RELEASE.md and docs/GOAL_CYCLE_91.md. Do not repeat passed tests, CI or deployment. The next predecessor is outer work/vercel-goal-cycle-91 and runtime d9f7202, not a later documentation commit.
+
+C90 is the latest private review film:121.4seconds,1080p60,Liam,83unchangedcaptions. The wide separately recorded medical shot now connects unchecked membership and source/assistant totals at43.25–45.25seconds. Technical checks and304sampled encoded-frame review passed. Known holds remain NOT_PASSED; human listening, continuous reading/viewing and complete creator-workflow acceptance remain open. C80 is preserved; C81 quieter audio was not integrated. See docs/GOAL_CYCLE_90.md. No public video hosting or final submission occurred.
+
+The SAME Google AI conversation reviewed the actual C90 film and both C91 Help images. Local frame evidence corrected its one-second-flash allegation. Its critique remains untrusted input. The task tab closed and absence was verified. No heavy job or browser activity remains. Continue with an unresolved user-facing reliability/site-coverage case or an evidence-supported media improvement. Earlier checkpoints below are historical.
+
 # Cycle91 verified candidate; publication pending — December 2, 2026 UTC
 
 Goal ACTIVE. Extension Help now links to the existing public install/update guide. A visible new-tab notice is also the link's accessible description. The nearby explanation says downloading alone does not update an unpacked installation. Native link behavior adds no Scan, financial, source or repair handler.

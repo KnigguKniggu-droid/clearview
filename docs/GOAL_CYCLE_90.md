@@ -1,0 +1,13 @@
+# Cycle 90: connect the video result to the page
+
+The private review film now places the separately recorded wide medical after-Apply shot at 43.25–45.25 seconds. The viewer can see the unchecked membership and the matching source and assistant totals before the tight result view. The explicit **Separate recording** label remains. The one-time amount stays $334; the identified monthly amount becomes $0. This is a simulated page, not a payment or subscription cancellation.
+
+The 121.4-second file contains 7,284 frames at 1920×1080 and 60 fps. All 6,922 frames outside the edit match the accepted C80 pre-encode RGB hashes. All 362 edited frames passed mapped source and global-caption checks. A new lossy encode does not establish decoded pixel identity. Complete AAC packet/initialization and decoded PCM comparisons match C80. All 83 caption cues and their timing remain unchanged. Liam remains the narrator.
+
+Root and two independent reviewers inspected 304 encoded samples across 51 contact sheets, 11 native frames and five root boundary comparisons. They found no new sampled blocker. The original Google AI conversation also reviewed the actual film through its self-reported sampled-frame/transcript access. It considered the page/result connection clearer. Local exact-frame triage corrected its false one-second-flash allegation: the Before Apply view lasts 3.6833 seconds. Peripheral partial framing remains; no critical financial choice or Apply action was found cut in those samples.
+
+All 13 owned render children exited successfully. The unchanged resource guard passed with two sampling gaps over 250 ms, maximum 0.539573 seconds. The original zero-child proof admission failure remains preserved. No guard was relaxed. Exact receipts and review inventories remain in the private production workspace.
+
+The movie SHA-256 is `de7f260b5c34f584ef6579b7e28b568e0885af72a9dc6bc27e95c573a421c61f` (15,866,040 bytes). Measured audio is −14.18 LUFS integrated, −1.3 dBTP and 3.8 LU loudness range. These measurements do not establish intelligibility or natural delivery.
+
+The local C90 review copy supersedes C80 for further private review. C80 remains preserved. The separate C81 quieter-music candidate was not integrated. Known holds and small overview text remain. The motion gate is **NOT_PASSED_KNOWN_HOLDS**. Sparse-VFR source footage is not native constant-60-fps motion. Continuous full-film playback, human listening, reading comfort and complete creator-workflow acceptance remain UNKNOWN or open. Public video hosting and final submission remain separately unauthorized. This cycle is not a submission-final or full accessibility verdict.

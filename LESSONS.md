@@ -1,3 +1,9 @@
+## Verified cycles90–91 lessons
+
+- A one-second sampled review does not measure shot duration. Google's flash allegation concerned a221-frame view lasting3.6833seconds. Check the full frame interval before changing edit timing.
+- Keep pre-encode source-RGB preservation separate from decoded-picture identity after lossy encoding. Exact complete AAC/PCM equality proves audio preservation, not human listening quality.
+- A native Help link can expose update instructions without Scan or repair actions. Verify keyboard activation, accessible new-tab notice, exact destination and unchanged source state. Download availability does not prove that an owner's unpacked installation updated.
+
 ## Verified cycle89 lessons
 
 - Browser numeric IDs can change across tool sessions. The original Google audit profile was recovered with its stable extension instance identity after an upload failed through a different connection. The original profile already supported the upload. Do not expand permissions to repair a mistaken browser selection.

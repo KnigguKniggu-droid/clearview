@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "cycle": 91,
+  "status": "VERIFIED_PUBLIC_APPLICATION_RELEASE",
+  "verifiedDate": "2026-12-02",
+  "sourceRevision": "d9f720212b803a6d2fd42f6a600f34a9624c72e0",
+  "previousDeployedSource": "2d95da5251de861fb7c23dc29b4637d3ab26520e",
+  "deployment": {
+    "id": "dpl_6uZFL5AxqvK5RZycV67mcwjFTn1r",
+    "readyState": "READY",
+    "target": "production",
+    "exitCode": 0,
+    "immutableUrl": "https://clearview-diuwij1gt-kartikeya-lathi.vercel.app",
+    "alias": "https://clearview-brown.vercel.app"
+  },
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-a9641833fc164b7d",
+    "payloadSha256": "a9641833fc164b7d31775594318d5e3b3ee0bf8b23d6f41506af4d31d8ffeb0c",
+    "sha256": "35e205709235126927e185be5297fe815d60d69619e4c59788186bf2afd9bfe7",
+    "bytes": 465589,
+    "file": "clearview-extension-a9641833fc164b7d31775594318d5e3b3ee0bf8b23d6f41506af4d31d8ffeb0c.zip",
+    "payloadFileCount": 25,
+    "downloadUrl": "https://clearview-brown.vercel.app/downloads/clearview-extension.zip"
+  },
+  "verification": {
+    "exitCode": 0,
+    "analyzer": 594,
+    "reporting": 59,
+    "extension": 344,
+    "deployment": 29,
+    "total": 1026,
+    "lint": true,
+    "types": true,
+    "buildAndPackage": true,
+    "log": "verify.log",
+    "candidateEvidence": "verified-candidate.json",
+    "candidateEvidenceMutated": false,
+    "ci": {
+      "runId": 46927490815,
+      "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46927490815",
+      "headSha": "d9f720212b803a6d2fd42f6a600f34a9624c72e0",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "completedSteps": 21,
+      "successfulSteps": 21,
+      "annotations": []
+    }
+  },
+  "gates": {
+    "local": {
+      "run": "local-guarded-20261202T164915.987288Z",
+      "status": "PASS",
+      "harnessExitCode": 0,
+      "origin": "http://127.0.0.1:4188",
+      "mode": "owned-local-stage-server",
+      "completedAt": "2026-12-02T16:49:19.574Z",
+      "files": {
+        "total": 40,
+        "current": 39,
+        "retained": 1
+      },
+      "routes": 8,
+      "expectedMissing404s": 3,
+      "sourceRevision": "d9f720212b803a6d2fd42f6a600f34a9624c72e0",
+      "predecessorRevision": "2d95da5251de861fb7c23dc29b4637d3ab26520e",
+      "cases": [
+        {
+          "name": "current-document",
+          "status": "PASS",
+          "interceptedDocuments": 0,
+          "financialChoiceInitiallySelected": false,
+          "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+          "restoreNotice": "ClearView changes reverted. Original page state restored.",
+          "exactCapturedSourceRestore": true,
+          "sourceBeforeAfterHashesEqual": true,
+          "errors": [],
+          "failures": [],
+          "blocked": []
+        },
+        {
+          "name": "previous-document",
+          "status": "PASS",
+          "interceptedDocuments": 1,
+          "financialChoiceInitiallySelected": false,
+          "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+          "restoreNotice": "ClearView changes reverted. Original page state restored.",
+          "exactCapturedSourceRestore": true,
+          "sourceBeforeAfterHashesEqual": true,
+          "errors": [],
+          "failures": [],
+          "blocked": []
+        }
+      ],
+      "browserClosed": true,
+      "localServerStarted": true,
+      "localServerClosed": true,
+      "localServerScope": "OWNED_LOCAL_SERVER_CLOSED",
+      "ownedJob": {
+        "total": 7,
+        "active": 0,
+        "terminated": 0,
+        "observedMembers": 7,
+        "allObservedExitsZero": true
+      },
+      "inputsUnchanged": true,
+      "headUnchanged": true
+    },
+    "public": {
+      "run": "public-guarded-20261202T164953.575910Z",
+      "status": "PASS",
+      "harnessExitCode": 0,
+      "origin": "https://clearview-brown.vercel.app",
+      "mode": "explicit-existing-origin",
+      "completedAt": "2026-12-02T16:50:04.626Z",
+      "files": {
+        "total": 40,
+        "current": 39,
+        "retained": 1
+      },
+      "routes": 8,
+      "expectedMissing404s": 3,
+      "sourceRevision": "d9f720212b803a6d2fd42f6a600f34a9624c72e0",
+      "predecessorRevision": "2d95da5251de861fb7c23dc29b4637d3ab26520e",
+      "cases": [
+        {
+          "name": "current-document",
+          "status": "PASS",
+          "interceptedDocuments": 0,
+          "financialChoiceInitiallySelected": false,
+          "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+          "restoreNotice": "ClearView changes reverted. Original page state restored.",
+          "exactCapturedSourceRestore": true,
+          "sourceBeforeAfterHashesEqual": true,
+          "errors": [],
+          "failures": [],
+          "blocked": []
+        },
+        {
+          "name": "previous-document",
+          "status": "PASS",
+          "interceptedDocuments": 1,
+          "financialChoiceInitiallySelected": false,
+          "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+          "restoreNotice": "ClearView changes reverted. Original page state restored.",
+          "exactCapturedSourceRestore": true,
+          "sourceBeforeAfterHashesEqual": true,
+          "errors": [],
+          "failures": [],
+          "blocked": []
+        }
+      ],
+      "browserClosed": true,
+      "localServerStarted": false,
+      "localServerClosed": null,
+      "localServerScope": "NOT_STARTED_REMOTE_ORIGIN",
+      "ownedJob": {
+        "total": 7,
+        "active": 0,
+        "terminated": 0,
+        "observedMembers": 7,
+        "allObservedExitsZero": true
+      },
+      "inputsUnchanged": true,
+      "headUnchanged": true
+    }
+  },
+  "archives": {
+    "status": "PASS",
+    "sourceRevision": "d9f720212b803a6d2fd42f6a600f34a9624c72e0",
+    "sourceFileCount": 1498,
+    "sourceBlobsMatchExactHEAD": true,
+    "extensionPayloadFiles": 25,
+    "localZipBuiltWebZipAndDistEqual": true,
+    "distributionUnchangedDuringPackaging": true,
+    "artifacts": [
+      {
+        "file": "ClearView-Source-v1.0.0.zip",
+        "bytes": 102517319,
+        "sha256": "dc92592a5790ecd2b1a63144eb6d79df78a3572276d26c5e1b0123b63b01f966"
+      },
+      {
+        "file": "ClearView-Extension-v1.0.0.zip",
+        "bytes": 462491,
+        "sha256": "128b59ae336f6d0b5ac36f56a5296b1b31a6558755bc5613e063c46bea63ff18"
+      }
+    ],
+    "builtWebZip": {
+      "bytes": 465589,
+      "sha256": "35e205709235126927e185be5297fe815d60d69619e4c59788186bf2afd9bfe7"
+    },
+    "scope": "Archive integrity only. No rebuild, app deployment, owner install, playback or listening test.",
+    "packageKindAtArchiveTime": "CANDIDATE_NOT_LIVE",
+    "archiveReceiptDidNotEstablishDeployment": true
+  },
+  "historicalMediaPreservation": {
+    "cycle": 76,
+    "sha256": "0545b260580872c30ae92226e79a45e81fed6dc80fe6842cdfb969b03bb11e5f",
+    "unchanged": true,
+    "filmIncludedInSourceOrExtensionArchives": false,
+    "scope": "Historical C76 film remains unchanged. This application/source archive does not contain a film and does not establish the current media acceptance state.",
+    "c90AcceptanceEstablished": false
+  },
+  "preservedFailures": [
+    "Initial Help presentation test: 218 pass / 1 fail on blanket no-anchor expectation; updated contract passed full verification.",
+    "Original native batch: 320px passed; 420px admission failed before launch. Separate unchanged continuation completed only420px."
+  ],
+  "scope": [
+    "Isolated automated Chromium, not owner-installed Chrome.",
+    "Current document and one selected C86 predecessor document were tested; arbitrary older sessions and arbitrary sites are not covered.",
+    "Financial interaction cases use fictional sample data and explicit opt-in; no external real transaction.",
+    "No screen-reader speech, human comprehension, whole-WCAG or media acceptance claim.",
+    "Public run starts no local server; null localServerClosed means not applicable, not unknown cleanup."
+  ],
+  "privateReceiptBindings": [
+    {
+      "path": "work/goal-cycle-91/ci/run-final.json",
+      "sha256": "3dba14b2161a4999ea2a5bf62108aea0961f092b957c4c4af0509e936d498bf9"
+    },
+    {
+      "path": "work/goal-cycle-91/ci/jobs-final.json",
+      "sha256": "38a8abbacb08658aaaac596f99ef59a96169f1d0385efa41a20d979bfc00313b"
+    },
+    {
+      "path": "work/goal-cycle-91/ci/annotations.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "work/goal-cycle-91/release/deploy.log",
+      "sha256": "8eb2bba5c3dcf7b75f6b63ae4ba93df7e59d3a1d9f7c477fa9e28dcc3be36879"
+    },
+    {
+      "path": "work/goal-cycle-91/release/local-guarded-20261202T164915.987288Z/launcher-receipt.json",
+      "sha256": "46ff23f32724ae1d91590bc4884b024d0f56f4540a8d76fa46dcc6dd16372de7"
+    },
+    {
+      "path": "work/goal-cycle-91/release/local-guarded-20261202T164915.987288Z/release/receipt.json",
+      "sha256": "9d7322fffcded93e8b38765aa4dc547ee32c167bc8f52bff383c26ebcb22a176"
+    },
+    {
+      "path": "work/goal-cycle-91/release/public-guarded-20261202T164953.575910Z/launcher-receipt.json",
+      "sha256": "166e969b563ff93d87f43a46ed7bf37541cffdc2820a037e505d7bed9f69418a"
+    },
+    {
+      "path": "work/goal-cycle-91/release/public-guarded-20261202T164953.575910Z/release/receipt.json",
+      "sha256": "d0b6a91d8faa9617fe5b2792cce241c8b919576d352232cbabd2ad44e9fae8f9"
+    },
+    {
+      "path": "work/goal-cycle-91/release/artifacts/ARCHIVE_QA.json",
+      "sha256": "8dc6de064de515bf933a46a8e76b4c49337fbb934a8d5b6fb5eb02d31786ea56"
+    },
+    {
+      "path": "work/goal-cycle-91/release/artifacts/RELEASE_MANIFEST.json",
+      "sha256": "4635f62e6ad2690ca7d3f86e35c0383b250fc9927f3be23e2683368590ddcb33"
+    }
+  ]
+}
