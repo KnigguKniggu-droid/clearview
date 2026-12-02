@@ -1,0 +1,66 @@
+{
+  "status": "VERIFIED_LOCAL_CANDIDATE_NOT_DEPLOYMENT",
+  "change": "Specific extensions-gallery rejection explains switching to a regular webpage and opening its toolbar inspector.",
+  "baseline": {
+    "failed": 1,
+    "passed": 1,
+    "skipped": 253,
+    "failure": "Expected recovery copy differs; safety and explicit recovery assertions reached before failure.",
+    "commandExit": 1
+  },
+  "verification": {
+    "analyzer": 594,
+    "reporting": 59,
+    "extension": 380,
+    "deployment": 29,
+    "total": 1062,
+    "lint": "PASS",
+    "typecheck": "PASS",
+    "buildAndPackage": "PASS",
+    "commandExit": 0,
+    "vitestWorkers": 1
+  },
+  "wrapperReconciliation": {
+    "originalStatus": "FAIL",
+    "originalRuntimeStatus": "FAIL",
+    "reason": "Post-build verifier incorrectly treated generated extension ZIP as immutable input.",
+    "changedInputs": 1,
+    "unchangedInputs": 215,
+    "generatedOutput": "apps/web-sandbox/public/downloads/clearview-extension.zip",
+    "archiveMatchesBuiltPayload": true,
+    "originalFailurePreserved": true
+  },
+  "earlierParallelAttempt": "Preserved owned-RSS limit failure; no test result inferred. Serialized retry kept the same limits.",
+  "ownedJob": {
+    "total": 103,
+    "active": 0,
+    "terminated": 0
+  },
+  "cleanupErrors": [],
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-f260b345e2f79733",
+    "payloadSha256": "f260b345e2f79733ff21d2404fb4f556367f8a5fdd7cecefc19156ffde4094f8",
+    "sha256": "8d9e5684bfc61dc012898193b5e5b5da5cf8c6049fe988488a407d443e39eb67",
+    "bytes": 466102,
+    "file": "clearview-extension-f260b345e2f79733ff21d2404fb4f556367f8a5fdd7cecefc19156ffde4094f8.zip"
+  },
+  "sourceFiles": {
+    "apps/extension/src/sidepanel/SidePanelApp.tsx": "a92f785599e1ce7f31c0b772f6873b43deeceb2c82b257865a818e18bc6f590a",
+    "apps/extension/tests/sidepanel.test.ts": "f1c01b5c22a25aebc3a375a2f87eec8cb90c8105d9f787f8a3738072b52c9a43"
+  },
+  "localEvidenceSha256": {
+    "work/goal-cycle-103/app/baseline/command.log": "c5567c2bff1cc1c24e64edc04a01af432b863e488c69ab0731c2898b1fed612b",
+    "work/goal-cycle-103/app/baseline/receipt.json": "be0d4dd53512c2d3b53ad0e6a4a47d3c47f09e5a2414b0e8e24ac401c452ff74",
+    "work/goal-cycle-103/app/verification/receipt.json": "cdff6d9ddf579af45d79e22e81ff06e31a3f90f033b03c7996bb71c934e3faf2",
+    "work/goal-cycle-103/app/verification-serial/command.log": "e54781cc6a70fb54bfb9782f5e46a2f158f4db636bdd0839f7e16c98e515b95c",
+    "work/goal-cycle-103/app/verification-serial/receipt.json": "2400c649cc2f935a13438573f044a188a17b6f4dc67ae6414b652d62543283a1",
+    "work/goal-cycle-103/app/verification-serial/runtime/memory-summary.json": "16767780dbf6b4f1a69af3e94d462be6fdb51a66ad73a9196a09a9b05ab63deb"
+  },
+  "limits": [
+    "Controlled component rejection, not a measured native Chrome-gallery rejection.",
+    "No screen-reader speech, human usability or full WCAG conformance claim.",
+    "Release stage, exact-commit CI and public deployment are separate checks."
+  ]
+}

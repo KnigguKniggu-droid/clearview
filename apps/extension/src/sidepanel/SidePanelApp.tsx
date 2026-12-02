@@ -102,6 +102,7 @@ function hostname(url?: string): string {
 }
 function friendlyError(error: unknown): string {
   const text = error instanceof Error ? error.message : String(error);
+  if (/extensions gallery/i.test(text)) return 'The browser does not allow ClearView to check this page. Open a regular webpage and select the ClearView toolbar icon on that page. Then use the scan button in the inspector.';
   if (/cannot access|missing host permission|extensions gallery|chrome:\/\/|not allowed/i.test(text)) return pageAccessError;
   if (/receiving end|message port|frame.*removed|tab.*closed/i.test(text)) return 'The inspected page changed while ClearView was working. Scan this page again. If it is closed, click ClearView on the page you want to check.';
   return text;

@@ -680,6 +680,61 @@ it('offers the same explicit recovery after a browser access error without sendi
   expect(sendMessage).not.toHaveBeenCalled();
 });
 
+it('C103 gallery rejection gives a different-page recovery and requires explicit scan after an unbound page switch', async () => {
+  const gallery = { id: 41, windowId: 1, title: 'Extensions catalog', url: 'https://example.test/gallery' } as chrome.tabs.Tab;
+  const supported = { id: 42, windowId: 1, title: 'Checkout', url: 'https://example.test/checkout' } as chrome.tabs.Tab;
+  vi.mocked(chrome.tabs.query).mockResolvedValue([gallery]);
+  sendMessage.mockClear();
+  vi.mocked(chrome.scripting.executeScript).mockClear();
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'c103-unscanned-gallery' })); });
+  expect(document.querySelector('.page-context strong')?.textContent).toBe('Extensions catalog');
+  expect(document.querySelector('#summary-title')).toBeNull();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+  expect(sendMessage).not.toHaveBeenCalled();
+
+  vi.mocked(chrome.scripting.executeScript).mockRejectedValueOnce(new Error('The extensions gallery cannot be scripted.'));
+  await click('.scan-button');
+  const rejection = document.querySelector('.error');
+  const rejectionText = rejection?.querySelector('p')?.textContent;
+  expect(rejection?.getAttribute('role')).toBe('alert');
+  expect(chrome.scripting.executeScript).toHaveBeenCalledOnce();
+  expect(chrome.scripting.executeScript).toHaveBeenLastCalledWith({ target: { tabId: 41 }, files: ['contentScript.js'], injectImmediately: true });
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(document.querySelector('#summary-title')).toBeNull();
+  expect(document.querySelector('.safe-button')).toBeNull();
+  expect(document.querySelector('.apply-button')).toBeNull();
+  expect(document.querySelector('.export-button')).toBeNull();
+  expect(document.querySelector('.intro')).toBeNull();
+  expect(document.querySelector('.page-context strong')?.textContent).toBe('Extensions catalog');
+
+  vi.mocked(chrome.tabs.query).mockResolvedValue([supported]);
+  const activated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls.at(-1)![0];
+  await act(async () => { activated({ tabId: 42, windowId: 1 }); });
+  expect(document.querySelector('.page-context strong')?.textContent).toBe('Checkout');
+  expect(document.querySelector('.error')).toBeNull();
+  expect(document.querySelector('#summary-title')).toBeNull();
+  expect(document.querySelector('.safe-button')).toBeNull();
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')?.disabled).toBe(false);
+  expect(chrome.scripting.executeScript).toHaveBeenCalledTimes(1);
+  expect(sendMessage).not.toHaveBeenCalled();
+
+  await click('.scan-button');
+  expect(chrome.scripting.executeScript).toHaveBeenCalledTimes(2);
+  expect(chrome.scripting.executeScript).toHaveBeenLastCalledWith({ target: { tabId: 42 }, files: ['contentScript.js'], injectImmediately: true });
+  expect(sendMessage).toHaveBeenCalledOnce();
+  expect(sendMessage.mock.calls[0][0]).toBe(42);
+  expect(sendMessage.mock.calls[0][1].action).toBe('scan');
+  expect(document.querySelector('#summary-title')).not.toBeNull();
+  expect(document.querySelector('.error')).toBeNull();
+  await click('.safe-button');
+  expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')!.checked).toBe(false);
+  expect(sendMessage.mock.calls.map(([, message]) => message.action)).toEqual(['scan']);
+  expect(chrome.scripting.executeScript).toHaveBeenCalledTimes(2);
+
+  // Keep this assertion last so RED also exercises recovery and safety controls.
+  expect(rejectionText).toBe('The browser does not allow ClearView to check this page. Open a regular webpage and select the ClearView toolbar icon on that page. Then use the scan button in the inspector.');
+});
+
 it('keeps known browser-page rejection separate from missing-access recovery', async () => {
   vi.mocked(chrome.tabs.query).mockResolvedValue([{ id: 1, title: 'New tab', url: 'chrome://newtab/' } as chrome.tabs.Tab]);
   sendMessage.mockClear();
