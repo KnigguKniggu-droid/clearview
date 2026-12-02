@@ -1,3 +1,11 @@
+# Cycle91 verified candidate; publication pending — December 2, 2026 UTC
+
+Goal ACTIVE. Extension Help now links to the existing public install/update guide. A visible new-tab notice is also the link's accessible description. The nearby explanation says downloading alone does not update an unpacked installation. Native link behavior adds no Scan, financial, source or repair handler.
+
+Build cv-a9641833fc164b7d passed1,026 repository checks plus lint/types/build/package. Actual installed Chromium checks passed at320/420px:48px target,16px text,3px visible keyboard outline,8.8567:1 opaque CSS contrast, AX description and one real guide tab. Source controls/events and message logs stayed unchanged. All owned jobs closed. The first320 pass is retained; its following420 admission failure remains failed. A separate continuation ran only420 after resource recovery through the unchanged case runner. Root and independent review inspected both actual images. See docs/GOAL_CYCLE_91.md and docs/evidence/goal-cycle-91/verified-candidate.json. Source CI and publication are next; C86 remains the public runtime.
+
+C90's ten-frame source-preserving video proof passed technical and independent visual checks. The full121.4-second1080p60 candidate is rendering; it is not yet an accepted movie. Exact C80 Liam audio and83caption preservation are required. Read the private C90 handoff for the live handle. Do not restart an active render or repeat passed C91 tests. The original Google AI conversation remains reserved. Public video hosting and final submission remain separately unauthorized. Earlier checkpoints are historical.
+
 # Cycle89 verified tests and real-site coverage — December 2, 2026 UTC
 
 Goal ACTIVE. Published source/test-maintenance commit 97f3ef1436d2ee51caf06e0add285835c8426fe8 passed exact CI 46922743047: all 21 steps, annotations[], watcher 95183 terminal exit 0. Three new extension-message cases cover same-checkbox amount/cadence/label changes: stale Apply is rejected, fresh Scan stays passive, fresh explicit Apply/Restore preserves host-edited terms. All 48 content-script tests and lint passed. The first unsupported-vocabulary fixture failure remains preserved. No product defect was claimed or product runtime changed. Three immutable GitHub action refs replaced deprecated action runtimes.

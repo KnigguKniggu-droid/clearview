@@ -620,6 +620,10 @@ export function SidePanelApp() {
             <li><strong>Restore Original Page.</strong> After changes are applied, use Restore to undo properties ClearView still owns. Later conflicting website changes are preserved.</li>
           </ol>
           <p>ClearView does not upload page content, submit forms, or make payments. Unchecking an extra here does not cancel a subscription. Downloaded reports can contain visible page text; review them before sharing.</p>
+          <div className="help-install">
+            <a className="install-guide-link" href="https://clearview-brown.vercel.app/?view=install" target="_blank" rel="noopener noreferrer" aria-describedby="install-guide-new-tab">Install or update ClearView</a>
+            <p><span id="install-guide-new-tab">Opens in a new tab.</span> Downloading alone does not update an unpacked extension. The guide explains how to replace its files and reload it.</p>
+          </div>
         </div>
       </details>
       {report && <p className="scan-snapshot"><strong>Scanned at <time dateTime={report.timestamp}>{new Date(report.timestamp).toLocaleTimeString()}</time>.</strong> {stale ? 'Scan again before using these results. The page’s current state is unknown.' : 'This report does not update automatically. Scan again after the page changes.'}</p>}

@@ -1,0 +1,125 @@
+{
+  "cycle": 91,
+  "status": "VERIFIED_CANDIDATE_PUBLICATION_PENDING",
+  "build": {
+    "id": "cv-a9641833fc164b7d",
+    "zipBytes": 465589,
+    "zipSha256": "35e205709235126927e185be5297fe815d60d69619e4c59788186bf2afd9bfe7"
+  },
+  "verification": {
+    "exitCode": 0,
+    "analyzer": 594,
+    "reporting": 59,
+    "extension": 344,
+    "deployment": 29,
+    "total": 1026,
+    "lint": true,
+    "types": true,
+    "buildAndPackage": true,
+    "log": "verify.log"
+  },
+  "firstTestAttempt": {
+    "tests": 219,
+    "passed": 218,
+    "failed": 1,
+    "cause": "Existing first-use test forbade every anchor. New intended native guide link made that old presentation constraint fail.",
+    "log": "sidepanel-tests.log",
+    "sourceBehaviorBug": false
+  },
+  "native": [
+    {
+      "width": 320,
+      "status": "PASS",
+      "linkHeight": 48,
+      "fontSize": 16,
+      "focusOutline": 3,
+      "textContrast": 8.856708611655117,
+      "axName": "Install or update ClearView",
+      "axDescription": "Opens in a new tab.",
+      "linkFullyVisible": true,
+      "newTabNoticeVisible": true,
+      "guideUrl": "https://clearview-brown.vercel.app/?view=install",
+      "newTabs": 1,
+      "sourceUnchanged": true,
+      "sourceEvents": [],
+      "contentCommands": [],
+      "jobAccounting": {
+        "total": 16,
+        "active": 0,
+        "terminated": 0
+      },
+      "childExits": [
+        {
+          "role": "resolve-owned-browser",
+          "exitCode": 0
+        },
+        {
+          "role": "actual-help-link-adapter",
+          "exitCode": 0
+        },
+        {
+          "role": "isolated-chrome-job",
+          "exitCode": 0
+        }
+      ],
+      "cleanupErrors": [],
+      "runtime": "PASS_OWNED_RUNTIME",
+      "boundInputsUnchanged": true,
+      "image": "help-link-focused-320.png",
+      "imageSha256": "1ee0420c895aadbd53dc201b1eb49c3646332a8f5827c4db2060f35efc452bb2",
+      "sourceReceiptSha256": "526e0411c57d513e26ac83d2808b43afb12db00ea6fa8a4e619a06d68ad93911"
+    },
+    {
+      "width": 420,
+      "status": "PASS",
+      "linkHeight": 48,
+      "fontSize": 16,
+      "focusOutline": 3,
+      "textContrast": 8.856708611655117,
+      "axName": "Install or update ClearView",
+      "axDescription": "Opens in a new tab.",
+      "linkFullyVisible": true,
+      "newTabNoticeVisible": true,
+      "guideUrl": "https://clearview-brown.vercel.app/?view=install",
+      "newTabs": 1,
+      "sourceUnchanged": true,
+      "sourceEvents": [],
+      "contentCommands": [],
+      "jobAccounting": {
+        "total": 15,
+        "active": 0,
+        "terminated": 0
+      },
+      "childExits": [
+        {
+          "role": "resolve-owned-browser",
+          "exitCode": 0
+        },
+        {
+          "role": "actual-help-link-adapter",
+          "exitCode": 0
+        },
+        {
+          "role": "isolated-chrome-job",
+          "exitCode": 0
+        }
+      ],
+      "cleanupErrors": [],
+      "runtime": "PASS_OWNED_RUNTIME",
+      "boundInputsUnchanged": true,
+      "image": "help-link-focused-420.png",
+      "imageSha256": "133ea85f84660d53935c32275e96c86b7928b4e39946e21b244df6ad797eab2b",
+      "sourceReceiptSha256": "daf3dce46b084e040d811166d7582c3e7b0aa15a0dc518e38a54c22df97b9c25"
+    }
+  ],
+  "originalBatch": "INCOMPLETE: 320px passed; 420px stopped before any child at unchanged 4GiB memory admission.",
+  "continuation": "Only the unstarted 420px case ran after resource recovery, using the unchanged original one_case implementation. Original incomplete receipt is retained.",
+  "bindingSha256": "ec585f0ea9d2fc7118381607a1522255a7cb0c876c246cd9516275c3a531de8f",
+  "fullVerifyLogSha256": "5c37e1a2b6ec8678147c8dbe8527e325f52a57a8262cdffc77b4b47bab4fd935",
+  "limits": [
+    "Actual installed headless Chromium and simulated sidePanel.open rejection; not owner-profile Chrome.",
+    "AX description is observed; assistive-technology speech and human comprehension remain unmeasured.",
+    "Two viewport checks and opaque CSS contrast do not establish whole-WCAG conformance.",
+    "Source and Vercel publication remain pending at this verification checkpoint."
+  ]
+}

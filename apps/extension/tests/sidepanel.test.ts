@@ -389,7 +389,14 @@ it('offers an optional first-use guide without automatically scanning or changin
   expect(help.textContent).toContain('Options to uncheck extras start unselected');
   expect(help.textContent).toContain('does not cancel a subscription');
   expect(help.textContent).toContain('does not upload page content');
-  expect(help.querySelectorAll('button, a, input')).toHaveLength(0);
+  expect(help.querySelectorAll('button, input')).toHaveLength(0);
+  const guideLinks = help.querySelectorAll('a');
+  expect(guideLinks).toHaveLength(1);
+  expect(guideLinks[0].href).toBe('https://clearview-brown.vercel.app/?view=install');
+  expect(guideLinks[0].target).toBe('_blank');
+  expect(guideLinks[0].relList.contains('noopener')).toBe(true);
+  expect(guideLinks[0].relList.contains('noreferrer')).toBe(true);
+  expect(document.getElementById(guideLinks[0].getAttribute('aria-describedby')!)?.textContent).toBe('Opens in a new tab.');
   expect(sendMessage).not.toHaveBeenCalled();
   expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
   await click('.scan-button');
