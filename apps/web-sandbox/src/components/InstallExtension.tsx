@@ -18,9 +18,15 @@ function readExtensionRelease(value: unknown): ExtensionRelease | null {
 export function InstallExtension() {
   const heading = useRef<HTMLHeadingElement>(null);
   const [copyStatus, setCopyStatus] = useState('');
+  const [copyBusy, setCopyBusy] = useState(false);
+  const pendingCopy = useRef<{ timer: number } | null>(null);
   const [release, setRelease] = useState<ExtensionRelease | null>(null);
   const [releaseStatus, setReleaseStatus] = useState<'loading' | 'ready' | 'unavailable'>('loading');
   useEffect(() => { heading.current?.focus(); }, []);
+  useEffect(() => () => {
+    if (pendingCopy.current) window.clearTimeout(pendingCopy.current.timer);
+    pendingCopy.current = null;
+  }, []);
   useEffect(() => {
     const controller = new AbortController();
     let current = true;
@@ -38,11 +44,26 @@ export function InstallExtension() {
   }, []);
 
   const copyChromeAddress = async () => {
+    if (pendingCopy.current) return;
+    const attempt = { timer: 0 };
+    pendingCopy.current = attempt;
+    setCopyBusy(true);
+    setCopyStatus('Copying Chrome address…');
+    const finish = (message: string) => {
+      if (pendingCopy.current !== attempt) return;
+      window.clearTimeout(attempt.timer);
+      pendingCopy.current = null;
+      setCopyBusy(false);
+      setCopyStatus(message);
+    };
+    // This bounds feedback, not the browser's clipboard operation. A late result
+    // must not replace the instructions or a newer copy attempt's confirmation.
+    attempt.timer = window.setTimeout(() => finish('Copy was not confirmed. Type chrome://extensions into Chrome’s address bar and press Enter, or try copying again.'), 5000);
     try {
       await navigator.clipboard.writeText('chrome://extensions');
-      setCopyStatus('Address copied. Paste it into Chrome’s address bar and press Enter.');
+      finish('Address copied. Paste it into Chrome’s address bar and press Enter.');
     } catch {
-      setCopyStatus('Copy is unavailable. Type chrome://extensions into Chrome’s address bar and press Enter.');
+      finish('Copy is unavailable. Type chrome://extensions into Chrome’s address bar and press Enter.');
     }
   };
 
@@ -60,7 +81,7 @@ export function InstallExtension() {
     </div>
     <div className="install-steps"><h2>From download to your first scan</h2><ol>
       <li><span aria-hidden="true">1</span><div><h3>Download and extract the ZIP</h3><p>Use <strong>Download extension ZIP</strong>, then extract or unzip it. Keep the extracted folder in a permanent location. Chrome cannot load the ZIP directly.</p><p>The folder you select must contain <code>manifest.json</code>. Do not move or delete it after installation; Chrome keeps using those files.</p></div></li>
-      <li><span aria-hidden="true">2</span><div><h3>Load the folder in Chrome</h3><p>Enter <code>chrome://extensions</code> in Chrome’s address bar. Turn on <strong>Developer mode</strong>, choose <strong>Load unpacked</strong>, and select the extracted folder.</p><button className="secondary-button copy-chrome-address" onClick={() => { void copyChromeAddress(); }}><Copy size={16} aria-hidden="true" />Copy Chrome address</button><p className="copy-address-status" role="status" aria-live="polite">{copyStatus}</p><p>Look for <strong>ClearView — Page Guard</strong> in the extension list and check that its switch is on.</p></div></li>
+      <li><span aria-hidden="true">2</span><div><h3>Load the folder in Chrome</h3><p>Enter <code>chrome://extensions</code> in Chrome’s address bar. Turn on <strong>Developer mode</strong>, choose <strong>Load unpacked</strong>, and select the extracted folder.</p><button className="secondary-button copy-chrome-address" aria-disabled={copyBusy || undefined} aria-busy={copyBusy || undefined} onClick={() => { void copyChromeAddress(); }}><Copy size={16} aria-hidden="true" />{copyBusy ? 'Copying address…' : 'Copy Chrome address'}</button><p className="copy-address-status" role="status" aria-live="polite">{copyStatus}</p><p>Look for <strong>ClearView — Page Guard</strong> in the extension list and check that its switch is on.</p></div></li>
       <li><span aria-hidden="true">3</span><div><h3>Pin ClearView to the toolbar</h3><p>Open Chrome’s <strong>Extensions</strong> menu (the puzzle-piece icon). Select the pin beside <strong>ClearView — Page Guard</strong> so its icon stays visible.</p></div></li>
       <li><span aria-hidden="true">4</span><div><h3>Try the medical sample</h3><p>Open this fictional billing page in a new tab. It uses simulated data and processes no payment. Keep these instructions open here.</p><a className="secondary-button install-sample" href="/?standalone=medical" target="_blank" rel="noreferrer">Open medical sample <span className="visually-hidden">(opens in a new tab)</span><ExternalLink size={16} aria-hidden="true" /></a></div></li>
       <li><span aria-hidden="true">5</span><div><h3>Click ClearView, then scan</h3><p>On the sample tab, click the ClearView toolbar icon. In the inspector, select <strong>Scan active tab</strong> or <strong>Scan this page</strong>, whichever is shown. Scanning does not apply suggested changes.</p><p>If page access is unavailable, wait for the webpage to finish loading. Click ClearView’s toolbar icon on that page again, then scan.</p><p>Read the charges and use <strong>Find on Page</strong> to check their source. To inspect another webpage, open ClearView from that page’s toolbar.</p></div></li>
