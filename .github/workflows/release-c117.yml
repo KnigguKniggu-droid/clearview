@@ -1,0 +1,48 @@
+name: C117 release gate
+
+on:
+  push:
+    branches: [codex/release-gate-c117]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: clearview-release-c117
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Preserve committed raw bytes. MODE is validated in Python, never shell-expanded.
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Validate source and extract frozen release inputs
+        run: python3 scripts/release-c117/preflight.py prepare
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Run the unchanged release verifier once
+        run: python3 scripts/release-c117/preflight.py run
+      - name: Check source and payload integrity after the gate
+        if: always()
+        run: python3 scripts/release-c117/preflight.py postflight
+      - name: Preserve release evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: release-c117-${{ github.run_id }}-${{ github.run_attempt }}
+          path: work/release-c117-evidence/
+          if-no-files-found: error
+          retention-days: 14

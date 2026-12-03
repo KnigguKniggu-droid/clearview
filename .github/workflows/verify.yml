@@ -1,6 +1,8 @@
 name: Verify ClearView
 on:
   push:
+    branches-ignore:
+      - codex/release-gate-c117
   pull_request:
 permissions:
   contents: read
