@@ -11,8 +11,8 @@ function friendlyTitle(finding: AuditFinding): string {
 }
 export function FindingItem({finding,onLocate,locateError}: {finding: AuditFinding; onLocate?: LocateSource; locateError?: SourceLocateError | null}) {
   const title = friendlyTitle(finding);
-  return <article className={'finding finding-' + finding.severity} data-finding-category={finding.category}>
-    <div className="finding-body"><div className="finding-title"><span className="finding-icon" aria-hidden="true">{finding.category === 'accessibility' ? <Accessibility size={22} /> : <CircleDollarSign size={22} />}</span><h4>{title}</h4></div>
+  return <article className={'finding finding-' + finding.severity} data-finding-category={finding.category} data-finding-id={finding.id}>
+    <div className="finding-body"><div className="finding-title"><span className="finding-icon" aria-hidden="true">{finding.category === 'accessibility' ? <Accessibility size={22} /> : <CircleDollarSign size={22} />}</span><h4 tabIndex={-1}>{title}</h4></div>
       <p>{finding.plainLanguageExplanation}</p>
       {finding.evidenceText && <blockquote className="finding-evidence"><span className="finding-evidence-label">From the page</span>{finding.evidenceText}</blockquote>}
       {finding.ruleId === 'WCAG-2.1.1' && !finding.isAutoRepairable && <p>{finding.recommendedAction}</p>}

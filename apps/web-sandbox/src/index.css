@@ -207,6 +207,8 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .filter-tabs button[aria-pressed=true],.scenario-pills button.selected,.header-get-extension[aria-current="page"] { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 2px; }
 .findings-help { font-size: 16px; line-height: 1.6; color: var(--cv-muted); margin-bottom: 8px; }
 .findings-feed { display: grid; gap: 0; }
+.findings-progress { color: var(--cv-muted); font-size: 16px; line-height: 1.6; margin-bottom: 12px; }
+.findings-more { width: 100%; justify-content: center; margin-top: 8px; }
 .finding { border: 0; border-top: 1px solid var(--cv-border); background: var(--cv-surface); }
 .finding:first-child { border-top: 0; }
 .finding-body { padding: 20px 0; }
@@ -214,6 +216,8 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .finding-icon { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background: var(--cv-assistant-tint); color: var(--cv-action); }
 .finding-title svg { color: var(--cv-action); }
 .finding h4 { font-size: 18px; line-height: 1.4; font-weight: 650; overflow-wrap: anywhere; }
+.finding h4 { scroll-margin-block: 12px; }
+.finding h4:focus { outline: 3px solid var(--cv-action); outline-offset: 3px; }
 .finding p { font-size: 16px; color: var(--cv-muted); line-height: 1.65; margin-top: 10px; }
 .finding-evidence { margin: 16px 0 0; padding: 12px 16px; border-radius: 8px; background: var(--cv-section-tint); font-size: 16px; line-height: 1.6; color: var(--cv-ink); overflow-wrap: anywhere; }
 .finding-evidence-label { display: block; margin-bottom: 4px; color: var(--cv-muted); font-size: 16px; font-weight: 500; }

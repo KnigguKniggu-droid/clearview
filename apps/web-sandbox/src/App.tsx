@@ -95,6 +95,7 @@ function Workspace() {
   const [baseline, setBaseline] = useState<AuditReport | null>(null);
   const [review, setReview] = useState<AuditReport | null>(null);
   const [imported, setImported] = useState<AuditExport | null>(null);
+  const [importGeneration, setImportGeneration] = useState(0);
   const [loadingFile, setLoadingFile] = useState(false);
   const [error, setError] = useState('');
   const [exportError, setExportError] = useState('');
@@ -416,7 +417,7 @@ function Workspace() {
       if (sequence !== importSequence.current) return;
       const focused = document.activeElement;
       if (focused instanceof HTMLElement && focused !== document.body) removedTarget = { element: focused, intent: focusIntent.current };
-      clearSession(); setImported(value); changeView('report');
+      clearSession(); setImported(value); setImportGeneration(current => current + 1); changeView('report');
       opened = true;
       setNotice('Report opened locally. This is a saved snapshot; it cannot change a live page.');
     } catch (cause) {
@@ -462,7 +463,7 @@ function Workspace() {
         </div>
         <div ref={sessionNotice} id="clearview-session-notice" className="session-notice" role="status" aria-live="polite" aria-atomic="true">{notice || (view === 'report' ? 'Read-only report. Open the original page with the extension to run a fresh scan.' : '')}</div>
         <div className={'split-view ' + (view === 'report' ? 'snapshot-view' : '')}>
-          <GuardPanel key={view + scenario + generation} report={displayedReport} baseline={view === 'workspace' ? baseline : null} verifiedRemovals={removedOptions} selectedOptions={selectedOptions} onReview={() => { const current = scan(); if (current) setReview(current); }} onRevert={revert} onLocate={view === 'workspace' ? locate : undefined} locateError={view === 'workspace' ? locateError : null} readOnly={view === 'report'} error={error} />
+          <GuardPanel key={view + scenario + generation + ':' + (view === 'report' ? importGeneration : 0)} report={displayedReport} baseline={view === 'workspace' ? baseline : null} verifiedRemovals={removedOptions} selectedOptions={selectedOptions} onReview={() => { const current = scan(); if (current) setReview(current); }} onRevert={revert} onLocate={view === 'workspace' ? locate : undefined} locateError={view === 'workspace' ? locateError : null} readOnly={view === 'report'} error={error} />
           {view === 'workspace' ? <PortalFrame key={scenario + generation} portalRef={root} domain={selected.domain} scenario={scenario} report={report} selectedSource={selectedSource} onReturn={returnToFinding}><Portal scenario={scenario} /></PortalFrame> :
             <section className="snapshot-context"><span className="eyebrow">Saved evidence</span><h2>{imported!.source.label}</h2><dl><div><dt>Source</dt><dd>{imported!.source.kind === 'extension' ? 'Chrome extension' : 'Simulated sample'}</dd></div><div><dt>Origin</dt><dd>{imported!.source.origin || 'Not included'}</dd></div><div><dt>Scanned</dt><dd>{new Date(imported!.report.timestamp).toLocaleString()}</dd></div></dl><h3>What this report can tell you</h3><p>These findings describe the page when it was scanned. Prices, selections, and page content may have changed since then.</p><h3>Analysis limits</h3><ul>{imported!.report.limitations.map(item => <li key={item}>{item}</li>)}</ul><button className="secondary-button" onClick={() => navigate('install')}><PanelRight size={16} />Inspect a live page</button></section>}
         </div>

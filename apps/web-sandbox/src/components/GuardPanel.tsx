@@ -1,20 +1,44 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { ShieldCheck, RotateCcw, ArrowRight, Info, LockKeyhole, CircleCheck } from 'lucide-react';
 import type { AuditReport, FinancialCommitment } from '@clearview/analyzer';
 import { ReceiptCard } from './ReceiptCard';
 import { FindingItem } from './FindingItem';
 import type { LocateSource, SourceLocateError } from './SourceLocateButton';
 const dollars = (amount: number) => amount.toLocaleString('en-US', {style:'currency',currency:'USD'});
+const FINDINGS_BATCH_SIZE = 10;
 
 export function GuardPanel({ report, baseline, verifiedRemovals, selectedOptions, onReview, onRevert, onLocate, locateError, readOnly = false, error }: {
   report: AuditReport | null; baseline: AuditReport | null; onReview: () => void; onRevert: () => void;
   onLocate?: LocateSource; locateError?: SourceLocateError | null; readOnly?: boolean; error: string; verifiedRemovals: FinancialCommitment[]; selectedOptions: FinancialCommitment[];
 }) {
   const [filter, setFilter] = useState<'all' | 'money' | 'access'>('all');
+  const [visibleCount, setVisibleCount] = useState(FINDINGS_BATCH_SIZE);
+  const feed = useRef<HTMLDivElement>(null);
+  const pendingFocus = useRef<{ id: string; trigger: HTMLButtonElement } | null>(null);
+  const selectFilter = (next: typeof filter) => {
+    if (next === filter) return;
+    pendingFocus.current = null;
+    setFilter(next);
+    setVisibleCount(FINDINGS_BATCH_SIZE);
+  };
   const tabs = [['all','All issues'],['money','Charges & choices'],['access','Reading & controls']] as const;
   const active = report?.safeModeActive ?? false;
   const fullApply = report?.repairState === 'active' && report.repairSummary.skipped === 0 && report.repairSummary.conflicted === 0;
   const filtered = report?.findings.filter(item => filter === 'all' || (filter === 'access' ? item.category === 'accessibility' : item.category !== 'accessibility')) ?? [];
+  const visible = filtered.slice(0, visibleCount);
+  const nextBatch = Math.min(FINDINGS_BATCH_SIZE, filtered.length - visible.length);
+  // Only an explicit Show more action owns this focus move. Passive scans make
+  // fresh report objects, so they must not reset the batch or replay focus.
+  useLayoutEffect(() => {
+    const request = pendingFocus.current;
+    pendingFocus.current = null;
+    if (!request || (document.activeElement !== request.trigger && (request.trigger.isConnected || document.activeElement !== document.body))) return;
+    const article = Array.from(feed.current?.querySelectorAll<HTMLElement>('.finding') ?? []).find(item => item.dataset.findingId === request.id);
+    const heading = article?.querySelector('h4');
+    if (!heading) return;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: 'start', inline: 'nearest', behavior: 'instant' });
+  }, [visibleCount, filter, report]);
   const repairable = report?.findings.filter(item => item.isAutoRepairable).length ?? 0;
   const money = report?.findings.filter(item => item.category !== 'accessibility').length ?? 0;
   const barriers = report?.findings.filter(item => item.category === 'accessibility').length ?? 0;
@@ -39,9 +63,14 @@ export function GuardPanel({ report, baseline, verifiedRemovals, selectedOptions
       </section>}
       {report && <ReceiptCard report={report} baseline={baseline} verifiedRemovals={verifiedRemovals} selectedOptions={selectedOptions} onLocate={onLocate} locateError={locateError} />}
       <section className="audit-section" aria-labelledby="audit-heading"><div className="audit-heading"><h3 id="audit-heading">Issues to review <span aria-live="polite">{report ? filter === 'all' ? report.summary.totalFindings : filtered.length + ' of ' + report.summary.totalFindings : '—'}</span></h3></div>
-        <div className="filter-tabs" role="group" aria-label="Filter page issues">{tabs.map(([id,label]) => <button key={id} onClick={() => setFilter(id)} aria-pressed={filter === id}>{label}</button>)}</div>
+        <div className="filter-tabs" role="group" aria-label="Filter page issues">{tabs.map(([id,label]) => <button key={id} onClick={() => selectFilter(id)} aria-pressed={filter === id}>{label}</button>)}</div>
         {onLocate && filtered.length > 0 && <p className="findings-help">Find on Page locates an item. It does not fix it or change a charge.</p>}
-        <div className="findings-feed">{!report ? <p className="feed-empty">{error ? 'We could not finish this check. Resolve the error and try again.' : 'Checking the sample page…'}</p> : filtered.length ? filtered.map(finding => <FindingItem key={finding.id} finding={finding} onLocate={onLocate} locateError={locateError} />) : <div className="feed-empty"><Info size={25} aria-hidden="true" /><strong>No matching issues in this view</strong><p>These checks cannot find every issue. Always review the final terms.</p>{filter !== 'all' && <button className="text-link" onClick={() => setFilter('all')}>Show all issues <ArrowRight size={18} aria-hidden="true" /></button>}</div>}</div>
+        {filtered.length > FINDINGS_BATCH_SIZE && <p className="findings-progress" role="status" aria-atomic="true">Showing {visible.length} of {filtered.length} issues</p>}
+        <div ref={feed} className="findings-feed">{!report ? <p className="feed-empty">{error ? 'We could not finish this check. Resolve the error and try again.' : 'Checking the sample page…'}</p> : filtered.length ? visible.map(finding => <FindingItem key={finding.id} finding={finding} onLocate={onLocate} locateError={locateError} />) : <div className="feed-empty"><Info size={25} aria-hidden="true" /><strong>No matching issues in this view</strong><p>These checks cannot find every issue. Always review the final terms.</p>{filter !== 'all' && <button className="text-link" onClick={() => selectFilter('all')}>Show all issues <ArrowRight size={18} aria-hidden="true" /></button>}</div>}</div>
+        {nextBatch > 0 && <button className="secondary-button findings-more" onClick={event => {
+          pendingFocus.current = document.activeElement === event.currentTarget ? { id: filtered[visible.length].id, trigger: event.currentTarget } : null;
+          setVisibleCount(visible.length + FINDINGS_BATCH_SIZE);
+        }}>Show {nextBatch} more {nextBatch === 1 ? 'issue' : 'issues'}<ArrowRight size={18} aria-hidden="true" /></button>}
       </section>
       {report && <details className="technical-summary"><summary>Technical rule details</summary><p>Trust score: {report.summary.trustScore}/100. Accessibility score: {report.summary.accessibilityScore}/100. These scores describe selected automated checks. They are not certification.</p><p>Several findings can refer to the same page element.</p></details>}
     </div>
