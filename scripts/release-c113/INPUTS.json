@@ -1,0 +1,498 @@
+{
+  "version": 1,
+  "sourceRevision": "aae39b0bf26f550bb68de3bbd4323421f0ba9858",
+  "predecessorRevision": "cccd876fed9b7169462b266a354ddd4ec7418539",
+  "ciRun": 47025123234,
+  "ciBuildArtifact": {
+    "id": 15680538539,
+    "sha256": "005e30c0ed9bf4eaece841b1f19dc85b94020e41dd504368f005e8ec994db90d"
+  },
+  "extensionBuild": "cv-0b57f5dc1970432c",
+  "allowedCandidateOrigin": "https://clearview-2pqq88k8u-kartikeya-lathi.vercel.app",
+  "archive": {
+    "file": "release-inputs.zip",
+    "bytes": 7412849,
+    "sha256": "bc86af1e33172398746f9e6742c0bbd793539e665bf307f352eb8928e6cc96b2"
+  },
+  "files": {
+    "work/goal-cycle-113/release/release-check.mjs": {
+      "bytes": 22638,
+      "sha256": "4f07e69484d6b1e9ddc3e7bf001d664f9a18ee7e24bc5d3fa77d36701c4a39a3"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/config.json": {
+      "bytes": 1134,
+      "sha256": "b343fd1c4bfd5e97f78ad33db5b0bca6b2bc996014e0687c02b7d2be5d845733"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/release-manifest.json": {
+      "bytes": 7828,
+      "sha256": "2eaf6b71338da0d9cad23342991d00a0204dd3c99dc9065851180ad290240b74"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/THIRD_PARTY_NOTICES.txt": {
+      "bytes": 22393,
+      "sha256": "719a0aab18279bc9e42090fa84fb7aae9f72c58fb501d6fb77a2f61fe26e91ff"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/art/electric-meter.webp": {
+      "bytes": 63052,
+      "sha256": "b31f944fe8927ab693a33ef4ebb5352071cc1ec87f83d8ea009baf56460baf3f"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/art/folded-receipt.webp": {
+      "bytes": 36280,
+      "sha256": "e336f7a91d515cad0f09befa7d09750f972c535b89c094182903ca68d1f5b1a4"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/art/inspection-frame.webp": {
+      "bytes": 48390,
+      "sha256": "08de0ea533e1373c4cb260cdd6bb4be8bd18e786c463891e3ab568d1d5d06487"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/art/intro-background.webp": {
+      "bytes": 58150,
+      "sha256": "221715bb4ea6f7deedd7c6ce8b97a0e709e3e2496c1332355c645ac1bcc2a609"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/art/intro-frame.webp": {
+      "bytes": 52120,
+      "sha256": "e8b7ab316124e7716876d2c3dc111059c499072232ee97c88c6ca8666e096ea0"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/art/intro-receipt.webp": {
+      "bytes": 45132,
+      "sha256": "2e3f640618ee6e219706ec7aee363451b8671cc6ea7115491c7f2b098fcdd68f"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/art/magnifier.webp": {
+      "bytes": 55930,
+      "sha256": "a45fdfe125790c367e2bbcd56af435fb42bebcd5cf42abb81df0ea2840b52f68"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/art/medical-clipboard.webp": {
+      "bytes": 36172,
+      "sha256": "8d21f6f92338cac1761ea976aad18071f402f26e6bac37937fb3911852419e54"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/art/router.webp": {
+      "bytes": 46034,
+      "sha256": "7be3ecddb1f5a051f603c4b2aee9aea5581c5869fbf66c260ec8efde7c25543c"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/assets/index-BgfWeDgK.css": {
+      "bytes": 45491,
+      "sha256": "995e4450dd8461bb69ad68f78f880b5439b47ff945d01d12405e4dc0fb25927e"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/assets/index-CrFjRdvU.js": {
+      "bytes": 366565,
+      "sha256": "9888a1101b7364eb62839f3d058667ce068a1de25c4533d131ae89a26a0f65e1"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/assets/index-f-t2bvoD.js": {
+      "bytes": 365971,
+      "sha256": "28ebb3aec0c2bc29f48a8d3922a39264ff6c1a454eb5a16543c9b054676000a9"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/downloads/clearview-extension-0b57f5dc1970432cbf0eb168c738bfca9332f94e4d19d321b80abe6a9439b6e4.zip": {
+      "bytes": 466016,
+      "sha256": "cecc9a0351acac7c39f40d59cf4989deabec01aa8336ac542122558a11996843"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/downloads/clearview-extension-bd7091026d556bc101c4b807ac8f7afbb7c1d7c476e7ead6c5b1cf8a5dcd3278.zip": {
+      "bytes": 466333,
+      "sha256": "2bb39739d4278598a64a4b7fe4f092f8534743906d87f358fb18b24e212b41fc"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/downloads/clearview-extension-release.json": {
+      "bytes": 371,
+      "sha256": "6a730e87b293a00d997b22fe7195e50a3e26bc2289bbe4d0bd59821e811ce3ac"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/downloads/clearview-extension.zip": {
+      "bytes": 466016,
+      "sha256": "cecc9a0351acac7c39f40d59cf4989deabec01aa8336ac542122558a11996843"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/favicon.svg": {
+      "bytes": 348,
+      "sha256": "dbb2919b270109d1e66057da62a7c678e239e54b94d953ff2ed3c85910e05a71"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/fonts/IBM-Plex-OFL.txt": {
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/fonts/IBMPlexMono-400.woff2": {
+      "bytes": 14648,
+      "sha256": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/fonts/IBMPlexMono-500.woff2": {
+      "bytes": 14904,
+      "sha256": "6e618344335cc436ffd25deba4f4cb5a60ca6c3a4832e67f236ca43922f74eea"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/fonts/IBMPlexMono-600.woff2": {
+      "bytes": 15588,
+      "sha256": "cecb8f0bc58b996a828bc0a23e2814e4acec33f0f531adf565c0248e242061e1"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/fonts/IBMPlexSans-400.woff2": {
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/fonts/IBMPlexSans-500.woff2": {
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/fonts/IBMPlexSans-600.woff2": {
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/fonts/IBMPlexSans-700.woff2": {
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/fonts/Inter-OFL.txt": {
+      "bytes": 4377,
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/fonts/Inter-latin.woff2": {
+      "bytes": 48256,
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/fonts/Manrope-OFL.txt": {
+      "bytes": 4386,
+      "sha256": "d6a309fcfb963d329a93baf9df66fa5f3c23a4be2b5f67edf24d6cafecde12ac"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/fonts/Manrope-Variable.ttf": {
+      "bytes": 164700,
+      "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/fonts/Manrope-Variable.woff2": {
+      "bytes": 53824,
+      "sha256": "af9e02c20829b5559efe9ffe337ec3711e3034bab476759e2fa85528bdf21147"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/fonts/ibm-plex.css": {
+      "bytes": 2654,
+      "sha256": "ee78818f962ac88f7d4dd59ad4f72e874ba97c90f1c26602015229b4a2ff12d8"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/index.html": {
+      "bytes": 1872,
+      "sha256": "853e1b3b3f1dbc201bc34d26089f63f9ccebf2482d9ece7a82772bc43054162f"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/review/applied-2026-12-01.jpg": {
+      "bytes": 148999,
+      "sha256": "111148f8bfe559305af2f7b7979ba15c6a33279733e4dc57872f3b4788223e14"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/review/applied.png": {
+      "bytes": 214408,
+      "sha256": "d7a2b09acf1ecae1688f8465b7434eec5267d36005a10ec8238a640f3578e66b"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/review/capture.json": {
+      "bytes": 1311,
+      "sha256": "ab537d3d469fc1dfee4250a2de1ff92293f4e5d9f021ab96a6820255f60cedfe"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/review/index.html": {
+      "bytes": 12123,
+      "sha256": "a229cea083fbdf128daf84882f74c46880b4f8259cf9da28213ddf4ab250d7ef"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/review/review-2026-12-01.jpg": {
+      "bytes": 101947,
+      "sha256": "769bcd410787673a0fd08ca24a22301a3c109d588953f9e59aaae5320f7c64c0"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/review/review.png": {
+      "bytes": 244380,
+      "sha256": "9b5efe892f2cd8cc1de088bf632c7113bccf256001aae2193720309739616f5a"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/review/workspace-2026-12-01.jpg": {
+      "bytes": 135874,
+      "sha256": "6e776ab11c4ff154098fd634b37b8cec8669edbdd5007c06d6166b5d31164310"
+    },
+    "work/release-c113-inputs/candidate/.vercel/output/static/review/workspace.png": {
+      "bytes": 207642,
+      "sha256": "a4d0832c5575a168b3cdda19c4b9ebd6748f4f856cfaa8768157b8de5891a63e"
+    },
+    "work/release-c113-inputs/extension/THIRD_PARTY_NOTICES.txt": {
+      "bytes": 22024,
+      "sha256": "e2cdf4cae9d8164ed13cf37e189f76a21671d774289cb1bdcc6d7e52c49e0bd4"
+    },
+    "work/release-c113-inputs/extension/assets/index-CHURixHx.css": {
+      "bytes": 22949,
+      "sha256": "ee786d82773df2e98ceb38714f4e6cca52c690f34726978cb219f795b64a84c9"
+    },
+    "work/release-c113-inputs/extension/assets/index-Dy4ABDhy.js": {
+      "bytes": 286602,
+      "sha256": "1309b8997ef7b09fa7c85547439ab01b85cb6327dc55e9f715157f5eba79870e"
+    },
+    "work/release-c113-inputs/extension/background.js": {
+      "bytes": 5204,
+      "sha256": "90a0654c8ac23b64e9eeb22b041ed19f8537cce448ce43ddb9a6b6f1c9ff2a73"
+    },
+    "work/release-c113-inputs/extension/contentScript.js": {
+      "bytes": 54137,
+      "sha256": "d8f50664d8926b303f1d054d4ec56bfbdb91bb1c42f63070b376408278038f0a"
+    },
+    "work/release-c113-inputs/extension/fonts/IBM-Plex-NOTICE.txt": {
+      "bytes": 886,
+      "sha256": "1683471c82b2c706d9fb7aec8132ba36e27b586d7bb3974db547995bbb9c9a07"
+    },
+    "work/release-c113-inputs/extension/fonts/IBM-Plex-OFL.txt": {
+      "bytes": 4363,
+      "sha256": "37784b44044a4ffd9256702b7c0982c37e5c8887ba90c6dca0479aea93dc898d"
+    },
+    "work/release-c113-inputs/extension/fonts/IBMPlexMono-400.woff2": {
+      "bytes": 14648,
+      "sha256": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f"
+    },
+    "work/release-c113-inputs/extension/fonts/IBMPlexMono-500.woff2": {
+      "bytes": 14904,
+      "sha256": "6e618344335cc436ffd25deba4f4cb5a60ca6c3a4832e67f236ca43922f74eea"
+    },
+    "work/release-c113-inputs/extension/fonts/IBMPlexMono-600.woff2": {
+      "bytes": 15588,
+      "sha256": "cecb8f0bc58b996a828bc0a23e2814e4acec33f0f531adf565c0248e242061e1"
+    },
+    "work/release-c113-inputs/extension/fonts/IBMPlexSans-400.woff2": {
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    "work/release-c113-inputs/extension/fonts/IBMPlexSans-500.woff2": {
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    "work/release-c113-inputs/extension/fonts/IBMPlexSans-600.woff2": {
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    "work/release-c113-inputs/extension/fonts/IBMPlexSans-700.woff2": {
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    "work/release-c113-inputs/extension/fonts/Inter-OFL.txt": {
+      "bytes": 4377,
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+    },
+    "work/release-c113-inputs/extension/fonts/Inter-latin.woff2": {
+      "bytes": 48256,
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    },
+    "work/release-c113-inputs/extension/fonts/Manrope-OFL.txt": {
+      "bytes": 4386,
+      "sha256": "d6a309fcfb963d329a93baf9df66fa5f3c23a4be2b5f67edf24d6cafecde12ac"
+    },
+    "work/release-c113-inputs/extension/fonts/Manrope-Variable.woff2": {
+      "bytes": 53824,
+      "sha256": "af9e02c20829b5559efe9ffe337ec3711e3034bab476759e2fa85528bdf21147"
+    },
+    "work/release-c113-inputs/extension/fonts/ibm-plex.css": {
+      "bytes": 2594,
+      "sha256": "a62d629910a60c2398dc795682c1f7aef14f88d3fba002b91d001ab2700afc14"
+    },
+    "work/release-c113-inputs/extension/icons/icon-128.png": {
+      "bytes": 1732,
+      "sha256": "1b822b3ea5446c494dbf1efbcd5a132265dacd65c280aa769abb985c0e31ce0f"
+    },
+    "work/release-c113-inputs/extension/icons/icon-16.png": {
+      "bytes": 326,
+      "sha256": "9f5f0df6730f85f8a6abe07e5fe5405bd6e4e1332bef9e72c947dd03f77ca12e"
+    },
+    "work/release-c113-inputs/extension/icons/icon-32.png": {
+      "bytes": 539,
+      "sha256": "a2a0907b78a6bbaa76cd0f91280333d6432dba604e908c60964a89dd412667db"
+    },
+    "work/release-c113-inputs/extension/icons/icon-48.png": {
+      "bytes": 741,
+      "sha256": "fa84b12d9b21e67c575737cbb4d88947fc7d8e02c4d9eac73529d9fd22716d42"
+    },
+    "work/release-c113-inputs/extension/index.html": {
+      "bytes": 367,
+      "sha256": "25ebe83fcc2edfcbf0e3f668f9087c0ec5886138381256728397e642c3e64eda"
+    },
+    "work/release-c113-inputs/extension/manifest.json": {
+      "bytes": 804,
+      "sha256": "9ae99ab78911538cf3e425894ec9a299fc64723753add5dce6edff22a5833130"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/config.json": {
+      "bytes": 1134,
+      "sha256": "b343fd1c4bfd5e97f78ad33db5b0bca6b2bc996014e0687c02b7d2be5d845733"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/release-manifest.json": {
+      "bytes": 12820,
+      "sha256": "cd31e1dbcfbfca4fa1987c3fb851cc3b40a921d98c6744e8f128cd06126db738"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/THIRD_PARTY_NOTICES.txt": {
+      "bytes": 22393,
+      "sha256": "719a0aab18279bc9e42090fa84fb7aae9f72c58fb501d6fb77a2f61fe26e91ff"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/art/electric-meter.webp": {
+      "bytes": 63052,
+      "sha256": "b31f944fe8927ab693a33ef4ebb5352071cc1ec87f83d8ea009baf56460baf3f"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/art/folded-receipt.webp": {
+      "bytes": 36280,
+      "sha256": "e336f7a91d515cad0f09befa7d09750f972c535b89c094182903ca68d1f5b1a4"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/art/inspection-frame.webp": {
+      "bytes": 48390,
+      "sha256": "08de0ea533e1373c4cb260cdd6bb4be8bd18e786c463891e3ab568d1d5d06487"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/art/intro-background.webp": {
+      "bytes": 58150,
+      "sha256": "221715bb4ea6f7deedd7c6ce8b97a0e709e3e2496c1332355c645ac1bcc2a609"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/art/intro-frame.webp": {
+      "bytes": 52120,
+      "sha256": "e8b7ab316124e7716876d2c3dc111059c499072232ee97c88c6ca8666e096ea0"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/art/intro-receipt.webp": {
+      "bytes": 45132,
+      "sha256": "2e3f640618ee6e219706ec7aee363451b8671cc6ea7115491c7f2b098fcdd68f"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/art/magnifier.webp": {
+      "bytes": 55930,
+      "sha256": "a45fdfe125790c367e2bbcd56af435fb42bebcd5cf42abb81df0ea2840b52f68"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/art/medical-clipboard.webp": {
+      "bytes": 36172,
+      "sha256": "8d21f6f92338cac1761ea976aad18071f402f26e6bac37937fb3911852419e54"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/art/router.webp": {
+      "bytes": 46034,
+      "sha256": "7be3ecddb1f5a051f603c4b2aee9aea5581c5869fbf66c260ec8efde7c25543c"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/assets/index-BgaC24S2.js": {
+      "bytes": 365437,
+      "sha256": "d4ea553025aafc64f7d051525807b5387524cac194034e2f33f4d4309658c0d2"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/assets/index-BgfWeDgK.css": {
+      "bytes": 45491,
+      "sha256": "995e4450dd8461bb69ad68f78f880b5439b47ff945d01d12405e4dc0fb25927e"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/assets/index-f-t2bvoD.js": {
+      "bytes": 365971,
+      "sha256": "28ebb3aec0c2bc29f48a8d3922a39264ff6c1a454eb5a16543c9b054676000a9"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/assets/index-s9rmVLK4.css": {
+      "bytes": 45435,
+      "sha256": "f492c138abfe889eb29d21988dc4c2bfde029d654a5aff74b47c0bf0267779f2"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/downloads/clearview-extension-bd7091026d556bc101c4b807ac8f7afbb7c1d7c476e7ead6c5b1cf8a5dcd3278.zip": {
+      "bytes": 466333,
+      "sha256": "2bb39739d4278598a64a4b7fe4f092f8534743906d87f358fb18b24e212b41fc"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/downloads/clearview-extension-f260b345e2f79733ff21d2404fb4f556367f8a5fdd7cecefc19156ffde4094f8.zip": {
+      "bytes": 466102,
+      "sha256": "8d9e5684bfc61dc012898193b5e5b5da5cf8c6049fe988488a407d443e39eb67"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/downloads/clearview-extension-release.json": {
+      "bytes": 371,
+      "sha256": "05c4e69dc494e62fd6178c99b53a77e7a7d474be263e8ef63aeb5800b4efd02d"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/downloads/clearview-extension.zip": {
+      "bytes": 466333,
+      "sha256": "2bb39739d4278598a64a4b7fe4f092f8534743906d87f358fb18b24e212b41fc"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/favicon.svg": {
+      "bytes": 348,
+      "sha256": "dbb2919b270109d1e66057da62a7c678e239e54b94d953ff2ed3c85910e05a71"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/fonts/IBM-Plex-OFL.txt": {
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/fonts/IBMPlexMono-400.woff2": {
+      "bytes": 14648,
+      "sha256": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/fonts/IBMPlexMono-500.woff2": {
+      "bytes": 14904,
+      "sha256": "6e618344335cc436ffd25deba4f4cb5a60ca6c3a4832e67f236ca43922f74eea"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/fonts/IBMPlexMono-600.woff2": {
+      "bytes": 15588,
+      "sha256": "cecb8f0bc58b996a828bc0a23e2814e4acec33f0f531adf565c0248e242061e1"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/fonts/IBMPlexSans-400.woff2": {
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/fonts/IBMPlexSans-500.woff2": {
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/fonts/IBMPlexSans-600.woff2": {
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/fonts/IBMPlexSans-700.woff2": {
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/fonts/Inter-OFL.txt": {
+      "bytes": 4377,
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/fonts/Inter-latin.woff2": {
+      "bytes": 48256,
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/fonts/Manrope-OFL.txt": {
+      "bytes": 4386,
+      "sha256": "d6a309fcfb963d329a93baf9df66fa5f3c23a4be2b5f67edf24d6cafecde12ac"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/fonts/Manrope-Variable.ttf": {
+      "bytes": 164700,
+      "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/fonts/Manrope-Variable.woff2": {
+      "bytes": 53824,
+      "sha256": "af9e02c20829b5559efe9ffe337ec3711e3034bab476759e2fa85528bdf21147"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/fonts/ibm-plex.css": {
+      "bytes": 2654,
+      "sha256": "ee78818f962ac88f7d4dd59ad4f72e874ba97c90f1c26602015229b4a2ff12d8"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/index.html": {
+      "bytes": 1872,
+      "sha256": "982b6e5ec17ee8c4ccbeb41b070700e4e9ace76a92ee7c946f6db107b8da86df"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/review/applied-2026-12-01.jpg": {
+      "bytes": 148999,
+      "sha256": "111148f8bfe559305af2f7b7979ba15c6a33279733e4dc57872f3b4788223e14"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/review/applied.png": {
+      "bytes": 214408,
+      "sha256": "d7a2b09acf1ecae1688f8465b7434eec5267d36005a10ec8238a640f3578e66b"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/review/capture.json": {
+      "bytes": 1311,
+      "sha256": "ab537d3d469fc1dfee4250a2de1ff92293f4e5d9f021ab96a6820255f60cedfe"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/review/index.html": {
+      "bytes": 12170,
+      "sha256": "d1914937a65de10300eabbcd1e8f86fcd82d04d9097f60fa259baf656db44381"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/review/review-2026-12-01.jpg": {
+      "bytes": 101947,
+      "sha256": "769bcd410787673a0fd08ca24a22301a3c109d588953f9e59aaae5320f7c64c0"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/review/review.png": {
+      "bytes": 244380,
+      "sha256": "9b5efe892f2cd8cc1de088bf632c7113bccf256001aae2193720309739616f5a"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/review/workspace-2026-12-01.jpg": {
+      "bytes": 135874,
+      "sha256": "6e776ab11c4ff154098fd634b37b8cec8669edbdd5007c06d6166b5d31164310"
+    },
+    "work/release-c113-inputs/previous/.vercel/output/static/review/workspace.png": {
+      "bytes": 207642,
+      "sha256": "a4d0832c5575a168b3cdda19c4b9ebd6748f4f856cfaa8768157b8de5891a63e"
+    }
+  },
+  "sourceHelpers": {
+    "scripts/package-extension.mjs": "b20f69acd7165a777b4648d159e9f0204a2f1724046696f1cb15ecebc6ed00b6",
+    "scripts/extension-identity.mjs": "5157eed5e256ffbf543c7f4210d1e80f9e5bf6b3ae35b7bd1407b950b61a4dab",
+    "package.json": "3e3ab17284460db48292941470a92ad718bdbea31d667a4055bcc667aee40184",
+    "package-lock.json": "aa2d3075e78129eeddfe4306d8ba88bcc1b031e01af6ddae7a8cc747f5960f3b"
+  },
+  "scope": "Exact frozen C113 delivery: four reviewed C108 CRLF resources; all other CI build bytes unchanged. Complete C108 predecessor and exact tested extension. Application source unchanged. Windows local admission failures remain failures.",
+  "localBindingSha256": "151b9b085b911ea4594adaa63b9d0a4725449214ed5a4ebca051d313260a7b92",
+  "deployment": {
+    "id": "dpl_54JcuCH4id8Lyk2xHkBCzaF99hGv",
+    "readyState": "READY",
+    "automaticAliasPromotion": false
+  },
+  "prePromotionHttp": [
+    {
+      "origin": "https://clearview-2pqq88k8u-kartikeya-lathi.vercel.app",
+      "status": 302,
+      "redirectHost": "vercel.com",
+      "redirectPath": "/sso-api",
+      "scope": "Protected; not used for runtime verification"
+    },
+    {
+      "origin": "https://clearview-brown.vercel.app",
+      "status": 200,
+      "sha256": "982b6e5ec17ee8c4ccbeb41b070700e4e9ace76a92ee7c946f6db107b8da86df"
+    }
+  ]
+}
