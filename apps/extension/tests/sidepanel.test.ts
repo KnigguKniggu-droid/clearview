@@ -2125,7 +2125,7 @@ it('retains verified extra amounts as historical evidence after failed Restore, 
   expect(document.querySelector('.removed-extras .receipt-status')?.textContent).toBe('Recorded as unchecked at the last scan');
   expect(document.querySelector('.removed-extras s')?.textContent).toBe(extra.amountText);
   expect(document.querySelector('.removed-extras .exclusion')?.textContent).toBe('Last-scan note: Option is not selected or is only suggested.');
-  expect(document.querySelector('.empty-line')?.textContent).toContain('No fixed USD charges identified in the last scan.');
+  expect(document.querySelector('.empty-line')?.textContent).toContain('No fixed US-dollar charges identified in the last scan.');
 });
 
 it.each(['STALE_REPORT', 'timeout'] as const)('scopes an unresolved Apply review and selected extra to the previous scan (%s)', async failure => {

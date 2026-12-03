@@ -58,3 +58,12 @@ jobs:
             work/goal-cycle-38/browser/issue-counts-*/receipt.json
             work/goal-cycle-38/browser/issue-counts-*/*.png
             work/goal-cycle-38/browser/issue-counts-*/run.log
+      - name: Upload verified build
+        if: success()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: verified-build
+          if-no-files-found: error
+          path: |
+            apps/web-sandbox/dist/
+            apps/extension/dist/
