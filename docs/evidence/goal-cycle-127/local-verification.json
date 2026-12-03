@@ -1,0 +1,374 @@
+{
+  "sourceRevision": "7427d32410c0f921bbf04c07d5f612e531970b9a",
+  "localBuild": "cv-2fcb10273d3c8984",
+  "rootVerify": {
+    "exitCodeObservedByRoot": 0,
+    "workspaceTests": [
+      612,
+      62,
+      416
+    ],
+    "deploymentTests": 29,
+    "total": 1119,
+    "logSha256": "38af4a219d854f85293eb9f73ac7d9b129bd4e33b1d0a0efdf26ddcf4c804214"
+  },
+  "unpackedChromium": [
+    {
+      "width": 420,
+      "height": 900,
+      "receiptSha256": "a581cdf3fe725615d8062b9b8914fb5b3942c309ee42dd165397ed686d1b5290",
+      "cases": [
+        {
+          "name": "actual-apply-lost-response",
+          "sourceOptionChecked": false,
+          "focus": {
+            "primary": false,
+            "recovery": true,
+            "help": false,
+            "body": false
+          },
+          "geometry": {
+            "firstSettled": {
+              "ring": {
+                "left": 27,
+                "top": 418.21875,
+                "right": 393,
+                "bottom": 482.21875
+              },
+              "clip": {
+                "left": 0,
+                "top": 0,
+                "right": 420,
+                "bottom": 900
+              },
+              "inside": true
+            },
+            "afterTwoAnimationFrames": {
+              "ring": {
+                "left": 27,
+                "top": 418.21875,
+                "right": 393,
+                "bottom": 482.21875
+              },
+              "clip": {
+                "left": 0,
+                "top": 0,
+                "right": 420,
+                "bottom": 900
+              },
+              "inside": true
+            }
+          }
+        },
+        {
+          "name": "actual-restore-lost-response",
+          "sourceOptionChecked": true,
+          "focus": {
+            "primary": false,
+            "recovery": true,
+            "help": false,
+            "body": false
+          },
+          "geometry": {
+            "firstSettled": {
+              "ring": {
+                "left": 27,
+                "top": 835.640625,
+                "right": 393,
+                "bottom": 899.640625
+              },
+              "clip": {
+                "left": 0,
+                "top": 0,
+                "right": 420,
+                "bottom": 900
+              },
+              "inside": true
+            },
+            "afterTwoAnimationFrames": {
+              "ring": {
+                "left": 27,
+                "top": 835.640625,
+                "right": 393,
+                "bottom": 899.640625
+              },
+              "clip": {
+                "left": 0,
+                "top": 0,
+                "right": 420,
+                "bottom": 900
+              },
+              "inside": true
+            }
+          }
+        },
+        {
+          "name": "successful-restore-focus",
+          "sourceOptionChecked": true,
+          "focus": {
+            "primary": true,
+            "recovery": false,
+            "help": false,
+            "body": false
+          },
+          "geometry": {}
+        },
+        {
+          "name": "restore-preserves-later-help-focus",
+          "sourceOptionChecked": true,
+          "focus": {
+            "primary": false,
+            "recovery": false,
+            "help": true,
+            "body": false
+          },
+          "geometry": {}
+        }
+      ],
+      "ownedContextAndServerClosed": true,
+      "cleanupErrors": [],
+      "inputAndDistHashesUnchanged": true,
+      "restoreScreenshotSha256": "dc41cea781e7d0c5f6d4619d6fc45e891a93aa47306c07dba590e674276a5206"
+    },
+    {
+      "width": 320,
+      "height": 900,
+      "receiptSha256": "c727e161e1d4ab7c86f7d026c050849d635f20d2b9c54687da1ba9be7fa65101",
+      "cases": [
+        {
+          "name": "actual-apply-lost-response",
+          "sourceOptionChecked": false,
+          "focus": {
+            "primary": false,
+            "recovery": true,
+            "help": false,
+            "body": false
+          },
+          "geometry": {
+            "firstSettled": {
+              "ring": {
+                "left": 25,
+                "top": 417.96875,
+                "right": 295,
+                "bottom": 481.96875
+              },
+              "clip": {
+                "left": 0,
+                "top": 0,
+                "right": 320,
+                "bottom": 900
+              },
+              "inside": true
+            },
+            "afterTwoAnimationFrames": {
+              "ring": {
+                "left": 25,
+                "top": 417.96875,
+                "right": 295,
+                "bottom": 481.96875
+              },
+              "clip": {
+                "left": 0,
+                "top": 0,
+                "right": 320,
+                "bottom": 900
+              },
+              "inside": true
+            }
+          }
+        },
+        {
+          "name": "actual-restore-lost-response",
+          "sourceOptionChecked": true,
+          "focus": {
+            "primary": false,
+            "recovery": true,
+            "help": false,
+            "body": false
+          },
+          "geometry": {
+            "firstSettled": {
+              "ring": {
+                "left": 25,
+                "top": 418.203125,
+                "right": 295,
+                "bottom": 482.203125
+              },
+              "clip": {
+                "left": 0,
+                "top": 0,
+                "right": 320,
+                "bottom": 900
+              },
+              "inside": true
+            },
+            "afterTwoAnimationFrames": {
+              "ring": {
+                "left": 25,
+                "top": 418.203125,
+                "right": 295,
+                "bottom": 482.203125
+              },
+              "clip": {
+                "left": 0,
+                "top": 0,
+                "right": 320,
+                "bottom": 900
+              },
+              "inside": true
+            }
+          }
+        },
+        {
+          "name": "successful-restore-focus",
+          "sourceOptionChecked": true,
+          "focus": {
+            "primary": true,
+            "recovery": false,
+            "help": false,
+            "body": false
+          },
+          "geometry": {}
+        },
+        {
+          "name": "restore-preserves-later-help-focus",
+          "sourceOptionChecked": true,
+          "focus": {
+            "primary": false,
+            "recovery": false,
+            "help": true,
+            "body": false
+          },
+          "geometry": {}
+        }
+      ],
+      "ownedContextAndServerClosed": true,
+      "cleanupErrors": [],
+      "inputAndDistHashesUnchanged": true,
+      "restoreScreenshotSha256": "9aa376982f597d1744518145e8663f6501b7dcba5536f15fbc9b5eca63f255c7"
+    },
+    {
+      "width": 768,
+      "height": 900,
+      "receiptSha256": "ae39f95fc8c71909505a61dcb2f42e61e6525c12299095615ad2846a9f4b018c",
+      "cases": [
+        {
+          "name": "actual-apply-lost-response",
+          "sourceOptionChecked": false,
+          "focus": {
+            "primary": false,
+            "recovery": true,
+            "help": false,
+            "body": false
+          },
+          "geometry": {
+            "firstSettled": {
+              "ring": {
+                "left": 101,
+                "top": 417.84375,
+                "right": 667,
+                "bottom": 481.84375
+              },
+              "clip": {
+                "left": 0,
+                "top": 0,
+                "right": 768,
+                "bottom": 900
+              },
+              "inside": true
+            },
+            "afterTwoAnimationFrames": {
+              "ring": {
+                "left": 101,
+                "top": 417.84375,
+                "right": 667,
+                "bottom": 481.84375
+              },
+              "clip": {
+                "left": 0,
+                "top": 0,
+                "right": 768,
+                "bottom": 900
+              },
+              "inside": true
+            }
+          }
+        },
+        {
+          "name": "actual-restore-lost-response",
+          "sourceOptionChecked": true,
+          "focus": {
+            "primary": false,
+            "recovery": true,
+            "help": false,
+            "body": false
+          },
+          "geometry": {
+            "firstSettled": {
+              "ring": {
+                "left": 101,
+                "top": 229.46875,
+                "right": 667,
+                "bottom": 293.46875
+              },
+              "clip": {
+                "left": 0,
+                "top": 0,
+                "right": 768,
+                "bottom": 900
+              },
+              "inside": true
+            },
+            "afterTwoAnimationFrames": {
+              "ring": {
+                "left": 101,
+                "top": 229.46875,
+                "right": 667,
+                "bottom": 293.46875
+              },
+              "clip": {
+                "left": 0,
+                "top": 0,
+                "right": 768,
+                "bottom": 900
+              },
+              "inside": true
+            }
+          }
+        },
+        {
+          "name": "successful-restore-focus",
+          "sourceOptionChecked": true,
+          "focus": {
+            "primary": true,
+            "recovery": false,
+            "help": false,
+            "body": false
+          },
+          "geometry": {}
+        },
+        {
+          "name": "restore-preserves-later-help-focus",
+          "sourceOptionChecked": true,
+          "focus": {
+            "primary": false,
+            "recovery": false,
+            "help": true,
+            "body": false
+          },
+          "geometry": {}
+        }
+      ],
+      "ownedContextAndServerClosed": true,
+      "cleanupErrors": [],
+      "inputAndDistHashesUnchanged": true,
+      "restoreScreenshotSha256": "91cc141ec96be24f1ed2895b6185de4a2287b05f722f91062a22df97aca254e8"
+    }
+  ],
+  "rootViewedRestoreScreenshotsAtWidths": [
+    320,
+    420,
+    768
+  ],
+  "scope": "Local fictional page, real unpacked content operations, disclosed lost-response injection and CDP viewport sizes. Not owner Chrome, actual zoom, screen-reader speech or full WCAG acceptance."
+}

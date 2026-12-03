@@ -1,29 +1,27 @@
-# Current release — clearer extension feedback at high zoom
+# Current release — safer recovery and reopenable reports
 
-The [live ClearView app](https://clearview-brown.vercel.app/) serves verified source [`93ba679`](https://github.com/KnigguKniggu-droid/clearview/commit/93ba679f15ffd32e0123ad21a757b9316dcb198a). The current extension build is **cv-35b61ff90841b334**. Production deployment `dpl_8agcxCoZ4dbWZi5CBKGk4Mu8P7gL` is Ready and passed its public browser check.
+The [live ClearView app](https://clearview-brown.vercel.app/) serves verified source [`7427d32`](https://github.com/KnigguKniggu-droid/clearview/commit/7427d32410c0f921bbf04c07d5f612e531970b9a). The public extension build is **cv-29ce13864e48e391**. Deployment `dpl_HNMsxoxNGAK6vz6euS6WNd26mSbG` is Ready in production and passed its public release check.
 
-The extension now places the full charge description above a compact **Find on Page** button. This leaves room for an actionable error when a source is hidden. In the controlled 400% zoom and increased-spacing case, all 73 error-text fragments and the complete focus ring were visible on their first observation. The button remains 52 CSS pixels tall. The full source-specific accessible name remains intact.
-
-Source identity, newer-focus safeguards, explicit financial opt-in and conflict-aware Restore remain unchanged. A rejected Locate does not change a charge. The web sandbox keeps its existing Warm Civic Daylight layout; this release primarily improves the extension.
+If Apply or Restore loses its response, ClearView now marks the previous report as historical and requires a new scan before another change. Restore recovers keyboard focus while preserving later user attention. The full focus ring stays visible. Large saved reports can now export and reopen without losing their evidence or original timestamps.
 
 ## Update the Chrome extension
 
-Use the [installation guide](https://clearview-brown.vercel.app/?view=install) or [verified extension ZIP](https://clearview-brown.vercel.app/downloads/clearview-extension.zip). Replace the unpacked extension files, reload the extension in Chrome, then refresh the inspected page. Confirm **Installed build cv-35b61ff90841b334**. Deploying the website does not update an unpacked installation.
+Use the [installation guide](https://clearview-brown.vercel.app/?view=install) or [verified extension ZIP](https://clearview-brown.vercel.app/downloads/clearview-extension.zip). Replace the unpacked files, reload the extension in Chrome, then refresh the inspected page. Confirm **Installed build cv-29ce13864e48e391**. A website deployment does not update an unpacked installation.
 
-The ZIP is 466,034 bytes. SHA-256: `9035523c0478783ba7101940681d0abf6a5faa1321397a7f8e642afd6e5e355f`.
+The public ZIP is 466,265 bytes. SHA-256: `3771d6a6d59c1f1683c8f7d1b491957d056e5d163b303304c5dbeac6b5737119`.
 
 ## Verification
 
-[Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47049989861) passed all 24 steps. Inspected results include 43 extension feedback checks, 91 extension zoom checks, 241 web zoom checks and 44 receipt readability checks. Independent review verified the artifact and all 484 extracted browser files, then viewed the original feedback and quote images.
+[Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47086866081) passed all 24 steps. The final local release gate passed 1,119 tests, lint, type checks and builds. Independent review found all 11 inspected CI receipts marked PASS and all 666 named checks explicitly passed. Representative actual-zoom screenshots were inspected. No total Playwright case count is inferred from the artifact.
 
-The [loopback gate](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47051471786) and [public gate](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47051764706) each passed 12 steps. Both inspected receipts verify 40 files, eight routes, three expected 404s, and current/C117-document Apply, exact Restore and installation. Financial removal remains off by default. Public ZIP and release metadata bytes match the verified package.
+Real unpacked Chromium tests used a fictional page and deliberately lost two replies after successful content operations. They verified historical amounts, blocked repeated mutations, fresh Scan, exact Restore and later Help focus. Recovery outlines fit at 320, 420 and 768 CSS pixels. The exact CI-built extension passed the same focused behavior and outline check at 420 pixels.
 
-See [cycle notes](GOAL_CYCLE_118.md) and [machine-readable evidence](evidence/goal-cycle-118/release.json). These checks do not establish full WCAG/AAA conformance, assistive-technology speech, representative-user comprehension or arbitrary-site reliability in the owner's installed Chrome.
+Both the loopback and public release gates verified 41 files, eight routes and three expected missing-file 404s. Current and C118 predecessor documents passed review, explicit financial opt-in, Apply, captured-state Restore and installation checks. Public bytes match the verified staged package. Four existing unversioned resources retain their predecessor bytes after strict UTF-8 LF/CRLF equivalence checks. All other delivery files remain CI-identical.
 
-## Retained limits
+See [cycle notes](GOAL_CYCLE_127.md), [local verification](evidence/goal-cycle-127/local-verification.json), and [release evidence](evidence/goal-cycle-127/release.json).
 
-Two earlier candidates failed obsolete quote selectors. A third failed the keyboard filechooser check. The corrected test acknowledges Chromium interception before the same Enter action; both zoom journeys now pass. The exact earlier cancellation cause remains UNKNOWN. Raw CDP chooser-event arrays are empty; Playwright's actual chooser receipt and DOM events provide the passing-path evidence.
+## Limits
 
-The original Google conversation remains preserved. No new critique was obtained because browser access failed and the native alternative stopped on URL verification.
+These tests do not establish arbitrary-site reliability in the owner's installed Chrome, screen-reader speech, representative-user comprehension or full WCAG/AAA conformance. Original Google AI conversation access still returns `Transport closed`; it remains preserved without a replacement conversation or new critique.
 
-The private film remains the separate 121.4-second, 1080p60 C116 candidate with unchanged Liam audio. The first capture rehearsal stopped on floating-point zoom equality. The corrected second rehearsal reached real Scan and Find on Page, then failed target visibility. The source and inspector were sharing a window, so one resize invalidated the other intended size. Separate capture windows are planned. A passing rehearsal, native capture and full-film review are still pending. Public video hosting and final submission remain separate decisions.
+The separate private film is 124.333 seconds at 1080p60 with Liam narration. A full muted browser playback completed with five reported dropped frames. Listening, continuous human motion acceptance and the strict house motion target remain open. Public video hosting and final Devpost submission remain separately pending authorization and eligibility confirmation.
