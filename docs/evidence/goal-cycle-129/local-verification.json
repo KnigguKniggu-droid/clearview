@@ -1,0 +1,120 @@
+{
+  "status": "PASS_LOCAL_VERIFICATION",
+  "sourceRevision": "85f8ade69f78d4110c01820635455398dec658e4",
+  "verify": {
+    "exit": 0,
+    "tests": 1119,
+    "analyzer": 612,
+    "reporting": 62,
+    "extension": 416,
+    "deployment": 29,
+    "logSha256": "8d24ff7ee8c658f6c34e2c85c6356d28f9cb51974a10a34bdd08cfadfab905b3"
+  },
+  "browser": {
+    "casesPassed": 10,
+    "newCases": 2,
+    "adjacentCases": 8,
+    "exit": 0,
+    "logSha256": "f348084760a39185a8f81dc1082c9cf83abee8a465a3bd8b9c1d93b74ee269b9"
+  },
+  "baselinesAndCandidates": [
+    {
+      "label": "baseline320",
+      "path": "work/goal-cycle-129/long-content-audit-02-output/findings-long-content-boun-0728f-ings-remain-usable-at-320px-chromium/long-content-audit.json",
+      "sha256": "b7d66e5afc7c989e6dea983edff334c4293ca7cedc01ca9ee3ca2507fb1b71d9",
+      "assertionErrors": 5,
+      "pageErrors": 0,
+      "metadata": {
+        "method": "Explicit320x1000 CSS viewport at100% browser zoom"
+      }
+    },
+    {
+      "label": "baseline400",
+      "path": "work/goal-cycle-129/long-content-audit-03-output/findings-long-content-boun-31c11--at-actual-400-browser-zoom-chromium/long-content-audit.json",
+      "sha256": "87dad18b2a2a82c4b3690ef10d386ff4919bfba3040d67ee52fbb3d5633554e3",
+      "assertionErrors": 5,
+      "pageErrors": 0,
+      "metadata": {
+        "method": "Fresh isolated Chromium1280x1047 window, viewport:null, actual chrome.tabs.setZoom/getZoom at4, automatic/per-tab; no CSS zoom or viewport override.",
+        "extensionPurpose": "Unmodified existing extension service worker supplies only the Chrome Tabs zoom API.",
+        "manifestSha256": "6389999257a90036da3682d0dc3a1e0e1a6c8e38ef81e3b39e7eba0e530673f9",
+        "initial": {
+          "width": 1264,
+          "height": 952,
+          "dpr": 1,
+          "outerWidth": 1280,
+          "outerHeight": 1047,
+          "scale": 1
+        },
+        "current": {
+          "width": 316,
+          "height": 238,
+          "dpr": 4,
+          "outerWidth": 1280,
+          "outerHeight": 1047,
+          "scale": 1
+        },
+        "zoom": {
+          "factor": 3.9999999999999996,
+          "settings": {
+            "defaultZoomFactor": 1,
+            "mode": "automatic",
+            "scope": "per-tab"
+          }
+        }
+      }
+    },
+    {
+      "label": "candidate320",
+      "path": "work/goal-cycle-129/long-content-candidate-01-output/findings-long-content-boun-0728f-ings-remain-usable-at-320px-chromium/long-content-audit.json",
+      "sha256": "f162e493942c237dba535c35d1d6018533c9724d8bd52ad97cef4ab805d23285",
+      "assertionErrors": 0,
+      "pageErrors": 0,
+      "metadata": {
+        "method": "Explicit320x1000 CSS viewport at100% browser zoom"
+      }
+    },
+    {
+      "label": "candidate400",
+      "path": "work/goal-cycle-129/long-content-candidate-01-output/findings-long-content-boun-31c11--at-actual-400-browser-zoom-chromium/long-content-audit.json",
+      "sha256": "6492c4678faab83ee5953fe5fc49bfbea6a361f40ab77439b9927c91d393f1f6",
+      "assertionErrors": 0,
+      "pageErrors": 0,
+      "metadata": {
+        "method": "Fresh isolated Chromium1280x1047 window, viewport:null, actual chrome.tabs.setZoom/getZoom at4, automatic/per-tab; no CSS zoom or viewport override.",
+        "extensionPurpose": "Unmodified existing extension service worker supplies only the Chrome Tabs zoom API.",
+        "manifestSha256": "6389999257a90036da3682d0dc3a1e0e1a6c8e38ef81e3b39e7eba0e530673f9",
+        "initial": {
+          "width": 1264,
+          "height": 952,
+          "dpr": 1,
+          "outerWidth": 1280,
+          "outerHeight": 1047,
+          "scale": 1
+        },
+        "current": {
+          "width": 316,
+          "height": 238,
+          "dpr": 4,
+          "outerWidth": 1280,
+          "outerHeight": 1047,
+          "scale": 1
+        },
+        "zoom": {
+          "factor": 3.9999999999999996,
+          "settings": {
+            "defaultZoomFactor": 1,
+            "mode": "automatic",
+            "scope": "per-tab"
+          }
+        }
+      }
+    }
+  ],
+  "fix": "overflow-wrap:anywhere on .finding; complete imported strings and exports preserved.",
+  "limits": [
+    "Controlled Chromium, not owner Chrome or assistive-technology speech.",
+    "Harness failures are excluded from product baseline counts.",
+    "No full WCAG conformance claim."
+  ]
+}
