@@ -246,6 +246,10 @@ for (const [order, mutation] of [
       if (mutation === 'replacement-unfocused') await expect(opener).not.toBeFocused();
       else await opener.focus();
       const beforeRequestScroll = await page.evaluate(() => ({ x: scrollX, y: scrollY }));
+      const beforeRequestPosition = await opener.evaluate(element => {
+        const rect = element.getBoundingClientRect();
+        return { left: rect.left, top: rect.top };
+      });
       await page.evaluate(({ requestedOrder, requestedMutation }) => (window as ProbeWindow).c112LocateProbe!.run(requestedOrder, requestedMutation), { requestedOrder: order, requestedMutation: mutation });
       if (mutation === 'none') {
         await expect(page.locator('.source-selection')).toContainText('Administrative Facility Fee: $149.00');
@@ -365,14 +369,25 @@ for (const [order, mutation] of [
           expect((evidence.recoveryOriginalViewport as { fullyVisible: boolean }).fullyVisible).toBe(true);
         } else {
           const currentScroll = await page.evaluate(() => ({ x: scrollX, y: scrollY }));
+          const currentPosition = await opener.evaluate(element => {
+            const rect = element.getBoundingClientRect();
+            return { left: rect.left, top: rect.top };
+          });
           if (mutation === 'replacement-newer-focus') await expect(page.getByTestId('reset-portal')).toBeFocused();
           else expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
-          expect(currentScroll).toEqual({ ...beforeRequestScroll,
-            y: beforeRequestScroll.y + (mutation === 'replacement-newer-scroll' ? 100 : 0) });
+          // The new status changes document height. Browser scroll anchoring
+          // may adjust scrollY to keep the receipt in the same visual position.
+          // Verify that position, including the explicit newer scroll, instead
+          // of confusing a document-coordinate change with attention theft.
+          expect(currentScroll.x).toBe(beforeRequestScroll.x);
+          expect(currentPosition.left).toBeCloseTo(beforeRequestPosition.left, 0);
+          expect(currentPosition.top).toBeCloseTo(beforeRequestPosition.top
+            - (mutation === 'replacement-newer-scroll' ? 100 : 0), 0);
           if (mutation === 'replacement-newer-scroll') expect(evidence.events).toEqual(expect.arrayContaining([
             expect.objectContaining({ name: 'controlled-wheel-event', trusted: false }),
           ]));
           evidence.newerAttention = { mutation, preserved: true, before: beforeRequestScroll, after: currentScroll,
+            beforePosition: beforeRequestPosition, afterPosition: currentPosition,
             scope: 'Controlled same-task focus/wheel/departure events; no physical-wheel or native-window-switch claim' };
         }
         await status.scrollIntoViewIfNeeded(); // Evidence framing, not an application focus/scroll claim.
