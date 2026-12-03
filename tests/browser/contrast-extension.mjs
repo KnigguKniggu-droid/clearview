@@ -151,7 +151,7 @@ try{
   receipt.reviewSelections.none=await panel.evaluate('[...document.querySelectorAll(".repair-option input")].map(e=>e.checked)');
   assert(receipt.reviewSelections.none.every(checked=>!checked));
   await wait(240);
-  const choiceSelector='.repair-option:not([data-rule="DP-001"]):last-child input';
+  const choiceSelector=await panel.evaluate(`(()=>{const input=[...document.querySelectorAll('.repair-option:not([data-rule="DP-001"]) input')].at(-1);if(!input?.id)throw Error('Nonfinancial choice unavailable');return '#'+CSS.escape(input.id);})()`);
   receipt.applyEnableGeometry=await panel.evaluate(`(()=>{const input=document.querySelector(${JSON.stringify(choiceSelector)});if(!input||input.checked)throw Error('Nonfinancial choice unavailable');input.closest('label').scrollIntoView({block:'start',behavior:'instant'});const a=document.querySelector('.apply-button'),i=input.getBoundingClientRect(),r=a.getBoundingClientRect();return{inputVisible:i.x>=0&&i.right<=innerWidth&&i.y>=0&&i.bottom<=innerHeight,applyVisible:r.x>=0&&r.right<=innerWidth&&r.y>=0&&r.bottom<=innerHeight,rule:input.closest('label').dataset.rule,disabled:a.disabled,background:getComputedStyle(a).backgroundColor};})()`);
   assert(receipt.applyEnableGeometry.inputVisible&&receipt.applyEnableGeometry.applyVisible&&receipt.applyEnableGeometry.disabled);
   assert.notEqual(receipt.applyEnableGeometry.rule,'DP-001');

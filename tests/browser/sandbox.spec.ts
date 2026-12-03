@@ -378,8 +378,8 @@ for (const choice of [
     await expect(page.getByTestId('receipt-monthly')).toHaveText('$84.98');
 
     const dialog = await review(page);
-    const proposal = dialog.getByRole('checkbox', { name: choice.name });
-    const otherProposal = dialog.getByRole('checkbox', { name: choice.other });
+    const proposal = dialog.locator('.repair-choice').filter({ has: page.locator('.repair-evidence', { hasText: choice.name }) }).getByRole('checkbox', { name: 'Uncheck selected add-on', exact: true });
+    const otherProposal = dialog.locator('.repair-choice').filter({ has: page.locator('.repair-evidence', { hasText: choice.other }) }).getByRole('checkbox', { name: 'Uncheck selected add-on', exact: true });
     await expect(proposal).toHaveCount(1);
     await expect(otherProposal).toHaveCount(1);
     await expect(proposal).not.toBeChecked();
