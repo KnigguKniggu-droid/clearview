@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { applySafeMode, revertSafeMode, scanDocument } from '@clearview/analyzer';
 import type { AuditReport, FinancialCommitment } from '@clearview/analyzer';
-import { AUDIT_EXPORT_LIMITS, createAuditExport, formatAuditMarkdown, parseAuditExport } from '../src/index';
+import { AUDIT_EXPORT_LIMITS, createAuditExport, formatAuditMarkdown, parseAuditExport, serializeAuditExport } from '../src/index';
 import type { AuditExport } from '../src/index';
 
 function price(overrides: Partial<FinancialCommitment> = {}): FinancialCommitment {
@@ -31,6 +31,33 @@ const parseChanged = (change: (value: AuditExport) => void) => { const value = e
 beforeEach(() => { document.body.innerHTML = ''; });
 
 describe('export contract', () => {
+  it('keeps ordinary JSON readable without refreshing saved timestamps', () => {
+    const value = exported();
+    expect(serializeAuditExport(value)).toBe(JSON.stringify(value, null, 2));
+    expect(parseAuditExport(serializeAuditExport(value))).toEqual(value);
+  });
+
+  it.each(['x', '界'])('falls back to bounded compact JSON for near-limit %s evidence', character => {
+    const value = exported();
+    value.report.findings = Array.from({ length: 500 }, (_, index) => ({ ...value.report.findings[0], id: `boundary-${index}`, evidenceText: '' }));
+    Object.assign(value.report.summary, { totalFindings: 500, critical: 500, warning: 0, info: 0 });
+    const bytes = (text: string) => new TextEncoder().encode(text).byteLength;
+    let remaining = AUDIT_EXPORT_LIMITS.maxBytes - 128 - bytes(JSON.stringify(value));
+    for (const finding of value.report.findings) {
+      const count = Math.min(Math.floor(remaining / bytes(character)), AUDIT_EXPORT_LIMITS.maxTextLength);
+      finding.evidenceText = character.repeat(count);
+      remaining -= count * bytes(character);
+    }
+    expect(remaining).toBeLessThan(bytes(character));
+    const accepted = parseAuditExport(JSON.stringify(value));
+    expect(bytes(JSON.stringify(accepted, null, 2))).toBeGreaterThan(AUDIT_EXPORT_LIMITS.maxBytes);
+    const serialized = serializeAuditExport(accepted);
+    expect(bytes(serialized)).toBeLessThanOrEqual(AUDIT_EXPORT_LIMITS.maxBytes);
+    expect(parseAuditExport(serialized)).toEqual(accepted);
+    value.report.findings.forEach(finding => { finding.evidenceText = character.repeat(4_096); });
+    expect(() => serializeAuditExport(value)).toThrow(/too large/);
+  });
+
   it('round-trips every required field and produces an independent plain snapshot', () => {
     const original = report();
     const value = createAuditExport(original, metadata);

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { ArrowDownToLine, ArrowRight, ChevronDown, FileJson, FileText, FolderOpen, LockKeyhole, PanelRight, RefreshCw, RotateCcw, ShieldCheck, X } from 'lucide-react';
 import { applySafeMode, CLIPPED_SOURCE_MESSAGE, highlightElement, isSourceProvablyClipped, resolvePriceChoice, revertSafeMode, scanDocument } from '@clearview/analyzer';
 import type { AuditReport, FinancialCommitment, RepairSnapshot } from '@clearview/analyzer';
-import { AUDIT_EXPORT_LIMITS, createAuditExport, formatAuditMarkdown, parseAuditExport } from '@clearview/reporting';
+import { AUDIT_EXPORT_LIMITS, createAuditExport, formatAuditMarkdown, parseAuditExport, serializeAuditExport } from '@clearview/reporting';
 import type { AuditExport } from '@clearview/reporting';
 import { MedicalPortal } from './portals/MedicalPortal';
 import { SubscriptionCheckout } from './portals/SubscriptionCheckout';
@@ -392,7 +392,7 @@ function Workspace() {
     setExportError(''); setNotice('');
     try {
       const value = view === 'report' && imported ? imported : createAuditExport(displayedReport, {sourceLabel: selected.label + ' · Simulated portal', sourceKind: 'sample', origin: location.origin});
-      saveFile('clearview-audit.' + (format === 'json' ? 'json' : 'md'), format === 'json' ? JSON.stringify(value, null, 2) : formatAuditMarkdown(value), format === 'json' ? 'application/json' : 'text/markdown;charset=utf-8');
+      saveFile('clearview-audit.' + (format === 'json' ? 'json' : 'md'), format === 'json' ? serializeAuditExport(value) : formatAuditMarkdown(value), format === 'json' ? 'application/json' : 'text/markdown;charset=utf-8');
       setNotice(`${label} report prepared. Check your browser’s downloads. Entered form values are not included. Export attempt ${attempt}.`);
     } catch (cause) {
       const detail = cause instanceof Error ? cause.message : 'This report could not be prepared.';

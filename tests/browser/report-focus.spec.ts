@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
+import { AUDIT_EXPORT_LIMITS, parseAuditExport } from '../../packages/reporting/src/index';
 
 async function tabTo(page: Page, selector: string, text?: string) {
   for (let count = 0; count < 220; count++) {
@@ -40,6 +41,42 @@ async function releaseRead(page: Page, value: string) {
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   }, value);
 }
+
+test('a near-limit compact saved report re-exports a reopenable unchanged snapshot', async ({ page }) => {
+  await page.goto('/');
+  const fixture = JSON.parse(await exportJson(page));
+  fixture.report.findings = Array.from({ length: 500 }, (_, index) => ({
+    ...fixture.report.findings[0], id: `boundary-${index}`, severity: 'critical', evidenceText: ''
+  }));
+  Object.assign(fixture.report.summary, { totalFindings: 500, critical: 500, warning: 0, info: 0 });
+  let remaining = AUDIT_EXPORT_LIMITS.maxBytes - 128 - Buffer.byteLength(JSON.stringify(fixture));
+  expect(remaining).toBeGreaterThan(0);
+  for (const finding of fixture.report.findings) {
+    const count = Math.min(remaining, AUDIT_EXPORT_LIMITS.maxTextLength);
+    finding.evidenceText = 'x'.repeat(count);
+    remaining -= count;
+  }
+  expect(remaining).toBe(0);
+  const compact = JSON.stringify(fixture);
+  expect(Buffer.byteLength(compact)).toBeLessThanOrEqual(AUDIT_EXPORT_LIMITS.maxBytes);
+  expect(Buffer.byteLength(JSON.stringify(fixture, null, 2))).toBeGreaterThan(AUDIT_EXPORT_LIMITS.maxBytes);
+  const accepted = parseAuditExport(compact);
+  await page.getByRole('button', { name: 'Open report', exact: true }).click();
+  await chooseFile(page, 'Open a ClearView report', compact);
+  await expect(page.locator('.review-state')).toHaveText('Saved report');
+  const downloaded = await exportJson(page);
+  expect(Buffer.byteLength(downloaded)).toBeLessThanOrEqual(AUDIT_EXPORT_LIMITS.maxBytes);
+  expect(parseAuditExport(downloaded)).toEqual(accepted);
+  // The opener precedes Export. Avoid walking forward through 500 valid findings.
+  for (let count = 0; count < 20 && !await page.getByRole('button', { name: 'Open another', exact: true }).evaluate(element => element === document.activeElement); count++) {
+    await page.keyboard.press('Shift+Tab');
+  }
+  await expect(page.getByRole('button', { name: 'Open another', exact: true })).toBeFocused();
+  await chooseFile(page, 'Open another', downloaded);
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await expect(page.locator('.workspace-toolbar h1')).toHaveText(accepted.source.label);
+  await expect(page.getByTestId('safe-toggle')).toHaveCount(0);
+});
 
 for (const width of [320, 1440]) {
   test(`report export failure and retry replace stale feedback at ${width}px`, async ({ page }, testInfo) => {

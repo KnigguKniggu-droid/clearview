@@ -1586,6 +1586,130 @@ it('returns Apply focus after native disabling moves focus to the body without u
   expect(document.activeElement).toBe(document.querySelector('.safe-button'));
 });
 
+for (const action of ['apply', 'revert'] as const) it.each(['transport', 'confirmation', 'different tab', 'invalid response', 'page failure'] as const)('requires a new scan after an uncertain dispatched ' + action + ' (%s)', async failure => {
+  const extra = report.financialCommitments.find(item => item.cadence === 'monthly')!;
+  if (action === 'revert') {
+    removedMonthlyOptionIds = [extra.id];
+    await applyResult(completeApply, { financialCommitments: report.financialCommitments.map(item => item.id === extra.id ? { ...item, includedInTotals: false, isPreselected: false } : item) });
+  } else {
+    selectedMonthlyOptionIds = [extra.id];
+    await click('.scan-button');
+    await click('.safe-button');
+    await click('[data-rule="DP-001"] input');
+  }
+  const selector = action === 'apply' ? '.apply-button' : '.safe-button';
+  const trigger = document.querySelector<HTMLButtonElement>(selector)!;
+  trigger.focus();
+  let finish!: (value: GuardResponse) => void;
+  let fail!: (reason: Error) => void;
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>((resolve, reject) => { finish = resolve; fail = reject; }));
+  if (failure === 'confirmation' || failure === 'different tab') {
+    vi.mocked(chrome.tabs.query).mockResolvedValueOnce([{ id: 1, windowId: 1, url: 'https://example.test/checkout' } as chrome.tabs.Tab]);
+    if (failure === 'confirmation') vi.mocked(chrome.tabs.query).mockRejectedValueOnce(new Error('Page lookup failed.'));
+    else vi.mocked(chrome.tabs.query).mockResolvedValueOnce([{ id: 2, windowId: 1, url: 'https://example.test/checkout' } as chrome.tabs.Tab]);
+  }
+  sendMessage.mockClear();
+  await click(selector);
+  expect(sendMessage).toHaveBeenCalledOnce();
+  expect(sendMessage.mock.calls[0][1].action).toBe(action);
+  focusDocumentBody();
+  await act(async () => {
+    if (failure === 'transport') fail(new Error('The message port closed before a response was received.'));
+    else if (failure === 'invalid response') finish(undefined as unknown as GuardResponse);
+    else if (failure === 'page failure') finish({ ok: false, error: 'The page could not be inspected.' });
+    else finish(response());
+  });
+  expect(document.querySelector('#summary-title')?.textContent).toBe('Previous scan — rescan needed');
+  expect(document.querySelector('.error')?.textContent).toContain('Scan');
+  expect(document.querySelector('.error')?.textContent).toContain('may');
+  expect(document.querySelector('.safe-button')).toBeNull();
+  expect(document.querySelector<HTMLButtonElement>('.recovery-scan')?.disabled).toBe(false);
+  expect(document.activeElement).toBe(failure === 'different tab' ? document.body : document.querySelector('.recovery-scan'));
+  expect(document.querySelector<HTMLButtonElement>('.source-link')?.disabled).toBe(true);
+  if (action === 'revert') {
+    expect(document.querySelector('.extra-summary')?.textContent).toContain('extras recorded as unchecked at the last scan');
+    expect(document.querySelector('.operation-result')?.textContent).toContain('Previous operation.');
+  } else {
+    expect(document.querySelector<HTMLButtonElement>('.apply-button')?.disabled).toBe(true);
+    expect(document.querySelector('#change-review')?.textContent).not.toContain('Nothing applied yet');
+    await click('.apply-button');
+    expect(sendMessage).toHaveBeenCalledOnce();
+  }
+  await click('.recovery-scan');
+  expect(sendMessage.mock.calls.map(([, message]) => message.action)).toEqual([action, 'scan']);
+  expect(document.querySelector('.recovery-scan')).toBeNull();
+});
+
+it.each(['apply', 'revert'] as const)('keeps a known pre-dispatch %s lookup failure recoverable', async action => {
+  if (action === 'revert') await applyResult();
+  else await click('.safe-button');
+  sendMessage.mockClear();
+  vi.mocked(chrome.tabs.query).mockRejectedValueOnce(new Error('Page lookup failed.'));
+  await click(action === 'apply' ? '.apply-button' : '.safe-button');
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(document.querySelector('.recovery-scan')).toBeNull();
+  expect(document.querySelector('.error')?.textContent).toBe('Page lookup failed.');
+  expect(document.querySelector<HTMLButtonElement>(action === 'apply' ? '.apply-button' : '.safe-button')?.disabled).toBe(false);
+});
+
+async function pendingRestore() {
+  const original = report;
+  await applyResult();
+  let finish!: (value: GuardResponse) => void;
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  const trigger = document.querySelector<HTMLButtonElement>('.safe-button')!;
+  trigger.focus();
+  await click('.safe-button');
+  expect(trigger.disabled).toBe(true);
+  focusDocumentBody();
+  return { original, trigger, finish };
+}
+
+it.each(['success', 'no remaining changes', 'PAGE_CHANGED', 'timeout'] as const)('recovers Restore focus after native disabling (%s)', async outcome => {
+  if (outcome === 'timeout') vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  const { original, finish } = await pendingRestore();
+  if (outcome === 'timeout') await act(async () => { await vi.advanceTimersByTimeAsync(15001); });
+  else await act(async () => {
+    if (outcome === 'PAGE_CHANGED') finish({ ok: false, code: 'PAGE_CHANGED', error: 'The page changed. Scan again.' });
+    else {
+      report = outcome === 'no remaining changes' ? { ...original, findings: [] } : original;
+      finish(response({ action: 'revert', restored: 7, conflicted: 0, detached: 0 }));
+    }
+  });
+  const target = outcome === 'no remaining changes' ? '#summary-title' : outcome === 'success' ? '.safe-button' : '.recovery-scan';
+  expect(document.activeElement).toBe(document.querySelector(target));
+});
+
+for (const outcome of ['success', 'PAGE_CHANGED'] as const) it.each(['help', 'Tab', 'outside pointer', 'window blur', 'wheel', 'PageDown', 'other tab'] as const)('does not take Restore ' + outcome + ' focus after attention moves via %s', async movement => {
+  const { original, finish } = await pendingRestore();
+  const help = document.querySelector<HTMLElement>('.how-to-help summary')!;
+  if (movement === 'help') help.focus();
+  else if (movement === 'Tab' || movement === 'PageDown') document.body.dispatchEvent(new KeyboardEvent('keydown', { key: movement, bubbles: true }));
+  else if (movement === 'outside pointer') help.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+  else if (movement === 'window blur') window.dispatchEvent(new Event('blur'));
+  else if (movement === 'wheel') document.body.dispatchEvent(new WheelEvent('wheel', { deltaY: 50, bubbles: true }));
+  else {
+    const activated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls.at(-1)![0];
+    await act(async () => { activated({ tabId: 99, windowId: 90 }); });
+  }
+  await act(async () => {
+    report = original;
+    finish(outcome === 'success' ? response() : { ok: false, code: 'PAGE_CHANGED', error: 'The page changed. Scan again.' });
+  });
+  expect(document.activeElement).toBe(movement === 'help' ? help : document.body);
+});
+
+it.each(['navigation', 'closure'] as const)('discards late Restore focus and results after source %s', async departure => {
+  const { original, finish } = await pendingRestore();
+  await act(async () => {
+    if (departure === 'navigation') vi.mocked(chrome.tabs.onUpdated.addListener).mock.calls.at(-1)![0](1, { status: 'loading' }, { id: 1 } as chrome.tabs.Tab);
+    else vi.mocked(chrome.tabs.onRemoved.addListener).mock.calls.at(-1)![0](1, { windowId: 1, isWindowClosing: false });
+  });
+  await act(async () => { report = original; finish(response()); });
+  expect(document.querySelector('#summary-title')).toBeNull();
+  expect(document.activeElement).toBe(document.body);
+});
+
 it('shows selected and removed extra amounts only when the content response verifies their identities', async () => {
   expect(document.querySelector('.extra-summary')).toBeNull();
   const extra = report.financialCommitments.find(item => item.cadence === 'monthly')!;

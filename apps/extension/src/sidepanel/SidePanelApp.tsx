@@ -201,13 +201,13 @@ export function SidePanelApp() {
   const summaryTitle = useRef<HTMLHeadingElement>(null);
   const recoveryFocus = useRef<PendingFocus | null>(null);
   const sourceLookupFocus = useRef<PendingSourceLookupFocus | null>(null);
-  const applyFocus = useRef<PendingFocus | null>(null);
+  const mutationFocus = useRef<PendingFocus | null>(null);
   const locateFocus = useRef<PendingLocate | null>(null);
   const failedLocateFocus = useRef<PendingLocate | null>(null);
   const errorMessage = useRef<HTMLParagraphElement>(null);
   const retryAction = useRef<HTMLButtonElement>(null);
   const retryFocus = useRef<PendingRetryFocus | null>(null);
-  const focusAfterApply = useRef(false);
+  const focusAfterMutation = useRef(false);
   const findingList = useRef<HTMLDivElement>(null);
   const otherPriceList = useRef<HTMLUListElement>(null);
   const nextFindingFocus = useRef<number | null>(null);
@@ -279,11 +279,16 @@ export function SidePanelApp() {
     recoveryFocus.current = { requestEpoch: epoch.current + 1, trigger, cancelled: document.activeElement !== trigger };
     void run('scan');
   }
+  function changeFromButton(action: 'apply' | 'revert', trigger: HTMLButtonElement) {
+    if (busy) return;
+    mutationFocus.current = { requestEpoch: epoch.current + 1, trigger, cancelled: document.activeElement !== trigger };
+    void run(action);
+  }
   useEffect(() => {
-    const pendingFocus = () => [recoveryFocus.current, applyFocus.current, locateFocus.current, failedLocateFocus.current, sourceLookupFocus.current, retryFocus.current, exportReveal.current];
+    const pendingFocus = () => [recoveryFocus.current, mutationFocus.current, locateFocus.current, failedLocateFocus.current, sourceLookupFocus.current, retryFocus.current, exportReveal.current];
     const cancelFocus = () => { for (const pending of pendingFocus()) if (pending) pending.cancelled = true; };
     const cancelScrollFocus = () => {
-      for (const pending of [locateFocus.current, failedLocateFocus.current, sourceLookupFocus.current, retryFocus.current, exportReveal.current]) if (pending) pending.cancelled = true;
+      for (const pending of [mutationFocus.current, locateFocus.current, failedLocateFocus.current, sourceLookupFocus.current, retryFocus.current, exportReveal.current]) if (pending) pending.cancelled = true;
     };
     const onFocus = (event: FocusEvent) => {
       // Disabling or removing the initiating button can send native focus to the body.
@@ -318,7 +323,7 @@ export function SidePanelApp() {
       recoveryFocus.current = null;
       sourceLookupFocus.current = null;
       retryFocus.current = null;
-      applyFocus.current = null;
+      mutationFocus.current = null;
       locateFocus.current = null;
       failedLocateFocus.current = null;
       exportReveal.current = null;
@@ -343,15 +348,17 @@ export function SidePanelApp() {
   useEffect(() => { if (reviewOpen) focusReview(); }, [reviewOpen]);
   useEffect(() => {
     if (busy) return;
-    const pending = applyFocus.current;
-    const succeeded = focusAfterApply.current;
-    applyFocus.current = null;
-    focusAfterApply.current = false;
-    if (!succeeded || !pending || pending.cancelled || pending.requestEpoch !== epoch.current) return;
+    const pending = mutationFocus.current;
+    const succeeded = focusAfterMutation.current;
+    mutationFocus.current = null;
+    focusAfterMutation.current = false;
+    if ((!succeeded && !stale) || !pending || pending.cancelled || pending.requestEpoch !== epoch.current) return;
     const focused = document.activeElement;
     if (focused !== pending.trigger && focused !== document.body && focused !== document.documentElement) return;
-    primaryAction.current?.focus();
-  }, [busy, result]);
+    const target = stale ? recoveryAction.current ?? scanAction.current
+      : primaryAction.current && !primaryAction.current.disabled ? primaryAction.current : summaryTitle.current;
+    target?.focus();
+  }, [busy, result, stale]);
   useEffect(() => {
     const pending = sourceLookupFocus.current;
     if (!pending) return;
@@ -416,8 +423,8 @@ export function SidePanelApp() {
       setVisiblePriceCount(PRICE_PAGE_SIZE);
       setSelection([]);
       setReviewOpen(false);
-      focusAfterApply.current = false;
-      applyFocus.current = null;
+      focusAfterMutation.current = false;
+      mutationFocus.current = null;
       recoveryFocus.current = null;
       locateFocus.current = null;
       setStale(false);
@@ -440,7 +447,7 @@ export function SidePanelApp() {
       if (retryFocus.current) retryFocus.current.cancelled = true;
       if (sourceLookupFocus.current) sourceLookupFocus.current.cancelled = true;
       if (recoveryFocus.current) recoveryFocus.current.cancelled = true;
-      if (applyFocus.current) applyFocus.current.cancelled = true;
+      if (mutationFocus.current) mutationFocus.current.cancelled = true;
       if (failedLocateFocus.current) failedLocateFocus.current.cancelled = true;
       if (exportReveal.current) exportReveal.current.cancelled = true;
       const locating = locateFocus.current;
@@ -490,6 +497,8 @@ export function SidePanelApp() {
     setLocatedId(null);
     setLocateError(null); failedLocateFocus.current = null;
     let recoverableLocateFailure = false;
+    let mutationDispatched = false;
+    let knownStaleFailure = false;
     try {
       const current = await beforeDeadline(activeTab(), deadline);
       if (requestEpoch !== epoch.current) return;
@@ -512,16 +521,22 @@ export function SidePanelApp() {
       }
       if (requestEpoch !== epoch.current) return;
       const message: GuardRequest = { source: 'clearview-panel', action, documentToken: result?.documentToken, reportId: result?.reportId, clearviewId, ...(action === 'apply' ? { findingIds: selection } : {}) };
+      // Once sent, a lost response cannot establish that the page stayed unchanged.
+      mutationDispatched = action === 'apply' || action === 'revert';
       const response = await beforeDeadline(chrome.tabs.sendMessage<GuardRequest, GuardResponse>(current.id, message), deadline);
       if (requestEpoch !== epoch.current) return;
       const confirmed = await beforeDeadline(activeTab(), deadline);
-      if (requestEpoch !== epoch.current || confirmed.id !== current.id) {
+      if (requestEpoch !== epoch.current) return;
+      if (confirmed.id !== current.id) {
+        if (mutationFocus.current?.requestEpoch === requestEpoch) mutationFocus.current.cancelled = true;
+        if (mutationDispatched) throw new Error('The inspected tab changed before ClearView could confirm the result.');
         if (recoveryFocus.current?.requestEpoch === requestEpoch) recoveryFocus.current.cancelled = true;
         return;
       }
       if (!response || typeof response !== 'object' || typeof response.ok !== 'boolean') throw new Error('ClearView received an invalid page response. Scan again.');
       if (!response.ok) {
         if (response.code === 'STALE_REPORT' || response.code === 'PAGE_CHANGED' || response.code === 'PAGE_NOT_READY') {
+          knownStaleFailure = true;
           setStale(true);
           // The stale source action becomes disabled. Carry only its existing,
           // cancellable focus intent to the explicit recovery action.
@@ -544,7 +559,7 @@ export function SidePanelApp() {
         setVisiblePriceCount(PRICE_PAGE_SIZE);
         setSelection(defaultSelection(response.report));
         setReviewOpen(false);
-        focusAfterApply.current = action === 'apply';
+        focusAfterMutation.current = action === 'apply' || action === 'revert';
         setStale(false);
         setOperation(response.operation);
       }
@@ -592,7 +607,10 @@ export function SidePanelApp() {
           setError(`The page did not respond within 15 seconds. ${action === 'apply' || action === 'revert' ? 'A change may still be finishing. ' : ''}Scan the page again to check its current state before making another change.`);
         } else {
           const pending = locateFocus.current;
-          if (recoverableLocateFailure && result && pending?.requestEpoch === requestEpoch && pending.trigger.isConnected) {
+          if (mutationDispatched && !knownStaleFailure) {
+            setStale(true);
+            setError(`ClearView could not confirm the result. The page may have changed. Scan the page again before applying or restoring changes. ${friendlyError(failure)}`);
+          } else if (recoverableLocateFailure && result && pending?.requestEpoch === requestEpoch && pending.trigger.isConnected) {
             failedLocateFocus.current = pending;
             setLocateError({ message: friendlyError(failure), pending, result });
           } else setError(friendlyError(failure));
@@ -707,7 +725,7 @@ export function SidePanelApp() {
           {!report.safeModeActive && currentExtras.length > 0 && <p className="extra-summary"><strong>{money(extraMonthly)}/month</strong>{stale ? ' in extras recorded as selected at the last scan. Included in the last-scanned monthly total below.' : ' in extras selected on the website. Included in the monthly total below.'}</p>}
           {removedExtras.length > 0 && <p className="extra-summary"><strong>{money(removedMonthly)}/month</strong>{stale ? ' in extras recorded as unchecked at the last scan.' : ' in selected extras unchecked on this page.'} Check the site’s final checkout summary for the amount due now and recurring charges. This does not cancel a subscription.</p>}
           {!report.safeModeActive && repairable.length > 0 && <p className="first-step">{stale ? <><strong>Next step:</strong> Scan again to refresh these findings before reviewing changes.</> : <><strong>Start here:</strong> review suggested changes, then choose what to apply. No page changes happen when you open the review.</>}</p>}
-          {stale ? <button ref={recoveryAction} className="scan-button recovery-scan" disabled={busy || !tab} onClick={event => scanFromButton(event.currentTarget)}><ScanLine size={20} aria-hidden="true" />{displayedScanLabel}</button> : <button ref={primaryAction} className={`safe-button ${report.safeModeActive && !stale ? 'active' : ''}`} aria-expanded={report.safeModeActive ? undefined : reviewOpen} aria-controls={report.safeModeActive ? undefined : 'change-review'} disabled={busy || stale || (!report.safeModeActive && repairable.length === 0)} onClick={() => { if (report.safeModeActive) void run('revert'); else openReview(); }}>{report.safeModeActive ? <RotateCcw size={21} aria-hidden="true" /> : <ShieldCheck size={21} aria-hidden="true" />}<span>{report.safeModeActive ? 'Restore Original Page' : 'Review Suggested Changes'}</span></button>}
+          {stale ? <button ref={recoveryAction} className="scan-button recovery-scan" disabled={busy || !tab} onClick={event => scanFromButton(event.currentTarget)}><ScanLine size={20} aria-hidden="true" />{displayedScanLabel}</button> : <button ref={primaryAction} className={`safe-button ${report.safeModeActive && !stale ? 'active' : ''}`} aria-expanded={report.safeModeActive ? undefined : reviewOpen} aria-controls={report.safeModeActive ? undefined : 'change-review'} disabled={busy || stale || (!report.safeModeActive && repairable.length === 0)} onClick={event => { if (report.safeModeActive) changeFromButton('revert', event.currentTarget); else openReview(); }}>{report.safeModeActive ? <RotateCcw size={21} aria-hidden="true" /> : <ShieldCheck size={21} aria-hidden="true" />}<span>{report.safeModeActive ? 'Restore Original Page' : 'Review Suggested Changes'}</span></button>}
           <p className="action-scope">{stale ? 'Scan again before applying or restoring changes. Later conflicting changes are preserved.' : report.safeModeActive ? 'Restores recorded properties. Later conflicting changes are preserved.' : repairable.length === 0 ? 'No supported local changes in this report. Check the page and final terms yourself.' : 'Review the choices before applying. Opening the review does not change the page.'}</p>
           {report.safeModeActive && <>
             <p className="nonvisual-outcome">{stale ? 'Some earlier changes may not be visible. Scan again before checking keyboard access and screen-reader field names.' : 'Some changes may not be visible. Check keyboard access and screen-reader field names before relying on them.'}</p>
@@ -736,7 +754,7 @@ export function SidePanelApp() {
         {!report.safeModeActive && <section ref={reviewRegion} id="change-review" hidden={!reviewOpen} tabIndex={-1} className="repair-preview card" aria-labelledby="repair-title"><h2 id="repair-title">{stale ? 'Previous review — rescan needed' : 'Review suggested changes'}</h2><p className="selection-explanation">{stale ? <><strong>This review is from the last scan.</strong> The earlier selection is shown below. It does not confirm which changes were applied. Scan again before choosing changes.</> : <><strong>Nothing applied yet from this review.</strong> A checked box selects a proposed change. It does not mean the change is already applied. Use Apply Selected Changes to make the selected changes.</>}</p><p>Read each choice before applying. Issue filters do not change this selection. Optional extras are not selected by default.</p>{[{ financial: false, title: 'Make the page easier to read and use' }, { financial: true, title: 'Optional extras — your choice' }].map(group => {
           const choices = repairable.filter(item => (item.ruleId === 'DP-001') === group.financial);
           return choices.length > 0 && <fieldset key={group.title} disabled={busy || stale}><legend>{group.title}</legend>{group.financial && <p>Check a change only if you want to uncheck that option on the page.</p>}{choices.map(item => <label className="repair-option" data-rule={item.ruleId} key={item.id}><input type="checkbox" checked={selection.includes(item.id)} onChange={event => choose(item.id, event.target.checked)} /><span><strong>{group.financial ? 'Uncheck this option' : item.title}</strong><span>{item.evidenceText || item.recommendedAction}</span>{item.proposedAccessibleName !== undefined && <span className="repair-proposed-name">Proposed screen-reader name: <q>{item.proposedAccessibleName}</q></span>}<span className="repair-outcome">{group.financial ? 'If applied, this unchecks the option on this page. Check the final checkout totals. It does not cancel a subscription.' : repairOutcome(item)}</span></span></label>)}</fieldset>;
-        })}<p>{stale && 'Earlier selection: '}{selection.length} {selection.length === 1 ? 'change selected' : 'changes selected'}.{stale ? ' Scan again to confirm the page’s state.' : ' Only the selected changes will be applied to this page.'}</p><button className="apply-button" disabled={busy || stale || selection.length === 0} onClick={event => { applyFocus.current = { requestEpoch: epoch.current + 1, trigger: event.currentTarget, cancelled: document.activeElement !== event.currentTarget }; void run('apply'); }}><Check size={21} aria-hidden="true" />Apply Selected Changes</button><button className="cancel-review" disabled={busy} onClick={cancelReview}>{stale ? 'Close Review' : 'Cancel Review'}</button></section>}
+        })}<p>{stale && 'Earlier selection: '}{selection.length} {selection.length === 1 ? 'change selected' : 'changes selected'}.{stale ? ' Scan again to confirm the page’s state.' : ' Only the selected changes will be applied to this page.'}</p><button className="apply-button" disabled={busy || stale || selection.length === 0} onClick={event => changeFromButton('apply', event.currentTarget)}><Check size={21} aria-hidden="true" />Apply Selected Changes</button><button className="cancel-review" disabled={busy} onClick={cancelReview}>{stale ? 'Close Review' : 'Cancel Review'}</button></section>}
         <section className="audit" aria-labelledby="audit-title">
           <div className="section-title"><ShieldAlert size={23} aria-hidden="true" /><h2 id="audit-title">{stale ? 'Issues from the last scan' : 'Issues to review'}</h2><span className="count">{report.findings.length}</span></div>
           <div className="filters" aria-label="Filter issues">{filters.map(item => <button key={item.value} data-filter={item.value} aria-pressed={filter === item.value} onClick={() => { setFilter(item.value); setVisibleCount(PAGE_SIZE); }}>{item.label}</button>)}</div>
