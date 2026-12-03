@@ -1,0 +1,301 @@
+{
+  "status": "PUBLISHED_AND_VERIFIED",
+  "sourceRevision": "6dfc6dfcb6e1bb475591965188759b5043c2a80e",
+  "predecessorRevision": "3444f8c71d4594aa01f45b1217a76601a1a4d41d",
+  "extensionBuild": "cv-0b57f5dc1970432c",
+  "deployment": {
+    "id": "dpl_74fr3QHVi3o2SGeneoWvBbZ7c5D7",
+    "state": "READY",
+    "target": "production",
+    "origin": "https://clearview-brown.vercel.app",
+    "publicIndexSha256": "6bf71a5e0f910fc981cc16534bfe41e60bae734fefdaf7c84d1bf3713c43dba1",
+    "publicIndexMatchesDelivery": true,
+    "browserGate": "PASS_INSPECTED_REMOTE_GATE",
+    "retainedInitialFailure": "Not authorized",
+    "resolution": "Explicitly selected the existing authorized team. No account or permission change.",
+    "publicIndexCheckedAt": "2026-12-03T05:48:12.901069+00:00"
+  },
+  "sourceCI": {
+    "status": "PASS_EXACT_SOURCE_CI",
+    "head": "6dfc6dfcb6e1bb475591965188759b5043c2a80e",
+    "run": 47043055896,
+    "job": 144035970447,
+    "steps": 23,
+    "completedAt": "2026-12-03T05:38:47Z",
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/47043055896"
+  },
+  "recovery": {
+    "status": "PASS_RETAINED_CI_EVIDENCE_BOUNDED",
+    "receiptChecks": {
+      "passed": 241,
+      "total": 241
+    },
+    "locateRecoveryCases": 8,
+    "pageErrors": 0,
+    "artifact": {
+      "id": 15689996875,
+      "archiveBytes": 23697623,
+      "archiveSha256": "81306829bb2f19d7b84c887adff791100f4036a3d3c25908af56baed5db2985c",
+      "inventoryFiles": 472,
+      "independentlyCheckedFiles": 7,
+      "visuallyInspectedScreenshots": 6,
+      "hashMismatches": 0
+    },
+    "changedPrice400Spacing": {
+      "viewportCSS": {
+        "width": 320,
+        "height": 240
+      },
+      "actionHeightCSS": 52,
+      "errorTextInitiallyVisible": {
+        "visible": 71,
+        "total": 71
+      },
+      "actionLabelInitiallyVisible": {
+        "visible": 10,
+        "total": 10
+      },
+      "focusRingFullyVisible": true,
+      "outlineCSS": 3,
+      "outlineOffsetCSS": 3,
+      "initialObservationsBeforeHelperScroll": true,
+      "initialScrollY": 2363.25,
+      "messageBoxFullyVisible": false,
+      "messageBoxBottomCSS": 240.04296875,
+      "boxLimit": "Blank/border extent exceeds the viewport by 0.04296875px; complete text visibility is measured separately."
+    },
+    "invariants": {
+      "sourceIdentityPreserved": true,
+      "rejectedRequestsDoNotOutlineOrChangeFinancialChoices": true,
+      "negativeAttentionPreserved": true,
+      "passiveScanKeepsFeedback": true,
+      "explicitRescanReplacesNotice": true,
+      "freshLocateUsesCurrentSource": true
+    },
+    "chooser": {
+      "diagnosticCasesPassed": 2,
+      "zoomFactors": [
+        2,
+        4
+      ],
+      "realChooserReceived": true,
+      "priorFailureCause": "UNKNOWN",
+      "interpretation": "Successful non-reproduction; no stability or product-fix claim."
+    }
+  },
+  "retainedFailure": {
+    "run": 47041632938,
+    "source": "9eaa7be95d4eb4c0dbe544714383ea83a8c26d4b",
+    "status": "FAIL",
+    "receiptChecks": {
+      "passed": 132,
+      "total": 133
+    },
+    "error": "page.waitForEvent: Timeout 10000ms exceeded while waiting for event \"filechooser\"",
+    "newLocateCasesReached": false,
+    "cause": "UNKNOWN",
+    "change": "Added passive diagnostics. The existing keyboard path, 10-second timeout and assertions remain."
+  },
+  "delivery": {
+    "ciBuildArtifact": 15690250687,
+    "ciArtifactSha256": "73f47e306a74bc4294991e32f7ac9e1b6c0b1fc9ef496cec6f679e059f3e8b7d",
+    "unchangedWebFiles": 35,
+    "unchangedExtensionFiles": 25,
+    "retainedPredecessorRawFiles": [
+      "THIRD_PARTY_NOTICES.txt",
+      "favicon.svg",
+      "fonts/IBM-Plex-OFL.txt",
+      "fonts/ibm-plex.css"
+    ],
+    "scope": "Only four reviewed CRLF/LF-equivalent resources preserve exact predecessor bytes. Original CI artifacts remain unchanged."
+  },
+  "gates": [
+    {
+      "status": "PASS_INSPECTED_REMOTE_GATE",
+      "run": 47044757031,
+      "job": 144041653310,
+      "steps": 12,
+      "supportRevision": "aef2e00d834f2e9b06df8db8de0539ef31b290d5",
+      "mode": "hosted-loopback",
+      "files": 41,
+      "routes": 8,
+      "missing404s": 3,
+      "cases": [
+        {
+          "name": "current-document",
+          "status": "PASS",
+          "defaultFinancialOptIn": false,
+          "exactCapturedSourceRestore": true,
+          "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "installBuild": "cv-0b57f5dc1970432c",
+          "installStatus": "PASS"
+        },
+        {
+          "name": "previous-C115-document",
+          "status": "PASS",
+          "defaultFinancialOptIn": false,
+          "exactCapturedSourceRestore": true,
+          "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "installBuild": "cv-0b57f5dc1970432c",
+          "installStatus": "PASS"
+        }
+      ],
+      "artifactId": 15690450576,
+      "archiveSha256": "c31ab8f35eee77da8998236ea89248a27751aad3c00006850f092ea15c7a4b38",
+      "browserClosed": true,
+      "ownedServerClosed": true,
+      "completedAt": "2026-12-03T05:44:57.723Z"
+    },
+    {
+      "status": "PASS_INSPECTED_REMOTE_GATE",
+      "run": 47045259620,
+      "job": 144043335931,
+      "steps": 12,
+      "supportRevision": "aabe0bb242c011a853419bcf5990dfaf916f7ce1",
+      "mode": "public",
+      "origin": "https://clearview-brown.vercel.app",
+      "files": 41,
+      "routes": 8,
+      "missing404s": 3,
+      "cases": [
+        {
+          "name": "current-document",
+          "status": "PASS",
+          "defaultFinancialOptIn": false,
+          "exactCapturedSourceRestore": true,
+          "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "installBuild": "cv-0b57f5dc1970432c",
+          "installStatus": "PASS"
+        },
+        {
+          "name": "previous-C115-document",
+          "status": "PASS",
+          "defaultFinancialOptIn": false,
+          "exactCapturedSourceRestore": true,
+          "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "installBuild": "cv-0b57f5dc1970432c",
+          "installStatus": "PASS"
+        }
+      ],
+      "artifactId": 15690002751,
+      "archiveBytes": 7380822,
+      "archiveSha256": "906c07c9f8aa8a9211af8ffd334c43918e74d06f6a980317670f73d709167648",
+      "browserClosed": true,
+      "ownedServer": "NOT_APPLICABLE_EXISTING_PUBLIC_ORIGIN",
+      "completedAt": "2026-12-03T05:49:19.952Z"
+    }
+  ],
+  "archives": {
+    "source": {
+      "status": "PASS_EXACT_SOURCE_ARCHIVE",
+      "files": 1540,
+      "bytes": 102675565,
+      "sha256": "721d0538aa335cc90dee06e7e9b31eacc255566b28b560099e28ab80e69a7798",
+      "laterDocumentationIncluded": false
+    },
+    "extension": {
+      "unchanged": true,
+      "payloadFiles": 25,
+      "bytes": 466016,
+      "sha256": "cecc9a0351acac7c39f40d59cf4989deabec01aa8336ac542122558a11996843"
+    }
+  },
+  "privateFilm": {
+    "status": "TECHNICAL_PASS_BOUNDED_VISUAL_PASS_FULL_ACCEPTANCE_OPEN",
+    "publiclyHosted": false,
+    "sha256": "480cb3385a9f0a1ebba876793029010e70eb7ee43e4c4659285c38aab5f9bdd7",
+    "bytes": 13856423,
+    "frames": 7284,
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "durationSeconds": 121.4,
+    "originalLiamAacPacketsIdentical": 5692,
+    "fullTrackPcmIdentical": true,
+    "fullTrackPcmSha256": "bb9dcc46af7336415691648deff13c0cda80f1ede7f238355e55714a6cbda3f7",
+    "openingFramesChanged": 170,
+    "otherPreEncodeFramesIdentical": 7114,
+    "captionCuesUnchanged": 83,
+    "ownedMediaChildrenExitedSuccessfully": 13,
+    "boundedEncodedOpeningReviews": 2,
+    "wholeFilmAcceptance": "OPEN",
+    "continuousPlayback": "UNKNOWN",
+    "humanListening": "UNKNOWN",
+    "fullCardReadTime": "UNKNOWN",
+    "houseMotionGate": "NOT_PASSED_KNOWN_HOLDS",
+    "openingNaturalHoldSeconds": 1.1333333333333333,
+    "openingDetailSeconds": 2.8333333333333335,
+    "laterLocateResultSeconds": 0.7
+  },
+  "externalReview": {
+    "googleC117PromptSent": false,
+    "googleC117ResponseReceived": false,
+    "originalConversationPreserved": true,
+    "reason": "Original-tab read timed out before history loaded. No replacement conversation or image review."
+  },
+  "limits": [
+    "Controlled click/scan scheduling and synthetic wheel evidence do not prove physical input or native window switching.",
+    "No actual assistive-technology speech, representative-user comprehension or full WCAG/AAA certification.",
+    "Isolated hosted Chromium does not establish arbitrary-site reliability in the owner's installed Chrome.",
+    "Private-film playback, listening, full-card reading comfort and later Locate dwell remain open.",
+    "Public video hosting and final submission require separate authorization and eligibility confirmation.",
+    "The unchanged extension has a measured long-label initial-feedback visibility defect at 400% plus text spacing. Runtime exit 0 and 32/32 invariant checks do not mean visibility passed."
+  ],
+  "extensionFollowup": {
+    "status": "INVARIANTS_PASS_INITIAL_VISIBILITY_DEFECT",
+    "extensionBuild": "cv-0b57f5dc1970432c",
+    "caseCount": 2,
+    "invariantChecks": {
+      "passed": 32,
+      "total": 32
+    },
+    "genuineSourceClippedReplies": 2,
+    "viewportCSS": {
+      "width": 320,
+      "height": 240
+    },
+    "actualZoom": 4,
+    "textSpacing": true,
+    "positiveInitial": {
+      "buttonHeightCSS": 230,
+      "actionTextVisible": 137,
+      "actionTextTotal": 137,
+      "errorTextVisible": 0,
+      "errorTextTotal": 73,
+      "focusRingTopCSS": -1,
+      "focusRingBottomCSS": 241,
+      "focusRingFullyVisible": false,
+      "actionErrorUnionHeightCSS": 387
+    },
+    "laterTextReachabilityPassed": true,
+    "newerHelpFocusAndViewportPreserved": true,
+    "sourceAndFinancialSnapshotsUnchanged": true,
+    "optionalFinancialProposalInitiallyChecked": false,
+    "keyboardRetrySameReportDocumentAndSource": true,
+    "ownedRuntime": {
+      "status": "PASS_OWNED_RUNTIME",
+      "totalJobMembers": 13,
+      "active": 0,
+      "terminated": 0,
+      "observedRetainedMembers": 12,
+      "observedRetainedExitCodesAllZero": true,
+      "unobservedShortLivedMembers": 1,
+      "completeIndividualOsPeakCoverage": false,
+      "bindingsUnchanged": true,
+      "cleanupErrors": []
+    },
+    "retainedPreconditionFailures": [
+      "V3 actual viewport316x226 did not match320x240.",
+      "V4 fee cadence remained unknown and was conservatively excluded; V5 fixture adds an explicit local Due today cue."
+    ],
+    "nextChange": {
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "description": "Place a compact Find on Page action below plain source text. Preserve full quote, accessible source name, exact binding, attention guards and explicit financial opt-in."
+    },
+    "scope": "Isolated fallback inspector and controlled delivery of actual replies. No owner-installed Chrome, docked-panel, AT or AAA acceptance."
+  }
+}
