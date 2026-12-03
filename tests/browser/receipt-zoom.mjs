@@ -388,7 +388,8 @@ try {
           const v = state.originalViewport;
           requireCheck('recovered control is fully visible with keyboard focus', v.rescanFocused && v.buttonFullyVisible && v.buttonCenterHit && v.focusVisible
             && parseFloat(v.outline.width) >= 3 && !['none', 'hidden'].includes(v.outline.style) && v.focusRingFullyVisible, { originalViewport: v });
-          if (v.combinedFits) requireCheck('complete status is initially visible when the union fits', v.messageFullyVisible, { originalViewport: v });
+          // The line box includes blank space and can round beyond the viewport
+          // at browser zoom. Check every initial text fragment below instead.
         } else {
           if (mutation === 'replacement-newer-focus') await expect(page.getByTestId('reset-portal')).toBeFocused();
           else expect(state.originalViewport.activeTag).toBe('BODY');
