@@ -246,13 +246,16 @@ try {
       check(`ordinary-saved-${factor * 100}: keyboard reaches enabled Open another with visible focus`, keyboard.reached && !keyboard.focus.disabled && keyboard.focus.focusVisible && keyboard.focus.text?.trim() === 'Open another' && keyboard.focus.rect.top >= -1 && keyboard.focus.rect.bottom <= keyboard.focus.viewport.height + 1, { keyboard });
       if (!keyboard.reached) throw new Error('Keyboard could not reach Open another; no artificial focus repair attempted.');
       await expect(page.getByRole('button', { name: 'Open another', exact: true })).toBeFocused();
-      const chooserDiagnostic = { factor, status: 'RUNNING', console: [], diagnosticErrors: [],
-        method: 'Passive DOM event listeners and snapshots around the unchanged Enter/filechooser path; no fallback action, retry or timeout change' };
+      const chooserDiagnostic = { factor, status: 'RUNNING', console: [], diagnosticErrors: [], protocolChooserEvents: [],
+        method: 'Acknowledged Chromium chooser interception plus passive DOM/protocol diagnostics around the unchanged Enter/filechooser path; no fallback action, retry or timeout change' };
       (receipt.chooserDiagnostics ??= []).push(chooserDiagnostic);
       const onChooserConsole = message => {
         if (['warning', 'error'].includes(message.type())) chooserDiagnostic.console.push({ type: message.type(), text: message.text(), location: message.location(), at: Date.now() });
       };
+      const onProtocolChooser = event => chooserDiagnostic.protocolChooserEvents.push({ ...event, at: Date.now() });
+      let interceptionAttempted = false;
       page.on('console', onChooserConsole);
+      cdp.on('Page.fileChooserOpened', onProtocolChooser);
       try {
         chooserDiagnostic.before = await page.evaluate(() => {
           if (window.c117ChooserDiagnostics) throw new Error('Chooser diagnostic was not disposed');
@@ -306,6 +309,13 @@ try {
           return snapshot();
         });
         const chooser = page.waitForEvent('filechooser');
+        // A first Playwright listener starts interception asynchronously. Arm
+        // Chromium explicitly and await its acknowledgement before keyboard input.
+        void chooser.catch(() => {}); // Avoid an unhandled later rejection if setup fails; still await this same promise below.
+        interceptionAttempted = true;
+        chooserDiagnostic.interceptionRequestedAt = Date.now();
+        await cdp.send('Page.setInterceptFileChooserDialog', { enabled: true });
+        chooserDiagnostic.interceptionReadyAt = Date.now();
         await page.keyboard.press('Enter');
         const openedChooser = await chooser;
         chooserDiagnostic.chooserReceived = true;
@@ -325,9 +335,24 @@ try {
         } catch (diagnosticError) { chooserDiagnostic.diagnosticErrors.push(String(diagnosticError)); }
         throw error;
       } finally {
+        let interceptionCleanupError;
+        if (interceptionAttempted) {
+          try {
+            await cdp.send('Page.setInterceptFileChooserDialog', { enabled: false });
+            chooserDiagnostic.interceptionRestoredAt = Date.now();
+          } catch (diagnosticError) {
+            interceptionCleanupError = diagnosticError;
+            chooserDiagnostic.diagnosticErrors.push('Interception cleanup: ' + String(diagnosticError));
+          }
+        }
         try { Object.assign(chooserDiagnostic, await page.evaluate(() => window.c117ChooserDiagnostics?.dispose() ?? { probeMissing: true })); }
         catch (diagnosticError) { chooserDiagnostic.diagnosticErrors.push(String(diagnosticError)); }
         page.off('console', onChooserConsole);
+        cdp.off('Page.fileChooserOpened', onProtocolChooser);
+        if (interceptionCleanupError && chooserDiagnostic.status === 'PASS') {
+          chooserDiagnostic.status = 'FAIL';
+          throw interceptionCleanupError;
+        }
       }
     }
     for (const kind of ['large', 'maximum']) {
