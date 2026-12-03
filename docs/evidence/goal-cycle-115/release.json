@@ -1,0 +1,235 @@
+{
+  "status": "PUBLISHED_AND_VERIFIED",
+  "sourceRevision": "3444f8c71d4594aa01f45b1217a76601a1a4d41d",
+  "predecessorRevision": "cafffb0e56bf4e57110f6775029bec2ed0dfd4e5",
+  "extensionBuild": "cv-0b57f5dc1970432c",
+  "deployment": {
+    "id": "dpl_HKwSihzTkKTsNuVbvYueKb1T7o37",
+    "state": "READY",
+    "origin": "https://clearview-brown.vercel.app",
+    "immutableUrl": "https://clearview-16xkd7zjd-kartikeya-lathi.vercel.app"
+  },
+  "sourceCI": {
+    "status": "PASS_EXACT_SOURCE_CI",
+    "head": "3444f8c71d4594aa01f45b1217a76601a1a4d41d",
+    "run": 47035070868,
+    "job": 144009107201,
+    "steps": 23,
+    "completedAt": "2026-12-03T04:31:51Z",
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/47035070868"
+  },
+  "recovery": {
+    "artifact": {
+      "id": 15686300628,
+      "name": "browser-evidence",
+      "archiveSha256": "ec5b874dfbc1485fa0307c84715629eb1dd1900afad039203968a44e6a9e404e",
+      "archiveBytes": 20334234,
+      "inventoryFiles": 431,
+      "independentlyCheckedRelatedFiles": 32,
+      "fileHashMismatches": 0,
+      "archiveHashMatches": true
+    },
+    "reviewScope": {
+      "retainedFilesOnly": true,
+      "newTests": false,
+      "browser": false,
+      "network": false,
+      "productEdits": false,
+      "auditedRecords": 10,
+      "visuallyInspectedScreenshots": 10,
+      "viewport": {
+        "width": 320,
+        "height": 640
+      }
+    },
+    "invariants": {
+      "tenRecords": true,
+      "allRealScanWalks": true,
+      "allControlsUnchanged": true,
+      "allSourceEventsEmpty": true,
+      "allSourceStylesRestored": true,
+      "allMonthlyAndCheckboxesPreserved": true,
+      "rejectedEightNoOutlineOrSelection": true,
+      "unchangedSourceTwoCasesLocated": true,
+      "sixReplacementsRejectedOriginalIdentity": true,
+      "fiveNegativePositionPredicates": true,
+      "sixReplacementsRecoveryAndRetry": true
+    },
+    "positiveRecovery": {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "rect": {
+        "left": 16,
+        "top": 369.03125,
+        "right": 304,
+        "bottom": 463.8125
+      },
+      "fullyVisible": true,
+      "activeElement": "BUTTON",
+      "activeText": "Rescan"
+    }
+  },
+  "delivery": {
+    "ciBuildArtifact": 15686260702,
+    "ciArtifactSha256": "ccac1caf29b4069e9d6e4ca7273759040c85f50ab51603e8d44ed28cef5701a4",
+    "unchangedWebFiles": 35,
+    "unchangedExtensionFiles": 25,
+    "retainedPredecessorRawFiles": [
+      "THIRD_PARTY_NOTICES.txt",
+      "favicon.svg",
+      "fonts/IBM-Plex-OFL.txt",
+      "fonts/ibm-plex.css"
+    ],
+    "scope": "Four reviewed CRLF/LF-only resources retain prior published bytes. Original CI artifact unchanged."
+  },
+  "gates": [
+    {
+      "run": 47036283991,
+      "supportRevision": "e02d3f8318337586cee274a39de6554a969c72c2",
+      "mode": "local",
+      "origin": "http://127.0.0.1:4188",
+      "files": 40,
+      "routes": 8,
+      "missing404s": 3,
+      "cases": [
+        {
+          "name": "current-document",
+          "status": "PASS",
+          "defaultFinancialOptIn": false,
+          "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "exactCapturedSourceRestore": true,
+          "entryAssets": [
+            "/assets/index-CURr6eoy.js",
+            "/assets/index-BgfWeDgK.css"
+          ],
+          "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+          "restoreNotice": "ClearView changes reverted. Original page state restored.",
+          "install": {
+            "buildId": "cv-0b57f5dc1970432c",
+            "href": "/downloads/clearview-extension-0b57f5dc1970432cbf0eb168c738bfca9332f94e4d19d321b80abe6a9439b6e4.zip",
+            "expectedBuildId": "cv-0b57f5dc1970432c",
+            "addressedZipSha256": "cecc9a0351acac7c39f40d59cf4989deabec01aa8336ac542122558a11996843",
+            "status": "PASS"
+          }
+        },
+        {
+          "name": "previous-document",
+          "status": "PASS",
+          "defaultFinancialOptIn": false,
+          "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "exactCapturedSourceRestore": true,
+          "entryAssets": [
+            "/assets/index-pRLLQdaq.js",
+            "/assets/index-BgfWeDgK.css"
+          ],
+          "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+          "restoreNotice": "ClearView changes reverted. Original page state restored.",
+          "install": {
+            "buildId": "cv-0b57f5dc1970432c",
+            "href": "/downloads/clearview-extension-0b57f5dc1970432cbf0eb168c738bfca9332f94e4d19d321b80abe6a9439b6e4.zip",
+            "expectedBuildId": "cv-0b57f5dc1970432c",
+            "addressedZipSha256": "cecc9a0351acac7c39f40d59cf4989deabec01aa8336ac542122558a11996843",
+            "status": "PASS"
+          }
+        }
+      ],
+      "artifactId": 15684604281,
+      "archiveSha256": "0baf1d8336ed2ad3ece043571a275f2dc8c4ba5b130804aa1bd8531054892d37"
+    },
+    {
+      "run": 47036763137,
+      "supportRevision": "ee8ec95c9a2c0b93cbe53e7d5ce2695a3ceb1ade",
+      "mode": "public",
+      "origin": "https://clearview-brown.vercel.app",
+      "files": 40,
+      "routes": 8,
+      "missing404s": 3,
+      "cases": [
+        {
+          "name": "current-document",
+          "status": "PASS",
+          "defaultFinancialOptIn": false,
+          "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "exactCapturedSourceRestore": true,
+          "entryAssets": [
+            "/assets/index-CURr6eoy.js",
+            "/assets/index-BgfWeDgK.css"
+          ],
+          "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+          "restoreNotice": "ClearView changes reverted. Original page state restored.",
+          "install": {
+            "buildId": "cv-0b57f5dc1970432c",
+            "href": "/downloads/clearview-extension-0b57f5dc1970432cbf0eb168c738bfca9332f94e4d19d321b80abe6a9439b6e4.zip",
+            "expectedBuildId": "cv-0b57f5dc1970432c",
+            "addressedZipSha256": "cecc9a0351acac7c39f40d59cf4989deabec01aa8336ac542122558a11996843",
+            "status": "PASS"
+          }
+        },
+        {
+          "name": "previous-document",
+          "status": "PASS",
+          "defaultFinancialOptIn": false,
+          "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "exactCapturedSourceRestore": true,
+          "entryAssets": [
+            "/assets/index-pRLLQdaq.js",
+            "/assets/index-BgfWeDgK.css"
+          ],
+          "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+          "restoreNotice": "ClearView changes reverted. Original page state restored.",
+          "install": {
+            "buildId": "cv-0b57f5dc1970432c",
+            "href": "/downloads/clearview-extension-0b57f5dc1970432cbf0eb168c738bfca9332f94e4d19d321b80abe6a9439b6e4.zip",
+            "expectedBuildId": "cv-0b57f5dc1970432c",
+            "addressedZipSha256": "cecc9a0351acac7c39f40d59cf4989deabec01aa8336ac542122558a11996843",
+            "status": "PASS"
+          }
+        }
+      ],
+      "artifactId": 15684509900,
+      "archiveSha256": "b5c0263e64bf1ea728e9fcb133f9620171e8ac88b5325405d425a919a7f0eac1"
+    }
+  ],
+  "archives": [
+    {
+      "file": "ClearView-Source-v1.0.0.zip",
+      "bytes": 102656112,
+      "sha256": "353f34d1d5712232d96349a996fbb941b9be4a40e5cab4ee61c2fefc9bfa5960"
+    },
+    {
+      "file": "ClearView-Extension-v1.0.0.zip",
+      "bytes": 466016,
+      "sha256": "cecc9a0351acac7c39f40d59cf4989deabec01aa8336ac542122558a11996843"
+    }
+  ],
+  "sourceArchiveFiles": 1535,
+  "publicIndex": [
+    {
+      "path": "index.html",
+      "http": 200,
+      "bytes": 1872,
+      "sha256": "eeee45b06198b3d67b7127433bcc5265661ab31fa687d55ab3eac1332e88067f",
+      "matchesStage": true
+    }
+  ],
+  "preservedFailures": [
+    "Local baseline: four passes and one expected failure reproduced disappearing connected feedback. Removed-opener feedback was also offscreen with BODY focus.",
+    "CI47034215308: 136 browser passes and five absolute-scrollY assertion failures. Test-only revision3444f8c instead measures visible receipt position. The mechanism behind the84px document-scroll difference remains UNKNOWN.",
+    "Local fixed attempt failed4GiB admission with zero children. Another stopped above1280MiB ownedRSS after one passing case. Cleanup receipts retained; no guard weakened."
+  ],
+  "limits": [
+    "Controlled callback ordering and programmatic initial clicks; wheel and departure cases use synthetic events. Native physical-wheel and window-switch behavior remain UNKNOWN.",
+    "Recovery visibility was measured at320x640. Receipt zoom checks do not establish this specific recovery behavior at every native zoom setting.",
+    "Actual assistive-technology speech, human comprehension, owner-installed Chrome behavior across arbitrary sites, and full WCAG/AAA conformance remain UNKNOWN.",
+    "Hosted release checks use isolated Chromium and do not establish a Windows resource-monitor pass. They cover one selected predecessor document.",
+    "Original Google AI conversation connection timed out before text could be entered. No new critique or image review is claimed.",
+    "Private C106 film remains unchanged. C115 opening proof is prepared and source-reviewed, not rendered. Continuous playback and human listening remain open.",
+    "Public video hosting and final Devpost submission remain pending separate authorization and eligibility confirmation."
+  ]
+}
