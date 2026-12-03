@@ -209,7 +209,7 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .findings-feed { display: grid; gap: 0; }
 .findings-progress { color: var(--cv-muted); font-size: 16px; line-height: 1.6; margin-bottom: 12px; }
 .findings-more { width: 100%; justify-content: center; margin-top: 8px; }
-.finding { border: 0; border-top: 1px solid var(--cv-border); background: var(--cv-surface); }
+.finding { border: 0; border-top: 1px solid var(--cv-border); background: var(--cv-surface); overflow-wrap: anywhere; }
 .finding:first-child { border-top: 0; }
 .finding-body { padding: 20px 0; }
 .finding-title { display: flex; align-items: center; gap: 12px; }
