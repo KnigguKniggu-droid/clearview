@@ -246,12 +246,89 @@ try {
       check(`ordinary-saved-${factor * 100}: keyboard reaches enabled Open another with visible focus`, keyboard.reached && !keyboard.focus.disabled && keyboard.focus.focusVisible && keyboard.focus.text?.trim() === 'Open another' && keyboard.focus.rect.top >= -1 && keyboard.focus.rect.bottom <= keyboard.focus.viewport.height + 1, { keyboard });
       if (!keyboard.reached) throw new Error('Keyboard could not reach Open another; no artificial focus repair attempted.');
       await expect(page.getByRole('button', { name: 'Open another', exact: true })).toBeFocused();
-      const chooser = page.waitForEvent('filechooser');
-      await page.keyboard.press('Enter');
-      await (await chooser).setFiles({ name: ordinaryFilename, mimeType: 'application/json', buffer: exactBytes });
-      await expect(page.locator('.workspace-toolbar h1')).toBeFocused();
-      await expect(page.getByTestId('receipt-due')).toHaveText('$334.00');
-      check(`ordinary-saved-${factor * 100}: keyboard Open another loads the unchanged report and returns heading focus`, true);
+      const chooserDiagnostic = { factor, status: 'RUNNING', console: [], diagnosticErrors: [],
+        method: 'Passive DOM event listeners and snapshots around the unchanged Enter/filechooser path; no fallback action, retry or timeout change' };
+      (receipt.chooserDiagnostics ??= []).push(chooserDiagnostic);
+      const onChooserConsole = message => {
+        if (['warning', 'error'].includes(message.type())) chooserDiagnostic.console.push({ type: message.type(), text: message.text(), location: message.location(), at: Date.now() });
+      };
+      page.on('console', onChooserConsole);
+      try {
+        chooserDiagnostic.before = await page.evaluate(() => {
+          if (window.c117ChooserDiagnostics) throw new Error('Chooser diagnostic was not disposed');
+          const button = document.querySelector('.workspace-toolbar .toolbar-actions > button');
+          const input = document.querySelector('input[type="file"][aria-label="Open ClearView report file"]');
+          const events = [];
+          const describe = element => {
+            if (!(element instanceof Element)) return null;
+            const rect = element.getBoundingClientRect(), css = getComputedStyle(element);
+            return { tag: element.tagName, id: element.id, type: element.getAttribute('type'), label: element.getAttribute('aria-label'),
+              text: element instanceof HTMLInputElement ? null : element.textContent?.trim().slice(0, 160),
+              connected: element.isConnected, disabled: 'disabled' in element ? element.disabled : null,
+              rect: { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom, width: rect.width, height: rect.height },
+              display: css.display, visibility: css.visibility, opacity: css.opacity, pointerEvents: css.pointerEvents,
+              focusVisible: element.matches(':focus-visible'), outline: { width: css.outlineWidth, style: css.outlineStyle, offset: css.outlineOffset } };
+          };
+          const activation = () => ({ active: navigator.userActivation?.isActive, hasBeenActive: navigator.userActivation?.hasBeenActive });
+          const snapshot = () => {
+            const currentButton = document.querySelector('.workspace-toolbar .toolbar-actions > button');
+            const currentInput = document.querySelector('input[type="file"][aria-label="Open ClearView report file"]');
+            return { at: performance.now(), readyState: document.readyState, hidden: document.hidden, visibilityState: document.visibilityState,
+              documentFocused: document.hasFocus(), activation: activation(), viewport: { width: innerWidth, height: innerHeight, dpr: devicePixelRatio, scrollX, scrollY },
+              active: describe(document.activeElement), button: describe(currentButton), input: describe(currentInput),
+              sameButton: currentButton === button, sameInput: currentInput === input, buttonFocused: document.activeElement === button,
+              fileInputCount: document.querySelectorAll('input[type="file"]').length,
+              fileInputState: currentInput instanceof HTMLInputElement ? { accept: currentInput.accept, multiple: currentInput.multiple,
+                valueEmpty: currentInput.value === '', fileCount: currentInput.files?.length,
+                files: [...(currentInput.files ?? [])].map(file => ({ name: file.name, type: file.type, size: file.size })) } : null,
+              heading: document.querySelector('.workspace-toolbar h1')?.textContent, reviewState: document.querySelector('.review-state')?.textContent,
+              notice: document.querySelector('.session-notice')?.textContent, alerts: [...document.querySelectorAll('[role="alert"]')].map(node => node.textContent) };
+          };
+          const record = (event, phase) => {
+            if (events.length >= 120) return;
+            events.push({ type: event.type, phase, at: performance.now(), trusted: event.isTrusted, defaultPrevented: event.defaultPrevented,
+              key: event instanceof KeyboardEvent ? event.key : null, code: event instanceof KeyboardEvent ? event.code : null,
+              target: describe(event.target), targetIsButton: event.target === button, targetIsFileInput: event.target === input,
+              active: describe(document.activeElement), activation: activation(), documentFocused: document.hasFocus(), hidden: document.hidden });
+          };
+          const capture = event => record(event, 'capture'), bubble = event => record(event, 'bubble');
+          const lifecycle = event => record(event, 'window');
+          const types = ['keydown', 'keypress', 'keyup', 'click', 'input', 'change', 'cancel', 'focusin', 'focusout'];
+          for (const type of types) { document.addEventListener(type, capture, true); document.addEventListener(type, bubble); }
+          window.addEventListener('blur', lifecycle); window.addEventListener('focus', lifecycle);
+          window.c117ChooserDiagnostics = { dispose: () => {
+            for (const type of types) { document.removeEventListener(type, capture, true); document.removeEventListener(type, bubble); }
+            window.removeEventListener('blur', lifecycle); window.removeEventListener('focus', lifecycle);
+            const result = { after: snapshot(), events };
+            delete window.c117ChooserDiagnostics;
+            return result;
+          } };
+          return snapshot();
+        });
+        const chooser = page.waitForEvent('filechooser');
+        await page.keyboard.press('Enter');
+        const openedChooser = await chooser;
+        chooserDiagnostic.chooserReceived = true;
+        chooserDiagnostic.chooserMultiple = openedChooser.isMultiple();
+        await openedChooser.setFiles({ name: ordinaryFilename, mimeType: 'application/json', buffer: exactBytes });
+        await expect(page.locator('.workspace-toolbar h1')).toBeFocused();
+        await expect(page.getByTestId('receipt-due')).toHaveText('$334.00');
+        check(`ordinary-saved-${factor * 100}: keyboard Open another loads the unchanged report and returns heading focus`, true);
+        chooserDiagnostic.status = 'PASS';
+      } catch (error) {
+        chooserDiagnostic.status = 'FAIL'; chooserDiagnostic.error = error.stack ?? String(error);
+        try {
+          const filename = `ordinary-saved-${factor * 100}-chooser-failure.png`;
+          const image = await cdp.send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false });
+          await writeFile(resolve(output, filename), Buffer.from(image.data, 'base64'));
+          chooserDiagnostic.failureScreenshot = filename;
+        } catch (diagnosticError) { chooserDiagnostic.diagnosticErrors.push(String(diagnosticError)); }
+        throw error;
+      } finally {
+        try { Object.assign(chooserDiagnostic, await page.evaluate(() => window.c117ChooserDiagnostics?.dispose() ?? { probeMissing: true })); }
+        catch (diagnosticError) { chooserDiagnostic.diagnosticErrors.push(String(diagnosticError)); }
+        page.off('console', onChooserConsole);
+      }
     }
     for (const kind of ['large', 'maximum']) {
       const fixture = adjustedReport(original, kind);
