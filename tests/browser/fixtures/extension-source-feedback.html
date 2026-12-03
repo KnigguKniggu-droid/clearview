@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Fictional long-label source probe</title>
+<style>
+html, body, #clip-owner, #clip-owner > p, #long-price { display: block; position: static; writing-mode: horizontal-tb; }
+body { margin: 24px; font: 18px/1.6 system-ui; color: #111827; background: white; }
+#clip-owner { padding: 0; border: 0; overflow-clip-margin: 0px; }
+p { margin: 0 0 20px; }
+</style>
+<h1>Fictional long-label source probe</h1>
+<p>No transaction is available. These are test fixtures.</p>
+<div id="clip-owner"><p data-charge>One-time administrative facility fee for reviewing the account record and coordinating the requested billing details with the service desk: <span id="long-price">Due today: $149.00</span></p></div>
+<form><label><input id="membership" type="checkbox" checked> Priority telehealth membership $29.99/mo</label></form>
+<script>
+window.fixtureEvents = [];
+window.fixtureSubmissions = 0;
+for (const type of ['input', 'change']) document.addEventListener(type, event => window.fixtureEvents.push({ type, id: event.target.id }));
+document.querySelector('form').addEventListener('submit', event => { event.preventDefault(); window.fixtureSubmissions++; });
+</script>
+</html>

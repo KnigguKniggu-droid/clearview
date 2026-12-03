@@ -28,6 +28,7 @@ jobs:
       - run: npm run test:receipt-readability
       - run: npm run test:receipt-zoom
       - run: npm run test:extension-receipt-zoom
+      - run: npm run test:extension-source-feedback
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:
@@ -49,6 +50,9 @@ jobs:
             work/browser-extension-receipt-zoom/*/receipt.json
             work/browser-extension-receipt-zoom/*/*.png
             work/browser-extension-receipt-zoom/*/run.log
+            work/browser-extension-source-feedback/*/results.json
+            work/browser-extension-source-feedback/*/*.png
+            work/browser-extension-source-feedback/*/run.log
             work/goal-cycle-34/browser/reference-price-*/receipt.json
             work/goal-cycle-34/browser/reference-price-*/*.png
             work/goal-cycle-34/browser/reference-price-*/run.log

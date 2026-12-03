@@ -30,6 +30,7 @@
     "test:receipt-readability": "node tests/browser/receipt-readability.mjs",
     "test:receipt-zoom": "node tests/browser/receipt-zoom.mjs",
     "test:extension-receipt-zoom": "node tests/browser/extension-receipt-zoom.mjs",
+    "test:extension-source-feedback": "node tests/browser/extension-source-feedback.mjs",
     "test:contrast-extension": "node tests/browser/contrast-extension.mjs",
     "test:extension-sites": "node tests/browser/extension-sites.mjs",
     "lint": "eslint .",

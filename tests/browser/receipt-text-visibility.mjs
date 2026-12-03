@@ -1,6 +1,6 @@
 // DOM observations only. Expectations come from the runner, never the product.
 // A paragraph's outer bounds do not prove that its text can be read.
-function observeText({ selector, exposeIndex }) {
+export function observeText({ selector, exposeIndex }) {
   const matches = document.querySelectorAll(selector);
   if (matches.length !== 1) return { selector, count: matches.length, fragments: [], ancestors: [] };
   const element = matches[0];

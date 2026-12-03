@@ -141,7 +141,8 @@ function ReceiptLine({ item, busy, locate, located, sourceHint, removed = false,
   const failed = locateError?.pending.trigger === trigger.current ? locateError : null;
   return <li className="receipt-line" tabIndex={-1}>
     <div className="receipt-status">{removed && !historical ? <Check size={18} aria-hidden="true" /> : item.isHiddenOrLowContrast ? <AlertTriangle size={18} aria-hidden="true" /> : <Info size={18} aria-hidden="true" />}<span>{removed ? historical ? 'Recorded as unchecked at the last scan' : 'Selected extra unchecked on this page' : item.isHiddenOrLowContrast ? 'Hard-to-read amount' : item.includedInTotals ? 'Included in identified charges' : 'Listed separately'}</span></div>
-    <button ref={trigger} disabled={busy} onClick={event => locate(item.clearviewId, event.currentTarget)} className="source-link" aria-describedby={failed ? errorId : undefined} aria-label={`Find on Page: ${item.label}`} title="Find this price on the page. This does not remove or dispute the charge."><span>{item.label}</span><LocateFixed size={18} aria-hidden="true" /></button>
+    <p className="receipt-source-quote">{item.label}</p>
+    <button ref={trigger} disabled={busy} onClick={event => locate(item.clearviewId, event.currentTarget)} className="source-link" aria-describedby={failed ? errorId : undefined} aria-label={`Find on Page: ${item.label}`} title="Find this price on the page. This does not remove or dispute the charge."><span>Find on Page</span><LocateFixed size={18} aria-hidden="true" /></button>
     {failed && <p ref={errorMessage} id={errorId} className="source-location-error" role="alert" aria-atomic="true">{failed.message}</p>}
     {located && <SourceConfirmation sourceHint={sourceHint} />}
     <div className="receipt-meta"><strong>{removed ? <s><AmountGroups text={item.amountText} /></s> : <AmountGroups text={item.amountText} />}</strong><span>{item.cadence === 'unknown' ? 'Timing unknown' : item.cadence}</span></div>
