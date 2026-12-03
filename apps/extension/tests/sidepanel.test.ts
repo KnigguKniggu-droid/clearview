@@ -1710,6 +1710,36 @@ it.each(['navigation', 'closure'] as const)('discards late Restore focus and res
   expect(document.activeElement).toBe(document.body);
 });
 
+it.each([
+  { bottomInset: 0, moved: false, reveal: true },
+  { bottomInset: 12, moved: false, reveal: false },
+  { bottomInset: 0, moved: true, reveal: false },
+])('reveals the complete Restore recovery ring only for retained focus ($bottomInset px, moved=$moved)', async ({ bottomInset, moved, reveal }) => {
+  const { finish } = await pendingRestore();
+  const originalRect = HTMLElement.prototype.getBoundingClientRect;
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function () {
+    return this.matches('.recovery-scan')
+      ? new DOMRect(12, window.innerHeight - 52 - bottomInset, 360, 52)
+      : originalRect.call(this);
+  });
+  const descriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollIntoView');
+  const scroll = vi.fn();
+  Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, value: scroll });
+  try {
+    if (moved) document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    await act(async () => { finish({ ok: false, code: 'PAGE_CHANGED', error: 'The page changed. Scan again.' }); });
+    expect(scroll).toHaveBeenCalledTimes(reveal ? 1 : 0);
+    if (reveal) {
+      expect(scroll.mock.instances[0]).toBe(document.querySelector('.recovery-scan'));
+      expect(scroll).toHaveBeenCalledWith({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+    }
+    expect(document.activeElement).toBe(moved ? document.body : document.querySelector('.recovery-scan'));
+  } finally {
+    if (descriptor) Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', descriptor);
+    else Reflect.deleteProperty(HTMLElement.prototype, 'scrollIntoView');
+  }
+});
+
 it('shows selected and removed extra amounts only when the content response verifies their identities', async () => {
   expect(document.querySelector('.extra-summary')).toBeNull();
   const extra = report.financialCommitments.find(item => item.cadence === 'monthly')!;

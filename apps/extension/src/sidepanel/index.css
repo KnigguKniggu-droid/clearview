@@ -92,6 +92,7 @@ h3 { font-size: 18px; line-height: 1.4; font-weight: 700; }
 .safe-button, .apply-button, .filters button { transition: border-color 180ms ease, transform 100ms ease; }
 .safe-button.active { color: var(--primary); background: white; }
 .summary-card .recovery-scan { min-height: 52px; margin-top: 20px; }
+.summary-card .safe-button, .summary-card .recovery-scan, #summary-title { scroll-margin-block: 6px; }
 .summary-card .action-scope { margin-top: 10px; font-size: 16px; color: var(--secondary); }
 .first-step, .nonvisual-outcome { margin-top: 14px; }
 .selection-explanation, .source-location-confirmation { padding: 12px; border-left: 3px solid var(--primary); background: #F1F5F9; color: var(--ink); overflow-wrap: anywhere; }

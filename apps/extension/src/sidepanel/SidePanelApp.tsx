@@ -357,7 +357,11 @@ export function SidePanelApp() {
     if (focused !== pending.trigger && focused !== document.body && focused !== document.documentElement) return;
     const target = stale ? recoveryAction.current ?? scanAction.current
       : primaryAction.current && !primaryAction.current.disabled ? primaryAction.current : summaryTitle.current;
-    target?.focus();
+    if (target) {
+      target.focus();
+      // Native focus can expose the control while clipping its 3px + 3px outline.
+      if (document.activeElement === target) revealLocalFeedback(target, target, false, 6);
+    }
   }, [busy, result, stale]);
   useEffect(() => {
     const pending = sourceLookupFocus.current;
