@@ -166,8 +166,13 @@ function Workspace() {
     if (view !== 'workspace' || root.current !== request.root || latestScan.current?.root !== request.root) return;
     // Locate only after the source explanation has committed its layout.
     if (uniqueSource(request.root, request.id) !== request.target || !request.evidence || sourceEvidence(report, request.id) !== request.evidence) {
-      setSelectedSource(null); setNotice('');
-      setLocateError({ ...request.feedback, message: 'This source changed or is no longer on the page. Rescan to review the current content.' });
+      const message = 'This source changed or is no longer on the page. Rescan to review the current content.';
+      setSelectedSource(null);
+      // A replaced receipt row removes its button and its local feedback host.
+      // Keep that action's result in the existing status region without moving focus.
+      const hasFeedbackHost = request.feedback.trigger.isConnected;
+      setNotice(hasFeedbackHost ? '' : message);
+      setLocateError(hasFeedbackHost ? { ...request.feedback, message } : null);
     } else if (isSourceProvablyClipped(request.root, request.id)) {
       setSelectedSource(null); setNotice('');
       setLocateError({ ...request.feedback, message: CLIPPED_SOURCE_MESSAGE, clippedSource: { root: request.root, target: request.target, id: request.id } });

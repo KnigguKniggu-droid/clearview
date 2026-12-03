@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { dirname, extname, resolve, sep } from 'node:path';
+import { inspectReceiptText, tabTo } from './receipt-text-visibility.mjs';
 
 const root = resolve(import.meta.dirname, '../..');
 const extension = resolve(root, 'apps/extension/dist');
@@ -46,7 +47,7 @@ const receipt = {
   status: 'RUNNING', startedAt: new Date().toISOString(), baseURL,
   method: { headless: true, viewport: null, launchWindowSize: '1280,1047', server: server ? 'Owned ephemeral loopback static server for apps/web-sandbox/dist' : 'Existing E2E_BASE_URL', zoom: 'chrome.tabs.setZoom/getZoom; automatic/per-tab after each navigation', capture: 'Page.captureScreenshot without clip; captureBeyondViewport:false', profile: 'Fresh profile under output directory; no owner profile', extensionPurpose: 'Unmodified extension service worker supplies the Chrome Tabs zoom API only' },
   extensionManifest: JSON.parse(manifestBytes), extensionManifestSha256: hash(manifestBytes),
-  cases: [], checks: [], pageErrors: [], limitations: ['Web receipt totals only; not a full app or extension interaction audit.', 'Headless Chromium, not owner-installed Chrome, OS magnification or assistive-technology certification.', 'Text-spacing overrides allow wrapping; exact text and visible characters must remain intact.', 'Vertical scrolling is expected and is not treated as a layout failure.'],
+  cases: [], checks: [], pageErrors: [], limitations: ['Web receipt amounts and ordinary current/saved receipt recovery; not a full app or extension interaction audit.', 'Headless Chromium, not owner-installed Chrome, OS magnification or assistive-technology certification.', 'Text-spacing overrides allow wrapping; exact text and visible characters must remain intact.', 'Vertical scrolling is expected and is not treated as a layout failure.'],
 };
 const log = [];
 function check(name, passed, details = {}) {
@@ -84,14 +85,38 @@ try {
     }, { id: tabId, value: factor });
     await settle();
   }
-  async function exportReport() {
+  async function exportReport(filename = 'original-report.json') {
     await page.getByLabel('Export report', { exact: true }).click();
     const pending = page.waitForEvent('download');
     await page.getByRole('button', { name: /^JSON ·/ }).click();
     const download = await pending;
-    const path = resolve(output, 'original-report.json');
+    const path = resolve(output, filename);
     await download.saveAs(path);
     return JSON.parse(await readFile(path, 'utf8'));
+  }
+  const spacingCSS = '.guard-column,.guard-column *{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}.guard-column p{margin-bottom:2em!important}';
+  async function completeReceipt(saved, factor, spacing) {
+    const name = `ordinary-${saved ? 'saved' : 'current'}-${factor * 100}-${spacing}`;
+    const measured = await inspectReceiptText(page, {
+      sectionSelector: '.receipt-card', totalsSelector: '.receipt-totals', scopeSelector: '.receipt-scope', firstLabelSelector: '.receipt-total-card:first-child dt',
+      targets: [
+        { name: 'heading', selector: '#receipt-title', text: 'Charges We Could Identify' },
+        { name: 'qualifier', selector: '.receipt-scope', capture: true, text: saved ? 'Saved scan, not a complete bill. Some prices may be missing. These amounts and choices may have changed. Only fixed US-dollar charges identified then enter the totals.' : 'Amounts found, not a complete bill. Some prices may be missing. Only current fixed US-dollar charges enter the totals.' },
+        { name: 'one-time-label', selector: '.receipt-total-card:first-child dt', capture: true, text: `One-time · ${saved ? 'saved scan' : 'identified'}` },
+        { name: 'one-time-amount', selector: '[data-testid="receipt-due"]', text: '$334.00' },
+        { name: 'monthly-label', selector: '.receipt-total-card-monthly dt', text: `Monthly · ${saved ? 'saved scan' : 'identified'}` },
+        { name: 'monthly-amount', selector: '[data-testid="receipt-monthly"]', text: '$29.99' },
+        { name: 'monthly-suffix', selector: '.receipt-total-card-monthly small', text: '/mo' },
+        ...(saved ? [{ name: 'recovery-control', selector: '.workspace-toolbar .toolbar-actions > button', text: 'Open another' }] : []),
+      ],
+    }, async suffix => {
+      const filename = `${name}-${suffix}.png`;
+      const image = await cdp.send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false });
+      await writeFile(resolve(output, filename), Buffer.from(image.data, 'base64'));
+      return filename;
+    });
+    (receipt.completeReceipts ??= []).push({ name, ...measured });
+    check(`${name}: complete qualifier, labels and amounts are readable through every scrollport`, measured.passed, { targets: measured.targets.map(target => ({ name: target.name, exact: target.exact, covered: target.coveredCount, total: target.fragmentCount, unseen: target.unseen })), order: measured.order });
   }
   function adjustedReport(original, kind) {
     const report = structuredClone(original);
@@ -188,7 +213,45 @@ try {
     await zoom(factor);
     receipt.pageAssets ??= await page.evaluate(() => [...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(node => node.src || node.href));
     await inspect('normal', factor, 'natural', { 'receipt-due': '$334.00', 'receipt-monthly': '$29.99' });
-    original ??= await exportReport();
+    if (factor >= 2) await completeReceipt(false, factor, 'natural');
+    if (factor === 4) {
+      const style = await page.addStyleTag({ content: spacingCSS });
+      await settle();
+      await inspect('normal', factor, 'text-spacing', { 'receipt-due': '$334.00', 'receipt-monthly': '$29.99' });
+      await completeReceipt(false, factor, 'text-spacing');
+      await style.evaluate(node => node.remove());
+    }
+    const ordinaryFilename = `ordinary-current-${factor * 100}.json`;
+    const ordinary = await exportReport(ordinaryFilename);
+    original ??= ordinary;
+    if (factor >= 2) {
+      const exactBytes = await readFile(resolve(output, ordinaryFilename));
+      await page.getByLabel('Open ClearView report file').setInputFiles({ name: ordinaryFilename, mimeType: 'application/json', buffer: exactBytes });
+      await expect(page.locator('.review-state')).toHaveText('Saved report');
+      await expect(page.locator('[data-cv-source]')).toHaveCount(0);
+      await expect(page.getByTestId('safe-toggle')).toHaveCount(0);
+      await expect(page.getByRole('button', { name: /^(Apply Selected Changes|Find on Page)/ })).toHaveCount(0);
+      await completeReceipt(true, factor, 'natural');
+      if (factor === 4) {
+        const style = await page.addStyleTag({ content: spacingCSS });
+        await settle();
+        await completeReceipt(true, factor, 'text-spacing');
+        await style.evaluate(node => node.remove());
+      }
+      const roundtrip = await exportReport(`ordinary-saved-${factor * 100}.json`);
+      check(`ordinary-saved-${factor * 100}: exact report data survives import and export`, JSON.stringify(roundtrip) === JSON.stringify(ordinary));
+      const keyboard = await tabTo(page, '.workspace-toolbar .toolbar-actions > button');
+      (receipt.keyboardRecovery ??= []).push({ factor, ...keyboard });
+      check(`ordinary-saved-${factor * 100}: keyboard reaches enabled Open another with visible focus`, keyboard.reached && !keyboard.focus.disabled && keyboard.focus.focusVisible && keyboard.focus.text?.trim() === 'Open another' && keyboard.focus.rect.top >= -1 && keyboard.focus.rect.bottom <= keyboard.focus.viewport.height + 1, { keyboard });
+      if (!keyboard.reached) throw new Error('Keyboard could not reach Open another; no artificial focus repair attempted.');
+      await expect(page.getByRole('button', { name: 'Open another', exact: true })).toBeFocused();
+      const chooser = page.waitForEvent('filechooser');
+      await page.keyboard.press('Enter');
+      await (await chooser).setFiles({ name: ordinaryFilename, mimeType: 'application/json', buffer: exactBytes });
+      await expect(page.locator('.workspace-toolbar h1')).toBeFocused();
+      await expect(page.getByTestId('receipt-due')).toHaveText('$334.00');
+      check(`ordinary-saved-${factor * 100}: keyboard Open another loads the unchanged report and returns heading focus`, true);
+    }
     for (const kind of ['large', 'maximum']) {
       const fixture = adjustedReport(original, kind);
       const expected = { 'receipt-due': dollars(fixture.report.summary.totalImmediateDue), 'receipt-monthly': dollars(fixture.report.summary.totalRecurringMonthly) };
@@ -198,7 +261,7 @@ try {
       await expect(page.locator('[data-cv-source]')).toHaveCount(0);
       await settle();
       await inspect(kind, factor, 'natural', expected);
-      const spacingStyle = await page.addStyleTag({ content: '.guard-column,.guard-column *{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}.guard-column p{margin-bottom:2em!important}' });
+      const spacingStyle = await page.addStyleTag({ content: spacingCSS });
       await settle();
       await inspect(kind, factor, 'text-spacing', expected);
       await spacingStyle.evaluate(node => node.remove());

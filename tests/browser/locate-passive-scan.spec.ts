@@ -236,6 +236,11 @@ for (const [order, mutation] of [
           await expect(page.locator('.source-location-error')).not.toBeEmpty();
         } else if (mutation === 'replacement') {
           await expect(opener).not.toHaveAttribute('data-cv-source', originalSourceId!);
+          await expect(page.locator('.session-notice')).toHaveAttribute('role', 'status');
+          await expect(page.locator('.session-notice')).toHaveAttribute('aria-live', 'polite');
+          await expect(page.locator('.session-notice')).toHaveAttribute('aria-atomic', 'true');
+          await expect(page.locator('.session-notice')).toHaveText('This source changed or is no longer on the page. Rescan to review the current content.');
+          await expect(page.locator('.source-location-error')).toHaveCount(0);
         } else await expect(page.locator('.session-notice')).toContainText('Scan updated.');
         await expect(page.locator('.source-selection')).toHaveCount(0);
       }
@@ -274,6 +279,51 @@ for (const [order, mutation] of [
       if (evidence.outlineObserved === false) expect.soft(evidence.notice, 'A cancelled Locate must not claim it added an outline.').not.toContain('briefly added an outline');
       await expect(page.getByTestId('receipt-due')).toHaveText(mutation === 'changed-price' ? '$344.00' : '$334.00');
       await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
+      if (mutation === 'replacement') {
+        // The original action was removed with its receipt row. Its recovery
+        // result must survive a later real scan without taking newer focus.
+        const status = page.locator('.session-notice');
+        const recoveryMessage = await status.innerText();
+        await status.scrollIntoViewIfNeeded(); // Evidence framing, not an application focus/scroll claim.
+        await page.screenshot({ path: testInfo.outputPath('replacement-rejected-status.png') });
+        const rescan = page.getByRole('button', { name: 'Rescan portal', exact: true });
+        await rescan.focus();
+        await page.getByTestId('portal-root').evaluate(root => {
+          const marker = document.createElement('span');
+          marker.tabIndex = 2;
+          marker.textContent = 'Passive scan recovery fixture';
+          root.append(marker);
+        });
+        const passiveFinding = page.locator('.finding')
+          .filter({ has: page.locator('code').filter({ hasText: /^WCAG-2\.4\.3$/ }) })
+          .filter({ has: page.locator('.finding-evidence').filter({ hasText: 'Passive scan recovery fixture' }) });
+        await expect(passiveFinding).toHaveCount(1);
+        await expect(status).toHaveText(recoveryMessage);
+        await expect(rescan).toBeFocused();
+        await expect(source).toHaveAttribute('style', originalStyle!);
+        evidence.recovery = { message: recoveryMessage, survivedPassiveScan: true, newerFocusPreserved: true };
+
+        await rescan.press('Enter');
+        await expect(status).toContainText('Scan updated.');
+        await expect(status).not.toContainText(recoveryMessage);
+        await expect(rescan).toBeFocused();
+        await expect(page.locator('.source-location-error')).toHaveCount(0);
+
+        // Rescan makes a current source available. A new, explicit request may
+        // locate that new element; the rejected request must never do so.
+        await opener.click();
+        await expect.poll(() => source.evaluate(element => element.style.outline)).toContain('solid');
+        await expect(page.locator('.source-selection')).toContainText('Administrative Facility Fee: $149.00');
+        await expect(status).toContainText('Matching source found.');
+        await expect(source).toHaveAttribute('data-clearview-id', evidence.replacementCurrentId as string);
+        evidence.recovery = { ...(evidence.recovery as object), rescanReplacedRecovery: true,
+          freshRequestHighlightedReplacement: true, replacementSourceId: await source.getAttribute('data-clearview-id') };
+        evidence.screenshotPhase = 'Fresh explicit Locate retry after successful Rescan; initial rejection is replacement-rejected-status.png';
+        await expect(source).toHaveAttribute('style', originalStyle!);
+        await expect(page.getByTestId('receipt-due')).toHaveText('$334.00');
+        await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
+        await expect(page.getByTestId('portal-root').locator('input[type="checkbox"]')).toBeChecked();
+      }
     } finally {
       evidence ??= await page.evaluate(() => (window as ProbeWindow).c112LocateProbe?.dispose() ?? { setupIncomplete: true });
       const evidencePath = testInfo.outputPath('passive-scan-locate.json');
