@@ -1,0 +1,240 @@
+{
+  "status": "DEPLOYED_AND_PUBLIC_GATE_VERIFIED",
+  "sourceRevision": "93ba679f15ffd32e0123ad21a757b9316dcb198a",
+  "extensionBuild": "cv-35b61ff90841b334",
+  "origin": "https://clearview-brown.vercel.app",
+  "deployment": {
+    "id": "dpl_8agcxCoZ4dbWZi5CBKGk4Mu8P7gL",
+    "url": "https://clearview-k90skao4g-kartikeya-lathi.vercel.app",
+    "inspectorUrl": "https://vercel.com/kartikeya-lathi/clearview/8agcxCoZ4dbWZi5CBKGk4Mu8P7gL",
+    "readyState": "READY",
+    "target": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_8agcxCoZ4dbWZi5CBKGk4Mu8P7gL",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    }
+  },
+  "sourceCi": {
+    "run": 47049989861,
+    "job": 144059207488,
+    "successfulSteps": 24,
+    "artifactId": 15693106058,
+    "artifactSha256": "5610df756709437379d963f31010c552c62b44ecc441f5a74b92ed34d5a011da",
+    "browserArtifactId": 15692897951,
+    "browserArtifactSha256": "83cc9798a12967728b80e50bb6c11462a27803bfdf4e74af7f64ec72dfe055cc",
+    "extractedBrowserFiles": 484
+  },
+  "measuredChecks": {
+    "receiptReadability": 44,
+    "webReceiptZoom": 241,
+    "extensionReceiptZoom": 91,
+    "extensionSourceFeedback": 43
+  },
+  "initialExtensionFeedback": {
+    "viewportCSS": [
+      320,
+      240
+    ],
+    "chromeZoom": 4,
+    "textSpacing": "increased",
+    "buttonHeight": 52,
+    "errorFragmentsVisible": 73,
+    "errorFragmentsTotal": 73,
+    "actionFragmentsVisible": 10,
+    "actionFragmentsTotal": 10,
+    "fullFocusRingVisible": true,
+    "newerHelpFocusAndViewportPreserved": true,
+    "screenshot": "extension-error-400-spacing.png",
+    "screenshotSha256": "abfc3b77b60461018bcf861c69d32bf0f6973ef99769c01c37ee29999c450535"
+  },
+  "gates": [
+    {
+      "run": 47051471786,
+      "supportRevision": "4080fde85dcd9d41380e7509c1791e8871b787d5",
+      "mode": "local",
+      "origin": "http://127.0.0.1:4188",
+      "files": 40,
+      "routes": 8,
+      "missing404s": 3,
+      "cases": [
+        {
+          "name": "current-document",
+          "status": "PASS",
+          "defaultFinancialOptIn": false,
+          "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "exactCapturedSourceRestore": true,
+          "entryAssets": [
+            "/assets/index-B7NuoTLv.js",
+            "/assets/index-ghiUP_YN.css"
+          ],
+          "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+          "restoreNotice": "ClearView changes reverted. Original page state restored.",
+          "install": {
+            "buildId": "cv-35b61ff90841b334",
+            "href": "/downloads/clearview-extension-35b61ff90841b334fecda7f35324becbb7af7c0b0e1d36b775cbc4c2f38f624f.zip",
+            "expectedBuildId": "cv-35b61ff90841b334",
+            "addressedZipSha256": "9035523c0478783ba7101940681d0abf6a5faa1321397a7f8e642afd6e5e355f",
+            "status": "PASS"
+          }
+        },
+        {
+          "name": "previous-document",
+          "status": "PASS",
+          "defaultFinancialOptIn": false,
+          "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "exactCapturedSourceRestore": true,
+          "entryAssets": [
+            "/assets/index-B7NuoTLv.js",
+            "/assets/index-ghiUP_YN.css"
+          ],
+          "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+          "restoreNotice": "ClearView changes reverted. Original page state restored.",
+          "install": {
+            "buildId": "cv-35b61ff90841b334",
+            "href": "/downloads/clearview-extension-35b61ff90841b334fecda7f35324becbb7af7c0b0e1d36b775cbc4c2f38f624f.zip",
+            "expectedBuildId": "cv-35b61ff90841b334",
+            "addressedZipSha256": "9035523c0478783ba7101940681d0abf6a5faa1321397a7f8e642afd6e5e355f",
+            "status": "PASS"
+          }
+        }
+      ],
+      "artifactId": 15691444662,
+      "archiveSha256": "73117d1079ba33ee6ced4e069079276fefff71ebc6b6f134da070fe0580d103c",
+      "jobs": [
+        {
+          "id": 144064192438,
+          "status": "completed",
+          "conclusion": "success",
+          "steps": 12
+        }
+      ]
+    },
+    {
+      "run": 47051764706,
+      "supportRevision": "3f9533ebd8fd2e115ba9106977b5a3a46578d298",
+      "mode": "public",
+      "origin": "https://clearview-brown.vercel.app",
+      "files": 40,
+      "routes": 8,
+      "missing404s": 3,
+      "cases": [
+        {
+          "name": "current-document",
+          "status": "PASS",
+          "defaultFinancialOptIn": false,
+          "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "exactCapturedSourceRestore": true,
+          "entryAssets": [
+            "/assets/index-B7NuoTLv.js",
+            "/assets/index-ghiUP_YN.css"
+          ],
+          "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+          "restoreNotice": "ClearView changes reverted. Original page state restored.",
+          "install": {
+            "buildId": "cv-35b61ff90841b334",
+            "href": "/downloads/clearview-extension-35b61ff90841b334fecda7f35324becbb7af7c0b0e1d36b775cbc4c2f38f624f.zip",
+            "expectedBuildId": "cv-35b61ff90841b334",
+            "addressedZipSha256": "9035523c0478783ba7101940681d0abf6a5faa1321397a7f8e642afd6e5e355f",
+            "status": "PASS"
+          }
+        },
+        {
+          "name": "previous-document",
+          "status": "PASS",
+          "defaultFinancialOptIn": false,
+          "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "exactCapturedSourceRestore": true,
+          "entryAssets": [
+            "/assets/index-B7NuoTLv.js",
+            "/assets/index-ghiUP_YN.css"
+          ],
+          "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+          "restoreNotice": "ClearView changes reverted. Original page state restored.",
+          "install": {
+            "buildId": "cv-35b61ff90841b334",
+            "href": "/downloads/clearview-extension-35b61ff90841b334fecda7f35324becbb7af7c0b0e1d36b775cbc4c2f38f624f.zip",
+            "expectedBuildId": "cv-35b61ff90841b334",
+            "addressedZipSha256": "9035523c0478783ba7101940681d0abf6a5faa1321397a7f8e642afd6e5e355f",
+            "status": "PASS"
+          }
+        }
+      ],
+      "artifactId": 15693595090,
+      "archiveSha256": "391d3a0ee1ee907e09ee57f42f230b90f4cbb260ef08806a5dc0b1d1eac4347a",
+      "jobs": [
+        {
+          "id": 144065199429,
+          "status": "completed",
+          "conclusion": "success",
+          "steps": 12
+        }
+      ]
+    }
+  ],
+  "publicBytes": [
+    {
+      "path": "index.html",
+      "http": 200,
+      "bytes": 1872,
+      "sha256": "6bf71a5e0f910fc981cc16534bfe41e60bae734fefdaf7c84d1bf3713c43dba1"
+    },
+    {
+      "path": "downloads/clearview-extension-release.json",
+      "http": 200,
+      "bytes": 371,
+      "sha256": "ed8ee7cdc21a3f98e5b512e8042f60b1ac20b1ae723a8e4beaed60eeac3f0b76"
+    },
+    {
+      "path": "downloads/clearview-extension.zip",
+      "http": 200,
+      "bytes": 466034,
+      "sha256": "9035523c0478783ba7101940681d0abf6a5faa1321397a7f8e642afd6e5e355f"
+    }
+  ],
+  "archives": {
+    "sourceFiles": 1544,
+    "artifacts": [
+      {
+        "file": "ClearView-Source-v1.0.0.zip",
+        "bytes": 102692939,
+        "sha256": "2ed95b82d8b7bd0572020a51b72cf52133aac1927d704785af4099fb1dc0ab81"
+      },
+      {
+        "file": "ClearView-Extension-v1.0.0.zip",
+        "bytes": 466034,
+        "sha256": "9035523c0478783ba7101940681d0abf6a5faa1321397a7f8e642afd6e5e355f"
+      }
+    ]
+  },
+  "retainedFailures": [
+    {
+      "run": 47047212457,
+      "reason": "Six obsolete receipt quote selectors after separating static quote and action."
+    },
+    {
+      "run": 47047513395,
+      "reason": "Same six obsolete quote selectors."
+    },
+    {
+      "run": 47048401529,
+      "reason": "200% keyboard filechooser timeout. Exact prior cause UNKNOWN."
+    }
+  ],
+  "chooserScope": "Both new keyboard chooser journeys passed with acknowledged interception, cleanup and Playwright chooser receipt. Raw CDP chooser event arrays are empty. No retroactive causal claim.",
+  "deliveryScope": "Four exact CRLF/LF-equivalent resources retain predecessor bytes. Other web files and all extension bytes match CI.",
+  "limits": [
+    "Controlled isolated Chromium and hosted release checks; not owner-installed Chrome acceptance.",
+    "No assistive-technology speech, representative-user comprehension, arbitrary-site or full WCAG/AAA certification.",
+    "No Google critique was obtained. The original conversation remains preserved.",
+    "Video remains the separate C116 private 1080p60 candidate with Liam. The new capture rehearsal failed before recording; no film replacement.",
+    "Public video hosting and final submission remain separately pending."
+  ]
+}
