@@ -21,10 +21,17 @@ import './portals/portals.css';
 type Scenario = 'medical' | 'subscription' | 'senior' | 'utility';
 type RemovalCandidate = { findingId: string; item: FinancialCommitment; source: HTMLElement; checkbox: HTMLInputElement };
 type RemovedFocusTarget = { element: HTMLElement; intent: number };
+type SelectedSource = { id: string; text: string };
 type WorkspaceLocateError = SourceLocateError & { clippedSource?: { root: HTMLDivElement; target: HTMLElement; id: string } };
 function uniqueSource(root: HTMLElement, id: string): HTMLElement | undefined {
   const matches = Array.from(root.querySelectorAll<HTMLElement>('[data-clearview-id]')).filter(element => element.dataset.clearviewId === id);
   return matches.length === 1 ? matches[0] : undefined;
+}
+function sourceEvidence(report: AuditReport | null, id: string): string | null {
+  if (!report) return null;
+  const findings = report.findings.filter(item => item.clearviewId === id).sort((a, b) => a.id.localeCompare(b.id));
+  const charges = report.financialCommitments.filter(item => item.clearviewId === id).sort((a, b) => a.id.localeCompare(b.id));
+  return findings.length || charges.length ? JSON.stringify({ findings, charges }) : null;
 }
 function removalCandidates(root: HTMLElement, reviewed: AuditReport, selectedIds: string[]): RemovalCandidate[] {
   const selected = new Set(selectedIds);
@@ -91,11 +98,12 @@ function Workspace() {
   const [error, setError] = useState('');
   const [exportError, setExportError] = useState('');
   const [notice, setNotice] = useState('');
-  const [selectedSource, setSelectedSource] = useState<{ id: string; text: string } | null>(null);
+  const [selectedSource, setSelectedSource] = useState<SelectedSource | null>(null);
   const [locateError, setLocateError] = useState<WorkspaceLocateError | null>(null);
   const sourceOpener = useRef<HTMLElement | null>(null);
   const root = useRef<HTMLDivElement>(null);
-  const pendingLocate = useRef<{ root: HTMLDivElement; target: HTMLElement; id: string; report: AuditReport | null; feedback: Omit<SourceLocateError, 'message'> } | null>(null);
+  const latestScan = useRef<{ root: HTMLDivElement; report: AuditReport } | null>(null);
+  const pendingLocate = useRef<{ root: HTMLDivElement; target: HTMLElement; id: string; evidence: string | null; selection: SelectedSource; feedback: Omit<SourceLocateError, 'message'> } | null>(null);
   const snapshot = useRef<RepairSnapshot | null>(null);
   const removalEvidence = useRef<RemovalCandidate[]>([]);
   const upload = useRef<HTMLInputElement>(null);
@@ -151,18 +159,23 @@ function Workspace() {
   });
   useLayoutEffect(() => {
     const request = pendingLocate.current;
+    // A passive scan and click can commit separately. Wait for this exact
+    // selection and the latest completed scan before measuring the layout.
+    if (!request || selectedSource !== request.selection || report !== latestScan.current?.report) return;
     pendingLocate.current = null;
-    if (!request || view !== 'workspace' || root.current !== request.root || selectedSource?.id !== request.id || report !== request.report) return;
+    if (view !== 'workspace' || root.current !== request.root || latestScan.current?.root !== request.root) return;
     // Locate only after the source explanation has committed its layout.
-    if (uniqueSource(request.root, request.id) !== request.target) {
+    if (uniqueSource(request.root, request.id) !== request.target || !request.evidence || sourceEvidence(report, request.id) !== request.evidence) {
       setSelectedSource(null); setNotice('');
-      setLocateError({ ...request.feedback, message: 'This source is no longer on the page. Rescan to review the current content.' });
+      setLocateError({ ...request.feedback, message: 'This source changed or is no longer on the page. Rescan to review the current content.' });
     } else if (isSourceProvablyClipped(request.root, request.id)) {
       setSelectedSource(null); setNotice('');
       setLocateError({ ...request.feedback, message: CLIPPED_SOURCE_MESSAGE, clippedSource: { root: request.root, target: request.target, id: request.id } });
     } else if (!highlightElement(request.root, request.id)) {
       setSelectedSource(null); setNotice('');
       setLocateError({ ...request.feedback, message: 'This source is no longer on the page. Rescan to review the current content.' });
+    } else {
+      setNotice('Matching source found. ClearView tried to scroll to it and briefly added an outline. No charge was removed or disputed. Use Back to the finding I opened to continue.');
     }
   }, [selectedSource, view, report]);
   useEffect(() => {
@@ -186,10 +199,11 @@ function Workspace() {
   const scan = useCallback((clearError = false, revalidateClippedFeedback = false) => {
     if (!root.current) return;
     const sourceRoot = root.current;
-    pendingLocate.current = null;
+    if (!revalidateClippedFeedback) pendingLocate.current = null;
     if (!revalidateClippedFeedback) setLocateError(null);
     try {
       const result = scanDocument(sourceRoot);
+      latestScan.current = { root: sourceRoot, report: result };
       setReport(result);
       if (revalidateClippedFeedback) setLocateError(current => {
         const source = current?.clippedSource;
@@ -202,6 +216,7 @@ function Workspace() {
       if (clearError) { setError(''); setExportError(''); }
       return result;
     } catch (cause) {
+      pendingLocate.current = null; latestScan.current = null;
       setLocateError(null);
       setReport(null);
       setError(cause instanceof Error ? cause.message : 'The scan failed. Reset the sample and try again.');
@@ -230,6 +245,7 @@ function Workspace() {
 
   const clearSession = useCallback(() => {
     pendingLocate.current = null;
+    latestScan.current = null;
     setLocateError(null);
     if (root.current && snapshot.current) revertSafeMode(root.current, snapshot.current);
     snapshot.current = null; removalEvidence.current = []; setBaseline(null); setReport(null); setReview(null); setSelectedSource(null);
@@ -318,9 +334,9 @@ function Workspace() {
     if (!target) { setSelectedSource(null); setNotice(''); setLocateError({ ...feedback, message: 'This source is no longer on the page. Rescan to review the current content.' }); return; }
     const finding = report?.findings.find(item => item.clearviewId === id);
     const charge = report?.financialCommitments.find(item => item.clearviewId === id);
-    pendingLocate.current = { root: root.current, target, id, report, feedback };
-    setSelectedSource({ id, text: finding?.evidenceText || charge?.label || finding?.title || 'Selected page item' }); setError(''); setExportError('');
-    setNotice('Matching source found. ClearView tried to scroll to it and briefly added an outline. No charge was removed or disputed. Use Back to the finding I opened to continue.');
+    const selection = { id, text: finding?.evidenceText || charge?.label || finding?.title || 'Selected page item' };
+    pendingLocate.current = { root: root.current, target, id, evidence: sourceEvidence(report, id), selection, feedback };
+    setSelectedSource(selection); setError(''); setExportError(''); setNotice('');
   };
   const returnToFinding = () => {
     pendingLocate.current = null;
