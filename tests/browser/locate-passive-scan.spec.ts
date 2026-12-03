@@ -4,7 +4,7 @@ import { writeFile } from 'node:fs/promises';
 test.describe.configure({ retries: 0 });
 
 type Order = 'scan-before-click' | 'click-before-scan';
-type Mutation = 'none' | 'changed-price' | 'replacement' | 'explicit-rescan';
+type Mutation = 'none' | 'changed-price' | 'replacement' | 'replacement-newer-focus' | 'replacement-newer-focus-lost' | 'replacement-unfocused' | 'replacement-newer-scroll' | 'replacement-departed' | 'explicit-rescan';
 type Probe = {
   ready: () => { captured: number; due: boolean; cancelled: boolean };
   run: (order: Order, mutation: Mutation) => void;
@@ -20,6 +20,8 @@ type ProbeWindow = Window & {
 for (const [order, mutation] of [
   ['scan-before-click', 'none'], ['click-before-scan', 'none'],
   ['click-before-scan', 'changed-price'], ['click-before-scan', 'replacement'], ['click-before-scan', 'explicit-rescan'],
+  ['click-before-scan', 'replacement-newer-focus'], ['click-before-scan', 'replacement-newer-focus-lost'],
+  ['click-before-scan', 'replacement-unfocused'], ['click-before-scan', 'replacement-newer-scroll'], ['click-before-scan', 'replacement-departed'],
 ] as const) {
   const title = mutation === 'none' ? `C112 Locate survives controlled passive scan overlap: ${order}`
     : `C112 Locate rejects pending work after ${mutation}`;
@@ -48,6 +50,7 @@ for (const [order, mutation] of [
     const source = page.getByTestId('facility-fee');
     const originalStyle = await source.getAttribute('style');
     const originalSourceId = await source.getAttribute('data-clearview-id');
+    const isReplacement = mutation.startsWith('replacement');
     let evidence: Record<string, unknown> | undefined;
     try {
       await page.evaluate(() => {
@@ -171,11 +174,29 @@ for (const [order, mutation] of [
               if (requestedMutation === 'changed-price') {
                 if (target.textContent !== 'Administrative Facility Fee: $149.00') throw new Error('C112 setup: unexpected fee text');
                 target.textContent = 'Administrative Facility Fee: $159.00';
-              } else if (requestedMutation === 'replacement') {
+              } else if (requestedMutation.startsWith('replacement')) {
                 replacement = target.cloneNode(true) as HTMLElement;
                 replacementHadOriginalId = replacement.dataset.clearviewId === sourceId;
                 observer.observe(replacement, { attributes: true, attributeFilter: ['style'], attributeOldValue: true });
                 target.replaceWith(replacement);
+                if (requestedMutation.startsWith('replacement-newer-focus')) {
+                  const other = document.querySelector<HTMLButtonElement>('[data-testid="reset-portal"]');
+                  if (!other) throw new Error('Missing newer-focus control');
+                  other.focus({ preventScroll: true });
+                  if (requestedMutation === 'replacement-newer-focus-lost') other.blur();
+                } else if (requestedMutation === 'replacement-newer-scroll') {
+                  // Controlled host event, not a physical-wheel claim.
+                  const wheel = new WheelEvent('wheel', { deltaY: 100, bubbles: true });
+                  document.dispatchEvent(wheel);
+                  record('controlled-wheel-event', wheel.isTrusted);
+                  window.scrollBy(0, 100);
+                } else if (requestedMutation === 'replacement-departed') {
+                  // Lifecycle simulation covers departure-then-return bookkeeping.
+                  // It is not evidence of a native tab/window switch.
+                  window.dispatchEvent(new Event('blur'));
+                  window.dispatchEvent(new Event('focus'));
+                }
+
               } else {
                 const rescan = document.querySelector<HTMLButtonElement>('button[aria-label="Rescan portal"]');
                 if (!rescan || rescan.disabled) throw new Error('C112 setup: unavailable actual Rescan');
@@ -222,7 +243,9 @@ for (const [order, mutation] of [
       await expect.poll(() => page.evaluate(() => (window as ProbeWindow).c112LocateProbe!.ready())).toEqual({ captured: 1, due: true, cancelled: false });
       // Setup may reveal the action. Nothing scrolls the source after activation.
       await opener.scrollIntoViewIfNeeded();
-      await opener.focus();
+      if (mutation === 'replacement-unfocused') await expect(opener).not.toBeFocused();
+      else await opener.focus();
+      const beforeRequestScroll = await page.evaluate(() => ({ x: scrollX, y: scrollY }));
       await page.evaluate(({ requestedOrder, requestedMutation }) => (window as ProbeWindow).c112LocateProbe!.run(requestedOrder, requestedMutation), { requestedOrder: order, requestedMutation: mutation });
       if (mutation === 'none') {
         await expect(page.locator('.source-selection')).toContainText('Administrative Facility Fee: $149.00');
@@ -234,7 +257,7 @@ for (const [order, mutation] of [
         if (mutation === 'changed-price') {
           await expect(page.getByTestId('receipt-due')).toHaveText('$344.00');
           await expect(page.locator('.source-location-error')).not.toBeEmpty();
-        } else if (mutation === 'replacement') {
+        } else if (isReplacement) {
           await expect(opener).not.toHaveAttribute('data-cv-source', originalSourceId!);
           await expect(page.locator('.session-notice')).toHaveAttribute('role', 'status');
           await expect(page.locator('.session-notice')).toHaveAttribute('aria-live', 'polite');
@@ -254,7 +277,7 @@ for (const [order, mutation] of [
       const clickSequence = ['locate-click-start', 'locate-click-event', 'locate-click-return'];
       expect.soft(evidence.actionSequence).toEqual(order === 'scan-before-click' ? [...scanSequence, ...clickSequence] : [...clickSequence, ...scanSequence]);
       expect.soft(evidence.scanWalks, 'The saved callback must execute the real analyzer root walk.').toBeGreaterThan(0);
-      expect.soft(evidence.sameSource).toBe(mutation !== 'replacement');
+      expect.soft(evidence.sameSource).toBe(!isReplacement);
       if (mutation === 'changed-price') {
         expect.soft(evidence.controlsUnchanged).toBe(true);
         expect.soft(evidence.onlyExpectedFeeTextChanged).toBe(true);
@@ -269,7 +292,7 @@ for (const [order, mutation] of [
         expect.soft(evidence.outlineObserved, 'Rejected pending work must not outline either observed source node.').toBe(false);
         expect.soft(evidence.originalOutlined).toBe(false);
         expect.soft(evidence.replacementOutlined).toBe(false);
-        if (mutation === 'replacement') {
+        if (isReplacement) {
           expect.soft(evidence.replacementHadOriginalId).toBe(true);
           expect.soft(evidence.replacementIsCurrent).toBe(true);
           expect.soft(evidence.replacementCurrentId).not.toBe(originalSourceId);
@@ -279,11 +302,79 @@ for (const [order, mutation] of [
       if (evidence.outlineObserved === false) expect.soft(evidence.notice, 'A cancelled Locate must not claim it added an outline.').not.toContain('briefly added an outline');
       await expect(page.getByTestId('receipt-due')).toHaveText(mutation === 'changed-price' ? '$344.00' : '$334.00');
       await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
-      if (mutation === 'replacement') {
+      if (mutation === 'changed-price') {
+        const message = page.locator('.source-location-error');
+        const recoveryMessage = await message.innerText();
+        const messageElement = await message.elementHandle();
+        const rescan = page.getByRole('button', { name: 'Rescan portal', exact: true });
+        await rescan.focus();
+        const beforePassive = await page.evaluate(() => ({ x: scrollX, y: scrollY }));
+        await page.getByTestId('portal-root').evaluate(root => {
+          const marker = document.createElement('span');
+          marker.tabIndex = 2;
+          marker.textContent = 'Connected error persistence fixture';
+          root.append(marker);
+        });
+        const passiveFinding = page.locator('.finding')
+          .filter({ has: page.locator('code').filter({ hasText: /^WCAG-2\.4\.3$/ }) })
+          .filter({ has: page.locator('.finding-evidence').filter({ hasText: 'Connected error persistence fixture' }) });
+        await expect(passiveFinding).toHaveCount(1);
+        evidence.connectedRecovery = {
+          message: recoveryMessage, messageStillConnected: await messageElement!.evaluate(element => element.isConnected),
+          messageAfterPassive: await message.allTextContents(),
+          beforePassive, afterPassive: await page.evaluate(() => ({ x: scrollX, y: scrollY })),
+        };
+        await expect(message).toHaveText(recoveryMessage);
+        expect(await messageElement!.evaluate(element => element.isConnected)).toBe(true);
+        await expect(rescan).toBeFocused();
+        expect(await page.evaluate(() => ({ x: scrollX, y: scrollY }))).toEqual(beforePassive);
+        await expect(source).toHaveAttribute('style', originalStyle!);
+        await rescan.press('Enter');
+        await expect(message).toHaveCount(0);
+        await expect(page.locator('.session-notice')).toContainText('Scan updated.');
+        await expect(rescan).toBeFocused();
+        await opener.click();
+        await expect.poll(() => source.evaluate(element => element.style.outline)).toContain('solid');
+        await expect(page.locator('.source-selection')).toContainText('Administrative Facility Fee: $159.00');
+        await expect(source).toHaveAttribute('style', originalStyle!);
+        await expect(page.getByTestId('receipt-due')).toHaveText('$344.00');
+        await expect(page.getByTestId('portal-root').locator('input[type="checkbox"]')).toBeChecked();
+        evidence.connectedRecovery = { ...(evidence.connectedRecovery as object), newerFocusPreserved: true,
+          noScrollReplay: true, explicitRescanCleared: true, freshRequestHighlightedCurrentPrice: true };
+        evidence.screenshotPhase = 'Fresh explicit Locate after connected-error persistence and keyboard Rescan';
+      }
+      if (isReplacement) {
         // The original action was removed with its receipt row. Its recovery
         // result must survive a later real scan without taking newer focus.
         const status = page.locator('.session-notice');
         const recoveryMessage = await status.innerText();
+        evidence.recoveryOriginalViewport = await status.evaluate(element => {
+          const rect = element.getBoundingClientRect();
+          return { viewport: { width: innerWidth, height: innerHeight },
+            rect: { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom },
+            fullyVisible: rect.left >= 0 && rect.top >= 0 && rect.right <= innerWidth && rect.bottom <= innerHeight,
+            activeElement: document.activeElement?.tagName, activeText: document.activeElement?.textContent?.slice(0, 160) };
+        });
+        await page.screenshot({ path: testInfo.outputPath('replacement-original-viewport.png') });
+        const recoveryControl = page.getByRole('button', { name: 'Rescan portal', exact: true });
+        if (mutation === 'replacement') {
+          await expect(recoveryControl).toBeFocused();
+          await expect(recoveryControl).toHaveAttribute('aria-describedby', 'clearview-session-notice');
+          await expect(status).toBeInViewport({ ratio: 1 });
+          await expect(recoveryControl).toBeInViewport({ ratio: 1 });
+          expect((evidence.recoveryOriginalViewport as { fullyVisible: boolean }).fullyVisible).toBe(true);
+        } else {
+          const currentScroll = await page.evaluate(() => ({ x: scrollX, y: scrollY }));
+          if (mutation === 'replacement-newer-focus') await expect(page.getByTestId('reset-portal')).toBeFocused();
+          else expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
+          expect(currentScroll).toEqual({ ...beforeRequestScroll,
+            y: beforeRequestScroll.y + (mutation === 'replacement-newer-scroll' ? 100 : 0) });
+          if (mutation === 'replacement-newer-scroll') expect(evidence.events).toEqual(expect.arrayContaining([
+            expect.objectContaining({ name: 'controlled-wheel-event', trusted: false }),
+          ]));
+          evidence.newerAttention = { mutation, preserved: true, before: beforeRequestScroll, after: currentScroll,
+            scope: 'Controlled same-task focus/wheel/departure events; no physical-wheel or native-window-switch claim' };
+        }
         await status.scrollIntoViewIfNeeded(); // Evidence framing, not an application focus/scroll claim.
         await page.screenshot({ path: testInfo.outputPath('replacement-rejected-status.png') });
         const rescan = page.getByRole('button', { name: 'Rescan portal', exact: true });
