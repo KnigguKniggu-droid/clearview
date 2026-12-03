@@ -346,8 +346,9 @@ try {
       await expect(page.locator('.source-selection')).toHaveCount(0);
       state.probe = await page.evaluate(() => window.c112LocateProbe.dispose());
       const p = state.probe;
-      state.originalViewport = await page.evaluate(() => {
-        const button = document.querySelector('button[aria-label="Rescan portal"]'), message = document.querySelector('#clearview-session-notice');
+      state.originalViewport = await page.evaluate(connected => {
+        const button = document.querySelector(connected ? '.receipt-lines button[title*="Administrative Facility Fee"]' : 'button[aria-label="Rescan portal"]');
+        const message = document.querySelector(connected ? '.source-location-error' : '#clearview-session-notice');
         const rect = node => { const r = node.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, height: r.height }; };
         const b = rect(button), m = rect(message), css = getComputedStyle(button);
         const visible = r => r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight;
@@ -359,9 +360,10 @@ try {
           button: b, message: m, buttonFullyVisible: visible(b), messageFullyVisible: visible(m), buttonCenterHit: !!hit && button.contains(hit),
           combinedFits: Math.max(b.bottom, m.bottom) - Math.min(b.top, m.top) <= innerHeight,
           activeTag: document.activeElement?.tagName, activeText: document.activeElement?.textContent?.slice(0, 160),
-          rescanFocused: document.activeElement === button, focusVisible: button.matches(':focus-visible'),
+          recoveryAction: connected ? 'Find on Page' : 'Rescan', actionFocused: document.activeElement === button,
+          rescanFocused: document.activeElement === document.querySelector('button[aria-label="Rescan portal"]'), focusVisible: button.matches(':focus-visible'),
           outline, focusRing, focusRingFullyVisible: visible(focusRing) };
-      });
+      }, connected);
       state.afterPosition = await opener.evaluate(element => { const r = element.getBoundingClientRect(); return { left: r.left, top: r.top }; });
       await capture('original-viewport'); // No test-side recovery framing has occurred.
       requireCheck('real scan and restored timers', p.scanWalks > 0 && p.timerHooksRestored && p.captured === 1 && p.due && p.executed && !p.cancelled, { scanWalks: p.scanWalks });
@@ -376,6 +378,11 @@ try {
         await expect(opener).toBeFocused();
         await expect(localError).toHaveAttribute('role', 'alert');
         expect(await opener.getAttribute('aria-describedby')).toBe(await localError.getAttribute('id'));
+        await expect(opener).toHaveAccessibleName('Find on Page: Administrative Facility Fee: $159.00');
+        const v = state.originalViewport;
+        requireCheck('compact source action and feedback fit together', v.combinedFits && v.button.height >= 52, { originalViewport: v });
+        requireCheck('connected action is fully visible with keyboard focus', v.actionFocused && v.buttonFullyVisible && v.buttonCenterHit && v.focusVisible
+          && parseFloat(v.outline.width) >= 3 && !['none', 'hidden'].includes(v.outline.style) && v.focusRingFullyVisible, { originalViewport: v });
       } else {
         expect(p.sameSource).toBe(false); expect(p.current).toEqual(p.original);
         expect(p.replacementHadOriginalId).toBe(true); expect(p.replacementIsCurrent).toBe(true);
@@ -407,11 +414,19 @@ try {
       // the untouched viewport/focus/negative predicates above are already saved.
       state.textCoverage = await inspectReceiptText(page, { targets: [
         { name: 'recovery-message', selector: connected ? '.source-location-error' : '#clearview-session-notice', text: recoveryText, capture: true },
+        ...(connected ? [{ name: 'source-action-label', selector: '.receipt-lines button[title*="Administrative Facility Fee"] span', text: 'Find on Page', capture: true }] : []),
         { name: 'rescan-label', selector: 'button[aria-label="Rescan portal"] span', text: 'Rescan', capture: true },
       ] }, capture);
       requireCheck('complete recovery message and control text remain reachable', state.textCoverage.passed, { targets: state.textCoverage.targets.map(t => ({ name: t.name, exact: t.exact, total: t.fragmentCount, covered: t.coveredCount, unseen: t.unseen })) });
-      if (mutation === 'replacement' && state.originalViewport.combinedFits) {
+      if ((connected || mutation === 'replacement') && state.originalViewport.combinedFits) {
         requireCheck('initial status ink is complete', state.textCoverage.targets[0].observations[0].fragments.every(f => f.visible));
+      }
+      if (connected) {
+        requireCheck('initial source action label is complete', state.textCoverage.targets[1].observations[0].fragments.every(f => f.visible));
+        requireCheck('initial connected text uses the untouched viewport', state.textCoverage.targets.slice(0, 2).every(target => {
+          const v = target.observations[0].viewport;
+          return v.scrollX === state.originalViewport.x && v.scrollY === state.originalViewport.y;
+        }));
       }
       const feedback = connected ? localError : status;
       const messageHandle = await feedback.elementHandle();
@@ -436,7 +451,8 @@ try {
       await expect(localError).toHaveCount(0); await expect(rescan).toBeFocused();
       expect(await rescan.getAttribute('aria-describedby')).toBeNull();
       state.keyboardRescan = { notice: await status.innerText(), recoveryDescriptionCleared: true, focused: true };
-      await opener.click();
+      if (connected) await opener.press('Enter');
+      else await opener.click();
       await expect.poll(() => source.evaluate(element => element.style.outline)).toContain('solid');
       await expect(page.locator('.source-selection')).toContainText(`Administrative Facility Fee: ${connected ? '$159.00' : '$149.00'}`);
       await expect(status).toContainText('Matching source found.');
@@ -448,7 +464,8 @@ try {
       state.finalControls = await page.getByTestId('portal-root').evaluate(root => ({ inputs: [...root.querySelectorAll('input')].map(input => ({ name: input.name, type: input.type, value: input.value, checked: input.checked,
         attributes: [...input.attributes].map(a => [a.name, a.value]).sort() })), monthly: root.querySelector('[data-testid="portal-monthly"]')?.textContent, badges: root.querySelectorAll('[data-clearview-badge]').length }));
       expect(state.finalControls.inputs).toEqual(p.original.inputs); expect(state.finalControls.monthly).toBe(p.original.monthly); expect(state.finalControls.badges).toBe(0);
-      state.freshLocate = { sourceId: await source.getAttribute('data-clearview-id'), currentText: await source.innerText(), styleRestored: true };
+      state.freshLocate = { sourceId: await source.getAttribute('data-clearview-id'), currentText: await source.innerText(), styleRestored: true,
+        activation: connected ? 'keyboard Enter' : 'click' };
       await capture('fresh-locate');
       state.status = 'PASS'; check(`${name}: complete recovery journey`, true);
     } catch (error) {

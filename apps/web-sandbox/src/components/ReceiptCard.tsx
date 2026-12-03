@@ -23,8 +23,11 @@ export function ReceiptCard({report,baseline,verifiedRemovals=[],selectedOptions
     const hidden = item.isHiddenOrLowContrast;
     const status = optional ? 'Selected add-on' : hidden ? /fee/i.test(item.label) ? 'Hard-to-read fee' : 'Hard-to-read amount' : /copay/i.test(item.label) ? 'Visit copay' : 'Included charge';
     const Icon = optional ? CirclePlus : hidden ? EyeOff : CircleCheck;
-    const content = <><Icon className="charge-icon" size={21} /><span className="receipt-description"><span className="receipt-charge-name">{item.label.replace(item.amountText,'').replace(/[:·]\s*$/,'')}</span><span className={'charge-status ' + (optional ? 'status-extra' : hidden ? 'status-hidden' : '')}>{status}</span>{onLocate && <span className="charge-source-action">Find on Page</span>}</span><b>{item.amountText}</b>{onLocate && <ArrowUpRight size={18} />}</>;
-    return onLocate ? <SourceLocateButton key={item.id} sourceId={item.clearviewId} data-cv-citation={index+1} onLocate={onLocate} feedback={locateError} title={item.label}>{content}</SourceLocateButton> : <div className="receipt-static-line" key={item.id}>{content}</div>;
+    const content = <><Icon className="charge-icon" size={21} aria-hidden="true" /><span className="receipt-description"><span className="receipt-charge-name">{item.label.replace(item.amountText,'').replace(/[:·]\s*$/,'')}</span><span className={'charge-status ' + (optional ? 'status-extra' : hidden ? 'status-hidden' : '')}>{status}</span></span><b>{item.amountText}</b></>;
+    return onLocate ? <div className="receipt-charge" key={item.id}>
+      <div className="receipt-charge-context">{content}</div>
+      <SourceLocateButton className="secondary-button receipt-locate-action" sourceId={item.clearviewId} data-cv-citation={index+1} onLocate={onLocate} feedback={locateError} title={item.label} aria-label={'Find on Page: ' + item.label}><span>Find on Page</span><ArrowUpRight size={18} aria-hidden="true" /></SourceLocateButton>
+    </div> : <div className="receipt-static-line" key={item.id}>{content}</div>;
   };
   return <section className="receipt-card" aria-labelledby="receipt-title">
     <div className="receipt-heading"><h3 id="receipt-title"><ReceiptText size={22} />Charges We Could Identify</h3></div>

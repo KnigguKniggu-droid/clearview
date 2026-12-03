@@ -117,7 +117,6 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .source-selection { padding: 16px; color: var(--cv-ink); background: #F3F5F4; border-bottom: 1.5px solid var(--cv-border); font-size: 16px; overflow-wrap: anywhere; }
 .source-selection p { margin-top: 8px; color: var(--cv-muted); }
 .source-selection button { display: flex; align-items: center; gap: 7px; min-height: 44px; border: 0; background: transparent; color: var(--cv-action); font-size: 16px; padding: 4px; margin-top: 8px; font-weight: 600; text-align: left; }
-.charge-source-action { display: block; font-size: 16px; color: var(--cv-action); margin-top: 8px; }
 .portal-viewport { max-height: calc(100vh - 370px); min-height: 430px; overflow: auto; overscroll-behavior: contain; scrollbar-color: #6B7280 #E5E7EB; scrollbar-width: thin; }
 .portal-caption { display: block; padding: 12px 0 0; color: var(--cv-muted); font-size: 14px; line-height: 1.6; }
 .portal-column,.guard-column { min-width: 0; }
@@ -166,7 +165,10 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .receipt-totals small { display: inline-block; font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--cv-muted); margin-left: 3px; }
 .receipt-columns { display: flex; flex-direction: column; gap: 8px; color: var(--cv-muted); font-size: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--cv-border); }
 .receipt-columns>span+span { text-align: left; font-size: 16px; }
-.receipt-lines>button,.receipt-static-line { display: flex; align-items: start; gap: 10px; padding: 16px 0; width: 100%; min-height: 52px; border: 0; border-bottom: 1px solid var(--cv-border); background: #fff; text-align: left; color: var(--cv-ink); }
+.receipt-charge,.receipt-static-line { padding: 16px 0; border-bottom: 1px solid var(--cv-border); }
+.receipt-charge-context,.receipt-static-line { display: flex; align-items: start; gap: 10px; width: 100%; min-height: 52px; background: #fff; text-align: left; color: var(--cv-ink); }
+.receipt-locate-action { min-height: 52px; max-width: 100%; margin-top: 12px; text-align: left; overflow-wrap: anywhere; }
+.receipt-locate-action svg { flex-shrink: 0; }
 .charge-icon { margin-top: 3px; color: var(--cv-muted); }
 .receipt-description { flex: 1; min-width: 0; font-size: 16px; line-height: 1.55; overflow-wrap: anywhere; }
 .receipt-charge-name { display: block; }
@@ -174,7 +176,6 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .charge-status.status-extra { color: var(--cv-danger); border-color: var(--cv-danger-border); background: var(--cv-danger-bg); }
 .charge-status.status-hidden { color: var(--cv-warning); border-color: var(--cv-warning-border); background: var(--cv-warning-bg); }
 .receipt-lines b,.receipt-static-line b { font-size: 16px; min-width: 0; max-width: 40%; overflow-wrap: anywhere; font-weight: 650; }
-.receipt-lines button>svg:last-child { color: var(--cv-action); margin-top: 3px; }
 .receipt-change { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 14px; margin: 15px 0; border: 1.5px solid var(--cv-safe-border); border-radius: 7px; color: var(--cv-safe); background: var(--cv-safe-bg); }
 .receipt-change>span { display: flex; align-items: center; gap: 6px; font-size: 16px; }
 .receipt-change strong { font-size: 22px; overflow-wrap: anywhere; }
@@ -364,10 +365,9 @@ button:active:not(:disabled) { transform: translateY(1px); }
   .receipt-heading h3 { font-size: 20px; }
   .receipt-totals { grid-template-columns: 1fr; }
   .receipt-totals strong { font-size: 32px; }
-  .receipt-lines>button,.receipt-static-line { flex-wrap: wrap; gap: 8px; }
+  .receipt-charge-context,.receipt-static-line { flex-wrap: wrap; gap: 8px; }
   .receipt-description { flex-basis: calc(100% - 35px); }
   .receipt-lines b,.receipt-static-line b { margin-left: 29px; max-width: calc(100% - 60px); }
-  .receipt-lines button>svg:last-child { margin-left: auto; }
   .receipt-change { align-items: start; flex-direction: column; }
   .other-price-heading { flex-direction: column; gap: 4px; }
   .other-price-label { flex-basis: auto; }
