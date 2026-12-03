@@ -20,6 +20,7 @@ test('finding a fee explains the action and returns to the same control', async 
 });
 
 test('review selections are clearly pending until Apply and results explain nonvisual changes', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 1000 });
   await page.goto('/');
   await page.getByTestId('safe-toggle').click();
   const dialog = page.getByRole('dialog');
@@ -29,6 +30,13 @@ test('review selections are clearly pending until Apply and results explain nonv
   await expect(dialog.getByRole('checkbox', { name: /^Uncheck selected add-on/ })).not.toBeChecked();
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
   await dialog.getByRole('button', { name: 'Apply Selected Changes' }).click();
+  const restore = page.getByRole('button', { name: 'Restore Original Page', exact: true });
+  await expect(restore).toBeFocused();
+  const restoreBox = await restore.boundingBox();
+  expect(restoreBox).not.toBeNull();
+  expect(restoreBox!.y).toBeGreaterThanOrEqual(0);
+  expect(restoreBox!.y + restoreBox!.height).toBeLessThanOrEqual(1000);
+  await expect(page.locator('.protection-card .review-counts')).toHaveAccessibleName('Remaining possible issues');
   await expect(page.locator('.applied-guidance')).toContainText('Tab');
   await expect(page.locator('.receipt-checkout')).toContainText('checkout or payment summary');
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
