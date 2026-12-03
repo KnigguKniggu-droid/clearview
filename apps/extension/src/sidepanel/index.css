@@ -143,6 +143,8 @@ details { margin-top: 16px; }
 .repair-preview>p, .repair-preview fieldset>p { color: var(--secondary); margin-top: 10px; }
 .repair-preview fieldset { border: 0; padding: 0; margin: 22px 0 0; min-width: 0; }
 .repair-preview legend { padding: 0; font-weight: 700; font-size: 16px; }
+.repair-preview .repair-contrast-group { margin-top: 16px; }
+.repair-contrast-group>.repair-shared-outcome { padding: 12px 16px; background: var(--section-tint); font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
 .repair-option { display: flex; align-items: flex-start; gap: 12px; min-height: 48px; padding: 16px 0; border-bottom: 1.5px solid var(--border); cursor: pointer; }
 .repair-option input { margin: 2px 0 0; flex-shrink: 0; width: 22px; height: 22px; accent-color: var(--primary); }
 .repair-option>span { min-width: 0; overflow-wrap: anywhere; }

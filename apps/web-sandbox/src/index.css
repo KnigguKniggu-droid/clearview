@@ -246,11 +246,14 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .repair-choice { padding: 16px; border: 1.5px solid var(--cv-border); border-radius: 8px; background: #fff; }
 .repair-choice>label { display: flex; gap: 13px; align-items: start; cursor: pointer; min-height: 44px; }
 .repair-choice input { accent-color: var(--cv-action); width: 22px; height: 22px; margin-top: 3px; flex-shrink: 0; }
-.repair-choice label>span { flex: 1; min-width: 0; }
-.repair-choice strong { display: block; font-size: 16px; font-weight: 650; }
-.repair-choice label>span>span { display: block; font-size: 16px; color: var(--cv-muted); margin-top: 7px; }
-.repair-proposed-name { overflow-wrap: anywhere; }
-.repair-choice small { display: block; font-size: 14px; color: var(--cv-muted); margin-top: 9px; overflow-wrap: anywhere; }
+.repair-choice label>strong { flex: 1; min-width: 0; font-size: 16px; font-weight: 650; }
+.repair-choice-action,.repair-proposed-name { font-size: 16px; color: var(--cv-muted); margin: 4px 0 8px; overflow-wrap: anywhere; }
+.repair-evidence { display: block; font-size: 14px; color: var(--cv-muted); margin: 4px 0 0; overflow-wrap: anywhere; }
+.repair-choice-group { min-width: 0; margin: 0; padding: 8px 16px 0; border: 1.5px solid var(--cv-border); border-radius: 8px; }
+.repair-choice-group legend { max-width: 100%; padding: 0 6px; font-size: 18px; font-weight: 650; }
+.repair-group-description { font-size: 16px; color: var(--cv-muted); margin: 0 0 12px; }
+.repair-choice-group .repair-choice { padding: 12px 0; border: 0; border-top: 1px solid var(--cv-border); border-radius: 0; }
+.repair-choice-group .rule-details { margin-top: 4px; }
 .choice-financial { border-color: var(--cv-warning-border); background: var(--cv-warning-bg); }
 .dialog-actions { position: static; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 15px; padding: 20px 0 4px; background: #fff; border-top: 1.5px solid var(--cv-border); }
 .dialog-actions>span { color: var(--cv-muted); font-size: 14px; }

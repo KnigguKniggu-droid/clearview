@@ -62,6 +62,69 @@ function repairOutcome(finding: AuditFinding): string {
   return finding.recommendedAction;
 }
 
+function repairChoiceName(finding: AuditFinding): string {
+  if (finding.ruleId === 'DP-001') return 'Uncheck this option';
+  if (finding.ruleId === 'WCAG-1.4.3') return 'Improve text contrast';
+  if (finding.ruleId === 'WCAG-3.3.2') return 'Add a screen-reader name';
+  if (finding.ruleId === 'WCAG-2.1.1') return 'Enable keyboard access';
+  if (finding.ruleId === 'WCAG-2.4.3') return 'Use the normal Tab order';
+  return finding.title;
+}
+
+type RepairChoicesProps = { choices: AuditFinding[]; selection: string[]; choose: (id: string, checked: boolean) => void };
+
+function RepairChoice({ finding, checked, choose, sharedOutcomeId }: {
+  finding: AuditFinding; checked: boolean; choose: RepairChoicesProps['choose']; sharedOutcomeId?: string;
+}) {
+  const id = useId();
+  const outcomeId = sharedOutcomeId ?? `${id}-outcome`;
+  const proposedNameId = finding.proposedAccessibleName !== undefined ? `${id}-proposed-name` : undefined;
+  return <label className="repair-option" data-rule={finding.ruleId} htmlFor={id}>
+    <input id={id} type="checkbox" checked={checked} aria-labelledby={`${id}-title`}
+      aria-describedby={[`${id}-source`, proposedNameId, outcomeId].filter(Boolean).join(' ')}
+      onChange={event => choose(finding.id, event.target.checked)} />
+    <span>
+      <strong id={`${id}-title`}>{repairChoiceName(finding)}</strong>
+      <span id={`${id}-source`} className="repair-source">{finding.evidenceText || finding.recommendedAction}</span>
+      {proposedNameId && <span id={proposedNameId} className="repair-proposed-name">Proposed screen-reader name: <q>{finding.proposedAccessibleName}</q></span>}
+      {!sharedOutcomeId && <span id={outcomeId} className="repair-outcome">{finding.ruleId === 'DP-001'
+        ? 'If applied, this unchecks the option on this page. Check the final checkout totals. It does not cancel a subscription.'
+        : repairOutcome(finding)}</span>}
+    </span>
+  </label>;
+}
+
+function ContrastRepairChoices({ choices, selection, choose, outcome }: RepairChoicesProps & { outcome: string }) {
+  const outcomeId = useId();
+  return <fieldset className="repair-contrast-group">
+    <legend>Text contrast</legend>
+    <p id={outcomeId} className="repair-shared-outcome">{outcome}</p>
+    {choices.map(finding => <RepairChoice key={finding.id} finding={finding} checked={selection.includes(finding.id)} choose={choose} sharedOutcomeId={outcomeId} />)}
+  </fieldset>;
+}
+
+function RepairChoices({ choices, selection, choose }: RepairChoicesProps) {
+  const groups: { key: string; choices: AuditFinding[]; outcome?: string }[] = [];
+  const contrastGroups = new Map<string, AuditFinding[]>();
+  for (const finding of choices) {
+    if (finding.ruleId !== 'WCAG-1.4.3') {
+      groups.push({ key: finding.id, choices: [finding] });
+      continue;
+    }
+    const outcome = repairOutcome(finding);
+    const existing = contrastGroups.get(outcome);
+    if (existing) existing.push(finding);
+    else {
+      const items = [finding];
+      contrastGroups.set(outcome, items);
+      groups.push({ key: finding.id, choices: items, outcome });
+    }
+  }
+  return <>{groups.map(group => group.outcome !== undefined && group.choices.length > 1
+    ? <ContrastRepairChoices key={group.key} choices={group.choices} selection={selection} choose={choose} outcome={group.outcome} />
+    : <RepairChoice key={group.key} finding={group.choices[0]} checked={selection.includes(group.choices[0].id)} choose={choose} />)}</>;
+}
+
 function SourceConfirmation({ sourceHint }: { sourceHint?: string }) {
   return <p className="source-location-confirmation">Matching source found. ClearView tried to scroll to it and briefly added an outline. No fees or choices changed.{sourceHint && <> {sourceHint}</>} You can use Find on Page again.</p>;
 }
@@ -769,8 +832,8 @@ export function SidePanelApp() {
         </section>
         {!report.safeModeActive && <section ref={reviewRegion} id="change-review" hidden={!reviewOpen} tabIndex={-1} className="repair-preview card" aria-labelledby="repair-title"><h2 id="repair-title">{stale ? 'Previous review — rescan needed' : 'Review suggested changes'}</h2><p className="selection-explanation">{stale ? <><strong>This review is from the last scan.</strong> The earlier selection is shown below. It does not confirm which changes were applied. Scan again before choosing changes.</> : <><strong>Nothing applied yet from this review.</strong> A checked box selects a proposed change. It does not mean the change is already applied. Use Apply Selected Changes to make the selected changes.</>}</p><p>Read each choice before applying. Issue filters do not change this selection. Optional extras are not selected by default.</p>{[{ financial: false, title: 'Make the page easier to read and use' }, { financial: true, title: 'Optional extras — your choice' }].map(group => {
           const choices = repairable.filter(item => (item.ruleId === 'DP-001') === group.financial);
-          return choices.length > 0 && <fieldset key={group.title} disabled={busy || stale}><legend>{group.title}</legend>{group.financial && <p>Check a change only if you want to uncheck that option on the page.</p>}{choices.map(item => <label className="repair-option" data-rule={item.ruleId} key={item.id}><input type="checkbox" checked={selection.includes(item.id)} onChange={event => choose(item.id, event.target.checked)} /><span><strong>{group.financial ? 'Uncheck this option' : item.title}</strong><span>{item.evidenceText || item.recommendedAction}</span>{item.proposedAccessibleName !== undefined && <span className="repair-proposed-name">Proposed screen-reader name: <q>{item.proposedAccessibleName}</q></span>}<span className="repair-outcome">{group.financial ? 'If applied, this unchecks the option on this page. Check the final checkout totals. It does not cancel a subscription.' : repairOutcome(item)}</span></span></label>)}</fieldset>;
-        })}<p>{stale && 'Earlier selection: '}{selection.length} {selection.length === 1 ? 'change selected' : 'changes selected'}.{stale ? ' Scan again to confirm the page’s state.' : ' Only the selected changes will be applied to this page.'}</p><button className="apply-button" disabled={busy || stale || selection.length === 0} onClick={event => changeFromButton('apply', event.currentTarget)}><Check size={21} aria-hidden="true" />Apply Selected Changes</button><button className="cancel-review" disabled={busy} onClick={cancelReview}>{stale ? 'Close Review' : 'Cancel Review'}</button></section>}
+          return choices.length > 0 && <fieldset key={group.title} disabled={busy || stale}><legend>{group.title}</legend>{group.financial && <p>Check a change only if you want to uncheck that option on the page.</p>}<RepairChoices choices={choices} selection={selection} choose={choose} /></fieldset>;
+        })}<p>{stale && 'Earlier selection: '}{selection.length} {selection.length === 1 ? 'change selected' : 'changes selected'}.{stale && ' Scan again to confirm the page’s state.'}</p><button className="apply-button" disabled={busy || stale || selection.length === 0} onClick={event => changeFromButton('apply', event.currentTarget)}><Check size={21} aria-hidden="true" />Apply Selected Changes</button><button className="cancel-review" disabled={busy} onClick={cancelReview}>{stale ? 'Close Review' : 'Cancel Review'}</button></section>}
         <section className="audit" aria-labelledby="audit-title">
           <div className="section-title"><ShieldAlert size={23} aria-hidden="true" /><h2 id="audit-title">{stale ? 'Issues from the last scan' : 'Issues to review'}</h2><span className="count">{report.findings.length}</span></div>
           <div className="filters" aria-label="Filter issues">{filters.map(item => <button key={item.value} data-filter={item.value} aria-pressed={filter === item.value} onClick={() => { setFilter(item.value); setVisibleCount(PAGE_SIZE); }}>{item.label}</button>)}</div>

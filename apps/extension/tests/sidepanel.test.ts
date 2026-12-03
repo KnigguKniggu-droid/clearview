@@ -1945,6 +1945,111 @@ it('renders the exact proposed name as plain text without changing review consen
   expect(sendMessage).not.toHaveBeenCalled();
 });
 
+it('C150 gives repair checkboxes short explicit names and visible source, consequence and proposed-name descriptions', async () => {
+  const field = report.findings.find(item => item.ruleId === 'WCAG-3.3.2')!;
+  const keyboard: AuditFinding = { ...field, id: 'review-keyboard', clearviewId: 'cv-9900', ruleId: 'WCAG-2.1.1', title: 'Control cannot be reached with a keyboard', evidenceText: 'Submit this payment', proposedAccessibleName: undefined };
+  report = { ...report, findings: [...report.findings, keyboard] };
+  await click('.scan-button');
+  const originalReport = JSON.stringify(report);
+  sendMessage.mockClear();
+  await click('.safe-button');
+  const names: Record<string, string> = { 'DP-001': 'Uncheck this option', 'WCAG-3.3.2': 'Add a screen-reader name', 'WCAG-2.1.1': 'Enable keyboard access' };
+  for (const finding of report.findings.filter(item => item.isAutoRepairable)) {
+    const label = document.querySelector<HTMLLabelElement>(`.repair-option[data-rule="${finding.ruleId}"]`)!;
+    const input = label.querySelector<HTMLInputElement>('input')!;
+    const name = document.getElementById(input.getAttribute('aria-labelledby')!)!;
+    expect(label.htmlFor).toBe(input.id);
+    expect(input.getAttribute('aria-label')).toBeNull();
+    expect(name.textContent).toBe(names[finding.ruleId] ?? finding.title);
+    expect(name).toBe(label.querySelector('strong'));
+    const ids = input.getAttribute('aria-describedby')!.split(/\s+/);
+    expect(new Set(ids).size).toBe(ids.length);
+    const descriptions = ids.map(id => document.getElementById(id)!);
+    for (const description of descriptions) {
+      expect(description).not.toBeNull();
+      expect(description.closest('details, [hidden], [aria-hidden="true"]')).toBeNull();
+    }
+    expect(descriptions.map(node => node.textContent)).toContain(finding.evidenceText || finding.recommendedAction);
+    expect(descriptions).toContain(label.querySelector('.repair-outcome'));
+    if (finding.proposedAccessibleName !== undefined) {
+      expect(descriptions).toContain(label.querySelector('.repair-proposed-name'));
+      expect(label.querySelector('.repair-proposed-name q')?.textContent).toBe(finding.proposedAccessibleName);
+    }
+  }
+  expect(document.querySelector('[data-rule="WCAG-3.3.2"] .repair-outcome')?.textContent).toContain('inferred name');
+  expect(document.querySelector('[data-rule="WCAG-3.3.2"] .repair-outcome')?.textContent).toContain('Check that the spoken name describes the field correctly.');
+  expect(document.querySelector('[data-rule="WCAG-2.1.1"] .repair-outcome')?.textContent).toContain('Activate it only when you intend to perform its action.');
+  expect(document.querySelector('[data-rule="DP-001"] .repair-outcome')?.textContent).toContain('Check the final checkout totals. It does not cancel a subscription.');
+  expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')?.checked).toBe(false);
+  expect(JSON.stringify(report)).toBe(originalReport);
+  expect(sendMessage).not.toHaveBeenCalled();
+});
+
+it('C150 shares identical contrast guidance while preserving each source, choice and explicit financial consent', async () => {
+  const base = report.findings.find(item => item.ruleId === 'WCAG-3.3.2')!;
+  const outcome = 'Optional page change: add dark text on a light background and enlarge small text.';
+  const contrast = ['Service charge $12 (2.20:1)', 'Billing period (2.40:1)'].map((evidenceText, index): AuditFinding => ({
+    ...base, id: `review-contrast-${index}`, clearviewId: `cv-${9901 + index}`, ruleId: 'WCAG-1.4.3', title: 'Text is difficult to read', evidenceText, recommendedAction: outcome, proposedAccessibleName: undefined
+  }));
+  report = { ...report, findings: [...report.findings, ...contrast] };
+  await click('.scan-button');
+  const originalReport = JSON.stringify(report);
+  sendMessage.mockClear();
+  await click('.safe-button');
+  const group = document.querySelector<HTMLFieldSetElement>('.repair-contrast-group')!;
+  expect(group.querySelector('legend')?.textContent).toBe('Text contrast');
+  expect(document.querySelectorAll('.repair-shared-outcome')).toHaveLength(1);
+  const description = group.querySelector<HTMLParagraphElement>('.repair-shared-outcome')!;
+  expect(description.textContent).toBe(outcome);
+  expect(group.querySelectorAll('.repair-outcome')).toHaveLength(0);
+  const choices = Array.from(group.querySelectorAll<HTMLInputElement>('input'));
+  expect(choices).toHaveLength(2);
+  expect(Array.from(group.querySelectorAll('.repair-source'), node => node.textContent)).toEqual(contrast.map(item => item.evidenceText));
+  for (const input of choices) {
+    expect(input.checked).toBe(true);
+    expect(input.getAttribute('aria-describedby')?.split(/\s+/)).toContain(description.id);
+    expect(document.getElementById(input.getAttribute('aria-labelledby')!)?.textContent).toBe('Improve text contrast');
+  }
+  const optional = document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')!;
+  expect(optional.checked).toBe(false);
+  await act(async () => { choices[0].focus(); choices[0].click(); });
+  expect(document.activeElement).toBe(choices[0]);
+  expect(choices[0].checked).toBe(false);
+  expect(choices[1].checked).toBe(true);
+  expect(optional.checked).toBe(false);
+  expect(JSON.stringify(report)).toBe(originalReport);
+  expect(sendMessage).not.toHaveBeenCalled();
+  await act(async () => { optional.click(); });
+  expect(sendMessage).not.toHaveBeenCalled();
+  await click('.apply-button');
+  expect(sendMessage).toHaveBeenCalledOnce();
+  const message = sendMessage.mock.calls[0][1] as GuardRequest;
+  expect(message.action).toBe('apply');
+  expect(message.documentToken).toBe('document-1');
+  expect(message.reportId).toBe('report-1');
+  expect(message.findingIds).toContain(contrast[1].id);
+  expect(message.findingIds).not.toContain(contrast[0].id);
+  expect(message.findingIds).toContain(report.findings.find(item => item.ruleId === 'DP-001')!.id);
+});
+
+it.each([1, 2])('C150 keeps %s contrast choices with distinct outcomes as ordinary rows', async count => {
+  const base = report.findings.find(item => item.ruleId === 'WCAG-3.3.2')!;
+  const choices = Array.from({ length: count }, (_, index): AuditFinding => ({
+    ...base, id: `distinct-contrast-${index}`, clearviewId: `cv-${9901 + index}`, ruleId: 'WCAG-1.4.3', title: 'Text is difficult to read', evidenceText: `Exact page evidence ${index}`, recommendedAction: index === 0 ? 'Use dark text on a light background.' : 'Keep this larger text size and change its colors.', proposedAccessibleName: undefined
+  }));
+  report = { ...report, findings: [...report.findings, ...choices] };
+  await click('.scan-button');
+  await click('.safe-button');
+  expect(document.querySelector('.repair-contrast-group')).toBeNull();
+  const rows = Array.from(document.querySelectorAll('.repair-option[data-rule="WCAG-1.4.3"]'));
+  expect(rows).toHaveLength(count);
+  expect(rows.map(row => row.querySelector('.repair-outcome')?.textContent)).toEqual(choices.map(item => item.recommendedAction));
+  for (const row of rows) {
+    const input = row.querySelector('input')!;
+    expect(input.getAttribute('aria-describedby')?.split(/\s+/)).toContain(row.querySelector('.repair-outcome')?.id);
+  }
+});
+
 it('describes Locate as a matched source and attempted scroll without claiming visibility', async () => {
   await click('.receipt .source-link');
   const text = document.querySelector('.source-location-confirmation')?.textContent;
