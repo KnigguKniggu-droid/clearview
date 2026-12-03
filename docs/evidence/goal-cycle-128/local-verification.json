@@ -1,0 +1,49 @@
+{
+  "sourceRevision": "4ae4e6c9a7e7a90872075d5541793d55186309e1",
+  "status": "PASS",
+  "baselineFailedCases": 5,
+  "unitTests": 1119,
+  "newBrowserPassedCases": 8,
+  "adjacentBrowserPassedCases": 38,
+  "publicFeaturePassedCases": 8,
+  "viewports": [
+    320,
+    768,
+    1440
+  ],
+  "logs": {
+    "verify": {
+      "exit": 0,
+      "sha256": "4c396b6c758d1663148d12df2a502d564468822a10cb8799fe9817e2ef986d92"
+    },
+    "findings-baseline-valid": {
+      "exit": 1,
+      "sha256": "1d72585443efae1c84ad4f1fe5ecbc83c82736c34094794cbb35b25f4d48014d"
+    },
+    "findings-candidate-03": {
+      "exit": 0,
+      "sha256": "99e7d1fc6daf444e4e8ac1cdb3384635995464d7c92ae1014a8e50b742e4cb2d"
+    },
+    "regression": {
+      "exit": 0,
+      "sha256": "6036f78fd91faa3c8b0fbd019738d8c4ce21ca9407e27607c0e4695eda79d3d8"
+    },
+    "findings-public": {
+      "exit": 0,
+      "sha256": "344430ab6b45660d191f5ba8635f87eda91135585bab75952a15e90148861cc7"
+    }
+  },
+  "sourceFiles": {
+    "apps/web-sandbox/src/App.tsx": "06f095428d02a0eb888bb32be3f41a0a1f13cdc2fd917f27c5e179250df23c3d",
+    "apps/web-sandbox/src/components/GuardPanel.tsx": "a7290f7d63dfbdd4d158a0cef6c34c4e89d40f2e16c0dc0c12bdc389c84328a8",
+    "apps/web-sandbox/src/components/FindingItem.tsx": "e15d5931c299fe399f72a6009cfa1fe4e58ce848faf4cc929b05b10c7668eb80",
+    "apps/web-sandbox/src/index.css": "f72f7e2572d21f6b0c5935b56db7087a401aea75243d17ea7eb594e7b5d37e1b",
+    "tests/browser/findings-batches.spec.ts": "b0daaa320c6aad27f2eff99f5fd7891b981a1c80195de41181dc7b5d23c8da8e"
+  },
+  "limits": [
+    "Controlled Chromium. Owner Chrome and spoken assistive technology remain unverified.",
+    "No full WCAG certification.",
+    "Two harness mistakes were excluded from product baseline evidence."
+  ],
+  "ownedLocalRunners": "none"
+}

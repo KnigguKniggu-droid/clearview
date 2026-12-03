@@ -14,7 +14,7 @@ This changes presentation only. Counts, review choices, source checks, and expor
 - Two test harness mistakes were corrected separately: invalid source IDs in the first fixture, and expecting a newly added finding beyond the visible batch to be mounted. Neither is counted as a product failure.
 - Root inspected the actual 320- and 1440-pixel focus screenshots. The heading ring was visible and text fit within the card.
 
-Existing browser regressions and exact-source CI remain release gates. Publication status is recorded in CURRENT_RELEASE.md after verification.
+The 38 adjacent import, Locate, clipping and preference browser regressions passed. Exact-source CI47090728866 passed all 24 steps. Independent review inspected all six new focus screenshots and 11 PASS receipts. The staged and public releases passed the 41-file, eight-route, three-404 and two-document workflow gate. All eight new feature cases also passed against the live public site. Source4ae4e6c9a7e7a90872075d5541793d55186309e1 is published. See CURRENT_RELEASE.md and evidence/goal-cycle-128/release.json.
 
 ## Limits
 

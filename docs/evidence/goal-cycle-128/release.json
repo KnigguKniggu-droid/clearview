@@ -1,0 +1,74 @@
+{
+  "status": "PUBLISHED_AND_PUBLICLY_VERIFIED",
+  "sourceRevision": "4ae4e6c9a7e7a90872075d5541793d55186309e1",
+  "predecessorRevision": "7427d32410c0f921bbf04c07d5f612e531970b9a",
+  "publicOrigin": "https://clearview-brown.vercel.app",
+  "deployment": {
+    "id": "dpl_FPGquGBqSJSqsKBM6qb8whs3GYHK",
+    "url": "https://clearview-fbjatzcvq-kartikeya-lathi.vercel.app",
+    "target": "production",
+    "readyState": "READY"
+  },
+  "ci": {
+    "runId": 47090728866,
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/47090728866",
+    "conclusion": "success",
+    "completedSteps": 24
+  },
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-29ce13864e48e391",
+    "payloadSha256": "29ce13864e48e3915c7480710356662d4e2ad9efc78b88d60ea9a47ae99b6e0c",
+    "sha256": "3771d6a6d59c1f1683c8f7d1b491957d056e5d163b303304c5dbeac6b5737119",
+    "bytes": 466265,
+    "file": "clearview-extension-29ce13864e48e3915c7480710356662d4e2ad9efc78b88d60ea9a47ae99b6e0c.zip"
+  },
+  "publicIndexSha256": "a4b6e5283c1758a75e8f8e8857e935869de8795e44497ae99e6ab9300b500c7e",
+  "releaseChecks": {
+    "release-loopback": {
+      "receiptSha256": "642a27cf5cb3e48207c833d05d125af7a7c686efe40cb6282b6e4005acda8b72",
+      "files": 41,
+      "routes": 8,
+      "missing404s": 3,
+      "documentCases": 2,
+      "browserClosed": true
+    },
+    "release-public": {
+      "receiptSha256": "68bba9cdb70bad70503c34d4dee8c69b9fc3e4aaa6e8a883f4769fc577855179",
+      "files": 41,
+      "routes": 8,
+      "missing404s": 3,
+      "documentCases": 2,
+      "browserClosed": true
+    }
+  },
+  "localVerification": {
+    "unitTests": 1119,
+    "newBrowserCases": 8,
+    "adjacentBrowserCases": 38,
+    "verifyExit": 0
+  },
+  "publicFeatureCheck": {
+    "casesPassed": 8,
+    "exit": 0,
+    "logSha256": "344430ab6b45660d191f5ba8635f87eda91135585bab75952a15e90148861cc7"
+  },
+  "delivery": {
+    "receiptSha256": "9102c6b2960a555d1857b4ce76fc1207b15028eca613a51b66a1977104fc9a47",
+    "overridePaths": [
+      "THIRD_PARTY_NOTICES.txt",
+      "favicon.svg",
+      "fonts/IBM-Plex-OFL.txt",
+      "fonts/ibm-plex.css"
+    ],
+    "basis": "Exact CI bytes except listed predecessor resources proven equivalent by strict UTF-8 CRLF/LF normalization."
+  },
+  "limits": [
+    "One selected predecessor; no arbitrary historic sessions claim.",
+    "Controlled Chromium checks; not owner Chrome or assistive-technology speech.",
+    "No full WCAG certification.",
+    "Original Google AI conversation preserved; no new critique.",
+    "Public video hosting and final Devpost submission remain separately pending."
+  ]
+}

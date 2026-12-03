@@ -1,8 +1,8 @@
-# Current release — safer recovery and reopenable reports
+# Current release — manageable findings lists
 
-The [live ClearView app](https://clearview-brown.vercel.app/) serves verified source [`7427d32`](https://github.com/KnigguKniggu-droid/clearview/commit/7427d32410c0f921bbf04c07d5f612e531970b9a). The public extension build is **cv-29ce13864e48e391**. Deployment `dpl_HNMsxoxNGAK6vz6euS6WNd26mSbG` is Ready in production and passed its public release check.
+The [live ClearView app](https://clearview-brown.vercel.app/) serves verified source [`4ae4e6c`](https://github.com/KnigguKniggu-droid/clearview/commit/4ae4e6c9a7e7a90872075d5541793d55186309e1). Deployment `dpl_FPGquGBqSJSqsKBM6qb8whs3GYHK` is Ready in production and passed its public release check. The extension build remains **cv-29ce13864e48e391**; this cycle changes the web inspector.
 
-If Apply or Restore loses its response, ClearView now marks the previous report as historical and requires a new scan before another change. Restore recovers keyboard focus while preserving later user attention. The full focus ring stays visible. Large saved reports can now export and reopen without losing their evidence or original timestamps.
+Long reports now show ten findings at a time. Show more appends a batch and focuses its first heading. Background scans preserve the expanded list and the exact Find on Page control. Successful replacement imports reset the list; pending and rejected imports preserve it. Exports still contain every finding. The previous release's safer Apply/Restore recovery and reopenable reports remain included.
 
 ## Update the Chrome extension
 
@@ -12,13 +12,13 @@ The public ZIP is 466,265 bytes. SHA-256: `3771d6a6d59c1f1683c8f7d1b491957d056e5
 
 ## Verification
 
-[Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47086866081) passed all 24 steps. The final local release gate passed 1,119 tests, lint, type checks and builds. Independent review found all 11 inspected CI receipts marked PASS and all 666 named checks explicitly passed. Representative actual-zoom screenshots were inspected. No total Playwright case count is inferred from the artifact.
+[Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47090728866) passed all 24 steps. Local verification passed 1,119 tests, lint, type checks and builds. Eight new browser cases and 38 adjacent import/Locate/preference cases passed locally. All eight new cases passed again on the public site. They cover 320/768/1440-pixel layouts, first/final batch focus, complete exports, replacement-import focus and passive-scan continuity. Independent review inspected six actual CI focus screenshots and found all 11 inspected status receipts marked PASS.
 
-Real unpacked Chromium tests used a fictional page and deliberately lost two replies after successful content operations. They verified historical amounts, blocked repeated mutations, fresh Scan, exact Restore and later Help focus. Recovery outlines fit at 320, 420 and 768 CSS pixels. The exact CI-built extension passed the same focused behavior and outline check at 420 pixels.
+The extension package has the same bytes as the preceding release. Its recorded recovery and focus checks remain in the C127 evidence; they were not relabeled as new C128 tests. The current CI also passed the required extension regression checks.
 
-Both the loopback and public release gates verified 41 files, eight routes and three expected missing-file 404s. Current and C118 predecessor documents passed review, explicit financial opt-in, Apply, captured-state Restore and installation checks. Public bytes match the verified staged package. Four existing unversioned resources retain their predecessor bytes after strict UTF-8 LF/CRLF equivalence checks. All other delivery files remain CI-identical.
+Both the loopback and public release gates verified 41 files, eight routes and three expected missing-file 404s. Current and C127 predecessor documents passed review, explicit financial opt-in, Apply, captured-state Restore and installation checks. Public bytes match the verified staged package. Four existing unversioned resources retain their predecessor bytes after strict UTF-8 LF/CRLF equivalence checks. All other delivery files remain CI-identical.
 
-See [cycle notes](GOAL_CYCLE_127.md), [local verification](evidence/goal-cycle-127/local-verification.json), and [release evidence](evidence/goal-cycle-127/release.json).
+See [cycle notes](GOAL_CYCLE_128.md), [local verification](evidence/goal-cycle-128/local-verification.json), and [release evidence](evidence/goal-cycle-128/release.json).
 
 ## Limits
 
