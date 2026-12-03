@@ -1,0 +1,191 @@
+{
+  "status": "PUBLISHED_AND_VERIFIED",
+  "sourceRevision": "cafffb0e56bf4e57110f6775029bec2ed0dfd4e5",
+  "extensionBuild": "cv-0b57f5dc1970432c",
+  "predecessorRevision": "aae39b0bf26f550bb68de3bbd4323421f0ba9858",
+  "deployment": {
+    "id": "dpl_4WvQ6wm3w41NDQDJb3LUEgU7Ktxk",
+    "state": "READY",
+    "origin": "https://clearview-brown.vercel.app",
+    "immutableUrl": "https://clearview-pzqz6q2r4-kartikeya-lathi.vercel.app"
+  },
+  "sourceCI": {
+    "status": "PASS_EXACT_SOURCE_CI",
+    "run": 47031281117,
+    "job": 143996468955,
+    "head": "cafffb0e56bf4e57110f6775029bec2ed0dfd4e5",
+    "steps": 23,
+    "completedAt": "2026-12-03T04:01:37Z",
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/47031281117"
+  },
+  "delivery": {
+    "ciBuildArtifact": 15682584844,
+    "ciArtifactSha256": "1adebe80559dd86547b15824d49941212e55b54dd8f2ff4a68d5a87506cb20f0",
+    "unchangedWebFiles": 35,
+    "unchangedExtensionFiles": 25,
+    "retainedPredecessorRawFiles": [
+      "THIRD_PARTY_NOTICES.txt",
+      "favicon.svg",
+      "fonts/IBM-Plex-OFL.txt",
+      "fonts/ibm-plex.css"
+    ],
+    "scope": "Four exact reviewed CRLF/LF-only resources retain prior published bytes. Original CI artifact unchanged."
+  },
+  "gates": [
+    {
+      "run": 47032613120,
+      "supportRevision": "6398598ead5dc314256caabbdc805ccb1577ac5e",
+      "mode": "local",
+      "origin": "http://127.0.0.1:4188",
+      "files": 40,
+      "routes": 8,
+      "missing404s": 3,
+      "cases": [
+        {
+          "name": "current-document",
+          "status": "PASS",
+          "defaultFinancialOptIn": false,
+          "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "exactCapturedSourceRestore": true,
+          "entryAssets": [
+            "/assets/index-pRLLQdaq.js",
+            "/assets/index-BgfWeDgK.css"
+          ],
+          "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+          "restoreNotice": "ClearView changes reverted. Original page state restored.",
+          "install": {
+            "buildId": "cv-0b57f5dc1970432c",
+            "href": "/downloads/clearview-extension-0b57f5dc1970432cbf0eb168c738bfca9332f94e4d19d321b80abe6a9439b6e4.zip",
+            "expectedBuildId": "cv-0b57f5dc1970432c",
+            "addressedZipSha256": "cecc9a0351acac7c39f40d59cf4989deabec01aa8336ac542122558a11996843",
+            "status": "PASS"
+          }
+        },
+        {
+          "name": "previous-document",
+          "status": "PASS",
+          "defaultFinancialOptIn": false,
+          "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "exactCapturedSourceRestore": true,
+          "entryAssets": [
+            "/assets/index-CrFjRdvU.js",
+            "/assets/index-BgfWeDgK.css"
+          ],
+          "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+          "restoreNotice": "ClearView changes reverted. Original page state restored.",
+          "install": {
+            "buildId": "cv-0b57f5dc1970432c",
+            "href": "/downloads/clearview-extension-0b57f5dc1970432cbf0eb168c738bfca9332f94e4d19d321b80abe6a9439b6e4.zip",
+            "expectedBuildId": "cv-0b57f5dc1970432c",
+            "addressedZipSha256": "cecc9a0351acac7c39f40d59cf4989deabec01aa8336ac542122558a11996843",
+            "status": "PASS"
+          }
+        }
+      ],
+      "artifactId": 15683733977,
+      "archiveSha256": "c09b4e863f92723777fdea6af9422266f8fcc45431eb8ce9f5acbd5b5721fd7a"
+    },
+    {
+      "run": 47033211359,
+      "supportRevision": "072fbc8a0b7a05e7f61ffde0be392df2505fef1b",
+      "mode": "public",
+      "origin": "https://clearview-brown.vercel.app",
+      "files": 40,
+      "routes": 8,
+      "missing404s": 3,
+      "cases": [
+        {
+          "name": "current-document",
+          "status": "PASS",
+          "defaultFinancialOptIn": false,
+          "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "exactCapturedSourceRestore": true,
+          "entryAssets": [
+            "/assets/index-pRLLQdaq.js",
+            "/assets/index-BgfWeDgK.css"
+          ],
+          "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+          "restoreNotice": "ClearView changes reverted. Original page state restored.",
+          "install": {
+            "buildId": "cv-0b57f5dc1970432c",
+            "href": "/downloads/clearview-extension-0b57f5dc1970432cbf0eb168c738bfca9332f94e4d19d321b80abe6a9439b6e4.zip",
+            "expectedBuildId": "cv-0b57f5dc1970432c",
+            "addressedZipSha256": "cecc9a0351acac7c39f40d59cf4989deabec01aa8336ac542122558a11996843",
+            "status": "PASS"
+          }
+        },
+        {
+          "name": "previous-document",
+          "status": "PASS",
+          "defaultFinancialOptIn": false,
+          "sourceBeforeSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "sourceAfterSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+          "exactCapturedSourceRestore": true,
+          "entryAssets": [
+            "/assets/index-CrFjRdvU.js",
+            "/assets/index-BgfWeDgK.css"
+          ],
+          "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+          "restoreNotice": "ClearView changes reverted. Original page state restored.",
+          "install": {
+            "buildId": "cv-0b57f5dc1970432c",
+            "href": "/downloads/clearview-extension-0b57f5dc1970432cbf0eb168c738bfca9332f94e4d19d321b80abe6a9439b6e4.zip",
+            "expectedBuildId": "cv-0b57f5dc1970432c",
+            "addressedZipSha256": "cecc9a0351acac7c39f40d59cf4989deabec01aa8336ac542122558a11996843",
+            "status": "PASS"
+          }
+        }
+      ],
+      "artifactId": 15683599673,
+      "archiveSha256": "c988e4a47df8492aa306432e96594fa047922740203ab8f108201daf7c937ec4"
+    }
+  ],
+  "zoom": {
+    "webChecks": 174,
+    "extensionChecks": 91,
+    "receiptStates": 15,
+    "textTargets": 114,
+    "reviewedImages": 9,
+    "limits": [
+      "Range rectangles and five hit points measure geometric reachability; they do not establish painted-pixel completeness, human readability, comprehension, or WCAG/AAA certification.",
+      "Only nine selected retained images were visually inspected. This is not an inspection of every screenshot or every rendered state.",
+      "Extension 200%/400% uses a fallback inspector tab. The 320px/100% journey uses an explicit CDP viewport override. Actual docked-panel zoom and owner-installed Chrome remain UNKNOWN.",
+      "Extension ordinary 400% recovery includes text spacing. No separate ordinary natural-spacing 400% recovery journey is established.",
+      "Web Open another keyboard action occurs after removing the text-spacing override.",
+      "At 400% the initial Find on Page button bottom is 228.25 in a 228px viewport. Complete initial source-control focus-ring containment is not established; the recovery button is wholly within its measured viewport and was visually inspected.",
+      "No new product defect is identified by this bounded audit. No local runtime/browser/build/network operation was started in this lane."
+    ]
+  },
+  "archives": [
+    {
+      "file": "ClearView-Source-v1.0.0.zip",
+      "bytes": 102648228,
+      "sha256": "d22bbdc02ec26ac2ac0f06d7379d19d41fd53047fedb3d2434baebf9564915a5"
+    },
+    {
+      "file": "ClearView-Extension-v1.0.0.zip",
+      "bytes": 466016,
+      "sha256": "cecc9a0351acac7c39f40d59cf4989deabec01aa8336ac542122558a11996843"
+    }
+  ],
+  "sourceArchiveFiles": 1533,
+  "publicIndex": [
+    {
+      "path": "index.html",
+      "http": 200,
+      "bytes": 1872,
+      "sha256": "4fd409f6c3aeeea975d68c492515dd5c75ada7578c887d48fd42f7135d835ab2",
+      "matchesStage": true
+    }
+  ],
+  "limits": [
+    "Windows release admission stopped before launching a child. Hosted gates do not establish a Windows resource-monitor pass.",
+    "Lost-opener recovery notice original-viewport visibility and actual screen-reader speech remain unverified.",
+    "No owner-installed extension update, arbitrary-site reliability, or full WCAG certification is claimed.",
+    "Both C114 attempts to reuse the original Google conversation timed out before sending a prompt. C113 remains the latest completed critique.",
+    "Private Liam 1080p60 video is unchanged. Public video and final Devpost submission remain pending."
+  ]
+}

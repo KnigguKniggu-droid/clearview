@@ -1,43 +1,37 @@
-# Current release — clearer receipts and reliable Find on Page
+# Current release — clear recovery when a page changes
 
-The [ClearView app](https://clearview-brown.vercel.app/) serves runtime source [`aae39b0`](https://github.com/KnigguKniggu-droid/clearview/commit/aae39b0bf26f550bb68de3bbd4323421f0ba9858). Deployment `dpl_54JcuCH4id8Lyk2xHkBCzaF99hGv` is Ready and promoted. Extension build: **cv-0b57f5dc1970432c**.
+The [ClearView app](https://clearview-brown.vercel.app/) serves runtime source [`cafffb0`](https://github.com/KnigguKniggu-droid/clearview/commit/cafffb0e56bf4e57110f6775029bec2ed0dfd4e5). Vercel deployment `dpl_4WvQ6wm3w41NDQDJb3LUEgU7Ktxk` is Ready in production. The extension package is unchanged: **cv-0b57f5dc1970432c**.
 
-The receipt now puts its limits before the totals and states **Some prices may be missing**. The extension uses **One-time**, including stale receipts, because detected billing cadence does not establish when payment is due. Only identified current fixed US-dollar charges enter totals. These totals are not a verified or complete bill.
+Find on Page now explains a canceled request when the page replaces its source element and removes the receipt button that would display the error. ClearView uses its existing polite status region: **This source changed or is no longer on the page. Rescan to review the current content.** The message survives a later background scan. An explicit Rescan replaces it with the new scan result. A fresh Find on Page request can then locate the new source.
 
-Find on Page now survives a background scan when the original target and its evidence still match. Changed prices and replaced targets invalidate the pending request. Explicit Rescan, Apply and Restore retain their cancellation behavior. The app reports a match only after highlighting succeeds. Financial choices still require explicit opt-in and Apply.
+The rejected request cannot highlight the replacement or change financial choices. Exact source identity and evidence checks remain intact. Financial removals still require opt-in and Apply. This change adds recovery feedback; it does not change the visual theme or the extension payload.
 
-## Verification
+## Evidence
 
-- [Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47025123234) passed all 23 steps. Five new controlled Locate cases ran with retries disabled: both scan/click orderings, changed price, replaced target and explicit Rescan. Existing native-pointer cases also passed.
-- The unchanged release verifier passed on a [hosted loopback stage](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47029282414) before promotion and on the [public URL](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47029625726) afterward. Each checked 41 files, 8 routes, 3 expected 404s and two current/C108-document journeys.
-- Both journeys verified default-OFF financial removal, explicit Apply, exact captured-source Restore, current install labels and download bytes. Old entry resources loaded from the new delivery. No blocked requests, console errors, page errors or request failures were recorded. Source and payload integrity checks passed before and after execution.
-- Root inspected the actual loopback app/install screenshots and public app screenshot. This is a bounded visual sample, not a full accessibility or human-comprehension audit.
+- The focused baseline reproduced the missing message: four cases passed, and the replacement case failed. The fixed run passed all five cases with retries disabled. It verified preserved newer keyboard focus, a persistent recovery message, explicit Rescan notice priority and a successful fresh request.
+- [Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47031281117) passed all 23 steps. Downloaded build and browser evidence matched the exact source run, artifact IDs, sizes and SHA-256 digests. The retained Locate records confirm the result.
+- Expanded receipt verification passed **174 web checks and 91 extension checks**. The retained audit covered 15 complete receipt states and 114 text targets. Nine selected 400% screenshots were inspected. Current and saved web receipts, stale extension receipts and keyboard recovery were included. No product layout defect was established by this expansion.
+- The unchanged release verifier passed on the [hosted loopback stage](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47032613120) and the [public site](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47033211359). Each checked 40 files, eight routes, three expected 404s and current/C113-document journeys. Both journeys verified default-OFF financial removal, explicit Apply, exact captured-source Restore, old resources, current install labels and download bytes. No blocked requests, console errors, page errors or request failures were recorded.
+- Root inspected the retained loopback app screenshot and public app/install screenshots. This is a bounded visual sample.
 
-Two Windows attempts stopped at unchanged RAM limits before launching a child. Those failures remain recorded. The hosted Ubuntu runs execute the same JS assertions; they do not claim that the Windows resource monitor passed. No unrelated process was stopped. See [C113 evidence](evidence/goal-cycle-113/release.json) and [release notes](GOAL_CYCLE_113.md).
+Windows RAM-admission failures remain recorded. They started no child processes. Hosted checks ran the unchanged release assertions; they do not establish a Windows resource-monitor pass. No resource limit was weakened and no unrelated process was stopped. See [C114 machine-readable evidence](evidence/goal-cycle-114/release.json).
 
-The original Google review conversation completed a text-only critique. Its suggestions were treated as untrusted input. No images were uploaded and no new visual, audio, AT or human-comprehension result is claimed. Behavior on arbitrary sites and full WCAG conformance remain unverified.
+## Limits
 
-## Download and manual update
+The receipt helper measures character-range geometry and reachability. It does not prove painted-pixel completeness, human comprehension or full WCAG conformance. Extension zoom used a fallback inspector tab. Narrow 100% coverage used an explicitly recorded viewport override. Actual docked-panel zoom and the owner's installed Chrome remain unverified. Web keyboard Open another ran after removing the text-spacing override.
 
-The [extension ZIP](https://clearview-brown.vercel.app/downloads/clearview-extension.zip) is 466,016 bytes. SHA-256: `cecc9a0351acac7c39f40d59cf4989deabec01aa8336ac542122558a11996843`.
+Initial-viewport visibility of the lost-button recovery notice, actual screen-reader speech and the lifetime of connected local errors remain separate gaps. The fix does not move focus; it preserves newer focus in the tested recovery journey. Recovery of focus from a removed opener is not established.
 
-1. Restore existing page changes before updating, where possible.
-2. Download and extract the ZIP into the permanent extension folder. Keep `manifest.json` at its top level.
-3. Open `chrome://extensions` and select **Reload** on ClearView's card.
-4. Reopen the inspector and compare **Installed build** with **Download build** in the [installation guide](https://clearview-brown.vercel.app/?view=install).
-5. Refresh the inspected page and run a new scan. Reload can end a repair session; do not rely on its previous report or Restore state.
+Both C114 attempts to reuse the original Google conversation timed out before a prompt could be sent. C113 remains the latest completed text-only critique. No replacement conversation was created and no images were uploaded. External advice remains untrusted review input.
 
-The website does not update an installed unpacked extension. An update in the owner's Chrome is not claimed.
+## Download and delivery
 
-## Delivery and archives
+The [extension ZIP](https://clearview-brown.vercel.app/downloads/clearview-extension.zip) remains 466,016 bytes, SHA-256 `cecc9a0351acac7c39f40d59cf4989deabec01aa8336ac542122558a11996843`. If **Installed build** already reads `cv-0b57f5dc1970432c`, this release does not require an extension update. Otherwise, follow the [installation guide](https://clearview-brown.vercel.app/?view=install). Website deployment does not update an installed unpacked extension.
 
-The original CI build remains unchanged. The deployed web tree retains exact C108 bytes for four shared resources whose only differences were CRLF versus LF line endings. The other 35 web files and all 25 extension files remain CI-byte-identical. The existing same-path hash gate and full actual-delivery checks remain intact.
+The original CI artifact is unchanged. A separate delivery tree retains four exact predecessor resources whose only differences were CRLF/LF line endings. The other 35 web files and all 25 extension files remain CI-byte-identical. The same-path hash gate remains intact.
 
-- Source archive: 1530 exact runtime-commit files; 102,634,730 bytes; SHA-256 `029ac4f85595d61e713ca4a5881fcfb7a336ff76f73488faba5882ee051536b3`.
-- Extension archive: exact CI ZIP; 466,016 bytes; SHA-256 `cecc9a0351acac7c39f40d59cf4989deabec01aa8336ac542122558a11996843`.
+The source archive contains 1,533 exact runtime-commit files: 102,648,228 bytes, SHA-256 `d22bbdc02ec26ac2ac0f06d7379d19d41fd53047fedb3d2434baebf9564915a5`. Later documentation is outside those frozen bytes. The auxiliary release-test branch is separate from the product branch. C114 is the next release predecessor.
 
-The archives use runtime commit aae39b0. Later documentation is not part of those frozen bytes. The auxiliary release-test branch is separate from the product branch. The next predecessor is the C113 deployment and its retained stage.
+## Media and submission
 
-## Media and submission scope
-
-C106 remains the latest private full-film candidate: 121.4 seconds, 1920×1080, 60fps and unchanged Liam narration. Continuous playback, human listening, reading comfort and complete workflow acceptance remain open. [C108 release history](GOAL_CYCLE_108.md) records earlier verification. No public film or final Devpost submission is claimed by this release.
+The private C106 film remains unchanged: 121.4 seconds, 1920×1080 at 60fps, with Liam narration. Continuous playback, human listening, reading comfort and full workflow acceptance remain open. Public video hosting and final Devpost submission remain pending separate authorization and eligibility confirmation.
