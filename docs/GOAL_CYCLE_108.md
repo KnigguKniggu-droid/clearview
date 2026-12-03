@@ -23,3 +23,9 @@ Source CI and public deployment are separate gates. Consult [the current release
 ## Limits
 
 Controlled Chromium fixtures do not prove behavior on every website or the owner's installed Chrome profile. These results do not establish complete accessibility conformance. No new Google AI review, demo-video acceptance or final hackathon submission is claimed by this cycle.
+
+## Published release
+
+Runtime `cccd876fed9b7169462b266a354ddd4ec7418539` is now public, with extension build `cv-bd7091026d556bc1`. Exact-source CI passed all 22 steps. Vercel reports the deployment Ready in production. Bound local and public gates each passed 42 file checks, 8 routes, 3 expected missing routes and 2 current/C103-predecessor flows. Both flows retained default-OFF financial removal and exact captured-source Restore. Each gate closed all 7 owned members without cleanup errors. Earlier resource-guard failures remain preserved.
+
+The release includes C107's long imported-report reference wrapping fix. See [the current release record](CURRENT_RELEASE.md) and [publication evidence](evidence/goal-cycle-108/release.json). This documentation closure does not change the deployed runtime. The original Google AI conversation stalled before the C109 prompt was submitted; there is no new review result.

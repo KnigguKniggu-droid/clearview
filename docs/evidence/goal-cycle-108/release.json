@@ -1,0 +1,264 @@
+{
+  "status": "PUBLISHED_AND_PUBLIC_VERIFIED",
+  "runtimeSourceRevision": "cccd876fed9b7169462b266a354ddd4ec7418539",
+  "extensionBuild": "cv-bd7091026d556bc1",
+  "stableUrl": "https://clearview-brown.vercel.app/",
+  "deployment": {
+    "id": "dpl_HBL1nou1W2EDE5MmXdHQHV96sCV8",
+    "name": "clearview",
+    "url": "clearview-9wbyi9f8m-kartikeya-lathi.vercel.app",
+    "target": "production",
+    "readyState": "READY",
+    "createdAt": 1796264399958,
+    "observedKeys": [
+      "id",
+      "name",
+      "url",
+      "target",
+      "readyState",
+      "createdAt",
+      "duration",
+      "buildMachine",
+      "aliases",
+      "builds",
+      "contextName"
+    ]
+  },
+  "predecessorRevision": "ff1b7de12657754bb6a60c3a667600b4980cde3c",
+  "nextStagePredecessor": "outer work/vercel-goal-cycle-108",
+  "binding": {
+    "path": "work/goal-cycle-108/release/release-binding-20261202T224111.570542Z.json",
+    "sha256": "a042daf8ddf265e387d572d5d146697283936791365bca00557b27eb707b2d54"
+  },
+  "ci": {
+    "status": "PASS_EXACT_SOURCE_CI",
+    "sourceRevision": "cccd876fed9b7169462b266a354ddd4ec7418539",
+    "runId": 46987426228,
+    "jobId": 143844870797,
+    "successfulSteps": 22,
+    "completedAt": "2026-12-02T22:48:04Z",
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/46987426228",
+    "evidenceHashes": {
+      "work\\goal-cycle-108\\release\\ci-run.json": "2c3120f36f1b136c83886bda98eb0b7cf4e75b719c6d33b2e6628e983948f64a",
+      "work\\goal-cycle-108\\release\\ci-jobs.json": "afa3c6864561b31fab350f2a6e372a6a0aa1f0d9c6a0f2b3eb310a08d839ff6b"
+    }
+  },
+  "gates": [
+    {
+      "status": "PASS",
+      "origin": "http://127.0.0.1:4188",
+      "public": false,
+      "mode": "owned-local-stage-server",
+      "completedAt": "2026-12-03T02:19:39.999Z",
+      "observedCounts": {
+        "files": 42,
+        "routes": 8,
+        "missing": 3,
+        "cases": 2
+      },
+      "inputsUnchanged": true,
+      "headUnchanged": true,
+      "jobAccounting": {
+        "total": 7,
+        "active": 0,
+        "terminated": 0
+      },
+      "guardStatus": "PASS_OWNED_RUNTIME",
+      "cleanupErrors": [],
+      "browserClosed": true,
+      "ownedServerClosed": true,
+      "flows": [
+        {
+          "name": "current-document",
+          "status": "PASS",
+          "defaultFinancialOptIn": false,
+          "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+          "restoreNotice": "ClearView changes reverted. Original page state restored.",
+          "exactCapturedSourceRestore": true,
+          "install": {
+            "buildId": "cv-bd7091026d556bc1",
+            "href": "/downloads/clearview-extension-bd7091026d556bc101c4b807ac8f7afbb7c1d7c476e7ead6c5b1cf8a5dcd3278.zip",
+            "expectedBuildId": "cv-bd7091026d556bc1",
+            "addressedZipSha256": "2bb39739d4278598a64a4b7fe4f092f8534743906d87f358fb18b24e212b41fc",
+            "status": "PASS"
+          }
+        },
+        {
+          "name": "previous-document",
+          "status": "PASS",
+          "defaultFinancialOptIn": false,
+          "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+          "restoreNotice": "ClearView changes reverted. Original page state restored.",
+          "exactCapturedSourceRestore": true,
+          "install": {
+            "buildId": "cv-bd7091026d556bc1",
+            "href": "/downloads/clearview-extension-bd7091026d556bc101c4b807ac8f7afbb7c1d7c476e7ead6c5b1cf8a5dcd3278.zip",
+            "expectedBuildId": "cv-bd7091026d556bc1",
+            "addressedZipSha256": "2bb39739d4278598a64a4b7fe4f092f8534743906d87f358fb18b24e212b41fc",
+            "status": "PASS"
+          }
+        }
+      ],
+      "scope": [
+        "Isolated automated Chromium; not owner-installed Chrome.",
+        "Caller establishes public deployment readiness; this verifier checks served bytes.",
+        "One selected predecessor document; arbitrary older sessions are not covered."
+      ],
+      "evidence": [
+        {
+          "path": "work/goal-cycle-108/release/local-guarded-20261203T021936.420696Z/launcher-receipt.json",
+          "sha256": "282ff8b24940263955d025ad6282ff4a764e3abb8c6f7d29290c28e1ee49e973"
+        },
+        {
+          "path": "work/goal-cycle-108/release/local-guarded-20261203T021936.420696Z/release/receipt.json",
+          "sha256": "55abe9a33f74675740326ad6f1e52a5a05e836d7d4adeeb7e9d1460e074ed91e"
+        },
+        {
+          "path": "work/goal-cycle-108/release/local-guarded-20261203T021936.420696Z/runtime/memory-summary.json",
+          "sha256": "e065d3ee2d7793079be9b0bf3203b02e61ebdf8e158231bead160dd552949857"
+        }
+      ]
+    },
+    {
+      "status": "PASS",
+      "origin": "https://clearview-brown.vercel.app",
+      "public": true,
+      "mode": "explicit-existing-origin",
+      "completedAt": "2026-12-03T02:20:54.716Z",
+      "observedCounts": {
+        "files": 42,
+        "routes": 8,
+        "missing": 3,
+        "cases": 2
+      },
+      "inputsUnchanged": true,
+      "headUnchanged": true,
+      "jobAccounting": {
+        "total": 7,
+        "active": 0,
+        "terminated": 0
+      },
+      "guardStatus": "PASS_OWNED_RUNTIME",
+      "cleanupErrors": [],
+      "browserClosed": true,
+      "ownedServerClosed": false,
+      "flows": [
+        {
+          "name": "current-document",
+          "status": "PASS",
+          "defaultFinancialOptIn": false,
+          "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+          "restoreNotice": "ClearView changes reverted. Original page state restored.",
+          "exactCapturedSourceRestore": true,
+          "install": {
+            "buildId": "cv-bd7091026d556bc1",
+            "href": "/downloads/clearview-extension-bd7091026d556bc101c4b807ac8f7afbb7c1d7c476e7ead6c5b1cf8a5dcd3278.zip",
+            "expectedBuildId": "cv-bd7091026d556bc1",
+            "addressedZipSha256": "2bb39739d4278598a64a4b7fe4f092f8534743906d87f358fb18b24e212b41fc",
+            "status": "PASS"
+          }
+        },
+        {
+          "name": "previous-document",
+          "status": "PASS",
+          "defaultFinancialOptIn": false,
+          "applyNotice": "7 page elements changed. 0 actions skipped. 0 conflicts.",
+          "restoreNotice": "ClearView changes reverted. Original page state restored.",
+          "exactCapturedSourceRestore": true,
+          "install": {
+            "buildId": "cv-bd7091026d556bc1",
+            "href": "/downloads/clearview-extension-bd7091026d556bc101c4b807ac8f7afbb7c1d7c476e7ead6c5b1cf8a5dcd3278.zip",
+            "expectedBuildId": "cv-bd7091026d556bc1",
+            "addressedZipSha256": "2bb39739d4278598a64a4b7fe4f092f8534743906d87f358fb18b24e212b41fc",
+            "status": "PASS"
+          }
+        }
+      ],
+      "scope": [
+        "Isolated automated Chromium; not owner-installed Chrome.",
+        "Caller establishes public deployment readiness; this verifier checks served bytes.",
+        "One selected predecessor document; arbitrary older sessions are not covered."
+      ],
+      "evidence": [
+        {
+          "path": "work/goal-cycle-108/release/public-guarded-20261203T022042.926522Z/launcher-receipt.json",
+          "sha256": "35a37617ed0cdc10198498d35e977dbc70fe019eb131fc83c1e0a7a5ba2d9cea"
+        },
+        {
+          "path": "work/goal-cycle-108/release/public-guarded-20261203T022042.926522Z/release/receipt.json",
+          "sha256": "268a02bf02a8da1dc8b2741b790f7427d5da58eed127e3968eacd2d59943b50b"
+        },
+        {
+          "path": "work/goal-cycle-108/release/public-guarded-20261203T022042.926522Z/runtime/memory-summary.json",
+          "sha256": "34e149d3a349702c5ce39386329274b80bfc19c221bdb101a2b3e3a50498d6ea"
+        }
+      ]
+    }
+  ],
+  "archives": {
+    "status": "PASS",
+    "sourceRevision": "cccd876fed9b7169462b266a354ddd4ec7418539",
+    "sourceFiles": 1528,
+    "sourceBlobsMatchExactHEAD": true,
+    "extensionPayloadFiles": 25,
+    "localZipBuiltWebZipAndDistEqual": true,
+    "artifacts": [
+      {
+        "file": "ClearView-Source-v1.0.0.zip",
+        "bytes": 102624101,
+        "sha256": "74ac52fafe3aabc945c9e2793beca942dcc7cf2695299d29bdb5584322ffaf45"
+      },
+      {
+        "file": "ClearView-Extension-v1.0.0.zip",
+        "bytes": 463208,
+        "sha256": "5b86b936f134efa7a2229a1742b71b51505b242f64348fb43917d2ae3a26344a"
+      }
+    ],
+    "builtWebZip": {
+      "bytes": 466333,
+      "sha256": "2bb39739d4278598a64a4b7fe4f092f8534743906d87f358fb18b24e212b41fc"
+    },
+    "movieScope": "Application/source archive only. No film is included or verified by this helper; media evidence is preserved separately."
+  },
+  "archiveEvidence": {
+    "path": "work/goal-cycle-108/release/artifacts/ARCHIVE_QA.json",
+    "sha256": "267a53a2f2b7a50cfc467e8cb7a743eddb3fae5925493f8fd0195d368f030d13"
+  },
+  "deploymentEvidence": {
+    "path": "work/goal-cycle-108/release/inspect.json",
+    "sha256": "cb3389de2c8658df7d26d905d926c9e8d2821aeee57c1d6f77e6feb6535e6628"
+  },
+  "preservedReleaseFailures": [
+    {
+      "evidence": {
+        "path": "work/goal-cycle-108/release/local-guarded-20261202T224122.616214Z/launcher-receipt.json",
+        "sha256": "f5fc602d99631301997eef69f66e5a5c04f2eb30de8c95676d20cd6a544e7222"
+      },
+      "status": "FAIL",
+      "error": "MonitoringFailure('available RAM below immediate 1.5 GiB floor')",
+      "pid": null,
+      "inputsUnchanged": true,
+      "headUnchanged": true
+    },
+    {
+      "evidence": {
+        "path": "work/goal-cycle-108/release/local-guarded-20261203T021649.865857Z/launcher-receipt.json",
+        "sha256": "56e846d25f991a8cd7d0efae4015ca1e0cd0ce96154047e748c78897967a9192"
+      },
+      "status": "FAIL",
+      "error": "MonitoringFailure('Windows commit headroom below 3.0 GiB admission requirement')",
+      "pid": null,
+      "inputsUnchanged": true,
+      "headUnchanged": true
+    }
+  ],
+  "preservedCandidateFailure": "FINAL-V3 commands exited 0; wrapper FAIL remains because generated ZIP was incorrectly bound as immutable input. Separate reconciliation verifies other 221 inputs and all 25 rebuilt payload files. See GOAL_CYCLE_108.md.",
+  "limits": [
+    "Controlled Chromium fixtures and selected current/predecessor flows only.",
+    "No owner-Chrome extension update or complete accessibility conformance established.",
+    "Unsupported price formats can be omitted; identified charges are not a verified bill.",
+    "C109 original Google conversation did not load; no prompt was submitted and no new critique exists.",
+    "Application/source publication only. Public video hosting and final Devpost submission remain pending separate authorization and eligibility confirmation.",
+    "Documentation closure does not change the deployed runtime."
+  ]
+}

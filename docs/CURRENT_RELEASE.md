@@ -1,23 +1,26 @@
-# Current release - Cycle 103 restricted-page recovery
+# Current release - Cycle 108 price parsing and report layout
 
-The [ClearView app](https://clearview-brown.vercel.app/) serves runtime source [`ff1b7de`](https://github.com/KnigguKniggu-droid/clearview/commit/ff1b7de12657754bb6a60c3a667600b4980cde3c). Deployment `dpl_CFVSxUuqX21b53Atjbayw6Zsg47A` is Ready in production. The [immutable deployment](https://clearview-4dat5zz19-kartikeya-lathi.vercel.app) contains the same release. The extension build is **cv-f260b345e2f79733**.
+The [ClearView app](https://clearview-brown.vercel.app/) serves runtime source [`cccd876`](https://github.com/KnigguKniggu-droid/clearview/commit/cccd876fed9b7169462b266a354ddd4ec7418539). Deployment `dpl_HBL1nou1W2EDE5MmXdHQHV96sCV8` is Ready in production. The [immutable deployment](https://clearview-9wbyi9f8m-kartikeya-lathi.vercel.app) contains the same release. The extension build is **cv-bd7091026d556bc1**.
 
-A recognized `extensions gallery` rejection now explains that the browser cannot check that page. It directs the user to a regular webpage and its ClearView toolbar icon. Temporary permission recovery, source binding, explicit Scan, financial opt-in and Restore behavior remain unchanged.
+The analyzer now rejects incomplete price matches. It no longer counts the beginning of unsupported amounts such as `$1.234,56` or `$1 234.56` as a smaller charge. Separate valid prices remain available, including a valid `$5/mo` split across neighboring elements. This does not add international number-format support. Unsupported amounts can be omitted; identified charges are not a verified bill.
+
+This release also includes C107's imported-report layout fix. Long limitation references wrap inside the report at narrow and desktop widths. The text, totals and read-only report behavior remain intact. Financial changes still require explicit opt-in.
 
 ## Verification
 
-- The candidate passed **1,062 tests**, lint, types and build/package verification with one Vitest worker. The controlled regression first failed its intended copy assertion; its safety and explicit recovery checks passed. The existing temporary-permission control also passed.
-- The serialized verification command exited 0, but its wrapper then failed because it incorrectly treated the generated extension ZIP as immutable input. Separate reconciliation verified the expected ZIP change and all **215 unchanged inputs**. The original wrapper failure and earlier parallel owned-memory stop remain preserved.
-- [Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46966602114), job `143769192173`, completed successfully. All **22 steps** succeeded for the exact runtime commit.
-- Local and public release gates each passed **40 file checks, 8 routes, 3 expected 404s and 2 current/C97-predecessor flows**. Both flows started with financial removal unselected, explicitly applied selected changes and verified exact captured-source Restore. Install build labels and download links matched. Each gate closed all **7 owned members**, with none active or terminated and no cleanup errors. Inputs and HEAD remained unchanged. Public mode started no local server.
+- The candidate passed **1,081 checks**, lint, types and build/package verification. Separate analyzer coverage passed 612 tests with 98.55% line coverage and 95.69% branch coverage. The focused suite passed 142 tests.
+- The complete verification commands exited 0, but their wrapper then reported FAIL because it incorrectly treated the generated extension ZIP as immutable input. Separate reconciliation verified the expected ZIP change, all **221 unchanged inputs**, and all **25 rebuilt payload files**. The original failure remains preserved.
+- The rebuilt extension passed **97 checks across 15 controlled Chromium cases**. New cases cover unsupported numeric formats, cross-element prefix fallback and an independent valid split-price neighbor. Source binding and default-OFF financial changes remained intact.
+- [Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/46987426228), job `143844870797`, completed successfully. All **22 steps** succeeded for the exact runtime commit.
+- Local and public release gates each passed **42 file checks, 8 routes, 3 expected 404s and 2 current/C103-predecessor flows**. Both flows started with financial removal unselected, explicitly applied selected changes and verified exact captured-source Restore. Install build labels and download links matched. Each gate closed all **7 owned members**, with none active or terminated and no cleanup errors. Inputs and HEAD remained unchanged. Public mode started no local server.
 
-The first deployment returned “Not authorized.” Identity, project and team reads succeeded; deployment with explicit team scope then succeeded. The cause of the first failure remains UNKNOWN. See [Cycle 103](GOAL_CYCLE_103.md), [candidate evidence](evidence/goal-cycle-103/verified-candidate.json) and [release evidence](evidence/goal-cycle-103/release.json).
+Two earlier local release attempts failed their unchanged resource guards before launching a child. Both failures remain recorded. Later resource recovery allowed the bound local gate, production deployment and public gate to complete. No unrelated process was stopped. See [Cycle 108](GOAL_CYCLE_108.md), [Cycle 107](GOAL_CYCLE_107.md) and [release evidence](evidence/goal-cycle-108/release.json).
 
-The gallery rejection is controlled component evidence. Actual current Chrome-gallery error wording, native message fit, owner-Chrome installation, assistive-technology speech, human comprehension and full WCAG conformance remain unestablished. The earlier [C97 native export check](evidence/goal-cycle-97/native-export-feedback.json) and [C100 Linux browser regression](evidence/goal-cycle-100/ci-export-feedback.json) retain their dated scope; they are not new native gallery tests.
+These checks do not establish behavior on all websites, an update in the owner's Chrome, assistive-technology speech, human comprehension or full WCAG conformance. The C109 attempt to reuse the original Google AI review conversation stalled before prompt submission. No new critique or review approval is claimed.
 
 ## Download and manual update
 
-The [extension download](https://clearview-brown.vercel.app/downloads/clearview-extension.zip) is **466,102 bytes**, SHA-256 `8d9e5684bfc61dc012898193b5e5b5da5cf8c6049fe988488a407d443e39eb67`. Its 25 payload files match the released extension build.
+The [extension download](https://clearview-brown.vercel.app/downloads/clearview-extension.zip) is **466,333 bytes**, SHA-256 `2bb39739d4278598a64a4b7fe4f092f8534743906d87f358fb18b24e212b41fc`. Its 25 payload files match the released extension build.
 
 For an existing unpacked installation:
 
@@ -31,10 +34,10 @@ The website does not install or update the extension automatically. An update in
 
 ## Archives
 
-- ClearView-Source-v1.0.0.zip: 102,599,122 bytes, SHA-256 `86f3e4aff8890c185f67ede2fe0ed9fa188234720d12047b8eccc1c58a1ab72a`.
-- ClearView-Extension-v1.0.0.zip: 462,996 bytes, SHA-256 `8abb60ec0fd822aa459954f5caca9f6c12e73c1396501d70b1e0f0a85dfbd27d`.
+- ClearView-Source-v1.0.0.zip: 102,624,101 bytes, SHA-256 `74ac52fafe3aabc945c9e2793beca942dcc7cf2695299d29bdb5584322ffaf45`.
+- ClearView-Extension-v1.0.0.zip: 463,208 bytes, SHA-256 `5b86b936f134efa7a2229a1742b71b51505b242f64348fb43917d2ae3a26344a`.
 
-The source archive contains **1,522 exact-HEAD files**, including committed memory and documentation. Only local changes to `CURRENT_STATE.md` and `LESSONS.md` were excluded from the dirty-tree gate and recorded by hash; they did not replace committed archive bytes. ZIP containers differ while verified extension payloads match. Archive QA covers the application/source release, not a film. The next stage predecessor is outer `work/vercel-goal-cycle-103`, runtime `ff1b7de`. Later documentation-only closure does not change this runtime or require redeployment.
+The source archive contains **1,528 exact-runtime-commit files**, including committed memory and documentation. The archive integrity gate verified all source blobs against `cccd876`; later documentation closure is not part of those frozen bytes. ZIP containers differ while verified extension payloads match. Archive QA covers the application/source release, not a film. The next stage predecessor is outer `work/vercel-goal-cycle-108`, runtime `cccd876`. Documentation-only closure does not change this runtime or require redeployment.
 
 ## Separate media scope
 

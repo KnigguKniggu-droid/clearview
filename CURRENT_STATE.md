@@ -1,3 +1,13 @@
+# Latest: C108 published and public-verified; goal ACTIVE
+
+This checkpoint supersedes older publication-pending and blocked notes below. Runtime cccd876fed9b7169462b266a354ddd4ec7418539 is public at https://clearview-brown.vercel.app/. Extension build cv-bd7091026d556bc1. Vercel dpl_HBL1nou1W2EDE5MmXdHQHV96sCV8 is READY/production. Exact-source CI run 46987426228/job 143844870797 passed all 22 steps. Do not poll that completed run or rebuild solely for documentation closure.
+
+Local gate local-guarded-20261203T021936.420696Z and public gate public-guarded-20261203T022042.926522Z each passed 42 files, 8 routes, 3 expected missing routes and 2 current/C103-predecessor flows. Each closed all 7 owned members. Default-OFF financial removal, explicit Apply, exact source Restore, install labels and download bytes passed. All inputs and runtime HEAD stayed unchanged. Earlier resource failures and FINAL-V3 generated-ZIP wrapper FAIL remain preserved with separate reconciliation. See docs/CURRENT_RELEASE.md and docs/evidence/goal-cycle-108/release.json.
+
+Next release predecessor is outer work/vercel-goal-cycle-108 / runtime cccd876. The public ZIP is 466333 bytes, SHA256 2bb39739d4278598a64a4b7fe4f092f8534743906d87f358fb18b24e212b41fc. Website deployment does not update an installed unpacked extension. Owner-Chrome update and all-sites reliability remain unverified.
+
+C109 original Google conversation etcMa4HAC72mmtkPnLLmiAQ stalled before prompt submission. No new critique exists. Preserve the exact conversation; never replace it. Read work/goal-cycle-109/GOOGLE_REVIEW.md. Private correspondence status is recorded separately in ignored work memory. C106 remains the latest private Liam/1080p60 film. Opening capture is prepared but not rehearsed or captured. Public video hosting and final submission remain separately pending. No goal-owned runtime job is live.
+
 # C108 — incomplete numeric prefixes corrected; publication pending
 
 Goal ACTIVE. Resume from work/goal-cycle-108/TEAM_MEMORY.md. The parser now rejects incomplete whole/fragmented amounts while preserving separate valid prices and source binding. V2 passed142focusedchecks. Complete verify and coverage commands passed1081checks plus lint/types/build/package;612analyzercoveragecases passed. The wrapper preserves a generated-ZIP input-classification FAIL. Separate reconciliation verifies221unchanged inputs and25generated extension payload files. Native candidatecv-bd7091026d556bc1 passed97checks across15controlledChromiumcases with source text/citations and default-OFF financial changes preserved.

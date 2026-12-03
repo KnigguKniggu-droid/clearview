@@ -1,3 +1,7 @@
+# C108 — distinguish a closed tool connection from an unavailable browser
+
+Root CUA and native computer-use calls returned `Transport closed`, while the same installed integrations were enabled and their executables existed. A fresh, targeted subagent connection successfully reached the owner's existing Chrome profile. This was one observed recovery, not a guarantee that every disconnected session can recover this way. Delegate browser ownership to one agent at a time. Respect the requested profile; do not substitute a private browser. Before sending mail, check for duplicates and verify the actual Sent copy afterward.
+
 # C108 — complete numeric boundaries and independent neighboring prices
 
 Reject a maximal currency match when its number continues in an unsupported grouping or decimal format. A rejected composite must suppress its overlapping plain-token and nested-composite prefixes. Preserve broad price-presence checks for checkbox association: an unsupported priced label must not lend its choice to an unrelated amount.
