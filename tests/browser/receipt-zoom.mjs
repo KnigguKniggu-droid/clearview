@@ -7,6 +7,7 @@ import { createServer } from 'node:http';
 import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { dirname, extname, resolve, sep } from 'node:path';
 import { inspectReceiptText, tabTo } from './receipt-text-visibility.mjs';
+import { observePendingLocateResize, installPendingLocateProbe } from './locate-passive-probe.mjs';
 
 const root = resolve(import.meta.dirname, '../..');
 const extension = resolve(root, 'apps/extension/dist');
@@ -265,6 +266,198 @@ try {
       await settle();
       await inspect(kind, factor, 'text-spacing', expected);
       await spacingStyle.evaluate(node => node.remove());
+    }
+  }
+  // C116: actual browser zoom for the pending-Locate recovery itself. The
+  // existing receipt-only spacing rule does not reach the toolbar or status.
+  const recoverySpacingCSS = '.workspace-toolbar,.workspace-toolbar *,.session-notice,.guard-column,.guard-column *{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}.workspace-toolbar p,.guard-column p{margin-bottom:2em!important}';
+  const recoveryText = 'This source changed or is no longer on the page. Rescan to review the current content.';
+  const recoveryCases = [
+    [2, 'natural', 'replacement'], [2, 'natural', 'replacement-newer-focus'],
+    [4, 'natural', 'replacement'], [4, 'natural', 'replacement-newer-focus'],
+    [4, 'text-spacing', 'replacement'], [4, 'text-spacing', 'replacement-newer-focus'],
+    [4, 'text-spacing', 'replacement-newer-scroll'], [4, 'text-spacing', 'changed-price'],
+  ];
+  receipt.locateRecovery = [];
+  receipt.limitations.push('C116 initial Locate clicks and callback ordering are controlled. The wheel case uses an untrusted event plus scrollBy; no physical-wheel, native-window-switch, AT-speech or comprehension claim.', 'Recovery text fragment coverage after the original-viewport capture uses bounded test-side scrolling; it is not automatic-reveal evidence.');
+  await page.addInitScript(observePendingLocateResize);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [factor, spacing, mutation] of recoveryCases) {
+    const name = `locate-${factor * 100}-${spacing}-${mutation}`;
+    const state = { name, factor, spacing, mutation, status: 'RUNNING', screenshots: [],
+      model: 'Actual per-tab browser zoom; shared controlled pending-Locate probe; no viewport override or React-state replacement' };
+    receipt.locateRecovery.push(state);
+    const capture = async suffix => {
+      const filename = `${name}-${suffix}.png`;
+      const image = await cdp.send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false });
+      await writeFile(resolve(output, filename), Buffer.from(image.data, 'base64'));
+      state.screenshots.push(filename);
+      return filename;
+    };
+    const requireCheck = (label, passed, details = {}) => {
+      check(`${name}: ${label}`, passed, details);
+      expect(passed, `${name}: ${label}`).toBe(true);
+    };
+    let probeInstalled = false;
+    try {
+      await page.goto(baseURL);
+      await zoom(1);
+      await expect(page.getByTestId('receipt-due')).toHaveText('$334.00');
+      await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
+      await expect(page.locator('.source-selection')).toHaveCount(0);
+      if (spacing === 'text-spacing') await page.addStyleTag({ content: recoverySpacingCSS });
+      await settle();
+      const opener = page.locator('.receipt-lines button[title*="Administrative Facility Fee"]');
+      const source = page.getByTestId('facility-fee');
+      const originalStyle = await source.getAttribute('style');
+      const originalId = await source.getAttribute('data-clearview-id');
+      const rescan = page.getByRole('button', { name: 'Rescan portal', exact: true });
+      const status = page.locator('#clearview-session-notice');
+      const localError = page.locator('.source-location-error');
+      await page.evaluate(installPendingLocateProbe);
+      probeInstalled = true;
+      // This real Chrome zoom supplies the trusted resize whose actual passive
+      // callback is held. Never substitute setViewportSize or a synthetic resize.
+      await zoom(factor);
+      await expect.poll(() => page.evaluate(() => window.c112LocateProbe.ready())).toEqual({ captured: 1, due: true, cancelled: false });
+      state.zoom = await worker.evaluate(async id => ({ factor: await chrome.tabs.getZoom(id), settings: await chrome.tabs.getZoomSettings(id) }), tabId);
+      state.geometry = await page.evaluate(() => ({ innerWidth, innerHeight, outerWidth, outerHeight, devicePixelRatio,
+        visualViewport: { width: visualViewport.width, height: visualViewport.height, scale: visualViewport.scale },
+        scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth }));
+      const g = state.geometry;
+      requireCheck('actual automatic/per-tab zoom', Math.abs(state.zoom.factor - factor) < .001 && state.zoom.settings.mode === 'automatic' && state.zoom.settings.scope === 'per-tab', { zoom: state.zoom });
+      requireCheck('native window reflows at measured zoom', Math.abs(g.innerWidth - geometryAt100.innerWidth / factor) <= 2 && Math.abs(g.innerHeight - geometryAt100.innerHeight / factor) <= 2
+        && Math.abs(g.devicePixelRatio / geometryAt100.devicePixelRatio - factor) < .001 && g.outerWidth === geometryAt100.outerWidth && g.outerHeight === geometryAt100.outerHeight
+        && g.visualViewport.scale === geometryAt100.visualViewport.scale, { geometry: g, baseline: geometryAt100 });
+      requireCheck('no document horizontal overflow', g.scrollWidth <= g.clientWidth + 1, { geometry: g });
+      state.spacingMetrics = await page.evaluate(() => ['.workspace-toolbar button[aria-label="Rescan portal"] span', '#clearview-session-notice'].map(selector => {
+        const css = getComputedStyle(document.querySelector(selector));
+        return { selector, fontSize: css.fontSize, lineHeight: css.lineHeight, letterSpacing: css.letterSpacing, wordSpacing: css.wordSpacing };
+      }));
+      if (spacing === 'text-spacing') requireCheck('spacing reaches recovery control and status', state.spacingMetrics.every(s => Math.abs(parseFloat(s.letterSpacing) / parseFloat(s.fontSize) - .12) < .001
+        && Math.abs(parseFloat(s.wordSpacing) / parseFloat(s.fontSize) - .16) < .001 && parseFloat(s.lineHeight) / parseFloat(s.fontSize) >= 1.499), { spacing: state.spacingMetrics });
+      await opener.scrollIntoViewIfNeeded();
+      await page.keyboard.press('Tab'); // Establish keyboard focus styling before the controlled request.
+      await opener.focus();
+      state.before = await opener.evaluate(element => { const r = element.getBoundingClientRect(); return { x: scrollX, y: scrollY, left: r.left, top: r.top }; });
+      await page.evaluate(mutation => window.c112LocateProbe.run('click-before-scan', mutation), mutation);
+      const connected = mutation === 'changed-price';
+      await expect(connected ? localError : status).toHaveText(recoveryText);
+      await expect(page.locator('.source-selection')).toHaveCount(0);
+      state.probe = await page.evaluate(() => window.c112LocateProbe.dispose());
+      const p = state.probe;
+      state.originalViewport = await page.evaluate(() => {
+        const button = document.querySelector('button[aria-label="Rescan portal"]'), message = document.querySelector('#clearview-session-notice');
+        const rect = node => { const r = node.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, height: r.height }; };
+        const b = rect(button), m = rect(message), css = getComputedStyle(button);
+        const visible = r => r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight;
+        const outline = { width: css.outlineWidth, style: css.outlineStyle, offset: css.outlineOffset };
+        const ringOutset = Math.max(0, parseFloat(outline.width) + parseFloat(outline.offset));
+        const focusRing = { left: b.left - ringOutset, top: b.top - ringOutset, right: b.right + ringOutset, bottom: b.bottom + ringOutset };
+        const hit = document.elementFromPoint((b.left + b.right) / 2, (b.top + b.bottom) / 2);
+        return { viewport: { width: innerWidth, height: innerHeight }, x: scrollX, y: scrollY,
+          button: b, message: m, buttonFullyVisible: visible(b), messageFullyVisible: visible(m), buttonCenterHit: !!hit && button.contains(hit),
+          combinedFits: Math.max(b.bottom, m.bottom) - Math.min(b.top, m.top) <= innerHeight,
+          activeTag: document.activeElement?.tagName, activeText: document.activeElement?.textContent?.slice(0, 160),
+          rescanFocused: document.activeElement === button, focusVisible: button.matches(':focus-visible'),
+          outline, focusRing, focusRingFullyVisible: visible(focusRing) };
+      });
+      state.afterPosition = await opener.evaluate(element => { const r = element.getBoundingClientRect(); return { left: r.left, top: r.top }; });
+      await capture('original-viewport'); // No test-side recovery framing has occurred.
+      requireCheck('real scan and restored timers', p.scanWalks > 0 && p.timerHooksRestored && p.captured === 1 && p.due && p.executed && !p.cancelled, { scanWalks: p.scanWalks });
+      expect(p.events).toEqual(expect.arrayContaining([{ name: 'resize-event', trusted: true, at: expect.any(Number) }, { name: 'locate-click-event', trusted: false, at: expect.any(Number) }]));
+      expect(p.actionSequence).toEqual(['locate-click-start', 'locate-click-event', 'locate-click-return', 'scan-callback-start', 'scan-callback-end']);
+      expect(p.outlineObserved).toBe(false); expect(p.originalOutlined).toBe(false); expect(p.replacementOutlined).toBe(false);
+      expect(p.sourceSelection).toBe(''); expect(p.sourceEvents).toEqual([]); expect(p.controlsUnchanged).toBe(true);
+      expect(p.finalStyle).toBe(p.originalStyle); expect(p.current.monthly).toBe('$29.99/mo'); expect(p.current.badges).toBe(0);
+      if (connected) {
+        expect(p.sameSource).toBe(true); expect(p.onlyExpectedFeeTextChanged).toBe(true);
+        expect(p.currentTargetText).toBe('Administrative Facility Fee: $159.00');
+        await expect(opener).toBeFocused();
+        await expect(localError).toHaveAttribute('role', 'alert');
+        expect(await opener.getAttribute('aria-describedby')).toBe(await localError.getAttribute('id'));
+      } else {
+        expect(p.sameSource).toBe(false); expect(p.current).toEqual(p.original);
+        expect(p.replacementHadOriginalId).toBe(true); expect(p.replacementIsCurrent).toBe(true);
+        expect(p.replacementCurrentId).not.toBe(originalId); expect(p.replacementStyle).toBe(originalStyle);
+        await expect(localError).toHaveCount(0);
+        await expect(status).toHaveAttribute('role', 'status'); await expect(status).toHaveAttribute('aria-live', 'polite'); await expect(status).toHaveAttribute('aria-atomic', 'true');
+        await expect(rescan).toHaveAttribute('aria-describedby', 'clearview-session-notice');
+        if (mutation === 'replacement') {
+          await expect(rescan).toBeFocused();
+          const v = state.originalViewport;
+          requireCheck('recovered control is fully visible with keyboard focus', v.rescanFocused && v.buttonFullyVisible && v.buttonCenterHit && v.focusVisible
+            && parseFloat(v.outline.width) >= 3 && !['none', 'hidden'].includes(v.outline.style) && v.focusRingFullyVisible, { originalViewport: v });
+          if (v.combinedFits) requireCheck('complete status is initially visible when the union fits', v.messageFullyVisible, { originalViewport: v });
+        } else {
+          if (mutation === 'replacement-newer-focus') await expect(page.getByTestId('reset-portal')).toBeFocused();
+          else expect(state.originalViewport.activeTag).toBe('BODY');
+          const shift = mutation === 'replacement-newer-scroll' ? 100 : 0;
+          requireCheck('newer attention retains receipt viewport position', state.originalViewport.x === state.before.x
+            && Math.abs(state.afterPosition.left - state.before.left) < .5 && Math.abs(state.afterPosition.top - (state.before.top - shift)) < .5,
+          { before: state.before, after: state.afterPosition, originalViewport: state.originalViewport, explicitScroll: shift });
+          if (shift) expect(p.events).toEqual(expect.arrayContaining([expect.objectContaining({ name: 'controlled-wheel-event', trusted: false })]));
+        }
+      }
+      await expect(page.getByTestId('receipt-due')).toHaveText(connected ? '$344.00' : '$334.00');
+      await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
+      await expect(page.getByTestId('portal-root').locator('input[type="checkbox"]')).toBeChecked();
+      // Reachability is a separate phase. This helper may scroll to unseen text;
+      // the untouched viewport/focus/negative predicates above are already saved.
+      state.textCoverage = await inspectReceiptText(page, { targets: [
+        { name: 'recovery-message', selector: connected ? '.source-location-error' : '#clearview-session-notice', text: recoveryText, capture: true },
+        { name: 'rescan-label', selector: 'button[aria-label="Rescan portal"] span', text: 'Rescan', capture: true },
+      ] }, capture);
+      requireCheck('complete recovery message and control text remain reachable', state.textCoverage.passed, { targets: state.textCoverage.targets.map(t => ({ name: t.name, exact: t.exact, total: t.fragmentCount, covered: t.coveredCount, unseen: t.unseen })) });
+      if (mutation === 'replacement' && state.originalViewport.combinedFits) {
+        requireCheck('initial status ink is complete', state.textCoverage.targets[0].observations[0].fragments.every(f => f.visible));
+      }
+      const feedback = connected ? localError : status;
+      const messageHandle = await feedback.elementHandle();
+      if (mutation === 'replacement') await expect(rescan).toBeFocused();
+      else await rescan.focus(); // A new deliberate action after original evidence, not automatic recovery.
+      const beforePassive = await page.evaluate(() => ({ x: scrollX, y: scrollY }));
+      await page.getByTestId('portal-root').evaluate(root => {
+        const marker = document.createElement('span'); marker.tabIndex = 2;
+        marker.textContent = 'C116 recovery passive scan fixture'; root.append(marker);
+      });
+      const passiveFinding = page.locator('.finding').filter({ has: page.locator('code').filter({ hasText: /^WCAG-2\.4\.3$/ }) })
+        .filter({ has: page.locator('.finding-evidence').filter({ hasText: 'C116 recovery passive scan fixture' }) });
+      await expect(passiveFinding).toHaveCount(1);
+      state.persistence = { sameMessageNode: await messageHandle.evaluate(node => node.isConnected), text: await feedback.innerText(), beforePassive,
+        afterPassive: await page.evaluate(() => ({ x: scrollX, y: scrollY })) };
+      expect(state.persistence.sameMessageNode).toBe(true); expect(state.persistence.text).toBe(recoveryText);
+      expect(state.persistence.afterPassive).toEqual(beforePassive); await expect(rescan).toBeFocused();
+      await expect(source).toHaveAttribute('style', originalStyle);
+      await capture('after-passive-scan');
+      await page.keyboard.press('Enter');
+      await expect(status).toContainText('Scan updated.'); await expect(status).not.toContainText(recoveryText);
+      await expect(localError).toHaveCount(0); await expect(rescan).toBeFocused();
+      expect(await rescan.getAttribute('aria-describedby')).toBeNull();
+      state.keyboardRescan = { notice: await status.innerText(), recoveryDescriptionCleared: true, focused: true };
+      await opener.click();
+      await expect.poll(() => source.evaluate(element => element.style.outline)).toContain('solid');
+      await expect(page.locator('.source-selection')).toContainText(`Administrative Facility Fee: ${connected ? '$159.00' : '$149.00'}`);
+      await expect(status).toContainText('Matching source found.');
+      await expect(source).toHaveAttribute('data-clearview-id', connected ? originalId : p.replacementCurrentId);
+      await expect(source).toHaveAttribute('style', originalStyle);
+      await expect(page.getByTestId('receipt-due')).toHaveText(connected ? '$344.00' : '$334.00');
+      await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
+      await expect(page.getByTestId('portal-root').locator('input[type="checkbox"]')).toBeChecked();
+      state.finalControls = await page.getByTestId('portal-root').evaluate(root => ({ inputs: [...root.querySelectorAll('input')].map(input => ({ name: input.name, type: input.type, value: input.value, checked: input.checked,
+        attributes: [...input.attributes].map(a => [a.name, a.value]).sort() })), monthly: root.querySelector('[data-testid="portal-monthly"]')?.textContent, badges: root.querySelectorAll('[data-clearview-badge]').length }));
+      expect(state.finalControls.inputs).toEqual(p.original.inputs); expect(state.finalControls.monthly).toBe(p.original.monthly); expect(state.finalControls.badges).toBe(0);
+      state.freshLocate = { sourceId: await source.getAttribute('data-clearview-id'), currentText: await source.innerText(), styleRestored: true };
+      await capture('fresh-locate');
+      state.status = 'PASS'; check(`${name}: complete recovery journey`, true);
+    } catch (error) {
+      state.status = 'FAIL'; state.error = error.stack ?? String(error);
+      check(`${name}: complete recovery journey`, false, { error: state.error });
+    } finally {
+      if (probeInstalled && !state.probe) {
+        try { state.probe = await page.evaluate(() => window.c112LocateProbe?.dispose()); }
+        catch (error) { state.cleanupError = String(error); check(`${name}: probe cleanup`, false, { error: state.cleanupError }); }
+      }
     }
   }
   check('No page runtime errors', receipt.pageErrors.length === 0, { pageErrors: receipt.pageErrors });
