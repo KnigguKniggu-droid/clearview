@@ -827,6 +827,142 @@ it('discards a fallback report when its original page closes', async () => {
   expect(document.querySelector<HTMLButtonElement>('.scan-button')!.disabled).toBe(true);
 });
 
+it.each(['closed', 'navigated'] as const)('C144 invalidates a pending source lookup when the same bound page is %s again', async departure => {
+  window.history.replaceState(null, '', '/?targetTabId=17');
+  const original = { id: 17, windowId: 1, title: 'Original checkout', url: 'https://example.test/checkout' } as chrome.tabs.Tab;
+  const intermediate = { ...original, title: 'Intermediate document', url: 'https://example.test/intermediate' };
+  const latest = { ...original, title: 'Latest document', url: 'https://example.test/latest' };
+  const get = vi.fn().mockResolvedValue(original);
+  chrome.tabs.get = get;
+  await act(async () => { root.render(createElement(SidePanelApp, { key: `c144-pending-source-${departure}` })); });
+  await click('.scan-button');
+  sendMessage.mockClear();
+  vi.mocked(chrome.scripting.executeScript).mockClear();
+  vi.mocked(chrome.tabs.query).mockClear();
+  let resolveEarlier!: (tab: chrome.tabs.Tab) => void;
+  get.mockClear().mockImplementationOnce(() => new Promise<chrome.tabs.Tab>(resolve => { resolveEarlier = resolve; }));
+  if (departure === 'closed') get.mockRejectedValue(new Error('No tab with id: 17'));
+  else get.mockResolvedValue(latest);
+  const updated = vi.mocked(chrome.tabs.onUpdated.addListener).mock.calls.at(-1)![0];
+  const removed = vi.mocked(chrome.tabs.onRemoved.addListener).mock.calls.at(-1)![0];
+  await act(async () => { updated(17, { status: 'loading', url: intermediate.url }, intermediate); });
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')!.disabled).toBe(true);
+  await act(async () => {
+    if (departure === 'closed') removed(17, { windowId: 1, isWindowClosing: false });
+    else updated(17, { status: 'loading', url: latest.url }, latest);
+  });
+  // Resolve the earlier snapshot after the later source event in both cases.
+  // A completed old lookup must not re-enable a closed source or replace the latest URL.
+  await act(async () => { resolveEarlier(intermediate); });
+  expect.soft(get.mock.calls).toEqual([[17], [17]]);
+  expect.soft(document.querySelector('#summary-title')).toBeNull();
+  expect.soft(document.querySelector('.page-context strong')?.textContent).not.toBe(intermediate.title);
+  if (departure === 'closed') {
+    expect.soft(document.querySelector<HTMLButtonElement>('.scan-button')!.disabled).toBe(true);
+    expect.soft(document.querySelector('.retry-page')?.textContent).toBe('Try finding page again');
+    expect.soft(document.querySelector('.error')?.textContent).toContain('original page');
+  } else {
+    expect.soft(document.querySelector('.page-context strong')?.textContent).toBe(latest.title);
+    expect.soft(document.querySelector('.error')).toBeNull();
+    expect.soft(document.querySelector<HTMLButtonElement>('.scan-button')!.disabled).toBe(false);
+  }
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+  expect(chrome.tabs.query).not.toHaveBeenCalled();
+});
+
+it.each(['initial bound lookup', 'active-tab switch'] as const)('C144 tracks the requested source during %s without following unrelated events', async mode => {
+  const source = { id: 17, windowId: 1, title: 'Earlier source snapshot', url: 'https://example.test/earlier' } as chrome.tabs.Tab;
+  const latest = { ...source, title: 'Latest source snapshot', url: 'https://example.test/latest' };
+  let resolveEarlier!: (value: chrome.tabs.Tab) => void;
+  const pending = new Promise<chrome.tabs.Tab>(resolve => { resolveEarlier = resolve; });
+  let requests: ReturnType<typeof vi.fn>;
+  if (mode === 'initial bound lookup') {
+    window.history.replaceState(null, '', '/?targetTabId=17');
+    requests = vi.fn().mockReturnValueOnce(pending).mockResolvedValue(latest);
+    chrome.tabs.get = requests;
+    await act(async () => { root.render(createElement(SidePanelApp, { key: 'c144-initial-bound-source' })); });
+  } else {
+    requests = vi.mocked(chrome.tabs.query).mockClear()
+      .mockImplementationOnce(async () => [await pending]).mockResolvedValue([latest]);
+    const activated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls.at(-1)![0];
+    await act(async () => { activated({ tabId: 17, windowId: 1 }); });
+  }
+  sendMessage.mockClear();
+  vi.mocked(chrome.scripting.executeScript).mockClear();
+  const updated = vi.mocked(chrome.tabs.onUpdated.addListener).mock.calls.at(-1)![0];
+  const removed = vi.mocked(chrome.tabs.onRemoved.addListener).mock.calls.at(-1)![0];
+  await act(async () => {
+    updated(99, { status: 'loading', url: 'https://other.test/' }, { id: 99 } as chrome.tabs.Tab);
+    removed(99, { windowId: 2, isWindowClosing: false });
+  });
+  expect(requests).toHaveBeenCalledTimes(1);
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')!.disabled).toBe(true);
+  await act(async () => { updated(17, { status: 'loading', url: latest.url }, latest); });
+  await act(async () => { resolveEarlier(source); });
+  expect(requests).toHaveBeenCalledTimes(2);
+  expect(document.querySelector('.page-context strong')?.textContent).toBe(latest.title);
+  expect(document.querySelector('#summary-title')).toBeNull();
+  expect(document.querySelector('.error')).toBeNull();
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')!.disabled).toBe(false);
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+  if (mode === 'initial bound lookup') expect(requests.mock.calls).toEqual([[17], [17]]);
+});
+
+it.each([
+  ['closed', 'retained'], ['navigated', 'retained'],
+  ['closed', 'help'], ['navigated', 'help'],
+  ['closed', 'blur'], ['navigated', 'blur']
+] as const)('C144 source recovery focus after a second %s event respects %s attention', async (departure, attention) => {
+  const hasFocus = vi.spyOn(document, 'hasFocus').mockReturnValue(true);
+  vi.spyOn(document, 'hidden', 'get').mockReturnValue(false);
+  window.history.replaceState(null, '', '/?targetTabId=17');
+  const original = { id: 17, windowId: 1, title: 'Original checkout', url: 'https://example.test/checkout' } as chrome.tabs.Tab;
+  const intermediate = { ...original, title: 'Intermediate document', url: 'https://example.test/intermediate' };
+  const latest = { ...original, title: 'Latest document', url: 'https://example.test/latest' };
+  const get = vi.fn().mockResolvedValue(original);
+  chrome.tabs.get = get;
+  await act(async () => { root.render(createElement(SidePanelApp, { key: `c144-recovery-focus-${departure}-${attention}` })); });
+  await click('.scan-button');
+  await click('.safe-button');
+  const choice = document.querySelector<HTMLInputElement>('#change-review [data-rule="DP-001"] input')!;
+  const help = document.querySelector<HTMLElement>('.how-to-help > summary')!;
+  await act(async () => { choice.focus(); });
+  expect(choice.checked).toBe(false);
+  let resolveEarlier!: (tab: chrome.tabs.Tab) => void;
+  get.mockClear().mockImplementationOnce(() => new Promise<chrome.tabs.Tab>(resolve => { resolveEarlier = resolve; }));
+  if (departure === 'closed') get.mockRejectedValue(new Error('No tab with id: 17'));
+  else get.mockResolvedValue(latest);
+  sendMessage.mockClear();
+  vi.mocked(chrome.scripting.executeScript).mockClear();
+  const updated = vi.mocked(chrome.tabs.onUpdated.addListener).mock.calls.at(-1)![0];
+  const removed = vi.mocked(chrome.tabs.onRemoved.addListener).mock.calls.at(-1)![0];
+  await act(async () => { updated(17, { status: 'loading', url: intermediate.url }, intermediate); });
+  expect(choice.isConnected).toBe(false);
+  expect(document.activeElement).toBe(document.body);
+  await act(async () => {
+    if (attention === 'help') help.focus();
+    else if (attention === 'blur') {
+      hasFocus.mockReturnValue(false);
+      window.dispatchEvent(new Event('blur'));
+      hasFocus.mockReturnValue(true);
+    }
+  });
+  await act(async () => {
+    if (departure === 'closed') removed(17, { windowId: 1, isWindowClosing: false });
+    else updated(17, { status: 'loading', url: latest.url }, latest);
+  });
+  await act(async () => { resolveEarlier(intermediate); });
+  const recovery = document.querySelector<HTMLButtonElement>(departure === 'closed' ? '.retry-page' : '.scan-button')!;
+  expect(recovery).not.toBeNull();
+  expect(recovery.disabled).toBe(false);
+  expect(document.activeElement).toBe(attention === 'retained' ? recovery : attention === 'help' ? help : document.body);
+  expect(get.mock.calls).toEqual([[17], [17]]);
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+});
+
 it('updates a settled source title without discarding the review or its selected choices', async () => {
   await click('.safe-button');
   await click('[data-rule="DP-001"] input');

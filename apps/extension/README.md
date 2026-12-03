@@ -9,19 +9,22 @@ npm run typecheck -w @clearview/extension
 npm run build -w @clearview/extension
 ```
 
-Open `chrome://extensions`, enable Developer mode, choose **Load unpacked**, and select this package's `dist` folder. Open a normal HTTP or HTTPS page. Click the ClearView toolbar icon on that tab. Choose **Scan active tab** in the side panel.
+Open `chrome://extensions`, enable Developer mode, choose **Load unpacked**, and select this package's `dist` folder. Open a normal HTTP or HTTPS page. Click the ClearView toolbar icon on that tab. Choose **Scan active tab** or **Scan this page**, whichever the inspector shows. Scanning does not apply changes.
 
 The toolbar gesture grants temporary `activeTab` access. Opening the side panel from Chrome's panel selector alone may not grant access. Click the toolbar icon again after switching tabs or navigating to another site.
 
 ## Local page actions
 
 - Scan reads the current top-level document and produces cited findings and price candidates.
-- Locate scrolls to the cited source and highlights it.
-- Safe Mode applies the analyzer's supported local repairs. It never submits a form or clicks a payment control.
-- Revert restores the recorded attributes, styles, keyboard listeners, and checkbox values.
-- Scan again refreshes the report after a page changes.
+- **Find on Page** checks the source evidence, then scrolls to and highlights the source when it is still available. If the report is stale, run a new scan before locating it.
+- **Review Suggested Changes** opens the available choices. Options that uncheck extras start unselected. **Apply Selected Changes** applies only the choices included in that review.
+- Scanning and applying repairs do not themselves submit forms or activate payment controls. A repaired keyboard control activates its website action when you press Enter or Space. Checkbox changes can also trigger the website's own event handlers. Check its final total and account status; a changed checkbox does not prove that a subscription was cancelled.
+- **Restore Original Page** restores recorded changes only when the target and changed properties still match ClearView's ownership checks. It preserves conflicting later edits and reports conflicts or detached targets.
+- Scan again refreshes the report after a page changes. If a scan cannot finish or the page is still loading, follow the inspector's message and start a new scan explicitly.
 
-The content script keeps one snapshot per document. It rejects commands with an old document token. The panel discards reports when the active tab navigates or changes. A reload removes local repairs. Revert can replace user choices made after Safe Mode activation.
+The content script keeps one repair snapshot per document. It rejects non-scan commands with an old document token. Apply also checks the reviewed report identity, URL and current repair evidence. Navigation or a source-tab change invalidates the inspector's report. A page reload removes the local document and its repair session. Reloading the extension can also end that session; restore changes before updating where possible, then refresh the page and scan again.
+
+If the browser cannot display a side panel, ClearView can open a separate inspector tab or prepare a popup for the next toolbar click. A separate inspector stays linked to the tab where you opened it. **Find on Page** tries to bring that source tab and window forward. A popup can close when you return to the page; reopen ClearView and scan again to continue. A fresh scan in the same document can recover the existing repair state, but it cannot recover a session lost by a page or extension reload.
 
 ## Build boundaries
 

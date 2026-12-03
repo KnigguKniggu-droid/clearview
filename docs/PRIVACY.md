@@ -28,7 +28,7 @@ The release must confirm these purposes against `apps/extension/manifest.json`. 
 
 Safe Mode can change checkbox selection, supported styles, accessible labels, button semantics, and focus order. It dispatches native events to notify the host page. The host page can react to these events with its own logic or network activity. ClearView cannot control that behavior.
 
-Revert restores the DOM properties recorded in the snapshot when the original elements remain available. It does not reverse a payment, server request, account change, or page navigation. ClearView does not submit purchases or enrollment forms. Review the merchant's final summary before making a commitment.
+Revert restores recorded DOM properties when the original target and changed values still pass ownership checks. It preserves conflicting later changes. It does not reverse a payment, server request, account change, or page navigation. Scanning and applying repairs do not themselves activate payment controls. A repaired keyboard control still invokes the website's action when the user presses Enter or Space. Review the merchant's final summary before making a commitment.
 
 ## Release privacy checks
 

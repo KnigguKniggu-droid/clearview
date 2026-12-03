@@ -167,7 +167,9 @@ function Finding({ finding, locate, busy, located, sourceHint, historical = fals
 }
 
 export function SidePanelApp() {
-  const boundToPage = new URLSearchParams(window.location.search).has('targetTabId');
+  const targetTabId = new URLSearchParams(window.location.search).get('targetTabId');
+  const boundToPage = targetTabId !== null;
+  const initialSourceId = targetTabId !== null && /^\d+$/.test(targetTabId) && Number.isSafeInteger(Number(targetTabId)) ? Number(targetTabId) : null;
   const popup = new URLSearchParams(window.location.search).get('presentation') === 'popup';
   const [tab, setTab] = useState<TabInfo | null>(null);
   const [lookupRetry, setLookupRetry] = useState(0);
@@ -192,7 +194,7 @@ export function SidePanelApp() {
   const exportAttempt = useRef(0);
   const exportReveal = useRef<PendingExportReveal | null>(null);
   const exportActions = useRef<HTMLDivElement>(null);
-  const tabId = useRef<number | null>(null);
+  const tabId = useRef<number | null>(initialSourceId);
   const tabWindowId = useRef<number | null>(null);
   const reviewRegion = useRef<HTMLElement>(null);
   const primaryAction = useRef<HTMLButtonElement>(null);
@@ -398,19 +400,26 @@ export function SidePanelApp() {
   useEffect(() => {
     let disposed = false;
     let ownedRetryFocus: PendingRetryFocus | null = null;
-    async function updateTab(recoverReviewFocus = false, retryIntent: PendingRetryFocus | null = null) {
+    async function updateTab(recoverReviewFocus = false, retryIntent: PendingRetryFocus | null = null, sourceId = tabId.current) {
       const focused = document.activeElement;
       const review = reviewRegion.current;
-      const cancelled = sourceLookupFocus.current?.cancelled === true;
+      const previousRecovery = sourceLookupFocus.current;
       const request = ++epoch.current;
       // Only this effect's explicit Retry may acquire the actual lookup epoch.
       // Later source events clear that intent instead of transferring it.
       retryFocus.current = ownedRetryFocus = retryIntent;
       if (retryIntent) retryIntent.requestEpoch = request;
-      sourceLookupFocus.current = recoverReviewFocus && !cancelled && !document.hidden && document.hasFocus()
-        && focused instanceof HTMLElement && review && !review.hidden && review.contains(focused)
-        ? { requestEpoch: request, trigger: focused, cancelled: false }
-        : null;
+      sourceLookupFocus.current = null;
+      if (recoverReviewFocus && !previousRecovery?.cancelled && !document.hidden && document.hasFocus()) {
+        if (focused instanceof HTMLElement && review && !review.hidden && review.contains(focused)) {
+          sourceLookupFocus.current = { requestEpoch: request, trigger: focused, cancelled: false };
+        } else if (previousRecovery?.requestEpoch === request - 1 && sourceId === tabId.current
+          && (focused === document.body || focused === document.documentElement)) {
+          // A prior source event removed the focused review. Preserve only its
+          // still-current attention intent when the same source changes again.
+          sourceLookupFocus.current = { ...previousRecovery, requestEpoch: request };
+        }
+      }
       setBusy(false);
       setResult(null);
       setBefore(null);
@@ -435,7 +444,9 @@ export function SidePanelApp() {
       setOperation(undefined);
       setRemovedExtras([]);
       setTab(null);
-      tabId.current = null;
+      // The UI is unavailable during lookup, but later events for this source
+      // must still invalidate its pending snapshot. Activation supplies its new ID.
+      tabId.current = sourceId;
       try {
         const next = await beforeDeadline(activeTab(), Date.now() + 15000);
         if (!disposed && request === epoch.current) {
@@ -460,7 +471,7 @@ export function SidePanelApp() {
       if (tabWindowId.current !== null && (activeInfo.windowId !== tabWindowId.current || activeInfo.tabId === tabId.current)) return;
       // Invalidate synchronously before any outstanding source lookup can
       // authorize a mutation. Unknown window identity must fail closed too.
-      void updateTab();
+      void updateTab(false, null, activeInfo.tabId);
     };
     const onUpdated = (id: number, change: chrome.tabs.TabChangeInfo) => {
       if (id !== tabId.current) return;
@@ -701,7 +712,8 @@ export function SidePanelApp() {
             <li><strong>Apply Selected Changes.</strong> This separate action changes the supported items you selected on this page. Check the result and the website’s final bill.</li>
             <li><strong>Restore Original Page.</strong> After changes are applied, use Restore to undo properties ClearView still owns. Later conflicting website changes are preserved.</li>
           </ol>
-          <p>ClearView does not upload page content, submit forms, or make payments. Unchecking an extra here does not cancel a subscription. Downloaded reports can contain visible page text; review them before sharing.</p>
+          <p>ClearView does not upload page content. The website can respond to a changed checkbox. A repaired button still runs the website’s action when you activate it. Check the result before continuing. Unchecking an extra here does not cancel a subscription.</p>
+          <p>Downloaded reports can contain visible page text; review them before sharing.</p>
           <div className="help-install">
             <a className="install-guide-link" href="https://clearview-brown.vercel.app/?view=install" target="_blank" rel="noopener noreferrer" aria-describedby="install-guide-new-tab">Install or update ClearView</a>
             <p><span id="install-guide-new-tab">Opens in a new tab.</span> Downloading alone does not update an unpacked extension. The guide explains how to replace its files and reload it.</p>

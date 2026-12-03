@@ -1,0 +1,35 @@
+{
+  "status": "PASS_LOCAL_VERIFICATION_NOT_DEPLOYED",
+  "dateUtc": "2026-12-03",
+  "command": "npm run verify",
+  "exitCode": 0,
+  "singleWorkerEnvironment": ["VITEST_MAX_FORKS=1", "VITEST_MIN_FORKS=1", "VITEST_MAX_THREADS=1", "VITEST_MIN_THREADS=1"],
+  "counts": {"analyzer": 612, "reporting": 62, "extension": 426, "deployment": 29, "total": 1129},
+  "lint": "PASS",
+  "typecheck": "PASS",
+  "buildAndPackage": "PASS",
+  "logSha256": "51c06e09237c2c9c422b457a86b94981d0198979c965d25a0c5815b1193c9fd5",
+  "sourceHashes": {
+    "apps/extension/src/sidepanel/SidePanelApp.tsx": "6250024a7fa3bc6b9c918655b2735559baf91015ece381836112ea7281c5a7e5",
+    "apps/extension/tests/sidepanel.test.ts": "26846ff0bb5a9ec052c1e3f5156da0cf647e6fa41e8fb1894b90c0017800c164"
+  },
+  "regressions": {
+    "sourceEventBeforeFix": {"failed": 2, "exitCode": 1},
+    "focusBeforeFollowupFix": {"failed": 2, "passed": 4, "exitCode": 1},
+    "finalFocused": {"passed": 10, "exitCode": 0},
+    "finalSidepanel": {"passed": 300, "exitCode": 0}
+  },
+  "independentReview": {"stateAndFocus": "PASS", "copy": "PASS"},
+  "localExtension": {
+    "buildId": "cv-8a21f361bce97d8f",
+    "payloadSha256": "8a21f361bce97d8f49e7832d27bded3649e748eb5f34af9bb4a47282b3746e47",
+    "bytes": 466720,
+    "zipSha256": "53cd58623c6a5c8e4afb62b7abc8412fd7f1e49e549a037de62886600653dadc"
+  },
+  "limits": [
+    "Controlled Chrome API responses in JSDOM; native event frequency and OS focus delivery remain unmeasured.",
+    "No fresh installed-Chrome, rendered help-height, native picker or screen-reader speech check.",
+    "No new Google AI critique; original conversation preserved.",
+    "Public app and extension remain C129."
+  ]
+}
