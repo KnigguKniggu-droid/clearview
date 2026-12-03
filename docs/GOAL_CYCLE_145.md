@@ -1,0 +1,13 @@
+# C145 — verified extension recovery release
+
+This cycle publishes C144's extension recovery fixes from source `9b8a70c558eec97363a6ebacbfa584a0e59a9a86`. Vercel deployment `dpl_DbAcanZbw8JF8NUjSG2gREc4aeUv` is Ready in production. The public extension build is `cv-be7f9dc557da3f0a`.
+
+The release used exact CI run `47160649045`, its verified build artifact, and the selected C129 predecessor. Independent reviews checked the source binding, staged inventory and replacement release-check helper. That helper uses Node HTTP checks and an owned loopback server. It launches no private browser. Its receipt deliberately remains `PASS_HTTP_PENDING_NATIVE`; separate native-browser records establish the observed interaction checks.
+
+The local and public HTTP checks passed 40 files, eight routes, three expected missing-file 404s, package identity and final input checks. The local process exited 0 after an explicit stop. A separate OS check found neither its process nor its listening port. Native staged, current-public and retained-public workflows passed explicit financial consent, proposal without mutation, Apply and exact captured-state Restore. The two public tabs also showed the verified build and download link. Their document time origins remained unchanged through those interactions.
+
+The installation page remained contained at emulated widths of 375, 768 and 1440 pixels. A first window resize request for 375 pixels produced a measured 500-pixel viewport; the later device-viewport emulation measured 375. These observations are recorded separately. Tab focused the download link with a 3px outline and a 52px target height. The browser tool refused screenshot file saving; actual screenshot output was inspected, but no persisted screenshot or pixel-regression pass is asserted.
+
+An earlier native capture helper looked only for an explicit dialog role and missed the native dialog element. The corrected selector includes both forms. The original failure is preserved as a harness error; the source page had remained unchanged. Vercel CLI also prefixed its JSON result with progress text; parsing the whole log as JSON failed, and parsing its actual JSON suffix succeeded. Neither observation was a product defect.
+
+The exact tests and limitations are in [the current release](CURRENT_RELEASE.md) and [release evidence](evidence/goal-cycle-145/release.json). This release does not install or reload the extension in the owner's Chrome. The original Google AI connection returned `Transport closed`; no new critique or replacement conversation exists. Full accessibility conformance, native extension recovery and representative-user testing remain open. Private media and submission authorization limits remain unchanged.

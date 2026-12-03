@@ -1,0 +1,139 @@
+{
+  "status": "PUBLISHED_AND_PUBLICLY_VERIFIED_WITH_RECORDED_LIMITS",
+  "sourceRevision": "9b8a70c558eec97363a6ebacbfa584a0e59a9a86",
+  "predecessorRevision": "85f8ade69f78d4110c01820635455398dec658e4",
+  "publicOrigin": "https://clearview-brown.vercel.app",
+  "deployment": {
+    "id": "dpl_DbAcanZbw8JF8NUjSG2gREc4aeUv",
+    "url": "https://clearview-r3khzotcs-kartikeya-lathi.vercel.app",
+    "target": "production",
+    "readyState": "READY"
+  },
+  "ci": {
+    "runId": 47160649045,
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/47160649045",
+    "conclusion": "success",
+    "successfulSteps": 24
+  },
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-be7f9dc557da3f0a",
+    "payloadSha256": "be7f9dc557da3f0a7556e27ed62cf8a9da0ea1a90bd729a513805e0f2ec780df",
+    "sha256": "a3d687a7181269057848df5e47b0fe7c9bcbbe6887ac58eeb69635a6f2581700",
+    "bytes": 466376,
+    "file": "clearview-extension-be7f9dc557da3f0a7556e27ed62cf8a9da0ea1a90bd729a513805e0f2ec780df.zip"
+  },
+  "manifestSha256": "05ed3df965385b1cedd91ae415646dbe2370a02c6a7d2ae4d763f64fd381e9b1",
+  "releaseChecks": {
+    "local-http-01": {
+      "receiptSha256": "fd8afc20d33d6fa258a3119980c1735f22e6e34360679a6caa2327c75d76b30d",
+      "files": 40,
+      "routes": 8,
+      "missing404s": 3,
+      "inputsUnchanged": true,
+      "nativeCasesInSeparateEvidence": true
+    },
+    "public-http-01": {
+      "receiptSha256": "409e30e4092636783cdbe2218653c7c7af0509df789152c8268bb7c0bdf76fd6",
+      "files": 40,
+      "routes": 8,
+      "missing404s": 3,
+      "inputsUnchanged": true,
+      "nativeCasesInSeparateEvidence": true
+    }
+  },
+  "nativePublicCases": [
+    {
+      "case": "native-public-current",
+      "status": "PASS",
+      "defaultFinancialOptIn": false,
+      "sourceUnchangedUntilApply": true,
+      "restoredSourceSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+      "timeOrigin": 1796330581324.7,
+      "installationBuild": "cv-be7f9dc557da3f0a",
+      "requests": 5,
+      "consoleMessages": 0,
+      "evidence": {
+        "native-public-current-before.json": "06d8f327828c25202615b67d2a597b5b396f3b50400f38750a8fa26e4bc0a29d",
+        "native-public-current-review.json": "90cb6e4897f56c6323ebc11f976fa3ef751a83a188a77554550f4184d7fd2de5",
+        "native-public-current-selected.json": "0aad8d6483f1141e27982501a9220ab9a4cf4e7b123c3b32e7f18276170a3df1",
+        "native-public-current-applied.json": "cebb93013d9123610ea3f1fcb9324329aaf980c02d04e75ba5a6093c4393dac5",
+        "native-public-current-restored.json": "f6b7ac50774826f990040ef4a3c1396ddc86c9d9da400192dab52cc8bfa0b7d9",
+        "native-public-current-install.json": "973c62207f6ed0b6aae24c788b18cc078f3080b04fddfb1c8fef70050d843c7a"
+      },
+      "consoleSha256": "84c7cda5f07f23414cba1990ce3a59387435ce477c6ae787c54e8b3c66adb55e",
+      "networkSha256": "60b340789c43419f55e9c0abd2054bb26d46031ab5be7fc059e1435919e13c05"
+    },
+    {
+      "case": "native-public-retained",
+      "status": "PASS",
+      "defaultFinancialOptIn": false,
+      "sourceUnchangedUntilApply": true,
+      "restoredSourceSha256": "d6c853a1ee8f641bd3da534cadeb5cccc19409e948e281152acc164ad818137d",
+      "timeOrigin": 1796330109998.9,
+      "installationBuild": "cv-be7f9dc557da3f0a",
+      "requests": 6,
+      "consoleMessages": 0,
+      "evidence": {
+        "native-public-retained-before.json": "47d1205314cbdc29c7970fb58a7b701b497b1d2922a4267adde9dc1f3514c9ca",
+        "native-public-retained-review.json": "d5ccdba04af5926aac1079ac2ce89de54cb9ee0ec85e5fd5ef51e3d7820c3b5b",
+        "native-public-retained-selected.json": "79cfcb5d2eb2e2f0862b450bb66b29fb0e81a39f1d30eae7b47633e2a76e25b1",
+        "native-public-retained-applied.json": "02cab76886d8dbeb724ae68bfa4f090cfecaafb5d3fc001da193d1238d1a3725",
+        "native-public-retained-restored.json": "8bfdd40be1b5f1b85ef653db0d1b18458e86d70f10c2de72292c142c81412f2a",
+        "native-public-retained-install.json": "04b7e5794c6cbd8ba43bc8b08e78a526589e535e375f893f8139bb71dc85e294"
+      },
+      "consoleSha256": "84c7cda5f07f23414cba1990ce3a59387435ce477c6ae787c54e8b3c66adb55e",
+      "networkSha256": "14cc79ce9bfd8968dc62778e20e750d3f637377c5455ea6f965c5da60a21faa5"
+    }
+  ],
+  "documentEquivalence": {
+    "status": "EXACT_DOCUMENT_AND_ENTRY_ASSETS",
+    "htmlSha256": "96ccba73cd4f15c4759a451d278764132f706075352d00ee33475d524ff49cb0",
+    "predecessorHtmlSha256": "96ccba73cd4f15c4759a451d278764132f706075352d00ee33475d524ff49cb0",
+    "htmlBytes": 1872,
+    "entryAssets": [
+      {
+        "path": "assets/index-BBXhmfBF.js",
+        "bytes": 369086,
+        "sha256": "dca7cb44fef2b4196d66e5ee8a82426c32584bff9834850a2194bdeb46773b84",
+        "identical": true
+      },
+      {
+        "path": "assets/index-uptp1CJ9.css",
+        "bytes": 45730,
+        "sha256": "cdb35d3ab8166e0a4b1f9efb0ee85e6193c0c85c8d7a238aac3060fda7266170",
+        "identical": true
+      }
+    ],
+    "documentSubstitutionUsed": false,
+    "differingDocumentsSupported": false
+  },
+  "predeployGateSha256": "ec1c47ea8df1c2f75f4af6310d0d72fbfbd46dbf474aa3d08acedde1c127241b",
+  "localVerification": {
+    "tests": 1129,
+    "focusedCases": 10,
+    "sidepanelCases": 300,
+    "verifyExit": 0
+  },
+  "delivery": {
+    "receiptSha256": "d83d03586392f0bff0e86ea97b8b5dfe26a52512f8e3fdffa4707570fa9fc6d7",
+    "overridePaths": [
+      "THIRD_PARTY_NOTICES.txt",
+      "favicon.svg",
+      "fonts/IBM-Plex-OFL.txt",
+      "fonts/ibm-plex.css"
+    ],
+    "basis": "Exact CI bytes except four predecessor text resources proven equivalent by strict UTF-8 CRLF/LF normalization."
+  },
+  "limits": [
+    "The current and selected predecessor have byte-identical HTML and JS/CSS entry assets. The retained native tab existed across deployment; no arbitrary historical-cache or differing-document claim.",
+    "The new native tab revalidated document and entry requests with HTTP 304. Fresh independent public HTTP checks verified all actual served bytes and headers.",
+    "The native web flows establish simulated medical consent, Apply and Restore. They do not establish installed-extension repeated-event behavior or arbitrary-site reliability.",
+    "The owner must replace unpacked extension files, reload the extension and refresh inspected pages. This deployment did not update an existing installation.",
+    "Installation screenshots were viewed at emulated 375,768,1440 widths. Browser file saving was denied; no persisted visual baseline or pixel-comparison pass is claimed.",
+    "Tab reached the 52px download link with a 3px focus outline. Full keyboard traversal, screen-reader speech, comprehension, Core Web Vitals and full WCAG/AAA conformance were not established.",
+    "The original Google AI connection returned Transport closed. No replacement conversation or new critique.",
+    "Liam/1080p60 media authority remains C125 master and C140 complete private candidate. C143 partial output remains failed. Public video hosting and final Devpost submission remain separately pending."
+  ]
+}
