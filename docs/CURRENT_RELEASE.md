@@ -15,16 +15,22 @@ Exact source identity remains enforced. A rejected request cannot highlight an e
 
 See [C115 evidence](evidence/goal-cycle-115/release.json) and [cycle notes](GOAL_CYCLE_115.md). The source archive contains 1,535 runtime-commit files: 102,656,112 bytes, SHA-256 `353f34d1d5712232d96349a996fbb941b9be4a40e5cab4ee61c2fefc9bfa5960`. Later documentation is outside these frozen bytes. The auxiliary release-test branch is separate from the product branch. C115 is the next predecessor.
 
+### Additional recovery verification
+
+[C116 exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47039114522) passed all 23 steps at `f327ca0abff12721b73c0bb520e82f927b116e1b`. All eight new recovery journeys at actual 200% and 400% Chrome zoom passed, including increased text spacing. The receipt-zoom runner passed 236 checks. Independent review verified 41 retained file hashes and inspected 12 screenshots. The app and extension source remain identical to runtime `3444f8c`; no new deployment or extension update was needed. See [C116 notes](GOAL_CYCLE_116.md) and [verification evidence](evidence/goal-cycle-116/verification.json).
+
+At 400% zoom with increased text spacing, the connected source-change error remains a usability limit. Its message persists and is reachable after scrolling, but none of its 71 text fragments is initially visible. The removed-button recovery cases show their complete message and focus ring initially. These are distinct results.
+
 ## Limits and retained failures
 
 The first candidate CI remains failed: 136 browser tests passed and five absolute-scroll assertions failed. The final test-only correction measures visible receipt position while retaining source and focus checks. The mechanism behind the 84 px document-scroll change remains UNKNOWN. Local fixed attempts retain admission and owned-memory failures. Hosted checks do not establish a Windows resource-monitor pass. No guard was weakened or unrelated process stopped.
 
 Native physical-wheel and window-switch behavior, actual assistive-technology speech, this recovery behavior at every zoom setting, human comprehension and full WCAG/AAA conformance remain unverified. Existing receipt-zoom measurements are geometric checks. They are not a certification. Hosted gates use isolated Chromium and one predecessor document; they do not establish arbitrary-site reliability in the owner's installed Chrome.
 
-The original Google AI conversation still times out before a text prompt can be entered. No new critique, replacement conversation or image review is claimed.
+The original Google AI conversation remains preserved. The latest native-control attempt stopped at a mandatory URL-verification check before Tab Search or prompt entry. Earlier focus-emulation timeouts remain recorded. No new critique, replacement conversation or image review is claimed.
 
 ## Extension and media
 
 The [extension ZIP](https://clearview-brown.vercel.app/downloads/clearview-extension.zip) remains 466,016 bytes, SHA-256 `cecc9a0351acac7c39f40d59cf4989deabec01aa8336ac542122558a11996843`. If Installed build already reads `cv-0b57f5dc1970432c`, this release requires no extension update. Otherwise, use the [installation guide](https://clearview-brown.vercel.app/?view=install). A website deployment does not update an unpacked extension.
 
-The private C106 film remains unchanged: 121.4 seconds, 1920×1080 at 60fps, with Liam narration. A bounded opening correction is prepared and source-reviewed. It has not been rendered. Continuous playback, human listening and full workflow acceptance remain open. Public video hosting and final Devpost submission remain pending separate authorization and eligibility confirmation.
+The private C106 film remains unchanged: 121.4 seconds, 1920×1080 at 60fps, with Liam narration. A 230-frame opening proof has rendered and passed technical checks and two bounded visual reviews. It shows Review choices during the matching narration and preserves the exact original Liam PCM slice. Full-film integration is prepared but has not launched because recent resource readings were below the unchanged admission thresholds. Continuous playback, human listening and full workflow acceptance remain open. The later extension Locate result also needs more readable screen time. Public video hosting and final Devpost submission remain pending separate authorization and eligibility confirmation.

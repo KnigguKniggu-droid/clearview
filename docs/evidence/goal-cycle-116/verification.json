@@ -1,0 +1,142 @@
+{
+  "status": "PASS_BOUNDED_C116_RECOVERY_VERIFICATION",
+  "sourceRevision": "f327ca0abff12721b73c0bb520e82f927b116e1b",
+  "runtimeSourceRevision": "3444f8c71d4594aa01f45b1217a76601a1a4d41d",
+  "runtimeIdentityCheck": {
+    "command": "git diff --exit-code 3444f8c71d4594aa01f45b1217a76601a1a4d41d f327ca0abff12721b73c0bb520e82f927b116e1b -- apps packages scripts package.json package-lock.json",
+    "exitCode": 0
+  },
+  "ci": {
+    "status": "PASS_EXACT_SOURCE_CI",
+    "source": "f327ca0abff12721b73c0bb520e82f927b116e1b",
+    "run": 47039114522,
+    "job": 144022690689,
+    "steps": 23,
+    "completedAt": "2026-12-03T05:04:47Z"
+  },
+  "ciUrl": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/47039114522",
+  "artifact": {
+    "id": 15687452980,
+    "archiveSha256": "cadd66932e3477027052ae2d787a755e95e286f958d9869c8b1de854f07da336",
+    "archiveBytes": 23663757,
+    "files": 471,
+    "independentlyCheckedFiles": 41,
+    "archiveHashMatches": true,
+    "hashMismatches": 0
+  },
+  "checks": {
+    "exactEightPassed": true,
+    "exact236WebChecks": true,
+    "actualZoom": true,
+    "spacingOnControlAndStatus": true,
+    "threePositiveFullFocusRings": true,
+    "threePositiveInitialTexts": true,
+    "fourNegativePositionsAndFocus": true,
+    "trustedResizeControlledClick": true,
+    "realScanAndRestoredTimers": true,
+    "rejectedRequestsNoOutlineOrSelection": true,
+    "exactSourceIdentity": true,
+    "sourceFinancialControlsAndStyles": true,
+    "allMessagesPersist": true,
+    "allKeyboardRescans": true,
+    "allFreshRequestsCurrentSource": true,
+    "independentFragmentRecount": true,
+    "noPageErrors": true,
+    "extensionManifestUnchanged": true
+  },
+  "webChecks": {
+    "passed": 236,
+    "failed": 0
+  },
+  "recoveryCases": {
+    "passed": 8,
+    "failed": 0
+  },
+  "review": {
+    "retainedFilesOnly": true,
+    "newBrowserOrRuntime": false,
+    "productEdits": false,
+    "allEightOriginalViewportsViewed": true,
+    "laterImagesViewed": 4,
+    "totalImagesViewed": 12
+  },
+  "connectedError": {
+    "name": "locate-400-text-spacing-changed-price",
+    "initialFocus": "Administrative Facility FeeHard-to-read feeFind on Page$159.00",
+    "initialVisibleTextFragments": 0,
+    "reachableFragments": 71,
+    "observations": 2,
+    "scope": "Connected local message is reachable by vertical scrolling; this does not claim automatic initial message visibility.",
+    "persistence": {
+      "sameMessageNode": true,
+      "text": "This source changed or is no longer on the page. Rescan to review the current content.",
+      "beforePassive": {
+        "x": 0,
+        "y": 379.25
+      },
+      "afterPassive": {
+        "x": 0,
+        "y": 379.25
+      }
+    }
+  },
+  "retainedFailure": {
+    "run": 47038005450,
+    "sourceRevision": "f8e55265e1ba55a47f1b6b2a90c1a67202fdbf0d",
+    "webChecks": {
+      "passed": 235,
+      "failed": 2
+    },
+    "completedRecoveryCases": 7,
+    "paddedBoxBottomCssPx": 240.04296875,
+    "viewportHeightCssPx": 240,
+    "correction": "Replaced redundant strict padded-container containment with retained initial character-fragment visibility checks. Kept full focus-ring and source/financial checks. No app change."
+  },
+  "publicIndex": {
+    "status": "UNCHANGED_C115_PUBLIC_INDEX",
+    "http": 200,
+    "bytes": 1872,
+    "sha256": "eeee45b06198b3d67b7127433bcc5265661ab31fa687d55ab3eac1332e88067f",
+    "scope": "Index-byte check only; no new deployment or repeated public browser gate."
+  },
+  "deployment": "Unchanged C115 runtime; no C116 deployment.",
+  "googleReview": {
+    "status": "NOT_SENT",
+    "reason": "Native browser control stopped at mandatory URL verification before prompt entry. Existing conversation preserved."
+  },
+  "openingProof": {
+    "status": "TECHNICAL_PASS_AND_TWO_BOUNDED_VISUAL_REVIEWS",
+    "sha256": "80945ee1e51ac67893d764fad0b40bb89be45a7d955e3f87cfbedd65b6fc2243",
+    "raster": [
+      1920,
+      1080
+    ],
+    "fps": 60,
+    "frames": 230,
+    "changedFrames": 170,
+    "unchangedHandles": 60,
+    "captionFramesMatched": 230,
+    "originalStereoPcmSamplesMatched": 184000,
+    "pcmSha256": "7f6883f445826eaeac189ceefaf6f41c84d92987eac9cad9554154e6d96ad6be",
+    "ownedChildProcessesExitedSuccessfully": 6,
+    "scope": "Introductory Review detail only; not full-film, listening, reading-time or continuous-playback acceptance."
+  },
+  "fullFilmIntegration": {
+    "status": "PREPARED_NOT_LAUNCHED",
+    "manifestSha256": "72eba2522c4e48326697720dbd7bc994cfa5d35517cbd747d3107ad96094c070",
+    "directInputBindingsVerified": 228,
+    "reason": "Recent resource readings fell below unchanged admission thresholds.",
+    "existingFullFilmUnchanged": true
+  },
+  "limits": [
+    "Initial Locate clicks and callback ordering remain controlled. Actual per-tab browser zoom is measured in isolated headless Chromium, not owner-installed Chrome.",
+    "The wheel event is synthetic and followed by scrollBy. Physical-wheel and native-window-switch acceptance remains UNKNOWN.",
+    "The three positive removed-opener cases show the complete status initially. Negative cases intentionally retain newer attention; their later text coverage uses helper scrolling.",
+    "The connected changed-price message has zero initially visible non-whitespace fragments at 400% spacing and is fully reachable after one helper scroll. Do not describe it as initially visible.",
+    "Fragment coverage, focus-ring geometry and screenshots do not establish actual AT speech, human comprehension or full WCAG/AAA conformance.",
+    "Failed run47038005450 remains FAIL. The corrected source passed a new exact CI run; the padding-box diagnostic remains false in the 400% spacing positive case.",
+    "This audit establishes retained source CI behavior. No new application deployment or publication was performed.",
+    "Later extension Locate scene remains only 0.7 seconds; clearer source footage and readable timing remain open.",
+    "Public video hosting and final Devpost submission remain pending separate authorization and eligibility confirmation."
+  ]
+}
