@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "cycle": 212,
+  "recordedDate": "2026-12-04",
+  "status": "PASS_SCOPED_RUNTIME_AND_CAPTURE_REVIEW",
+  "sourceRevision": "9c9398923b43a9fd5f321e38d5831c927631698d",
+  "deployedRuntimeRevision": "7bd9037dcc92faf1a5bf15838d5492de0473bb98",
+  "runtimeChanged": false,
+  "newDeploymentRequired": false,
+  "identicalGeneratedFiles": 64,
+  "ci": {
+    "runId": 47418274345,
+    "jobId": 145339690312,
+    "attempt": 1,
+    "conclusion": "success",
+    "completedSteps": 27,
+    "completedAt": "2026-12-04T20:36:55Z",
+    "workspaceTests": 1471,
+    "deploymentTests": 29,
+    "browserTests": 190,
+    "specializedReceipts": 14,
+    "runnerRetriesObserved": 0,
+    "runnerFailuresObserved": 0
+  },
+  "browserArtifact": {
+    "id": 15887780536,
+    "bytes": 28625041,
+    "sha256": "de8617855b0387991b7cfcdc5344f55dad4fe40be84bee600c7216b64a3153d1"
+  },
+  "loading": {
+    "status": "PASS_LOADING_HINT_EXPLICIT_SCAN",
+    "checks": 238,
+    "independentCaptureReview": "ACCEPTED_WITHIN_MEASURED_SEQUENCE",
+    "captureSizes": [
+      [
+        360,
+        865
+      ],
+      [
+        360,
+        1000
+      ],
+      [
+        360,
+        865
+      ]
+    ],
+    "singleStableRootPanelHeaderMainFooter": true,
+    "oldC210RepeatedRowsPreserved": true,
+    "repeatedStripReproduced": false,
+    "oldCaptureCause": "UNKNOWN",
+    "nativePanelWindowMetric": "UNAVAILABLE"
+  },
+  "partialLoading": {
+    "status": "PASS_PARTIAL_LOADING_REPORT_LIFECYCLE",
+    "checks": 205,
+    "reportUnchangedOnCompletion": true,
+    "onlyExplicitRescanReplacesReport": true,
+    "explicitScans": 2,
+    "actualJsonExports": 3,
+    "financialChoiceUnchanged": true,
+    "financialRepairInitiallyUnchecked": true,
+    "syntheticPrivateValueAbsentFromExports": true,
+    "applyActions": 0,
+    "restoreActions": 0,
+    "captureSizes": [
+      [
+        360,
+        865
+      ],
+      [
+        360,
+        865
+      ]
+    ],
+    "captureScope": "Deliberately scrolled viewports; not complete document layout.",
+    "downloadDeliveryVerified": false
+  },
+  "reviewEvidenceSha256": {
+    "CI_RUNTIME_REVIEW.md": "7298499475de4f75e0107edfffe985a98cfb01a2217d995dc8da1bbe5313e86e",
+    "CI_RUNTIME_REVIEW.json": "636b22112fb871c7eaada3136dee0a27c3b7791c70ffb8b8a16f1b7e0cbbef2e",
+    "ci-runtime-job.log": "c981bfd46173fe59faae08e0e869416ffe085fd16fcf6ab9591a1b4e9e2c1c13",
+    "LOADING_CAPTURE_RUNTIME_REVIEW.md": "b34983d8ee405b6118f6a188fe81d6116dc3692aa6e0972d52d937f780ab9209",
+    "LOADING_CAPTURE_RUNTIME_REVIEW.json": "b78c51cd2bde380290a0882c56ea3208be30f6f64c839a54671a380c8492b8a1",
+    "PARTIAL_LOADING_RUNTIME_REVIEW.md": "fb69b2b4bb16385e67937e644da2123c262da9330b30f0fd8e0a4541f1ba5bdf",
+    "PARTIAL_LOADING_RUNTIME_EVIDENCE.json": "b7d0963a87d66b12dceeb87c20426410dd3d88d3213dfc081acb32fc21559ac2",
+    "BUILD_EQUIVALENCE.json": "a3a42bee98498b16d20a9d1c2ca797c1d35995293bad8710d96c24d50c7a0531"
+  },
+  "remainingLimits": [
+    "Original repeated-pixel cause unknown; no product fix inferred.",
+    "Latest public-site diagnostic remains incomplete: Wikipedia STALE_REPORT; Best Buy navigation deadline.",
+    "Owner-installed Chrome, physical monitor, screen-reader speech and representative comprehension unverified.",
+    "Full WCAG/AAA acceptance not established.",
+    "Original Google AI conversation human challenge pending.",
+    "Media audiovisual review, public hosting and Devpost submission remain separate gates."
+  ]
+}
