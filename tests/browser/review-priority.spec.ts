@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { writeFile } from 'node:fs/promises';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -30,7 +31,10 @@ test('medical review and its explanation are visible before scrolling, with keyb
       buttonCenterHit: button.contains(document.elementFromPoint(buttonBox.x + buttonBox.width / 2, buttonBox.y + buttonBox.height / 2)),
     };
   });
-  await testInfo.attach('initial-review-layout', { body: Buffer.from(JSON.stringify(layout, null, 2)), contentType: 'application/json' });
+  // Keep numeric evidence in the test-results directory uploaded by CI.
+  const layoutPath = testInfo.outputPath('initial-review-layout.json');
+  await writeFile(layoutPath, JSON.stringify(layout, null, 2));
+  await testInfo.attach('initial-review-layout', { path: layoutPath, contentType: 'application/json' });
   expect(layout.viewport).toEqual({ width: 390, height: 844 });
   expect(layout.scrollY).toBe(0);
   for (const bounds of [layout.area, layout.button, layout.explanation]) {
