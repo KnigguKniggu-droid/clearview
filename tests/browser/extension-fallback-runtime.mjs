@@ -61,6 +61,52 @@ async function sourceState() {
     checked: element instanceof HTMLInputElement ? element.checked : null
   })));
 }
+async function paginationGeometry(page, index) {
+  return page.locator('.finding').nth(index).evaluate(article => {
+    const heading = article.querySelector('h4');
+    const action = article.querySelector('.finding-bottom button');
+    const active = document.activeElement;
+    const measure = (bounds, owner) => {
+      if (!bounds || !owner) return null;
+      const clip = { left: 0, top: 0, right: innerWidth, bottom: innerHeight };
+      for (let ancestor = owner.parentElement; ancestor; ancestor = ancestor.parentElement) {
+        const style = getComputedStyle(ancestor), rect = ancestor.getBoundingClientRect();
+        if (/^(auto|scroll|hidden|clip)$/.test(style.overflowX)) {
+          clip.left = Math.max(clip.left, rect.left + ancestor.clientLeft);
+          clip.right = Math.min(clip.right, rect.left + ancestor.clientLeft + ancestor.clientWidth);
+        }
+        if (/^(auto|scroll|hidden|clip)$/.test(style.overflowY)) {
+          clip.top = Math.max(clip.top, rect.top + ancestor.clientTop);
+          clip.bottom = Math.min(clip.bottom, rect.top + ancestor.clientTop + ancestor.clientHeight);
+        }
+      }
+      const hit = document.elementFromPoint(bounds.left + bounds.width / 2, bounds.top + bounds.height / 2);
+      return { rect: bounds.toJSON(), clip, fullyVisible: bounds.width > 0 && bounds.height > 0
+        && bounds.left >= clip.left && bounds.right <= clip.right && bounds.top >= clip.top && bounds.bottom <= clip.bottom,
+      centerHit: owner.contains(hit) };
+    };
+    let firstGlyph = null;
+    if (heading) {
+      const text = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+      for (let node = text.nextNode(); node; node = text.nextNode()) {
+        const match = /\S/u.exec(node.textContent ?? '');
+        if (!match) continue;
+        const range = document.createRange();
+        range.setStart(node, match.index); range.setEnd(node, match.index + match[0].length);
+        firstGlyph = { text: match[0], ...measure(range.getBoundingClientRect(), heading) };
+        break;
+      }
+    }
+    return { viewport: { width: innerWidth, height: innerHeight }, scrollY,
+      shown: document.querySelectorAll('.finding').length, countText: document.querySelector('.finding-count')?.textContent,
+      sourceText: article.querySelector('blockquote')?.textContent, headingText: heading?.textContent,
+      article: article.getBoundingClientRect().toJSON(), heading: heading?.getBoundingClientRect().toJSON(), firstGlyph,
+      focus: { tag: active?.tagName, className: active?.className, text: active?.textContent,
+        rect: active?.getBoundingClientRect().toJSON(), inFirstNewFinding: article.contains(active) },
+      nextAction: action ? { ...measure(action.getBoundingClientRect(), action), focused: active === action,
+        disabled: action.disabled, name: action.getAttribute('aria-label') } : null };
+  });
+}
 async function instrumentInspector(page) {
   await page.evaluate(() => {
     if (globalThis.clearviewHarnessRequests) return;
@@ -306,6 +352,46 @@ try {
   await inspector.setViewportSize({ width: 1280, height: 900 });
   await scan();
   check('Rescan returns the large report to its first bounded set', await inspector.locator('.finding').count() === 12);
+
+  // Preserve the desktop journey above. This separate short-window case uses
+  // only keyboard actions after Show next; no helper scrolls its revealed item.
+  await inspector.setViewportSize({ width: 320, height: 360 });
+  await inspector.evaluate(() => document.fonts.ready);
+  await expect.poll(() => source.locator('.possible-control').evaluateAll(elements => elements.some(element => element.style.outline.includes('3px')))).toBe(false);
+  const paginationSourceBefore = await sourceState();
+  const firstNewIndex = await inspector.locator('.finding').count();
+  const pagination = { viewport: { width: 320, height: 360 }, firstNewIndex,
+    method: 'Focus Show next, press Enter, capture settled layout before assertions or Tab; then press one natural Tab. No post-action scroll correction.' };
+  receipt.shortWindowPagination = pagination;
+  const paginationPath = resolve(work, 'pagination-320x360.json');
+  try {
+    await inspector.locator('.show-more-findings').focus();
+    await inspector.keyboard.press('Enter');
+    await inspector.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
+    pagination.afterShowNext = await paginationGeometry(inspector, firstNewIndex);
+    // Persist the first observation before a later action or assertion can fail.
+    await writeFile(paginationPath, JSON.stringify(pagination, null, 2));
+    await screenshot(inspector, 'stress-pagination-320x360');
+    await inspector.keyboard.press('Tab');
+    await inspector.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
+    pagination.afterTab = await paginationGeometry(inspector, firstNewIndex);
+    pagination.sourceUnchanged = JSON.stringify(paginationSourceBefore) === JSON.stringify(await sourceState());
+    pagination.reportFindings = (await inspector.evaluate(() => globalThis.clearviewHarnessLastReport)).findings.length;
+    await screenshot(inspector, 'stress-pagination-next-action-320x360');
+  } finally {
+    await writeFile(paginationPath, JSON.stringify(pagination, null, 2));
+  }
+  check('Short-window keyboard pagination keeps the full report and reveals the next 12 matching sources',
+    pagination.afterShowNext.shown === 24 && pagination.afterTab.shown === 24
+    && pagination.afterShowNext.countText === 'Showing 24 of 100 issues' && pagination.reportFindings === 100
+    && pagination.afterShowNext.sourceText === report.findings[firstNewIndex].evidenceText && pagination.sourceUnchanged, pagination);
+  check('Short-window Show next keeps focus in the first new finding and reveals its first heading glyph',
+    pagination.afterShowNext.focus.inFirstNewFinding && pagination.afterShowNext.firstGlyph?.fullyVisible
+    && pagination.afterShowNext.firstGlyph?.centerHit, pagination.afterShowNext);
+  check('One Tab after short-window pagination reaches the first new source action in view',
+    pagination.afterTab.nextAction?.focused && !pagination.afterTab.nextAction?.disabled
+    && pagination.afterTab.nextAction?.fullyVisible && pagination.afterTab.nextAction?.centerHit, pagination.afterTab);
+  await inspector.setViewportSize({ width: 1280, height: 900 });
   receipt.requests = await inspector.evaluate(() => globalThis.clearviewHarnessRequests);
   check('Every scan, locate, apply and restore request used the bound source tab', receipt.requests.length > 0 && receipt.requests.every(item => item.tabId === sourceTabId), { sourceTabId, requestCount: receipt.requests.length });
   await source.close();

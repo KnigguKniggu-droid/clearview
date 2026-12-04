@@ -18,6 +18,15 @@ jobs:
       - run: npm run test:coverage -w @clearview/analyzer
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - name: Verify extension fallback and short-window pagination
+        run: |
+          mkdir -p work/extension-fallback
+          node node_modules/vite/bin/vite.js preview apps/web-sandbox --host 127.0.0.1 --port 4173 --strictPort > work/extension-fallback/preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true; wait "$preview_pid" 2>/dev/null || true' EXIT
+          node --input-type=module -e 'let ready = false; for (let attempt = 0; attempt < 45; attempt++) { try { const response = await fetch("http://127.0.0.1:4173/?standalone=medical", { signal: AbortSignal.timeout(1000) }); if (response.ok) { ready = true; break; } } catch {} await new Promise(done => setTimeout(done, 250)); } if (!ready) throw new Error("Built sandbox preview did not become ready.");'
+          kill -0 "$preview_pid"
+          npm run test:extension-fallback
       - run: npm run test:contrast-extension
       - run: npm run test:extension-stale
       - run: npm run test:extension-association
@@ -35,6 +44,11 @@ jobs:
           name: browser-evidence
           path: |
             test-results/
+            work/extension-fallback/preview.log
+            work/extension-fallback/*/receipt.json
+            work/extension-fallback/*/runtime.log
+            work/extension-fallback/*/pagination-320x360.json
+            work/extension-fallback/*/*.png
             work/goal-cycle-29/extension-stale-*/receipt.json
             work/goal-cycle-29/extension-stale-*/*.png
             work/goal-cycle-29/extension-stale-*/run.log
