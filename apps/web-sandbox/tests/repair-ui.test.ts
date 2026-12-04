@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { act, createElement, type ReactElement } from 'react';
+import { act, createElement, useState, type ReactElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { applySafeMode, revertSafeMode, scanDocument, type AuditReport, type RepairSnapshot } from '@clearview/analyzer';
 import { GuardPanel } from '../src/components/GuardPanel';
@@ -76,6 +76,77 @@ function descriptions(input: HTMLInputElement): HTMLElement[] {
 function review(report: AuditReport, onApply = vi.fn(), key = 'review') {
   return createElement(RepairDialog, { key, report, onApply, onClose: vi.fn() });
 }
+
+it('exposes Review as a dialog command and Restore as a plain command throughout the repair flow', async () => {
+  const { source, report: original } = fixture();
+  const initialSource = source.innerHTML;
+  let applied: RepairSnapshot | null = null;
+  function CommandFlow() {
+    const [current, setCurrent] = useState(original);
+    const [reviewOpen, setReviewOpen] = useState(false);
+    return createElement('div', null,
+      createElement(GuardPanel, {
+        report: current, baseline: current.safeModeActive ? original : null, verifiedRemovals: [], selectedOptions: [], error: '',
+        onReview: () => setReviewOpen(true),
+        onRevert: () => {
+          expect(applied).not.toBeNull();
+          revertSafeMode(source, applied!);
+          setCurrent(scanDocument(source));
+        },
+      }),
+      reviewOpen && createElement(RepairDialog, {
+        report: current, onClose: () => setReviewOpen(false),
+        onApply: ids => {
+          applied = applySafeMode(source, current, { findingIds: ids });
+          snapshots.push({ source, snapshot: applied });
+          setCurrent(scanDocument(source));
+          setReviewOpen(false);
+        },
+      }),
+    );
+  }
+  const expectReviewCommand = () => {
+    const command = button('Review Suggested Changes');
+    expect(command.hasAttribute('aria-pressed')).toBe(false);
+    expect(command.getAttribute('aria-haspopup')).toBe('dialog');
+    expect(command.disabled).toBe(false);
+    return command;
+  };
+  await render(createElement(CommandFlow));
+  const command = expectReviewCommand();
+  expect(button('All issues').getAttribute('aria-pressed')).toBe('true');
+  command.focus();
+  await act(async () => { command.click(); });
+  expect(container.querySelector('dialog')?.open).toBe(true);
+  expectReviewCommand();
+  expect(source.innerHTML).toBe(initialSource);
+  const financialChoice = () => Array.from(container.querySelectorAll<HTMLInputElement>('.choice-financial input'))[0];
+  expect(financialChoice().checked).toBe(false);
+  await act(async () => { container.querySelector<HTMLButtonElement>('[aria-label="Close repair review"]')!.click(); });
+  expect(container.querySelector('dialog')).toBeNull();
+  expect(expectReviewCommand()).toBe(command);
+  expect(document.activeElement).toBe(command);
+  expect(source.innerHTML).toBe(initialSource);
+
+  await act(async () => { command.click(); });
+  expect(financialChoice().checked).toBe(false);
+  expect(button('Apply Selected Changes').hasAttribute('aria-pressed')).toBe(false);
+  await act(async () => { button('Apply Selected Changes').click(); });
+  const restore = button('Restore Original Page');
+  expect(restore).toBe(command);
+  expect(restore.hasAttribute('aria-pressed')).toBe(false);
+  expect(restore.hasAttribute('aria-haspopup')).toBe(false);
+  expect(restore.disabled).toBe(false);
+  expect(document.activeElement).toBe(restore);
+  expect(container.querySelector('dialog')).toBeNull();
+  expect(source.innerHTML).not.toBe(initialSource);
+  expect(source.querySelector<HTMLInputElement>('input[type="checkbox"]')!.checked).toBe(true);
+  await act(async () => { restore.click(); });
+  expect(expectReviewCommand()).toBe(command);
+  expect(source.innerHTML).toBe(initialSource);
+  expect(source.querySelector<HTMLInputElement>('input[type="checkbox"]')!.checked).toBe(true);
+  expect(button('All issues').getAttribute('aria-pressed')).toBe('true');
+});
 
 it.each(['active', 'partial'] as const)('keeps current remaining issue counts beside the %s Apply result', async state => {
   const { source, report: before } = fixture();

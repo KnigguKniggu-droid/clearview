@@ -26,7 +26,8 @@ async function apply(page: Page, removeAddons = false) {
   const dialog = await review(page, removeAddons);
   await dialog.getByRole('button', { name: 'Apply Selected Changes' }).click();
   await expect(dialog).not.toBeVisible();
-  await expect(page.getByTestId('safe-toggle')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('safe-toggle')).toHaveText('Restore Original Page');
+  await expect(page.getByTestId('safe-toggle')).not.toHaveAttribute('aria-pressed');
   await expect(page.locator('.protection-card>p').first()).toContainText(/[1-9]\d* page elements? changed/);
 }
 async function exportFile(page: Page, format: 'JSON' | 'Markdown' = 'JSON') {
@@ -253,7 +254,8 @@ test('default repair changes real nodes and preserves the selected medical add-o
   await expect(portal.locator('input[type=checkbox]')).toBeChecked();
   await expect(fee).toHaveAttribute('style', style!);
   await dialog.getByRole('button', { name: 'Apply Selected Changes' }).click();
-  await expect(page.getByTestId('safe-toggle')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('safe-toggle')).toHaveText('Restore Original Page');
+  await expect(page.getByTestId('safe-toggle')).not.toHaveAttribute('aria-pressed');
   await expect(portal.locator('input[type=checkbox]')).toBeChecked();
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
   await expect(page.getByTestId('receipt-due')).toHaveText('$334.00');
@@ -267,7 +269,8 @@ test('default repair changes real nodes and preserves the selected medical add-o
   await expect(fee).toHaveAttribute('style', style!);
   await expect(portal.getByPlaceholder('MM / DD / YYYY')).not.toHaveAttribute('aria-label');
   await expect(portal.locator('[data-clearview-badge]')).toHaveCount(0);
-  await expect(page.getByTestId('safe-toggle')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByTestId('safe-toggle')).toHaveText('Review Suggested Changes');
+  await expect(page.getByTestId('safe-toggle')).not.toHaveAttribute('aria-pressed');
 });
 
 test('explicit add-on consent updates medical host and receipt totals, then restores both', async ({ page }) => {
@@ -345,7 +348,8 @@ test('repair review can be cancelled and cannot apply an empty selection', async
   await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
   await expect(page.getByTestId('safe-toggle')).toBeFocused();
-  await expect(page.getByTestId('safe-toggle')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByTestId('safe-toggle')).toHaveText('Review Suggested Changes');
+  await expect(page.getByTestId('safe-toggle')).not.toHaveAttribute('aria-pressed');
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
   await expect(page.getByTestId('portal-root').locator('[data-clearview-badge]')).toHaveCount(0);
 });
@@ -449,7 +453,8 @@ test('native choices rescan and scenario switches clear repairs and filters', as
   await apply(page);
   await page.getByRole('button', { name: 'Reading & controls', exact: true }).click();
   await page.getByTestId('scenario-subscription').click();
-  await expect(page.getByTestId('safe-toggle')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByTestId('safe-toggle')).toHaveText('Review Suggested Changes');
+  await expect(page.getByTestId('safe-toggle')).not.toHaveAttribute('aria-pressed');
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$84.98');
   await expect(page.getByRole('button', { name: 'All issues', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByTestId('portal-root').locator('[data-clearview-badge]')).toHaveCount(0);
@@ -553,7 +558,8 @@ test('a resized workspace reviews current evidence and preserves default financi
   const dialog = await review(page);
   await expect(dialog.getByRole('checkbox', { name: /^Uncheck selected add-on/ })).not.toBeChecked();
   await dialog.getByRole('button', { name: 'Apply Selected Changes' }).click();
-  await expect(page.getByTestId('safe-toggle')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('safe-toggle')).toHaveText('Restore Original Page');
+  await expect(page.getByTestId('safe-toggle')).not.toHaveAttribute('aria-pressed');
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
   await expect(page.getByTestId('portal-root').locator('input[type=checkbox]')).toBeChecked();
 });
@@ -586,7 +592,8 @@ test('JSON export imports locally as read-only evidence and Markdown retains the
   expect(requests).toEqual([]);
   await page.getByRole('button', { name: 'Live workspace', exact: true }).click();
   await expect(page.getByTestId('portal-root')).toBeVisible();
-  await expect(page.getByTestId('safe-toggle')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByTestId('safe-toggle')).toHaveText('Review Suggested Changes');
+  await expect(page.getByTestId('safe-toggle')).not.toHaveAttribute('aria-pressed');
 });
 
 test('imported rule names render as read-only findings without inherited title lookups', async ({ page }) => {

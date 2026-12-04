@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 
 type FrameSample = {
-  time: number; label: string; active: string | null; enabled: boolean;
+  time: number; label: string; visualActive: boolean; enabled: boolean;
   foreground: string; background: string; ratio: number; hovered: boolean; fullyVisible: boolean;
 };
 type SamplingWindow = Window & { primaryActionSamples?: { frames: FrameSample[]; done: boolean } };
@@ -31,7 +31,7 @@ async function startSampling(page: Page, selector = '[data-testid="safe-toggle"]
       const bounds = button.getBoundingClientRect();
       const foregroundLuminance = luminance(foreground), backgroundLuminance = luminance(background);
       state.frames.push({ time: now - started, label: button.textContent?.trim() ?? '',
-        active: button.getAttribute('aria-pressed'), enabled: !button.disabled, foreground, background,
+        visualActive: button.classList.contains('active'), enabled: !button.disabled, foreground, background,
         ratio: (Math.max(foregroundLuminance, backgroundLuminance) + 0.05) / (Math.min(foregroundLuminance, backgroundLuminance) + 0.05),
         hovered: button.matches(':hover'), fullyVisible: bounds.width > 0 && bounds.height > 0 && bounds.left >= 0 && bounds.right <= innerWidth && bounds.top >= 0 && bounds.bottom <= innerHeight });
       if (state.frames.length === 1) resolve();
@@ -81,7 +81,9 @@ test('primary action text stays at least 7:1 through real Apply and Restore tran
     expect(before.length, `${timeline.direction}: sampled actual starting label`).toBeGreaterThanOrEqual(4);
     expect(after.length, `${timeline.direction}: enough frames after the state changed`).toBeGreaterThanOrEqual(12);
     expect(after.at(-1)!.time - after[0].time, `${timeline.direction}: settled state observed`).toBeGreaterThan(300);
-    expect(new Set(timeline.frames.map(frame => frame.active)).size).toBe(2);
+    expect(new Set(timeline.frames.map(frame => frame.visualActive))).toEqual(new Set([false, true]));
+    expect(before.every(frame => frame.visualActive === (timeline.before === 'Restore Original Page'))).toBe(true);
+    expect(after.every(frame => frame.visualActive === (timeline.after === 'Restore Original Page'))).toBe(true);
     const enabled = timeline.frames.filter(frame => frame.enabled);
     const worst = enabled.reduce((lowest, frame) => frame.ratio < lowest.ratio ? frame : lowest);
     expect.soft(worst.ratio, `${timeline.direction}: ${JSON.stringify(worst)}`).toBeGreaterThanOrEqual(7);

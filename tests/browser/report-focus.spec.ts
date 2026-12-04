@@ -128,7 +128,8 @@ for (const width of [320, 1440]) {
     await expect.soft(page.getByTestId('safe-toggle')).toBeEnabled();
     await page.screenshot({ path: testInfo.outputPath('export-retry.png'), fullPage: false, caret: 'initial' });
     await tabTo(page, '[data-testid="safe-toggle"]'); await page.keyboard.press('Enter');
-    await expect(page.getByTestId('safe-toggle')).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.getByTestId('safe-toggle')).toHaveText('Review Suggested Changes');
+    await expect(page.getByTestId('safe-toggle')).not.toHaveAttribute('aria-pressed');
     await expect(page.getByTestId('portal-root').locator('input[type="checkbox"]')).toBeChecked();
     await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
     await expect(page.getByTestId('portal-root').locator('[data-clearview-badge]')).toHaveCount(0);
@@ -266,7 +267,8 @@ test('invalid import and dismissal preserve an applied sample and its Restore ac
   await tabTo(page, 'button[aria-label="Dismiss error"]'); await page.keyboard.press('Enter');
   await expect(page.getByRole('button', { name: 'Rescan portal' })).toBeFocused();
   await expect(page.getByTestId('safe-toggle')).toBeEnabled();
-  await expect(page.getByTestId('safe-toggle')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('safe-toggle')).toHaveText('Restore Original Page');
+  await expect(page.getByTestId('safe-toggle')).not.toHaveAttribute('aria-pressed');
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
 });
 
@@ -534,7 +536,7 @@ test('C95 export failure keeps an intact applied sample restorable before dismis
   const financialProposalSelected = await dialog.getByRole('checkbox', { name: /^Uncheck selected add-on/ }).isChecked();
   await dialog.getByRole('button', { name: 'Apply Selected Changes', exact: true }).click();
   await expect(restore).toHaveText('Restore Original Page');
-  await expect(restore).toHaveAttribute('aria-pressed', 'true');
+  await expect(restore).not.toHaveAttribute('aria-pressed');
   const applied = await sourceState();
   expect(applied).not.toEqual(original);
   await expect(portal.locator('input[type="checkbox"]')).toBeChecked();
@@ -551,7 +553,8 @@ test('C95 export failure keeps an intact applied sample restorable before dismis
   await page.getByRole('button', { name: 'JSON · Reopen in ClearView', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('C95 controlled report-file preparation failure.');
   expect(await sourceState()).toEqual(applied);
-  await expect(restore).toHaveAttribute('aria-pressed', 'true');
+  await expect(restore).toHaveText('Restore Original Page');
+  await expect(restore).not.toHaveAttribute('aria-pressed');
   const disabledBeforeRecovery = await restore.isDisabled();
   const sourceUnchangedAfterExport = JSON.stringify(await sourceState()) === JSON.stringify(applied);
   const monthlyBeforeRestore = await page.getByTestId('receipt-monthly').innerText();
@@ -572,7 +575,8 @@ test('C95 export failure keeps an intact applied sample restorable before dismis
   await expect(restore).toBeFocused();
   const restoreKeyboardFocused = await restore.evaluate(element => document.activeElement === element);
   await page.keyboard.press('Enter');
-  await expect(restore).toHaveAttribute('aria-pressed', 'false');
+  await expect(restore).toHaveText('Review Suggested Changes');
+  await expect(restore).not.toHaveAttribute('aria-pressed');
   expect(await sourceState()).toEqual(original);
   await expect(portal.locator('input[type="checkbox"]')).toBeChecked();
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
@@ -585,7 +589,7 @@ test('C95 export failure keeps an intact applied sample restorable before dismis
       sourceExactlyRestored: JSON.stringify(await sourceState()) === JSON.stringify(original),
       financialCheckedAfterRestore: await portal.locator('input[type="checkbox"]').isChecked(),
       monthlyAfterRestore: await page.getByTestId('receipt-monthly').innerText(),
-      restorePressed: await restore.getAttribute('aria-pressed'),
+      restoreCommand: await restore.innerText(),
     }),
   });
 });
@@ -614,7 +618,8 @@ test('C95 export retry preserves an outstanding scan error until explicit recove
   await expect(financial).not.toBeChecked();
   const financialProposalSelected = await financial.isChecked();
   await dialog.getByRole('button', { name: 'Apply Selected Changes', exact: true }).click();
-  await expect(restore).toHaveAttribute('aria-pressed', 'true');
+  await expect(restore).toHaveText('Restore Original Page');
+  await expect(restore).not.toHaveAttribute('aria-pressed');
   const applied = await sourceState();
   expect(applied).not.toEqual(original);
 
@@ -652,7 +657,8 @@ test('C95 export retry preserves an outstanding scan error until explicit recove
   // without acknowledging the operational error.
   await page.setViewportSize({ width: 421, height: 900 });
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
-  await expect(restore).toHaveAttribute('aria-pressed', 'true');
+  await expect(restore).toHaveText('Restore Original Page');
+  await expect(restore).not.toHaveAttribute('aria-pressed');
   await expect(restore).toBeDisabled();
   await expect(alert).toContainText(scanFailure);
   expect(await sourceState()).toEqual(applied);
@@ -692,7 +698,8 @@ test('C95 export retry preserves an outstanding scan error until explicit recove
   await tabTo(page, '[data-testid="safe-toggle"]');
   await expect(restore).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(restore).toHaveAttribute('aria-pressed', 'false');
+  await expect(restore).toHaveText('Review Suggested Changes');
+  await expect(restore).not.toHaveAttribute('aria-pressed');
   expect(await sourceState()).toEqual(original);
   await expect(portal.locator('input[type="checkbox"]')).toBeChecked();
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');

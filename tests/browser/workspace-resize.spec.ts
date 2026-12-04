@@ -33,7 +33,8 @@ for (const optIn of [false, true]) {
       expect(identity.sameRoot).toBe(true);
       expect(identity.originalNodesStillConnected).toBe(true);
       await expect(portal.locator('input[type=checkbox]')).toBeChecked({ checked: !applied || !optIn });
-      await expect(page.getByTestId('safe-toggle')).toHaveAttribute('aria-pressed', String(applied));
+      await expect(page.getByTestId('safe-toggle')).toHaveText(applied ? 'Restore Original Page' : 'Review Suggested Changes');
+      await expect(page.getByTestId('safe-toggle')).not.toHaveAttribute('aria-pressed');
       await expect(page.getByTestId('receipt-monthly')).toHaveText(applied && optIn ? '$0.00' : '$29.99');
       const layout = await page.evaluate(() => {
         const source = document.querySelector('.portal-column')!.getBoundingClientRect();
@@ -74,7 +75,8 @@ for (const optIn of [false, true]) {
     await expect(financial).not.toBeChecked();
     if (optIn) await financial.check();
     await review.getByRole('button', { name: 'Apply Selected Changes' }).click();
-    await expect(page.getByTestId('safe-toggle')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByTestId('safe-toggle')).toHaveText('Restore Original Page');
+    await expect(page.getByTestId('safe-toggle')).not.toHaveAttribute('aria-pressed');
     await expect(portal.locator('[data-clearview-badge]').first()).toBeVisible();
     await member.click();
     for (const width of [320, 768, 1440, 320]) await checkResize(width, true);
