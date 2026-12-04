@@ -3,9 +3,13 @@ import axe from 'axe-core';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve, relative } from 'node:path';
 
+const args = process.argv.slice(2);
+if (args.length > 1 || args.some(arg => arg !== '--help-only')) throw new Error('Usage: extension-runtime.mjs [--help-only]');
+const helpOnly = args[0] === '--help-only';
+const scope = helpOnly ? 'help-only' : 'full-runtime';
 const root = resolve(import.meta.dirname, '../..');
-const evidence = resolve(root, 'docs/evidence', `extension-runtime-${new Date().toISOString().replaceAll(':', '-')}`);
-const work = resolve(root, 'work/extension');
+const evidence = resolve(root, 'docs/evidence', `${helpOnly ? 'extension-help' : 'extension-runtime'}-${new Date().toISOString().replaceAll(':', '-')}`);
+const work = resolve(root, helpOnly ? 'work/extension-help' : 'work/extension');
 await mkdir(evidence, { recursive: true });
 await mkdir(work, { recursive: true });
 const extensionPath = resolve(root, 'apps/extension/dist');
@@ -13,17 +17,17 @@ const context = await chromium.launchPersistentContext(resolve(work, `browser-pr
   channel: 'chromium', headless: true, viewport: { width: 1440, height: 1000 },
   args: ['--enable-unsafe-extension-debugging', '--remote-debugging-port=9551', `--disable-extensions-except=${extensionPath}`, `--load-extension=${extensionPath}`]
 });
-const receipt = { method: 'Real unpacked Chromium extension; CDP Extensions.triggerAction invokes the toolbar action. No host permission changes.', checks: [], screenshots: [] };
+const receipt = { scope, method: 'Real unpacked Chromium extension; CDP Extensions.triggerAction invokes the toolbar action. No host permission changes.', checks: [], screenshots: [] };
 async function saveReceipt() {
   const checkedAt = new Date().toISOString();
   await writeFile(resolve(work, `runtime-${checkedAt.replaceAll(':', '-')}.json`), JSON.stringify({ checkedAt, ...receipt }, null, 2));
   const summary = JSON.stringify({
-    checkedAt, status: receipt.status, browser: receipt.browser, method: receipt.method,
+    checkedAt, scope, status: receipt.status, browser: receipt.browser, method: receipt.method,
     checks: receipt.checks, error: receipt.error,
     screenshots: receipt.screenshots.filter(path => !path.includes('failure')).map(path => relative(root, path).replaceAll('\\', '/'))
   }, null, 2);
   await writeFile(resolve(evidence, 'receipt.json'), summary);
-  if (receipt.status === 'PASS') await writeFile(resolve(root, 'docs/evidence/extension-browser-receipt.json'), summary);
+  if (receipt.status === 'PASS' && !helpOnly) await writeFile(resolve(root, 'docs/evidence/extension-browser-receipt.json'), summary);
 }
 const contrastResultExpression = `axe.run(document,{runOnly:{type:'rule',values:['color-contrast']}}).then(result=>({
   violations:result.violations.map(rule=>({id:rule.id,nodes:rule.nodes.map(node=>({target:node.target,summary:node.failureSummary,data:node.any.map(check=>check.data)}))})),
@@ -77,6 +81,7 @@ async function applyReviewed(panel) {
   await openReview(panel);
   await click(panel, '.apply-button');
 }
+async function runRuntime() {
 try {
   const browser = context.browser();
   const browserSession = await browser.newBrowserCDPSession();
@@ -119,6 +124,21 @@ try {
   receipt.panelTabs = await panel.evaluate('chrome.tabs.query({active:true,currentWindow:true})');
   await until(() => panel.evaluate(`Boolean(document.querySelector('.scan-button:not(:disabled)'))`), 'panel ready');
   await panel.evaluate('document.fonts.ready');
+  let helpSourceBefore;
+  if (helpOnly) {
+    helpSourceBefore = await page.evaluate(() => ({ url: location.href, timeOrigin: performance.timeOrigin,
+      sourceIds: document.querySelectorAll('[data-clearview-id]').length, badges: document.querySelectorAll('[data-clearview-badge]').length,
+      checked: document.querySelector('input[type=checkbox]').checked, label: document.querySelector('input[placeholder]').getAttribute('aria-label') }));
+    if (helpSourceBefore.sourceIds || helpSourceBefore.badges) throw new Error('Help-only scope requires an unscanned source.');
+    await panel.evaluate(`(() => {
+      const original=chrome.tabs.sendMessage;
+      globalThis.clearviewHelpMessages={actions:[],overflow:false};
+      chrome.tabs.sendMessage=function(...args) {
+        if(clearviewHelpMessages.actions.length<32)clearviewHelpMessages.actions.push(args[1]?.action??null);else clearviewHelpMessages.overflow=true;
+        return Reflect.apply(original,this,args);
+      };
+    })()`);
+  }
   await panel.evaluate(axe.source);
   // The product requires 7:1 for all panel text, including large headings.
   await panel.evaluate(`axe.configure({checks:[{id:'color-contrast',options:{ignoreUnicode:true,ignoreLength:false,ignorePseudo:false,boldValue:700,boldTextPt:14,largeTextPt:18,contrastRatio:{normal:{expected:7},large:{expected:7}},pseudoSizeThreshold:.25,shadowOutlineEmMax:.1,textStrokeEmMin:.03}}]})`);
@@ -173,6 +193,21 @@ try {
     await until(() => panel.evaluate(`!document.querySelector('.how-to-help').open`), 'help closed by its summary');
     await panel.evaluate('window.scrollTo(0,0)');
     await until(() => panel.evaluate('scrollX===0 && scrollY===0'), 'initial panel scroll position restored');
+  }
+  if (helpOnly) {
+    const messages = await panel.evaluate('clearviewHelpMessages');
+    const ui = await panel.evaluate(`({helpOpen:document.querySelector('.how-to-help').open,report:!!document.querySelector('.summary-card'),scanEnabled:!document.querySelector('.scan-button').disabled})`);
+    const sourceAfter = await page.evaluate(() => ({ url: location.href, timeOrigin: performance.timeOrigin,
+      sourceIds: document.querySelectorAll('[data-clearview-id]').length, badges: document.querySelectorAll('[data-clearview-badge]').length,
+      checked: document.querySelector('input[type=checkbox]').checked, label: document.querySelector('input[placeholder]').getAttribute('aria-label') }));
+    receipt.checks.push({name:'Help-only interactions send no page command and preserve the unscanned source',messages,ui,sourceBefore:helpSourceBefore,sourceAfter,
+      passed:messages.actions.length===0&&!messages.overflow&&!ui.helpOpen&&!ui.report&&ui.scanEnabled&&JSON.stringify(sourceAfter)===JSON.stringify(helpSourceBefore)});
+    if (!receipt.checks.at(-1).passed || receipt.screenshots.length !== 9) throw new Error('Help-only scope changed the source, dispatched a command, or missed a required capture.');
+    if (receipt.checks.some(check => check.name === 'Panel runtime exception')) throw new Error('Extension panel emitted a runtime exception.');
+    receipt.status = 'PASS';
+    console.log(JSON.stringify({scope,status:receipt.status,checks:receipt.checks},null,2));
+    await saveReceipt();
+    return; // The runner's finally still closes the owned browser context.
   }
   await click(panel, '.scan-button');
   await until(() => panel.evaluate(`Boolean(document.querySelector('.safe-button'))`), 'local report');
@@ -576,9 +611,11 @@ try {
   receipt.status = 'FAIL'; receipt.error = error.message;
   if (currentPanel) {
     receipt.failurePanel = await currentPanel.evaluate('document.body.innerText').catch(() => 'Unavailable');
-    await currentPanel.screenshot(resolve(work, 'extension-failure.png')).catch(() => {});
+    await currentPanel.screenshot(resolve(helpOnly ? evidence : work, 'extension-failure.png')).catch(() => {});
   }
   console.log(JSON.stringify({ status: receipt.status, error: receipt.error, checks: receipt.checks, rollbackDifferences: receipt.rollbackDifferences }, null, 2));
   await saveReceipt();
   throw error;
 } finally { await context.close(); }
+}
+await runRuntime();
