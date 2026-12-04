@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "cycle": 217,
+  "recordedDate": "2026-12-04",
+  "status": "PUBLISHED_APP_SOURCE_HTTP_PENDING_NATIVE",
+  "sourceRevision": "a292432f6c2308d9fa5d27c429aed83109ac5a74",
+  "predecessor": {
+    "cycle": 215,
+    "sourceRevision": "1740c4b4f56be0ce97252e9a3244005066ac956e",
+    "manifestSha256": "312d5843c0fa7d64282a6585805106f049ebfe15354bc3d01647ff53bc66a566",
+    "evidence": "../goal-cycle-215/release.json"
+  },
+  "deployment": {
+    "deploymentId": "dpl_Gp5Capb3KNC7VnsX6S6CAAiDKSch",
+    "deploymentUrl": "https://clearview-p8rxclfc8-kartikeya-lathi.vercel.app",
+    "alias": "https://clearview-brown.vercel.app",
+    "readyState": "READY",
+    "target": "production"
+  },
+  "mainPublication": {
+    "status": "PUBLISHED",
+    "sourceRevision": "a292432f6c2308d9fa5d27c429aed83109ac5a74",
+    "remoteMainAndFeatureMatched": true,
+    "confirmedAt": "2026-12-04T22:50:40Z",
+    "confirmation": "Root verified remote main and feature at this source."
+  },
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-18d650414e1a2789",
+    "payloadSha256": "18d650414e1a278904036a6187f2cdb6197a56d7f9f5b2880d323e440c67151b",
+    "sha256": "6ab3c1b6412c0200f6c9946626397deed84d596847c50ce5730e0d0bffcb0f7b",
+    "bytes": 470348,
+    "file": "clearview-extension-18d650414e1a278904036a6187f2cdb6197a56d7f9f5b2880d323e440c67151b.zip",
+    "publicBytesVerified": true,
+    "ownerInstalledUpdateVerified": false,
+    "installedBuildLocation": "How to use ClearView; scroll to support details"
+  },
+  "featureCi": {
+    "runId": 47439258526,
+    "jobId": 145412345763,
+    "sourceRevision": "a292432f6c2308d9fa5d27c429aed83109ac5a74",
+    "branch": "codex/review-command-semantics-c182",
+    "attempt": 1,
+    "conclusion": "success",
+    "successfulSteps": 28,
+    "completedAt": "2026-12-04T22:45:43Z",
+    "namedHelpStep": {
+      "name": "Verify native extension Help and support details",
+      "conclusion": "success",
+      "completed_at": "2026-12-04T22:36:58Z"
+    },
+    "workspaceTests": 1492,
+    "workspaceBreakdown": {
+      "analyzer": 871,
+      "reporting": 68,
+      "extension": 485,
+      "web": 68
+    },
+    "deploymentTests": 169,
+    "chromiumTests": 190,
+    "specializedReceiptFamiliesPassed": 15,
+    "repeatedAnalyzerCasesNotAdded": 871,
+    "actualFailedOrRetriedTestAttemptFound": false,
+    "jobLogBytes": 431197,
+    "jobLogSha256": "f287fe8e1a0504b12fd77322da31c7f81d1e6030224ef6f242c0c7abd59268ea"
+  },
+  "artifacts": [
+    {
+      "id": 15896812244,
+      "name": "verified-build",
+      "bytes": 3363376,
+      "sha256": "1d770b0f1d45e5e3a96fd30a26ff355ba838c8b3ead90a86e877e1284e4291e6"
+    },
+    {
+      "id": 15898132442,
+      "name": "browser-evidence",
+      "bytes": 29559370,
+      "sha256": "f62f2d40893bf8d874dc06dda725410904f009a4e25658d5e06f6952423454d0"
+    }
+  ],
+  "http": {
+    "status": "PASS_HTTP_PENDING_NATIVE",
+    "files": 40,
+    "routes": 8,
+    "expected404s": 3,
+    "requests": 51,
+    "attempts": 51,
+    "retries": 0,
+    "failedAttempts": 0,
+    "completedAt": "2026-12-04T22:50:27.701Z",
+    "inputsUnchanged": true,
+    "ownedStageServerClosed": true,
+    "receiptSha256": "6a64afab4c0251642a5e72a5d250c37dadc7236b980f99f38c233ff64e0fa92a"
+  },
+  "stageIdentity": {
+    "currentFiles": 39,
+    "retainedFiles": 1,
+    "manifestSha256": "d001c5f528d9fc51c7d45d75bba48eb2adbf5b8ed0e83ee40bd3e529c5279ece",
+    "metadataSha256": "bb0c638612045c0c371a0a2cf564a44e218ea934aadba4ba6aa5e954644b5211"
+  },
+  "help": {
+    "status": "PASS_CONTROLLED_CI_AND_SCOPED_ROOT_VISUAL_REVIEW",
+    "checks": 13,
+    "scope": "Help-only; no full runtime journey implied",
+    "widths": [
+      320,
+      420,
+      620
+    ],
+    "height": 900,
+    "states": [
+      "initial closed",
+      "expanded",
+      "scrolled support details"
+    ],
+    "originalImagesReviewed": 9,
+    "bodyFontPx": 16,
+    "buildFontPx": 14,
+    "manifestBuildIdMatched": true,
+    "buildIdentifierSingleLine": true,
+    "supportParagraphAndTextInsideBothViewportAxesAfterScroll": true,
+    "pageCommands": 0,
+    "reportCreated": false,
+    "sourceAndFinancialChoicePreserved": true,
+    "measuredHelpContrastThreshold": 7,
+    "fullHelpVisibleAtOnce": false,
+    "remainingUsabilityLimit": "Expanded Help remains text-heavy, especially at 320 px; comprehension remains unverified.",
+    "summarySha256": "5a4135047fce9dac50cbe193fd77e44e9f9bdc7edde9269a15709c39a994b6b1",
+    "runtimeSha256": "428600dd391fb8d0299f46dc98cf3f3446ae5188563138a30c175456737b0e59",
+    "images": [
+      {
+        "file": "extension-help-420.png",
+        "width": 420,
+        "height": 900,
+        "sha256": "18dabf0c81091f8960994c1ef190f214180d8d79e38653a8009fb1d460ba1328"
+      },
+      {
+        "file": "extension-help-320.png",
+        "width": 320,
+        "height": 900,
+        "sha256": "a56900dd22eadc596a5ca17fd802a9f875397523c9de81be3856938b0a103f3c"
+      },
+      {
+        "file": "extension-help-620.png",
+        "width": 620,
+        "height": 900,
+        "sha256": "34976ad15d72e151ed92b1d17552ea25915caa6df2adf1a6323b53f5a44ed931"
+      },
+      {
+        "file": "extension-panel-initial-320.png",
+        "width": 320,
+        "height": 900,
+        "sha256": "52c1a57fe893e6081ce26cf21c27b1869e5c298f76bafe3f50938b1760c21e4d"
+      },
+      {
+        "file": "extension-panel-initial-420.png",
+        "width": 420,
+        "height": 900,
+        "sha256": "ebbe536e91b7b739a65fd2c779006dd22c1bec3c4bc06c90cfa99a8dd8da7fa3"
+      },
+      {
+        "file": "extension-panel-initial-620.png",
+        "width": 620,
+        "height": 900,
+        "sha256": "08c5d8e8ec8534da8b5ff51a126f2d05d6255286579dbd88fbc77121d113a94b"
+      },
+      {
+        "file": "extension-support-details-320.png",
+        "width": 320,
+        "height": 900,
+        "sha256": "d294509c3f3072646fcda1c613a841efa10e293d44a793c16a3dcf064f6638aa"
+      },
+      {
+        "file": "extension-support-details-420.png",
+        "width": 420,
+        "height": 900,
+        "sha256": "0a088d7e928389e67043fda0478033d9e87d9ed9ce3ba16fc1b9c1f83e87218e"
+      },
+      {
+        "file": "extension-support-details-620.png",
+        "width": 620,
+        "height": 900,
+        "sha256": "4ce7acbfcc372f65b5542c5d4bca8543c7b490e4f887e7660c640cb46941e743"
+      }
+    ]
+  },
+  "heldC216": {
+    "sourceRevision": "2504843d58da7a9c21bbfa323015fac51d8eafa7",
+    "verifyRunId": 47436697180,
+    "terminalSuccessfulSteps": 27,
+    "helpJourney": "NOT_RUN",
+    "deployed": false,
+    "reason": "The green run did not invoke the modified Help journey or retain its nine images."
+  },
+  "mainFollowUpSnapshot": {
+    "observedAt": "2026-12-04T22:51:03.550941+00:00",
+    "runId": 47441746891,
+    "jobId": 145420964723,
+    "sourceRevision": "a292432f6c2308d9fa5d27c429aed83109ac5a74",
+    "branch": "main",
+    "attempt": 1,
+    "status": "in_progress",
+    "conclusion": null,
+    "completedSteps": 4,
+    "terminalOutcomeClaimed": false
+  },
+  "loadingSiteDiagnostic": {
+    "dispatchAcceptedAt": "2026-12-04T22:51:18.457272+00:00",
+    "dispatchResponseStatus": 204,
+    "dispatchesThisCycle": 1,
+    "runId": 47441829747,
+    "jobId": 145421253185,
+    "workflowId": 441476767,
+    "sourceRevision": "a292432f6c2308d9fa5d27c429aed83109ac5a74",
+    "branch": "main",
+    "attempt": 1,
+    "conclusion": "failure",
+    "receiptStatus": "NAVIGATION_ERROR",
+    "finishedAt": "2026-12-04T22:52:23.781Z",
+    "failureStage": "page.goto waiting for domcontentloaded",
+    "navigationTimeoutMs": 20000,
+    "originalError": "page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"https://www.bestbuy.com/\", waiting until \"domcontentloaded\"\n",
+    "actions": {
+      "navigation": 1,
+      "toolbar": 0,
+      "scan": 0,
+      "review": 0,
+      "apply": 0,
+      "restore": 0,
+      "locate": 0
+    },
+    "loadingSupport": "UNOBSERVED",
+    "diagnosticCompleted": false,
+    "productAcceptance": false,
+    "contentEngineDefectEstablished": false,
+    "cleanup": {
+      "listenersDetached": true,
+      "contextClosed": true,
+      "distUnchanged": true
+    },
+    "artifact": {
+      "id": 15898708086,
+      "bytes": 3686,
+      "sha256": "dd10398365849f26e3f4f5e51391ce96e620a67150e5a9b4261079a9c873e36c"
+    },
+    "receiptSha256": "f840ddc26b5dca8baefdfecd1c336376008347744f0517e66c7944f709a66fba",
+    "jobLogSha256": "4b5fcc2802aa0d5a5b400a632c2bcc1ecb81dde0b2df39f2946f2498bfe5aa68",
+    "replacesCompletedPagePublicDiagnostic": false
+  },
+  "historicalPublicDiagnostics": {
+    "evidence": "../goal-cycle-215/release.json",
+    "feature": {
+      "runId": 47432515740,
+      "conclusion": "failure",
+      "outcome": "Five PASS; Best Buy readiness FAIL before Scan."
+    },
+    "main": {
+      "runId": 47435474159,
+      "conclusion": "failure",
+      "outcome": "Five PASS; Wikipedia NOT_VERIFIED after source-bound before-highlight/price-evidence refusal; Best Buy PASS.",
+      "changedFieldAndCause": "UNKNOWN"
+    },
+    "c215MainVerifyTerminalCorrection": "mainVerifyTerminal in ../goal-cycle-215/release.json",
+    "c210CauseResolved": false
+  },
+  "limits": {
+    "ownerInstalledChrome": "NOT_VERIFIED",
+    "screenReaderSpeech": "NOT_VERIFIED",
+    "representativeComprehension": "NOT_VERIFIED",
+    "fullKeyboardTraversal": "NOT_VERIFIED",
+    "fullWcagAaa": "NOT_VERIFIED",
+    "arbitrarySiteReliability": "NOT_VERIFIED",
+    "exportBlobEqualityIsDownloadedFileDelivery": false,
+    "loadingImagesFreshlyVisuallyAccepted": false,
+    "googleOriginalConversation": "HUMAN_CHECK_PENDING_NO_NEW_CRITIQUE",
+    "media": "Historical Liam/1080p60 full film and separate opening preserved; four-frame audit only, no current capture or fresh listening/acceptance.",
+    "publicVideoHosting": "PENDING_AUTHORIZATION",
+    "devpostSubmission": "NOT_SUBMITTED",
+    "eligibility": "UNKNOWN",
+    "lateSubmissionPermission": "UNKNOWN"
+  },
+  "evidenceSha256": {
+    "ROOT_PUBLIC_RELEASE_REVIEW.json": "7362d52e121971576ebf560f78fdc51c6a52469aeedd35421a75eb8545a53b8f",
+    "ROOT_STAGE_REVIEW.json": "59e3a751841c34a9c94b4736f5f444c42268c288fd3d7fd37878a600a4abe2f1",
+    "ROOT_ARTIFACT_BINDING_REVIEW.json": "61e51f3db0a0c54bc3f357140a101e585570e626268c71eca48153d58c9ee39c",
+    "ROOT_HELP_VISUAL_REVIEW.md": "9519eaaaf928068f3074c84481bda45f8acd342595fbb1975e09e89bc6a43490",
+    "ci-review/VERIFY_REVIEW.json": "7e2f0e6f098eaa8ef57176ef60d17b674f433e33eb14926be23c75f74b173681",
+    "ci-review/VERIFY_REVIEW.md": "da804df3848fb9a7901ca66fcf3e8d12442c9be10c76fb883394fed758e9d68d",
+    "MAIN_RUN_DISCOVERY.json": "1a29434fa662d9a52ebea8a6498ffa108f441762fa17e10a5b72c32e7f62486a",
+    "LOADING_DISPATCH_RESULT.json": "acfd4fc4ce936c45d90a867d399ac8de9f191607e78c30fc9153b1b0917eb991",
+    "loading-diagnostic/terminal/acquisition.json": "feaa885ae9618970af67eef5365de22bd515ff3487dc72591e796bb440b900e2"
+  }
+}

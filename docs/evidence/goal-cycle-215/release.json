@@ -422,5 +422,22 @@
     "reviewSha256": "4dedec99729af745b12f05393d14640be976eff1fabb67ff31215dfdfc45280e",
     "reviewJsonSha256": "0cd1723573afe82896b186c3d45e5da6660f026e8b41e160aa0a28ba156c29f7",
     "rawWikiMessagesSha256": "b373a750c427e4e02e19beb228784dc537d2ef9f73cb7c75bca75d0e371972eb"
+  },
+  "mainVerifyTerminal": {
+    "runId": 47435474170,
+    "jobId": 145399407948,
+    "sourceRevision": "1740c4b4f56be0ce97252e9a3244005066ac956e",
+    "branch": "main",
+    "attempt": 1,
+    "completedAt": "2026-12-04T22:21:40Z",
+    "observedAt": "2026-12-04T22:21:45Z",
+    "metadataSha256": {
+      "run.json": "fe5509a2051c7d4bd6dc7ce3fa4ee65f7fb7a57016833195b5d2f752107c03ab",
+      "jobs.json": "723df0d88580d4bb7b6c3e972e706498a86a19b33c8fd33254b374b8cc1543a9"
+    },
+    "scope": "Provider terminal metadata only. No new main log/artifact/test-count/image review claimed. Exact-source feature suite evidence remains separately reviewed.",
+    "status": "completed",
+    "conclusion": "success",
+    "successfulSteps": 27
   }
 }
