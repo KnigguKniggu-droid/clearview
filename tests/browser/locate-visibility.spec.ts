@@ -40,7 +40,8 @@ async function sourceGeometry(page: Page, id: string) {
   }, id);
 }
 
-for (const viewport of [{ width: 640, height: 360 }, { width: 320, height: 360 }, { width: 320, height: 640 }, { width: 1440, height: 900 }]) {
+for (const viewport of [{ width: 640, height: 360 }, { width: 320, height: 360 }, { width: 320, height: 640 },
+  { width: 768, height: 800 }, { width: 768, height: 801 }, { width: 1440, height: 900 }]) {
   for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     for (const targetKind of (viewport.width === 320 && viewport.height === 360 ? ['fee', 'payment control'] : ['fee'])) {
     test(`Locate reveals its actual ${targetKind} at ${viewport.width}x${viewport.height}, motion ${reducedMotion}`, async ({ page }, testInfo) => {
@@ -102,10 +103,18 @@ for (const viewport of [{ width: 640, height: 360 }, { width: 320, height: 360 }
         await returnButton.click();
         await expect(opener).toBeFocused();
         await expect(page.locator('.source-selection')).toHaveCount(0);
-        await expect.poll(() => opener.evaluate(button => {
-          const rect = button.getBoundingClientRect();
-          return rect.top >= 0 && rect.bottom <= innerHeight && rect.left >= 0 && rect.right <= innerWidth;
-        }), { message: 'Return must reveal the whole original action after the explanation changes layout.' }).toBe(true);
+        try {
+          await expect.poll(() => opener.evaluate(button => {
+            const rect = button.getBoundingClientRect();
+            return rect.top >= 6 && rect.bottom <= innerHeight - 6 && rect.left >= 6 && rect.right <= innerWidth - 6;
+          }), { message: 'Return must reveal the original action and its complete focus ring after layout changes.' }).toBe(true);
+        } finally {
+          const returned = await opener.evaluate(button => ({ rect: button.getBoundingClientRect().toJSON(),
+            viewport: { width: innerWidth, height: innerHeight }, focused: document.activeElement === button,
+            outline: getComputedStyle(button).outline, outlineOffset: getComputedStyle(button).outlineOffset,
+            scrollY, inspectorScrollTop: document.querySelector('.hud-scroll')?.scrollTop }));
+          await testInfo.attach(`returned-opener-${attempt + 1}.json`, { body: JSON.stringify(returned, null, 2), contentType: 'application/json' });
+        }
       }
     });
     }
