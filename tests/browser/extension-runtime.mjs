@@ -165,15 +165,25 @@ try {
     await panel.evaluate('window.scrollTo(0,0)');
     if (await panel.evaluate(`document.querySelector('.how-to-help').open`)) throw new Error('Initial panel capture requires closed help.');
     await panel.screenshot(resolve(evidence, `extension-panel-initial-${width}.png`));
-    await click(panel, '.how-to-help summary');
-    await until(() => panel.evaluate(`document.querySelector('.how-to-help').open`), 'help opened by its summary');
+    await panel.evaluate("document.querySelector('.scan-button').focus()");
+    await panel.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+    await panel.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+    const helpKeyboardFocus = await panel.evaluate(`(() => {
+      const summary=document.querySelector('.how-to-help summary'), style=getComputedStyle(summary), box=summary.getBoundingClientRect();
+      return {focused:document.activeElement===summary,outlineWidth:style.outlineWidth,outlineStyle:style.outlineStyle,width:box.width,height:box.height};
+    })()`);
+    if (!helpKeyboardFocus.focused || helpKeyboardFocus.outlineWidth !== '3px' || helpKeyboardFocus.outlineStyle !== 'solid' || helpKeyboardFocus.width < 44 || helpKeyboardFocus.height < 44) throw new Error('Tab must reach visible, usable Help: ' + JSON.stringify(helpKeyboardFocus));
+    await panel.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r', unmodifiedText: '\r' });
+    await panel.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+    await until(() => panel.evaluate(`document.querySelector('.how-to-help').open`), 'help opened by keyboard');
     const buildLabel = await panel.evaluate(`(() => { const node=document.querySelector('[data-testid="installed-build-id"]'); const range=document.createRange(); range.selectNodeContents(node); const boxes=[...range.getClientRects()]; return {text:node.textContent,versionName:chrome.runtime.getManifest().version_name,font:parseFloat(getComputedStyle(node).fontSize),lines:boxes.length,inside:boxes.every(box=>box.left>=0&&box.right<=document.documentElement.clientWidth)}; })()`);
     if (!/^cv-[a-f0-9]{16}$/.test(buildLabel.text) || !buildLabel.versionName.endsWith(`(${buildLabel.text})`) || buildLabel.font < 14 || buildLabel.lines !== 1 || !buildLabel.inside) throw new Error('Installed build identifier must match the running manifest and fit: ' + JSON.stringify(buildLabel));
     receipt.checks.push({name:`Installed build matches the running manifest and stays together at ${width}px`,...buildLabel,passed:true});
     const helpLayout = await panel.evaluate(`({open:document.querySelector('.how-to-help').open,viewport:innerWidth,content:document.documentElement.scrollWidth,font:parseFloat(getComputedStyle(document.querySelector('.help-content p')).fontSize),report:!!document.querySelector('.summary-card')})`);
     const helpContrast = await panel.evaluate(contrastResultExpression);
     if (!helpLayout.open || helpLayout.content > helpLayout.viewport || helpLayout.font < 16 || helpLayout.report || helpContrast.violations.length || helpContrast.incomplete.length) throw new Error('First-use help failed: ' + JSON.stringify({helpLayout,helpContrast}));
-    receipt.checks.push({name:`Expanded first-use help at ${width}px fits, uses16px text, passes7:1 and does not scan`,...helpLayout,...helpContrast,passed:true});
+    const helpCheck = {name:`Expanded first-use help at ${width}px fits, uses16px text, passes7:1 and does not scan`,...helpLayout,...helpContrast,keyboardFocus:helpKeyboardFocus,keyboardClosed:false,passed:false};
+    receipt.checks.push(helpCheck);
     await panel.screenshot(resolve(evidence, `extension-help-${width}.png`));
     await panel.evaluate(`document.querySelector('.help-content .installed-build').scrollIntoView({block:'center'})`);
     const supportDetails = await panel.evaluate(`(() => {
@@ -188,9 +198,12 @@ try {
     if (!supportDetails.open || !supportDetails.fullyInside || supportDetails.text !== buildLabel.text || supportDetails.report) throw new Error('Scrolled support details must be fully visible without scanning: ' + JSON.stringify(supportDetails));
     receipt.checks.push({name:`Support build paragraph and identifier are fully inside the scrolled ${width}px viewport`,...supportDetails,passed:true});
     await panel.screenshot(resolve(evidence, `extension-support-details-${width}.png`));
-    // click() scrolls the actual summary into view before dispatching mouse input.
-    await click(panel, '.how-to-help summary');
-    await until(() => panel.evaluate(`!document.querySelector('.how-to-help').open`), 'help closed by its summary');
+    if (!await panel.evaluate("document.activeElement?.matches('.how-to-help summary')")) throw new Error('Help lost keyboard focus during its reading checks.');
+    await panel.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r', unmodifiedText: '\r' });
+    await panel.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+    await until(() => panel.evaluate(`!document.querySelector('.how-to-help').open`), 'help closed by keyboard');
+    helpCheck.keyboardClosed = true;
+    helpCheck.passed = true;
     await panel.evaluate('window.scrollTo(0,0)');
     await until(() => panel.evaluate('scrollX===0 && scrollY===0'), 'initial panel scroll position restored');
   }
