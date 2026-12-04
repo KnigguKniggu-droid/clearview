@@ -143,6 +143,28 @@ async function locateOnce(page: Page, cdp: CDPSession, id: string, sourceId: str
     openerFocused, afterReturn: await sourceState(page) };
 }
 
+async function headingLayout(page: Page, findingId: string) {
+  return page.locator(`[data-finding-id="${findingId}"]`).evaluate(card => {
+    const heading = card.querySelector('h4')!, title = card.querySelector('.finding-title')!;
+    const range = document.createRange(); range.selectNodeContents(heading);
+    const style = getComputedStyle(heading);
+    const clippingAncestors = [];
+    for (let parent = heading.parentElement; parent; parent = parent.parentElement) {
+      const computed = getComputedStyle(parent);
+      if (/(auto|scroll|hidden|clip)/.test(computed.overflowX + ' ' + computed.overflowY)) {
+        clippingAncestors.push({ tag: parent.tagName, className: parent.className,
+          rect: parent.getBoundingClientRect().toJSON(), overflowX: computed.overflowX, overflowY: computed.overflowY });
+      }
+    }
+    return { cardRect: card.getBoundingClientRect().toJSON(), titleRect: title.getBoundingClientRect().toJSON(),
+      headingRect: heading.getBoundingClientRect().toJSON(),
+      lineRects: Array.from(range.getClientRects()).filter(rect => rect.width > 0).map(rect => rect.toJSON()),
+      font: style.font, overflowWrap: style.overflowWrap, minWidth: style.minWidth, whiteSpace: style.whiteSpace,
+      clippingAncestors, fontStatus: document.fonts.status,
+      viewport: { width: innerWidth, height: innerHeight, documentScrollWidth: document.documentElement.scrollWidth } };
+  });
+}
+
 for (const width of [320, 1440]) {
   test(`manual image guidance keeps its conditional action and source at ${width}px`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: 1000 });
@@ -283,6 +305,16 @@ for (const width of [320, 1440]) {
       const beforeCapture = await sourceState(page), filename = 'image-guidance-conflict.png', path = testInfo.outputPath(filename);
       const png = await page.locator(`[data-finding-id="${conflictFindingId}"]`).screenshot({ path, type: 'png', caret: 'initial', animations: 'disabled' });
       await testInfo.attach('image-guidance-conflict-card', { path, contentType: 'image/png' });
+      const layout = await headingLayout(page, conflictFindingId);
+      const viewportFilename = 'image-guidance-viewport.png', viewportPath = testInfo.outputPath(viewportFilename);
+      const viewportPng = await page.screenshot({ path: viewportPath, type: 'png', fullPage: false, caret: 'initial', animations: 'disabled' });
+      await testInfo.attach('image-guidance-viewport', { path: viewportPath, contentType: 'image/png' });
+      const viewportEvidence = { filename: viewportFilename, bytes: viewportPng.byteLength,
+        sha256: createHash('sha256').update(viewportPng).digest('hex'),
+        width: viewportPng.byteLength >= 24 ? viewportPng.readUInt32BE(16) : null,
+        height: viewportPng.byteLength >= 24 ? viewportPng.readUInt32BE(20) : null,
+        findingId: conflictFindingId, clearViewSourceId: conflictSourceId,
+        caret: 'initial', animations: 'disabled', fullPage: false, visualReviewAccepted: false };
       const afterCapture = await sourceState(page), bindingsAfterCapture = await sourceBindings(cdp);
       const visualEvidence = { filename, bytes: png.byteLength, sha256: createHash('sha256').update(png).digest('hex'),
         width: png.byteLength >= 24 ? png.readUInt32BE(16) : null, height: png.byteLength >= 24 ? png.readUInt32BE(20) : null,
@@ -291,17 +323,29 @@ for (const width of [320, 1440]) {
         caret: 'initial', animations: 'disabled', visualReviewAccepted: false };
       const visualSha256 = await saveJson(testInfo, 'image-guidance-visual', {
         status: 'IMAGE_GUIDANCE_VISUAL_CAPTURE_NOT_ACCEPTANCE', width, observationsSha256, reviewSha256, locateSha256,
-        visualEvidence, beforeCapture, afterCapture, bindingsAfterCapture,
+        visualEvidence, viewportEvidence, layout, beforeCapture, afterCapture, bindingsAfterCapture,
       });
       expect(png.byteLength).toBeGreaterThanOrEqual(24);
       expect(png.subarray(0, 8)).toEqual(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
       expect(png.toString('ascii', 12, 16)).toBe('IHDR');
       expect(visualEvidence.width).toBeGreaterThan(0); expect(visualEvidence.height).toBeGreaterThan(0);
+      expect(viewportPng.byteLength).toBeGreaterThanOrEqual(24);
+      expect(viewportPng.subarray(0, 8)).toEqual(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+      expect(viewportPng.toString('ascii', 12, 16)).toBe('IHDR');
+      expect(viewportEvidence.width).toBe(width); expect(viewportEvidence.height).toBe(1000);
+      expect(layout.fontStatus).toBe('loaded');
+      expect(layout.headingRect.left).toBeGreaterThanOrEqual(layout.cardRect.left - 1);
+      expect(layout.headingRect.right).toBeLessThanOrEqual(layout.cardRect.right + 1);
+      expect(layout.lineRects.length).toBeGreaterThan(0);
+      for (const line of layout.lineRects) {
+        expect(line.left).toBeGreaterThanOrEqual(layout.headingRect.left - 1);
+        expect(line.right).toBeLessThanOrEqual(layout.headingRect.right + 1);
+      }
       expect(beforeCapture).toEqual(afterScan); expect(afterCapture).toEqual(beforeCapture);
       expect(bindingIdentity(bindingsAfterCapture)).toEqual(bindingIdentity(bindings));
       await saveJson(testInfo, 'image-guidance-regression', {
         status: 'IMAGE_GUIDANCE_REGRESSION_PASSED', width, observationsSha256, reviewSha256, locateSha256, visualSha256,
-        caseIds: cases.map(item => item.id), findingIds, sourceIds, visualEvidence,
+        caseIds: cases.map(item => item.id), findingIds, sourceIds, visualEvidence, viewportEvidence, layout,
         exactConditionalGuidanceRenderedAndExported: true, sourceBoundLocateNames: true, actualSourceHighlightObserved: true,
         exactSourceStateRestoredAfterLocate: true, sourceIdentityUnchangedAfterCapture: true,
         financialOptInUnchecked: true, financialStateUnchanged: true, privateMarkerAbsentFromExports: true,
