@@ -21,8 +21,8 @@ describe('missing control names follow the first recognized button role', () => 
     const findings = unnamed();
     expect(findings).toHaveLength(1);
     expect(findings[0]).toMatchObject({
-      ruleId: 'WCAG-4.1.2', title: 'Control has no accessible name', isAutoRepairable: false,
-      recommendedAction: 'The site author must supply a meaningful accessible name.',
+      ruleId: 'WCAG-4.1.2', title: "Check this button or link's name", isAutoRepairable: false,
+      recommendedAction: 'The site owner should check the name with a screen reader and add or correct it if needed. No automatic change is offered.',
     });
     expect(findElement(document, findings[0].clearviewId)).toBe(element);
     expect(element.getAttribute('role')).toBe(role);

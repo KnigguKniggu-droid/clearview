@@ -130,7 +130,7 @@ async function assertControls(page: Page, controls: Awaited<ReturnType<typeof ob
       missingSources.push(sourceId!);
       expect(findings, item.id).toHaveLength(1);
       expect(findings[0], item.id).toMatchObject({ id: `WCAG-4.1.2-${sourceId}`, clearviewId: sourceId,
-        title: 'Control has no accessible name', isAutoRepairable: false });
+        title: "Check this button or link's name", isAutoRepairable: false });
       expect(report.parsed.report.findings.filter(finding => finding.clearviewId === sourceId
         && finding.isAutoRepairable), item.id).toEqual([]);
     } else expect(findings, item.id).toEqual([]);
