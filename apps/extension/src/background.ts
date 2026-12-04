@@ -236,9 +236,19 @@ chrome.windows?.onFocusChanged?.addListener(windowId => {
     if (attempt.pending && windowId !== attempt.sourceWindowId && windowId !== attempt.revealWindowId) attempt.revealCancelled = true;
   }
 });
+function isOwnInspector(url: string | undefined): boolean {
+  if (!url) return false;
+  try {
+    const candidate = new URL(url);
+    const inspector = new URL(chrome.runtime.getURL('index.html'));
+    return candidate.protocol === inspector.protocol && candidate.host === inspector.host && candidate.pathname === inspector.pathname;
+  } catch { return false; }
+}
 chrome.action.onClicked.addListener(tab => {
   console.info('[ClearView] Toolbar action received.');
   if (typeof tab.id !== 'number' || !Number.isSafeInteger(tab.id) || tab.id < 0) return;
+  // Keep the existing report. Its targetTabId is not a new source-page gesture.
+  if (isOwnInspector(tab.url)) return;
   if (attempts.get(tab.id)?.pending) return;
   const attempt: OpeningAttempt = { tabId: tab.id, pending: true, sourceWindowId: tab.windowId };
   attempts.set(tab.id, attempt);

@@ -357,7 +357,7 @@ try {
   check('Restore returns captured source properties after the explicit financial change', JSON.stringify(before) === JSON.stringify(await sourceState()) && await source.locator('[data-clearview-badge]').count() === 0, { comparedTargets: before.length });
 
   await inspector.locator('.filters [data-filter="money"]').click();
-  receipt.repeatedToolbar = { sourceTabId, scope: 'Observed deliveries, reveal marker and native status settlement; private controller pending state is not observed.' };
+  receipt.repeatedToolbar = { sourceTabId, scope: 'Two sequential source-page deliveries after each inspector reveal and native status settlement; private controller pending state is not observed.', openings: [] };
   const statusMethods = ['setPopup', 'setBadgeText', 'setTitle'];
   await until(async () => {
     const observation = receipt.repeatedToolbar.initialObservation = await toolbarObservation();
@@ -378,19 +378,24 @@ try {
     const finish = end.statusByTab[sourceTabId]?.[method] ?? start;
     return [method, { started: finish.started - start.started, fulfilled: finish.fulfilled - start.fulfilled, rejected: finish.rejected - start.rejected }];
   }));
-  await toolbar(source);
-  await toolbar(source);
-  await until(async () => {
-    const end = receipt.repeatedToolbar.after = await toolbarObservation();
-    if (!end.available) return false;
-    const delivered = (end.deliveredByTab[sourceTabId] ?? 0) - (repeatedStart.deliveredByTab[sourceTabId] ?? 0);
-    const attempts = (end.sidePanelAttemptsByTab[sourceTabId] ?? 0) - (repeatedStart.sidePanelAttemptsByTab[sourceTabId] ?? 0);
-    const reveals = end.acceptedInspectorReveals - repeatedStart.acceptedInspectorReveals;
-    const settled = Object.values(statusDelta(end)).every(counts => counts.started === attempts && counts.fulfilled === attempts && counts.rejected === 0);
-    const active = end.tabs.find(tab => tab.id === originalInspectorTabs[0].id && tab.active);
-    return delivered >= 2 && attempts >= 1 && reveals === attempts && settled && active
-      && end.windows.some(window => window.id === active.windowId && window.focused);
-  }, 'both toolbar deliveries, inspector reveal and native status settlement');
+  // A source click activates the inspector. Finish that reveal before bringing
+  // the source forward again; otherwise a later gesture may reach the inspector.
+  // Same-source in-flight coalescing remains covered by the background unit test.
+  for (let opening = 1; opening <= 2; opening += 1) {
+    await toolbar(source);
+    await until(async () => {
+      const end = receipt.repeatedToolbar.after = await toolbarObservation();
+      if (!end.available) return false;
+      const delivered = (end.deliveredByTab[sourceTabId] ?? 0) - (repeatedStart.deliveredByTab[sourceTabId] ?? 0);
+      const attempts = (end.sidePanelAttemptsByTab[sourceTabId] ?? 0) - (repeatedStart.sidePanelAttemptsByTab[sourceTabId] ?? 0);
+      const reveals = end.acceptedInspectorReveals - repeatedStart.acceptedInspectorReveals;
+      const settled = Object.values(statusDelta(end)).every(counts => counts.started === opening && counts.fulfilled === opening && counts.rejected === 0);
+      const active = end.tabs.find(tab => tab.id === originalInspectorTabs[0].id && tab.active);
+      return delivered === opening && attempts === opening && reveals === opening && settled && active
+        && end.windows.some(window => window.id === active.windowId && window.focused);
+    }, `source toolbar delivery ${opening}, inspector reveal and native status settlement`);
+    receipt.repeatedToolbar.openings.push(receipt.repeatedToolbar.after);
+  }
   const repeatedEnd = receipt.repeatedToolbar.after;
   const inspectorTabs = repeatedEnd.tabs.filter(tab => tab.url === inspectorUrl);
   const delivered = (repeatedEnd.deliveredByTab[sourceTabId] ?? 0) - (repeatedStart.deliveredByTab[sourceTabId] ?? 0);
@@ -399,17 +404,43 @@ try {
   const reportUnchanged = repeatedReport === await inspector.evaluate(() => JSON.stringify(globalThis.clearviewHarnessLastReport));
   const sourceUnchanged = JSON.stringify(repeatedSource) === JSON.stringify(await sourceState());
   Object.assign(receipt.repeatedToolbar, { delivered, acceptedOpeningAttempts: attempts, acceptedInspectorReveals: reveals, statusDelta: statusDelta(repeatedEnd), reportUnchanged, sourceUnchanged });
-  // A same-source gesture may share an opening that is still pending. Both real
-  // deliveries must arrive, but the controller may accept one or two openings.
   check('Repeated toolbar actions reuse the same bound report and preserve its filter', delivered === 2
     && repeatedEnd.productDeliveries - repeatedStart.productDeliveries === 2
-    && attempts >= 1 && attempts <= 2 && reveals === attempts
+    && attempts === 2 && reveals === attempts
     && Object.values(statusDelta(repeatedEnd)).every(counts => counts.started === attempts && counts.fulfilled === attempts && counts.rejected === 0)
     && inspectorTabs.length === 1 && inspectorTabs[0].id === originalInspectorTabs[0].id
     && inspectorTabs[0].active && repeatedEnd.windows.some(window => window.id === inspectorTabs[0].windowId && window.focused)
     && inspector.url() === inspectorUrl && Number(new URL(inspector.url()).searchParams.get('targetTabId')) === sourceTabId
     && reportUnchanged && sourceUnchanged
     && await inspector.locator('.filters [data-filter="money"]').getAttribute('aria-pressed') === 'true', receipt.repeatedToolbar);
+
+  const ownInspectorId = inspectorTabs[0].id;
+  const ownBefore = await toolbarObservation();
+  const ownRequestsBefore = await inspector.evaluate(() => JSON.stringify(globalThis.clearviewHarnessRequests));
+  receipt.ownInspectorToolbar = { before: ownBefore, inspectorTabId: ownInspectorId, sourceTabId };
+  await toolbar(inspector);
+  await until(async () => {
+    const end = receipt.ownInspectorToolbar.after = await toolbarObservation();
+    return end.available && (end.deliveredByTab[ownInspectorId] ?? 0) - (ownBefore.deliveredByTab[ownInspectorId] ?? 0) === 1;
+  }, 'toolbar delivery to the already-open inspector');
+  const ownEnd = receipt.ownInspectorToolbar.after;
+  const allInspectorTabs = ownEnd.tabs.filter(tab => {
+    if (!tab.url) return false;
+    const url = new URL(tab.url);
+    return url.protocol === 'chrome-extension:' && url.hostname === extension.id && url.pathname === '/index.html';
+  });
+  check('Clicking ClearView on its own inspector preserves the source-bound report without a nested inspector',
+    ownEnd.productDeliveries - ownBefore.productDeliveries === 1
+    && ownEnd.sidePanelAttempts === ownBefore.sidePanelAttempts
+    && ownEnd.acceptedInspectorReveals === ownBefore.acceptedInspectorReveals
+    && JSON.stringify(ownEnd.statusByTab) === JSON.stringify(ownBefore.statusByTab)
+    && allInspectorTabs.length === 1 && allInspectorTabs[0].id === ownInspectorId
+    && allInspectorTabs[0].active && ownEnd.windows.some(window => window.id === allInspectorTabs[0].windowId && window.focused)
+    && inspector.url() === inspectorUrl
+    && repeatedReport === await inspector.evaluate(() => JSON.stringify(globalThis.clearviewHarnessLastReport))
+    && ownRequestsBefore === await inspector.evaluate(() => JSON.stringify(globalThis.clearviewHarnessRequests))
+    && JSON.stringify(repeatedSource) === JSON.stringify(await sourceState())
+    && await inspector.locator('.filters [data-filter="money"]').getAttribute('aria-pressed') === 'true', receipt.ownInspectorToolbar);
   const unrelated = await context.newPage();
   await unrelated.goto(`${origin}/?standalone=utility`);
   await inspector.bringToFront();

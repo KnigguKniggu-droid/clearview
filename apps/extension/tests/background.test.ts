@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 let openPanel: ReturnType<typeof vi.fn>;
 let createTab: ReturnType<typeof vi.fn>;
-let clicked: (tab: { id?: number; windowId?: number }) => void;
+let clicked: (tab: { id?: number; windowId?: number; url?: string }) => void;
 let activated: (info: { tabId: number; windowId: number }) => void;
 let windowFocused: (windowId: number) => void;
 let removed: (tabId: number) => void;
@@ -52,6 +52,64 @@ it('does not open an inspector without a valid source tab', () => {
   clicked({});
   expect(openPanel).not.toHaveBeenCalled();
   expect(createTab).not.toHaveBeenCalled();
+});
+
+describe('own inspector toolbar', () => {
+  it.each([
+    'chrome-extension://test/index.html?targetTabId=17',
+    'chrome-extension://test/index.html',
+    'chrome-extension://test/index.html?targetTabId=not-a-tab',
+    'chrome-extension://test/index.html?targetTabId=-1',
+    'chrome-extension://test/index.html?targetTabId=17&presentation=popup#help'
+  ])('leaves its own inspector unchanged for %s', url => {
+    clicked({ id: 90, windowId: 5, url });
+    expect(openPanel).not.toHaveBeenCalled();
+    expect(createTab).not.toHaveBeenCalled();
+    expect(chrome.tabs.query).not.toHaveBeenCalled();
+    expect(chrome.tabs.get).not.toHaveBeenCalled();
+    expect(chrome.tabs.update).not.toHaveBeenCalled();
+    expect(chrome.windows.update).not.toHaveBeenCalled();
+    expect(chrome.action.setPopup).not.toHaveBeenCalled();
+    expect(chrome.action.setTitle).not.toHaveBeenCalled();
+    expect(chrome.action.setBadgeText).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    'https://test/index.html?targetTabId=17',
+    'chrome-extension://another/index.html?targetTabId=17',
+    'chrome-extension://test.example/index.html?targetTabId=17',
+    'chrome-extension://test/settings.html?targetTabId=17',
+    'chrome-extension://test/index.html/child?targetTabId=17'
+  ])('keeps the normal source-opening path for %s', async url => {
+    clicked({ id: 17, url });
+    expect(openPanel).toHaveBeenCalledWith({ tabId: 17 });
+    await vi.waitFor(() => expect(chrome.action.setTitle).toHaveBeenCalledWith({ tabId: 17, title: 'Open ClearView for this page' }));
+    expect(createTab).not.toHaveBeenCalled();
+  });
+
+  it('does not follow targetTabId or discard the existing source binding', async () => {
+    openPanel.mockRejectedValue(new Error('Side panel unavailable'));
+    clicked({ id: 17, url: 'https://billing.test/' });
+    await vi.waitFor(() => expect(chrome.action.setTitle).toHaveBeenCalledWith({ tabId: 17, title: 'Open ClearView for this page' }));
+    vi.clearAllMocks();
+
+    clicked({ id: 90, windowId: 5, url: 'chrome-extension://test/index.html?targetTabId=17' });
+    expect(openPanel).not.toHaveBeenCalled();
+    expect(createTab).not.toHaveBeenCalled();
+    expect(chrome.tabs.query).not.toHaveBeenCalled();
+    expect(chrome.tabs.get).not.toHaveBeenCalled();
+    expect(chrome.tabs.update).not.toHaveBeenCalled();
+    expect(chrome.windows.update).not.toHaveBeenCalled();
+    expect(chrome.action.setPopup).not.toHaveBeenCalled();
+    expect(chrome.action.setTitle).not.toHaveBeenCalled();
+    expect(chrome.action.setBadgeText).not.toHaveBeenCalled();
+
+    clicked({ id: 17, url: 'https://billing.test/' });
+    await vi.waitFor(() => expect(chrome.windows.update).toHaveBeenCalledWith(5, { focused: true }));
+    expect(openPanel.mock.calls).toEqual([[{ tabId: 17 }]]);
+    expect(chrome.tabs.update).toHaveBeenCalledWith(90, { active: true });
+    expect(createTab).not.toHaveBeenCalled();
+  });
 });
 
 it('focuses the existing fallback inspector for repeated clicks on the same page', async () => {
