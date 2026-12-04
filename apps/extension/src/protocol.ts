@@ -31,6 +31,6 @@ export function isGuardRequest(value: unknown): value is GuardRequest {
   if (request.source !== 'clearview-panel' || !['scan', 'apply', 'revert', 'locate'].includes(String(request.action))) return false;
   if (request.action !== 'scan' && typeof request.documentToken !== 'string') return false;
   if (request.action === 'apply' && (typeof request.reportId !== 'string' || !Array.isArray(request.findingIds) || request.findingIds.length > 10000 || !request.findingIds.every(id => typeof id === 'string'))) return false;
-  if (request.action === 'locate' && (typeof request.clearviewId !== 'string' || !/^cv-\d+$/.test(request.clearviewId))) return false;
+  if (request.action === 'locate' && (typeof request.reportId !== 'string' || request.reportId.length === 0 || typeof request.clearviewId !== 'string' || !/^cv-\d+$/.test(request.clearviewId))) return false;
   return true;
 }

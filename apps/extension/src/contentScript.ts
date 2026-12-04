@@ -109,6 +109,12 @@ if (!guardWindow.__clearviewGuardInstalled) {
           removalEvidence = [];
         }
         if (message.action === 'locate') {
+          // Another inspector can replace the accepted report on this document.
+          // Locate must not adopt that report while retaining the caller's review.
+          if (!lastReport || message.reportId !== reportId) {
+            sendResponse({ ok: false, code: 'STALE_REPORT', error: 'This report does not match the latest scan. Scan this page again before locating a source or using these results.' });
+            return;
+          }
           if (!lastReport?.findings.some(item => item.clearviewId === message.clearviewId) && !lastReport?.financialCommitments.some(item => item.clearviewId === message.clearviewId)) {
             throw new Error('That finding is no longer in this page report. Scan again.');
           }

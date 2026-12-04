@@ -9,7 +9,7 @@ const root = resolve(import.meta.dirname, '../..');
 const extensionPath = resolve(root, 'apps/extension/dist');
 const fixturePath = resolve(import.meta.dirname, 'fixtures/clearview-stale-evidence.html');
 const selectedCase = process.argv.find(value => value.startsWith('--case='))?.slice(7);
-const caseNames = ['cross-origin-permission-recovery', 'reviewed-form-action', 'reviewed-form-method', 'next-form-context', 'applied-recheck-locate', 'applied-price-locate', 'applied-outline-callback-locate'];
+const caseNames = ['cross-origin-permission-recovery', 'superseded-report-locate', 'reviewed-form-action', 'reviewed-form-method', 'next-form-context', 'applied-recheck-locate', 'applied-price-locate', 'applied-outline-callback-locate'];
 if (selectedCase && !caseNames.includes(selectedCase)) throw new Error(`Unknown isolated case: ${selectedCase}`);
 const work = resolve(root, 'work/goal-cycle-29', `extension-stale-${new Date().toISOString().replaceAll(':', '-')}`);
 await mkdir(work, { recursive: true });
@@ -162,7 +162,7 @@ async function runCase(name, callback) {
   if (selectedCase && name !== selectedCase) return;
   note(`CASE ${name}`);
   try { await callback(); receipt.cases.push({ name, completed: true }); }
-  catch (error) { check(`${name}: harness/journey completed`, false, { error: error.stack }); receipt.cases.push({ name, completed: false }); if (panel) await screenshot(`${name}-failure`).catch(() => {}); }
+  catch (error) { check(`${name}: harness/journey completed`, false, { error: error.stack }); receipt.cases.push({ name, completed: false }); if (panel) await screenshot(`${name}-failure`).catch(() => {}); if (error.stopHarness) throw error; }
 }
 try {
   const manifestBytes = await readFile(resolve(extensionPath, 'manifest.json'));
@@ -410,6 +410,183 @@ try {
       } catch (error) {
         probe.status = 'FAIL'; probe.cleanupError = String(error);
         check('Cross-origin: evidence and observer cleanup completed', false, { error: String(error) });
+      }
+    }
+  });
+
+  await runCase('superseded-report-locate', async () => {
+    const probe = receipt.reportIdentity = {
+      status: 'RUNNING', phase: 'panel-scan-a',
+      method: 'One native panel plus one real worker-dispatched second-client Scan; not two native panels. No Apply or Restore.',
+    };
+    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    const requireReport = (name, passed) => {
+      check('Report identity: ' + name, passed);
+      if (!passed) throw new Error('Report identity invariant failed: ' + name);
+    };
+    const identity = () => source.evaluate(() => ({ url: location.href, timeOrigin: performance.timeOrigin }));
+    const view = () => panel.evaluate(`({
+      timestamp:document.querySelector('.scan-snapshot time')?.dateTime??null,
+      heading:document.querySelector('#summary-title')?.textContent??null,
+      reviewHeading:document.querySelector('#repair-title')?.textContent??null,
+      reviewOpen:document.querySelector('#change-review')?.hidden===false,
+      financial:[...document.querySelectorAll('.repair-option[data-rule="DP-001"] input')].map(e=>({checked:e.checked,disabled:e.disabled})),
+      applyDisabled:document.querySelector('.apply-button')?.disabled??null,
+      recovery:!!document.querySelector('.recovery-scan:not(:disabled)'),
+      error:document.querySelector('.error')?.textContent??null
+    })`);
+    let messageStart, observing = false;
+    try {
+      probe.scanA = await openFixture('superseded-report-locate');
+      messageStart = await panel.evaluate('globalThis.cvStaleMessages.length - 1');
+      const scanCall = await panel.evaluate('globalThis.cvStaleMessages.at(-1)');
+      probe.tabId = scanCall.tabId;
+      probe.sourceBefore = await sourceState(); probe.documentBefore = await identity();
+      probe.markupBefore = await source.locator('body').innerHTML();
+      requireReport('accepted A belongs to the actual source and numeric tab', Number.isInteger(probe.tabId)
+        && scanCall.request.action === 'scan' && same(scanCall.response, probe.scanA)
+        && probe.scanA.url === probe.documentBefore.url && !probe.scanA.report.safeModeActive
+        && probe.sourceBefore.first && probe.sourceBefore.events.length === 0 && probe.sourceBefore.submissions === 0);
+      // Select a proposal in the real Review UI, but never apply it to the source.
+      await review(true);
+      probe.viewA = await view();
+      requireReport('A has an explicit financial review selection without a source mutation',
+        probe.viewA.timestamp === probe.scanA.report.timestamp && probe.viewA.reviewOpen
+        && probe.viewA.financial.length === 1 && probe.viewA.financial[0].checked && !probe.viewA.financial[0].disabled
+        && same(await sourceState(), probe.sourceBefore));
+
+      probe.phase = 'second-client-scan-b';
+      let timer;
+      try {
+        probe.secondClient = await Promise.race([
+          worker.evaluate(async ({ tabId, url }) => {
+            const tab = await chrome.tabs.get(tabId);
+            if (tab.id !== tabId || tab.url !== url) throw new Error('Second-client source changed before Scan');
+            const request = { source: 'clearview-panel', action: 'scan' };
+            return { tabId, request, response: await chrome.tabs.sendMessage(tabId, request) };
+          }, { tabId: probe.tabId, url: probe.scanA.url }),
+          new Promise((_, reject) => { timer = setTimeout(() => {
+            const error = new Error('Second-client Scan exceeded the existing 15-second operation budget');
+            error.stopHarness = true; reject(error);
+          }, 15000); }),
+        ]);
+      } finally { clearTimeout(timer); }
+      const scanB = probe.secondClient.response;
+      probe.viewAfterB = await view(); probe.sourceAfterB = await sourceState(); probe.documentAfterB = await identity();
+      probe.markupAfterB = await source.locator('body').innerHTML();
+      requireReport('B is a real new report for the same document', scanB?.ok && probe.secondClient.tabId === probe.tabId
+        && scanB.url === probe.scanA.url && scanB.documentToken === probe.scanA.documentToken
+        && scanB.reportId !== probe.scanA.reportId && scanB.report.timestamp !== probe.scanA.report.timestamp);
+      requireReport('B changes only report identity/time, not evidence or source',
+        same({ ...scanB.report, timestamp: probe.scanA.report.timestamp }, probe.scanA.report)
+        && same(scanB.selectedMonthlyOptionIds, probe.scanA.selectedMonthlyOptionIds)
+        && same(scanB.removedMonthlyOptionIds, probe.scanA.removedMonthlyOptionIds)
+        && same(probe.sourceAfterB, probe.sourceBefore) && same(probe.documentAfterB, probe.documentBefore)
+        && probe.markupAfterB === probe.markupBefore && same(probe.viewAfterB, probe.viewA));
+      const item = probe.scanA.report.financialCommitments.find(value => value.label.includes('Optional support membership'));
+      requireReport('Locate source belongs unchanged to both reports', !!item
+        && same(scanB.report.financialCommitments.find(value => value.id === item.id), item));
+      probe.locateBefore = await source.evaluate(id => {
+        const matches = [...document.querySelectorAll('[data-clearview-id]')].filter(e => e.dataset.clearviewId === id);
+        if (matches.length !== 1 || globalThis.cvReportHighlight) throw new Error('Unique untouched report source required');
+        const element = matches[0], style = element.getAttribute('style'), events = [];
+        let overflow = false;
+        const observer = new MutationObserver(records => {
+          for (const record of records) {
+            if (events.length >= 32) { overflow = true; continue; }
+            events.push({ oldStyle: record.oldValue, style: element.getAttribute('style'),
+              sourceId: element.dataset.clearviewId, connected: element.isConnected,
+              width: element.style.outlineWidth, kind: element.style.outlineStyle,
+              color: element.style.outlineColor, offset: element.style.outlineOffset,
+              priority: element.style.getPropertyPriority('outline') });
+          }
+        });
+        observer.observe(element, { attributes: true, attributeFilter: ['style'], attributeOldValue: true });
+        globalThis.cvReportHighlight = { read: () => ({ sourceId: id, originalStyle: style,
+          finalStyle: element.getAttribute('style'), overflow, events: [...events],
+          sameSource: element.isConnected && [...document.querySelectorAll('[data-clearview-id]')].filter(e => e.dataset.clearviewId === id).length === 1
+            && document.querySelector('[data-clearview-id="' + id + '"]') === element }), disconnect: () => observer.disconnect() };
+        return { sourceId: id, style };
+      }, item.clearviewId);
+      observing = true;
+
+      probe.phase = 'old-a-locate';
+      probe.staleLocate = await locateFirstExtra(probe.scanA.report);
+      probe.staleMessage = await panel.evaluate('globalThis.cvStaleMessages.at(-1)');
+      probe.staleHighlight = await source.evaluate(() => globalThis.cvReportHighlight.read());
+      probe.staleView = await view(); probe.sourceAfterStale = await sourceState();
+      probe.markupAfterStale = await source.locator('body').innerHTML();
+      requireReport('old A request refuses before any observed target highlight',
+        probe.staleMessage.tabId === probe.tabId && probe.staleMessage.request.action === 'locate'
+        && probe.staleMessage.request.reportId === probe.scanA.reportId
+        && probe.staleMessage.request.documentToken === probe.scanA.documentToken
+        && probe.staleMessage.request.clearviewId === item.clearviewId
+        && same(probe.staleMessage.response, probe.staleLocate)
+        && probe.staleLocate.ok === false && probe.staleLocate.code === 'STALE_REPORT'
+        && probe.staleHighlight.sameSource && !probe.staleHighlight.overflow
+        && probe.staleHighlight.events.length === 0 && probe.staleHighlight.finalStyle === probe.locateBefore.style);
+      requireReport('panel retains A as historical without adopting B or changing the selection',
+        probe.staleView.timestamp === probe.scanA.report.timestamp && probe.staleView.timestamp !== scanB.report.timestamp
+        && /Previous scan/.test(probe.staleView.heading ?? '') && /Previous review/.test(probe.staleView.reviewHeading ?? '')
+        && probe.staleView.recovery && probe.staleView.applyDisabled && probe.staleView.reviewOpen
+        && probe.staleView.financial.length === 1 && probe.staleView.financial[0].checked && probe.staleView.financial[0].disabled
+        && same(probe.sourceAfterStale, probe.sourceBefore) && probe.markupAfterStale === probe.markupBefore);
+      await screenshot('superseded-report-historical');
+
+      probe.phase = 'explicit-recovery-scan';
+      probe.scanC = await messageAction('.recovery-scan', 'scan');
+      probe.recoveryMessage = await panel.evaluate('globalThis.cvStaleMessages.at(-1)');
+      requireReport('explicit recovery carries retained A and accepts fresh C', probe.scanC.ok
+        && probe.recoveryMessage.tabId === probe.tabId && probe.recoveryMessage.request.action === 'scan'
+        && probe.recoveryMessage.request.reportId === probe.scanA.reportId
+        && probe.recoveryMessage.request.documentToken === probe.scanA.documentToken
+        && probe.scanC.documentToken === probe.scanA.documentToken && probe.scanC.url === probe.scanA.url
+        && ![probe.scanA.reportId, scanB.reportId].includes(probe.scanC.reportId)
+        && same({ ...probe.scanC.report, timestamp: probe.scanA.report.timestamp }, probe.scanA.report));
+      await click('.safe-button:not(.active)');
+      await until(() => panel.evaluate('document.querySelector("#change-review")?.hidden===false'), 'fresh report review');
+      probe.freshView = await view();
+      requireReport('fresh review resets financial opt-in without changing the source choice',
+        !probe.freshView.recovery && probe.freshView.timestamp === probe.scanC.report.timestamp
+        && probe.freshView.financial.length === 1 && !probe.freshView.financial[0].checked && !probe.freshView.financial[0].disabled
+        && same(await sourceState(), probe.sourceBefore));
+
+      probe.phase = 'fresh-c-locate';
+      probe.freshLocate = await locateFirstExtra(probe.scanC.report);
+      await until(() => source.evaluate(() => globalThis.cvReportHighlight.read().events.some(event =>
+        event.connected && event.width === '3px' && event.kind === 'solid' && event.color === 'rgb(239, 68, 68)' && event.offset === '4px' && event.priority === 'important')), 'fresh report Locate pulse');
+      await until(() => source.evaluate(() => { const value = globalThis.cvReportHighlight.read(); return value.finalStyle === value.originalStyle; }), 'fresh report Locate cleanup');
+      probe.freshHighlight = await source.evaluate(() => globalThis.cvReportHighlight.read());
+      probe.messages = await panel.evaluate('globalThis.cvStaleMessages.slice(' + messageStart + ')');
+      const last = probe.messages.at(-1);
+      probe.sourceAfter = await sourceState(); probe.documentAfter = await identity(); probe.markupAfter = await source.locator('body').innerHTML();
+      requireReport('fresh Locate preserves C and exact target after real pulse cleanup',
+        probe.freshLocate.ok && probe.freshLocate.reportId === probe.scanC.reportId
+        && probe.freshLocate.documentToken === probe.scanC.documentToken && probe.freshLocate.url === probe.scanC.url
+        && same(probe.freshLocate.report, probe.scanC.report) && probe.freshHighlight.sameSource && !probe.freshHighlight.overflow
+        && probe.freshHighlight.finalStyle === probe.locateBefore.style
+        && same(probe.sourceAfter, probe.sourceBefore) && same(probe.documentAfter, probe.documentBefore)
+        && probe.markupAfter === probe.markupBefore);
+      requireReport('only explicit panel Scan, stale Locate, recovery Scan and fresh Locate',
+        same(probe.messages.map(value => value.request.action), ['scan', 'locate', 'scan', 'locate'])
+        && probe.messages.every(value => value.tabId === probe.tabId && !value.error)
+        && last.request.reportId === probe.scanC.reportId && last.request.documentToken === probe.scanC.documentToken
+        && last.request.clearviewId === item.clearviewId && same(last.response, probe.freshLocate));
+      await screenshot('superseded-report-recovered');
+      probe.status = 'PASS'; probe.phase = 'complete';
+    } catch (error) {
+      probe.status = 'FAIL'; probe.error = { name: error.name, message: error.message, stack: error.stack };
+      throw error;
+    } finally {
+      try {
+        if (messageStart !== undefined) probe.messages = await panel.evaluate('globalThis.cvStaleMessages.slice(' + messageStart + ')');
+        if (observing) probe.finalHighlight = await source.evaluate(() => {
+          const observer = globalThis.cvReportHighlight;
+          observer.disconnect(); const result = observer.read(); delete globalThis.cvReportHighlight; return result;
+        });
+      } catch (error) {
+        probe.status = 'FAIL'; probe.cleanupError = String(error);
+        error.stopHarness = true; throw error;
       }
     }
   });

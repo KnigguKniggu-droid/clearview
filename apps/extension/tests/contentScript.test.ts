@@ -146,7 +146,7 @@ describe('loading readiness', () => {
       const scan = await request({ source: 'clearview-panel', action: 'scan' });
       if (!scan.ok) throw new Error(scan.error);
       await withState('complete', async () => {
-        const locate = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, clearviewId: scan.report.findings[0].clearviewId });
+        const locate = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, reportId: scan.reportId, clearviewId: scan.report.findings[0].clearviewId });
         expect(locate).toMatchObject({ ok: true, pageLoading: true, reportId: scan.reportId });
         if (!locate.ok) throw new Error(locate.error);
         expect(locate.report).toBe(scan.report);
@@ -166,7 +166,7 @@ describe('loading readiness', () => {
     body.remove();
     try { expect(await request({ source: 'clearview-panel', action: 'scan' })).toMatchObject({ ok: false, code: 'PAGE_NOT_READY' }); }
     finally { document.documentElement.append(body); }
-    const locate = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, clearviewId: scan.report.findings[0].clearviewId });
+    const locate = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, reportId: scan.reportId, clearviewId: scan.report.findings[0].clearviewId });
     expect(locate).toMatchObject({ ok: true, reportId: scan.reportId });
     if (!locate.ok) throw new Error(locate.error);
     expect(locate.report).toBe(scan.report);
@@ -198,9 +198,18 @@ describe('extension boundary', () => {
     const reply = vi.fn();
     expect(listener({ source: 'clearview-panel', action: 'scan' }, { id: 'other-extension' }, reply)).toBe(false);
     expect(listener({ source: 'site', action: 'apply' }, { id: extensionId }, reply)).toBe(false);
-    expect(isGuardRequest({ source: 'clearview-panel', action: 'locate', documentToken: 'a', clearviewId: '[onclick]' })).toBe(false);
+    expect(isGuardRequest({ source: 'clearview-panel', action: 'locate', documentToken: 'a', reportId: 'current-report', clearviewId: '[onclick]' })).toBe(false);
     expect(isGuardRequest({ source: 'clearview-panel', action: 'apply' })).toBe(false);
     expect(reply).not.toHaveBeenCalled();
+  });
+
+  it.each([undefined, null, '', 42])('rejects a missing or invalid Locate report ID (%s) without accepting the command', reportId => {
+    const message = { source: 'clearview-panel', action: 'locate', documentToken: 'document', reportId, clearviewId: 'cv-1' };
+    const reply = vi.fn();
+    expect(isGuardRequest(message)).toBe(false);
+    expect(listener(message, { id: extensionId }, reply)).toBe(false);
+    expect(reply).not.toHaveBeenCalled();
+    expect(isGuardRequest({ ...message, reportId: 'current-report' })).toBe(true);
   });
 
   it('does not register a duplicate content listener after repeat injection', async () => {
@@ -243,10 +252,10 @@ describe('extension boundary', () => {
   it('locates only an id from the current report', async () => {
     const scan = await request({ source: 'clearview-panel', action: 'scan' });
     if (!scan.ok) throw new Error(scan.error);
-    const missing = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, clearviewId: 'cv-999999' });
+    const missing = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, reportId: scan.reportId, clearviewId: 'cv-999999' });
     expect(missing.ok).toBe(false);
     const id = scan.report.findings[0].clearviewId;
-    const locate = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, clearviewId: id });
+    const locate = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, reportId: scan.reportId, clearviewId: id });
     expect(locate.ok).toBe(true);
     expect((document.querySelector(`[data-clearview-id="${id}"]`) as HTMLElement).style.outline).toContain('3px');
   });
@@ -307,7 +316,7 @@ describe('extension boundary', () => {
     replacement.setAttribute('data-clearview-id', id);
     replacement.textContent = 'Unrelated replacement';
     document.body.prepend(replacement);
-    const result = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, clearviewId: id });
+    const result = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, reportId: scan.reportId, clearviewId: id });
     expect(result).toMatchObject({ ok: false, code: 'STALE_REPORT' });
     expect(replacement.style.outline).toBe('');
   });
@@ -407,7 +416,7 @@ describe('extension boundary', () => {
   it('keeps Locate separate from a report refresh', async () => {
     const scan = await request({ source: 'clearview-panel', action: 'scan' });
     if (!scan.ok) throw new Error(scan.error);
-    const result = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, clearviewId: scan.report.findings[0].clearviewId });
+    const result = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, reportId: scan.reportId, clearviewId: scan.report.findings[0].clearviewId });
     if (!result.ok) throw new Error(result.error);
     expect(result.reportId).toBe(scan.reportId);
     expect(result.report).toBe(scan.report);
@@ -540,7 +549,7 @@ describe('extension boundary', () => {
     expect(apply.removedMonthlyOptionIds).toHaveLength(1);
     const label = document.querySelector('label')!;
     label.lastChild!.textContent = ' Monthly membership $59.99/mo';
-    const located = await request({ source: 'clearview-panel', action: 'locate', documentToken: apply.documentToken, clearviewId: apply.report.financialCommitments[0].clearviewId });
+    const located = await request({ source: 'clearview-panel', action: 'locate', documentToken: apply.documentToken, reportId: apply.reportId, clearviewId: apply.report.financialCommitments[0].clearviewId });
     expect(located).toMatchObject({ ok: false, code: 'STALE_REPORT' });
     expect(label.style.outline).toBe('');
     const current = await request({ source: 'clearview-panel', action: 'scan' });
@@ -548,7 +557,7 @@ describe('extension boundary', () => {
     expect(current.removedMonthlyOptionIds).toEqual([]);
     expect(current.report.financialCommitments[0].numericValue).toBe(59.99);
     expect(current.reportId).not.toBe(apply.reportId);
-    const freshLocate = await request({ source: 'clearview-panel', action: 'locate', documentToken: current.documentToken, clearviewId: current.report.financialCommitments[0].clearviewId });
+    const freshLocate = await request({ source: 'clearview-panel', action: 'locate', documentToken: current.documentToken, reportId: current.reportId, clearviewId: current.report.financialCommitments[0].clearviewId });
     if (!freshLocate.ok) throw new Error(freshLocate.error);
     expect(freshLocate.report).toBe(current.report);
     expect(freshLocate.reportId).toBe(current.reportId);
@@ -566,7 +575,7 @@ describe('extension boundary', () => {
     checkbox.checked = true;
     checkbox.dispatchEvent(new Event('input', { bubbles: true }));
     checkbox.dispatchEvent(new Event('change', { bubbles: true }));
-    const located = await request({ source: 'clearview-panel', action: 'locate', documentToken: apply.documentToken, clearviewId: apply.report.financialCommitments[0].clearviewId });
+    const located = await request({ source: 'clearview-panel', action: 'locate', documentToken: apply.documentToken, reportId: apply.reportId, clearviewId: apply.report.financialCommitments[0].clearviewId });
     expect(located).toMatchObject({ ok: false, code: 'STALE_REPORT' });
     expect(checkbox.checked).toBe(true);
     expect(document.querySelector('label')!.style.outline).toBe('');
@@ -586,7 +595,7 @@ describe('extension boundary', () => {
     const scan = await request({ source: 'clearview-panel', action: 'scan' });
     if (!scan.ok) throw new Error(scan.error);
     window.history.pushState(null, '', '/different-checkout');
-    const located = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, clearviewId: scan.report.findings[0].clearviewId });
+    const located = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, reportId: scan.reportId, clearviewId: scan.report.findings[0].clearviewId });
     expect(located).toMatchObject({ ok: false, code: 'STALE_REPORT' });
     expect(document.querySelector<HTMLInputElement>('input[type=checkbox]')!.checked).toBe(true);
   });
@@ -605,7 +614,7 @@ describe('extension boundary', () => {
     expect(apply.report.repairState).toBe('active');
     expect(field.getAttribute('aria-label')).toBe('Account number');
     form.setAttribute('action', '/changed-checkout');
-    const located = await request({ source: 'clearview-panel', action: 'locate', documentToken: apply.documentToken, clearviewId: apply.report.financialCommitments[0].clearviewId });
+    const located = await request({ source: 'clearview-panel', action: 'locate', documentToken: apply.documentToken, reportId: apply.reportId, clearviewId: apply.report.financialCommitments[0].clearviewId });
     expect(located).toMatchObject({ ok: false, code: 'STALE_REPORT' });
     expect(checkbox.checked).toBe(false);
     expect(field.getAttribute('aria-label')).toBe('Account number');
@@ -714,13 +723,13 @@ describe('extension boundary', () => {
     if (!scan.ok) throw new Error(scan.error);
     const apply = await request({ source: 'clearview-panel', action: 'apply', documentToken: scan.documentToken, reportId: scan.reportId, findingIds: scan.report.findings.filter(item => item.ruleId === 'DP-001').map(item => item.id) });
     if (!apply.ok) throw new Error(apply.error);
-    const located = await request({ source: 'clearview-panel', action: 'locate', documentToken: apply.documentToken, clearviewId: apply.report.financialCommitments[0].clearviewId });
+    const located = await request({ source: 'clearview-panel', action: 'locate', documentToken: apply.documentToken, reportId: apply.reportId, clearviewId: apply.report.financialCommitments[0].clearviewId });
     if (!located.ok) throw new Error(located.error);
     expect(located.report).toBe(apply.report);
     expect(located.reportId).toBe(apply.reportId);
     expect(located.removedMonthlyOptionIds).toEqual(apply.removedMonthlyOptionIds);
     expect(located.report.repairState).toBe('active');
-    const repeated = await request({ source: 'clearview-panel', action: 'locate', documentToken: apply.documentToken, clearviewId: apply.report.financialCommitments[0].clearviewId });
+    const repeated = await request({ source: 'clearview-panel', action: 'locate', documentToken: apply.documentToken, reportId: apply.reportId, clearviewId: apply.report.financialCommitments[0].clearviewId });
     if (!repeated.ok) throw new Error(repeated.error);
     expect(repeated.report).toBe(apply.report);
     expect(repeated.reportId).toBe(apply.reportId);
@@ -750,7 +759,7 @@ describe('extension boundary', () => {
     expect(source.dataset.clearviewId).toBe(apply.report.financialCommitments[0].clearviewId);
     expect(apply.report.summary.totalRecurringMonthly).toBe(0);
     armed = true;
-    const located = await request({ source: 'clearview-panel', action: 'locate', documentToken: apply.documentToken, clearviewId: source.dataset.clearviewId });
+    const located = await request({ source: 'clearview-panel', action: 'locate', documentToken: apply.documentToken, reportId: apply.reportId, clearviewId: source.dataset.clearviewId });
     expect(armed).toBe(false);
     expect(located).toMatchObject({ ok: false, code: 'STALE_REPORT' });
     expect(apply.report.repairState).toBe('active');
@@ -764,7 +773,7 @@ describe('extension boundary', () => {
     if (!scan.ok) throw new Error(scan.error);
     expect(scan.report.findings.some(item => item.ruleId === 'DP-004' && !item.isAutoRepairable)).toBe(true);
     document.querySelector('[data-countdown]')!.textContent = 'Offer ends in 08:59';
-    const located = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, clearviewId: scan.report.financialCommitments[0].clearviewId });
+    const located = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, reportId: scan.reportId, clearviewId: scan.report.financialCommitments[0].clearviewId });
     if (!located.ok) throw new Error(located.error);
     expect(located.report).toBe(scan.report);
     expect(located.reportId).toBe(scan.reportId);
