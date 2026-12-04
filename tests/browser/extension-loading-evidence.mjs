@@ -5,6 +5,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { chromium } from '@playwright/test';
 import { extensionIdentity, readExtensionFiles } from '../../scripts/extension-identity.mjs';
+import { measurePanelViewport } from '../../scripts/panel-viewport.mjs';
 
 // CI-only owned fixture. An unfinished image response controls real document loading.
 // No API failure simulation, host permission expansion, Apply, Restore or submission.
@@ -16,7 +17,7 @@ const privateMarker = 'C209_FICTIONAL_PRIVATE_VALUE';
 let viewport = null;
 const limits = { totalMs: 120000, operationMs: 15000, cleanupMs: 15000, jsonBytes: 2 * 1024 * 1024, pngBytes: 2 * 1024 * 1024, pngTotalBytes: 10 * 1024 * 1024, events: 64 };
 const deadline = Date.now() + limits.totalMs;
-const receipt = { status: 'INCOMPLETE', startedAt: new Date().toISOString(), viewport, limits, phases: {}, actions: { toolbar: 0, scan: 0, review: 0, cancel: 0, apply: 0, restore: 0 }, requests: [], scripts: [], checks: [], cleanup: {}, limitations: [
+const receipt = { status: 'INCOMPLETE', startedAt: new Date().toISOString(), viewport, viewportMeasurements: [], limits, phases: {}, actions: { toolbar: 0, scan: 0, review: 0, cancel: 0, apply: 0, restore: 0 }, requests: [], scripts: [], checks: [], cleanup: {}, limitations: [
   'Controlled headless Chromium; lifecycle captures use the measured native panel viewport. Not owner-installed Chrome, physical monitor, speech, comprehension or WCAG certification.',
   'Native/emulated/cleared captures are diagnostic observations. No repeated pixels or compositor cause is required or inferred; the original uncropped images require independent review.',
   'This case covers initial loading, matching completion and a subsequent explicit Scan. It does not prove retained partial-report, unrelated-tab or pending-lookup race behavior.',
@@ -82,12 +83,10 @@ async function click(selector) {
   await panel.send('Input.dispatchMouseEvent', { type: 'mousePressed', ...point, button: 'left', clickCount: 1 });
   await panel.send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...point, button: 'left', clickCount: 1 });
 }
-async function measuredViewport() {
-  const value = await panel.evaluate('({width:innerWidth,height:innerHeight,devicePixelRatio})');
-  assert(Number.isInteger(value.width) && value.width >= 280 && value.width <= 2048, 'Bounded actual panel width');
-  assert(Number.isInteger(value.height) && value.height >= 480 && value.height <= 4096, 'Bounded actual panel height');
-  assert(Number.isFinite(value.devicePixelRatio) && value.devicePixelRatio > 0 && value.devicePixelRatio <= 4, 'Bounded actual pixel scale');
-  return value;
+async function measuredViewport(phase, waitForVisibility = false) {
+  return measurePanelViewport({ phase, waitForVisibility, observations: receipt.viewportMeasurements, deadline, sleep: wait,
+    read: maximum => bounded(() => panel.evaluate('({width:innerWidth,height:innerHeight,devicePixelRatio})'),
+      'panel viewport ' + phase, Math.min(maximum, limits.operationMs)) });
 }
 async function captureBoundary() {
   const dom = await panel.evaluate(`(() => {
@@ -190,6 +189,7 @@ try {
   check('Exact existing permissions', [...manifest.permissions].sort(), ['activeTab', 'scripting', 'sidePanel']);
   for (const key of ['host_permissions', 'optional_permissions', 'optional_host_permissions']) check('No ' + key, manifest[key] ?? [], []);
   receipt.fixtureSha256 = hash(fixture); receipt.harnessSha256 = hash(await readFile(new URL(import.meta.url)));
+  receipt.viewportHelperSha256 = hash(await readFile(new URL('../../scripts/panel-viewport.mjs', import.meta.url)));
   server = createServer((request, response) => {
     event(receipt.requests, { method: request.method, path: request.url });
     if (request.method === 'GET' && request.url === '/fixture') { response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }); response.end(fixture); }
@@ -226,7 +226,7 @@ try {
   panel = await attach(panelTarget.targetId); receipt.panelTargetId = panelTarget.targetId;
   await until(() => panel.evaluate('Boolean(document.querySelector("main .scan-button:not(:disabled)"))'), 'explicit enabled Scan');
   await panel.evaluate('document.fonts.ready');
-  viewport = await measuredViewport(); receipt.viewport = viewport;
+  viewport = await measuredViewport('initial-native', true); receipt.viewport = viewport;
   receipt.visualAcceptance = 'PENDING_INDEPENDENT_IMAGE_REVIEW';
   await panel.evaluate(`(() => {
     globalThis.loadingEvidence={messages:[],injections:[],overflow:false};
@@ -246,12 +246,12 @@ try {
   native.screenshot = await image('capture-native-before.png');
   receipt.captureComparison.stages.push(await json('capture-native-before.json', native));
   await panel.send('Emulation.setDeviceMetricsOverride', { width: 360, height: 1000, deviceScaleFactor: 1, mobile: false });
-  const emulatedViewport = await measuredViewport();
+  const emulatedViewport = await measuredViewport('after-metrics-override');
   const emulated = { label: 'emulated-after-override', requestedViewport: { width: 360, height: 1000, deviceScaleFactor: 1 }, tab: await tabState(), source: await sourceState(), ui: await uiState(), scripts: [...receipt.scripts], viewport: emulatedViewport };
   emulated.screenshot = await image('capture-emulated-1000.png', emulatedViewport);
   receipt.captureComparison.stages.push(await json('capture-emulated.json', emulated));
   await panel.send('Emulation.clearDeviceMetricsOverride');
-  viewport = await measuredViewport(); receipt.viewport = viewport;
+  viewport = await measuredViewport('after-metrics-clear'); receipt.viewport = viewport;
   const cleared = { label: 'native-after-cleared-override', tab: await tabState(), source: await sourceState(), ui: await uiState(), scripts: [...receipt.scripts], viewport };
   cleared.screenshot = await image('capture-native-cleared.png');
   receipt.captureComparison.stages.push(await json('capture-native-cleared.json', cleared));

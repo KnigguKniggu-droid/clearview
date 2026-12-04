@@ -5,6 +5,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { chromium } from '@playwright/test';
 import { extensionIdentity, readExtensionFiles } from '../../scripts/extension-identity.mjs';
+import { measurePanelViewport } from '../../scripts/panel-viewport.mjs';
 
 // CI-only owned fixture. An unfinished image response controls real document loading.
 // No API failure simulation, host permission expansion, Apply, Restore or submission.
@@ -17,7 +18,7 @@ const loadingNote = 'The page was still loading when scanned. These results cove
 let viewport = null;
 const limits = { totalMs: 120000, operationMs: 15000, cleanupMs: 15000, jsonBytes: 2 * 1024 * 1024, pngBytes: 2 * 1024 * 1024, pngTotalBytes: 4 * 1024 * 1024, events: 64 };
 const deadline = Date.now() + limits.totalMs;
-const receipt = { status: 'INCOMPLETE', startedAt: new Date().toISOString(), viewport, limits, phases: {}, actions: { toolbar: 0, scan: 0, exports: 0, review: 0, cancel: 0, apply: 0, restore: 0 }, requests: [], scripts: [], checks: [], cleanup: {}, limitations: [
+const receipt = { status: 'INCOMPLETE', startedAt: new Date().toISOString(), viewport, viewportMeasurements: [], limits, phases: {}, actions: { toolbar: 0, scan: 0, exports: 0, review: 0, cancel: 0, apply: 0, restore: 0 }, requests: [], scripts: [], checks: [], cleanup: {}, limitations: [
   'Controlled headless Chromium; lifecycle captures use the measured native panel viewport. Not owner-installed Chrome, physical monitor, speech, comprehension or WCAG certification.',
   'This case covers a useful partial Scan, matching completion with its report retained, and an explicit completed rescan. Unrelated-tab and pending-lookup races, empty loading shells and indefinitely stalled public sites remain outside this proof.',
   'The real JSON export Blob is observed without replacing the Blob, object URL or download action. Exported report content is checked; successful filesystem delivery is not claimed.',
@@ -84,12 +85,10 @@ async function click(selector) {
   await panel.send('Input.dispatchMouseEvent', { type: 'mousePressed', ...point, button: 'left', clickCount: 1 });
   await panel.send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...point, button: 'left', clickCount: 1 });
 }
-async function measuredViewport() {
-  const value = await panel.evaluate('({width:innerWidth,height:innerHeight,devicePixelRatio})');
-  assert(Number.isInteger(value.width) && value.width >= 280 && value.width <= 2048, 'Bounded actual panel width');
-  assert(Number.isInteger(value.height) && value.height >= 480 && value.height <= 4096, 'Bounded actual panel height');
-  assert(Number.isFinite(value.devicePixelRatio) && value.devicePixelRatio > 0 && value.devicePixelRatio <= 4, 'Bounded actual pixel scale');
-  return value;
+async function measuredViewport(phase, waitForVisibility = false) {
+  return measurePanelViewport({ phase, waitForVisibility, observations: receipt.viewportMeasurements, deadline, sleep: wait,
+    read: maximum => bounded(() => panel.evaluate('({width:innerWidth,height:innerHeight,devicePixelRatio})'),
+      'panel viewport ' + phase, Math.min(maximum, limits.operationMs)) });
 }
 async function captureBoundary() {
   const dom = await panel.evaluate(`(() => {
@@ -223,6 +222,7 @@ try {
   check('Exact existing permissions', [...manifest.permissions].sort(), ['activeTab', 'scripting', 'sidePanel']);
   for (const key of ['host_permissions', 'optional_permissions', 'optional_host_permissions']) check('No ' + key, manifest[key] ?? [], []);
   receipt.fixtureSha256 = hash(fixture); receipt.harnessSha256 = hash(await readFile(new URL(import.meta.url)));
+  receipt.viewportHelperSha256 = hash(await readFile(new URL('../../scripts/panel-viewport.mjs', import.meta.url)));
   server = createServer((request, response) => {
     event(receipt.requests, { method: request.method, path: request.url });
     if (request.method === 'GET' && request.url === '/fixture') { response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }); response.end(fixture); }
@@ -259,7 +259,7 @@ try {
   panel = await attach(panelTarget.targetId); receipt.panelTargetId = panelTarget.targetId;
   await until(() => panel.evaluate('Boolean(document.querySelector("main .scan-button:not(:disabled)"))'), 'explicit enabled Scan');
   await panel.evaluate('document.fonts.ready');
-  viewport = await measuredViewport(); receipt.viewport = viewport;
+  viewport = await measuredViewport('initial-native', true); receipt.viewport = viewport;
   receipt.visualAcceptance = 'PENDING_INDEPENDENT_IMAGE_REVIEW';
   await panel.evaluate(`(() => {
     globalThis.loadingEvidence={messages:[],injections:[],exports:[],overflow:false};
