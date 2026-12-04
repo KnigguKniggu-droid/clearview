@@ -1,0 +1,426 @@
+{
+  "schemaVersion": 1,
+  "cycle": 215,
+  "recordedDate": "2026-12-04",
+  "status": "PUBLISHED_APP_SOURCE_HTTP_PENDING_NATIVE",
+  "sourceRevision": "1740c4b4f56be0ce97252e9a3244005066ac956e",
+  "predecessor": {
+    "cycle": 214,
+    "sourceRevision": "7fe2a151384cb4fc1a3aca7f8c367741374de0ad",
+    "evidence": "../goal-cycle-214/release.json",
+    "separateMainConclusion": "failure",
+    "rejectedWidthAndCause": "UNKNOWN",
+    "originalEvidenceUnchanged": true
+  },
+  "deployment": {
+    "deploymentId": "dpl_B2eMptVgryr8j1mwHg6rmgpM9qQH",
+    "deploymentUrl": "https://clearview-gp8oyetay-kartikeya-lathi.vercel.app",
+    "alias": "https://clearview-brown.vercel.app",
+    "readyState": "READY",
+    "target": "production",
+    "deployExitCode": 0,
+    "inspectExitCode": 0
+  },
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-65dc1d0c7b5e3b39",
+    "payloadSha256": "65dc1d0c7b5e3b39eee18d81f42cb48bc0dadd3818af7d14c937b2be8b0f370e",
+    "sha256": "14ceca1fc466caacc4aa5523fbb2a647f58e39bfae8fa7c27b27911c65ba68e6",
+    "bytes": 470347,
+    "file": "clearview-extension-65dc1d0c7b5e3b39eee18d81f42cb48bc0dadd3818af7d14c937b2be8b0f370e.zip",
+    "publicBytesVerified": true,
+    "ownerInstalledUpdateVerified": false
+  },
+  "featureCi": {
+    "runId": 47432515858,
+    "jobId": 145389183012,
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/47432515858",
+    "sourceRevision": "1740c4b4f56be0ce97252e9a3244005066ac956e",
+    "branch": "codex/review-command-semantics-c182",
+    "attempt": 1,
+    "conclusion": "success",
+    "successfulSteps": 27,
+    "completedAt": "2026-12-04T22:03:21Z",
+    "workspaceTests": 1492,
+    "workspaceBreakdown": {
+      "analyzer": 871,
+      "reporting": 68,
+      "extension": 485,
+      "web": 68,
+      "total": 1492
+    },
+    "deploymentTests": 111,
+    "chromiumTests": 190,
+    "runnerRetriesObserved": false,
+    "specializedReceiptsPassed": 14,
+    "repeatedAnalyzerCoverageCasesNotAdded": 871,
+    "jobLogSha256": "10f4b498e21d9cc7615e705d77cb35e3a53d9b1140e8012a5b665f74ed572061"
+  },
+  "artifacts": [
+    {
+      "id": 15895810615,
+      "name": "verified-build",
+      "bytes": 3363378,
+      "sha256": "86c62c7dc17446ccdcf8844e251661a8831f89c16af0e361636af4ac72c83f09"
+    },
+    {
+      "id": 15893831363,
+      "name": "browser-evidence",
+      "bytes": 28762289,
+      "sha256": "60735ace4d7380c2ebaef2aca5397bd5fe8884ebd7b5c32ce9799627cfedf028"
+    }
+  ],
+  "mainPublication": {
+    "status": "PUBLISHED",
+    "sourceRevision": "1740c4b4f56be0ce97252e9a3244005066ac956e",
+    "normalPushSucceeded": true,
+    "remoteMainAndFeatureMatched": true,
+    "confirmedAt": "2026-12-04T22:09:00Z",
+    "timePrecision": "minute"
+  },
+  "mainFollowUpSnapshot": {
+    "observedAt": "2026-12-04T22:12:22Z",
+    "timePrecision": "second",
+    "terminalVerifyOutcomeClaimed": false,
+    "runs": [
+      {
+        "runId": 47435474170,
+        "name": "Verify ClearView",
+        "sourceRevision": "1740c4b4f56be0ce97252e9a3244005066ac956e",
+        "status": "in_progress",
+        "conclusion": null,
+        "jobId": 145399407948,
+        "completedSteps": 6,
+        "currentSteps": [
+          "Run npx playwright install --with-deps chromium"
+        ]
+      },
+      {
+        "runId": 47435474159,
+        "name": "Public-site extension diagnostic",
+        "sourceRevision": "1740c4b4f56be0ce97252e9a3244005066ac956e",
+        "status": "completed",
+        "conclusion": "failure",
+        "jobId": 145399408177,
+        "completedSteps": 11,
+        "currentSteps": [],
+        "failedSteps": [
+          "Inspect public sites once without repairs"
+        ],
+        "earlierFeatureCauseAssumed": false,
+        "failureBoundary": "Wikipedia current-report-bound Locate: before-highlight / price-evidence",
+        "changedField": "UNKNOWN",
+        "underlyingCause": "UNKNOWN",
+        "evidenceReviewCompletedAt": "2026-12-04T22:14:04.796762+00:00"
+      }
+    ]
+  },
+  "http": {
+    "status": "PASS_HTTP_PENDING_NATIVE",
+    "files": 40,
+    "routes": 8,
+    "expected404s": 3,
+    "requests": 51,
+    "attempts": 51,
+    "retries": 0,
+    "inputsUnchanged": true,
+    "completedAt": "2026-12-04T22:08:40.046Z",
+    "publicVerifierExitCode": 0,
+    "ownedStageServerClosed": true,
+    "receiptSha256": "ec747b85f88e8e9f41eee87723ddb06b1c16e218a516678b17b2e55061344ee6"
+  },
+  "stageIdentity": {
+    "currentFiles": 39,
+    "retainedFiles": 1,
+    "manifestSha256": "312d5843c0fa7d64282a6585805106f049ebfe15354bc3d01647ff53bc66a566",
+    "metadataSha256": "b7b501661ddda399f0723f2e595f6e79ce2bf1dc03b03ef50a9e6b67ed13a024",
+    "stagedHttpReceiptSha256": "2d02c7e5df10f8462aaa5127f3370406d9939bd5ba03e82151f91fac043ae7ae"
+  },
+  "staleDiagnostics": {
+    "status": "PASS_CONTROLLED_REMOTE_CHROMIUM",
+    "checks": 70,
+    "cases": 8,
+    "actualPhaseCategoryCases": [
+      {
+        "case": "superseded-report",
+        "metadata": {
+          "phase": "before-highlight",
+          "category": "report-identity"
+        }
+      },
+      {
+        "case": "recheck",
+        "metadata": {
+          "phase": "before-highlight",
+          "category": "automatic-evidence"
+        }
+      },
+      {
+        "case": "price",
+        "metadata": {
+          "phase": "before-highlight",
+          "category": "price-evidence"
+        }
+      },
+      {
+        "case": "outline-callback",
+        "metadata": {
+          "phase": "after-highlight",
+          "category": "automatic-evidence"
+        }
+      }
+    ],
+    "categoryIsNotCausality": true,
+    "fixedTwoFieldMetadataContainsNoPageValues": true,
+    "publicProjectionRequiresPriorScanRequestBinding": true,
+    "refusalReportAuthorityAndConsentUnchanged": true,
+    "oldReportHistoricalPendingConsentDisabled": true,
+    "freshScanResetsFinancialOptIn": true,
+    "oldLocateNoHighlight": true,
+    "freshLocateExactReportAndNoDiagnostic": true,
+    "sourceMarkupAndDocumentPreserved": true,
+    "receiptSha256": "f096577d82c3b5108f64f1da900d36d596bb8208522d0f7cd53c06498ca4cfc6"
+  },
+  "loading": {
+    "normalChecks": 238,
+    "partialChecks": 205,
+    "normalReceiptSha256": "e149e91ba020fd1db37d9d923538372c446f6627bb78eb2a69fac7cad9b89682",
+    "partialReceiptSha256": "5827681ce79ce07466472c49061ab393a3d4902cca026bab90f5a6140646c70c",
+    "initialNativeViewport": {
+      "width": 360,
+      "height": 865,
+      "devicePixelRatio": 1
+    },
+    "bothInitialAcceptedRead": 1,
+    "zeroSurfaceWaitExercised": false,
+    "earlierC214RejectedWidthAndCause": "UNKNOWN",
+    "normalCompletionNoAutomaticScanOrInjection": true,
+    "partialCompletionKeepsExactReportAndNoNewScanInjection": true,
+    "explicitRescanSameDocumentNewReport": true,
+    "actualExportBlobsCompared": 3,
+    "downloadFileDeliveryVerified": false,
+    "sourceAndFinancialChoicesPreserved": true,
+    "cleanup": {
+      "normal": {
+        "imageResponseEnded": true,
+        "browserClosed": true,
+        "serverClosed": true
+      },
+      "partial": {
+        "imageResponseEnded": true,
+        "browserClosed": true,
+        "serverClosed": true
+      }
+    },
+    "distUnchanged": true,
+    "visualStatus": "SCOPED_ROOT_REVIEW_TWO_CURRENT_ORIGINALS",
+    "scopedImages": [
+      {
+        "state": "loading",
+        "width": 360,
+        "height": 1000,
+        "sha256": "a271979f249061ff24ae640a63df8ff6cd21776f794ef236682a47b2e5bea916"
+      },
+      {
+        "state": "completed-retained-partial-report",
+        "width": 360,
+        "height": 865,
+        "sha256": "09100a86d64444cf1fe4623bc1750035d9f1db8e35d98d0d2da78f029cb12064"
+      }
+    ],
+    "visibleRepeatedLowerStripInReviewedLoadingImage": false,
+    "completedReviewButtonPartlyOutsideViewport": true,
+    "fullCardAllControlsOrNativeAcceptance": false
+  },
+  "publicSiteDiagnostic": {
+    "runId": 47432515740,
+    "jobId": 145389182524,
+    "sourceRevision": "1740c4b4f56be0ce97252e9a3244005066ac956e",
+    "branch": "codex/review-command-semantics-c182",
+    "attempt": 1,
+    "conclusion": "failure",
+    "receiptStatus": "INCOMPLETE",
+    "siteCounts": {
+      "PASS": 5,
+      "UNAVAILABLE": 0,
+      "NOT_VERIFIED": 0,
+      "FAIL": 1,
+      "NOT_ATTEMPTED": 0
+    },
+    "successfulScans": 5,
+    "successfulLocates": 2,
+    "applyRestoreCommands": 0,
+    "bestBuyFailureStage": "readiness",
+    "bestBuyOriginalError": "Timed out: exact source finishes loading before the single Scan",
+    "bestBuyHttpStatus": 200,
+    "bestBuyReadinessSamples": 252,
+    "bestBuyReadinessElapsedMs": 20000,
+    "bestBuyRetainedSnapshots": "initial and final only",
+    "bestBuyInitialAndFinalStates": {
+      "tab": "loading",
+      "document": "interactive"
+    },
+    "bestBuyDispatchedCommands": 0,
+    "staleResponseObserved": false,
+    "newCategoryPathExercised": false,
+    "earlierC210WikipediaCauseResolved": false,
+    "distUnchanged": true,
+    "closeErrorRecorded": false,
+    "explicitBrowserClosedBooleanRecorded": false,
+    "artifact": {
+      "id": 15893660234,
+      "bytes": 3564902,
+      "sha256": "5e9331144b9cb171902cfe76789893191d88eacc222ff6eaf2a81d1b5de4de0f"
+    },
+    "jobLogSha256": "a01f6845237aad9160437e4804f3345ecaa77f1a784971c37b3c90b8962026bf",
+    "receiptSha256": "43a1d6565f410002c4228e92124773bc4cd10a13dc646a015fe6de9e19b8c1d6"
+  },
+  "unpublishedWork": {
+    "cycle": 216,
+    "status": "WORKING_TREE_NOT_DEPLOYED",
+    "buildDetailsMoveToHelpReleased": false,
+    "additionalCaptureDiagnosticsReleased": false,
+    "c215BuildLabelLocation": "header"
+  },
+  "limits": {
+    "ownerInstalledChrome": "NOT_VERIFIED",
+    "physicalMonitor": "NOT_VERIFIED",
+    "screenReaderSpeech": "NOT_VERIFIED",
+    "representativeComprehension": "NOT_VERIFIED",
+    "fullKeyboardTraversal": "NOT_VERIFIED",
+    "fullWcagAaa": "NOT_VERIFIED",
+    "arbitrarySiteReliability": "NOT_VERIFIED",
+    "googleOriginalConversation": "HUMAN_CHECK_PENDING_NO_NEW_CRITIQUE",
+    "media": "Historical private Liam/1080p60 film and separate opening; no new release footage or audiovisual acceptance.",
+    "publicVideoHosting": "PENDING_AUTHORIZATION",
+    "devpostSubmission": "NOT_SUBMITTED",
+    "eligibility": "UNKNOWN",
+    "lateSubmissionPermission": "UNKNOWN"
+  },
+  "evidenceSha256": {
+    "public-http/receipt.json": "ec747b85f88e8e9f41eee87723ddb06b1c16e218a516678b17b2e55061344ee6",
+    "staged-http/receipt.json": "2d02c7e5df10f8462aaa5127f3370406d9939bd5ba03e82151f91fac043ae7ae",
+    "VERCEL_DEPLOY.log": "1f5cb0a1bf0fcdcc0ebc1b32eb130c02265dba484f7df59ebaf7317951ffa725",
+    "VERCEL_INSPECT.log": "dd82e7bda8cd22f4abbbab958815d1cebfec3f12df624401f05677fcbe7c5071",
+    "ci-review/VERIFY_REVIEW.md": "e0804a1733e3c1b2ae7e16e7d04fdd048e6d28c922d0d0ad6c36992137522e96",
+    "ROOT_LOADING_VISUAL_REVIEW.md": "442613aed5e739f179b8076d4195f5d4a587a3961e3e2fc32860cc68217525a6",
+    "ROOT_PUBLIC_RELEASE_REVIEW.json": "40cf82d2c9bef3d793f212de66a20a1e076db4390d3fed937ed036b7de62002e",
+    "ROOT_STAGE_REVIEW.json": "5f1ae8a5b3d3c345146a22a8d1c40ecce8f91b00b4bf670a1cb34bbb5010f937",
+    "VERIFY_REVIEW.json": "d1361c4857fdf8dd9dd81a3456d3e6eb00bd16fc0d2d6b32d5487936cbd3ed6e",
+    "PUBLIC_DIAGNOSTIC_REVIEW.md": "b8b5bff5f7c8c51710d6d895b5808b347e0de03e925ee62abb71e33252561164",
+    "main-public-diagnostic/MAIN_PUBLIC_DIAGNOSTIC_REVIEW.md": "4dedec99729af745b12f05393d14640be976eff1fabb67ff31215dfdfc45280e"
+  },
+  "reviewProcessLimits": [
+    "The initial optional selected-JSON extraction hit its 16 MiB cap and remains failed; subsequent review read the same verified ZIP in bounded RAM without redownload or cap increase.",
+    "Initial scratch parsing of mixed Vercel progress/JSON failed before writing; the corrected parser retained the complete object and rejected trailing non-whitespace."
+  ],
+  "earlierMainFollowUpSnapshot": {
+    "observedAt": "2026-12-04T22:10:05.097272+00:00",
+    "terminalOutcomeClaimed": false,
+    "runs": [
+      {
+        "runId": 47435474170,
+        "name": "Verify ClearView",
+        "sourceRevision": "1740c4b4f56be0ce97252e9a3244005066ac956e",
+        "status": "in_progress",
+        "conclusion": null,
+        "jobId": 145399407948,
+        "completedSteps": 4,
+        "currentSteps": [
+          "Run npm run verify"
+        ]
+      },
+      {
+        "runId": 47435474159,
+        "name": "Public-site extension diagnostic",
+        "sourceRevision": "1740c4b4f56be0ce97252e9a3244005066ac956e",
+        "status": "in_progress",
+        "conclusion": null,
+        "jobId": 145399408177,
+        "completedSteps": 5,
+        "currentSteps": [
+          "Run npx playwright install --with-deps chromium"
+        ]
+      }
+    ]
+  },
+  "mainPublicSiteDiagnostic": {
+    "runId": 47435474159,
+    "jobId": 145399408177,
+    "sourceRevision": "1740c4b4f56be0ce97252e9a3244005066ac956e",
+    "branch": "main",
+    "attempt": 1,
+    "conclusion": "failure",
+    "receiptStatus": "INCOMPLETE",
+    "completedSteps": 11,
+    "failedStep": "Inspect public sites once without repairs",
+    "reviewedAt": "2026-12-04T22:14:04.796762+00:00",
+    "siteCounts": {
+      "PASS": 5,
+      "UNAVAILABLE": 0,
+      "NOT_VERIFIED": 1,
+      "FAIL": 0,
+      "NOT_ATTEMPTED": 0
+    },
+    "actions": {
+      "navigation": 6,
+      "scan": 6,
+      "locate": 3,
+      "apply": 0,
+      "restore": 0,
+      "rescan": 0
+    },
+    "successfulLocates": 2,
+    "refusedLocates": 1,
+    "wikipedia": {
+      "status": "NOT_VERIFIED",
+      "code": "STALE_REPORT",
+      "originalError": "The page changed after this scan. Scan page again before locating a source or using these results.",
+      "diagnostic": {
+        "phase": "before-highlight",
+        "category": "price-evidence"
+      },
+      "projectionStatus": "CLASSIFIED_NOT_VERIFIED",
+      "exactPriorScanRequestBinding": true,
+      "sourceId": "cv-18",
+      "sameElement": true,
+      "stableDocumentTimeOrigin": true,
+      "highlightMutations": 0,
+      "pulseObserved": false,
+      "originalStyle": null,
+      "finalStyle": null,
+      "replacementReportAbsent": true,
+      "changedField": "UNKNOWN",
+      "underlyingCause": "UNKNOWN",
+      "earlierC210RefusalExplained": false
+    },
+    "bestBuy": {
+      "status": "PASS",
+      "readinessSamples": 232,
+      "readinessElapsedMs": 19052,
+      "actions": [
+        "scan",
+        "locate"
+      ],
+      "locateStatus": "PASS",
+      "pulseObserved": true,
+      "styleRestored": true
+    },
+    "distUnchanged": true,
+    "deadlineAborted": false,
+    "closeErrorRecorded": false,
+    "pngVisualAcceptanceClaimed": false,
+    "artifact": {
+      "id": 15894299711,
+      "bytes": 4368022,
+      "sha256": "27d167dfd64a073ad4e4ab1d9e4c5f2129380484ef797dbf20349399f1a5c5dc"
+    },
+    "jobLogBytes": 55883,
+    "jobLogSha256": "137652acdb3eca19ba801a9c28ac19eff7c527834e8ea61f4aeaa18e20f13f38",
+    "receiptSha256": "298d72af4fc686c1e5dd6d4ab76751aee9e43f43adcbde935e06114e767a4e72",
+    "reviewSha256": "4dedec99729af745b12f05393d14640be976eff1fabb67ff31215dfdfc45280e",
+    "reviewJsonSha256": "0cd1723573afe82896b186c3d45e5da6660f026e8b41e160aa0a28ba156c29f7",
+    "rawWikiMessagesSha256": "b373a750c427e4e02e19beb228784dc537d2ef9f73cb7c75bca75d0e371972eb"
+  }
+}
