@@ -234,7 +234,8 @@ for (const width of [320, 1440]) {
     const screenshotName = 'control-name-certainty-native-explicit.png';
     const screenshotPath = testInfo.outputPath(screenshotName);
     const screenshot = await page.locator(`[data-finding-id="${nativeFindingId}"]`).screenshot({
-      path: screenshotPath, type: 'png', animations: 'disabled',
+      // Preserve input markup: the screenshot tool's default caret hiding adds inline styles.
+      path: screenshotPath, type: 'png', animations: 'disabled', caret: 'initial',
     });
     await testInfo.attach('native-explicit-name-review-card', { path: screenshotPath, contentType: 'image/png' });
     expect(screenshot.byteLength).toBeGreaterThanOrEqual(24);
@@ -256,7 +257,7 @@ for (const width of [320, 1440]) {
       afterCapture,
       visualEvidence: { filename: screenshotName, findingId: nativeFindingId, clearViewSourceId: nativeSourceId,
         bytes: screenshot.byteLength, sha256: createHash('sha256').update(screenshot).digest('hex'),
-        width: screenshotWidth, height: screenshotHeight, animations: 'disabled',
+        width: screenshotWidth, height: screenshotHeight, animations: 'disabled', caret: 'initial',
         sourceUnchangedAfterCapture: true, visualReviewAccepted: false },
       applyRestoreExercised: false, keyboardActivationMeasured: false, sequentialKeyboardTabOrderMeasured: false,
       screenReaderSpeechMeasured: false, nativeOwnerChromeAcceptance: false, fullNameAlgorithmAcceptance: false,
