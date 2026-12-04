@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "cycle": 219,
+  "date": "2026-12-04",
+  "source": "f94e2bb39317baa6834315fde36e5893fdeef6bf",
+  "sourceUrl": "https://github.com/KnigguKniggu-droid/clearview/commit/f94e2bb39317baa6834315fde36e5893fdeef6bf",
+  "status": "DEPLOYED_HTTP_VERIFIED_SOURCE_INCLUDED",
+  "sourcePublication": {
+    "featurePublished": true,
+    "sourceIncludedWithReleaseRecord": true,
+    "separateMainCI": {
+      "status": "NOT_CLAIMED",
+      "runId": null,
+      "jobId": null
+    }
+  },
+  "deployment": {
+    "id": "dpl_BXHyqySJxYZAALK9yWTmFXh8eNdr",
+    "providerUrl": "https://clearview-68k9jsaiv-kartikeya-lathi.vercel.app",
+    "alias": "https://clearview-brown.vercel.app",
+    "readyState": "READY",
+    "target": "production",
+    "providerInspectLogSha256": "552f00bf77fd73c82aef10b39fbdf3a6aa0c5230f5ed9a0d1d12641ddbfd5f70"
+  },
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-de44cecdf5f889df",
+    "payloadSha256": "de44cecdf5f889df9e9f4d26b012fc18a1dd9525a47d975c95f3db70148ef575",
+    "sha256": "c06d37f743eaa96f93519c0bca7af67de51377698b04bfb496dc3ad068a0653f",
+    "bytes": 470373,
+    "file": "clearview-extension-de44cecdf5f889df9e9f4d26b012fc18a1dd9525a47d975c95f3db70148ef575.zip"
+  },
+  "change": {
+    "scope": "Extension Help numbering; existing copy and product behavior preserved",
+    "nativeListMarkers": true,
+    "webApplicationEntryJavaScriptAndCSSUnchangedFromC217": true,
+    "entryAssets": [
+      {
+        "path": "assets/index-Clx2w9EK.js",
+        "bytes": 380749,
+        "sha256": "ce435b0ace473415be6059d9a7959e361164fc0c5bb605cf7b11920c051c0f32",
+        "predecessorSha256": "ce435b0ace473415be6059d9a7959e361164fc0c5bb605cf7b11920c051c0f32"
+      },
+      {
+        "path": "assets/index-BS-cNk6F.css",
+        "bytes": 47720,
+        "sha256": "b0af8343679d305c7c9a34538445ba838e9143e451c48221dc5e539d44b183be",
+        "predecessorSha256": "b0af8343679d305c7c9a34538445ba838e9143e451c48221dc5e539d44b183be"
+      }
+    ],
+    "htmlBytesIdenticalToC217": true,
+    "sameDocumentEquivalenceClaimed": false
+  },
+  "publicHTTP": {
+    "status": "PASS_HTTP_PENDING_NATIVE",
+    "files": 40,
+    "routes": 8,
+    "expected404s": 3,
+    "requests": 51,
+    "attempts": 51,
+    "retries": 0,
+    "failedAttempts": 0,
+    "httpCompletedAt": "2026-12-04T23:39:31.988Z",
+    "completedAt": "2026-12-04T23:39:33.942Z",
+    "inputCount": 7,
+    "inputsUnchanged": true,
+    "nativeWorkflowStatus": "PENDING_NATIVE",
+    "receiptSha256": "9b9216a152888ae644f8d6354d1369ff698d5805854bd7c8147d9a95cda95411"
+  },
+  "ownedStagingServer": {
+    "closed": true,
+    "method": "stdin-stop",
+    "exitCode": 0
+  },
+  "ci": {
+    "runId": 47446613943,
+    "jobId": 145437574519,
+    "source": "f94e2bb39317baa6834315fde36e5893fdeef6bf",
+    "attempt": 1,
+    "branch": "codex/review-command-semantics-c182",
+    "conclusion": "success",
+    "successfulSteps": 28,
+    "jobCompletedAt": "2026-12-04T23:35:30Z",
+    "namedHelpStep": {
+      "name": "Verify native extension Help and support details",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-04T23:28:06Z",
+      "completed_at": "2026-12-04T23:28:08Z"
+    },
+    "workspaceTests": 1492,
+    "workspaceParts": [
+      871,
+      68,
+      485,
+      68
+    ],
+    "deploymentTests": 250,
+    "chromiumTests": 190,
+    "repeatedAnalyzerCoverageNotRecounted": 871,
+    "specializedReceiptFamilies": 15,
+    "actualRetryOrFailureEvidenceFound": false,
+    "logBytes": 457766,
+    "logSha256": "cebda89bc067fa9f65256ad89e653525b004d347003161a4fe3c6598109d6008"
+  },
+  "artifacts": {
+    "verifiedBuild": {
+      "id": 15901367252,
+      "bytes": 3363449,
+      "sha256": "533777a3ffc48ecb513407e63c1eaf32d51d478b1eb671c2dd27818771aae2e4"
+    },
+    "browserEvidence": {
+      "id": 15901601652,
+      "name": "browser-evidence",
+      "size_in_bytes": 29563503,
+      "digest": "sha256:888bb058ad8a4e21a2140f18f71368740ecfa655d4f47d116d0fb9db85878f14"
+    }
+  },
+  "help": {
+    "checks": 13,
+    "originalImagesReviewed": 9,
+    "widths": [
+      320,
+      420,
+      620
+    ],
+    "viewportHeight": 900,
+    "keyboard": {
+      "startingPoint": "Programmatic Scan.focus followed by native Tab",
+      "summaryFocused": true,
+      "outlineWidth": "3px",
+      "outlineStyle": "solid",
+      "targetWidths": [
+        286,
+        386,
+        586
+      ],
+      "targetHeight": 48,
+      "nativeEnterOpenAndClose": true,
+      "wholeToolbarToPanelKeyboardAcceptance": false
+    },
+    "bodyFontPx": 16,
+    "buildFontPx": 14,
+    "scopedTextContrastThreshold": "7:1",
+    "noPageCommandOrReport": true,
+    "recordedMedicalSourceUnchanged": true,
+    "selectedCheckboxPreserved": true,
+    "supportBothAxisFitAfterRealScroll": true,
+    "actualNumberingVisible": true,
+    "allFiveNumbersVisibleIn620ExpandedCapture": true,
+    "narrowerViewportsNeedScroll": true,
+    "denseHelpAndComprehensionRemainOpen": true,
+    "rootVisualStatus": "PASS_BOUNDED_HELP_NUMBERING_AND_SUPPORT_REVIEW",
+    "rootVisualReviewSha256": "ef1e1cf57dcacd505684febe14bfa81bfac9a193c8c731e241c0e1b978d4b335",
+    "imageInventorySha256": "8c03e46ca5c4a262f017b4e668649fe42e06dc7df2c4a8d7d7002eb49bfcd2d3",
+    "summaryReceiptSha256": "4ab1f6509991e69f9672a8ffd76d9f74d0efcdc0fae836fe01e3c1860f3338f7",
+    "runtimeReceiptSha256": "615f62f4660f350dd786596b769854c6a1d272637f94d0897ad5ccb4c93da0f4"
+  },
+  "stage": {
+    "currentFiles": 39,
+    "retainedPredecessorFiles": 1,
+    "manifestSha256": "a8d28a9b8228f92c60b6ee4e7a43bf374995502750a967ad0d4f0931f6c8e48a",
+    "metadataSha256": "1ba54044110c324be230386d91baf6402fd1773f5f069dd4a2825031508d73a8"
+  },
+  "historicalDiagnostics": [
+    {
+      "cycle": 217,
+      "evidence": "../goal-cycle-217/release.json",
+      "runId": 47441829747,
+      "jobId": 145421253185,
+      "outcome": "FAILURE: domcontentloaded navigation timeout before toolbar or Scan",
+      "loadingScanSupport": "UNOBSERVED"
+    },
+    {
+      "cycle": 218,
+      "evidence": "../goal-cycle-218/diagnostic.json",
+      "runId": 47445025971,
+      "jobId": 145432174234,
+      "outcome": "FAILURE: HTTP200 commit; no body within21reads; READINESS_COUNT_EXHAUSTED at9586.369ms before toolbar or Scan",
+      "loadingScanSupport": "UNOBSERVED"
+    }
+  ],
+  "reviewEvidenceSha256": {
+    "independentCIReview": "e0ad3ffc692becd6a78e8b0d2464ea8907820a877c3eec23559fef48fcc4e6e8",
+    "rootStageReview": "1b0c74c8c603a282b0258906f6834a8f265e07fe90538ea1d5c36ab9f8bda13e",
+    "rootPublicReleaseReview": "da089628af5e17075e259473355d81f58556cd61e5341c347f3e0fe278e75640"
+  },
+  "limits": [
+    "No owner-installed Chrome update or native current/predecessor document-workflow acceptance. User must replace unpacked files, Reload, refresh the page and Scan.",
+    "Numbering and scoped keyboard/contrast proof do not establish full keyboard traversal, screen-reader/speech, representative-user comprehension or WCAG AAA conformance.",
+    "No public loading-site diagnostic rerun. Distinct C217/C218 failures and unknown causes remain.",
+    "Other specialized image sets were not freshly audited; captured export Blob equality does not verify downloaded-file delivery.",
+    "Findings are possible issues, not a verified bill or page certification. Financial choices remain explicit; local edits do not cancel subscriptions. Imported reports are read-only.",
+    "Original Google AI review still requires human verification. Historical private Liam/1080p60 media is preserved; current capture and fresh audiovisual acceptance remain pending.",
+    "Public media hosting and Devpost submission remain pending authorization and eligibility confirmation. Deadline passed; late-entry permission UNKNOWN."
+  ]
+}
