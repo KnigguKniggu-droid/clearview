@@ -210,17 +210,9 @@ export function hasImageTextAlternative(element: Element): boolean {
   // An empty alt remains an authored decorative choice. This check does not
   // assess its appropriateness or borrow HTML labels from non-labelable images.
   if (element.hasAttribute('alt') || referencedName(element) || normalize(element.getAttribute('aria-label'))) return true;
-  if (element.hasAttribute('title')) return Boolean(normalize(element.getAttribute('title')));
-
-  // HTML-AAM's caption fallback requires no alt/title and no other non-whitespace
-  // flow content. Support only the simple direct image + caption shape; wrapped
-  // or nested figures remain manual review, not a full AccName implementation.
-  const figure = element.parentElement;
-  if (figure?.tagName !== 'FIGURE' || figure.children.length !== 2) return false;
-  const caption = Array.from(figure.children).find(child => child.tagName === 'FIGCAPTION');
-  if (!caption || Array.from(figure.childNodes).some(node => node !== element && node !== caption
-    && node.nodeType !== 8 && !(node.nodeType === 3 && /^[\t\n\f\r ]*$/.test(node.textContent ?? '')))) return false;
-  return Boolean(descendantName(caption, false, false));
+  // The tested Chromium AX tree did not name an image from its implicit figure
+  // caption. Keep that case manual; explicit caption references are handled above.
+  return Boolean(normalize(element.getAttribute('title')));
 }
 function authoredLabelName(element: Element): string {
   const authoredName = referencedName(element) || normalize(element.getAttribute('aria-label'));

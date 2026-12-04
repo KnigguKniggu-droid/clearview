@@ -30,6 +30,7 @@ for (const width of [320, 1440]) {
         <img id="image-alt" alt="Bill overview">
         <img id="image-decorative" alt="">
         <figure><img id="image-caption"><figcaption>Visit summary</figcaption></figure>
+        <figure><img id="image-explicit-caption" aria-labelledby="image-caption-reference"><figcaption id="image-caption-reference">Visit details</figcaption></figure>
         <img id="image-missing">
         <img id="image-dangling" aria-labelledby="missing-image-reference">
         <span hidden id="image-empty-reference"> </span>
@@ -57,7 +58,7 @@ for (const width of [320, 1440]) {
     const axEvidence: Record<string, unknown> = {};
     try {
       const document = await cdp.send('DOM.getDocument');
-      for (const id of ['image-label', 'image-labelled', 'image-title', 'image-alt', 'image-caption', 'image-empty-fallback', 'image-missing-fallback']) {
+      for (const id of ['image-label', 'image-labelled', 'image-title', 'image-alt', 'image-caption', 'image-explicit-caption', 'image-empty-fallback', 'image-missing-fallback']) {
         const selected = await cdp.send('DOM.querySelector', { nodeId: document.root.nodeId, selector: `#${id}` });
         const described = await cdp.send('DOM.describeNode', { nodeId: selected.nodeId });
         const tree = await cdp.send('Accessibility.getPartialAXTree', { nodeId: selected.nodeId, fetchRelatives: false });
@@ -73,11 +74,14 @@ for (const width of [320, 1440]) {
     for (const [id, ignored] of Object.entries(axIgnored)) expect(ignored, id).toBe(false);
     expect(axNames).toEqual({
       'image-label': 'Account help', 'image-labelled': 'Contact support',
-      'image-title': 'Payment guide', 'image-alt': 'Bill overview', 'image-caption': 'Visit summary',
+      'image-title': 'Payment guide', 'image-alt': 'Bill overview',
+      // Exact C191 AX captures showed that an implicit caption does not name
+      // the image in Chromium. Its source must also remain a manual finding.
+      'image-caption': '', 'image-explicit-caption': 'Visit details',
       'image-empty-fallback': 'Account fallback', 'image-missing-fallback': 'Account recovery',
     });
 
-    const missingIds = ['image-missing', 'image-dangling', 'image-empty', 'image-invalid-label', 'image-private'];
+    const missingIds = ['image-missing', 'image-dangling', 'image-empty', 'image-invalid-label', 'image-private', 'image-caption'];
     const expectedSources = await page.locator('#image-alternative-fixture').evaluate((section, ids) => ids.map(id => {
       const source = section.querySelector(`#${id}`);
       if (!source?.getAttribute('data-clearview-id')) throw new Error(`Missing source identity for ${id}`);

@@ -56,9 +56,11 @@ describe('image text alternatives', () => {
     expect(imageFindings()).toEqual([]);
   });
 
-  it('uses a direct figure caption only for an otherwise empty figure', () => {
+  it('keeps an implicit figure caption in manual review when Chromium exposes no image name', () => {
     document.body.innerHTML = '<figure> \n<img><!-- neutral --><figcaption>A signed <strong>form</strong></figcaption>\n </figure>';
-    expect(imageFindings()).toEqual([]);
+    const findings = imageFindings();
+    expect(findings).toHaveLength(1);
+    expect(findings[0]).toMatchObject({ ruleId: 'WCAG-1.1.1', isAutoRepairable: false });
   });
 
   it.each([
@@ -79,7 +81,7 @@ describe('image text alternatives', () => {
     expect(imageFindings()).toHaveLength(2);
   });
 
-  it('uses explicit caption references even when the automatic figure fallback does not apply', () => {
+  it('accepts an explicit caption reference without borrowing an implicit caption', () => {
     document.body.innerHTML = '<figure><p>Account overview</p><img aria-labelledby="caption"><figcaption id="caption">Signed form</figcaption></figure>';
     expect(imageFindings()).toEqual([]);
   });
