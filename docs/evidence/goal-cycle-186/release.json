@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "recordedDateUtc": "2026-12-04",
+  "cycle": 186,
+  "sourceRevision": "4bad288bb4c0d9c62a25630251ea4f2d49499a0a",
+  "predecessorRevision": "341c02608b1e5cb14c3a25521688f3d79a2a3c9c",
+  "scope": "Plain-language Restore outcome feedback in the web and extension inspectors; per-property counts, financial consent, source binding and rollback behavior retained.",
+  "sourcePublication": {
+    "branch": "codex/review-command-semantics-c182",
+    "sourceCommitPublic": true,
+    "mainCiResultClaimed": false,
+    "scope": "Exact runtime source was publicly available on the recorded feature branch at deployment verification. No main CI result is asserted by this record."
+  },
+  "ci": {
+    "run": 47285281803,
+    "job": 144880358050,
+    "branch": "codex/review-command-semantics-c182",
+    "status": "success",
+    "successfulSteps": 25,
+    "workspaceTests": 1200,
+    "workspaceBreakdown": {
+      "analyzer": 647,
+      "reporting": 68,
+      "extension": 432,
+      "web": 53
+    },
+    "deploymentTests": 29,
+    "browserTests": 174,
+    "analyzerCoverageTestsRepeated": 647,
+    "runnerRetriesObserved": 0,
+    "failureArtifactsObserved": 0,
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/47285281803"
+  },
+  "deployment": {
+    "id": "dpl_EhWxv2f212ZB8WcUJ3FL831XmGS4",
+    "url": "clearview-74wcmfmwd-kartikeya-lathi.vercel.app",
+    "target": "production",
+    "readyState": "READY",
+    "aliases": [
+      "clearview-brown.vercel.app",
+      "clearview-kartikeya-lathi.vercel.app"
+    ]
+  },
+  "publicUrl": "https://clearview-brown.vercel.app/",
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-6ecf7acc0a4818bc",
+    "payloadSha256": "6ecf7acc0a4818bc9583f4cca17f60e7250b9507efc6c8d1c71a73dd4430e536",
+    "sha256": "493e35535b627ae26183e0af9ebababe9b6e5235bfd164958549ef7c37a80786",
+    "bytes": 467408,
+    "file": "clearview-extension-6ecf7acc0a4818bc9583f4cca17f60e7250b9507efc6c8d1c71a73dd4430e536.zip"
+  },
+  "extensionChanged": true,
+  "installedExtensionUpdate": {
+    "olderBuildsRequireUpdatedFilesAndReload": true,
+    "refreshSourcePageAndRescan": true,
+    "ownerInstallationVerified": false
+  },
+  "retainedPredecessorPackage": {
+    "path": "downloads/clearview-extension-e263d1b70e0844de8f1c6bb3f070a7dffa2f88feeec274dd15b18604e366719e.zip",
+    "status": 200,
+    "bytes": 467309,
+    "sha256": "f1a1b558e915e4bec8721f5bf61c7113b56c08ea24cc55240e4f7dab9fe25c6f"
+  },
+  "webJavascript": {
+    "file": "index-WRJuXTzg.js",
+    "bytes": 374873,
+    "sha256": "d87faee7a7ff9d8eaa14c21c628c273c86f990e0d5cb650e5e5a97861e35b57b"
+  },
+  "extensionJavascript": {
+    "file": "index-CZiZPMzK.js",
+    "bytes": 289427,
+    "sha256": "6fa6de17c349044745c483cb8ffee3a2a22711e41e8725b4f183258cb7b60c3d"
+  },
+  "http": {
+    "stagedStatus": "PASS_HTTP_PENDING_NATIVE",
+    "publicStatus": "PASS_HTTP_PENDING_NATIVE",
+    "filesEach": 41,
+    "routesEach": 8,
+    "expectedMissing404Each": 3,
+    "stagedHttpCompletedAt": "2026-12-04T07:12:31.396Z",
+    "publicHttpCompletedAt": "2026-12-04T07:13:08.712Z",
+    "inputsUnchangedEach": true,
+    "nativeWorkflowStatus": "PENDING_NATIVE",
+    "currentAndC182PredecessorEntryAssetsVerified": true,
+    "arbitraryOlderSessionsCovered": false
+  },
+  "stageServer": {
+    "closed": true,
+    "listening": false,
+    "closureReason": "stdin-stop",
+    "closedAt": "2026-12-04T07:12:43.679Z"
+  },
+  "delivery": {
+    "unchangedTextResourcesWithStrictNewlineEquivalence": 4,
+    "otherDeliveryFilesCiIdentical": true,
+    "extensionCiIdentical": true,
+    "inputTreesUnchanged": true,
+    "zipFilesMatchingExtractedExtension": 25
+  },
+  "artifactArchives": [
+    {
+      "name": "browser-evidence",
+      "id": 15816803669,
+      "bytes": 26082904,
+      "sha256": "baf2321e58155a5189e9979bdb380315f22282f251625d8bdceb4d692f5fed22"
+    },
+    {
+      "name": "verified-build",
+      "id": 15816549525,
+      "bytes": 3352526,
+      "sha256": "cc2dbd8f3d0c42f345a07fea6b85f8e24b4316ebe0bbdcf80838687a41198885"
+    }
+  ],
+  "boundedVisualReview": {
+    "status": "NO_VISIBLE_BLOCKER_IN_INSPECTED_REGIONS",
+    "source": "Retained captures from the exact successful CI run",
+    "captureCount": 5,
+    "captures": [
+      {
+        "path": "test-results/contrast-extension-2026-12-04T07-06-25.957Z/panel-applied.png",
+        "bytes": 74082,
+        "sha256": "a16abde2a2d49d443e8b7bb200732afe201e46f7086e36b573130cd7e3b5a75f"
+      },
+      {
+        "path": "test-results/contrast-extension-2026-12-04T07-06-25.957Z/panel-320.png",
+        "bytes": 64691,
+        "sha256": "90cf24aa24e2914313eab3d858d495f248ba01062265e2afb46f83bc05cf37a5"
+      },
+      {
+        "path": "work/extension-fallback/2026-12-04T06-59-44.786Z/medical-popup-applied.png",
+        "bytes": 54497,
+        "sha256": "739fb624c34a9d74d2d91ccc7c7370b438bcf583cc87026e2cd1277b667039c3"
+      },
+      {
+        "path": "work/extension-fallback/2026-12-04T06-59-44.786Z/medical-fallback-applied.png",
+        "bytes": 129148,
+        "sha256": "73f7a1bf942ffbce72e4a09dab1f45a6ab6a1e03631561457d6857d4d1b89f7b"
+      },
+      {
+        "path": "work/extension-fallback/2026-12-04T06-59-44.786Z/medical-popup-initial.png",
+        "bytes": 40349,
+        "sha256": "016c61dc7162ea02d57cebfa04213ccd94c535bd14a8e321626f20117c85672d"
+      }
+    ],
+    "restoreHelpObservedCompleteInAppliedRegions": true,
+    "findings320CaptureShowsRestore": false,
+    "dedicatedDetachedRestoreScreenshotAvailable": false,
+    "measuredContrastClaimed": false,
+    "fullVisualAcceptanceClaimed": false
+  },
+  "nativeCandidate": {
+    "status": "NOT_RUN_C186",
+    "reason": "Human browser verification pending; earlier native results remain historical."
+  },
+  "nativePublic": {
+    "status": "NOT_RUN_C186",
+    "currentAndPredecessorWorkflows": "PENDING_NATIVE"
+  },
+  "googleReview": {
+    "originalConversationRecovered": true,
+    "humanVerification": "PENDING",
+    "newPromptSubmitted": false,
+    "newCritiqueClaimed": false
+  },
+  "limits": [
+    "Owner-installed extension acceptance remains pending.",
+    "Actual screen-reader speech and representative-user comprehension are UNKNOWN.",
+    "C182 native and contrast observations do not establish C186 acceptance.",
+    "Full WCAG/AAA conformance, arbitrary-site reliability and Core Web Vitals are not established.",
+    "Liam 1080p60 private media retains pending listening, continuous playback and small-player review gates.",
+    "Eligibility, late-submission permission, public video hosting and final submission remain unconfirmed or pending."
+  ],
+  "evidenceSha256": {
+    "deployment": "50360c8450901476b8663e54c22e8bcdeedc7641f4be3a6a86d3d9327c9d6def",
+    "stageBindings": "e0bb60b206d11b5a716ebd596ffffc448d9ed655c872bfe0843f1f86a2a7aade",
+    "stagedHttp": "51b0aec46191afbd89cf056c63c1e4e22630f0f546e44957ccbdb5cda2bc150a",
+    "publicHttp": "e2798a2038d6a6373ebca0809745473f1706e85f8820de75bc508000dc55e413",
+    "delivery": "fc2b0d09e5b46b7ea5f4d1a9ddd2723df8aec571e28c49e546f52e20340db5a1",
+    "artifactReview": "f4830a4a7d9c40d526123af28ecb768523a1a7c0ff91a8012a688c6b6bed3b01",
+    "visualReview": "a17bbb741e3ec5b6bb8ab5d237c810938a5c5ad23746495b83ad4cedb6c661ed",
+    "visualCaptureIdentities": "7ee81fa79fa703f8468f221d6c4b52d6976ab74b32e04c61ab1e6700ebf2a6b0",
+    "ciRun": "d9ff1247d8eb88075e9e78598c09efdf039232f8e7eb8539498575720435f1b2",
+    "ciJobs": "4fce4d4f688b82d87f8ec719df544de93c131e1b73fbefe965f9fbd8ce04c095"
+  }
+}
