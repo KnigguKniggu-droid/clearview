@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "recordedDateUtc": "2026-12-04",
+  "sourceRevision": "341c02608b1e5cb14c3a25521688f3d79a2a3c9c",
+  "predecessorRevision": "a4093e4207c30509610cf424e6f2274dc7d11a8c",
+  "scope": "Web Review/Restore command semantics only; existing layout and extension package unchanged.",
+  "ci": {
+    "run": 47279367044,
+    "job": 144860889031,
+    "branch": "codex/review-command-semantics-c182",
+    "status": "success",
+    "successfulSteps": 25,
+    "workspaceTests": 1187,
+    "deploymentTests": 29,
+    "browserTests": 173,
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/47279367044"
+  },
+  "mainCi": {
+    "run": 47280659687,
+    "statusAtDocumentationCheckpoint": "in_progress",
+    "includedInFeatureRunSuccess": false
+  },
+  "deployment": {
+    "id": "dpl_Emj8nthYuYDH1vQfNwddZHSEByZh",
+    "url": "clearview-f3al060pa-kartikeya-lathi.vercel.app",
+    "target": "production",
+    "readyState": "READY",
+    "aliases": [
+      "clearview-brown.vercel.app",
+      "clearview-kartikeya-lathi.vercel.app"
+    ]
+  },
+  "publicUrl": "https://clearview-brown.vercel.app/",
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-e263d1b70e0844de",
+    "payloadSha256": "e263d1b70e0844de8f1c6bb3f070a7dffa2f88feeec274dd15b18604e366719e",
+    "sha256": "f1a1b558e915e4bec8721f5bf61c7113b56c08ea24cc55240e4f7dab9fe25c6f",
+    "bytes": 467309,
+    "file": "clearview-extension-e263d1b70e0844de8f1c6bb3f070a7dffa2f88feeec274dd15b18604e366719e.zip"
+  },
+  "extensionChanged": false,
+  "reinstallRequiredForCurrentBuild": false,
+  "http": {
+    "stagedStatus": "PASS_HTTP_PENDING_NATIVE",
+    "publicStatus": "PASS_HTTP_PENDING_NATIVE",
+    "filesEach": 40,
+    "routesEach": 8,
+    "expectedMissing404Each": 3,
+    "publicHttpCompletedAt": "2026-12-04T06:21:39.485Z",
+    "separateNativeReceipts": true
+  },
+  "delivery": {
+    "unchangedTextResourcesWithStrictNewlineEquivalence": 4,
+    "otherDeliveryFilesCiIdentical": true,
+    "candidateJavascriptMatchesCi": true
+  },
+  "nativeCandidate": {
+    "status": "PASS_OBSERVED_BUILT_NATIVE_COMMAND_FLOW",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "actions": [
+      "Enter opens review",
+      "Escape cancels and returns focus",
+      "Space opens review",
+      "Default nonfinancial Apply",
+      "Keyboard Restore"
+    ],
+    "financialRemovalStartsUnchecked": true,
+    "membershipRemainsChecked": true,
+    "amountsUnchanged": {
+      "oneTimeIdentified": "$334.00",
+      "monthly": "$29.99"
+    },
+    "repairMarkersApplied": 6,
+    "repairMarkersAfterRestore": 0,
+    "sourceMarkupHashRestored": true,
+    "initialFocus": "programmatic",
+    "activation": "native key events"
+  },
+  "nativePublic": {
+    "status": "PASS_PUBLIC_REVIEW_CANCEL_AND_PREDECESSOR_DOWNLOAD",
+    "reviewAndCancellation": true,
+    "applyRestoreRepeated": false,
+    "alreadyOpenPredecessorDocumentRetained": true,
+    "predecessorDownload": {
+      "status": 200,
+      "bytes": 467309,
+      "sha256": "f1a1b558e915e4bec8721f5bf61c7113b56c08ea24cc55240e4f7dab9fe25c6f"
+    }
+  },
+  "retainedBrowserEvidence": {
+    "contrastFrames": 145,
+    "minimumTextContrast": 7.683677009324036,
+    "recomputedRgbRatiosMatch": true,
+    "reviewButtonHeightCssPx": 52,
+    "initialActionAreaY": [
+      686.21875,
+      801.40625
+    ],
+    "initialScrollY": 0,
+    "centerHitTest": true
+  },
+  "limits": [
+    "Actual screen-reader speech UNKNOWN.",
+    "Owner-installed extension acceptance remains pending.",
+    "Full WCAG/AAA conformance and representative-user comprehension are not established.",
+    "Native source markup hashes and DOM states do not inspect event-listener identity.",
+    "Public native Apply/Restore was not repeated in C182.",
+    "Liam 1080p60 private media retains pending listening, continuous playback and small-player review gates.",
+    "Original Google AI conversation review remains pending after signed-out recovery; no replacement conversation or new critique.",
+    "Eligibility, late-submission permission, public video hosting and final submission remain unconfirmed or pending."
+  ],
+  "evidenceSha256": {
+    "deployment": "bd00ced0fab4a91168a7d63e22f022e6a81e46f84043478fb74f8273a7ef267f",
+    "stageBindings": "c94c4e6db0521344ec48d11023ed67f91b2c2967acb3f657719ded0ba972de32",
+    "stagedHttp": "63640bc1b0804bf4f7df60cbd249f625ac5d3d4e14fd60821b74876c808169e5",
+    "publicHttp": "eaca09f546b5e3152ab620ae36a32f1565403acab56534ec59ea6f880f24e85a",
+    "nativeCandidate": "9f4329f3fc99bf6be32a4e40c3128b54201775366da6fe31b74b910fbc469d26",
+    "nativePublic": "dfde9595c91869bde7f6c230cfbf484d30755cbf7cea5f4f3e84dedcc67d3669",
+    "artifactReview": "7c76b72127ad99b86023b5d3a788e2545926ff6c0f130029009f0f86460a2e98"
+  }
+}
