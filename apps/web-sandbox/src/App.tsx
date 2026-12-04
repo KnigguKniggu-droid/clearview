@@ -382,8 +382,14 @@ function Workspace() {
     revertSafeMode(root.current, previous);
     snapshot.current = null; removalEvidence.current = []; setBaseline(null);
     setSelectedSource(null);
-    const conflicts = previous.revertOutcomes.filter(item => item.status === 'conflict').length;
-    scan(); setNotice(conflicts ? 'Reverted owned changes. ' + conflicts + ' newer page changes were preserved.' : 'ClearView changes reverted. Original page state restored.');
+    const counts = { restored: 0, conflict: 0, detached: 0 };
+    for (const outcome of previous.revertOutcomes) counts[outcome.status]++;
+    const restored = counts.restored
+      ? `${counts.restored} recorded ${counts.restored === 1 ? 'property' : 'properties'} restored.`
+      : 'No recorded properties were restored.';
+    const preserved = counts.conflict ? `${counts.conflict} later property ${counts.conflict === 1 ? 'change' : 'changes'} preserved.` : '';
+    const skipped = counts.detached ? `${counts.detached} recorded ${counts.detached === 1 ? 'property' : 'properties'} skipped because ${counts.detached === 1 ? 'its element is' : 'their elements are'} no longer on the page.` : '';
+    scan(); setNotice([restored, preserved, skipped].filter(Boolean).join(' '));
   };
   const locate = (id: string, trigger: HTMLButtonElement, context?: SourceLocateContext) => {
     pendingLocate.current = null; pendingLocateRecovery.current = null;

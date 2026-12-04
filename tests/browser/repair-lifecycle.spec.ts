@@ -101,6 +101,6 @@ test('Restore preserves an unchecked option when the host changes its price afte
   await page.getByRole('button', { name: 'Restore Original Page', exact: true }).click();
   await expect(portal.locator('input[type=checkbox]')).not.toBeChecked();
   await expect(portal.locator('.addon-row b')).toHaveText('$229.99/mo');
-  await expect(page.locator('.session-notice')).toContainText('newer page changes were preserved');
+  await expect(page.locator('.session-notice')).toContainText('1 later property change preserved.');
   await expect(portal.getByPlaceholder('Member ID')).not.toHaveAttribute('aria-label');
 });
