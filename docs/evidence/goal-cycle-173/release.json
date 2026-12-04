@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-04T03:58:12.962Z",
+  "sourceRevision": "78816e7dfcf725d8f2990736f2965395f7acb848",
+  "ci": {
+    "run": 47261378478,
+    "job": 144801377240,
+    "branch": "codex/repair-review-c150",
+    "status": "success",
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/47261378478"
+  },
+  "deployment": {
+    "id": "dpl_4NkxkcZFL432EGyU1UQsgqNjSscu",
+    "readyState": "READY",
+    "target": "production",
+    "url": "clearview-m6dydgthf-kartikeya-lathi.vercel.app",
+    "projectId": "prj_Ft6tv6X2Ue69ktHiWRq9ts1PquCc"
+  },
+  "publicUrl": "https://clearview-brown.vercel.app/",
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-f6e7d8dfea0496e6",
+    "payloadSha256": "f6e7d8dfea0496e6153b5f354863aa02308f0f5c08d25d2b8cf84eec6fa2eaaa",
+    "sha256": "733d0da1cc3f2bb5f643ae69b745c7567df432f67f031ed2f942faf19bf44667",
+    "bytes": 467301,
+    "file": "clearview-extension-f6e7d8dfea0496e6153b5f354863aa02308f0f5c08d25d2b8cf84eec6fa2eaaa.zip"
+  },
+  "checks": {
+    "workspaceTests": 1186,
+    "deploymentTests": 29,
+    "browserTests": 172,
+    "fallbackStatus": "PASS",
+    "fallbackChecks": 42,
+    "httpFiles": 41,
+    "httpRoutes": 8,
+    "missingResource404s": 3
+  },
+  "httpStatus": "PASS_HTTP_PENDING_NATIVE",
+  "separateNativeStatus": "PASS_OBSERVED_PUBLIC_FLOWS",
+  "preservedPredecessorDownload": {
+    "status": 200,
+    "bytes": 467254,
+    "sha256": "d1b5075cb3133cd6dd43cb520beef3cde4d9628f3c3577eb89343e547bd0ba85",
+    "disposition": "attachment; filename=\"clearview-extension.zip\""
+  },
+  "currentDownload": {
+    "status": 200,
+    "bytes": 467301,
+    "sha256": "733d0da1cc3f2bb5f643ae69b745c7567df432f67f031ed2f942faf19bf44667"
+  },
+  "financialRemovalStartsUnchecked": true,
+  "locatedSourceAndBackVisible": true,
+  "returnActionTopCssPx": 8.03125,
+  "returnGeometryStable": true,
+  "registrationProbe": {
+    "status": "PASS_OBSERVED_CONNECTED_BROWSER_REGISTRATION",
+    "cases": 12,
+    "method": "One connected DOM registration-only sample per case. Count only root.querySelectorAll(\"*\") calls during registerReport. Actual auditAria findings and first/last private identities are checked outside the measured interval. No image URL, product scan, change application or timing threshold.",
+    "limitations": [
+      "Single samples with fixed order; no statistical speed or responsiveness claim.",
+      "Counting instrumentation affects duration; fixture creation, detector and identity verification are excluded.",
+      "This ordinary page measurement does not establish extension injection, permissions, full scan latency or repair correctness.",
+      "Empty-alt cases intentionally have no first/last finding; null means not applicable.",
+      "The hosting process verifies frozen bundle hashes before serving. Results are page-owned and are not independently signed."
+    ]
+  },
+  "limits": [
+    "Controlled CI Chromium checks do not prove the owner-installed extension works.",
+    "Native checks cover observed web flows, not all websites or full WCAG conformance.",
+    "Registration-only samples do not measure full-scan or installed-extension latency.",
+    "Video listening, small-player comfort and final submission remain unverified."
+  ],
+  "evidenceSha256": {
+    "exactCiLog": "908cf854df776dc5b8912c54d11ce9857e9d1f1fc237b0931fde4679417ae121",
+    "stageBindings": "87d0e311318b5b2c125048ba87e67ff19d40261fe28c3833fe8c573011781ecd",
+    "publicHttp": "354c49b370a05d78a181964e01acd05216589abcf7dbd0c7cd2255d831a01309",
+    "nativeObservations": "5b394fd15ccf72456f6684ce9beb7f7ad4137d1f59983b9331e44878f5d87f9a"
+  }
+}

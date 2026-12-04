@@ -1,6 +1,6 @@
 # ClearView — revised Devpost draft
 
-**Editorial status — December 2, 2026:** Not submitted. The published app is C103 runtime `ff1b7de12657754bb6a60c3a667600b4980cde3c`; the public extension build is `cv-f260b345e2f79733`. [Current release evidence](CURRENT_RELEASE.md) records its deployment and verification. C106 is the latest private full-film review candidate; earlier C90/C96 films remain preserved. The owner supplied Kartikeya Lathi as the participant name. Eligibility, final video review, public video hosting and final submission authorization remain pending. The recorded deadline has passed. Test counts are linked to dated evidence rather than frozen into marketing copy.
+**Editorial status — December 4, 2026 UTC:** Not submitted. The published runtime is `78816e7dfcf725d8f2990736f2965395f7acb848`; the extension build is `cv-f6e7d8dfea0496e6`. [Current release evidence](CURRENT_RELEASE.md) identifies the deployment and separates the retained full film from newer private comparisons. The owner supplied Kartikeya Lathi as the participant name. Eligibility, final audiovisual review, public video hosting and final submission authorization remain pending. The published deadline has passed; late-submission permission is unconfirmed. Test counts remain in dated evidence rather than marketing claims.
 
 ## Tagline
 
@@ -36,7 +36,7 @@ Vitest and JSDOM cover analysis, reporting, state, and failures. Separate real C
 
 ## Privacy and limits
 
-Page analysis runs locally without an account, paid LLM API, or remote scraping service. ClearView does not upload page content, submit forms, or make payments. The visited website still has its own network behavior and privacy policy. Reports may contain visible page text and source information; review them before sharing.
+Page analysis runs locally without an account, paid LLM API, or remote scraping service. ClearView does not upload page content or automatically activate a payment control. A website can react to a checkbox change, and activating a repaired control invokes the website's own action. The website retains its own network behavior and privacy policy. Reports may contain visible page text and source information; review them before sharing.
 
 This is a developer preview, not a Chrome Web Store release or an accessibility certification. Protected browser pages and some embedded content are outside its supported inspection scope. Inferred labels, detected prices, and suggested changes can be wrong or incomplete. Changing a page checkbox does not cancel a real subscription. Full WCAG conformance, broad false-positive rates, and usability with intended participants remain unestablished.
 
@@ -63,9 +63,9 @@ TypeScript, React, Vite, Tailwind CSS, Lucide, npm workspaces, Vitest, JSDOM, Ch
 | Code/setup | https://github.com/KnigguKniggu-droid/clearview |
 | Context/screenshots | https://clearview-brown.vercel.app/review/ |
 | Extension preview | https://clearview-brown.vercel.app/downloads/clearview-extension.zip |
-| Video | C106 is the latest private 121.4-second, 1080p60 full-film review candidate with original Liam narration and 83 unchanged caption cues. See [current media evidence and limits](CURRENT_RELEASE.md). Technical checks and nine sampled transition-pair reviews passed. Known holds, scale changes and an older medical peripheral crop remain. Human listening, continuous full-film playback and reading comfort remain unestablished. Public video hosting remains pending authorization; no public upload. |
+| Video | Private 1080p60 films and a corrected 14.4-second opening comparison retain Liam narration. See [current media evidence and limits](CURRENT_RELEASE.md) for their exact identities and distinct scopes. The opening comparison does not replace the full film. Listening, continuous playback and small-player reading comfort remain unverified. No public upload. |
 | Team members | Kartikeya Lathi — supplied by the owner |
 | Eligibility | PENDING — each participant must confirm against current event rules |
-| Verification | https://github.com/KnigguKniggu-droid/clearview/blob/main/docs/VERIFICATION.md |
+| Verification | https://github.com/KnigguKniggu-droid/clearview/blob/main/docs/CURRENT_RELEASE.md |
 
 **Pre-copy gate:** confirm eligibility and the event's submission availability before any authorized submission. Review the final video and obtain approval of its concrete public destination and contents before upload. Final Devpost submission also remains pending authorization. Do not present this internal status table or pending labels as completed facts.

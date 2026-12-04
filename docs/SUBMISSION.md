@@ -1,14 +1,18 @@
 # Submission and release evidence
 
-At this December 2, 2026 checkpoint, the public app serves C103 runtime `ff1b7de12657754bb6a60c3a667600b4980cde3c`; the public extension build is `cv-f260b345e2f79733`. See [the current verified release](CURRENT_RELEASE.md) for the authoritative deployment, evidence and limits. C106 is the latest private full-film review candidate; earlier C90/C96 films remain preserved. Eligibility, public video hosting and final submission authorization remain pending. The recorded deadline has passed; no submission is claimed. The older dated entries below describe historical cutoffs and do not identify the current video or extension.
+At this December 4, 2026 UTC checkpoint, the public app serves runtime `78816e7dfcf725d8f2990736f2965395f7acb848`; the extension build is `cv-f6e7d8dfea0496e6`. See [the current verified release](CURRENT_RELEASE.md) for the deployment, package identity, private media and verification limits. Eligibility, public video hosting and final submission authorization remain pending. The published deadline has passed; late-submission permission is unconfirmed. No submission is claimed. The older dated entries below are historical.
 
-## Current release and submission state — December 2, 2026
+## Current release and submission state — December 4, 2026 UTC
 
 The app and source are public. See [current release evidence](CURRENT_RELEASE.md) for the exact runtime, deployment, test counts and limits; older dated tables below are historical.
 
-The extension includes the [cycle 23 reliability fixes](GOAL_CYCLE_23.md) and [cycle 24 cross-window fixes](GOAL_CYCLE_24.md). Use the [installation guide](https://clearview-brown.vercel.app/?view=install) to compare Installed build with Download build and update an older unpacked installation when needed. C103 requires a manual update for older unpacked installations. Restore page changes where possible, extract the new ZIP into the same permanent extension folder, select **Reload**, reopen the inspector and compare its build, then refresh the webpage and rescan. The website does not update the extension automatically; no update in the owner's Chrome is claimed.
+Use the [installation guide](https://clearview-brown.vercel.app/?view=install) to compare Installed build with Download build. Restore page changes where possible, extract the new ZIP into the same permanent extension folder, select **Reload**, reopen the inspector and compare its build, then refresh the webpage and rescan. The website does not update an unpacked extension automatically; no update in the owner's Chrome is claimed.
 
-The latest private C106 review candidate is 121.4 seconds at 1920×1080/60 with Liam narration and 83 unchanged caption cues. It integrates the corrected internet comparison and the two-card mechanism crop. All 7,284 frames decoded at exact timestamps, and the original Liam AAC packets and complete decoded PCM matched. Nine actual encoded transition pairs received a bounded visual review. These checks do not establish native 60fps capture or full-film acceptance. Known holds, scale changes and an older medical peripheral heading crop remain. Human listening, continuous full-film playback, reading comfort and complete creator-workflow acceptance remain unestablished. Public video hosting and final submission remain pending separate authorization.
+The retained full film and newer private comparisons use Liam narration and 1080p60 output. The corrected C159 opening is a 14.4-second comparison, not a replacement full film. [Current media evidence](CURRENT_RELEASE.md) records the distinct artifacts and remaining audiovisual gates. Technical checks do not establish listening, continuous playback, small-player readability or complete creator-workflow acceptance. Public video hosting and final submission remain pending separate authorization.
+
+## Rules recheck — December 4, 2026 UTC
+
+The [schedule](https://code-for-change-global.devpost.com/details/dates) still lists December 1 at 5 PM PST (7 PM CST) as the submission deadline. The [rules](https://code-for-change-global.devpost.com/rules) still require student status and the legal age of majority. They require original hackathon-period work, a complete project page, a demo or demo video, and relevant code or instructions. No fixed video duration or 60fps requirement is stated. The schedule lists winners on December 5, while the rules still say November 21. This discrepancy remains unresolved. Neither page establishes a deadline extension or individual late-submission permission.
 
 ## Historical media checkpoint — Cycle 22
 
@@ -39,7 +43,7 @@ The rules require original work created during the hackathon period and a comple
 
 The event page lists Impact, Originality, Technical Execution, and Presentation. The rules also mention usability and clarity. No equal 25% weights were found. Do not present those weights as official.
 
-The rules page says winners will be announced on November 21, 2026. That date precedes the displayed December 1 deadline. Treat the winner date as unresolved. The owner can ask the organizer to reconcile it; no message has been sent on the owner's behalf.
+At that historical check, the rules page said winners would be announced on November 21, 2026, before the displayed submission deadline. The discrepancy remains unresolved in the December 4 recheck above. Organizer contact does not itself establish permission to submit late.
 
 ## Historical visible refresh — November 29, 2026
 
