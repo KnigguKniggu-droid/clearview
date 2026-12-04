@@ -288,7 +288,8 @@ try {
   check('Another active tab does not retarget the fallback report', (await inspector.locator('.totals strong').allTextContents()).join('|') === '$334.00|$29.99');
   await inspector.locator('.receipt .source-link').first().click();
   await expect(inspector.locator('.source-location-confirmation').first()).toContainText('No fees or choices changed');
-  await expect(inspector.locator('.notice')).toContainText('Select the 127.0.0.1 tab');
+  // Export feedback has its own status region; this assertion concerns the bound source page.
+  await expect(inspector.locator('.notice:not(.export-notice)')).toContainText('Select the 127.0.0.1 tab');
   const located = await source.locator('[data-clearview-id]').evaluateAll(elements => elements.some(element => element.style.outline.includes('3px')));
   check('Find on Page locates the bound source and leaves persistent return guidance', located);
   await unrelated.close();
