@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "cycle": 205,
+  "recordedDate": "2026-12-04",
+  "status": "PUBLISHED_APP_SOURCE_HTTP_PENDING_NATIVE",
+  "sourceRevision": "1d7b4accb07afdc34ab9c725d8d2f93dc0db2363",
+  "predecessor": {
+    "cycle": 199,
+    "sourceRevision": "5f968d808e9b3a7eb50a2a09ab24db4c64636639",
+    "evidence": "../goal-cycle-199/release.json"
+  },
+  "deployment": {
+    "deploymentId": "dpl_6kCx8sEzzVWEpNHyUBHs6Ta6hSX4",
+    "deploymentUrl": "https://clearview-p0zdvvxjs-kartikeya-lathi.vercel.app",
+    "alias": "https://clearview-brown.vercel.app",
+    "readyState": "READY",
+    "target": "production",
+    "deployExitCode": 0,
+    "inspectExitCode": 0
+  },
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-6c685a610252fee2",
+    "payloadSha256": "6c685a610252fee2c47493512f6aaad9b4465876c92403e8febf56069b932920",
+    "sha256": "fb489bfa794ac793a03228690db1b65358418af2417b4b3e52d9503299077be9",
+    "bytes": 469253,
+    "file": "clearview-extension-6c685a610252fee2c47493512f6aaad9b4465876c92403e8febf56069b932920.zip",
+    "verifiedPackagedFiles": 25,
+    "currentAndAddressedBytesEqual": true,
+    "ownerInstalledUpdateVerified": false
+  },
+  "featureCi": {
+    "runId": 47349629464,
+    "jobId": 145098324294,
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/47349629464",
+    "sourceRevision": "1d7b4accb07afdc34ab9c725d8d2f93dc0db2363",
+    "attempt": 1,
+    "conclusion": "success",
+    "completedSteps": 25,
+    "workspaceTests": {
+      "analyzer": 823,
+      "reporting": 68,
+      "extension": 447,
+      "web": 68,
+      "total": 1406
+    },
+    "deploymentChecks": 29,
+    "chromiumBrowserTests": 188,
+    "coverageRerunCountedAgain": false,
+    "terminalLogSha256": "7e3ba0257fa2a561e4fcbabaf0e285ffb8520f84a5d0da17d74a8b1f06bde304"
+  },
+  "mainCiSnapshot": {
+    "date": "2026-12-04",
+    "checkpoint": "Provider terminal status observed after initial documentation preparation",
+    "runId": 47355338021,
+    "jobId": 145118229254,
+    "status": "completed",
+    "completedSteps": 25,
+    "terminalResultClaimed": true,
+    "conclusion": "success",
+    "observedAt": "2026-12-04T14:44:20.791460+00:00",
+    "providerCompletedAt": "2026-12-04T14:43:30Z"
+  },
+  "http": {
+    "status": "PASS_HTTP_PENDING_NATIVE",
+    "publicAttempt": 1,
+    "files": 41,
+    "routes": 8,
+    "expected404s": 3,
+    "inputsUnchanged": true,
+    "completedAt": "2026-12-04T14:35:43.560Z",
+    "staged": {
+      "files": 41,
+      "routes": 8,
+      "expected404s": 3,
+      "inputsUnchanged": true,
+      "completedAt": "2026-12-04T14:34:08.597Z"
+    }
+  },
+  "controlledExtensionRecovery": {
+    "sourceRevision": "1d7b4accb07afdc34ab9c725d8d2f93dc0db2363",
+    "scope": "Owned loopback origins in CI Chromium; not public-site or human toolbar acceptance.",
+    "checks": 55,
+    "cases": [
+      "cross-origin-permission-recovery",
+      "reviewed-form-action",
+      "reviewed-form-method",
+      "next-form-context",
+      "applied-recheck-locate",
+      "applied-price-locate",
+      "applied-outline-callback-locate"
+    ],
+    "allCasesCompleted": true,
+    "reviewStatus": "BOUNDED_CONTROLLED_EXTENSION_RECOVERY_ACCEPTED",
+    "screenshots": [
+      {
+        "bytes": 50124,
+        "sha256": "30159812c3d725c7a1e58f5cc818610d176ecda90bfb52b3fdd37ce892a48457",
+        "dimensions": [
+          360,
+          865
+        ]
+      },
+      {
+        "bytes": 66391,
+        "sha256": "11151bd48116c0c5697f0cfe73cba0f307b90e243eb63702e6ab1d7c8cfa0f94",
+        "dimensions": [
+          360,
+          865
+        ]
+      }
+    ],
+    "observations": [
+      "Denied scan clears old evidence and sends no source command.",
+      "Reopening on the new origin binds the fresh report and Locate to the new document in the same tab.",
+      "Locate restores exact markup; source choices, financial amounts and events remain unchanged.",
+      "Two decoded recovery screenshots were reviewed without observed clipping."
+    ],
+    "limits": [
+      "Controlled loopback Chromium only; no public-site or human toolbar acceptance.",
+      "Observed style history is not a visual exposure measurement.",
+      "No screen-reader speech or full WCAG acceptance."
+    ]
+  },
+  "inheritedImageGuidance": {
+    "evidenceCycle": 203,
+    "sourceRevision": "29d87853502dc1aaed79582c98ca4b39e1262681",
+    "reviewStatus": "BOUNDED_WEB_IMAGE_GUIDANCE_ACCEPTED",
+    "widths": [
+      320,
+      1440
+    ],
+    "screenshots": [
+      {
+        "width": 320,
+        "sha256": "258536c61542ac33f834cf9763614dce3955fe4c87d4d1bbfcfc9ca672c069b2"
+      },
+      {
+        "width": 1440,
+        "sha256": "706b53aa1aea69c64682a18392c3c4ba34ef4c522bd77ae9a681c41a72aa18bd"
+      }
+    ],
+    "scope": "Web manual-image cards; exact C205 CI also passes both image-guidance browser cases.",
+    "observations": [
+      "Cautious title, conditional site-author action and neutral Image to review context remain visible.",
+      "Context is not presented as a page quotation; no image description or automatic repair is offered.",
+      "Locate remains bound to the source and restores focus and source markup.",
+      "Review excludes manual image repairs; financial removal remains unchecked.",
+      "Source choices and all five financial commitment objects remain unchanged."
+    ],
+    "limitations": [
+      "This is web sandbox visual acceptance for these captured manual-image cards only.",
+      "Extension neutral context covered by unit tests; no native owner Chrome visual acceptance established.",
+      "No full WCAG/AAA, screen reader speech, representative comprehension or arbitrary-site reliability claim."
+    ]
+  },
+  "evidenceSha256": {
+    "deploymentResult": "8dea098e2c6ac167203da8f3521168b9463437dc31c26e49d0ecffe02940b500",
+    "packageReview": "fa57112b694cebd11009ded6310b680296ec8eb18d9397f9a3822e777bf26daf",
+    "permissionReview": "bde5e5a8354c8b14bd5ade71785d999d17bb7e04350281974a32e84baeae9a3b",
+    "terminalLogSummary": "d7fbd285a48d8fc67683b0f4bb32417544f8fa8a478698794c7251d937a5b530",
+    "imageContextReview": "8c04e468c2678a568825591217104bb7cad48640d844b6c49f53d96c4c80decd",
+    "publicHttpReceipt": "0373d08cd0dc7006ce83b789674cfc20ce3e884160077dede1679fd875ea4b67",
+    "stagedHttpReceipt": "76e81849ee4b73c6a731a9864a6708295d2797dd9982e21c49fa04a469dd8447",
+    "stageManifest": "d03557bcc2376613e11a77d87b9090438f76a5ac64fd53ae88ea9a349bfba870"
+  },
+  "historicalFailures": {
+    "cycle": 199,
+    "summary": "First deployment failed; second reached READY. Two public transport checks failed before the complete third pass. These are not C205 failures.",
+    "evidence": "../goal-cycle-199/release.json"
+  },
+  "remainingGates": {
+    "ownerInstalledChrome": "UNKNOWN",
+    "arbitrarySiteReliability": "UNKNOWN",
+    "screenReaderSpeech": "UNKNOWN",
+    "representativeComprehension": "UNKNOWN",
+    "fullWcagAaa": "NOT_ESTABLISHED",
+    "originalGoogleAiConversation": "HUMAN_CHALLENGE_PENDING",
+    "liam1080p60Media": "PRESERVED_NOT_NEWLY_VERIFIED",
+    "normalSpeedAudiovisualReview": "PENDING",
+    "publicVideoUpload": "NOT_DONE",
+    "devpostSubmission": "NOT_DONE",
+    "eligibility": "UNKNOWN",
+    "lateEntryPermission": "UNKNOWN"
+  }
+}
