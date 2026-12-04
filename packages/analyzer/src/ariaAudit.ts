@@ -48,7 +48,7 @@ export function auditAria(root: AuditRoot, targets?: HTMLElement[]): AuditFindin
     if ((tag==='INPUT' && !['hidden','submit','button','reset','image'].includes((element as HTMLInputElement).type) || tag==='SELECT' || tag==='TEXTAREA') && !hasControlLabel(element)) {
       findings.push(withAccessibleNameProposal(element, finding(element,'WCAG-3.3.2','accessibility','critical','Form field has no label','Assistive technology may not identify this field. A placeholder is not a persistent label.','Optional page change: add a guessed name for screen readers. Check that it describes this field correctly.',true)));
     }
-    if ((tag==='BUTTON' || tag==='A' && element.hasAttribute('href') || element.getAttribute('role')==='button') && !accessibleName(element)) {
+    if ((tag==='BUTTON' || tag==='A' && element.hasAttribute('href') || firstRecognizedRole(element)==='button') && !accessibleName(element)) {
       findings.push(finding(element,'WCAG-4.1.2','accessibility','warning','Control has no accessible name','This interactive control has no readable name.','The site author must supply a meaningful accessible name.',false));
     }
     const nonsemantic=['DIV','SPAN','A'].includes(tag) && !(tag==='A' && element.hasAttribute('href'));
