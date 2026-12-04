@@ -74,7 +74,21 @@ export function auditAria(root: AuditRoot, targets?: HTMLElement[]): AuditFindin
       }
     }
     if (element.tabIndex>0) findings.push(finding(element,'WCAG-2.4.3','accessibility','warning','Focus order overrides the page order','A positive tabindex moves this element ahead of natural keyboard order.',"Optional page change: put this control in the page's normal Tab order. Check the order with Tab and Shift+Tab.",true));
-    if (tag==='IMG' && !['presentation','none'].includes(element.getAttribute('role') ?? '') && !hasImageTextAlternative(element)) findings.push(finding(element,'WCAG-1.1.1','accessibility','warning',"Check this image's text alternative",'ClearView did not find a supported text alternative. The image’s purpose requires human review.','The site author should provide a meaningful text alternative or mark the image decorative.',false));
+    if (tag === 'IMG') {
+      const decorativeRole = ['presentation', 'none'].includes(element.getAttribute('role') ?? '');
+      // HTML integer parsing accepts a signed digit prefix after ASCII whitespace.
+      // Negative tabindex also matters. Inspect the attribute without moving focus;
+      // IMG.tabIndex alone cannot distinguish an absent attribute from authored -1.
+      const focusConflict = decorativeRole && /^[\t\n\f\r ]*[+-]?[0-9]/.test(element.getAttribute('tabindex') ?? '');
+      if ((!decorativeRole || focusConflict) && !hasImageTextAlternative(element)) {
+        findings.push(finding(element, 'WCAG-1.1.1', 'accessibility', 'warning',
+          focusConflict ? "Check this focusable image's text alternative" : "Check this image's text alternative",
+          focusConflict ? 'This image is marked decorative but has a focus setting. ClearView did not find a supported text alternative; its purpose needs human review.'
+            : 'ClearView did not find a supported text alternative. The image’s purpose requires human review.',
+          focusConflict ? 'The site author should check whether the image needs a meaningful text alternative or should be removed from the focus order. No automatic change is offered.'
+            : 'The site author should provide a meaningful text alternative or mark the image decorative.', false));
+      }
+    }
   }
   return findings;
 }

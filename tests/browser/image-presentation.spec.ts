@@ -111,7 +111,7 @@ async function observeImage(page: Page, cdp: CDPSession, documentNodeId: number,
 }
 
 for (const width of [320, 1440]) {
-  test(`observe image presentation roles without changing financial state at ${width}px`, async ({ page }, testInfo) => {
+  test(`image presentation focus conflicts retain manual findings at ${width}px`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto('/');
     await page.getByTestId('receipt-monthly').waitFor({ state: 'visible' });
@@ -209,5 +209,73 @@ for (const width of [320, 1440]) {
       accessibilityRuleAcceptance: false, applyRestoreExercised: false, screenReaderSpeechMeasured: false,
     }, null, 2));
     await testInfo.attach('image-presentation-checks', { path: checksPath, contentType: 'application/json' });
+
+    // C193's independent baseline exposed these four unnamed images and allowed
+    // programmatic focus, while ClearView omitted their manual image findings.
+    // Other matrix outcomes remain observations, not newly accepted policies.
+    const focusCaseIds = ['none-tab-zero', 'presentation-tab-zero', 'none-tab-negative', 'presentation-tab-negative'];
+    const decorativeCaseIds = ['none', 'presentation', 'invalid-tab', 'empty-tab'];
+    const focusResults: Array<{
+      caseId: string; domId: string; backendDOMNodeId: number | null;
+      clearViewSourceId: string | null; findingId: string; isAutoRepairable: boolean;
+      programmaticFocusAccepted: boolean; previousFocusRestored: boolean;
+    }> = [];
+    for (const caseId of focusCaseIds) {
+      const matches = observations.images.filter(image => image.caseId === caseId);
+      expect(matches, caseId).toHaveLength(1);
+      const image = matches[0], dom = image.dom!;
+      const boundNodes = image.rawNodes.filter(node => node !== null && typeof node === 'object'
+        && 'backendDOMNodeId' in node && node.backendDOMNodeId === image.backendDOMNodeId);
+      expect(boundNodes, caseId).toHaveLength(1);
+      expect(boundNodes[0], caseId).toMatchObject({
+        backendDOMNodeId: image.backendDOMNodeId, ignored: false,
+        role: { value: 'image' }, name: { value: '' },
+      });
+      expect(image.ignored, caseId).toBe(false);
+      expect(image.role, caseId).toBe('image');
+      expect(image.computedName, caseId).toBe('');
+      expect(dom.programmaticFocusAccepted, caseId).toBe(true);
+      const currentSourceId = await page.locator(image.selector).getAttribute('data-clearview-id');
+      expect(currentSourceId, caseId).toMatch(/^cv-\d+$/);
+      expect(currentSourceId, caseId).toBe(dom.clearViewSourceId);
+      expect(image.matchingImageFindings, caseId).toHaveLength(1);
+      const finding = image.matchingImageFindings[0];
+      expect(finding, caseId).toMatchObject({ ruleId: 'WCAG-1.1.1', clearviewId: currentSourceId, isAutoRepairable: false });
+      focusResults.push({
+        caseId, domId: dom.domId, backendDOMNodeId: image.backendDOMNodeId,
+        clearViewSourceId: currentSourceId, findingId: finding.id, isAutoRepairable: finding.isAutoRepairable,
+        programmaticFocusAccepted: dom.programmaticFocusAccepted,
+        previousFocusRestored: dom.previousFocusRestored,
+      });
+    }
+    for (const caseId of decorativeCaseIds) {
+      const matches = observations.images.filter(image => image.caseId === caseId);
+      expect(matches, caseId).toHaveLength(1);
+      const image = matches[0];
+      expect(image.ignored, caseId).toBe(true);
+      expect(image.role, caseId).toBe('none');
+      expect(image.dom?.programmaticFocusAccepted, caseId).toBe(false);
+      expect(image.matchingImageFindings, caseId).toEqual([]);
+    }
+    const namedMatches = observations.images.filter(image => image.caseId === 'named');
+    expect(namedMatches).toHaveLength(1);
+    const named = namedMatches[0];
+    expect(named.ignored).toBe(false);
+    expect(named.role).toBe('image');
+    expect(named.computedName).toBe('Account illustration');
+    expect(named.dom?.programmaticFocusAccepted).toBe(false);
+    expect(named.matchingImageFindings).toEqual([]);
+
+    const regressionPath = testInfo.outputPath('image-presentation-focus-regression.json');
+    await writeFile(regressionPath, JSON.stringify({
+      status: 'FOCUS_CONFLICT_REGRESSION_PASSED', width,
+      observationsSha256: createHash('sha256').update(observationText).digest('hex'),
+      checkedFocusCaseIds: focusCaseIds, checkedDecorativeCaseIds: decorativeCaseIds,
+      checkedNamedControlCaseId: 'named', focusResults,
+      scope: 'Four measured exact-role tabindex focus conflicts require one source-bound manual image finding each. Bare/invalid-tab controls and the measured named control retain their recorded behavior. Previous focus restoration remains observed, not asserted.',
+      globalAriaPolicyAcceptance: false, emptyAltFocusPolicyAcceptance: false, roleTokenPolicyAcceptance: false,
+      fullWcagOrAaaAcceptance: false, screenReaderSpeechMeasured: false, applyRestoreExercised: false,
+    }, null, 2));
+    await testInfo.attach('image-presentation-focus-regression', { path: regressionPath, contentType: 'application/json' });
   });
 }
