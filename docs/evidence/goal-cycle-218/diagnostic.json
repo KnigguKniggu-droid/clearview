@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "cycle": 218,
+  "recordType": "diagnostic-only; no new public deployment",
+  "source": "94984bb7784850166c5616f10088ca5e00a9ef92",
+  "sourceUrl": "https://github.com/KnigguKniggu-droid/clearview/commit/94984bb7784850166c5616f10088ca5e00a9ef92",
+  "sourcePublication": {
+    "observedAt": "2026-12-04T23:14:24.887117+00:00",
+    "status": "PUBLISHED_FEATURE_PENDING_RUNTIME",
+    "featurePublished": true,
+    "mainAtObservation": "a5c366d03203b80bcf6420d140c2a4e55ca42418",
+    "runtimeSourceUnchanged": "a292432f6c2308d9fa5d27c429aed83109ac5a74",
+    "newDeployment": false
+  },
+  "localPureTests": {
+    "passed": 139,
+    "failed": 0,
+    "exitCode": 0,
+    "scope": "Diagnostic classifier and isolated Node callback tests; not actual loading Scan acceptance",
+    "logSha256": "43aba9008b7e48dbcbd4b753896e26a776fbf4bafc7e3e42ea598a2d013f23a8"
+  },
+  "separateFeatureVerifySnapshot": {
+    "observedAt": "2026-12-04T23:19:21Z",
+    "runId": 47445011147,
+    "jobId": 145432116027,
+    "status": "in_progress",
+    "terminalAcceptance": false,
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/47445011147"
+  },
+  "loadingDiagnostic": {
+    "runId": 47445025971,
+    "jobId": 145432174234,
+    "workflowId": 441476767,
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/47445025971",
+    "attempt": 1,
+    "branch": "codex/review-command-semantics-c182",
+    "providerConclusion": "failure",
+    "jobCompletedAt": "2026-12-04T23:15:38Z",
+    "stepCount": 12,
+    "stepConclusions": {
+      "success": 10,
+      "failure": 1,
+      "skipped": 1
+    },
+    "failedStep": "Observe one explicit loading-page Scan",
+    "statusObserved": "READINESS_COUNT_EXHAUSTED",
+    "errorPhase": "first-body",
+    "navigation": {
+      "milestone": "commit",
+      "url": "https://www.bestbuy.com/",
+      "httpStatus": 200,
+      "initialReadyState": "loading",
+      "initialBodyPresent": false
+    },
+    "readiness": {
+      "logicalReads": 21,
+      "committedDocumentReads": 1,
+      "firstBodyReads": 20,
+      "elapsedMs": 9586.369171000002,
+      "maximumMs": 10000,
+      "maximumReads": 21,
+      "bodyObserved": false,
+      "sameDocumentAndTimeOriginAtAllBodyReads": true,
+      "bodyBindingCount": 0,
+      "baselineCaptureCount": 0,
+      "choiceBaseline": null
+    },
+    "actions": {
+      "navigation": 1,
+      "toolbar": 0,
+      "scan": 0,
+      "review": 0,
+      "apply": 0,
+      "restore": 0,
+      "locate": 0
+    },
+    "cleanup": {
+      "listenersDetached": true,
+      "contextClosed": true,
+      "distUnchanged": true
+    },
+    "distInventoryFiles": 25,
+    "distBeforeAfterExactlyEqual": true,
+    "deadlineAborted": false,
+    "diagnosticCompleted": false,
+    "productAcceptance": false,
+    "loadingScanSupport": "UNOBSERVED",
+    "cause": "UNKNOWN; no body appeared during bounded observations. HTTP 200 and a false challenge heuristic do not establish why.",
+    "panelSetup": "NOT_REACHED",
+    "scanTransport": "NOT_REACHED",
+    "images": 0,
+    "financialStateScope": "No control baseline was bound and no financial action ran. Selected-choice preservation after Scan was not exercised."
+  },
+  "artifact": {
+    "id": 15898104190,
+    "name": "loading-site-evidence",
+    "bytes": 5122,
+    "sha256": "4274de11fc4e6d88dc5f56c584edc931afa1551402a1180586aec05fb5634bea",
+    "zipMembers": 2,
+    "declaredBytes": 23382,
+    "allMemberCRCAndHashesVerified": true
+  },
+  "evidenceSha256": {
+    "receipt": "dacc423c7f9dc199179e8029a05cacdbd9a81afb6bb4e71194ec74ae7c7f852f",
+    "terminalJobLog": "7147e5c578c22538d3bbc12de9b5ddefd842cdbbb273ba8cfb2902f85597a1d1",
+    "ciRunLog": "16214189cf57963af92e5e2f26e29cec3e08d6d094cf121417c5ce2dabcb5b6a",
+    "independentReview": "34ef6d2c9b8c21500772cf4ed5905b7043ea385ff511dd8448b94bbc83d0f012",
+    "rootReview": "5317baef170110ef9785c36d5129da26352dbe005ecb3d8994ba102eed325a2c",
+    "sourcePublication": "00d0d2a8fe72a487a1a527891c228b860128c13aac687c08e021152444600c0d"
+  },
+  "runtimeIdentity": {
+    "version": "1.0.0",
+    "buildId": "cv-18d650414e1a2789",
+    "payloadSha256": "18d650414e1a278904036a6187f2cdb6197a56d7f9f5b2880d323e440c67151b",
+    "versionName": "1.0.0 (cv-18d650414e1a2789)"
+  },
+  "diagnosticSourceIdentity": {
+    "harnessSha256": "ef773ae5d3978ab0e4295cc987ec482e81e3b458495225f7beb6f1c0fdb19841",
+    "classifierSha256": "eb84bb5da9906288108e91ec3c580b0a5034138d991235c5533e8c2fe003ccb4"
+  },
+  "historicalComparison": {
+    "c217Evidence": "../goal-cycle-217/release.json",
+    "c217LoadingRun": 47441829747,
+    "retainedOutcome": "Separate DOMContentLoaded navigation timeout before toolbar or Scan. C218 HTTP commitment does not turn either run into successful loading Scan evidence."
+  },
+  "limits": [
+    "Owned remote headless Chrome diagnostic, not owner-installed Chrome acceptance.",
+    "No runtime image, speech, representative-user, full keyboard, arbitrary-site or WCAG/AAA claim.",
+    "No Scan response or post-Scan choice-preservation proof. No assertion of zero website network activity.",
+    "No rerun, timeout increase or site substitution during review.",
+    "Public C217 package and deployment remain unchanged. Original Google review, historical media and submission/late-entry/eligibility limits remain unchanged."
+  ],
+  "separateFeatureVerifyTerminal": {
+    "observedAt": "2026-12-04T23:24:04.316164+00:00",
+    "source": "94984bb7784850166c5616f10088ca5e00a9ef92",
+    "run": 47445011147,
+    "job": 145432116027,
+    "runStatus": "completed",
+    "runConclusion": "success",
+    "jobStatus": "completed",
+    "jobConclusion": "success",
+    "completed": 28,
+    "successful": 28,
+    "jobCompletedAt": "2026-12-04T23:23:02Z",
+    "rawMetadataSha256": {
+      "run": "cd76b1a0fe33a4a0ea231c0db512350cb0ade28e116b70b3089038ed03eb0aa0",
+      "job": "9b41f6605ebffb61073cfd077190c6e4945e8855adb61f3656a2781cb9f2aefe"
+    },
+    "scope": "Provider metadata only; no artifact acceptance.",
+    "additionalArtifactAudit": false
+  }
+}
