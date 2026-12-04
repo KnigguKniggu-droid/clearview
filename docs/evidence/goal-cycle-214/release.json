@@ -80,10 +80,22 @@
     "mainCiJobId": 145377465836,
     "mainCiSourceRevision": "7fe2a151384cb4fc1a3aca7f8c367741374de0ad",
     "mainCiHeadBranch": "main",
-    "mainCiStatus": "in_progress",
-    "mainCiObservedAt": "2026-12-04T21:30:28Z",
-    "mainCiCompletedStepsAtObservation": 4,
-    "terminalMainCiResultClaimed": false
+    "mainCiStatus": "completed",
+    "mainCiObservedAt": "2026-12-04T21:41:41Z",
+    "terminalMainCiResultClaimed": true,
+    "earlierMainCiObservation": {
+      "status": "in_progress",
+      "observedAt": "2026-12-04T21:30:28Z",
+      "completedSteps": 4
+    },
+    "mainCiConclusion": "failure",
+    "mainCiCompletedAt": "2026-12-04T21:39:55Z",
+    "mainCiCompletedSteps": 27,
+    "mainCiStepConclusions": {
+      "success": 23,
+      "failure": 1,
+      "skipped": 3
+    }
   },
   "http": {
     "status": "PASS_HTTP_PENDING_NATIVE",
@@ -201,7 +213,9 @@
     "fullCardOrAllControlsVisualAcceptance": false,
     "oldC210RepeatCause": "UNKNOWN",
     "oldC210ImagesRemainUnaccepted": true,
-    "reviewSha256": "5f7ec98ab4d4e5ec9eb8314a2da967f8813b2486065171a1062be607b8f467c6"
+    "reviewSha256": "5f7ec98ab4d4e5ec9eb8314a2da967f8813b2486065171a1062be607b8f467c6",
+    "evidenceRunId": 47426091107,
+    "evidenceBranch": "codex/review-command-semantics-c182"
   },
   "failedPredecessorCandidate": {
     "cycle": 213,
@@ -255,5 +269,66 @@
     "CI_SUITE_REVIEW.md": "546188fc53af0eb8a961d6175da4c478aa823019bd2cbea716e434645a14948f",
     "REPORT_IDENTITY_BROWSER_REVIEW.md": "3961d655fe9c8f88b97b7361c6104fb78a50b6936bb0a42d5f070d90d69c74a0",
     "LOADING_IMAGE_REVIEW.md": "5f7ec98ab4d4e5ec9eb8314a2da967f8813b2486065171a1062be607b8f467c6"
+  },
+  "mainCiLoadingFailure": {
+    "runId": 47429123652,
+    "jobId": 145377465836,
+    "attempt": 1,
+    "sourceRevision": "7fe2a151384cb4fc1a3aca7f8c367741374de0ad",
+    "branch": "main",
+    "failedStep": "Verify extension loading hint and explicit Scan",
+    "error": "Bounded actual panel width",
+    "failureKind": "HARNESS_GEOMETRY_ASSERTION",
+    "rejectedWidth": "UNKNOWN",
+    "cause": "UNKNOWN",
+    "failedBeforeCaptureAndScan": true,
+    "passedPreliminaryChecks": 8,
+    "actions": {
+      "toolbar": 1,
+      "scan": 0,
+      "review": 0,
+      "cancel": 0,
+      "apply": 0,
+      "restore": 0
+    },
+    "capturedImages": 0,
+    "recordedPhases": 0,
+    "cleanup": {
+      "imageResponseEnded": true,
+      "browserClosed": true,
+      "serverClosed": true
+    },
+    "distUnchanged": true,
+    "distFiles": 25,
+    "skippedSteps": [
+      "Verify partial loading report retention and explicit rescan",
+      "Upload verified build",
+      "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38"
+    ],
+    "earlierPassedTests": {
+      "workspace": 1479,
+      "deployment": 29,
+      "chromium": 190
+    },
+    "artifact": {
+      "id": 15893527011,
+      "name": "browser-evidence",
+      "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/47429123652/artifacts/15893527011",
+      "bytes": 28153363,
+      "sha256": "68abfe7b909266481816ac36c22840c519470449f0c5d856ffe7db508f37d74e"
+    },
+    "jobLogSha256": "ce922433a095744eb65dabff98b2ddc4e8d8686d75cbacfdedf74357caaba986",
+    "loadingReceiptSha256": "f80d4b990ebf9591896b87c815c87bb64d6107bf1ac599eab99335a11e27e1a7",
+    "providerRunMetadataSha256": "ee656ec2a91b666cb3f86af4773fb4c3fccedd71ec5877c8f24bec0dced606a3",
+    "providerJobMetadataSha256": "cf00512708863046d6bbf1bd59900470212f388d2dc94bb5da6268c156d3c074",
+    "harnessSha256": "f59f3cd52c1507f83404eec32e6e9aa6b3102d6878ec10c949fc59128bfbe289",
+    "featureRunRemainsSeparateSuccess": true,
+    "productLoadingDefectEstablished": false,
+    "pendingFollowUp": {
+      "cycle": 215,
+      "status": "NOT_DEPLOYED",
+      "resolvedCauseClaimed": false,
+      "newDeploymentClaimed": false
+    }
   }
 }

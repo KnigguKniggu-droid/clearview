@@ -1,4 +1,12 @@
-# Latest: C108 published and public-verified; goal ACTIVE
+# Current release pointer
+
+Read [CURRENT_RELEASE.md](docs/CURRENT_RELEASE.md) and its linked evidence record for the current deployed revision, package, verification and remaining limits. That maintained release record supersedes the dated release snapshots below. A historical passing check does not establish acceptance of a newer release.
+
+The entries below preserve earlier work. Do not restart their completed jobs or reuse their deployment bindings for a new release.
+
+---
+
+# Historical C108 publication checkpoint
 
 This checkpoint supersedes older publication-pending and blocked notes below. Runtime cccd876fed9b7169462b266a354ddd4ec7418539 is public at https://clearview-brown.vercel.app/. Extension build cv-bd7091026d556bc1. Vercel dpl_HBL1nou1W2EDE5MmXdHQHV96sCV8 is READY/production. Exact-source CI run 46987426228/job 143844870797 passed all 22 steps. Do not poll that completed run or rebuild solely for documentation closure.
 
