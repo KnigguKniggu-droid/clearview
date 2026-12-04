@@ -2,7 +2,7 @@ import { Eye, CircleDollarSign, Accessibility } from 'lucide-react';
 import type { AuditFinding } from '@clearview/analyzer';
 import { SourceLocateButton, type LocateSource, type SourceLocateError } from './SourceLocateButton';
 function friendlyTitle(finding: AuditFinding): string {
-  if (finding.ruleId === 'WCAG-2.1.1' && !finding.isAutoRepairable) return finding.title;
+  if ((finding.ruleId === 'WCAG-2.1.1' || finding.ruleId === 'WCAG-1.1.1') && !finding.isAutoRepairable) return finding.title;
   // The quoted context may contain prices for other controls. Only the receipt
   // resolver can establish a price association; a quote is not that evidence.
   if (finding.ruleId === 'DP-001') return 'An option is already selected';
@@ -15,7 +15,7 @@ export function FindingItem({finding,onLocate,locateError}: {finding: AuditFindi
     <div className="finding-body"><div className="finding-title"><span className="finding-icon" aria-hidden="true">{finding.category === 'accessibility' ? <Accessibility size={22} /> : <CircleDollarSign size={22} />}</span><h4 tabIndex={-1}>{title}</h4></div>
       <p>{finding.plainLanguageExplanation}</p>
       {finding.evidenceText && <blockquote className="finding-evidence"><span className="finding-evidence-label">From the page</span>{finding.evidenceText}</blockquote>}
-      {(finding.ruleId === 'WCAG-2.1.1' || finding.ruleId === 'WCAG-4.1.2') && !finding.isAutoRepairable && <p>{finding.recommendedAction}</p>}
+      {(finding.ruleId === 'WCAG-2.1.1' || finding.ruleId === 'WCAG-4.1.2' || finding.ruleId === 'WCAG-1.1.1') && !finding.isAutoRepairable && <p>{finding.recommendedAction}</p>}
       {onLocate && <SourceLocateButton className="show-source" sourceId={finding.clearviewId} onLocate={onLocate} feedback={locateError} aria-label={'Find on Page: ' + title}><Eye size={19} aria-hidden="true" />Find on Page</SourceLocateButton>}
       <details className="rule-details"><summary>Rule ID &amp; WCAG Reference</summary><p><code>{finding.ruleId}</code>{finding.wcagCriterion && <> · {finding.wcagCriterion}</>}</p><p>{finding.isAutoRepairable ? 'A local repair is available for review.' : 'This issue needs manual review.'}</p></details>
     </div>
