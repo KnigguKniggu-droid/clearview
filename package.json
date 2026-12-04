@@ -34,6 +34,7 @@
     "test:contrast-extension": "node tests/browser/contrast-extension.mjs",
     "test:extension-sites": "node tests/browser/extension-sites.mjs",
     "test:extension-loading": "node tests/browser/extension-loading-evidence.mjs",
+    "test:extension-partial-loading": "node tests/browser/extension-partial-loading-evidence.mjs",
     "lint": "eslint .",
     "test:extension-windows": "node tests/browser/extension-window-movement.mjs"
   },

@@ -44,6 +44,12 @@ jobs:
         run: |
           set -euo pipefail
           timeout --signal=TERM --kill-after=15s 160s npm run test:extension-loading
+      - name: Verify partial loading report retention and explicit rescan
+        shell: bash
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=15s 160s npm run test:extension-partial-loading
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:
@@ -75,6 +81,8 @@ jobs:
             work/browser-extension-source-feedback/*/run.log
             work/extension-loading/*/*.json
             work/extension-loading/*/*.png
+            work/extension-partial-loading/*/*.json
+            work/extension-partial-loading/*/*.png
             work/goal-cycle-34/browser/reference-price-*/receipt.json
             work/goal-cycle-34/browser/reference-price-*/*.png
             work/goal-cycle-34/browser/reference-price-*/run.log

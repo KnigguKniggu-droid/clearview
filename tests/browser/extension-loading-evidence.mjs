@@ -13,11 +13,12 @@ const dist = resolve(root, 'apps/extension/dist');
 const output = resolve(root, 'work/extension-loading', new Date().toISOString().replaceAll(':', '-'));
 const hintText = 'This page is still loading. Wait for it to finish for a more complete scan.';
 const privateMarker = 'C209_FICTIONAL_PRIVATE_VALUE';
-const viewport = { width: 360, height: 1000 };
-const limits = { totalMs: 120000, operationMs: 15000, cleanupMs: 15000, jsonBytes: 2 * 1024 * 1024, pngBytes: 2 * 1024 * 1024, pngTotalBytes: 4 * 1024 * 1024, events: 64 };
+let viewport = null;
+const limits = { totalMs: 120000, operationMs: 15000, cleanupMs: 15000, jsonBytes: 2 * 1024 * 1024, pngBytes: 2 * 1024 * 1024, pngTotalBytes: 10 * 1024 * 1024, events: 64 };
 const deadline = Date.now() + limits.totalMs;
 const receipt = { status: 'INCOMPLETE', startedAt: new Date().toISOString(), viewport, limits, phases: {}, actions: { toolbar: 0, scan: 0, review: 0, cancel: 0, apply: 0, restore: 0 }, requests: [], scripts: [], checks: [], cleanup: {}, limitations: [
-  'Controlled headless Chromium with a disclosed CDP panel viewport. Not owner-installed Chrome, physical monitor, speech, comprehension or WCAG certification.',
+  'Controlled headless Chromium; lifecycle captures use the measured native panel viewport. Not owner-installed Chrome, physical monitor, speech, comprehension or WCAG certification.',
+  'Native/emulated/cleared captures are diagnostic observations. No repeated pixels or compositor cause is required or inferred; the original uncropped images require independent review.',
   'This case covers initial loading, matching completion and a subsequent explicit Scan. It does not prove retained partial-report, unrelated-tab or pending-lookup race behavior.',
   'Source Debugger observation starts before the toolbar action. Panel API observation starts after the panel mounts; earlier API calls are not individually intercepted.',
   'JSON and PNG outputs are capped. Chromium profile, process memory and temporary protocol allocations are not byte-capped. Profiles remain private and are not uploaded.',
@@ -81,16 +82,74 @@ async function click(selector) {
   await panel.send('Input.dispatchMouseEvent', { type: 'mousePressed', ...point, button: 'left', clickCount: 1 });
   await panel.send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...point, button: 'left', clickCount: 1 });
 }
-async function image(name) {
-  // CDP capture does not alter caret styling or blur the current control.
+async function measuredViewport() {
+  const value = await panel.evaluate('({width:innerWidth,height:innerHeight,devicePixelRatio})');
+  assert(Number.isInteger(value.width) && value.width >= 280 && value.width <= 2048, 'Bounded actual panel width');
+  assert(Number.isInteger(value.height) && value.height >= 480 && value.height <= 4096, 'Bounded actual panel height');
+  assert(Number.isFinite(value.devicePixelRatio) && value.devicePixelRatio > 0 && value.devicePixelRatio <= 4, 'Bounded actual pixel scale');
+  return value;
+}
+async function captureBoundary() {
+  const dom = await panel.evaluate(`(() => {
+    const selectors=['#root','.panel','header.brand','main','footer'];
+    const shape=e=>({tag:e.tagName,id:e.id,className:e.className,rect:e.getBoundingClientRect().toJSON(),
+      text:e.textContent.slice(0,200),textLength:e.textContent.length,
+      computed:{display:getComputedStyle(e).display,position:getComputedStyle(e).position,minHeight:getComputedStyle(e).minHeight,
+        height:getComputedStyle(e).height,overflowX:getComputedStyle(e).overflowX,overflowY:getComputedStyle(e).overflowY}});
+    if(!globalThis.clearviewCaptureNodes)globalThis.clearviewCaptureNodes=new Map(selectors.map(s=>[s,[...document.querySelectorAll(s)]]));
+    const groups=selectors.map(selector=>{const nodes=[...document.querySelectorAll(selector)],saved=clearviewCaptureNodes.get(selector);
+      return {selector,count:nodes.length,truncated:nodes.length>8,sameNodesAsFirstCapture:nodes.length===saved.length&&nodes.every((n,i)=>n===saved[i]),nodes:nodes.slice(0,8).map(shape)};});
+    const bodyHtml=document.body.outerHTML, visual=visualViewport;
+    const points=[...new Set([20,Math.floor(innerHeight/2),innerHeight-1,864,865,900,999])];
+    return {url:location.href,readyState:document.readyState,fontStatus:document.fonts.status,
+      bodyHtml:bodyHtml.slice(0,262144),bodyHtmlLength:bodyHtml.length,bodyTruncated:bodyHtml.length>262144,groups,
+      viewport:{width:innerWidth,height:innerHeight,outerWidth,outerHeight,devicePixelRatio,scrollX,scrollY},
+      visualViewport:visual?{width:visual.width,height:visual.height,offsetLeft:visual.offsetLeft,offsetTop:visual.offsetTop,pageLeft:visual.pageLeft,pageTop:visual.pageTop,scale:visual.scale}:null,
+      screen:{width:screen.width,height:screen.height,availWidth:screen.availWidth,availHeight:screen.availHeight},
+      documentElement:shape(document.documentElement),body:shape(document.body),
+      hitTests:points.map(y=>{const x=Math.floor(innerWidth/2),e=document.elementFromPoint(x,y);return {x,y,insideViewport:y>=0&&y<innerHeight,element:e?shape(e):null}})};
+  })()`);
+  dom.bodySha256 = hash(Buffer.from(dom.bodyHtml));
+  const layoutMetrics = await panel.send('Page.getLayoutMetrics');
+  async function windowMetrics(targetId) {
+    try {
+      const targetWindow = await browserSend('Browser.getWindowForTarget', { targetId });
+      const actualBounds = await browserSend('Browser.getWindowBounds', { windowId: targetWindow.windowId });
+      return { available: true, targetId, targetWindow, actualBounds };
+    } catch (error) { return { available: false, targetId, error: detail(error) }; }
+  }
+  const targets = (await browserSend('Target.getTargets')).targetInfos.filter(target => target.targetId === panel.targetId || target.targetId === receipt.sourceTargetId);
+  return { dom, layoutMetrics, targets, nativeWindows: { panel: await windowMetrics(panel.targetId), source: await windowMetrics(receipt.sourceTargetId) } };
+}
+function assertCaptureState(capture, requireNativeDimensions = true) {
+  for (const state of [capture.boundaryBefore, capture.boundaryAfter]) {
+    check('Capture keeps full bounded body DOM', state.dom.bodyTruncated, false);
+    if (requireNativeDimensions) check('Capture DOM keeps measured native viewport',
+      { width: state.dom.viewport.width, height: state.dom.viewport.height, devicePixelRatio: state.dom.viewport.devicePixelRatio }, capture.expectedViewport);
+    for (const group of state.dom.groups) {
+      check('One rendered ' + group.selector, group.count, 1);
+      check('Stable captured ' + group.selector, group.sameNodesAsFirstCapture);
+    }
+  }
+  check('Capture preserves exact body DOM', capture.boundaryAfter.dom.bodySha256, capture.boundaryBefore.dom.bodySha256);
+  if (requireNativeDimensions) check('PNG matches measured native pixels', capture.dimensionsMatchExpected);
+}
+async function image(name, expectedViewport = viewport) {
+  // Preserve the full original surface. Do not crop away a possible capture anomaly.
+  const boundaryBefore = await captureBoundary();
   const result = await panel.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
   assert(result.data.length <= Math.ceil(limits.pngBytes / 3) * 4, 'Encoded PNG cap');
   const bytes = Buffer.from(result.data, 'base64');
   assert(bytes.length <= limits.pngBytes && pngBytes + bytes.length <= limits.pngTotalBytes, 'PNG evidence cap');
-  assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
-  assert.equal(bytes.readUInt32BE(16), viewport.width); assert.equal(bytes.readUInt32BE(20), viewport.height);
+  assert(bytes.length >= 24 && bytes.subarray(0, 8).toString('hex') === '89504e470d0a1a0a', 'PNG signature and header');
+  const width = bytes.readUInt32BE(16), height = bytes.readUInt32BE(20);
+  assert(width > 0 && height > 0 && width <= 8192 && height <= 16384, 'Bounded PNG dimensions');
   pngBytes += bytes.length; await writeFile(resolve(output, name), bytes);
-  return { path: name, bytes: bytes.length, sha256: hash(bytes), width: viewport.width, height: viewport.height, caret: 'initial; no capture-time alteration' };
+  const boundaryAfter = await captureBoundary();
+  const expectedPixels = { width: Math.round(expectedViewport.width * expectedViewport.devicePixelRatio), height: Math.round(expectedViewport.height * expectedViewport.devicePixelRatio) };
+  return { path: name, bytes: bytes.length, sha256: hash(bytes), width, height, expectedViewport, expectedPixels,
+    dimensionsMatchExpected: width === expectedPixels.width && height === expectedPixels.height,
+    originalUncropped: true, visualAcceptance: 'PENDING_INDEPENDENT_IMAGE_REVIEW', caret: 'initial; no capture-time alteration', boundaryBefore, boundaryAfter };
 }
 async function sourceState() {
   assert(await bounded(() => sourceBody.evaluate(node => node.isConnected && node === document.body), 'body identity'), 'Original source body changed');
@@ -165,9 +224,10 @@ try {
   receipt.sourceTabId = toolbar.id; receipt.toolbar = toolbar; check('Numeric source tab', Number.isInteger(toolbar.id));
   const panelTarget = await until(async () => (await browserSend('Target.getTargets')).targetInfos.find(item => item.url === `chrome-extension://${receipt.extensionId}/index.html`), 'actual side panel');
   panel = await attach(panelTarget.targetId); receipt.panelTargetId = panelTarget.targetId;
-  await panel.send('Emulation.setDeviceMetricsOverride', { ...viewport, deviceScaleFactor: 1, mobile: false });
   await until(() => panel.evaluate('Boolean(document.querySelector("main .scan-button:not(:disabled)"))'), 'explicit enabled Scan');
   await panel.evaluate('document.fonts.ready');
+  viewport = await measuredViewport(); receipt.viewport = viewport;
+  receipt.visualAcceptance = 'PENDING_INDEPENDENT_IMAGE_REVIEW';
   await panel.evaluate(`(() => {
     globalThis.loadingEvidence={messages:[],injections:[],overflow:false};
     for (const [api,name,kind] of [[chrome.tabs,'sendMessage','messages'],[chrome.scripting,'executeScript','injections']]) {
@@ -180,13 +240,41 @@ try {
       };
     }
   })()`);
+  receipt.captureComparison = { status: 'COLLECTING', cause: 'UNKNOWN', expectedReproduction: false, stages: [] };
+  const nativeViewport = viewport;
+  const native = { label: 'native-before-override', tab: await tabState(), source: await sourceState(), ui: await uiState(), scripts: [...receipt.scripts], viewport: nativeViewport };
+  native.screenshot = await image('capture-native-before.png');
+  receipt.captureComparison.stages.push(await json('capture-native-before.json', native));
+  await panel.send('Emulation.setDeviceMetricsOverride', { width: 360, height: 1000, deviceScaleFactor: 1, mobile: false });
+  const emulatedViewport = await measuredViewport();
+  const emulated = { label: 'emulated-after-override', requestedViewport: { width: 360, height: 1000, deviceScaleFactor: 1 }, tab: await tabState(), source: await sourceState(), ui: await uiState(), scripts: [...receipt.scripts], viewport: emulatedViewport };
+  emulated.screenshot = await image('capture-emulated-1000.png', emulatedViewport);
+  receipt.captureComparison.stages.push(await json('capture-emulated.json', emulated));
+  await panel.send('Emulation.clearDeviceMetricsOverride');
+  viewport = await measuredViewport(); receipt.viewport = viewport;
+  const cleared = { label: 'native-after-cleared-override', tab: await tabState(), source: await sourceState(), ui: await uiState(), scripts: [...receipt.scripts], viewport };
+  cleared.screenshot = await image('capture-native-cleared.png');
+  receipt.captureComparison.stages.push(await json('capture-native-cleared.json', cleared));
+  // Retain all three raw stages before asserting the unchanged controlled state.
+  check('Cleared override restores native viewport', viewport, nativeViewport);
+  for (const stage of [native, emulated, cleared]) {
+    assertCaptureState(stage.screenshot, stage !== emulated);
+    check('Capture comparison preserves full body DOM', stage.screenshot.boundaryBefore.dom.bodySha256, native.screenshot.boundaryBefore.dom.bodySha256);
+    check('Capture comparison remains on loading tab', stage.tab.status, 'loading');
+    check('Capture comparison keeps same tab', stage.tab.id, receipt.sourceTabId);
+    check('Capture comparison does not scan or inject', [stage.ui.telemetry.messages, stage.ui.telemetry.injections, stage.scripts], [[], [], []]);
+    assertSourceUnchanged(receipt.sourceBefore, stage.source);
+  }
+  receipt.captureComparison.status = 'COLLECTED_REVIEW_REQUIRED';
+  receipt.lifecycleViewport = viewport;
   const loading = { tab: await tabState(), source: await sourceState(), ui: await uiState(), scripts: [...receipt.scripts] };
-  loading.screenshot = await image('known-loading-360.png'); receipt.phases.loading = await json('loading.json', loading);
+  loading.screenshot = await image('known-loading-native.png'); receipt.phases.loading = await json('loading.json', loading);
+  assertCaptureState(loading.screenshot);
   check('Actual bound tab is loading', loading.tab.status, 'loading'); check('Same tab URL', loading.tab.url, receipt.sourceUrl);
   check('Loading Scan remains enabled', loading.ui.scan.enabled); check('Hint describes Scan', loading.ui.scan.describedBy, 'page-loading-hint');
   check('Plain loading hint', loading.ui.hint?.text, hintText); check('Hint text is 16px', loading.ui.hint.fontSize, '16px');
   check('Hint is neutral, not alert/live', [loading.ui.hint.role, loading.ui.hint.live], [null, null]);
-  check('Viewport is 360 wide', loading.ui.width, viewport.width); check('Fonts loaded', loading.ui.fontStatus, 'loaded');
+  check('Viewport matches native width', loading.ui.width, viewport.width); check('Fonts loaded', loading.ui.fontStatus, 'loaded');
   check('Hint is within the viewport', loading.ui.hint.rect.left >= 0 && loading.ui.hint.rect.right <= viewport.width && loading.ui.hint.rect.top >= 0 && loading.ui.hint.rect.bottom <= viewport.height);
   check('No report before Scan', loading.ui.reportPresent, false); check('No source scan markers', loading.source.sourceIds, 0); check('No content script before Scan', loading.scripts, []);
   check('No requests before Scan', [loading.ui.telemetry.messages, loading.ui.telemetry.injections], [[], []]); assertSourceUnchanged(receipt.sourceBefore, loading.source);
@@ -194,7 +282,8 @@ try {
   await until(async () => (await tabState()).status === 'complete' && await bounded(() => source.evaluate(() => document.readyState === 'complete'), 'document completion'), 'matching source completion');
   await until(async () => !(await uiState()).hint, 'hint removed on completion');
   const complete = { tab: await tabState(), source: await sourceState(), ui: await uiState(), scripts: [...receipt.scripts] };
-  complete.screenshot = await image('completed-before-scan-360.png'); receipt.phases.complete = await json('complete.json', complete);
+  complete.screenshot = await image('completed-before-scan-native.png'); receipt.phases.complete = await json('complete.json', complete);
+  assertCaptureState(complete.screenshot);
   check('Completion removes only loading hint and description', complete.ui.normalizedMain, loading.ui.normalizedMain);
   check('Completion leaves explicit Scan enabled', complete.ui.scan.enabled); check('Description removed', complete.ui.scan.describedBy, null);
   check('Completion does not create report', complete.ui.reportPresent, false); check('Completion does not scan or inject', [complete.ui.telemetry.messages, complete.ui.telemetry.injections, complete.scripts], [[], [], []]);
