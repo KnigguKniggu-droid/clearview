@@ -1533,7 +1533,7 @@ it.each([
   expect(card.querySelector('.recommendation')?.textContent).toBe(scenario.action);
   expect(card.querySelector('.finding-bottom')?.textContent).toContain('Needs a manual check');
   if (scenario.image) {
-    expect(card.querySelector('div.finding-context')?.textContent).toBe('Image on this page');
+    expect(card.querySelector('div.finding-context')?.textContent).toBe('Image to review');
     expect(card.querySelector('blockquote')).toBeNull();
   } else {
     expect(card.querySelector('.finding-context')).toBeNull();

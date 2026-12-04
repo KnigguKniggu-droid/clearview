@@ -250,7 +250,7 @@ for (const width of [320, 1440]) {
         const findingId = `WCAG-1.1.1-${sourceId}`, captured = renderedCards.filter(card => card.findingId === findingId);
         expect(captured).toHaveLength(1);
         expect(captured[0]).toMatchObject({ heading: title, paragraphs: [item.explanation, item.action],
-          locateLabel: `Find on Page: ${title}`, locateSourceId: sourceId, context: 'Image on this page', quotedEvidence: null, evidenceTag: 'DIV' });
+          locateLabel: `Find on Page: ${title}`, locateSourceId: sourceId, context: 'Image to review', quotedEvidence: null, evidenceTag: 'DIV' });
         const card = page.locator(`[data-finding-id="${findingId}"]`);
         await expect(card.getByRole('heading', { name: title, exact: true })).toBeVisible();
         await expect(card.getByText(item.action, { exact: true })).toBeVisible();

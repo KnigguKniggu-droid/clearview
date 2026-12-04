@@ -176,6 +176,7 @@ details { margin-top: 16px; }
 .finding.warning .finding-heading>svg { color: var(--warning); }
 .finding p { color: var(--secondary); }
 .finding blockquote { margin: 14px 0; padding-left: 12px; border-left: 3px solid var(--border); color: var(--ink); overflow-wrap: anywhere; font-size: 16px; }
+.finding .finding-context { margin: 14px 0; color: var(--secondary); font-size: 16px; }
 .finding .recommendation { margin-top: 12px; }
 .finding-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
 .finding-bottom>span { font-size: 14px; color: var(--secondary); }

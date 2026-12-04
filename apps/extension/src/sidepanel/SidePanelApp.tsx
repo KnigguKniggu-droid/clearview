@@ -220,7 +220,7 @@ function Finding({ finding, locate, busy, located, sourceHint, historical = fals
   return <article className={`finding ${finding.severity}`} tabIndex={-1}>
     <div className="finding-heading"><Info size={20} aria-hidden="true" /><h4>{finding.title}</h4></div>
     <p>{finding.plainLanguageExplanation}</p>
-    {finding.evidenceText && <blockquote>{finding.evidenceText}</blockquote>}
+    {finding.ruleId === 'WCAG-1.1.1' && !finding.isAutoRepairable ? <div className="finding-context">Image to review</div> : finding.evidenceText && <blockquote>{finding.evidenceText}</blockquote>}
     <p className="recommendation">{repairOutcome(finding)}</p>
     <div className="finding-bottom"><span>{historical ? 'Rescan before choosing a change' : finding.isAutoRepairable ? 'A local change is available' : 'Needs a manual check'}</span><button ref={trigger} disabled={busy} aria-describedby={failed ? errorId : undefined} aria-label={`Find on Page: ${finding.title}`} onClick={event => locate(finding.clearviewId, event.currentTarget)}><LocateFixed size={18} aria-hidden="true" /> Find on Page</button></div>
     {failed && <p ref={errorMessage} id={errorId} className="source-location-error" role="alert" aria-atomic="true">{failed.message}</p>}

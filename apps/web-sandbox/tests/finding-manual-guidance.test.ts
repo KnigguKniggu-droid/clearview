@@ -60,7 +60,7 @@ it.each([
   await act(async () => root.render(createElement(FindingItem, { finding, onLocate: locate })));
 
   expect(finding.evidenceText).toBe('img');
-  expect(container.querySelector('div.finding-context')?.textContent).toBe('Image on this page');
+  expect(container.querySelector('div.finding-context')?.textContent).toBe('Image to review');
   expect(container.querySelector('blockquote')).toBeNull();
   expect(container.querySelector('.finding-evidence-label')).toBeNull();
   expect(container.querySelector('h4')?.textContent).toBe("Check this image's text alternative");
