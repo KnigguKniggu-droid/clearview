@@ -22,6 +22,7 @@ const receipt = {
   controls: [
     'GitHub CI only; owned loopback medical fixture; separate new profile for each case.',
     'The exact built extension is copied once to a stable temporary path; dist is never modified.',
+    'C180 comparator jointly omits the --disable-extensions default and command-line extension loading; one initial Extensions.loadUnpacked loads the copy per case.',
     'Extensions.triggerAction supplies each real toolbar gesture and activeTab grant.',
     'On the main path, sidePanel.open deliberately rejects in each observed worker to exercise the actual fallback inspector.',
     'Inspector sendMessage instrumentation calls the real function once and returns its original response.',
@@ -35,6 +36,7 @@ const receipt = {
     'Loss of an earlier repair session is a documented limitation, not by itself a defect.',
     'Headless CI fallback evidence is not owner-installed Chrome or native side-panel acceptance.',
     'Temporary extension copies and generated browser profiles are outside the evidence directory.',
+    'This loading-configuration comparator cannot isolate which earlier configuration detail caused disablement; extension ID continuity applies within this run, not across new temporary paths.',
   ],
   cases: [], screenshots: [],
 };
@@ -435,9 +437,13 @@ async function runCase(name, repairFirst) {
   let worker;
   let session;
   try {
+    run.configuredLaunch = {
+      ignoreDefaultArgs: ['--disable-extensions'],
+      args: ['--enable-unsafe-extension-debugging', '--remote-debugging-port=0'],
+    };
     context = await bounded('launch isolated CI Chromium', () => chromium.launchPersistentContext(join(scratch, `profile-${name}`), {
       channel: 'chromium', headless: true, timeout: 30_000, viewport: { width: 1280, height: 900 },
-      args: ['--enable-unsafe-extension-debugging', '--remote-debugging-port=0', `--disable-extensions-except=${extensionPath}`, `--load-extension=${extensionPath}`],
+      ...run.configuredLaunch,
     }), 32_000);
     context.setDefaultTimeout(OP_MS);
     context.setDefaultNavigationTimeout(OP_MS);
@@ -445,9 +451,31 @@ async function runCase(name, repairFirst) {
     for (const page of context.pages()) watchPage(run, page);
     session = await bounded('browser CDP session', () => context.browser().newBrowserCDPSession());
     run.browser = await bounded('browser version', () => session.send('Browser.getVersion'));
+    try {
+      run.observedBrowserCommandLine = await bounded('optional actual browser command line', () => session.send('Browser.getBrowserCommandLine'), 5_000);
+    } catch (error) { run.observedBrowserCommandLine = { unavailable: errorText(error) }; }
+    run.initialUnpackedLoad = { command: 'Extensions.loadUnpacked', calls: 0, parameters: { path: extensionPath } };
+    try {
+      // Initial installation only. Never load or enable again after runtime.reload.
+      run.initialUnpackedLoad.returnValue = await bounded('one initial unpacked installation', () => {
+        run.initialUnpackedLoad.calls += 1;
+        addEvent(run, 'initial-unpacked-load-call', { path: extensionPath });
+        return session.send('Extensions.loadUnpacked', { path: extensionPath });
+      });
+      addEvent(run, 'initial-unpacked-load-return', { returnValue: run.initialUnpackedLoad.returnValue });
+    } catch (error) {
+      run.initialUnpackedLoad.error = errorText(error);
+      throw new Inconclusive(`Initial Extensions.loadUnpacked failed: ${errorText(error)}`);
+    }
+    const loadedId = run.initialUnpackedLoad.returnValue?.id;
+    if (typeof loadedId !== 'string' || !loadedId) throw new Inconclusive('Initial Extensions.loadUnpacked did not return an extension ID');
     const extensions = (await bounded('Extensions capability', () => session.send('Extensions.getExtensions'))).extensions;
-    const extension = extensions.find(item => resolve(item.path) === extensionPath);
-    if (!extension?.id) throw new Inconclusive('The exact copied unpacked extension was not discovered by CDP');
+    run.initialUnpackedLoad.verifiedInventory = extensions.filter(item => item.id === loadedId || (typeof item.path === 'string' && resolve(item.path) === extensionPath));
+    const [extension] = run.initialUnpackedLoad.verifiedInventory;
+    if (run.initialUnpackedLoad.verifiedInventory.length !== 1 || extension?.id !== loadedId || typeof extension.path !== 'string'
+      || resolve(extension.path) !== extensionPath || extension.enabled !== true) {
+      throw new Inconclusive('Extensions.getExtensions did not confirm the returned ID, exact copied path, and enabled:true');
+    }
     run.extensionId = extension.id;
     const prefix = `chrome-extension://${extension.id}/`;
     const isOurWorker = candidate => candidate.url().startsWith(prefix);
