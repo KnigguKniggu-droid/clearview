@@ -117,10 +117,15 @@ function Workspace() {
   const exportAttempt = useRef(0);
   const main = useRef<HTMLElement>(null);
   const importOpener = useRef<HTMLElement | null>(null);
+  const pendingImport = useRef<{ sequence: number; opener: HTMLElement | null } | null>(null);
   const errorOpener = useRef<HTMLElement | null>(null);
   const focusIntent = useRef(0);
   const importDepartureGeneration = useRef(0);
   const pendingFocus = useRef<{ sequence: number; intent: number; target: () => HTMLElement | null; removedTarget?: RemovedFocusTarget; departureGeneration?: number } | null>(null);
+  useEffect(() => () => {
+    importSequence.current++;
+    pendingImport.current = null; importOpener.current = null; pendingFocus.current = null;
+  }, []);
   useEffect(() => {
     const moved = () => { focusIntent.current++; };
     const departed = () => { importDepartureGeneration.current++; };
@@ -213,11 +218,22 @@ function Workspace() {
   });
   const contentStart = useCallback(() => main.current?.querySelector<HTMLElement>('h1') ?? main.current, []);
   const recoveryControl = (opener: HTMLElement | null) => opener?.isConnected && !opener.matches(':disabled') && opener.getClientRects().length
-    ? opener : main.current?.querySelector<HTMLElement>('.toolbar-actions > button:not(:disabled), .report-empty > .primary-button:not(:disabled)') ?? contentStart();
+    ? opener : main.current?.querySelector<HTMLElement>('.toolbar-actions > button:not(:disabled), .report-import-actions > .primary-button:not(:disabled)') ?? contentStart();
   const queueFocus = useCallback((target: () => HTMLElement | null, sequence = importSequence.current, intent = focusIntent.current, removedTarget?: RemovedFocusTarget, departureGeneration?: number) => {
     pendingFocus.current = { sequence, intent, target, removedTarget, departureGeneration };
   }, []);
   const openReport = (opener: HTMLElement) => { setLocateError(null); importOpener.current = opener; upload.current?.click(); };
+  const cancelImport = () => {
+    const request = pendingImport.current;
+    if (!request || request.sequence !== importSequence.current) return;
+    // Ignore this read's result. File.text() itself cannot be aborted here.
+    const sequence = ++importSequence.current;
+    pendingImport.current = null; importOpener.current = null; errorOpener.current = null;
+    if (upload.current) upload.current.value = '';
+    setLoadingFile(false);
+    setNotice('Report opening canceled. You can choose a file again.');
+    queueFocus(() => recoveryControl(request.opener), sequence, focusIntent.current, undefined, importDepartureGeneration.current);
+  };
   const dismissError = () => { queueFocus(() => recoveryControl(errorOpener.current)); setError(''); setExportError(''); };
   const selected = scenarios.find(item => item.id === scenario) ?? scenarios[0];
   const displayedReport = view === 'report' ? imported?.report ?? null : report;
@@ -293,7 +309,7 @@ function Workspace() {
   const navigate = useCallback((next: View, recordHistory = true) => {
     setLocateError(null);
     importSequence.current++;
-    importOpener.current = null; errorOpener.current = null;
+    pendingImport.current = null; importOpener.current = null; errorOpener.current = null;
     if (next === view) contentStart()?.focus();
     else if (next !== 'install') queueFocus(contentStart);
     if (upload.current) upload.current.value = '';
@@ -307,7 +323,7 @@ function Workspace() {
       // Native fragment history does not change the view. Cancel pending file
       // work without clearing the current feedback or moving keyboard focus.
       importSequence.current++;
-      importOpener.current = null; pendingFocus.current = null;
+      pendingImport.current = null; importOpener.current = null; pendingFocus.current = null;
       if (upload.current) upload.current.value = '';
       setLoadingFile(false);
     };
@@ -317,7 +333,7 @@ function Workspace() {
   const reset = (next = scenario) => {
     exportAttempt.current = 0;
     importSequence.current++; setLoadingFile(false);
-    importOpener.current = null; errorOpener.current = null;
+    pendingImport.current = null; importOpener.current = null; errorOpener.current = null;
     if (upload.current) upload.current.value = '';
     clearSession(); setScenario(next); setGeneration(value => value + 1);
     changeView('workspace'); setError(''); setExportError(''); setNotice(next === scenario ? 'Sample restored to its starting state.' : '');
@@ -407,6 +423,7 @@ function Workspace() {
     const departureGeneration = importDepartureGeneration.current;
     const opener = importOpener.current;
     importOpener.current = null;
+    pendingImport.current = { sequence, opener };
     let opened = false;
     let removedTarget: RemovedFocusTarget | undefined;
     setError(''); setExportError(''); setNotice(''); setLoadingFile(true);
@@ -423,6 +440,7 @@ function Workspace() {
       if (sequence === importSequence.current) { errorOpener.current = opener; setError(cause instanceof Error ? cause.message : 'This file could not be opened.'); }
     } finally {
       if (sequence === importSequence.current) {
+        pendingImport.current = null;
         queueFocus(opened ? contentStart : () => recoveryControl(opener), sequence, intent, opened ? removedTarget : undefined, departureGeneration);
         setLoadingFile(false); if (upload.current) upload.current.value = '';
       }
@@ -442,7 +460,8 @@ function Workspace() {
       {displayedError && <div className="global-message error-message" role="alert" aria-atomic="true"><span>{displayedError}</span><button className="icon-button" aria-label="Dismiss error" onClick={dismissError}><X size={17} /></button></div>}
       {view === 'install' ? <InstallExtension /> : view === 'report' && !imported ? <section className="report-empty">
         <div className="report-empty-icon"><FileJson size={32} /></div><span className="eyebrow">Your saved reports</span><h1 tabIndex={-1}>Keep the evidence in view.</h1><p>Export a JSON report from the ClearView extension, then open it here to review its findings and charges in a full workspace.</p>
-        <button className="primary-button" disabled={loadingFile} onClick={event => openReport(event.currentTarget)}><FolderOpen size={18} />{loadingFile ? 'Reading report…' : 'Open a ClearView report'}</button><span className="local-file-note"><LockKeyhole size={14} />The file is read on this device. Nothing is uploaded.</span>
+        <div className="report-import-actions"><button className="primary-button" disabled={loadingFile} onClick={event => openReport(event.currentTarget)}><FolderOpen size={18} />{loadingFile ? 'Reading report…' : 'Open a ClearView report'}</button>{loadingFile && <button type="button" className="secondary-button cancel-report-import" onClick={cancelImport}>Cancel opening</button>}</div><span className="local-file-note"><LockKeyhole size={14} />The file is read on this device. Nothing is uploaded.</span>
+        <div className="session-notice import-status" role="status" aria-live="polite" aria-atomic="true">{loadingFile ? 'Reading report. You can cancel opening and choose a file again.' : notice}</div>
         <button className="text-link" onClick={() => navigate('install')}>Need the extension? <ArrowRight size={15} /></button>
       </section> : <>
         <div className="workspace-toolbar"><div className={view === 'report' ? 'saved-report-heading' : undefined}>
@@ -456,11 +475,12 @@ function Workspace() {
             </dl>
           </> : <p>{'Sample page · ' + selected.detail}</p>}
         </div>
-          <div className="toolbar-actions">{view === 'workspace' ? <><button className="secondary-button" ref={rescanButton} onClick={rescan} aria-label="Rescan portal" aria-describedby={notice === SOURCE_CHANGED_MESSAGE ? "clearview-session-notice" : undefined}><RefreshCw size={16} /><span>Rescan</span></button></> : <button className="secondary-button" onClick={event => openReport(event.currentTarget)} disabled={loadingFile}><FolderOpen size={16} />Open another</button>}
+          <div className={'toolbar-actions' + (loadingFile ? ' report-import-pending' : '')}>{view === 'workspace' ? <><button className="secondary-button" ref={rescanButton} onClick={rescan} aria-label="Rescan portal" aria-describedby={notice === SOURCE_CHANGED_MESSAGE ? "clearview-session-notice" : undefined}><RefreshCw size={16} /><span>Rescan</span></button></> : <button className="secondary-button" onClick={event => openReport(event.currentTarget)} disabled={loadingFile}><FolderOpen size={16} />Open another</button>}
+            {loadingFile && <button type="button" className="secondary-button cancel-report-import" onClick={cancelImport}>Cancel opening</button>}
             <ExportMenu disabled={!displayedReport} onExport={exportReport} />
           </div>
         </div>
-        <div ref={sessionNotice} id="clearview-session-notice" className="session-notice" role="status" aria-live="polite" aria-atomic="true">{notice || (view === 'report' ? 'Read-only report. Open the original page with the extension to run a fresh scan.' : '')}</div>
+        <div ref={sessionNotice} id="clearview-session-notice" className="session-notice" role="status" aria-live="polite" aria-atomic="true">{loadingFile ? 'Reading report. You can cancel opening and choose a file again.' : notice || (view === 'report' ? 'Read-only report. Open the original page with the extension to run a fresh scan.' : '')}</div>
         <div className={'split-view ' + (view === 'report' ? 'snapshot-view' : '')}>
           <GuardPanel key={view + scenario + generation + ':' + (view === 'report' ? importGeneration : 0)} report={displayedReport} baseline={view === 'workspace' ? baseline : null} verifiedRemovals={removedOptions} selectedOptions={selectedOptions} onReview={() => { const current = scan(); if (current) setReview(current); }} onRevert={revert} onLocate={view === 'workspace' ? locate : undefined} locateError={view === 'workspace' ? locateError : null} readOnly={view === 'report'} error={error} />
           {view === 'workspace' ? <PortalFrame key={scenario + generation} portalRef={root} domain={selected.domain} scenario={scenario} report={report} selectedSource={selectedSource} onReturn={returnToFinding}><Portal scenario={scenario} /></PortalFrame> :
