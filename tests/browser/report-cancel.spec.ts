@@ -111,7 +111,8 @@ test('a canceled replacement cannot finish a newer read or reset the current rep
   await expect(page.getByTestId('receipt-due')).toHaveText(due!);
   await expect(filter).toHaveAttribute('aria-pressed', 'true');
   await release(page, 'new', { error: 'Controlled unreadable file' });
-  await expect(page.getByRole('alert')).toContainText('Controlled unreadable file');
+  await expect(page.getByRole('alert')).toHaveText('ClearView could not read this file. Choose the file again, or save a fresh ClearView JSON export and try again.');
+  await expect(page.getByRole('alert')).not.toContainText('Controlled unreadable file');
   await expect(page.getByRole('button', { name: 'Cancel opening', exact: true })).toHaveCount(0);
   await expect(filter).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.workspace-toolbar h1')).toHaveText(title!);
