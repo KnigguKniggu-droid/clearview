@@ -1,6 +1,6 @@
 # ClearView — revised Devpost draft
 
-**Editorial status — December 4, 2026 UTC:** Not submitted. C186 deploys runtime `4bad288bb4c0d9c62a25630251ea4f2d49499a0a` and extension build `cv-6ecf7acc0a4818bc`. Both interfaces now explain actual Restore outcomes in plain language; the existing layout, financial opt-in and recovery behavior remain. The deployed runtime is pinned to the verified public source commit. [Current release evidence](CURRENT_RELEASE.md) separates exact-source CI, staged/public HTTP checks, five inspected captures and pending native workflows. Older unpacked installations need updated files, Reload, a refreshed webpage and a new scan. Owner-installed extension acceptance and actual screen-reader speech remain unverified. The exact original Google AI conversation awaits a human check; no new critique is claimed. The owner supplied Kartikeya Lathi as the participant name. Eligibility, final audiovisual review, public video hosting and final submission authorization remain pending. The published deadline has passed; late-submission permission is unconfirmed. Test counts remain in dated evidence rather than marketing claims.
+**Editorial status — December 4, 2026 UTC:** Not submitted. C190 deploys runtime `3a92161d437ea35e6836b946aead83db1fb76a62` and extension build `cv-e4d4eaae528d02f8`. Saved-report import failures now explain recovery while preserving the existing report. Clicking the toolbar on ClearView's own inspector leaves it unchanged instead of opening a nested inspector. The deployed runtime is pinned to verified public source. [Current release evidence](CURRENT_RELEASE.md) separates exact-source feature CI, staged/public HTTP checks, retained browser evidence and pending native workflows; no separate main-CI result is claimed. Older unpacked installations need updated files, Reload, a refreshed webpage and a new scan. Owner-installed extension acceptance and actual screen-reader speech remain unverified. The exact original Google AI conversation awaits a human check; no new critique is claimed. The owner supplied Kartikeya Lathi as the participant name. Eligibility, final audiovisual review, public video hosting and final submission authorization remain pending. The published deadline has passed; late-submission permission is unconfirmed. Test counts remain in dated evidence rather than marketing claims.
 
 ## Tagline
 
@@ -24,13 +24,13 @@ The new installation guide explains extracting the ZIP, loading its folder in Ch
 
 Three fictional sandbox scenarios cover medical billing, internet checkout, and a senior tax form. They use simulated data and process no payment. Choosing to uncheck the medical membership changes the identified monthly amount from $29.99 to $0 while the $334 one-time amount remains. This demonstrates a page selection change, not a refund, subscription cancellation, or proven real-world savings.
 
-Reports can be downloaded for later review. A saved report describes the captured page state; it is not a live connection to the website.
+Reports can be downloaded for later review. A saved report describes the captured page state; it is not a live connection to the website. If a file cannot open, ClearView explains how to try again without exposing parser or native file diagnostics. A rejected replacement leaves the current report and filter available. Saved evidence never authorizes a live page change.
 
 ## How we built it
 
 A strict TypeScript monorepo shares one framework-independent analyzer between the React web app and Manifest V3 extension. Deterministic DOM rules identify evidence. Contrast calculations use sRGB luminance and supported background compositing. Repair snapshots record the properties needed for controlled restoration.
 
-The extension uses Chrome's sidePanel, activeTab, and scripting capabilities. It binds reports and actions to their source and rejects stale evidence before applying changes. Browser-host fallbacks and bounded waits recover opening or messaging failures without automatically repeating a change.
+The extension uses Chrome's sidePanel, activeTab, and scripting capabilities. It binds reports and actions to their source and rejects stale evidence before applying changes. Browser-host fallbacks and bounded waits recover opening or messaging failures without automatically repeating a change. Clicking the toolbar on ClearView's own inspector leaves it unchanged rather than treating that inspector as a new source page.
 
 Vitest and JSDOM cover analysis, reporting, state, and failures. Separate real Chromium checks cover keyboard interaction, controlled forms, source binding, extension runtime, and responsive layouts. Dated verification reports document the tested build and remaining limits.
 

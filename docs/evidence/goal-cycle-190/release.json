@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "recordedDateUtc": "2026-12-04",
+  "cycle": 190,
+  "sourceRevision": "3a92161d437ea35e6836b946aead83db1fb76a62",
+  "predecessorRevision": "4bad288bb4c0d9c62a25630251ea4f2d49499a0a",
+  "scope": "Actionable saved-report import recovery and an own-inspector toolbar no-op; saved evidence, cancellation, source binding, financial opt-in and conflict-aware Restore remain.",
+  "sourcePublication": {
+    "repository": "https://github.com/KnigguKniggu-droid/clearview",
+    "branch": "main",
+    "sourceCommitPublic": true,
+    "mainRun": 47297336627,
+    "mainJob": 144920019609,
+    "mainCiStatus": "IN_PROGRESS_AT_RECORDED_CHECKPOINT",
+    "mainCiResultClaimed": false,
+    "scope": "Feature CI below passed this exact source. No separate main-branch CI result is asserted."
+  },
+  "ci": {
+    "run": 47294634754,
+    "job": 144911052962,
+    "branch": "codex/review-command-semantics-c182",
+    "status": "success",
+    "successfulSteps": 25,
+    "workspaceTests": 1219,
+    "workspaceBreakdown": {
+      "analyzer": 647,
+      "reporting": 68,
+      "extension": 443,
+      "web": 61
+    },
+    "deploymentTests": 29,
+    "browserTests": 176,
+    "browserRunnerRetriesObserved": 0,
+    "fallbackChecks": 43,
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/47294634754"
+  },
+  "deployment": {
+    "id": "dpl_FZLcZQgqP8iRay9ePy3VoK4RJEB1",
+    "url": "https://clearview-iwdrs1g91-kartikeya-lathi.vercel.app",
+    "target": "production",
+    "readyState": "READY",
+    "aliases": [
+      "clearview-brown.vercel.app",
+      "clearview-kartikeya-lathi.vercel.app"
+    ]
+  },
+  "publicUrl": "https://clearview-brown.vercel.app/",
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-e4d4eaae528d02f8",
+    "payloadSha256": "e4d4eaae528d02f8cb8cd0bf7371fac3d253be99532edd7a6a83abb0407bc337",
+    "sha256": "c42a6389a57197fb1b27ef233952bb392a4f5bace28d7801bd1a5968329db481",
+    "bytes": 467484,
+    "file": "clearview-extension-e4d4eaae528d02f8cb8cd0bf7371fac3d253be99532edd7a6a83abb0407bc337.zip"
+  },
+  "extensionChanged": true,
+  "installedExtensionUpdate": {
+    "olderBuildsRequireUpdatedFilesAndReload": true,
+    "refreshSourcePageAndRescan": true,
+    "automaticUpdate": false,
+    "ownerInstallationVerified": false
+  },
+  "retainedPredecessorPackage": {
+    "path": "downloads/clearview-extension-6ecf7acc0a4818bc9583f4cca17f60e7250b9507efc6c8d1c71a73dd4430e536.zip",
+    "status": 200,
+    "bytes": 467408,
+    "sha256": "493e35535b627ae26183e0af9ebababe9b6e5235bfd164958549ef7c37a80786"
+  },
+  "webJavascript": {
+    "path": "assets/index-DouIldcJ.js",
+    "bytes": 375527,
+    "sha256": "3f4ff5120fb4c093407a5492c62895196c9d8964f177b8a92b0a1a838930269c"
+  },
+  "http": {
+    "stagedStatus": "PASS_HTTP_PENDING_NATIVE",
+    "publicStatus": "PASS_HTTP_PENDING_NATIVE",
+    "filesEach": 41,
+    "routesEach": 8,
+    "expectedMissing404Each": 3,
+    "stagedHttpCompletedAt": "2026-12-04T08:27:59.040Z",
+    "publicHttpCompletedAt": "2026-12-04T08:30:52.181Z",
+    "inputsUnchangedEach": true,
+    "nativeWorkflowStatus": "PENDING_NATIVE",
+    "currentAndC186PredecessorEntryAssetsVerified": true,
+    "arbitraryOlderSessionsCovered": false
+  },
+  "delivery": {
+    "unchangedTextResourcesWithStrictNewlineEquivalence": 4,
+    "otherDeliveryFilesCiIdentical": true,
+    "extensionCiIdentical": true,
+    "inputTreesUnchanged": true,
+    "zipFilesMatchingExtractedExtension": 25
+  },
+  "artifactArchives": [
+    {
+      "name": "browser-evidence",
+      "id": 15822430203,
+      "bytes": 26293135,
+      "sha256": "0d370c16cdaaab35e75f138fe423f2924100511ab514a36a276a87d2392ed9ba"
+    },
+    {
+      "name": "verified-build",
+      "id": 15821894933,
+      "bytes": 3352965,
+      "sha256": "373d19caa6b092ce054a9dba0d08c64653f6cb45bd12544ca4cc84920d0fcdd6"
+    }
+  ],
+  "boundedBrowserEvidence": {
+    "status": "PASS_SELECTED_BROWSER_EVIDENCE_MEMORY_REVIEW",
+    "sourceReopenDeliveries": 2,
+    "acceptedReveals": 2,
+    "ownInspectorDelivery": 1,
+    "ownInspectorNewOpenings": 0,
+    "singleOriginalInspectorRevealed": true,
+    "importRecoveryWidths": [
+      320,
+      1440
+    ],
+    "completeImportCasesPassedInExactLog": true,
+    "retainedRawImportGeometryAttachments": 0,
+    "currentImagesVisuallyInspected": false,
+    "fullVisualAcceptanceClaimed": false,
+    "scope": "Selected retained receipts, exact successful test log, and image presence/hash/dimensions. C189 visual observations remain historical; raw missing geometry is not reconstructed."
+  },
+  "nativeCandidate": {
+    "status": "NOT_RUN_C190"
+  },
+  "nativePublic": {
+    "status": "NOT_RUN_C190",
+    "currentAndPredecessorWorkflows": "PENDING_NATIVE"
+  },
+  "googleReview": {
+    "originalConversationRecovered": true,
+    "humanVerification": "PENDING",
+    "newPromptSubmitted": false,
+    "newCritiqueClaimed": false
+  },
+  "limits": [
+    "Owner-installed extension acceptance remains pending; a public ZIP does not update an unpacked installation.",
+    "Actual screen-reader speech and representative-user comprehension are UNKNOWN.",
+    "Historical native and visual observations do not establish C190 acceptance.",
+    "Full WCAG/AAA conformance, arbitrary-site reliability and Core Web Vitals are not established.",
+    "Liam 1080p60 private media retains pending listening, continuous playback and small-player review gates.",
+    "Eligibility, late-submission permission, public video hosting and final submission remain unconfirmed or pending."
+  ],
+  "evidenceSha256": {
+    "deployment": "e16c227fe3c6746ee2ec90caf27dc51f19c48a32070325ceadf3b26631787f57",
+    "deploymentInspect": "5d629e578ccb6f2e6603ba2c51f2c5f15661260585d2785752976a3e144f2be7",
+    "stageBindings": "ba5817ac06163ae21c8456dc53ce35b529a9fc2a3e29feec0634a8c01f8d2a8d",
+    "stagedHttp": "a7871af78b8dd8a771a38fee816d774b8ef1f6ae4b3ba92818dad9195e10f54e",
+    "publicHttp": "76c04c6a2e63fdbc62dce8ef1f7c9d52f8bbd4e7753eb3aa384d1b4e28ed2470",
+    "delivery": "550f27c341e9fc73e74ade51848e0fd091b253675395439415322bb8cfdebe71",
+    "buildLogReview": "7c6c2d4d06c673f024eeae6613530fa7fc0d4352632f3bf74769c7d4720eb760",
+    "selectedBrowserReview": "246db40503950f496458dd7a34b2de890269e2980aaab7dfa09ea810eabe37b4",
+    "successJobLog": "0b390382c5b48bbfb99cc13ce3f9c098fdb73d007dbc3661d68c444fe07eb4b1",
+    "ciRun": "b2af290d1d9e42203cdd939c8c8fb6db3ce7668947ae917d35c7691c04c996ec",
+    "ciJobs": "fd03e0c689227b4123805fa99b07f4645263c0d45def2a489f8af3cfd470275c",
+    "deploymentResult": "0b7d80463f505299346a5090da2d0af0e4bdec81a8edf4ad4ed48147883392a6"
+  },
+  "stageServer": {
+    "closed": true,
+    "listening": false,
+    "closureReason": "stdin-stop",
+    "closedAt": "2026-12-04T08:28:16.091Z"
+  }
+}
