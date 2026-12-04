@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "cycle": 214,
+  "recordedDate": "2026-12-04",
+  "status": "PUBLISHED_APP_SOURCE_HTTP_PENDING_NATIVE",
+  "sourceRevision": "7fe2a151384cb4fc1a3aca7f8c367741374de0ad",
+  "predecessor": {
+    "cycle": 210,
+    "sourceRevision": "7bd9037dcc92faf1a5bf15838d5492de0473bb98",
+    "evidence": "../goal-cycle-210/release.json",
+    "manifestSha256": "259c1db9acae08c156c48e06c33f904c172ec9c169d4679d82a3f8f5c434c787"
+  },
+  "deployment": {
+    "deploymentId": "dpl_5gnD3ZD99jKP3VhGz4yWXVVdHKeU",
+    "deploymentUrl": "https://clearview-ir0c5b44q-kartikeya-lathi.vercel.app",
+    "alias": "https://clearview-brown.vercel.app",
+    "additionalAlias": "https://clearview-kartikeya-lathi.vercel.app",
+    "readyState": "READY",
+    "target": "production",
+    "deployExitCode": 0,
+    "inspectExitCode": 0
+  },
+  "extension": {
+    "version": "1.0.0",
+    "buildId": "cv-597c0704c5d12e01",
+    "payloadSha256": "597c0704c5d12e01eda2bb773ad22d98c7a1e1f648aaf365727e0f3893d3faf6",
+    "sha256": "8580799567096dc06691c4178ef165707dea35cdfdd560251038a278ddd11f6e",
+    "bytes": 470080,
+    "file": "clearview-extension-597c0704c5d12e01eda2bb773ad22d98c7a1e1f648aaf365727e0f3893d3faf6.zip",
+    "verifiedPackagedFiles": 25,
+    "currentAndAddressedBytesEqual": true,
+    "publicBytesVerified": true,
+    "ownerInstalledUpdateVerified": false
+  },
+  "featureCi": {
+    "runId": 47426091107,
+    "jobId": 145366860322,
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/47426091107",
+    "sourceRevision": "7fe2a151384cb4fc1a3aca7f8c367741374de0ad",
+    "branch": "codex/review-command-semantics-c182",
+    "attempt": 1,
+    "conclusion": "success",
+    "completedSteps": 27,
+    "completedAt": "2026-12-04T21:21:53Z",
+    "workspaceTests": 1479,
+    "workspaceBreakdown": {
+      "analyzer": 871,
+      "reporting": 68,
+      "extension": 472,
+      "webSandbox": 68
+    },
+    "deploymentTests": 29,
+    "chromiumTests": 190,
+    "runnerRetries": 0,
+    "repeatedAnalyzerCoverageCasesNotAdded": 871,
+    "jobLogSha256": "36e87f5f2423a023101f9d5892820a0124a1a01ba22ab70b5351679c786ad8b1"
+  },
+  "artifacts": [
+    {
+      "name": "verified-build",
+      "id": 15891820702,
+      "bytes": 3362577,
+      "sha256": "6cfb48d05c9a9cc8a07c72d73adc2d78dda66cad34df7f49c14e7aa97fba9f69"
+    },
+    {
+      "name": "browser-evidence",
+      "id": 15892175618,
+      "bytes": 28760627,
+      "sha256": "92bf167dbe2e7a132aeda391bd78fea1b2462403f73b4f9beb033d1cdf7f54a3"
+    }
+  ],
+  "mainPublication": {
+    "status": "PUBLISHED",
+    "sourceRevision": "7fe2a151384cb4fc1a3aca7f8c367741374de0ad",
+    "pushExitCode": 0,
+    "independentRemoteHeadMatched": true,
+    "confirmedAt": "2026-12-04T21:29:00Z",
+    "timePrecision": "minute",
+    "mainCiRunId": 47429123652,
+    "mainCiJobId": 145377465836,
+    "mainCiSourceRevision": "7fe2a151384cb4fc1a3aca7f8c367741374de0ad",
+    "mainCiHeadBranch": "main",
+    "mainCiStatus": "in_progress",
+    "mainCiObservedAt": "2026-12-04T21:30:28Z",
+    "mainCiCompletedStepsAtObservation": 4,
+    "terminalMainCiResultClaimed": false
+  },
+  "http": {
+    "status": "PASS_HTTP_PENDING_NATIVE",
+    "staged": {
+      "status": "PASS_HTTP_PENDING_NATIVE",
+      "files": 40,
+      "routes": 8,
+      "expected404s": 3,
+      "inputsUnchanged": true,
+      "completedAt": "2026-12-04T21:24:21.225Z",
+      "receiptSha256": "f6cfd06b16f5fec5b74a2f1adfda5644a7173ae6e31ce892d883c482fdec8aa9"
+    },
+    "public": {
+      "status": "PASS_HTTP_PENDING_NATIVE",
+      "files": 40,
+      "routes": 8,
+      "expected404s": 3,
+      "inputsUnchanged": true,
+      "completedAt": "2026-12-04T21:28:05.718Z",
+      "receiptSha256": "58b4b1690975a7d6988b519a70104f15c4a23a26f0fbed7211e25b54d1be5354"
+    },
+    "publicVerifierExitCode": 0,
+    "publicRequests": 51,
+    "publicAttempts": 51,
+    "publicRetries": 0,
+    "stagedRequests": 53,
+    "stagedAttempts": 53,
+    "stagedRetries": 0,
+    "stagedExtraRequests": "Two predecessor GET/HEAD checks.",
+    "ownedStageServerClosed": true,
+    "stageServerClosureReason": "stdin-stop",
+    "nativeWorkflowStatus": "PENDING_NATIVE"
+  },
+  "stageIdentity": {
+    "currentFiles": 39,
+    "retainedFiles": 1,
+    "manifestSha256": "f3d92f93ba1712b7c1aa83dfe133dd1327dfe7c2fb637861309a84eb2b254f05",
+    "metadataSha256": "6d3261baa64ccbb7992179a4f43b9ed948f08bc4adbb11fca6dc06c3daf9d0e0",
+    "configSha256": "b343fd1c4bfd5e97f78ad33db5b0bca6b2bc996014e0687c02b7d2be5d845733",
+    "helperSha256": "b0cff6f7287a6e3fbe2e4ba825807cfa7c4fd6dbb3bf2142db1280f408160a8b",
+    "packageVerifierSha256": "b20f69acd7165a777b4648d159e9f0204a2f1724046696f1cb15ecebc6ed00b6",
+    "identityVerifierSha256": "5157eed5e256ffbf543c7f4210d1e80f9e5bf6b3ae35b7bd1407b950b61a4dab"
+  },
+  "reportIdentity": {
+    "status": "PASS_CONTROLLED_REMOTE_CHROMIUM",
+    "suiteChecks": 66,
+    "suiteCases": 8,
+    "newCase": "superseded-report-locate",
+    "newCaseChecks": 11,
+    "receiptSha256": "c13b8066847ef2511f261b4c69166796881721766c098daa1195608251f7c5c5",
+    "oneActualSidePanel": true,
+    "secondClientUsesActualScanMessage": true,
+    "twoNativePanelsTested": false,
+    "oldLocateResult": "STALE_REPORT",
+    "replacementReportAbsent": true,
+    "oldLocateTargetStyleMutations": 0,
+    "historicalReportRetained": true,
+    "pendingFinancialChoiceRetainedButEffectivelyDisabled": true,
+    "freshScanResetsFinancialReviewToUnchecked": true,
+    "sourceFinancialChoiceUnchanged": true,
+    "freshLocatePreservesExactReportAndRestoresTargetStyle": true,
+    "financialCommitmentsUnchanged": true,
+    "comparedBodyMarkupUnchanged": true,
+    "bodyComparisonStartsAfterInitialScanMarkers": true,
+    "applyRestoreOrSubmitOccurred": false,
+    "scopedImages": [
+      {
+        "state": "historical",
+        "width": 360,
+        "height": 865,
+        "sha256": "6f177ed7690257301fa8566c4e9e47208bd563bad5f08cb5219aec9b3ab13bbd"
+      },
+      {
+        "state": "recovered",
+        "width": 360,
+        "height": 865,
+        "sha256": "e5989ae8a1c51c62737782dadb97ce8b4b598751fa614e5a71e5e9611243f373"
+      }
+    ],
+    "imageLimits": "Scrolled viewports. Historical financial checkbox and source pulse are not pictured; their evidence is DOM/mutation observations. No full-panel or all-controls visual acceptance."
+  },
+  "loading": {
+    "normalChecks": 238,
+    "partialChecks": 205,
+    "normalReceiptSha256": "695c01e54823417b7d020c3ba6edfd5a3da50dc88056c37a618d184773aafa58",
+    "partialReceiptSha256": "8c6d87ec73f84cdb312f42328e990011e447e784629ac49f42c313f5900b1cf7",
+    "noAutomaticScanOnCompletion": true,
+    "partialReportAndHistoricalCaveatRetainedAfterCompletion": true,
+    "explicitRescanKeepsDocumentAndCreatesNewReportId": true,
+    "actualExportBlobsCompared": 3,
+    "downloadDeliveryVerified": false,
+    "visualStatus": "ACCEPT_CAPTURED_LOADING_AND_CAVEAT_STATES_ONLY",
+    "originalPngCount": 7,
+    "distinctOriginalImagesViewed": 6,
+    "captureSequence": [
+      [
+        360,
+        865
+      ],
+      [
+        360,
+        1000
+      ],
+      [
+        360,
+        865
+      ]
+    ],
+    "repeatedTopStripObserved": false,
+    "partialCaptureScrollY": [
+      122,
+      72
+    ],
+    "completedReviewButtonLowerEdgeOutsideViewport": true,
+    "fullCardOrAllControlsVisualAcceptance": false,
+    "oldC210RepeatCause": "UNKNOWN",
+    "oldC210ImagesRemainUnaccepted": true,
+    "reviewSha256": "5f7ec98ab4d4e5ec9eb8314a2da967f8813b2486065171a1062be607b8f467c6"
+  },
+  "failedPredecessorCandidate": {
+    "cycle": 213,
+    "sourceRevision": "c36ce2843dd19754da305d9e60282f51209a699e",
+    "runId": 47423176528,
+    "jobId": 145356751049,
+    "conclusion": "failure",
+    "deployed": false,
+    "correction": "Four test-harness expressions now measure effective checkbox disabling through its ancestor fieldset. The prior run remains failed."
+  },
+  "retainedPublicSiteDiagnostic": {
+    "cycle": 210,
+    "runId": 47385320168,
+    "jobId": 145224004877,
+    "conclusion": "failure",
+    "siteResults": {
+      "PASS": 4,
+      "NOT_VERIFIED": 1,
+      "UNAVAILABLE": 1
+    },
+    "successfulScans": 5,
+    "locateRequests": 2,
+    "successfulLocates": 1,
+    "wikipediaLocateResult": "STALE_REPORT",
+    "wikipediaSourceDelta": "NOT_ISOLATED",
+    "bestBuyFailureStage": "Navigation deadline before Scan",
+    "repairsOccurred": false,
+    "retestedWithC214": false,
+    "resolvedByControlledReportIdentityCase": false
+  },
+  "limits": {
+    "ownerInstalledChrome": "NOT_VERIFIED",
+    "physicalMonitor": "NOT_VERIFIED",
+    "screenReaderSpeech": "NOT_VERIFIED",
+    "representativeComprehension": "NOT_VERIFIED",
+    "fullKeyboardTraversal": "NOT_VERIFIED",
+    "fullWcagAaa": "NOT_VERIFIED",
+    "arbitrarySiteReliability": "NOT_VERIFIED",
+    "googleOriginalConversation": "HUMAN_CHECK_PENDING_NO_NEW_CRITIQUE",
+    "media": "Historical private Liam/1080p60 film and separate opening comparison; no new release footage or audiovisual acceptance.",
+    "publicVideoHosting": "PENDING",
+    "devpostSubmission": "NOT_SUBMITTED",
+    "eligibility": "UNKNOWN",
+    "lateSubmissionPermission": "UNKNOWN"
+  },
+  "evidenceSha256": {
+    "public-http/receipt.json": "58b4b1690975a7d6988b519a70104f15c4a23a26f0fbed7211e25b54d1be5354",
+    "staged-http/receipt.json": "f6cfd06b16f5fec5b74a2f1adfda5644a7173ae6e31ce892d883c482fdec8aa9",
+    "VERCEL_DEPLOY.log": "b7d727db379cdbdfed3a21e9239f9388f6c59a2c27a091b5def56ba95e90f666",
+    "VERCEL_INSPECT.log": "7979dc5506eb5e8581ec5a22e7ffa1af76de35ce95ced4d4c7f9d25d2320e660",
+    "CI_SUITE_REVIEW.md": "546188fc53af0eb8a961d6175da4c478aa823019bd2cbea716e434645a14948f",
+    "REPORT_IDENTITY_BROWSER_REVIEW.md": "3961d655fe9c8f88b97b7361c6104fb78a50b6936bb0a42d5f070d90d69c74a0",
+    "LOADING_IMAGE_REVIEW.md": "5f7ec98ab4d4e5ec9eb8314a2da967f8813b2486065171a1062be607b8f467c6"
+  }
+}
