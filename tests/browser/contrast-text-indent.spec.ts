@@ -15,12 +15,30 @@ const cases = [
 const phases = ['baseline', 'revealed', 're-hidden'] as const;
 const limits = { cases: 6, phases: 3, directTextNodes: 8, fragmentsPerTextNode: 64, axNodesPerCase: 32,
   ancestry: 64, viewportMaxHeight: 4096,
-  jsonBytesPerRecord: 1024 * 1024, pngBytesPerCapture: 1024 * 1024, pngBytesPerTest: 3 * 1024 * 1024 };
+  jsonBytesPerRecord: 2 * 1024 * 1024, jsonBytesPerTest: 8 * 1024 * 1024, jsonRecordsPerTest: 4,
+  jsonFailureSummaryBytes: 4096, exportJsonBytes: 1024 * 1024,
+  pngBytesPerCapture: 1024 * 1024, pngBytesPerTest: 3 * 1024 * 1024 };
+const jsonUsage = new WeakMap<TestInfo, { bytes: number; records: number }>();
 
 async function saveJson(testInfo: TestInfo, name: string, value: unknown) {
-  const text = JSON.stringify(value, null, 2), bytes = Buffer.byteLength(text), path = testInfo.outputPath(`${name}.json`);
-  if (bytes > limits.jsonBytesPerRecord) throw new Error(`JSON evidence exceeded its explicit cap: ${name}, ${bytes} bytes`);
+  const text = JSON.stringify(value), bytes = Buffer.byteLength(text), path = testInfo.outputPath(`${name}.json`);
+  const used = jsonUsage.get(testInfo) ?? { bytes: 0, records: 0 };
+  // Keep a small failure receipt inside the aggregate budget, even when a raw record cannot be retained.
+  if (bytes > limits.jsonBytesPerRecord || used.bytes + bytes > limits.jsonBytesPerTest - limits.jsonFailureSummaryBytes
+    || used.records >= limits.jsonRecordsPerTest) {
+    const summary = JSON.stringify({ status: 'EVIDENCE_SIZE_LIMIT_EXCEEDED_NOT_ACCEPTED', record: name.slice(0, 128),
+      attemptedBytes: bytes, attemptedSha256: createHash('sha256').update(text).digest('hex'),
+      retainedBytes: used.bytes, retainedRecords: used.records, recordLimit: limits.jsonBytesPerRecord,
+      aggregateLimit: limits.jsonBytesPerTest, recordCountLimit: limits.jsonRecordsPerTest,
+      reservedFailureBytes: limits.jsonFailureSummaryBytes, attemptedRecordWritten: false, acceptance: false });
+    if (Buffer.byteLength(summary) > limits.jsonFailureSummaryBytes) throw new Error('JSON evidence limit exceeded; failure summary exceeded its own cap.');
+    const summaryPath = testInfo.outputPath(`${name}-size-limit.json`);
+    await writeFile(summaryPath, summary, { flag: 'wx' });
+    await testInfo.attach(`${name}-size-limit`, { path: summaryPath, contentType: 'application/json' });
+    throw new Error(`JSON evidence exceeded its explicit cap: ${name}, ${bytes} bytes; retained ${used.bytes} bytes in ${used.records} records. No acceptance receipt was created.`);
+  }
   await writeFile(path, text);
+  jsonUsage.set(testInfo, { bytes: used.bytes + bytes, records: used.records + 1 });
   await testInfo.attach(name, { path, contentType: 'application/json' });
   return { filename: `${name}.json`, bytes, sha256: createHash('sha256').update(text).digest('hex') };
 }
@@ -34,7 +52,7 @@ async function exportedReport(page: Page) {
   const path = await download.path();
   if (!path) throw new Error('Report download has no readable file.');
   const raw = await readFile(path, 'utf8');
-  if (Buffer.byteLength(raw) > limits.jsonBytesPerRecord) throw new Error('Export exceeded its evidence cap.');
+  if (Buffer.byteLength(raw) > limits.exportJsonBytes) throw new Error('Export exceeded its evidence cap.');
   return { parsed: parseAuditExport(raw), sha256: createHash('sha256').update(raw).digest('hex'), containsPrivateMarker: raw.includes(privateMarker) };
 }
 
