@@ -293,10 +293,8 @@ function Workspace() {
     setLocateError(null);
     importSequence.current++;
     importOpener.current = null; errorOpener.current = null;
-    if (next !== 'install') {
-      if (next === view) contentStart()?.focus();
-      else queueFocus(contentStart);
-    }
+    if (next === view) contentStart()?.focus();
+    else if (next !== 'install') queueFocus(contentStart);
     if (upload.current) upload.current.value = '';
     if (next !== view) clearSession();
     changeView(next, recordHistory); setError(''); setExportError(''); setNotice(''); setLoadingFile(false);

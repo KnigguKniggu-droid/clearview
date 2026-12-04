@@ -53,8 +53,12 @@ test('Back and Forward follow setup navigation without duplicate same-view entri
   const initialHistory = await page.evaluate(() => history.length);
   await setup(page).click();
   await expect(page.locator('#install-title')).toBeVisible();
-  await setup(page).click();
-  await footer(page, 'Installation & help').click();
+  await setup(page).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#install-title')).toBeFocused();
+  await footer(page, 'Installation & help').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#install-title')).toBeFocused();
   expect(await page.evaluate(() => history.length)).toBe(initialHistory + 1);
   await page.goBack();
   await expect(page.getByRole('heading', { name: 'Medical Bill', exact: true })).toBeFocused();
