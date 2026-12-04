@@ -58,7 +58,7 @@ async function sourceImage(page, path, timeout = 15000) {
 function browserSend(method, params) { return bounded(() => session.send(method, params), 'browser CDP ' + method); }
 function sourceEvaluate(page, fn, argument) { return bounded(() => page.evaluate(fn, argument), 'source evaluation'); }
 function workerEvaluate(worker, fn, argument) { return bounded(() => worker.evaluate(fn, argument), 'worker evaluation'); }
-const urls = ['https://www.nhs.uk/', 'https://www.gov.uk/', 'https://www.bestbuy.com/', 'https://en.wikipedia.org/wiki/Web_accessibility', 'https://www.w3.org/WAI/demos/bad/after/home.html', 'https://www.w3.org/WAI/demos/bad/before/home.html'];
+const urls = ['https://www.nhs.uk/', 'https://www.gov.uk/', 'https://en.wikipedia.org/wiki/Web_accessibility', 'https://www.w3.org/WAI/demos/bad/after/home.html', 'https://www.w3.org/WAI/demos/bad/before/home.html', 'https://www.bestbuy.com/'];
 const receipt = {
   startedAt: new Date().toISOString(), requestedBuild: requestedBuild ?? null, status: 'INCOMPLETE',
   method: 'Unchanged unpacked extension in owned isolated Chromium. Actual toolbar and panel clicks through CDP. One navigation per site. Scan assigns IDs; Locate adds a temporary highlight. No repairs, transactions, form submissions or permission changes.',
@@ -219,6 +219,24 @@ try {
       messageStart = await panel.evaluate('globalThis.clearviewRecordedMessages.length');
       await until(() => panel.evaluate("!!document.querySelector('.scan-button:not(:disabled)') && !document.querySelector('#summary-title')"), 'new source clears previous report');
       result.previousReportCleared = true;
+      stage = 'readiness';
+      const readinessStart = Date.now();
+      result.scanReadiness = { samples: 0, elapsedMilliseconds: 0, initial: null, last: null };
+      try {
+        await until(async () => {
+          const tab = await workerEvaluate(worker, id => chrome.tabs.get(id), result.chromeTabId);
+          const sourceDocument = await sourceEvaluate(page, () => ({ url: location.href, readyState: document.readyState, timeOrigin: performance.timeOrigin }));
+          const snapshot = { tab: { id: tab.id, url: tab.url, status: tab.status }, document: sourceDocument };
+          result.scanReadiness.samples++;
+          result.scanReadiness.initial ??= snapshot;
+          result.scanReadiness.last = snapshot;
+          assert.equal(tab.id, result.chromeTabId, 'Readiness must refer to the exact numeric source tab');
+          assert.equal(tab.url, result.finalUrl, 'Chrome source changed before Scan');
+          assert.equal(sourceDocument.url, result.finalUrl, 'Source document changed before Scan');
+          return tab.status === 'complete' && sourceDocument.readyState === 'complete';
+        }, 'exact source finishes loading before the single Scan');
+      } finally { result.scanReadiness.elapsedMilliseconds = Date.now() - readinessStart; }
+      stage = 'extension';
       const start = Date.now(); await click('.scan-button');
       await until(() => panel.evaluate(`globalThis.clearviewRecordedMessages.slice(${messageStart}).some(call => call.request.action === 'scan' && call.complete) || !!document.querySelector('.error')`), 'scan response or error');
       const scanCall = await panel.evaluate(`globalThis.clearviewRecordedMessages.slice(${messageStart}).find(call => call.request.action === 'scan' && call.complete)`);
@@ -284,10 +302,37 @@ try {
               });
             }
           });
+          const contextFor = element => {
+            if (element === document.body || element === document.documentElement) return { diagnosticOnly: true, contentOmittedReason: 'Full-document container' };
+            const snapshot = node => {
+              const computed = getComputedStyle(node), styles = {}, truncatedStyleProperties = [];
+              for (const property of ['fontSize', 'textIndent', 'clip', 'clipPath', 'overflow', 'color', 'backgroundColor']) {
+                const value = computed[property];
+                styles[property] = value.slice(0, 512);
+                if (value.length > 512) truncatedStyleProperties.push(property);
+              }
+              const excluded = 'input,textarea,select,option,script,style,template,[value],[contenteditable]:not([contenteditable="false"])';
+              const omitted = node === document.body || node === document.documentElement ? 'Full-document container' : node.isContentEditable || node.matches(excluded) || node.querySelector(excluded) ? 'Subtree may contain form values or non-page-text content' : null;
+              const text = omitted ? null : node.textContent ?? '';
+              return { tag: node.tagName, styles, truncatedStyleProperties, rect: node.getBoundingClientRect().toJSON(), text: text?.slice(0, 512) ?? null, textTruncated: text !== null && text.length > 512, contentOmittedReason: omitted };
+            };
+            const target = snapshot(element), html = target.contentOmittedReason ? null : element.outerHTML;
+            return {
+              diagnosticOnly: true, target,
+              outerHTML: html?.slice(0, 8192) ?? null, outerHTMLTruncated: html !== null && html.length > 8192,
+              directChildCount: element.children.length, childrenTruncated: element.children.length > 8,
+              children: Array.from({ length: Math.min(element.children.length, 8) }, (_, index) => ({ index, ...snapshot(element.children[index]) }))
+            };
+          };
           const read = (id, includeEvents = false) => {
             const entries = byId.get(id) ?? [], entry = entries[0], element = entry?.element;
             const current = id === null ? [] : [...document.querySelectorAll('[data-clearview-id]')].filter(node => node.getAttribute('data-clearview-id') === id);
             const pulseObserved = events.some(event => event.id === id && event.currentId === id && event.connected && event.outlineWidth === '3px' && event.outlineStyle === 'solid' && event.outlineColor === 'rgb(239, 68, 68)' && event.outlineOffset === '4px' && event.priority === 'important' && event.computedOutlineWidth === '3px' && event.computedOutlineStyle === 'solid' && event.computedOutlineColor === 'rgb(239, 68, 68)');
+            let context;
+            if (includeEvents && entries.length === 1 && current.length === 1 && current[0] === element && element.isConnected) {
+              try { context = contextFor(element); }
+              catch (error) { context = { diagnosticOnly: true, error: String(error) }; }
+            }
             return {
               url: location.href, timeOrigin: performance.timeOrigin, requestedId: id,
               initialMatches: entries.length, currentMatches: current.length,
@@ -295,7 +340,7 @@ try {
               tag: element?.tagName ?? null, currentId: element?.getAttribute('data-clearview-id') ?? null,
               originalStyle: entry?.originalStyle ?? null, finalStyle: element?.getAttribute('style') ?? null,
               styleRestored: !!entry && element.getAttribute('style') === entry.originalStyle,
-              pulseObserved, mutations, overflow, events: includeEvents ? events : undefined
+              pulseObserved, mutations, overflow, events: includeEvents ? events : undefined, context
             };
           };
           globalThis.clearviewSitesLocateObserver = { read, disconnect: () => observer.disconnect() };
