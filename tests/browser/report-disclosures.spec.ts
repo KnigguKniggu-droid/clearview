@@ -69,7 +69,7 @@ for (const setting of [{ width: 1440, textScale: 1 }, { width: 320, textScale: 1
     expect(markdown).toContain(labels[0]);
     expect(markdown).toContain(labels[1]);
     await openReport(page, '{broken', 'Open another');
-    await expect(page.getByRole('alert')).toContainText('Audit export is not valid JSON.');
+    await expect(page.getByRole('alert')).toContainText('This file is not valid JSON. Choose a ClearView JSON export, or save a fresh report and try again.');
     for (const label of labels) await expect(separate.getByText(label, { exact: true })).toBeVisible();
     await separate.scrollIntoViewIfNeeded();
     await page.screenshot({ path: testInfo.outputPath('separate-prices.png'), fullPage: false });

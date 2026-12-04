@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { ArrowRight, FileJson, FolderOpen, LockKeyhole, PanelRight, RefreshCw, RotateCcw, ShieldCheck, X } from 'lucide-react';
 import { applySafeMode, CLIPPED_SOURCE_MESSAGE, highlightElement, isSourceProvablyClipped, resolvePriceChoice, revertSafeMode, scanDocument } from '@clearview/analyzer';
 import type { AuditReport, FinancialCommitment, RepairSnapshot } from '@clearview/analyzer';
-import { AUDIT_EXPORT_LIMITS, createAuditExport, formatAuditMarkdown, formatRestoreNotice, parseAuditExport, serializeAuditExport } from '@clearview/reporting';
+import { createAuditExport, formatAuditMarkdown, formatRestoreNotice, serializeAuditExport } from '@clearview/reporting';
 import type { AuditExport } from '@clearview/reporting';
 import { MedicalPortal } from './portals/MedicalPortal';
 import { SubscriptionCheckout } from './portals/SubscriptionCheckout';
@@ -16,6 +16,7 @@ import { InstallExtension } from './components/InstallExtension';
 import { ExportMenu } from './components/ExportMenu';
 import { useAuditMotion } from './hooks/useAuditMotion';
 import { readView, viewUrl, type View } from './viewUrl';
+import { readReportFile } from './readReportFile';
 import './hooks/auditMotion.css';
 import './portals/portals.css';
 
@@ -444,16 +445,17 @@ function Workspace() {
     let removedTarget: RemovedFocusTarget | undefined;
     setError(''); setExportError(''); setNotice(''); setLoadingFile(true);
     try {
-      if (file.size > AUDIT_EXPORT_LIMITS.maxBytes) throw new Error('This report is too large. Choose a ClearView JSON export smaller than 1 MB.');
-      const value = parseAuditExport(await file.text());
+      const result = await readReportFile(file);
       if (sequence !== importSequence.current) return;
+      if (!result.ok) { errorOpener.current = opener; setError(result.message); return; }
+      const value = result.report;
       const focused = document.activeElement;
       if (focused instanceof HTMLElement && focused !== document.body) removedTarget = { element: focused, intent: focusIntent.current };
       clearSession(); setImported(value); setImportGeneration(current => current + 1); changeView('report');
       opened = true;
       setNotice('Report opened locally. This is a saved snapshot; it cannot change a live page.');
-    } catch (cause) {
-      if (sequence === importSequence.current) { errorOpener.current = opener; setError(cause instanceof Error ? cause.message : 'This file could not be opened.'); }
+    } catch {
+      if (sequence === importSequence.current) { errorOpener.current = opener; setError('This report could not be opened. Choose a ClearView JSON export, or save a fresh report and try again.'); }
     } finally {
       if (sequence === importSequence.current) {
         pendingImport.current = null;

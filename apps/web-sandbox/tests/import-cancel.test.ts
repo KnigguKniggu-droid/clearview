@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { scanDocument } from '@clearview/analyzer';
-import { createAuditExport, parseAuditExport, serializeAuditExport } from '@clearview/reporting';
+import { AUDIT_EXPORT_LIMITS, createAuditExport, parseAuditExport, serializeAuditExport } from '@clearview/reporting';
 import App from '../src/App';
 
 let root: Root;
@@ -81,15 +81,64 @@ async function choose(read: Promise<string>, opener = 'Open a ClearView report')
   await deliver(read);
   return control;
 }
-async function deliver(read: Promise<string>) {
+async function deliver(read: Promise<string>, size?: number) {
   const file = new File(['fixture'], 'report.json', { type: 'application/json' });
-  Object.defineProperty(file, 'text', { value: () => read });
+  const readText = vi.fn(() => read);
+  Object.defineProperty(file, 'text', { value: readText });
+  if (size !== undefined) Object.defineProperty(file, 'size', { value: size });
   const input = container.querySelector<HTMLInputElement>('input[type=file]')!;
   Object.defineProperty(input, 'files', { configurable: true, value: [file] });
   await act(async () => input.dispatchEvent(new Event('change', { bubbles: true })));
+  return readText;
 }
 function status() { return container.querySelector('.session-notice')!; }
 function title() { return container.querySelector('main h1')?.textContent; }
+
+it.each(['missing fields', 'unsupported fields', 'invalid JSON', 'unreadable file'] as const)('explains a rejected replacement and preserves the saved report through retry: %s', async failure => {
+  await choose(Promise.resolve(reportText()));
+  await click(button('Charges & choices'));
+  await click(button('Show 5 more issues'));
+  const heading = container.querySelector('main h1');
+  const articles = [...container.querySelectorAll('.findings-feed article')];
+  const amounts = container.querySelector('[data-testid=receipt-monthly]')?.textContent;
+  expect(articles).toHaveLength(15);
+  const replacement = deferred();
+  const opener = await choose(replacement.promise, 'Open another');
+  await act(async () => {
+    if (failure === 'unreadable file') replacement.reject(new Error('Native read detail: fixture-local-path/report.json'));
+    else replacement.resolve(failure === 'invalid JSON' ? '{broken' : failure === 'missing fields' ? '{}' : '{"private-internal-field":true}');
+  });
+  const alert = container.querySelector('[role=alert]')!;
+  expect(alert).not.toBeNull();
+  expect(alert.textContent).toContain(failure === 'unreadable file'
+    ? 'ClearView could not read this file. Choose the file again, or save a fresh ClearView JSON export and try again.'
+    : failure === 'invalid JSON'
+      ? 'This file is not valid JSON. Choose a ClearView JSON export, or save a fresh report and try again.'
+      : 'This file could not be opened as a ClearView report. Choose a ClearView JSON export, or save a fresh report and try again.');
+  expect(alert.textContent).not.toMatch(/schemaVersion|Invalid audit export|private-internal-field|Native read detail|fixture-local-path/);
+  expect(container.querySelector('main h1')).toBe(heading);
+  expect([...container.querySelectorAll('.findings-feed article')]).toEqual(articles);
+  expect(button('Charges & choices').getAttribute('aria-pressed')).toBe('true');
+  expect(container.querySelector('[data-testid=receipt-monthly]')?.textContent).toBe(amounts);
+  expect(container.querySelector('.review-state')?.textContent).toBe('Saved report');
+  expect(container.querySelector('[data-testid=safe-toggle]')).toBeNull();
+  expect(button('JSON · Reopen in ClearView').disabled).toBe(false);
+  expect(button('Markdown · Read and share').disabled).toBe(false);
+  expect(opener.disabled).toBe(false);
+  expect(document.activeElement).toBe(opener);
+  expect(container.querySelector<HTMLInputElement>('input[type=file]')!.value).toBe('');
+  expect(container.querySelector('.cancel-report-import')).toBeNull();
+  expect(status().textContent).not.toContain('Reading report');
+
+  await choose(Promise.resolve(reportText('Recovered saved report')), 'Open another');
+  expect(title()).toBe('Recovered saved report');
+  expect(document.activeElement).toBe(container.querySelector('main h1'));
+  expect(container.querySelector('[role=alert]')).toBeNull();
+  expect(container.querySelector('.review-state')?.textContent).toBe('Saved report');
+  expect(container.querySelector('[data-testid=safe-toggle]')).toBeNull();
+  expect(button('All issues').getAttribute('aria-pressed')).toBe('true');
+  expect(container.querySelectorAll('.findings-feed article')).toHaveLength(10);
+});
 
 it('cancels a pending empty-view read, explains the result and permits retry without navigation', async () => {
   const old = deferred();
@@ -130,7 +179,7 @@ it('preserves the existing report, active filter and expanded batch when a repla
   expect(status().textContent).toContain('Report opening canceled');
 });
 
-it.each(['resolve', 'reject'] as const)('ignores a canceled read that later %ss while a newer read is still pending', async outcome => {
+it.each(['resolve', 'reject', 'invalid JSON', 'structural rejection'] as const)('ignores a canceled read with a late %s while a newer read is still pending', async outcome => {
   const old = deferred();
   await choose(old.promise);
   await click(button('Cancel opening'));
@@ -140,7 +189,8 @@ it.each(['resolve', 'reject'] as const)('ignores a canceled read that later %ss 
   cancel.focus();
   await act(async () => {
     if (outcome === 'resolve') old.resolve(reportText('Stale report'));
-    else old.reject(new Error('Stale failure'));
+    else if (outcome === 'reject') old.reject(new Error('Stale failure'));
+    else old.resolve(outcome === 'invalid JSON' ? '{broken' : '{}');
   });
   expect(title()).toBe('Keep the evidence in view.');
   expect(opener.disabled).toBe(true);
@@ -161,12 +211,25 @@ it('clears pending feedback after a failed retry without reviving the canceled o
   const retry = deferred();
   const opener = await choose(retry.promise);
   await act(async () => retry.reject(new Error('New read failed')));
-  expect(container.querySelector('[role=alert]')?.textContent).toContain('New read failed');
+  expect(container.querySelector('[role=alert]')?.textContent).toContain('ClearView could not read this file. Choose the file again, or save a fresh ClearView JSON export and try again.');
+  expect(container.querySelector('[role=alert]')?.textContent).not.toContain('New read failed');
   expect(status().textContent).not.toMatch(/reading report|canceled/i);
   expect(document.activeElement).toBe(opener);
   await act(async () => old.resolve(reportText('Obsolete')));
   expect(title()).toBe('Keep the evidence in view.');
-  expect(container.querySelector('[role=alert]')?.textContent).toContain('New read failed');
+  expect(container.querySelector('[role=alert]')?.textContent).toContain('ClearView could not read this file.');
+  expect(container.querySelector('[role=alert]')?.textContent).not.toContain('New read failed');
+});
+
+it.each(['file bytes', 'decoded text bytes'] as const)('keeps size-specific recovery for an oversized import: %s', async boundary => {
+  const opener = button('Open a ClearView report');
+  await click(opener);
+  const read = await deliver(Promise.resolve(boundary === 'file bytes' ? '{}' : 'é'.repeat(AUDIT_EXPORT_LIMITS.maxBytes / 2 + 1)), boundary === 'file bytes' ? AUDIT_EXPORT_LIMITS.maxBytes + 1 : undefined);
+  expect(container.querySelector('[role=alert]')?.textContent).toContain('This report is too large. Choose a ClearView JSON export smaller than 1 MB.');
+  expect(read).toHaveBeenCalledTimes(boundary === 'file bytes' ? 0 : 1);
+  expect(title()).toBe('Keep the evidence in view.');
+  expect(document.activeElement).toBe(opener);
+  expect(opener.disabled).toBe(false);
 });
 
 it.each(['new focus', 'document departure'] as const)('does not steal attention after Cancel when there is %s before the commit', async attention => {

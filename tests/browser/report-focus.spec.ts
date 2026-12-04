@@ -255,6 +255,74 @@ test('a delayed import does not steal deliberate focus or override later navigat
   await expect(page.locator('.review-state')).toHaveCount(0);
 });
 
+for (const width of [320, 1440]) {
+  test(`a rejected replacement explains recovery and preserves saved evidence through retry at ${width}px`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const fixture = parseAuditExport(await exportJson(page));
+    fixture.source.label = 'Original saved report';
+    fixture.report.findings = Array.from({ length: 30 }, (_, index) => ({
+      ...fixture.report.findings[0], id: `recovery-${index}`, clearviewId: `cv-${index + 1}`,
+      category: index < 15 ? 'hidden-fee' as const : 'accessibility' as const,
+      severity: 'warning' as const, title: `Recorded issue ${index + 1}`, isAutoRepairable: false,
+    }));
+    Object.assign(fixture.report.summary, { totalFindings: 30, critical: 0, warning: 30, info: 0 });
+    const original = parseAuditExport(JSON.stringify(fixture));
+    await footer(page, 'Open report');
+    await chooseFile(page, 'Open a ClearView report', JSON.stringify(original));
+    await page.getByRole('button', { name: 'Charges & choices', exact: true }).click();
+    await page.getByRole('button', { name: 'Show 5 more issues', exact: true }).click();
+    const findings = page.locator('.findings-feed article');
+    await expect(findings).toHaveCount(15);
+    const before = {
+      findings: await findings.allTextContents(),
+      monthly: await page.getByTestId('receipt-monthly').textContent(),
+      due: await page.getByTestId('receipt-due').textContent(),
+    };
+
+    // Native file chooser and File.text exercise the actual strict parser.
+    await chooseFile(page, 'Open another', '{}');
+    const alert = page.getByRole('alert');
+    const message = 'This file could not be opened as a ClearView report. Choose a ClearView JSON export, or save a fresh report and try again.';
+    await expect(alert).toContainText(message);
+    await expect(alert).not.toContainText('schemaVersion');
+    await expect(page.getByRole('button', { name: 'Open another', exact: true })).toBeFocused();
+    await expect(page.locator('.workspace-toolbar h1')).toHaveText('Original saved report');
+    await expect(page.getByRole('button', { name: 'Charges & choices', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(findings).toHaveCount(15);
+    expect(await findings.allTextContents()).toEqual(before.findings);
+    await expect(page.getByTestId('receipt-monthly')).toHaveText(before.monthly!);
+    await expect(page.getByTestId('receipt-due')).toHaveText(before.due!);
+    await expect(page.locator('.review-state')).toHaveText('Saved report');
+    await expect(page.getByTestId('safe-toggle')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^(Apply Selected Changes|Find on Page)/ })).toHaveCount(0);
+    const visibility = await page.evaluate(() => {
+      const alert = document.querySelector<HTMLElement>('[role=alert]')!.getBoundingClientRect();
+      const opener = document.querySelector<HTMLElement>('.toolbar-actions > button')!.getBoundingClientRect();
+      return {
+        messageFits: alert.top >= 0 && alert.bottom <= innerHeight && alert.left >= 0 && alert.right <= innerWidth,
+        openerFits: opener.top >= 0 && opener.bottom <= innerHeight,
+        overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      };
+    });
+    expect(visibility).toEqual({ messageFits: true, openerFits: true, overflow: false });
+    await testInfo.attach('rejected-replacement', { body: JSON.stringify({ width, message, before, visibility }), contentType: 'application/json' });
+    await page.screenshot({ path: testInfo.outputPath('rejected-replacement.png'), fullPage: false });
+    expect(parseAuditExport(await exportJson(page))).toEqual(original);
+
+    const recovered = { ...original, source: { ...original.source, label: 'Recovered saved report' } };
+    await chooseFile(page, 'Open another', JSON.stringify(recovered));
+    await expect(page.locator('.workspace-toolbar h1')).toHaveText('Recovered saved report');
+    await expect(page.locator('.workspace-toolbar h1')).toBeFocused();
+    await expect(page.getByRole('alert')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'All issues', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(findings).toHaveCount(10);
+    await expect(page.locator('.review-state')).toHaveText('Saved report');
+    await expect(page.getByTestId('safe-toggle')).toHaveCount(0);
+    expect(parseAuditExport(await exportJson(page))).toEqual(recovered);
+  });
+}
+
 test('invalid import and dismissal preserve an applied sample and its Restore action', async ({ page }) => {
   await page.goto('/'); await tabTo(page, '[data-testid="safe-toggle"]'); await page.keyboard.press('Enter');
   await expect(page.getByRole('checkbox', { name: /^Uncheck selected add-on/ })).not.toBeChecked();
