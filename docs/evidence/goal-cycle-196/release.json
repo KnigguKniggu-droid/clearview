@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "recordedDateUtc": "2026-12-04",
+  "recordedAtUtc": "2026-12-04T10:38:47Z",
+  "cycle": 196,
+  "sourceRevision": "be1dae6acb8a56d003483ae5fafbd48a2c28235b",
+  "predecessorRevision": "b071f1c45753d0c5bb21a29ec6e0706652f7408b",
+  "scope": "Bounded image naming, decorative-role conflicts and role fallback; nested actions inside recognized button owners remain manual. No guessed image descriptions or automatic financial selection changes.",
+  "sourcePublication": {
+    "repository": "https://github.com/KnigguKniggu-droid/clearview",
+    "branch": "main",
+    "sourceCommitPublic": true,
+    "mainRun": 47317523478,
+    "mainCiStatus": "IN_PROGRESS_AT_RECORDED_CHECKPOINT",
+    "mainCiResultClaimed": false,
+    "mainJob": 144988250444,
+    "mainCiCheckedAtUtc": "2026-12-04T10:38:47Z",
+    "mainCiCompletedSteps": 6,
+    "mainCiFailedStepsObserved": 0
+  },
+  "ci": {
+    "run": 47314461524,
+    "job": 144977807127,
+    "branch": "codex/review-command-semantics-c182",
+    "status": "success",
+    "successfulSteps": 25,
+    "workspaceTests": 1371,
+    "workspaceBreakdown": {
+      "analyzer": 799,
+      "reporting": 68,
+      "extension": 443,
+      "web": 61
+    },
+    "deploymentTests": 29,
+    "browserTests": 182,
+    "browserRunnerRetriesObserved": 0,
+    "repeatedAnalyzerCoverageExcludedFromTotal": true,
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/47314461524"
+  },
+  "deployment": {
+    "id": "dpl_caFfcVNWjLk8sug42BE5MPk3ua9z",
+    "url": "https://clearview-775mya2n3-kartikeya-lathi.vercel.app",
+    "target": "production",
+    "readyState": "READY",
+    "aliases": [
+      "https://clearview-brown.vercel.app",
+      "https://clearview-kartikeya-lathi.vercel.app"
+    ]
+  },
+  "publicUrl": "https://clearview-brown.vercel.app/",
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-d41acbe8f4590ab0",
+    "payloadSha256": "d41acbe8f4590ab0b87e19f1db9af7022abc7beff54cbfe6b984904c9fe99854",
+    "sha256": "490ec868cf92ac69a21beaedb1739aec3faac78ea3529f7a650be6e3d3c8a9e7",
+    "bytes": 469183,
+    "file": "clearview-extension-d41acbe8f4590ab0b87e19f1db9af7022abc7beff54cbfe6b984904c9fe99854.zip"
+  },
+  "packageVerification": {
+    "filesMatchingExactCiArtifact": 25,
+    "currentAndAddressedZipEqual": true
+  },
+  "installedExtensionUpdate": {
+    "olderBuildsRequireUpdatedFilesAndReload": true,
+    "refreshSourcePageAndRescan": true,
+    "automaticUpdate": false,
+    "ownerInstallationVerified": false
+  },
+  "http": {
+    "stagedStatus": "PASS_HTTP_PENDING_NATIVE",
+    "publicStatus": "PASS_HTTP_PENDING_NATIVE",
+    "filesEach": 41,
+    "routesEach": 8,
+    "expectedMissing404Each": 3,
+    "inputsUnchangedEach": true,
+    "publicCompletedAt": "2026-12-04T10:37:58.850Z",
+    "nativeWorkflowStatus": "PENDING_NATIVE",
+    "predecessorCycle": 192,
+    "arbitraryOlderSessionsCovered": false
+  },
+  "delivery": {
+    "unchangedTextResourcesWithStrictNewlineEquivalence": 4,
+    "otherDeliveryFilesCiIdentical": true,
+    "extensionCiIdentical": true
+  },
+  "boundedBrowserEvidence": {
+    "widths": [
+      320,
+      1440
+    ],
+    "images": {
+      "casesPerWidth": 34,
+      "originalContract": {
+        "cases": 24,
+        "manual": 15,
+        "excluded": 9
+      },
+      "additionalContract": {
+        "cases": 10,
+        "manual": 8,
+        "excluded": 2
+      },
+      "rawAxAndSourceBindingsReviewed": true,
+      "allImageFindingsManual": true,
+      "sourceAndFinancialStatePreserved": true,
+      "privateInputTextExcludedFromExports": true,
+      "applyRestoreExercised": false,
+      "completeRoleCatalogAccepted": false,
+      "sequentialTabOrderMeasured": false,
+      "screenReaderSpeechMeasured": false
+    },
+    "controlOwners": {
+      "casesPerWidth": 7,
+      "manualNestedActions": 6,
+      "selectedStandaloneChildRepair": 1,
+      "ownerRolesMeasuredInAx": true,
+      "childAxSemanticsMeasured": false,
+      "reviewApplyRestoreVerified": true,
+      "selectedFinancialCheckboxPreserved": true,
+      "dueToday": 334,
+      "monthly": 29.99,
+      "currency": "USD",
+      "financialChangeDuringApply": "Only the facility-fee visibility flag changes after readability repair; price, cadence and selection remain unchanged.",
+      "completeRoleCatalogAccepted": false,
+      "enterSpaceActivationMeasured": false,
+      "sequentialTabOrderMeasured": false,
+      "screenReaderSpeechMeasured": false
+    },
+    "historicalObservationOnlyEvidenceRelabeled": false,
+    "fullVisualAcceptanceClaimed": false,
+    "fullWcagAaaAcceptanceClaimed": false
+  },
+  "remainingGates": {
+    "ownerInstalledChrome": "PENDING",
+    "screenReaderSpeech": "UNVERIFIED",
+    "representativeUserComprehension": "UNVERIFIED",
+    "arbitrarySiteReliability": "UNVERIFIED",
+    "fullWcagAaa": "UNVERIFIED",
+    "originalGoogleConversationHumanCheck": "PENDING",
+    "normalSpeedLiam1080p60AudiovisualReview": "PENDING",
+    "publicVideoHosting": "PENDING_SEPARATE_AUTHORIZATION",
+    "participantEligibility": "UNCONFIRMED",
+    "lateSubmissionPermission": "UNCONFIRMED",
+    "finalDevpostSubmission": "NOT_SUBMITTED"
+  },
+  "limits": [
+    "Controlled Chromium cases do not establish native installed-extension acceptance, cross-browser reliability or a complete role/name algorithm.",
+    "Images with missing supported alternatives require human review; findings do not establish an automatic WCAG failure.",
+    "The image cases do not exercise Apply/Restore. Control-owner Apply/Restore evidence does not measure child keyboard activation or speech.",
+    "A local page selection change does not cancel a subscription or verify a bill.",
+    "Liam narration and 1080p60 media remain private; technical checks do not establish listening or continuous playback comfort."
+  ]
+}
