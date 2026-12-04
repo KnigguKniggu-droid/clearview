@@ -1,10 +1,10 @@
 # Submission and release evidence
 
-At this December 4, 2026 UTC checkpoint, the public app serves runtime `78816e7dfcf725d8f2990736f2965395f7acb848`; the extension build is `cv-f6e7d8dfea0496e6`. See [the current verified release](CURRENT_RELEASE.md) for the deployment, package identity, private media and verification limits. Eligibility, public video hosting and final submission authorization remain pending. The published deadline has passed; late-submission permission is unconfirmed. No submission is claimed. The older dated entries below are historical.
+At this December 4, 2026 UTC checkpoint, C177 serves runtime `a4093e4207c30509610cf424e6f2274dc7d11a8c`; the extension build is `cv-e263d1b70e0844de`. See [the current verified release](CURRENT_RELEASE.md) for the deployment, package identity, private media and verification limits. Eligibility, public video hosting and final submission authorization remain pending. The published deadline has passed; late-submission permission is unconfirmed. No submission is claimed. The older dated entries below are historical.
 
 ## Current release and submission state — December 4, 2026 UTC
 
-The app and source are public. See [current release evidence](CURRENT_RELEASE.md) for the exact runtime, deployment, test counts and limits; older dated tables below are historical.
+The app and source are public. Exact-source CI passed 1,186 workspace tests, 29 deployment tests and 173 browser tests. Production HTTP verification covered 41 files, eight routes and three expected missing-file 404 responses. The review action now precedes the issue breakdown, while financial removal remains opt-in. Post-deployment native browser acceptance, the actual already-open predecessor-tab check, and acceptance in the owner's installed extension remain pending. See [current release evidence](CURRENT_RELEASE.md) for the exact deployment, package identity and limits; older dated tables below are historical.
 
 Use the [installation guide](https://clearview-brown.vercel.app/?view=install) to compare Installed build with Download build. Restore page changes where possible, extract the new ZIP into the same permanent extension folder, select **Reload**, reopen the inspector and compare its build, then refresh the webpage and rescan. The website does not update an unpacked extension automatically; no update in the owner's Chrome is claimed.
 

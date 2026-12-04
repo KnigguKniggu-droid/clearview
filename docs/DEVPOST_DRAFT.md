@@ -1,6 +1,6 @@
 # ClearView — revised Devpost draft
 
-**Editorial status — December 4, 2026 UTC:** Not submitted. The published runtime is `78816e7dfcf725d8f2990736f2965395f7acb848`; the extension build is `cv-f6e7d8dfea0496e6`. [Current release evidence](CURRENT_RELEASE.md) identifies the deployment and separates the retained full film from newer private comparisons. The owner supplied Kartikeya Lathi as the participant name. Eligibility, final audiovisual review, public video hosting and final submission authorization remain pending. The published deadline has passed; late-submission permission is unconfirmed. Test counts remain in dated evidence rather than marketing claims.
+**Editorial status — December 4, 2026 UTC:** Not submitted. C177 publishes runtime `a4093e4207c30509610cf424e6f2274dc7d11a8c` and extension build `cv-e263d1b70e0844de`. [Current release evidence](CURRENT_RELEASE.md) identifies the deployment, verified CI and HTTP checks, pending native browser acceptance, and distinct private media artifacts. The owner supplied Kartikeya Lathi as the participant name. Eligibility, final audiovisual review, public video hosting and final submission authorization remain pending. The published deadline has passed; late-submission permission is unconfirmed. Test counts remain in dated evidence rather than marketing claims.
 
 ## Tagline
 
@@ -18,7 +18,7 @@ ClearView is a prototype with a live sandbox and a Chrome extension. It looks fo
 
 The charge summary separates identifiable current one-time and fixed monthly USD amounts. Future, annual, usage-based, other-currency, and uncertain amounts retain separate context. The summary may be incomplete. Users still need to check the provider's final total and recurring terms.
 
-The action sequence is explicit: scan, find the source, review suggested changes, then apply selected changes. Opening a review or selecting its checkboxes does not apply changes. Optional actions that uncheck extras start unselected. Supported changes can make disclosures readable, add inferred input labels, or enable keyboard use for supported controls. Restore reverts recorded properties that still match ClearView's changes and preserves conflicting later website edits.
+The action sequence is explicit: scan, find the source, review suggested changes, then apply selected changes. Both interfaces place the review action and its explanation before the issue counts and selected extras. Opening a review or selecting its checkboxes does not apply changes. Optional actions that uncheck extras start unselected. Supported changes can make disclosures readable, add inferred input labels, or enable keyboard use for supported controls. Restore reverts recorded properties that still match ClearView's changes and preserves conflicting later website edits.
 
 The new installation guide explains extracting the ZIP, loading its folder in Chrome, pinning the icon, and trying a fictional medical sample. The inspector has a first-use explanation and a collapsible How to use ClearView guide that remains available after scanning. A source-bound inspector keeps checking the page where it opened. Cancel Review returns to the overview without applying choices. Page-access retry recovers a failed lookup without automatically scanning.
 
