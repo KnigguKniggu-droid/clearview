@@ -398,8 +398,18 @@ try {
   await source.close();
   await expect(inspector.locator('.safe-button')).toHaveCount(0);
   await expect(inspector.locator('.scan-button')).toBeDisabled();
-  await expect(inspector.locator('.error')).toContainText('original page is no longer available');
-  check('Closing the source clears the report and disables scanning', true);
+  await expect(inspector.locator('.error p')).toHaveText('ClearView could not reach the original page. If it is still open, select Try finding page again. If you closed it, open a webpage and select the ClearView toolbar icon.');
+  const sourceRetry = inspector.getByRole('button', { name: 'Try finding page again', exact: true });
+  await expect(sourceRetry).toBeVisible();
+  await expect(sourceRetry).toBeEnabled();
+  receipt.closedSourceRecovery = await inspector.evaluate(() => ({
+    boundId: Number(new URLSearchParams(location.search).get('targetTabId')),
+    reportTotals: document.querySelectorAll('.totals').length,
+    message: document.querySelector('.error p')?.textContent
+  }));
+  check('Closing the source clears the report and disables scanning',
+    receipt.closedSourceRecovery.boundId === sourceTabId && receipt.closedSourceRecovery.reportTotals === 0,
+    { expectedSourceTabId: sourceTabId, ...receipt.closedSourceRecovery });
   await screenshot(inspector, 'source-closed-message');
 
   // Simulate a host that rejects both prior presentation capabilities. The next

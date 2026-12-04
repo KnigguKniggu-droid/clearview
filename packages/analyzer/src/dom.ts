@@ -97,8 +97,15 @@ export function sameCheckboxEvidence(element: HTMLElement, evidence: CheckboxEvi
 }
 export function registerReport(root: AuditRoot, report: AuditReport): AuditReport {
   reportRoots.set(report, root);
+  // Registration performs no DOM writes. Resolve private identities once for
+  // this report, preserving findElement's root-inclusive first-match ordering.
+  const sources = new Map<string, HTMLElement>();
+  if (report.findings.length) for (const element of elements(root)) {
+    const id = ids.get(element);
+    if (id && !sources.has(id)) sources.set(id, element);
+  }
   reviewedTargets.set(report, new Map(report.findings.map(finding => {
-    const element = findElement(root, finding.clearviewId)!;
+    const element = sources.get(finding.clearviewId)!;
     return [finding.id, { element, signature: targetSignature(element),
       ...(nameProposals.has(finding) ? { nameProposal: nameProposals.get(finding) } : {}),
       ...(element.tagName === 'INPUT' && (element as HTMLInputElement).type === 'checkbox' ? { checkbox: checkboxEvidence(element as HTMLInputElement) } : {}) }];
