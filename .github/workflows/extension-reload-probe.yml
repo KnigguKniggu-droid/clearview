@@ -29,9 +29,11 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Observe reload and documented recovery
         timeout-minutes: 8
+        shell: bash
         env:
           E2E_BASE_URL: http://127.0.0.1:4173
         run: |
+          set -euo pipefail
           mkdir -p work/browser-extension-reload
           node node_modules/vite/bin/vite.js preview apps/web-sandbox --host 127.0.0.1 --port 4173 --strictPort > work/browser-extension-reload/preview.log 2>&1 &
           preview_pid=$!

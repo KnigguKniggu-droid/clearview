@@ -18,13 +18,15 @@ const deadline = started + TOTAL_MS;
 const receipt = {
   schemaVersion: 1, probe: 'same-build-unpacked-extension-reload', status: 'RUNNING',
   startedAt: new Date(started).toISOString(), operationDeadlineMs: OP_MS, totalDeadlineMs: TOTAL_MS,
+  githubSha: process.env.GITHUB_SHA ?? null, githubRunId: process.env.GITHUB_RUN_ID ?? null,
   controls: [
     'GitHub CI only; owned loopback medical fixture; separate new profile for each case.',
     'The exact built extension is copied once to a stable temporary path; dist is never modified.',
     'Extensions.triggerAction supplies each real toolbar gesture and activeTab grant.',
-    'sidePanel.open deliberately rejects in each real worker to exercise the actual fallback inspector.',
+    'On the main path, sidePanel.open deliberately rejects in each observed worker to exercise the actual fallback inspector.',
     'Inspector sendMessage instrumentation calls the real function once and returns its original response.',
     'Exactly one runtime.reload per case; no stale mutation attempts or automatic reload retries.',
+    'Missing worker-handle evidence permits one guarded raw toolbar wake, without installing a new fallback control; this diagnostic path remains INCONCLUSIVE.',
     'Recovery explicitly closes the inspector, refreshes the source, reopens through the toolbar, and scans.',
   ],
   limits: [
@@ -281,6 +283,81 @@ async function toolbar(run, session, source, extensionId, worker) {
   await bounded('bring actual inspector forward', () => page.bringToFront());
   return page;
 }
+async function diagnoseMissingWorker(run, session, source, inspector, extensionId, oldWorker) {
+  run.phase = 'reload-handle-observation-diagnostic';
+  const prefix = `chrome-extension://${extensionId}/`;
+  const sourceTargetId = run.events.find(event => event.type === 'real-toolbar-action')?.sourceTargetId;
+  const diagnostic = {
+    status: 'INCONCLUSIVE', wakeCalls: 0, observationWindowMs: 8_000, workerHandleEvents: [],
+    sourceTargetId, fallbackControl: 'No new sidePanel fixture is installed for or after this diagnostic gesture.',
+    limitation: 'A Playwright Worker close event proves handle closure, not worker-target destruction.',
+  };
+  run.reloadDiagnostic = diagnostic;
+  const handleIds = new Map([[oldWorker, 'original-handle']]);
+  const describeHandle = worker => {
+    if (!handleIds.has(worker)) handleIds.set(worker, `observed-handle-${handleIds.size}`);
+    return { handleId: handleIds.get(worker), url: worker.url(), isOriginalHandle: worker === oldWorker };
+  };
+  async function snapshot() {
+    const reads = await Promise.allSettled([
+      bounded('diagnostic unpacked-extension inventory', () => session.send('Extensions.getExtensions'), 5_000),
+      bounded('diagnostic actual target inventory', () => session.send('Target.getTargets', { filter: [{ exclude: false }] }), 5_000),
+      bounded('diagnostic preserved source state', () => sourceState(source), 6_000),
+      panelState(inspector),
+    ]);
+    const value = index => reads[index].status === 'fulfilled' ? reads[index].value : { unavailable: errorText(reads[index].reason) };
+    const extensionInventory = value(0);
+    const targetInventory = value(1);
+    const extensions = extensionInventory.extensions?.filter(item => item.id === extensionId || (typeof item.path === 'string' && resolve(item.path) === extensionPath));
+    const targets = targetInventory.targetInfos?.filter(target => target.url.startsWith(prefix) || target.url === fixtureUrl || target.targetId === sourceTargetId);
+    return {
+      at: new Date().toISOString(), extensions: extensions ?? extensionInventory,
+      targets: targets ?? targetInventory, source: value(2), oldInspector: value(3),
+      workerHandles: context.serviceWorkers().filter(worker => worker.url().startsWith(prefix)).map(describeHandle),
+      pages: context.pages().filter(page => page === source || page.url().startsWith(prefix)).map(page => ({ url: page.url(), closed: page.isClosed(), isOriginalSource: page === source, isOriginalInspector: page === inspector })),
+      oldTargetDestructionObserved: run.events.some(event => event.type === 'cdp-target-destroyed' && event.targetId === run.reload.oldTargetId),
+    };
+  }
+  diagnostic.beforeWake = await snapshot();
+  const identified = Array.isArray(diagnostic.beforeWake.extensions) && diagnostic.beforeWake.extensions
+    .filter(item => item.id === extensionId && typeof item.path === 'string' && resolve(item.path) === extensionPath && item.enabled === true);
+  const sourceTargets = Array.isArray(diagnostic.beforeWake.targets) && diagnostic.beforeWake.targets
+    .filter(target => target.targetId === sourceTargetId && target.type === 'tab' && target.url === fixtureUrl);
+  diagnostic.wakeEligibility = {
+    copiedExtensionIdentifiedAndEnabled: Boolean(identified && identified.length === 1),
+    originalSourceTargetPresent: Boolean(sourceTargets && sourceTargets.length === 1),
+    sourceDocumentPreserved: !source.isClosed() && diagnostic.beforeWake.source.url === fixtureUrl
+      && diagnostic.beforeWake.source.timeOrigin === run.beforeReloadSource.timeOrigin,
+  };
+  if (!Object.values(diagnostic.wakeEligibility).every(Boolean)) {
+    diagnostic.wakeSkipped = 'Extension enabled/path/ID or preserved source identity could not be established.';
+    return;
+  }
+  const onWorker = worker => {
+    if (!worker.url().startsWith(prefix)) return;
+    if (diagnostic.workerHandleEvents.length >= 25) { diagnostic.workerHandleEventsTruncated = true; return; }
+    const observation = { at: new Date().toISOString(), ...describeHandle(worker) };
+    diagnostic.workerHandleEvents.push(observation);
+    addEvent(run, 'diagnostic-worker-handle-observed', observation);
+  };
+  context.on('serviceworker', onWorker);
+  try {
+    await bounded('bring preserved source forward for diagnostic gesture', () => source.bringToFront(), 5_000);
+    diagnostic.wakeCalls += 1;
+    // Raw gesture: no worker evaluation, fallback fixture, Scan, or mutation.
+    // A worker appearing now does not turn this diagnostic branch into a pass.
+    try {
+      await bounded('one raw diagnostic Extensions.triggerAction', () => session.send('Extensions.triggerAction', { id: extensionId, targetId: sourceTargetId }), 5_000);
+      diagnostic.wakeResult = 'command-returned';
+    } catch (error) { diagnostic.wakeResult = 'command-rejected-or-deadline'; diagnostic.wakeError = errorText(error); }
+    addEvent(run, 'diagnostic-raw-toolbar-action', { extensionId, sourceTargetId, outcome: diagnostic.wakeResult });
+    await bounded('bounded diagnostic evidence window', () => new Promise(resolve => setTimeout(resolve, diagnostic.observationWindowMs)), 8_500);
+  } catch (error) { diagnostic.observationError = errorText(error); }
+  finally { context.off('serviceworker', onWorker); }
+  diagnostic.afterWake = await snapshot();
+  diagnostic.afterWakeInspectors = await Promise.all(context.pages().filter(page => page.url().startsWith(`${prefix}index.html`)).slice(0, 3).map(panelState));
+  await screenshot(run, source, 'reload-diagnostic-source');
+}
 async function scanOnce(run, page, phase) {
   run.phase = phase;
   const before = await panelState(page);
@@ -416,18 +493,23 @@ async function runCase(name, repairFirst) {
     // Both observers exist before the one reload call. Their rejection handlers
     // are attached immediately because worker evaluation can disconnect first.
     const closed = oldWorker.waitForEvent('close', { timeout: 15_000 }).then(() => {
-      addEvent(run, 'old-worker-closed'); return { observed: true };
+      addEvent(run, 'old-worker-handle-closed'); return { observed: true };
     }, error => ({ observed: false, error: errorText(error) }));
     const replacement = context.waitForEvent('serviceworker', { predicate: candidate => candidate !== oldWorker && isOurWorker(candidate), timeout: 15_000 })
-      .then(value => { addEvent(run, 'replacement-worker-observed', { url: value.url() }); return { worker: value }; }, error => ({ error: errorText(error) }));
+      .then(value => { addEvent(run, 'replacement-worker-handle-observed', { url: value.url() }); return { worker: value }; }, error => ({ error: errorText(error) }));
     run.reloadCalls += 1;
     try {
       await bounded('single runtime.reload trigger', () => oldWorker.evaluate(() => chrome.runtime.reload()), 5_000);
       run.reload.trigger = 'evaluation-returned';
     } catch (error) { run.reload.trigger = 'evaluation-disconnected-or-rejected'; run.reload.triggerError = errorText(error); }
-    const [closeResult, newResult] = await bounded('old worker destruction and replacement observations', () => Promise.all([closed, replacement]), 17_000);
-    run.reload.oldWorkerClose = closeResult;
-    if (!closeResult.observed || !newResult.worker) throw new Inconclusive(`Actual worker replacement was not observed: ${closeResult.error ?? ''} ${newResult.error ?? ''}`);
+    const [closeResult, newResult] = await bounded('old handle closure and replacement-handle observations', () => Promise.all([closed, replacement]), 17_000)
+      .catch(error => [{ observed: false, error: errorText(error) }, { error: errorText(error) }]);
+    run.reload.oldWorkerHandleClose = closeResult;
+    if (!closeResult.observed || !newResult.worker) {
+      run.reload.replacementHandleObservationError = newResult.error ?? null;
+      await diagnoseMissingWorker(run, session, source, inspector, extension.id, oldWorker);
+      throw new Inconclusive(`Playwright worker-handle lifecycle evidence is incomplete; diagnostic branch remains INCONCLUSIVE: ${closeResult.error ?? ''} ${newResult.error ?? ''}`);
+    }
     worker = newResult.worker;
     const newTargets = (await bounded('replacement target identity', () => session.send('Target.getTargets'))).targetInfos
       .filter(target => target.type === 'service_worker' && target.url.startsWith(prefix));
