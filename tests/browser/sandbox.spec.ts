@@ -295,7 +295,7 @@ test('explicit add-on consent updates medical host and receipt totals, then rest
   await expect(portal.locator('input[type=checkbox]')).toBeChecked();
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
   await expect(portal.getByTestId('portal-monthly')).toHaveText('$29.99/mo');
-  await expect(page.locator('.session-notice')).toHaveText(/^[1-9]\d* recorded properties restored\.$/);
+  await expect(page.locator('.session-notice')).toHaveText(/^ClearView undid [1-9]\d* of its changes\.$/);
   await expect(page.locator('.protection-card>p').first()).not.toContainText('unchecked on this page');
 });
 
@@ -545,7 +545,7 @@ test('later host price changes and manual checkbox choices are not attributed to
   await expect(page.locator('.portal-protection')).toHaveText('Some selected changes applied');
   await page.getByRole('button', { name: 'Restore Original Page', exact: true }).click();
   await expect(page.getByTestId('facility-fee')).toHaveCSS('font-size', '18px');
-  await expect(page.locator('.session-notice')).toContainText('1 later property change preserved.');
+  await expect(page.locator('.session-notice')).toContainText('It kept 1 later page change.');
   await expect(page.getByTestId('portal-root').getByPlaceholder('Member ID')).not.toHaveAttribute('aria-label');
   await expect(page.getByTestId('portal-root').locator('[data-clearview-badge]')).toHaveCount(0);
 });
@@ -569,7 +569,7 @@ test('Restore reports skipped properties after a repaired medical field leaves t
   await expect(portal.locator('input[type=checkbox]')).toBeChecked();
   await expect(page.getByTestId('receipt-due')).toHaveText('$334.00');
   await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
-  await expect(page.locator('.session-notice')).toHaveText(/^[1-9]\d* recorded properties restored\. 1 recorded property skipped because its element is no longer on the page\.$/);
+  await expect(page.locator('.session-notice')).toHaveText(/^ClearView undid [1-9]\d* of its changes\. It skipped 1 of its changes because the affected page content is no longer available\.$/);
   await expect(page.locator('.session-notice')).not.toContainText('Original page state restored');
   await expect(page.getByRole('button', { name: 'Review Suggested Changes', exact: true })).toBeFocused();
 });

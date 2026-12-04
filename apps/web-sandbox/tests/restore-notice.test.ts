@@ -83,10 +83,10 @@ function expectNotice(snapshot: analyzer.RepairSnapshot, expected: { restored: n
   expect(status.getAttribute('aria-atomic')).toBe('true');
   const notice = status.textContent!;
   expect(notice).not.toMatch(/original page state restored|reverted owned changes/i);
-  expect(notice).toContain(expected.restored ? `${expected.restored} recorded ${expected.restored === 1 ? 'property' : 'properties'} restored.` : 'No recorded properties were restored.');
-  if (expected.conflict) expect(notice).toContain(`${expected.conflict} later property ${expected.conflict === 1 ? 'change' : 'changes'} preserved.`);
-  else expect(notice).not.toContain('later property');
-  if (expected.detached) expect(notice).toContain(`${expected.detached} recorded ${expected.detached === 1 ? 'property' : 'properties'} skipped because ${expected.detached === 1 ? 'its element is' : 'their elements are'} no longer on the page.`);
+  expect(notice).toContain(expected.restored ? `ClearView undid ${expected.restored} of its changes.` : 'ClearView did not undo any of its changes.');
+  if (expected.conflict) expect(notice).toContain(`It kept ${expected.conflict} later page ${expected.conflict === 1 ? 'change' : 'changes'}.`);
+  else expect(notice).not.toContain('It kept');
+  if (expected.detached) expect(notice).toContain(`It skipped ${expected.detached} of its changes because the affected page content is no longer available.`);
   else expect(notice).not.toContain('skipped');
   expect(button('Review Suggested Changes')).toBe(document.activeElement);
 }

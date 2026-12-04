@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { ArrowRight, FileJson, FolderOpen, LockKeyhole, PanelRight, RefreshCw, RotateCcw, ShieldCheck, X } from 'lucide-react';
 import { applySafeMode, CLIPPED_SOURCE_MESSAGE, highlightElement, isSourceProvablyClipped, resolvePriceChoice, revertSafeMode, scanDocument } from '@clearview/analyzer';
 import type { AuditReport, FinancialCommitment, RepairSnapshot } from '@clearview/analyzer';
-import { AUDIT_EXPORT_LIMITS, createAuditExport, formatAuditMarkdown, parseAuditExport, serializeAuditExport } from '@clearview/reporting';
+import { AUDIT_EXPORT_LIMITS, createAuditExport, formatAuditMarkdown, formatRestoreNotice, parseAuditExport, serializeAuditExport } from '@clearview/reporting';
 import type { AuditExport } from '@clearview/reporting';
 import { MedicalPortal } from './portals/MedicalPortal';
 import { SubscriptionCheckout } from './portals/SubscriptionCheckout';
@@ -384,12 +384,7 @@ function Workspace() {
     setSelectedSource(null);
     const counts = { restored: 0, conflict: 0, detached: 0 };
     for (const outcome of previous.revertOutcomes) counts[outcome.status]++;
-    const restored = counts.restored
-      ? `${counts.restored} recorded ${counts.restored === 1 ? 'property' : 'properties'} restored.`
-      : 'No recorded properties were restored.';
-    const preserved = counts.conflict ? `${counts.conflict} later property ${counts.conflict === 1 ? 'change' : 'changes'} preserved.` : '';
-    const skipped = counts.detached ? `${counts.detached} recorded ${counts.detached === 1 ? 'property' : 'properties'} skipped because ${counts.detached === 1 ? 'its element is' : 'their elements are'} no longer on the page.` : '';
-    scan(); setNotice([restored, preserved, skipped].filter(Boolean).join(' '));
+    scan(); setNotice(formatRestoreNotice({ restored: counts.restored, conflicted: counts.conflict, detached: counts.detached }));
   };
   const locate = (id: string, trigger: HTMLButtonElement, context?: SourceLocateContext) => {
     pendingLocate.current = null; pendingLocateRecovery.current = null;

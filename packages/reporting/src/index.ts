@@ -5,6 +5,7 @@ import { AUDIT_EXPORT_LIMITS, assertByteLimit, objectFields, validateEnvelope } 
 export type { AuditExport, AuditExportMetadata, AuditExportSource } from './types';
 export { AUDIT_EXPORT_LIMITS } from './validation';
 export { formatAuditMarkdown } from './markdown';
+export { formatRestoreNotice } from './restoreNotice';
 
 export function createAuditExport(report: AuditReport, meta: AuditExportMetadata): AuditExport {
   const metadata = objectFields(meta, 'metadata', ['sourceLabel', 'sourceKind'], ['origin']);

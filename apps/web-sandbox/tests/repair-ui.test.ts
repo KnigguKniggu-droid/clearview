@@ -180,7 +180,7 @@ it.each(['active', 'partial'] as const)('keeps current remaining issue counts be
   const summary = counts!.closest('section')!;
   expect(summary.textContent).toMatch(/remaining/i);
   expect(summary.textContent).toContain(`${current.repairSummary.nodes} page element`);
-  expect(summary.textContent).toContain('Later site edits may be kept.');
+  expect(summary.textContent).toContain('Restore undoes changes ClearView made when they still match. It keeps later page changes.');
   if (state === 'partial') {
     expect(summary.textContent).toContain('Some selected changes are applied.');
     expect(summary.textContent).toContain(`${current.repairSummary.conflicted} conflicts need review.`);

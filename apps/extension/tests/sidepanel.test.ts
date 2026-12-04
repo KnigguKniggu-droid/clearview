@@ -2302,7 +2302,9 @@ it.each(['active', 'partial', 'stale'] as const)('keeps financial and state warn
   }
   expect(document.querySelector('.extra-summary')?.textContent).toContain('This does not cancel a subscription.');
   expect(document.querySelector('.extra-summary')?.textContent).toContain('final checkout summary');
-  expect(document.querySelector('.action-scope')?.textContent).toContain('Later conflicting changes are preserved.');
+  expect(document.querySelector('.action-scope')?.textContent).toBe(state === 'stale'
+    ? 'Scan again before applying or restoring changes. Later conflicting changes are preserved.'
+    : 'Restore undoes changes ClearView made when they still match. It keeps later page changes.');
   expect(document.querySelector('.receipt-checkout')?.textContent).toContain('Before you pay or agree');
   if (state === 'stale') {
     expect(document.querySelector('.nonvisual-outcome')?.textContent).toBe('Some earlier changes may not be visible. Scan again before checking keyboard access and screen-reader field names.');
@@ -2379,7 +2381,7 @@ it('marks stale Locate evidence historical and restores access to retained repai
   await click('.safe-button');
   expect(sendMessage.mock.calls.map(call => (call[1] as GuardRequest).action)).toEqual(['locate', 'scan', 'revert']);
   expect((sendMessage.mock.calls.at(-1)![1] as GuardRequest).documentToken).toBe('document-1');
-  expect(document.querySelector('.operation-result')?.textContent).toContain('1 later changes preserved');
+  expect(document.querySelector('.operation-result')?.textContent).toContain('It kept 1 later page change.');
 });
 
 it('shows a complete Apply result once while preserving its mounted polite announcement, limits, and Restore focus', async () => {
@@ -2398,7 +2400,7 @@ it('shows a complete Apply result once while preserving its mounted polite annou
   const remaining = Array.from(document.querySelectorAll('.review-summary dd'), node => Number(node.textContent));
   expect(remaining.reduce((total, count) => total + count, 0)).toBe(report.findings.length);
   expect(document.querySelector('.receipt-scope')?.textContent).toContain('Amounts found on this page, not a verified bill.');
-  expect(document.querySelector('.action-scope')?.textContent).toContain('Later conflicting changes are preserved.');
+  expect(document.querySelector('.action-scope')?.textContent).toContain('Restore undoes changes ClearView made when they still match. It keeps later page changes.');
   expect(document.activeElement).toBe(document.querySelector('.safe-button'));
   expect(document.activeElement?.textContent).toBe('Restore Original Page');
 });
@@ -2443,16 +2445,15 @@ it('keeps partial Apply details when Locate replaces the live announcement, then
 });
 
 it.each([
-  { action: 'revert' as const, restored: 8, conflicted: 0, detached: 0 },
-  { action: 'revert' as const, restored: 3, conflicted: 2, detached: 1 },
-  { action: 'revert' as const, restored: 0, conflicted: 0, detached: 0 },
-])('retains Restore outcomes after report download ($restored restored, $conflicted conflicts, $detached detached)', async operation => {
+  { operation: { action: 'revert' as const, restored: 8, conflicted: 0, detached: 0 }, text: 'ClearView undid 8 of its changes.' },
+  { operation: { action: 'revert' as const, restored: 3, conflicted: 2, detached: 1 }, text: 'ClearView undid 3 of its changes. It kept 2 later page changes. It skipped 1 of its changes because the affected page content is no longer available.' },
+  { operation: { action: 'revert' as const, restored: 0, conflicted: 0, detached: 0 }, text: 'ClearView did not undo any of its changes.' },
+])('retains Restore outcomes after report download ($operation.restored restored, $operation.conflicted conflicts, $operation.detached detached)', async ({ operation, text }) => {
   const original = report;
   await applyResult();
   report = original;
   sendMessage.mockResolvedValueOnce(response(operation));
   await click('.safe-button');
-  const text = `${operation.restored} properties restored. ${operation.conflicted} later changes preserved. ${operation.detached} detached targets skipped.`;
   expect(document.querySelector('.notice')?.textContent).toBe(text);
   expect(document.querySelector('.operation-result')?.textContent).toBe(text);
   expect(document.querySelector('.safe-button')?.textContent).toBe('Review Suggested Changes');

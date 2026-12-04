@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, type RefObject } from 'react';
 import { AlertTriangle, Check, Download, Info, LocateFixed, LockKeyhole, Receipt, RefreshCw, RotateCcw, ScanLine, ShieldCheck, ShieldAlert } from 'lucide-react';
 import type { AuditFinding, AuditReport, FinancialCommitment } from '@clearview/analyzer';
 import { AMBIGUOUS_PRICE_CHOICE_REASON } from '@clearview/analyzer';
-import { createAuditExport } from '@clearview/reporting';
+import { createAuditExport, formatRestoreNotice } from '@clearview/reporting';
 import { ClearViewMark } from '../../../../packages/brand/ClearViewBrand';
 import type { GuardAction, GuardRequest, GuardResponse, OperationResult } from '../protocol';
 import { PAGE_LOADING_NOTE } from '../protocol';
@@ -156,7 +156,7 @@ function revealLocalFeedback(trigger: HTMLElement, message: HTMLElement, keepTri
 function operationNotice(operation?: OperationResult): string {
   if (!operation) return '';
   if (operation.action === 'apply') return `${operation.appliedNodes} page targets changed for ${operation.applied} findings. ${operation.skipped} skipped. ${operation.conflicted} could not be applied. ${checkoutCheck}`;
-  return `${operation.restored} properties restored. ${operation.conflicted} later changes preserved. ${operation.detached} detached targets skipped.`;
+  return formatRestoreNotice(operation);
 }
 
 function hostname(url?: string): string {
@@ -774,7 +774,7 @@ export function SidePanelApp() {
             <li><strong>Find on Page.</strong> Locate and highlight the source. This does not change a charge or choice.</li>
             <li><strong>Review Suggested Changes.</strong> When supported changes are available, open the review and choose what you want. Opening the review or selecting a checkbox does not change the page. Options to uncheck extras start unselected. Cancel Review returns to the overview without applying your choices.</li>
             <li><strong>Apply Selected Changes.</strong> This separate action changes the supported items you selected on this page. Check the result and the website’s final bill.</li>
-            <li><strong>Restore Original Page.</strong> After changes are applied, use Restore to undo properties ClearView still owns. Later conflicting website changes are preserved.</li>
+            <li><strong>Restore Original Page.</strong> After changes are applied, use Restore to undo changes ClearView made when they still match. It keeps later page changes.</li>
           </ol>
           <p>ClearView does not upload page content. The website can respond to a changed checkbox. A repaired button still runs the website’s action when you activate it. Check the result before continuing. Unchecking an extra here does not cancel a subscription.</p>
           <p>Downloaded reports can contain visible page text; review them before sharing.</p>
@@ -801,7 +801,7 @@ export function SidePanelApp() {
           {removedExtras.length > 0 && <p className="extra-summary"><strong>{money(removedMonthly)}/month</strong>{stale ? ' in extras recorded as unchecked at the last scan.' : ' in selected extras unchecked on this page.'} Check the site’s final checkout summary for the amount due now and recurring charges. This does not cancel a subscription.</p>}
           {!report.safeModeActive && repairable.length > 0 && <p className="first-step">{stale ? <><strong>Next step:</strong> Scan again to refresh these findings before reviewing changes.</> : <><strong>Start here:</strong> review suggested changes, then choose what to apply. No page changes happen when you open the review.</>}</p>}
           {stale ? <button ref={recoveryAction} className="scan-button recovery-scan" disabled={busy || !tab} onClick={event => scanFromButton(event.currentTarget)}><ScanLine size={20} aria-hidden="true" />{displayedScanLabel}</button> : <button ref={primaryAction} className={`safe-button ${report.safeModeActive && !stale ? 'active' : ''}`} aria-expanded={report.safeModeActive ? undefined : reviewOpen} aria-controls={report.safeModeActive ? undefined : 'change-review'} disabled={busy || stale || (!report.safeModeActive && repairable.length === 0)} onClick={event => { if (report.safeModeActive) changeFromButton('revert', event.currentTarget); else openReview(); }}>{report.safeModeActive ? <RotateCcw size={21} aria-hidden="true" /> : <ShieldCheck size={21} aria-hidden="true" />}<span>{report.safeModeActive ? 'Restore Original Page' : 'Review Suggested Changes'}</span></button>}
-          <p className="action-scope">{stale ? 'Scan again before applying or restoring changes. Later conflicting changes are preserved.' : report.safeModeActive ? 'Restores recorded properties. Later conflicting changes are preserved.' : repairable.length === 0 ? 'No supported local changes in this report. Check the page and final terms yourself.' : 'Review the choices before applying. Opening the review does not change the page.'}</p>
+          <p className="action-scope">{stale ? 'Scan again before applying or restoring changes. Later conflicting changes are preserved.' : report.safeModeActive ? 'Restore undoes changes ClearView made when they still match. It keeps later page changes.' : repairable.length === 0 ? 'No supported local changes in this report. Check the page and final terms yourself.' : 'Review the choices before applying. Opening the review does not change the page.'}</p>
           {report.findings.length > 0 && <>
             {(stale || report.safeModeActive) && <p id="summary-issues-label" className="summary-issues-label">{stale ? 'Possible issues at the last scan' : 'Remaining possible issues'}</p>}
             <dl className={`review-summary ${report.safeModeActive && !stale ? 'remaining-summary' : ''}`} aria-labelledby={stale || report.safeModeActive ? 'summary-issues-label' : undefined}><div><dt>Charges &amp; choices</dt><dd>{moneyTraps}</dd></div><div><dt>Reading &amp; controls</dt><dd>{accessBarriers}</dd></div></dl>
@@ -863,7 +863,7 @@ export function SidePanelApp() {
             <button className="export-button" disabled={busy} aria-describedby={exportError || exportNotice ? 'export-feedback' : undefined} onClick={event => downloadReport(event.currentTarget)}><Download size={19} aria-hidden="true" />{stale ? ' Save last-scanned report JSON' : ' Save report JSON'}</button>
           </div>
         </div>
-        <details className="limitations"><summary><Info size={19} aria-hidden="true" /> What this scan can tell you</summary><ul>{report.limitations.map(line => <li key={line}>{line}</li>)}<li>Changes stay on the current page. The site may reject or replace them.</li><li>Restore changes only recorded properties that still match the applied value. Later edits can be skipped.</li></ul></details>
+        <details className="limitations"><summary><Info size={19} aria-hidden="true" /> What this scan can tell you</summary><ul>{report.limitations.map(line => <li key={line}>{line}</li>)}<li>Changes stay on the current page. The site may reject or replace them.</li><li>Restore undoes changes ClearView made when they still match. It keeps later page changes.</li></ul></details>
       </>}
     </main>
     <footer><LockKeyhole size={17} aria-hidden="true" /><span>Private on this device. No account. No uploads.</span></footer>
