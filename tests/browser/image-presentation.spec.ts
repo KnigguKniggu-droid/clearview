@@ -30,6 +30,18 @@ const matrix: MatrixCase[] = [
   { id: 'presentation-img', attributes: { role: 'presentation img' } },
   { id: 'img-presentation', attributes: { role: 'img presentation' } },
   { id: 'unknown-presentation', attributes: { role: 'not-a-role presentation' } },
+  // These ten additions collect evidence only. Their AX and product outcomes
+  // are intentionally excluded from the measured policy assertions below.
+  { id: 'uppercase-presentation', attributes: { role: 'PRESENTATION' } },
+  { id: 'abstract-prefix', attributes: { role: 'widget presentation' } },
+  { id: 'button-prefix', attributes: { role: 'button presentation' } },
+  { id: 'image-alias-prefix', attributes: { role: 'image presentation' } },
+  { id: 'graphics-symbol-prefix', attributes: { role: 'graphics-symbol presentation' } },
+  { id: 'doc-cover-prefix', attributes: { role: 'doc-cover presentation' } },
+  { id: 'unknown-img-prefix', attributes: { role: 'not-a-role img presentation' } },
+  { id: 'empty-alt-title-focus', attributes: { alt: '', title: 'Account illustration', tabindex: '0' } },
+  { id: 'presentation-empty-alt-title-focus', attributes: { role: 'presentation', alt: '', title: 'Account illustration', tabindex: '0' } },
+  { id: 'empty-alt-described', attributes: { alt: '', 'aria-describedby': 'presentation-description' } },
 ];
 
 async function exportedReport(page: Page) {
@@ -111,7 +123,7 @@ async function observeImage(page: Page, cdp: CDPSession, documentNodeId: number,
 }
 
 for (const width of [320, 1440]) {
-  test(`image presentation focus conflicts retain manual findings at ${width}px`, async ({ page }, testInfo) => {
+  test(`measured image presentation policy retains manual findings at ${width}px`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto('/');
     await page.getByTestId('receipt-monthly').waitFor({ state: 'visible' });
@@ -212,7 +224,8 @@ for (const width of [320, 1440]) {
 
     // C193's independent baseline exposed these four unnamed images and allowed
     // programmatic focus, while ClearView omitted their manual image findings.
-    // Other matrix outcomes remain observations, not newly accepted policies.
+    // This receipt accepts only the narrow focus cases. The separate policy
+    // receipt below covers the remaining previously measured cases.
     const focusCaseIds = ['none-tab-zero', 'presentation-tab-zero', 'none-tab-negative', 'presentation-tab-negative'];
     const decorativeCaseIds = ['none', 'presentation', 'invalid-tab', 'empty-tab'];
     const focusResults: Array<{
@@ -277,5 +290,86 @@ for (const width of [320, 1440]) {
       fullWcagOrAaaAcceptance: false, screenReaderSpeechMeasured: false, applyRestoreExercised: false,
     }, null, 2));
     await testInfo.attach('image-presentation-focus-regression', { path: regressionPath, contentType: 'application/json' });
+
+    const measuredFocusIds = [...focusCaseIds, 'presentation-empty-alt-focus', 'none-empty-alt-focus', 'empty-alt-focus-zero', 'empty-alt-focus-negative'];
+    const measuredNonfocusIds = ['described', 'empty-description', 'missing-description', 'empty-name', 'current-false', 'current-page', 'img-presentation'];
+    const measuredManualIds = [...measuredFocusIds, ...measuredNonfocusIds];
+    const measuredExcludedIds = [...decorativeCaseIds, 'named', 'non-global-level', 'whitespace-role', 'presentation-img', 'unknown-presentation'];
+    const observationOnlyIds = ['uppercase-presentation', 'abstract-prefix', 'button-prefix', 'image-alias-prefix',
+      'graphics-symbol-prefix', 'doc-cover-prefix', 'unknown-img-prefix', 'empty-alt-title-focus',
+      'presentation-empty-alt-title-focus', 'empty-alt-described'];
+    const partition = [...measuredManualIds, ...measuredExcludedIds, ...observationOnlyIds];
+    expect(new Set(partition).size).toBe(matrix.length);
+    expect([...partition].sort()).toEqual(matrix.map(item => item.id).sort());
+    const policyResults: Array<{
+      caseId: string; disposition: 'manual' | 'excluded'; domId: string;
+      backendDOMNodeId: number | null; clearViewSourceId: string | null;
+      ignored: boolean | null; role: unknown; computedName: unknown;
+      programmaticFocusAccepted: boolean; findingIds: string[];
+    }> = [];
+    for (const caseId of measuredManualIds) {
+      const matches = observations.images.filter(image => image.caseId === caseId);
+      expect(matches, caseId).toHaveLength(1);
+      const image = matches[0], dom = image.dom!;
+      const boundNodes = image.rawNodes.filter(node => node !== null && typeof node === 'object'
+        && 'backendDOMNodeId' in node && node.backendDOMNodeId === image.backendDOMNodeId);
+      expect(boundNodes, caseId).toHaveLength(1);
+      expect(boundNodes[0], caseId).toMatchObject({
+        backendDOMNodeId: image.backendDOMNodeId, ignored: false,
+        role: { value: 'image' }, name: { value: '' },
+      });
+      expect(image.ignored, caseId).toBe(false);
+      expect(image.role, caseId).toBe('image');
+      expect(image.computedName, caseId).toBe('');
+      expect(dom.programmaticFocusAccepted, caseId).toBe(measuredFocusIds.includes(caseId));
+      const currentSourceId = await page.locator(image.selector).getAttribute('data-clearview-id');
+      expect(currentSourceId, caseId).toMatch(/^cv-\d+$/);
+      expect(currentSourceId, caseId).toBe(dom.clearViewSourceId);
+      expect(image.matchingImageFindings, caseId).toHaveLength(1);
+      expect(image.matchingImageFindings[0], caseId).toMatchObject({
+        ruleId: 'WCAG-1.1.1', clearviewId: currentSourceId, isAutoRepairable: false,
+      });
+      policyResults.push({ caseId, disposition: 'manual', domId: dom.domId,
+        backendDOMNodeId: image.backendDOMNodeId, clearViewSourceId: currentSourceId,
+        ignored: image.ignored, role: image.role, computedName: image.computedName,
+        programmaticFocusAccepted: dom.programmaticFocusAccepted,
+        findingIds: image.matchingImageFindings.map(finding => finding.id) });
+    }
+    for (const caseId of measuredExcludedIds) {
+      const matches = observations.images.filter(image => image.caseId === caseId);
+      expect(matches, caseId).toHaveLength(1);
+      const image = matches[0], dom = image.dom!;
+      const boundNodes = image.rawNodes.filter(node => node !== null && typeof node === 'object'
+        && 'backendDOMNodeId' in node && node.backendDOMNodeId === image.backendDOMNodeId);
+      expect(boundNodes, caseId).toHaveLength(1);
+      const namedControl = caseId === 'named';
+      const expectedRole = namedControl ? 'image' : 'none';
+      const expectedName = namedControl ? 'Account illustration' : null;
+      expect(boundNodes[0], caseId).toMatchObject({ backendDOMNodeId: image.backendDOMNodeId,
+        ignored: !namedControl, role: { value: expectedRole } });
+      const rawNode = boundNodes[0] as { name?: { value?: unknown } };
+      expect(rawNode.name?.value ?? null, caseId).toBe(expectedName);
+      expect(image.ignored, caseId).toBe(!namedControl);
+      expect(image.role, caseId).toBe(expectedRole);
+      expect(image.computedName, caseId).toBe(expectedName);
+      expect(dom.programmaticFocusAccepted, caseId).toBe(false);
+      expect(image.matchingImageFindings, caseId).toEqual([]);
+      policyResults.push({ caseId, disposition: 'excluded', domId: dom.domId,
+        backendDOMNodeId: image.backendDOMNodeId, clearViewSourceId: dom.clearViewSourceId,
+        ignored: image.ignored, role: image.role, computedName: image.computedName,
+        programmaticFocusAccepted: dom.programmaticFocusAccepted, findingIds: [] });
+    }
+    const policyPath = testInfo.outputPath('image-presentation-policy-regression.json');
+    await writeFile(policyPath, JSON.stringify({
+      status: 'MEASURED_IMAGE_POLICY_REGRESSION_PASSED', width,
+      observationsSha256: createHash('sha256').update(observationText).digest('hex'),
+      measuredCaseCount: measuredManualIds.length + measuredExcludedIds.length,
+      measuredManualIds, measuredExcludedIds, policyResults,
+      observationOnlyIds, observationOnlyCasesAccepted: false,
+      scope: 'Only the original 24 measured Chromium cases are asserted: 15 source-bound manual findings and 9 exclusions. The ten new role-catalog/title/empty-alt-description cases remain raw observations requiring review, even when this test passes.',
+      completeRoleOrAriaCatalogAcceptance: false, fullWcagOrAaaAcceptance: false,
+      screenReaderSpeechMeasured: false, applyRestoreExercised: false,
+    }, null, 2));
+    await testInfo.attach('image-presentation-policy-regression', { path: policyPath, contentType: 'application/json' });
   });
 }

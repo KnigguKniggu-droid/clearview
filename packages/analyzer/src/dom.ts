@@ -207,11 +207,14 @@ function nameFromContent(element: Element, inReference = false, includeHidden = 
     : node.nodeType === 1 ? descendantName(node as Element, inReference, includeHidden) : '').join(' '));
 }
 export function hasImageTextAlternative(element: Element): boolean {
-  // An empty alt remains an authored decorative choice. This check does not
-  // assess its appropriateness or borrow HTML labels from non-labelable images.
-  if (element.hasAttribute('alt') || referencedName(element) || normalize(element.getAttribute('aria-label'))) return true;
+  // A nonempty authored alternative is separate from decorative exemption.
+  // Keep the existing reference privacy boundary and never borrow HTML labels.
+  if (referencedName(element) || normalize(element.getAttribute('aria-label'))) return true;
+  const alt = element.getAttribute('alt');
+  if (alt !== null) return Boolean(normalize(alt));
   // The tested Chromium AX tree did not name an image from its implicit figure
-  // caption. Keep that case manual; explicit caption references are handled above.
+  // caption. Explicit caption references are handled above. Title is a fallback
+  // only when alt is absent; an empty alt is not a title-derived description.
   return Boolean(normalize(element.getAttribute('title')));
 }
 function authoredLabelName(element: Element): string {
