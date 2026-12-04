@@ -4,12 +4,12 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve, relative } from 'node:path';
 
-// Real toolbar grant and real side panel. Only this owned fictional origin is used.
+// Real toolbar grant and real side panel. Only owned fictional loopback origins are used.
 const root = resolve(import.meta.dirname, '../..');
 const extensionPath = resolve(root, 'apps/extension/dist');
 const fixturePath = resolve(import.meta.dirname, 'fixtures/clearview-stale-evidence.html');
 const selectedCase = process.argv.find(value => value.startsWith('--case='))?.slice(7);
-const caseNames = ['reviewed-form-action', 'reviewed-form-method', 'next-form-context', 'applied-recheck-locate', 'applied-price-locate', 'applied-outline-callback-locate'];
+const caseNames = ['cross-origin-permission-recovery', 'reviewed-form-action', 'reviewed-form-method', 'next-form-context', 'applied-recheck-locate', 'applied-price-locate', 'applied-outline-callback-locate'];
 if (selectedCase && !caseNames.includes(selectedCase)) throw new Error(`Unknown isolated case: ${selectedCase}`);
 const work = resolve(root, 'work/goal-cycle-29', `extension-stale-${new Date().toISOString().replaceAll(':', '-')}`);
 await mkdir(work, { recursive: true });
@@ -30,6 +30,7 @@ const server = createServer((request, response) => {
 await new Promise(done => server.listen(0, '127.0.0.1', done));
 const origin = `http://127.0.0.1:${server.address().port}`;
 let context, browserSession, worker, source, panel;
+let crossOriginServer;
 const detach = [];
 async function attach(targetId) {
   const { sessionId } = await browserSession.send('Target.attachToTarget', { targetId, flatten: false });
@@ -134,7 +135,7 @@ async function openFixture(name, two = false) {
   }
   await until(() => panel.evaluate(`Boolean(document.querySelector('main .scan-button:not(:disabled)'))`), 'panel ready');
   await panel.evaluate('document.fonts.ready');
-  await panel.evaluate(`(()=>{if(globalThis.cvStaleMessages)return;globalThis.cvStaleMessages=[];const send=chrome.tabs.sendMessage.bind(chrome.tabs);chrome.tabs.sendMessage=async(...args)=>{try{const response=await send(...args);globalThis.cvStaleMessages.push({request:args[1],response});return response;}catch(error){globalThis.cvStaleMessages.push({request:args[1],error:String(error)});throw error;}};})()`);
+  await panel.evaluate(`(()=>{if(globalThis.cvStaleMessages)return;globalThis.cvStaleMessages=[];const send=chrome.tabs.sendMessage.bind(chrome.tabs);chrome.tabs.sendMessage=async(...args)=>{try{const response=await send(...args);globalThis.cvStaleMessages.push({tabId:args[0],request:args[1],response});return response;}catch(error){globalThis.cvStaleMessages.push({tabId:args[0],request:args[1],error:String(error)});throw error;}};})()`);
   const response = await messageAction('main .scan-button:not(.recovery-scan)', 'scan');
   if (!response.ok) throw new Error(`Initial scan failed: ${JSON.stringify(response)}`);
   return response;
@@ -180,6 +181,236 @@ try {
   await source.goto(`${origin}/fixture?case=permission`);
   const denied = await worker.evaluate(async () => { const [tab] = await chrome.tabs.query({ active: true, currentWindow: true }); try { await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['contentScript.js'] }); return false; } catch { return true; } });
   check('Page access is denied before the toolbar grant', denied);
+
+  await runCase('cross-origin-permission-recovery', async () => {
+    const probe = receipt.crossOrigin = {
+      status: 'RUNNING', phase: 'initial-scan',
+      scope: 'Owned loopback origins in CI Chromium; not public-site or human toolbar acceptance.',
+    };
+    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    function requireCross(name, passed, details = {}) {
+      check('Cross-origin: ' + name, passed, details);
+      if (!passed) throw new Error('Cross-origin invariant failed: ' + name);
+    }
+    async function bounded(promise, label, ms = 15000) {
+      let timer;
+      try {
+        return await Promise.race([promise, new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new Error('Cross-origin timeout: ' + label)), ms);
+        })]);
+      } finally { clearTimeout(timer); }
+    }
+    const identity = () => source.evaluate(() => ({
+      url: location.href, origin: location.origin, timeOrigin: performance.timeOrigin,
+    }));
+    const ui = () => panel.evaluate("({heading:document.querySelector('#summary-title')?.textContent??null,receiptCount:document.querySelectorAll('.totals').length,findingCount:document.querySelectorAll('.finding').length,actionCount:document.querySelectorAll('.safe-button,.source-link,.finding-bottom button').length,reviewOpen:document.querySelector('#change-review')?.hidden===false,scanEnabled:!!document.querySelector('main .scan-button:not(:disabled)'),host:document.querySelector('.host')?.textContent??null,help:document.querySelector('.page-access-help')?.textContent??null,error:document.querySelector('.error p')?.textContent??null})");
+    const cleared = state => state.heading === null && state.receiptCount === 0
+      && state.findingCount === 0 && state.actionCount === 0 && !state.reviewOpen;
+    let messageStart;
+    try {
+      requireCross('one owned fixture handler', server.listeners('request').length === 1);
+      crossOriginServer = createServer(server.listeners('request')[0]);
+      await bounded(new Promise((done, reject) => {
+        crossOriginServer.once('error', reject);
+        crossOriginServer.listen(0, '127.0.0.2', () => {
+          crossOriginServer.off('error', reject); done();
+        });
+      }), 'second loopback listener', 5000);
+      const secondOrigin = 'http://127.0.0.2:' + crossOriginServer.address().port;
+      const secondUrl = secondOrigin + '/fixture?case=cross-origin-permission-recovery';
+      probe.origins = { first: origin, second: secondOrigin };
+      requireCross('distinct loopback hosts', new URL(origin).hostname !== new URL(secondOrigin).hostname);
+      await bounded(worker.evaluate(() => {
+        globalThis.cvCrossActions = [];
+        globalThis.cvCrossActionListener = tab => globalThis.cvCrossActions.push({
+          tabId: tab.id, windowId: tab.windowId, url: tab.url, time: new Date().toISOString(),
+        });
+        chrome.action.onClicked.addListener(globalThis.cvCrossActionListener);
+      }), 'toolbar observer');
+      probe.scanA = await openFixture('cross-origin-permission-recovery');
+      probe.documentA = await identity();
+      probe.sourceA = await sourceState();
+      probe.tabsA = await bounded(worker.evaluate(async url =>
+        (await chrome.tabs.query({})).filter(tab => tab.url === url)
+          .map(tab => ({ id: tab.id, windowId: tab.windowId, url: tab.url })),
+      probe.documentA.url), 'first source identity');
+      requireCross('one authorized source tab', probe.tabsA.length === 1);
+      const tabId = probe.tabsA[0].id;
+      requireCross('initial real scan and source identity', Number.isSafeInteger(tabId)
+        && probe.scanA.ok && probe.scanA.url === probe.documentA.url
+        && typeof probe.scanA.documentToken === 'string' && !!probe.scanA.documentToken
+        && typeof probe.scanA.reportId === 'string' && !!probe.scanA.reportId);
+      requireCross('initial choices unchanged and no repairs', probe.sourceA.first && probe.sourceA.second
+        && probe.sourceA.label === null && probe.sourceA.events.length === 0 && probe.sourceA.submissions === 0
+        && !probe.scanA.report.safeModeActive && probe.scanA.report.repairSummary.nodes === 0);
+      probe.panelTargetId = panel.targetId;
+      const initialMessages = await panel.evaluate('globalThis.cvStaleMessages');
+      messageStart = initialMessages.length - 1;
+      requireCross('initial scan evidence retained', messageStart >= 0
+        && initialMessages[messageStart].tabId === tabId
+        && initialMessages[messageStart].request.action === 'scan'
+        && initialMessages[messageStart].response?.reportId === probe.scanA.reportId);
+
+      probe.phase = 'ungranted-navigation';
+      probe.navigationStatus = (await source.goto(secondUrl, { waitUntil: 'load', timeout: 15000 }))?.status();
+      probe.documentB = await identity();
+      probe.beforeGrant = await sourceState();
+      probe.markupBeforeGrant = await source.locator('body').innerHTML();
+      probe.tabBeforeGrant = await bounded(worker.evaluate(id => chrome.tabs.get(id), tabId), 'ungranted tab');
+      const targets = (await bounded(browserSession.send('Target.getTargets'), 'retained panel')).targetInfos;
+      requireCross('same tab changed to distinct document and origin', probe.navigationStatus === 200
+        && probe.documentB.url === secondUrl && probe.documentB.origin === secondOrigin
+        && probe.documentB.timeOrigin !== probe.documentA.timeOrigin && probe.tabBeforeGrant.id === tabId);
+      requireCross('original panel retained without reactivation', targets.some(target =>
+        target.targetId === probe.panelTargetId && target.url === 'chrome-extension://' + receipt.extensionId + '/index.html'));
+      await until(async () => { const state = await ui(); return cleared(state) && state.scanEnabled; },
+        'cross-origin report clearance');
+      probe.uiBeforeGrant = await ui();
+      probe.actionsBeforeGrant = await bounded(worker.evaluate(() => globalThis.cvCrossActions), 'pregrant toolbar history');
+      requireCross('only initial toolbar event occurred', probe.actionsBeforeGrant.length === 1
+        && probe.actionsBeforeGrant[0].tabId === tabId);
+      // This probe reads only URL metadata. It neither installs contentScript.js nor grants access.
+      probe.permission = await bounded(worker.evaluate(async id => {
+        try {
+          const results = await chrome.scripting.executeScript({
+            target: { tabId: id }, func: () => ({ url: location.href, origin: location.origin }),
+          });
+          return { allowed: true, results };
+        } catch (error) {
+          return { allowed: false, error: { name: error.name, message: error.message, stack: error.stack ?? null } };
+        }
+      }, tabId), 'real permission denial');
+      const denial = probe.permission.error?.message ?? '';
+      requireCross('precise missing-host-permission denial', probe.permission.allowed === false
+        && /Cannot access contents of url/i.test(denial)
+        && /Extension manifest must request permission to access this host/i.test(denial)
+        && denial.includes(secondUrl), { permission: probe.permission });
+      const deniedStart = await panel.evaluate('globalThis.cvStaleMessages.length');
+      await click('main .scan-button:not(.recovery-scan)');
+      await until(async () => { const state = await ui(); return !!state.error && state.scanEnabled; },
+        'ungranted scan recovery message');
+      probe.uiDenied = await ui();
+      probe.deniedMessages = await panel.evaluate('globalThis.cvStaleMessages.slice(' + deniedStart + ')');
+      probe.afterDenied = await sourceState();
+      probe.markupAfterDenied = await source.locator('body').innerHTML();
+      const expected = 'Page access is not available. If the page is still loading, wait for it to finish. Then click the ClearView toolbar icon on that page again. Use the scan button in the inspector.';
+      requireCross('old report stays absent and recovery is actionable',
+        cleared(probe.uiDenied) && probe.uiDenied.error === expected, { ui: probe.uiDenied });
+      requireCross('denied scan sends no command and leaves source unchanged', probe.deniedMessages.length === 0
+        && same(probe.beforeGrant, probe.afterDenied) && probe.markupBeforeGrant === probe.markupAfterDenied);
+      await screenshot('cross-origin-access-denied');
+
+      probe.phase = 'fresh-grant-and-scan';
+      await source.bringToFront();
+      const tabTargets = await bounded(browserSession.send('Target.getTargets', {
+        filter: [{ type: 'tab', exclude: false }, { exclude: true }],
+      }), 'second toolbar target');
+      const matching = tabTargets.targetInfos.filter(target => target.url === secondUrl);
+      requireCross('one exact new-origin toolbar target', matching.length === 1);
+      await bounded(browserSession.send('Extensions.triggerAction', {
+        id: receipt.extensionId, targetId: matching[0].targetId,
+      }), 'fresh toolbar grant');
+      await until(async () => (await bounded(worker.evaluate(() => globalThis.cvCrossActions), 'toolbar history')).length === 2,
+        'second toolbar event');
+      probe.actionsAfterGrant = await bounded(worker.evaluate(() => globalThis.cvCrossActions), 'postgrant toolbar history');
+      requireCross('exactly two toolbar events for same tab', probe.actionsAfterGrant.length === 2
+        && probe.actionsAfterGrant.every(action => action.tabId === tabId));
+      probe.scanB = await messageAction('main .scan-button:not(.recovery-scan)', 'scan');
+      probe.tabAfterGrant = await bounded(worker.evaluate(id => chrome.tabs.get(id), tabId), 'authorized tab');
+      probe.uiAfterScan = await ui();
+      probe.afterScan = await sourceState();
+      probe.markupAfterScan = await source.locator('body').innerHTML();
+      requireCross('new report binds to fresh document in same tab', probe.scanB.ok && probe.scanB.url === secondUrl
+        && probe.tabAfterGrant.id === tabId && probe.tabAfterGrant.url === secondUrl
+        && typeof probe.scanB.documentToken === 'string' && !!probe.scanB.documentToken
+        && probe.scanB.documentToken !== probe.scanA.documentToken
+        && typeof probe.scanB.reportId === 'string' && !!probe.scanB.reportId
+        && probe.scanB.reportId !== probe.scanA.reportId
+        && probe.uiAfterScan.heading !== null && probe.uiAfterScan.error === null);
+      requireCross('scan preserves choices and financial totals without repairs', same(probe.afterScan, probe.beforeGrant)
+        && !probe.scanB.report.safeModeActive && probe.scanB.report.repairSummary.nodes === 0
+        && probe.scanB.report.summary.totalImmediateDue === probe.scanA.report.summary.totalImmediateDue
+        && probe.scanB.report.summary.totalRecurringMonthly === probe.scanA.report.summary.totalRecurringMonthly);
+
+      probe.phase = 'locate';
+      const item = probe.scanB.report.financialCommitments.find(value => value.label.includes('Optional support membership'));
+      requireCross('expected source belongs to new report', !!item && /^cv-\d+$/.test(item.clearviewId));
+      const locatedSource = source.locator('[data-clearview-id="' + item.clearviewId + '"]');
+      probe.locateBefore = await locatedSource.evaluate(element => {
+        globalThis.cvCrossStyleEvents = [];
+        const originalId = element.getAttribute('data-clearview-id');
+        globalThis.cvCrossStyleOverflow = false;
+        globalThis.cvCrossStyleObserver = new MutationObserver(records => {
+          for (const record of records) {
+            if (globalThis.cvCrossStyleEvents.length >= 32) { globalThis.cvCrossStyleOverflow = true; continue; }
+            globalThis.cvCrossStyleEvents.push({
+              oldStyle: record.oldValue, style: element.getAttribute('style'),
+              connected: element.isConnected, sourceId: element.getAttribute('data-clearview-id'), offset: element.style.outlineOffset,
+              width: element.style.outlineWidth, kind: element.style.outlineStyle,
+              color: element.style.outlineColor, priority: element.style.getPropertyPriority('outline'),
+            });
+          }
+        });
+        globalThis.cvCrossStyleObserver.observe(element, { attributes: true, attributeFilter: ['style'], attributeOldValue: true });
+        globalThis.cvReadCrossHighlight = () => {
+          globalThis.cvCrossStyleObserver.disconnect();
+          const matches = [...document.querySelectorAll('[data-clearview-id]')]
+            .filter(node => node.getAttribute('data-clearview-id') === originalId);
+          return {
+            sourceId: originalId, finalStyle: element.getAttribute('style'),
+            sourceStillCurrent: element.isConnected && matches.length === 1 && matches[0] === element,
+            overflow: globalThis.cvCrossStyleOverflow, events: globalThis.cvCrossStyleEvents,
+          };
+        };
+        return { sourceId: originalId, style: element.getAttribute('style') };
+      });
+      probe.locate = await locateFirstExtra(probe.scanB.report);
+      await until(async () => source.evaluate(() => globalThis.cvCrossStyleEvents.some(event =>
+        event.connected && event.width === '3px' && event.kind === 'solid' && event.color === 'rgb(239, 68, 68)' && event.offset === '4px' && event.priority === 'important')),
+      'observed Locate pulse');
+      await until(async () => await locatedSource.getAttribute('style') === probe.locateBefore.style, 'Locate cleanup');
+      probe.highlight = await source.evaluate(() => globalThis.cvReadCrossHighlight());
+      probe.afterLocate = await sourceState();
+      probe.markupAfterLocate = await source.locator('body').innerHTML();
+      probe.documentAfterLocate = await identity();
+      probe.messages = await panel.evaluate('globalThis.cvStaleMessages.slice(' + messageStart + ')');
+      const last = probe.messages.at(-1);
+      requireCross('Locate retains fresh source and report identity', probe.locate.ok && probe.locate.url === secondUrl
+        && probe.locate.documentToken === probe.scanB.documentToken && probe.locate.reportId === probe.scanB.reportId
+        && same(probe.locate.report, probe.scanB.report)
+        && probe.locateBefore.sourceId === item.clearviewId && probe.highlight.sourceStillCurrent
+        && probe.highlight.sourceId === item.clearviewId && !probe.highlight.overflow
+        && probe.highlight.finalStyle === probe.locateBefore.style
+        && probe.highlight.events.some(event => event.connected && event.sourceId === item.clearviewId
+          && event.width === '3px' && event.kind === 'solid' && event.color === 'rgb(239, 68, 68)'
+          && event.offset === '4px' && event.priority === 'important'));
+      requireCross('only scan, scan, Locate target the measured tab with current tokens',
+        same(probe.messages.map(message => message.request.action), ['scan', 'scan', 'locate'])
+        && probe.messages.every(message => message.tabId === tabId && !message.error && message.response?.ok)
+        && last.request.documentToken === probe.scanB.documentToken && last.request.reportId === probe.scanB.reportId
+        && last.request.clearviewId === item.clearviewId);
+      requireCross('Locate restores exact markup and preserves document and choices',
+        same(probe.afterLocate, probe.beforeGrant) && probe.markupAfterLocate === probe.markupAfterScan
+        && same(probe.documentAfterLocate, probe.documentB));
+      await screenshot('cross-origin-access-recovered');
+      probe.status = 'PASS'; probe.phase = 'complete';
+    } catch (error) {
+      probe.status = 'FAIL'; probe.error = { name: error.name, message: error.message, stack: error.stack };
+      throw error;
+    } finally {
+      try {
+        if (messageStart !== undefined) probe.messages = await panel.evaluate('globalThis.cvStaleMessages.slice(' + messageStart + ')');
+        probe.toolbarEvents = await bounded(worker.evaluate(() => {
+          if (globalThis.cvCrossActionListener) chrome.action.onClicked.removeListener(globalThis.cvCrossActionListener);
+          return globalThis.cvCrossActions ?? [];
+        }), 'observer cleanup');
+        probe.highlight = await source.evaluate(() => globalThis.cvReadCrossHighlight?.() ?? null);
+      } catch (error) {
+        probe.status = 'FAIL'; probe.cleanupError = String(error);
+        check('Cross-origin: evidence and observer cleanup completed', false, { error: String(error) });
+      }
+    }
+  });
 
   for (const mutation of ['action', 'method']) await runCase(`reviewed-form-${mutation}`, async () => {
     await openFixture(`reviewed-form-${mutation}`); await review(true);
@@ -234,6 +465,18 @@ try {
 finally {
   for (const close of detach) close();
   await context?.close().catch(error => { receipt.closeError = String(error); });
+  if (crossOriginServer) {
+    try {
+      await new Promise((done, reject) => {
+        const timer = setTimeout(() => reject(new Error('Second loopback listener close timed out')), 5000);
+        crossOriginServer.close(error => {
+          clearTimeout(timer);
+          if (error && error.code !== 'ERR_SERVER_NOT_RUNNING') reject(error); else done();
+        });
+        crossOriginServer.closeAllConnections();
+      });
+    } catch (error) { receipt.status = 'FAIL'; receipt.crossOriginServerCloseError = String(error); }
+  }
   await new Promise(done => server.close(done));
   receipt.finishedAt = new Date().toISOString();
   await writeFile(resolve(work, 'receipt.json'), JSON.stringify(receipt, null, 2));
