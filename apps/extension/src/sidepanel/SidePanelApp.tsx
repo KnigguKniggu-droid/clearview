@@ -15,7 +15,7 @@ type PendingFocus = { requestEpoch: number; trigger: HTMLButtonElement; cancelle
 type PendingSourceLookupFocus = Omit<PendingFocus, 'trigger'> & { trigger: HTMLElement };
 type PendingRetryFocus = Omit<PendingFocus, 'requestEpoch'> & { requestEpoch: number | null };
 type PendingLocate = PendingFocus & { targetTabId: number; activating: boolean };
-type LocateSource = (id: string, trigger: HTMLButtonElement) => void;
+type LocateSource = (id: string, trigger: HTMLButtonElement, context?: { commitmentId: string }) => void;
 type ReportState = { tabId: number; documentToken: string; reportId: string; url: string; report: AuditReport; pageLoading: boolean; selectedMonthlyOptionIds: string[] };
 type PendingExportReveal = PendingFocus & { result: ReportState; attempt: number; message: string };
 type LocateError = { message: string; pending: PendingLocate; result: ReportState };
@@ -205,7 +205,7 @@ function ReceiptLine({ item, busy, locate, located, sourceHint, removed = false,
   return <li className="receipt-line" tabIndex={-1}>
     <div className="receipt-status">{removed && !historical ? <Check size={18} aria-hidden="true" /> : item.isHiddenOrLowContrast ? <AlertTriangle size={18} aria-hidden="true" /> : <Info size={18} aria-hidden="true" />}<span>{removed ? historical ? 'Recorded as unchecked at the last scan' : 'Selected extra unchecked on this page' : item.isHiddenOrLowContrast ? 'Hard-to-read amount' : item.includedInTotals ? 'Included in identified charges' : 'Listed separately'}</span></div>
     <p className="receipt-source-quote">{item.label}</p>
-    <button ref={trigger} disabled={busy} onClick={event => locate(item.clearviewId, event.currentTarget)} className="source-link" aria-describedby={failed ? errorId : undefined} aria-label={`Find on Page: ${item.label}`} title="Find this price on the page. This does not remove or dispute the charge."><span>Find on Page</span><LocateFixed size={18} aria-hidden="true" /></button>
+    <button ref={trigger} disabled={busy} onClick={event => locate(item.clearviewId, event.currentTarget, { commitmentId: item.id })} className="source-link" aria-describedby={failed ? errorId : undefined} aria-label={`Find on Page: ${item.label}`} title="Find this price on the page. This does not remove or dispute the charge."><span>Find on Page</span><LocateFixed size={18} aria-hidden="true" /></button>
     {failed && <p ref={errorMessage} id={errorId} className="source-location-error" role="alert" aria-atomic="true">{failed.message}</p>}
     {located && <SourceConfirmation sourceHint={sourceHint} />}
     <div className="receipt-meta"><strong>{removed ? <s><AmountGroups text={item.amountText} /></s> : <AmountGroups text={item.amountText} />}</strong><span>{item.cadence === 'unknown' ? 'Timing unknown' : item.cadence}</span></div>
@@ -562,7 +562,7 @@ export function SidePanelApp() {
     };
   }, [boundToPage, lookupRetry]);
 
-  async function run(action: GuardAction, clearviewId?: string) {
+  async function run(action: GuardAction, clearviewId?: string, context?: { commitmentId: string }) {
     if (busy) return;
     const requestEpoch = ++epoch.current;
     const deadline = Date.now() + 15000;
@@ -644,7 +644,8 @@ export function SidePanelApp() {
       setTab({ ...current, title: response.title || current.title, url: response.url });
       if (action === 'locate') {
         setLocatedId(clearviewId ?? null);
-        const source = response.report.financialCommitments.find(item => item.clearviewId === clearviewId)?.label
+        const selectedCharge = context && response.report.financialCommitments.find(item => item.id === context.commitmentId && item.clearviewId === clearviewId);
+        const source = selectedCharge?.label || response.report.financialCommitments.find(item => item.clearviewId === clearviewId)?.label
           || response.report.findings.find(item => item.clearviewId === clearviewId)?.evidenceText
           || 'the selected finding';
         const locatedNotice = `Matching source found: ${source}. No fees or choices changed. ${boundToPage ? `Select the ${hostname(current.url)} tab if it does not open automatically. ` : ''}The location confirmation stays beside this source in the report.`;
@@ -700,10 +701,10 @@ export function SidePanelApp() {
     }
   }
 
-  const locate: LocateSource = (id, trigger) => {
+  const locate: LocateSource = (id, trigger, context) => {
     if (busy || !result) return;
     locateFocus.current = { requestEpoch: epoch.current + 1, trigger, cancelled: document.activeElement !== trigger, targetTabId: result.tabId, activating: false };
-    void run('locate', id);
+    void run('locate', id, context);
   };
   function downloadReport(trigger: HTMLButtonElement) {
     if (!result) return;

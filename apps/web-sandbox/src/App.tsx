@@ -10,7 +10,7 @@ import { UtilityPlanPortal } from './portals/UtilityPlanPortal';
 import { SeniorTaxReliefPortal } from './portals/SeniorTaxReliefPortal';
 import { PortalFrame } from './components/PortalFrame';
 import { GuardPanel } from './components/GuardPanel';
-import type { SourceLocateError } from './components/SourceLocateButton';
+import type { SourceLocateContext, SourceLocateError } from './components/SourceLocateButton';
 import { RepairDialog } from './components/RepairDialog';
 import { InstallExtension } from './components/InstallExtension';
 import { ExportMenu } from './components/ExportMenu';
@@ -372,7 +372,7 @@ function Workspace() {
     const conflicts = previous.revertOutcomes.filter(item => item.status === 'conflict').length;
     scan(); setNotice(conflicts ? 'Reverted owned changes. ' + conflicts + ' newer page changes were preserved.' : 'ClearView changes reverted. Original page state restored.');
   };
-  const locate = (id: string, trigger: HTMLButtonElement) => {
+  const locate = (id: string, trigger: HTMLButtonElement, context?: SourceLocateContext) => {
     pendingLocate.current = null; pendingLocateRecovery.current = null;
     setLocateError(null);
     if (!root.current) return;
@@ -385,8 +385,9 @@ function Workspace() {
     const target = uniqueSource(root.current, id);
     if (!target) { setSelectedSource(null); setNotice(''); setLocateError({ ...feedback, message: 'This source is no longer on the page. Rescan to review the current content.' }); return; }
     const finding = report?.findings.find(item => item.clearviewId === id);
+    const selectedCharge = context && report?.financialCommitments.find(item => item.id === context.commitmentId && item.clearviewId === id);
     const charge = report?.financialCommitments.find(item => item.clearviewId === id);
-    const selection = { id, text: finding?.evidenceText || charge?.label || finding?.title || 'Selected page item' };
+    const selection = { id, text: selectedCharge?.label || finding?.evidenceText || charge?.label || finding?.title || 'Selected page item' };
     pendingLocate.current = { root: root.current, target, id, evidence: sourceEvidence(report, id), selection, feedback,
       focusedTrigger: document.activeElement === trigger };
     setSelectedSource(selection); setError(''); setExportError(''); setNotice('');
@@ -409,7 +410,8 @@ function Workspace() {
     try {
       const value = view === 'report' && imported ? imported : createAuditExport(displayedReport, {sourceLabel: selected.label + ' · Simulated portal', sourceKind: 'sample', origin: location.origin});
       saveFile('clearview-audit.' + (format === 'json' ? 'json' : 'md'), format === 'json' ? serializeAuditExport(value) : formatAuditMarkdown(value), format === 'json' ? 'application/json' : 'text/markdown;charset=utf-8');
-      setNotice(`${label} report prepared. Check your browser’s downloads. Entered form values are not included. Export attempt ${attempt}.`);
+      const contentsNotice = view === 'report' && imported ? 'Saved report contents are preserved.' : 'Entered form values are not included.';
+      setNotice(`${label} report prepared. Check your browser’s downloads. ${contentsNotice} Export attempt ${attempt}.`);
     } catch (cause) {
       const detail = cause instanceof Error ? cause.message : 'This report could not be prepared.';
       setExportError(`${label} export failed. ${detail} Try exporting the report again. Export attempt ${attempt}.`);

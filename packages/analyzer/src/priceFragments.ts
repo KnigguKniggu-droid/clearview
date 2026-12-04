@@ -9,6 +9,9 @@ export interface PriceCandidate {
   token: string;
   ranges: TextRange[];
   idOffset: string;
+  // Native option labels can be authored attributes, not Text nodes. Keep their
+  // real source and isolated displayed text without synthesizing DOM ranges.
+  nativeOption?: { select: HTMLSelectElement; text: string; offset: number };
 }
 const editable = 'input, textarea, [contenteditable="true" i], [contenteditable=""], [contenteditable="plaintext-only" i]';
 const inlineTags = /^(?:SPAN|STRONG|B|EM|SMALL|SUP|SUB|S|DEL|STRIKE|I|U|INS|MARK|ABBR)$/;
@@ -56,6 +59,7 @@ function overlaps(a: TextRange[], b: TextRange[]): boolean {
 export function collectPriceCandidates(root: AuditRoot): PriceCandidate[] {
   const plain: PriceCandidate[] = [];
   const composite: PriceCandidate[] = [];
+  const nativeOptions: PriceCandidate[] = [];
   const rejected = new Map<Text, TextRange[]>();
   const overlapsRejected = (ranges: TextRange[]): boolean => ranges.some(range => overlaps([range], rejected.get(range.node) ?? []));
   const compositeStarts = new Map<Text, Set<number>>();
@@ -160,6 +164,26 @@ export function collectPriceCandidates(root: AuditRoot): PriceCandidate[] {
     }
   };
   for (const element of all) {
+    const select = element.closest<HTMLSelectElement>('select');
+    if (select) {
+      if (element.tagName !== 'OPTION' || !visible(select) || select.closest(editable) || clipped(select)
+        || element.closest(editable + ', [data-clearview-badge], [data-clearview-ignore]')) continue;
+      const option = element as HTMLOptionElement;
+      const optionVisible = visible(option) && !clipped(option);
+      // A hidden selected option can still supply a closed single select's label.
+      // Disabled controls/options can also display a current plan. Neither
+      // state changes selectedness. Listboxes do not paint a closed label.
+      const closedSelection = !select.multiple && select.size <= 1 && option.selected;
+      if (!optionVisible && !closedSelection) continue;
+      const text = normalize(option.getAttribute('label') || option.text);
+      for (const match of text.matchAll(priceToken)) {
+        if (isCompletePriceToken(text, match[0], match.index)) nativeOptions.push({
+          element: option, amountText: match[0], token: match[0], ranges: [], idOffset: String(match.index),
+          nativeOption: { select, text, offset: match.index }
+        });
+      }
+      continue;
+    }
     if (!visible(element) || element.closest(editable) || clipped(element)) continue;
     let ownOffset = 0;
     let group: Text[] = [];
@@ -186,15 +210,21 @@ export function collectPriceCandidates(root: AuditRoot): PriceCandidate[] {
   const consumed = new Map<Text, TextRange[]>();
   for (const candidate of acceptedComposite) for (const range of candidate.ranges) consumed.set(range.node, [...(consumed.get(range.node) ?? []), range]);
   return [...plain.filter(candidate => !overlapsRejected(candidate.ranges)
-    && !candidate.ranges.some(range => overlaps([range], consumed.get(range.node) ?? []))), ...acceptedComposite]
-    .sort((a, b) => a.ranges[0].node === b.ranges[0].node ? a.ranges[0].start - b.ranges[0].start
-      : a.ranges[0].node.compareDocumentPosition(b.ranges[0].node) & 4 ? -1 : 1);
+    && !candidate.ranges.some(range => overlaps([range], consumed.get(range.node) ?? []))), ...acceptedComposite, ...nativeOptions]
+    .sort((a, b) => {
+      const left = a.ranges[0]?.node ?? a.element, right = b.ranges[0]?.node ?? b.element;
+      return left === right ? (a.ranges[0]?.start ?? a.nativeOption!.offset) - (b.ranges[0]?.start ?? b.nativeOption!.offset)
+        : left.compareDocumentPosition(right) & 4 ? -1 : 1;
+    });
 }
 
 /** Reconstruct classification context once per row, never use it as a source quote. */
 export function priceContexts(candidates: PriceCandidate[]) {
   const starts = new Map<Text, PriceCandidate[]>();
-  for (const candidate of candidates) starts.set(candidate.ranges[0].node, [...(starts.get(candidate.ranges[0].node) ?? []), candidate]);
+  for (const candidate of candidates) {
+    if (candidate.nativeOption) continue;
+    starts.set(candidate.ranges[0].node, [...(starts.get(candidate.ranges[0].node) ?? []), candidate]);
+  }
   const cache = new Map<Element, { quote: string; canonical: string; offsets: Map<PriceCandidate, number> }>();
   return (row: Element) => {
     const previous = cache.get(row);
@@ -203,7 +233,7 @@ export function priceContexts(candidates: PriceCandidate[]) {
     const texts: string[] = [];
     let length = 0;
     const collect = (parent: Element) => {
-      if (parent.closest(editable)) return;
+      if (parent.closest(editable) || parent.tagName === 'SELECT') return;
       for (const node of parent.childNodes) {
         if (node.nodeType === 3) {
           const text = normalize(node.textContent);

@@ -37,11 +37,13 @@ export function extractReceipt(root: AuditRoot): FinancialCommitment[] {
   const candidates = collectPriceCandidates(root);
   const contextFor = priceContexts(candidates);
   for (const candidate of candidates) {
-      const { element, token, ranges } = candidate;
+      const { element, token, ranges, nativeOption } = candidate;
       const choice = resolvePriceChoice(element);
-      const row = choice.context;
-      const { quote, canonical: context, offsets } = contextFor(row);
-      if (!candidate.idOffset) contextFor(element);
+      const row = nativeOption ? element : choice.context;
+      const { quote, canonical: context, offsets } = nativeOption
+        ? { quote: nativeOption.text, canonical: nativeOption.text, offsets: new Map([[candidate, nativeOption.offset]]) }
+        : contextFor(row);
+      if (!candidate.idOffset && !nativeOption) contextFor(element);
       const offset = offsets.get(candidate)!;
       const { local, before, future } = amountContext(context, offset, token);
       const currency = currencyOf(token);
@@ -52,8 +54,9 @@ export function extractReceipt(root: AuditRoot): FinancialCommitment[] {
       const cadence: BillingCadence = monthly.test(token) ? 'monthly' : annual.test(token) ? 'annual'
         : monthly.test(local) ? 'monthly' : annual.test(local) ? 'annual'
         : /one[- ]time|due today|copay|facility fee|administrative fee|installation fee|setup fee|activation fee|deposit|\bfee\b/i.test(local) ? 'one-time' : 'unknown';
-      const isPreselected = choice.kind === 'ambiguous' ? false : choice.checkbox ? choice.checkbox.checked : !/optional|suggested|donation|starting at|from\s*[$€£]/i.test(context);
-      const exclusionReason = choice.kind === 'ambiguous' ? AMBIGUOUS_PRICE_CHOICE_REASON
+      const isPreselected = nativeOption ? (element as HTMLOptionElement).selected
+        : choice.kind === 'ambiguous' ? false : choice.checkbox ? choice.checkbox.checked : !/optional|suggested|donation|starting at|from\s*[$€£]/i.test(context);
+      const exclusionReason = !nativeOption && choice.kind === 'ambiguous' ? AMBIGUOUS_PRICE_CHOICE_REASON
         : !isPreselected ? 'Option is not selected or is only suggested.'
         : amountKind !== 'charge' ? 'Credit or refund; application and timing require review.'
         : isPreviousPrice(element, before) || ranges.some(range => isPreviousPrice(range.node.parentElement!, '')) ? 'Previous or crossed-out price; confirm the current charge.'
@@ -65,9 +68,10 @@ export function extractReceipt(root: AuditRoot): FinancialCommitment[] {
         : currency !== 'USD' ? 'Non-USD or unrecognized currency is listed separately; no conversion is assumed.'
         : cadence === 'annual' ? 'Annual commitment is listed separately, not converted to monthly.'
         : cadence === 'unknown' ? 'Billing cadence is unknown.' : undefined;
-      const clearviewId = elementId(element);
-      commitments.push({ id: 'price-' + clearviewId + '-' + candidate.idOffset, clearviewId, label: quote.slice(0, 160), amountText: candidate.amountText, numericValue, cadence, isPreselected,
-        isHiddenOrLowContrast: ranges.some(range => isLowVisibility(range.node.parentElement!)), currency, amountKind, includedInTotals: !exclusionReason,
+      const clearviewId = elementId(nativeOption?.select ?? element);
+      const sourceId = nativeOption ? elementId(element) + '-' : '';
+      commitments.push({ id: 'price-' + clearviewId + '-' + sourceId + candidate.idOffset, clearviewId, label: quote.slice(0, 160), amountText: candidate.amountText, numericValue, cadence, isPreselected,
+        isHiddenOrLowContrast: nativeOption ? isLowVisibility(nativeOption.select) : ranges.some(range => isLowVisibility(range.node.parentElement!)), currency, amountKind, includedInTotals: !exclusionReason,
         ...(exclusionReason ? { exclusionReason } : {}) });
   }
   return commitments;

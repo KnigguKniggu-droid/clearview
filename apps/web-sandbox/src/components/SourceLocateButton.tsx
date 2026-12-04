@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, type ButtonHTMLAttributes } from 'react';
 
-export type LocateSource = (id: string, trigger: HTMLButtonElement) => void;
+export type SourceLocateContext = { commitmentId: string };
+export type LocateSource = (id: string, trigger: HTMLButtonElement, context?: SourceLocateContext) => void;
 export type SourceLocateError = { trigger: HTMLButtonElement; message: string; canReveal: () => boolean };
 
 function revealFeedback(trigger: HTMLElement, message: HTMLElement) {
@@ -22,8 +23,8 @@ function revealFeedback(trigger: HTMLElement, message: HTMLElement) {
   }
 }
 
-export function SourceLocateButton({ sourceId, onLocate, feedback, children, ...buttonProps }: Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'> & {
-  sourceId: string; onLocate: LocateSource; feedback?: SourceLocateError | null;
+export function SourceLocateButton({ sourceId, commitmentId, onLocate, feedback, children, ...buttonProps }: Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'> & {
+  sourceId: string; commitmentId?: string; onLocate: LocateSource; feedback?: SourceLocateError | null;
 }) {
   const button = useRef<HTMLButtonElement>(null);
   const message = useRef<HTMLParagraphElement>(null);
@@ -34,7 +35,10 @@ export function SourceLocateButton({ sourceId, onLocate, feedback, children, ...
     revealFeedback(failure.trigger, message.current);
   }, [failure]);
   return <>
-    <button {...buttonProps} ref={button} data-cv-source={sourceId} aria-describedby={failure ? errorId : undefined} onClick={event => onLocate(sourceId, event.currentTarget)}>{children}</button>
+    <button {...buttonProps} ref={button} data-cv-source={sourceId} aria-describedby={failure ? errorId : undefined} onClick={event => {
+      if (commitmentId !== undefined) onLocate(sourceId, event.currentTarget, { commitmentId });
+      else onLocate(sourceId, event.currentTarget);
+    }}>{children}</button>
     {failure && <p ref={message} id={errorId} className="source-location-error" role="alert" aria-atomic="true">{failure.message}</p>}
   </>;
 }

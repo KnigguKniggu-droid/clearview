@@ -44,6 +44,26 @@ afterEach(async () => {
 });
 async function click(selector: string) { await act(async () => { (document.querySelector(selector) as HTMLElement).click(); }); }
 
+it('names the clicked receipt option when multiple charges share a native select source', async () => {
+  const source = document.createElement('section');
+  source.innerHTML = '<label>Plan<select><option>PlanAlpha $12/mo</option><option selected>PlanBeta $317/mo</option></select></label>';
+  document.body.append(source);
+  report = scanDocument(source);
+  const options = report.financialCommitments;
+  expect(options).toHaveLength(2);
+  expect(options[0].clearviewId).toBe(options[1].clearviewId);
+  source.remove();
+  await click('.scan-button');
+  sendMessage.mockClear();
+  await click('button[aria-label="Find on Page: PlanBeta $317/mo"]');
+  const notices = [...document.querySelectorAll('[role="status"]')].map(element => element.textContent).join(' ');
+  expect(notices).toContain('Matching source found: PlanBeta $317/mo.');
+  expect(notices).not.toContain('Matching source found: PlanAlpha');
+  expect(sendMessage).toHaveBeenCalledWith(1, expect.objectContaining({ action: 'locate', clearviewId: options[1].clearviewId }));
+  expect(sendMessage.mock.calls.every(([, request]) => request.action === 'locate')).toBe(true);
+  expect(report.summary.totalRecurringMonthly).toBe(317);
+});
+
 it('loading scan injects immediately into the exact source only for an explicit scan', async () => {
   expect(chrome.scripting.executeScript).toHaveBeenLastCalledWith({ target: { tabId: 1 }, files: ['contentScript.js'], injectImmediately: true });
   vi.mocked(chrome.scripting.executeScript).mockClear();
