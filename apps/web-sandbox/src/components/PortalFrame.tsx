@@ -9,7 +9,7 @@ export function PortalFrame({children,portalRef,domain,scenario,report,selectedS
   const status = !report ? 'Checking this sample page' : active
     ? fullApply ? 'Selected changes applied' : 'Some selected changes applied'
     : report.findings.some(item => item.isAutoRepairable) ? 'Suggested changes available' : 'No automatic changes suggested';
-  return <section id="source-panel" className="portal-column" tabIndex={-1} aria-label="Interactive sample portal">
+  return <section id="source-panel" className={'portal-column' + (selectedSource ? ' has-source-selection' : '')} tabIndex={-1} aria-label="Interactive sample portal">
     <div className="pane-heading"><h2>Try it on this sample page</h2><a href={'?standalone=' + scenario} target="_blank" rel="noreferrer">Open sample <ExternalLink size={17} /></a></div>
     <div className="browser-frame"><div className={'portal-protection ' + (active ? 'protected' : '')}>{active ? <ShieldCheck size={20} /> : <AlertTriangle size={20} />}<span>{status}</span></div>
       <div className="browser-chrome"><div className="address"><LockKeyhole size={16} /><span>{domain}</span></div></div>

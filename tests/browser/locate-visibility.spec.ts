@@ -40,17 +40,22 @@ async function sourceGeometry(page: Page, id: string) {
   }, id);
 }
 
-for (const viewport of [{ width: 640, height: 360 }, { width: 320, height: 640 }, { width: 1440, height: 900 }]) {
+for (const viewport of [{ width: 640, height: 360 }, { width: 320, height: 360 }, { width: 320, height: 640 }, { width: 1440, height: 900 }]) {
   for (const reducedMotion of ['no-preference', 'reduce'] as const) {
-    test(`Locate reveals its actual fee at ${viewport.width}x${viewport.height}, motion ${reducedMotion}`, async ({ page }, testInfo) => {
+    for (const targetKind of (viewport.width === 320 && viewport.height === 360 ? ['fee', 'payment control'] : ['fee'])) {
+    test(`Locate reveals its actual ${targetKind} at ${viewport.width}x${viewport.height}, motion ${reducedMotion}`, async ({ page }, testInfo) => {
       await page.setViewportSize(viewport); await page.emulateMedia({ reducedMotion }); await page.goto('/');
       await page.evaluate(() => document.fonts.ready);
+      if (viewport.width === 320 && viewport.height === 360) {
+        await page.addStyleTag({ content: '.source-selection { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important; } .source-selection p { margin-bottom: 2em !important; } .source-selection button { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important; }' });
+      }
       await expect(page.getByTestId('receipt-due')).toHaveText('$334.00');
       await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
-      const opener = page.locator('.receipt-lines button[title*="Administrative Facility Fee"]');
+      const opener = targetKind === 'fee' ? page.locator('.receipt-lines button[title*="Administrative Facility Fee"]')
+        : page.getByRole('button', { name: 'Find on Page: A button is hard to use with a keyboard', exact: true });
       const sourceId = await opener.getAttribute('data-cv-source');
       expect(sourceId).toMatch(/^cv-\d+$/);
-      const source = page.getByTestId('facility-fee');
+      const source = targetKind === 'fee' ? page.getByTestId('facility-fee') : page.getByTestId('portal-root').locator('.portal-pay');
       await expect(source).toHaveAttribute('data-clearview-id', sourceId!);
       const originalStyle = await source.getAttribute('style');
       const originalState = await sourceState(page);
@@ -61,22 +66,48 @@ for (const viewport of [{ width: 640, height: 360 }, { width: 320, height: 640 }
       for (let attempt = 0; attempt < 2; attempt++) {
         // Locator click may reveal the source action. Nothing scrolls the target after this action.
         await opener.click();
-        await expect(page.locator('.source-selection')).toContainText('Administrative Facility Fee: $149.00');
-        await expect(source).not.toHaveAttribute('style', originalStyle!);
-        await expect(source).toHaveAttribute('style', originalStyle!); // Product highlight cleanup, not a test delay or correction.
+        await expect(page.locator('.source-selection')).toContainText(targetKind === 'fee' ? 'Administrative Facility Fee: $149.00' : 'Submit Payment & Intake');
+        await expect(source).toHaveAttribute('style', /outline/);
+        // Wait for product highlight cleanup, not a test delay or scroll correction.
+        if (originalStyle === null) await expect(source).not.toHaveAttribute('style');
+        else await expect(source).toHaveAttribute('style', originalStyle);
         const geometry = await sourceGeometry(page, sourceId!);
-        await testInfo.attach(`located-fee-${attempt + 1}.json`, { body: JSON.stringify(geometry, null, 2), contentType: 'application/json' });
-        await page.screenshot({ path: testInfo.outputPath(`located-fee-${attempt + 1}.png`), fullPage: false, caret: 'initial' });
-        expect.soft(geometry.visible, 'The actual bound fee must remain inside the viewport and clipping ancestors after Locate settles.').toBe(true);
-        expect.soft(geometry.centerHit?.targetOrChild, 'The actual fee center must not be covered by another element.').toBe(true);
+        await testInfo.attach(`located-source-${attempt + 1}.json`, { body: JSON.stringify(geometry, null, 2), contentType: 'application/json' });
+        await page.screenshot({ path: testInfo.outputPath(`located-source-${attempt + 1}.png`), fullPage: false, caret: 'initial' });
+        expect.soft(geometry.visible, 'The actual bound source must remain inside the viewport and clipping ancestors after Locate settles.').toBe(true);
+        expect.soft(geometry.centerHit?.targetOrChild, 'The actual source center must not be covered by another element.').toBe(true);
         expect(await sourceState(page)).toEqual(originalState);
         expect(await page.evaluate(() => Reflect.get(window, '__clearviewLocateEvents'))).toEqual([]);
         await expect(page.getByTestId('receipt-due')).toHaveText('$334.00');
         await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
-        await page.getByRole('button', { name: 'Back to the finding I opened' }).click();
+        const returnButton = page.getByRole('button', { name: 'Back to the finding I opened' });
+        // Measure before click: locator.click() can conceal an offscreen return control by scrolling it into view.
+        const returnGeometry = await returnButton.evaluate(button => {
+          const rect = button.getBoundingClientRect();
+          return { rect: rect.toJSON(), viewport: { width: innerWidth, height: innerHeight },
+            visible: rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 && rect.bottom <= innerHeight,
+            centerHit: button.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)),
+            fontSize: parseFloat(getComputedStyle(button).fontSize) };
+        });
+        await testInfo.attach(`return-control-${attempt + 1}.json`, { body: JSON.stringify(returnGeometry, null, 2), contentType: 'application/json' });
+        expect.soft(returnGeometry.visible, 'The return control must be visible while the located source is visible.').toBe(true);
+        expect.soft(returnGeometry.centerHit, 'The return control must be reachable without scrolling or being covered.').toBe(true);
+        expect(returnGeometry.rect.height).toBeGreaterThanOrEqual(44);
+        expect(returnGeometry.fontSize).toBeGreaterThanOrEqual(16);
+        const sourceRect = geometry.rect, backRect = returnGeometry.rect;
+        // Reserve both the return focus ring (6px) and the source pulse (11px).
+        expect.soft(sourceRect && (sourceRect.bottom + 17 <= backRect.top || sourceRect.top - 17 >= backRect.bottom
+          || sourceRect.right + 17 <= backRect.left || sourceRect.left - 17 >= backRect.right),
+        'The return focus ring and source highlight must not overlap.').toBe(true);
+        await returnButton.click();
         await expect(opener).toBeFocused();
         await expect(page.locator('.source-selection')).toHaveCount(0);
+        await expect.poll(() => opener.evaluate(button => {
+          const rect = button.getBoundingClientRect();
+          return rect.top >= 0 && rect.bottom <= innerHeight && rect.left >= 0 && rect.right <= innerWidth;
+        }), { message: 'Return must reveal the whole original action after the explanation changes layout.' }).toBe(true);
       }
     });
+    }
   }
 }

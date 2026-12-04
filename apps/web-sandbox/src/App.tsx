@@ -108,6 +108,7 @@ function Workspace() {
   const latestScan = useRef<{ root: HTMLDivElement; report: AuditReport } | null>(null);
   const pendingLocate = useRef<{ root: HTMLDivElement; target: HTMLElement; id: string; evidence: string | null; selection: SelectedSource; feedback: Omit<SourceLocateError, 'message'>; focusedTrigger: boolean } | null>(null);
   const pendingLocateRecovery = useRef<Omit<SourceLocateError, 'message'> | null>(null);
+  const pendingSourceReturn = useRef<{ sourceRoot: HTMLDivElement | null; opener: HTMLElement | null; message: string; sequence: number; intent: number; departure: number } | null>(null);
   const rescanButton = useRef<HTMLButtonElement>(null);
   const sessionNotice = useRef<HTMLDivElement>(null);
   const snapshot = useRef<RepairSnapshot | null>(null);
@@ -212,6 +213,18 @@ function Workspace() {
     // Keep the recovery control visible if the message is taller than the screen.
     const fits = Math.max(buttonRect.bottom, messageRect.bottom) - Math.min(buttonRect.top, messageRect.top) <= innerHeight;
     (fits ? message : control).scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+  }, [notice, selectedSource, view]);
+  useLayoutEffect(() => {
+    const request = pendingSourceReturn.current;
+    pendingSourceReturn.current = null;
+    if (!request || selectedSource || view !== 'workspace' || notice !== request.message || root.current !== request.sourceRoot
+      || importSequence.current !== request.sequence || focusIntent.current !== request.intent
+      || importDepartureGeneration.current !== request.departure || document.hidden || !document.hasFocus()) return;
+    const target = request.opener?.isConnected ? request.opener : document.getElementById('clearview-review');
+    // The return message and removed source explanation both change geometry.
+    // Reveal the original action only after those changes have committed.
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   }, [notice, selectedSource, view]);
   useEffect(() => {
     if (locateError && !locateError.trigger.isConnected) setLocateError(null);
@@ -394,12 +407,12 @@ function Workspace() {
   };
   const returnToFinding = () => {
     pendingLocate.current = null; pendingLocateRecovery.current = null;
-    const returningToOpener = Boolean(sourceOpener.current?.isConnected);
-    const target = returningToOpener ? sourceOpener.current : document.getElementById('clearview-review');
-    target?.focus({ preventScroll: true });
-    target?.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    const opener = sourceOpener.current?.isConnected ? sourceOpener.current : null;
+    const message = (opener ? 'Back at the finding you opened.' : 'That finding is no longer visible. You are now at ClearView Assistant.') + ' To change the page, use Review Suggested Changes, then Apply Selected Changes.';
+    pendingSourceReturn.current = { sourceRoot: root.current, opener, message, sequence: importSequence.current,
+      intent: focusIntent.current, departure: importDepartureGeneration.current };
     setSelectedSource(null);
-    setNotice((returningToOpener ? 'Back at the finding you opened.' : 'That finding is no longer visible. You are now at ClearView Assistant.') + ' To change the page, use Review Suggested Changes, then Apply Selected Changes.');
+    setNotice(message);
   };
   const exportReport = (format: 'json' | 'markdown') => {
     if (!displayedReport) return;
