@@ -3,11 +3,57 @@ export const LOADING_HINT = 'This page is still loading. Wait for it to finish f
 export const LOADING_NOTE = 'The page was still loading when scanned. These results cover the content available then. After loading finishes, select the scan button to start a new scan.';
 
 const nonempty = value => typeof value === 'string' && value.length > 0;
+export function readinessWindow({ startedAt, now, reads, maximumMs = 10000, maximumReads = 21 }) {
+  if (![startedAt, now, maximumMs].every(Number.isFinite) || now < startedAt || maximumMs <= 0
+    || !Number.isSafeInteger(reads) || reads < 0 || !Number.isSafeInteger(maximumReads) || maximumReads <= 0) return { status: 'INVALID_READINESS_BUDGET' };
+  if (now - startedAt >= maximumMs) return { status: 'READINESS_TIME_EXHAUSTED' };
+  if (reads >= maximumReads) return { status: 'READINESS_COUNT_EXHAUSTED' };
+  return { status: 'READINESS_WINDOW_OPEN', remainingMs: maximumMs - (now - startedAt), remainingReads: maximumReads - reads };
+}
+
+export function classifyCommittedNavigation(navigation) {
+  if (navigation?.milestone !== 'commit' || !Number.isInteger(navigation.status)) return { status: 'NAVIGATION_UNVERIFIED' };
+  if (navigation.url !== LOADING_SITE_URL || navigation.responseUrl !== LOADING_SITE_URL) return { status: 'NAVIGATION_CHANGED' };
+  if (navigation.status < 200 || navigation.status >= 400) return { status: 'HTTP_UNAVAILABLE' };
+  const source = navigation.document;
+  if (!source || source.url !== navigation.url || !Number.isFinite(source.timeOrigin) || source.timeOrigin <= 0) return { status: 'COMMITTED_SOURCE_UNVERIFIED' };
+  if (!['loading', 'interactive', 'complete'].includes(source.readyState) || typeof source.bodyPresent !== 'boolean') return { status: 'READINESS_UNKNOWN' };
+  return { status: 'COMMITTED_DOCUMENT_OBSERVED' };
+}
+
+export function classifyFirstBody(snapshot, navigation) {
+  const committed = classifyCommittedNavigation(navigation);
+  if (committed.status !== 'COMMITTED_DOCUMENT_OBSERVED') return committed;
+  if (snapshot?.sameDocument !== true || snapshot.url !== navigation.url || snapshot.timeOrigin !== navigation.document.timeOrigin) return { status: 'SOURCE_CHANGED' };
+  if (snapshot.bodyBound === true && (snapshot.sameBody !== true || snapshot.bodyPresent !== true)) return { status: 'SOURCE_CHANGED' };
+  if (snapshot.challengeSuspected === true) return { status: 'CHALLENGE_SUSPECTED' };
+  if (!['loading', 'interactive', 'complete'].includes(snapshot.readyState)) return { status: 'READINESS_UNKNOWN' };
+  if (snapshot.bodyBound === false && snapshot.bodyPresent === false && snapshot.bodyBindingCount === 0 && snapshot.baselineCaptureCount === 0
+    && snapshot.choiceBaseline === null) return { status: 'WAITING_FOR_FIRST_BODY' };
+  if (snapshot.bodyBound === true && snapshot.bodyPresent === true && snapshot.bodyBindingCount === 1 && snapshot.baselineCaptureCount === 1) {
+    return { status: choicesMatchBaseline(snapshot, snapshot.choiceBaseline) ? 'FIRST_BODY_BOUND' : 'SOURCE_STATE_NOT_VERIFIED' };
+  }
+  return { status: 'INVALID_BODY_OBSERVATION' };
+}
+
+function visibleHint(value) {
+  const rect = value?.rect, viewport = value?.viewport;
+  return value?.checkVisibility === true && value.display !== 'none' && value.visibility === 'visible'
+    && typeof value.opacity === 'string' && Number.isFinite(Number(value.opacity)) && Number(value.opacity) > 0
+    && rect && viewport && [rect.left, rect.top, rect.right, rect.bottom, rect.width, rect.height, viewport.width, viewport.height].every(Number.isFinite)
+    && rect.width > 0 && rect.height > 0 && rect.right > rect.left && rect.bottom > rect.top
+    && viewport.width > 0 && viewport.height > 0 && rect.left >= 0 && rect.top >= 0 && rect.right <= viewport.width && rect.bottom <= viewport.height;
+}
 function completeChoices(value) {
   return value?.overflow === false && Number.isSafeInteger(value.total) && value.total >= 0 && value.total <= 256
     && Array.isArray(value.entries) && value.entries.length === value.total
     && value.entries.every((item, index) => item.index === index && item.connected === true && item.samePosition === true
       && ['checkbox', 'radio'].includes(item.type) && typeof item.checked === 'boolean' && typeof item.indeterminate === 'boolean');
+}
+export function choicesMatchBaseline(source, baseline) {
+  return completeChoices(baseline) && completeChoices(source?.choices)
+    && (source.choiceBaseline === undefined || JSON.stringify(source.choiceBaseline) === JSON.stringify(baseline))
+    && JSON.stringify(source.choices) === JSON.stringify(baseline);
 }
 function sameSource(snapshot, expected) {
   return Number.isSafeInteger(expected?.tabId) && expected.tabId >= 0
@@ -21,21 +67,25 @@ function sameSource(snapshot, expected) {
 }
 
 // Private diagnostic policy, not a production readiness or authorization gate.
-export function classifyLoadingReadiness(snapshot, expected) {
+export function classifyLoadingReadiness(snapshot, expected, choiceBaseline) {
   if (!sameSource(snapshot, expected)) return { status: 'SOURCE_CHANGED' };
   if (snapshot.source.challengeSuspected) return { status: 'CHALLENGE_SUSPECTED' };
   if (snapshot.tab.status === 'complete' && snapshot.source.readyState === 'complete') return { status: 'LOADING_PHASE_NOT_OBSERVED' };
   if (!['loading', 'complete'].includes(snapshot.tab.status) || !['loading', 'interactive', 'complete'].includes(snapshot.source.readyState)) return { status: 'READINESS_UNKNOWN' };
+  if (!choicesMatchBaseline(snapshot.source, choiceBaseline)) return { status: 'SOURCE_STATE_NOT_VERIFIED' };
   if (snapshot.tab.status === 'loading' && snapshot.source.readyState === 'interactive'
-    && snapshot.ui.scanEnabled === true && snapshot.ui.hint === LOADING_HINT && snapshot.ui.reportPresent === false) return { status: 'ELIGIBLE_LOADING_SCAN' };
+    && snapshot.ui.scanEnabled === true && snapshot.ui.hint === LOADING_HINT && visibleHint(snapshot.ui.hintVisibility)
+    && snapshot.ui.reportPresent === false) return { status: 'ELIGIBLE_LOADING_SCAN' };
   return { status: 'WAITING_FOR_OBSERVABLE_LOADING_PHASE' };
 }
 
 // Classify saved observations only. The caller preserves the complete raw call,
 // including a failed response, before using this projection. No report is adopted.
 export function classifyLoadingScan(evidence) {
-  const { expected, before, after, telemetry, sourceBindings } = evidence ?? {};
-  if (classifyLoadingReadiness(before, expected).status !== 'ELIGIBLE_LOADING_SCAN') return { status: 'INELIGIBLE_SCAN' };
+  const { expected, before, after, telemetry, sourceBindings, choiceBaseline } = evidence ?? {};
+  const readiness = classifyLoadingReadiness(before, expected, choiceBaseline);
+  if (readiness.status === 'SOURCE_STATE_NOT_VERIFIED') return readiness;
+  if (readiness.status !== 'ELIGIBLE_LOADING_SCAN') return { status: 'INELIGIBLE_SCAN' };
   if (!sameSource(after, expected)) return { status: 'SOURCE_CHANGED' };
   if (after.source.challengeSuspected) return { status: 'CHALLENGE_SUSPECTED' };
   if (!['loading', 'complete'].includes(after.tab.status) || !['interactive', 'complete'].includes(after.source.readyState)) return { status: 'READINESS_UNKNOWN' };
@@ -50,7 +100,7 @@ export function classifyLoadingScan(evidence) {
     || call.request.documentToken != null || call.request.reportId != null) return { status: 'MESSAGE_BINDING_MISMATCH' };
   if (call.complete !== true || injection.complete !== true) return { status: 'INCOMPLETE_TRANSPORT' };
   if (call.error != null || injection.error != null) return { status: 'SCAN_TRANSPORT_ERROR' };
-  if (!completeChoices(before.source.choices) || !completeChoices(after.source.choices)
+  if (!choicesMatchBaseline(before.source, choiceBaseline) || !choicesMatchBaseline(after.source, choiceBaseline)
     || JSON.stringify(before.source.choices) !== JSON.stringify(after.source.choices)) return { status: 'SOURCE_STATE_NOT_VERIFIED' };
   const response = call.response;
   if (response?.ok === false) {

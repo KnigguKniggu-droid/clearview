@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { chromium } from '@playwright/test';
 import { extensionIdentity, readExtensionFiles } from '../../scripts/extension-identity.mjs';
 import { measurePanelViewport } from '../../scripts/panel-viewport.mjs';
-import { LOADING_SITE_URL, classifyLoadingReadiness, classifyLoadingScan } from '../../scripts/loading-scan-diagnostic.mjs';
+import { LOADING_SITE_URL, choicesMatchBaseline, classifyCommittedNavigation, classifyFirstBody, readinessWindow, classifyLoadingReadiness, classifyLoadingScan } from '../../scripts/loading-scan-diagnostic.mjs';
 
 // Separate, manually dispatched diagnostic. Never changes the completed-page gate.
 // One fresh public navigation, one real toolbar grant, at most one explicit Scan.
@@ -22,6 +22,8 @@ const receipt = { schema: 1, status: 'INCOMPLETE', source: process.env.GITHUB_SH
   files: {}, cleanup: {}, limitations: [
     'Separate loading-page diagnostic in owned headless CI Chromium. Not the completed-page public diagnostic or owner-installed Chrome acceptance.',
     'A loading phase may finish before the single Scan. No reload, retry, consent dismissal, throttling or forced readiness is permitted.',
+    'Commitment is an observation milestone, not Scan eligibility. One 10-second/21-observation window covers committed document capture, first body binding and later panel eligibility, including elapsed panel setup time.',
+    'The first document is retained once; the first available body and its choice baseline bind once. Later body/control changes are never absorbed into a replacement baseline.',
     'No Review, Apply, Restore, Locate, form activation, submission, account or payment action. Source choice state is observed without input values.',
     'A changed public page, challenged response or incomplete evidence is not diagnosed as a product defect. Challenge detection is a bounded text heuristic.',
     'Raw actual Scan messages and public report text are retained when within the explicit JSON cap. No full page DOM, cookies, headers, input values or profile is uploaded.',
@@ -35,8 +37,11 @@ const inventory = files => Object.entries(files).map(([path, bytes]) => ({ path,
 const detail = error => ({ name: String(error?.name ?? 'Error').slice(0, 128), message: String(error?.message ?? error).slice(0, 8192), stack: String(error?.stack ?? '').slice(0, 16384) });
 const wait = ms => new Promise(done => setTimeout(done, ms));
 let context, session, worker, source, sourceHandle, panel, expected, before, after, telemetry;
-let aborted = false, jsonBytes = 0, pngBytes = 0;
+let aborted = false, jsonBytes = 0, pngBytes = 0, readinessStarted, activePhase = 'setup';
 const detach = [];
+class ObservationStop extends Error {
+  constructor(status) { super(status); this.name = 'ObservationStop'; this.status = status; }
+}
 async function bounded(callback, label, maximum = limits.operationMs, cleanup = false) {
   const remaining = cleanup ? maximum : Math.min(maximum, limits.totalMs - (performance.now() - started));
   assert(cleanup || !aborted, 'No operation after a deadline: ' + label);
@@ -56,6 +61,27 @@ async function until(callback, label, maximum = limits.operationMs) {
     await wait(Math.min(100, Math.max(0, end - performance.now())));
   }
   throw Error('Observation deadline: ' + label);
+}
+function windowState() {
+  return readinessWindow({ startedAt: readinessStarted, now: performance.now(), reads: receipt.readiness.length,
+    maximumMs: limits.readinessMs, maximumReads: limits.readinessReads });
+}
+async function readinessRead(phase, callback, classify) {
+  activePhase = phase;
+  const allowance = windowState();
+  if (allowance.status !== 'READINESS_WINDOW_OPEN') throw new ObservationStop(allowance.status);
+  const read = { index: receipt.readiness.length, phase, beginMs: performance.now() - started, allowance }; receipt.readiness.push(read);
+  try {
+    const value = await bounded(callback, 'shared readiness window: ' + phase, allowance.remainingMs);
+    read.observation = value; read.classification = classify(value);
+    return { observation: value, classification: read.classification };
+  } catch (error) { read.error = detail(error); throw error; }
+  finally { read.endMs = performance.now() - started; }
+}
+async function readinessPause() {
+  const allowance = windowState();
+  if (allowance.status !== 'READINESS_WINDOW_OPEN') throw new ObservationStop(allowance.status);
+  await wait(Math.min(500, allowance.remainingMs));
 }
 async function json(name, value, final = false) {
   const bytes = Buffer.from(JSON.stringify(value) + '\n', 'utf8');
@@ -92,24 +118,38 @@ async function attach(targetId) {
 }
 async function uiState() {
   return panel.evaluate(`(() => {
-    const scan=document.querySelector('main .scan-button:not(.recovery-scan)');
+    const scan=document.querySelector('main .scan-button:not(.recovery-scan)'),hint=document.querySelector('#page-loading-hint');
+    const rect=hint?.getBoundingClientRect(),style=hint?getComputedStyle(hint):null;
     return {url:location.href,scanEnabled:scan? !scan.disabled:false,hint:document.querySelector('#page-loading-hint')?.textContent??null,
+      hintVisibility:hint?{display:style.display,visibility:style.visibility,opacity:style.opacity,
+        checkVisibility:typeof hint.checkVisibility==='function'?hint.checkVisibility({checkOpacity:true,checkVisibilityCSS:true}):null,
+        rect:rect.toJSON(),viewport:{width:innerWidth,height:innerHeight}}:null,
       reportPresent:Boolean(document.querySelector('.scan-snapshot time')),reportTimestamp:document.querySelector('.scan-snapshot time')?.getAttribute('datetime')??null,
       loadingCaveat:document.querySelector('.loading-snapshot')?.textContent??null,error:document.querySelector('.error')?.textContent?.slice(0,4096)??null,
       reviewOpen:Boolean(document.querySelector('#change-review:not([hidden])')),width:innerWidth,height:innerHeight};
   })()`);
 }
-async function sourceState() {
-  return bounded(() => sourceHandle.evaluate(saved => {
+async function sourceState(bindFirstBody = false) {
+  return bounded(() => sourceHandle.evaluate((saved, bind) => {
+    const sameDocument=saved.document===document && saved.url===location.href && saved.timeOrigin===performance.timeOrigin;
+    // This changes only the owned handle. It never writes to the public DOM.
+    if(bind && sameDocument && !saved.bodyBound && document.body) {
+      saved.body=document.body;saved.bodyBound=true;saved.bodyBindingCount++;
+      const choices=[...document.querySelectorAll('input[type="checkbox"],input[type="radio"]')];
+      saved.choices=Object.freeze(choices.slice(0,saved.limit));saved.overflow=choices.length>saved.limit;saved.baselineCaptureCount++;
+      Object.defineProperty(saved,'choiceBaseline',{value:saved.captureBaseline(choices),writable:false,configurable:false,enumerable:true});
+    }
     const current = [...document.querySelectorAll('input[type="checkbox"],input[type="radio"]')];
     const excerpt = (document.body?.innerText ?? '').slice(0, 2000), title = document.title.slice(0, 512);
     return { url: location.href, timeOrigin: performance.timeOrigin, readyState: document.readyState,
-      sameDocument: saved.document === document, sameBody: saved.body === document.body,
+      sameDocument, sameBody: saved.bodyBound && saved.body === document.body, bodyPresent:Boolean(document.body),
+      bodyBound:saved.bodyBound,bodyBindingCount:saved.bodyBindingCount,baselineCaptureCount:saved.baselineCaptureCount,
+      ...(bind?{choiceBaseline:saved.choiceBaseline}:{}),
       title, excerpt, challengeSuspected: /verify (?:that )?you are human|access denied|captcha|checking your browser|unusual traffic/i.test(title + '\n' + excerpt),
       choices: { total: current.length, overflow: current.length > saved.limit || saved.overflow,
         entries: saved.choices.map((node, index) => ({ index, type: node.type, connected: node.isConnected,
           samePosition: current[index] === node, checked: node.checked, indeterminate: node.indeterminate })) } };
-  }), 'source identity and choices');
+  }, bindFirstBody), 'source identity and choices');
 }
 async function observation() {
   // Each constituent observation is retained; these reads are not atomic.
@@ -150,8 +190,13 @@ async function installObservation() {
   })()`);
 }
 async function clickScan() {
-  const point = await panel.evaluate(`(() => {const e=document.querySelector('main .scan-button:not(.recovery-scan)');if(!e||e.disabled)throw Error('Enabled Scan missing');
-    e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();if(!r.width||!r.height)throw Error('Scan geometry missing');return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);
+  const remaining = readinessStarted + limits.readinessMs - performance.now();
+  if (remaining <= 0) throw new ObservationStop('READINESS_TIME_EXHAUSTED');
+  const point = await bounded(() => panel.evaluate(`(() => {const e=document.querySelector('main .scan-button:not(.recovery-scan)');if(!e||e.disabled)throw Error('Enabled Scan missing');
+    e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();if(!r.width||!r.height)throw Error('Scan geometry missing');return {x:r.x+r.width/2,y:r.y+r.height/2};})()`), 'Scan point within shared readiness window', remaining);
+  const initiated = performance.now();
+  if (initiated - readinessStarted >= limits.readinessMs) throw new ObservationStop('READINESS_TIME_EXHAUSTED');
+  receipt.scanGesture = { initiatedMs: initiated - started, readinessElapsedMs: initiated - readinessStarted, eligibilityReadIndex: receipt.readiness.length - 1 };
   receipt.actions.scan++;
   await panel.send('Input.dispatchMouseEvent', { type: 'mousePressed', ...point, button: 'left', clickCount: 1 });
   await panel.send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...point, button: 'left', clickCount: 1 });
@@ -181,51 +226,81 @@ try {
     chrome.action.onClicked.addListener(tab => { if (loadingSiteToolbar.length < 8) loadingSiteToolbar.push({ id: tab.id, url: tab.url, status: tab.status }); });
   }), 'observe real toolbar');
   source = context.pages()[0] ?? await bounded(() => context.newPage(), 'source tab');
+  activePhase = 'navigation';
   receipt.actions.navigation++;
-  const navigation = await bounded(() => source.goto(LOADING_SITE_URL, { waitUntil: 'domcontentloaded', timeout: limits.navigationMs }), 'single public navigation', limits.navigationMs + 500);
-  receipt.navigation = { status: navigation?.status() ?? null, url: source.url() };
+  const navigation = await bounded(() => source.goto(LOADING_SITE_URL, { waitUntil: 'commit', timeout: limits.navigationMs }), 'single public navigation commitment', limits.navigationMs + 500);
+  receipt.navigation = { milestone: 'commit', status: navigation?.status() ?? null, responseUrl: navigation?.url() ?? null,
+    url: source.url(), observedAt: new Date().toISOString(), elapsedMs: performance.now() - started };
   if (source.url() !== LOADING_SITE_URL) { receipt.status = 'NAVIGATION_CHANGED'; }
   else if (!navigation) { receipt.status = 'NAVIGATION_UNVERIFIED'; }
+  else if (navigation.url() !== LOADING_SITE_URL) { receipt.status = 'NAVIGATION_CHANGED'; }
   else if (navigation.status() < 200 || navigation.status() >= 400) { receipt.status = 'HTTP_UNAVAILABLE'; }
   else {
-    sourceHandle = await bounded(() => source.evaluateHandle(limit => {
-      const choices = [...document.querySelectorAll('input[type="checkbox"],input[type="radio"]')];
-      return { document, body: document.body, choices: choices.slice(0, limit), overflow: choices.length > limit, limit };
-    }, limits.choices), 'source identity handle');
-    receipt.sourceBeforeToolbar = await sourceState();
-    await bounded(() => source.bringToFront(), 'foreground source');
-    const targets = (await browserSend('Target.getTargets', { filter: [{ type: 'tab', exclude: false }, { exclude: true }] })).targetInfos.filter(item => item.url === LOADING_SITE_URL);
-    assert.equal(targets.length, 1, 'One exact source tab target');
-    receipt.actions.toolbar++;
-    await browserSend('Extensions.triggerAction', { id: receipt.extensionId, targetId: targets[0].targetId });
-    const toolbar = await until(() => worker.evaluate(() => loadingSiteToolbar.length ? loadingSiteToolbar[0] : null), 'actual toolbar event');
-    receipt.toolbar = toolbar; assert(Number.isSafeInteger(toolbar.id) && toolbar.id >= 0 && toolbar.url === LOADING_SITE_URL, 'Exact numeric toolbar source');
-    const panelUrl = `chrome-extension://${receipt.extensionId}/index.html`;
-    const panelTarget = await until(async () => (await browserSend('Target.getTargets')).targetInfos.find(item => item.url === panelUrl), 'actual side panel');
-    panel = await attach(panelTarget.targetId);
-    await until(() => panel.evaluate('Boolean(document.querySelector("main .scan-button:not(.recovery-scan)"))'), 'mounted Scan control');
-    expected = { tabId: toolbar.id, targetId: targets[0].targetId, url: LOADING_SITE_URL, timeOrigin: receipt.sourceBeforeToolbar.timeOrigin, panelTargetId: panel.targetId, panelUrl };
-    receipt.expected = expected;
-    receipt.viewport = await measurePanelViewport({ phase: 'initial-native', waitForVisibility: true, observations: receipt.viewportMeasurements,
-      deadline: absoluteDeadline, sleep: wait, read: maximum => bounded(() => panel.evaluate('({width:innerWidth,height:innerHeight,devicePixelRatio})'), 'panel visible viewport', maximum) });
-    await installObservation();
-    const readinessStart = performance.now(), readinessEnd = readinessStart + limits.readinessMs; let readiness;
-    for (let index = 0; index < limits.readinessReads && performance.now() - readinessStart < limits.readinessMs; index++) {
-      const read = { index, beginMs: performance.now() - started }; receipt.readiness.push(read);
-      try {
-        before = await bounded(observation, 'bounded loading readiness observation', readinessEnd - performance.now());
-        readiness = classifyLoadingReadiness(before, expected); read.observation = before; read.classification = readiness;
-      } catch (error) { read.error = detail(error); throw error; }
-      finally { read.endMs = performance.now() - started; }
-      if (readiness.status !== 'WAITING_FOR_OBSERVABLE_LOADING_PHASE') break;
-      await wait(Math.min(500, Math.max(0, limits.readinessMs - (performance.now() - readinessStart))));
+    readinessStarted = performance.now(); receipt.readinessStartedMs = readinessStarted - started;
+    const committed = await readinessRead('committed-document', async () => {
+      sourceHandle = await bounded(() => source.evaluateHandle(limit => {
+        const body=document.body,choices=body?[...document.querySelectorAll('input[type="checkbox"],input[type="radio"]')]:[];
+        const initial={url:location.href,timeOrigin:performance.timeOrigin,readyState:document.readyState,bodyPresent:Boolean(body)};
+        const captureBaseline=nodes=>Object.freeze({total:nodes.length,overflow:nodes.length>limit,
+          entries:Object.freeze(nodes.slice(0,limit).map((node,index)=>Object.freeze({index,type:node.type,connected:node.isConnected,
+            samePosition:true,checked:node.checked,indeterminate:node.indeterminate})))});
+        const saved={document,url:initial.url,timeOrigin:initial.timeOrigin,initial,body,bodyBound:Boolean(body),bodyBindingCount:body?1:0,
+          baselineCaptureCount:body?1:0,choices:Object.freeze(choices.slice(0,limit)),overflow:choices.length>limit,limit,captureBaseline};
+        Object.defineProperty(saved,'choiceBaseline',{value:body?captureBaseline(choices):null,writable:false,configurable:!body,enumerable:true});
+        return saved;
+      }, limits.choices), 'initial committed document handle');
+      receipt.navigation.document = await bounded(() => sourceHandle.evaluate(saved => saved.initial), 'committed document observation');
+      return receipt.navigation.document;
+    }, () => classifyCommittedNavigation(receipt.navigation));
+    if (committed.classification.status !== 'COMMITTED_DOCUMENT_OBSERVED') throw new ObservationStop(committed.classification.status);
+    while (true) {
+      const firstBody = await readinessRead('first-body', () => sourceState(true), state => classifyFirstBody(state, receipt.navigation));
+      if (firstBody.classification.status === 'FIRST_BODY_BOUND') { receipt.firstBody = firstBody.observation; break; }
+      if (firstBody.classification.status !== 'WAITING_FOR_FIRST_BODY') throw new ObservationStop(firstBody.classification.status);
+      await readinessPause();
     }
-    receipt.readinessElapsedMs = performance.now() - readinessStart;
+    receipt.sourceBeforeToolbar = receipt.firstBody;
+    const bodyCheck = classifyFirstBody(receipt.sourceBeforeToolbar, receipt.navigation);
+    if (bodyCheck.status !== 'FIRST_BODY_BOUND') throw new ObservationStop(bodyCheck.status);
+    if (receipt.sourceBeforeToolbar.readyState === 'complete') throw new ObservationStop('LOADING_PHASE_NOT_OBSERVED');
+    activePhase = 'panel-setup';
+    const setupAllowance = windowState();
+    if (setupAllowance.status !== 'READINESS_WINDOW_OPEN') throw new ObservationStop(setupAllowance.status);
+    await bounded(async () => {
+      await bounded(() => source.bringToFront(), 'foreground source');
+      const targets = (await browserSend('Target.getTargets', { filter: [{ type: 'tab', exclude: false }, { exclude: true }] })).targetInfos.filter(item => item.url === LOADING_SITE_URL);
+      assert.equal(targets.length, 1, 'One exact source tab target');
+      receipt.actions.toolbar++;
+      await browserSend('Extensions.triggerAction', { id: receipt.extensionId, targetId: targets[0].targetId });
+      const toolbar = await until(() => worker.evaluate(() => loadingSiteToolbar.length ? loadingSiteToolbar[0] : null), 'actual toolbar event');
+      receipt.toolbar = toolbar; assert(Number.isSafeInteger(toolbar.id) && toolbar.id >= 0 && toolbar.url === LOADING_SITE_URL, 'Exact numeric toolbar source');
+      const panelUrl = `chrome-extension://${receipt.extensionId}/index.html`;
+      const panelTarget = await until(async () => (await browserSend('Target.getTargets')).targetInfos.find(item => item.url === panelUrl), 'actual side panel');
+      panel = await attach(panelTarget.targetId);
+      await until(() => panel.evaluate('Boolean(document.querySelector("main .scan-button:not(.recovery-scan)"))'), 'mounted Scan control');
+      expected = { tabId: toolbar.id, targetId: targets[0].targetId, url: LOADING_SITE_URL, timeOrigin: receipt.sourceBeforeToolbar.timeOrigin, panelTargetId: panel.targetId, panelUrl };
+      receipt.expected = expected;
+      receipt.viewport = await measurePanelViewport({ phase: 'initial-native', waitForVisibility: true, observations: receipt.viewportMeasurements,
+        deadline: absoluteDeadline, sleep: wait, read: maximum => bounded(() => panel.evaluate('({width:innerWidth,height:innerHeight,devicePixelRatio})'), 'panel visible viewport', maximum) });
+      await installObservation();
+    }, 'panel setup within shared readiness window', setupAllowance.remainingMs);
+    let readiness;
+    while (true) {
+      const read = await readinessRead('loading-eligibility', observation, state => classifyLoadingReadiness(state, expected, receipt.firstBody.choiceBaseline));
+      before = read.observation; readiness = read.classification;
+      if (readiness.status !== 'WAITING_FOR_OBSERVABLE_LOADING_PHASE') break;
+      await readinessPause();
+    }
+    receipt.readinessElapsedMs = performance.now() - readinessStarted;
     receipt.status = readiness?.status ?? 'READINESS_NOT_OBSERVED';
     if (readiness?.status === 'ELIGIBLE_LOADING_SCAN') {
       assert.equal(before.ui.reviewOpen, false, 'No Review opened');
-      assert.deepEqual(await panel.evaluate('loadingSiteEvidence'), { messages: [], injections: [], overflow: false }, 'No command before explicit Scan');
+      const remaining = readinessStarted + limits.readinessMs - performance.now();
+      if (remaining <= 0) throw new ObservationStop('READINESS_TIME_EXHAUSTED');
+      assert.deepEqual(await bounded(() => panel.evaluate('loadingSiteEvidence'), 'pre-Scan transport within shared readiness window', remaining),
+        { messages: [], injections: [], overflow: false }, 'No command before explicit Scan');
       await clickScan();
+      activePhase = 'single-scan-response';
       await until(() => panel.evaluate('Boolean((loadingSiteEvidence.messages[0]?.complete || document.querySelector(".error")) && !document.querySelector("main .scan-button").disabled)'), 'single Scan response or error');
       telemetry = await panel.evaluate('loadingSiteEvidence');
       // Preserve failed as well as successful real responses before classification.
@@ -235,7 +310,7 @@ try {
       assert(ids.length <= limits.sourceIds && ids.every(id => typeof id === 'string' && /^cv-\d+$/.test(id)), 'Bounded generated report source IDs');
       const sourceBindings = await bounded(() => source.evaluate(values => values.map(id => ({ id, count: document.querySelectorAll(`[data-clearview-id="${id}"]`).length })), ids), 'exact report source bindings');
       after = await observation();
-      const evidence = { expected, before, after, telemetry, sourceBindings };
+      const evidence = { expected, before, after, telemetry, sourceBindings, choiceBaseline: receipt.firstBody.choiceBaseline };
       receipt.files.observations = await json('observations.json', evidence);
       receipt.classification = classifyLoadingScan(evidence); receipt.status = receipt.classification.status;
       receipt.responseIdentity = response?.ok === true ? { documentToken: response.documentToken, reportId: response.reportId, url: response.url, timestamp: response.report?.timestamp, pageLoading: response.pageLoading } : null;
@@ -249,14 +324,22 @@ try {
         receipt.files.panel = await capture('panel-native.png', 'panel');
         receipt.files.source = await capture('source.png', 'source');
         const captureAfter = await sourceState();
-        receipt.capture = { before: captureBefore, after: captureAfter, sourceChoicesUnchanged: JSON.stringify(captureBefore.choices) === JSON.stringify(captureAfter.choices),
+        receipt.capture = { before: captureBefore, after: captureAfter, sourceChoicesUnchanged:
+          choicesMatchBaseline(captureBefore, receipt.firstBody.choiceBaseline) && choicesMatchBaseline(captureAfter, receipt.firstBody.choiceBaseline)
+          && JSON.stringify(captureBefore.choices) === JSON.stringify(captureAfter.choices),
           sourceIdentityUnchanged: captureAfter.sameDocument && captureAfter.sameBody && captureAfter.url === expected.url && captureAfter.timeOrigin === expected.timeOrigin };
       } catch (error) { receipt.captureError = detail(error); }
     }
   }
 } catch (error) {
   receipt.error = detail(error);
-  receipt.status = aborted ? 'HARNESS_DEADLINE' : receipt.actions.navigation === 1 && !receipt.navigation ? 'NAVIGATION_ERROR' : 'DIAGNOSTIC_ERROR';
+  if (readinessStarted !== undefined && receipt.readinessElapsedMs === undefined) receipt.readinessElapsedMs = performance.now() - readinessStarted;
+  receipt.errorPhase = activePhase;
+  receipt.status = aborted ? 'HARNESS_DEADLINE' : error instanceof ObservationStop ? error.status
+    : activePhase === 'navigation' ? 'NAVIGATION_ERROR'
+      : ['committed-document', 'first-body', 'loading-eligibility'].includes(activePhase)
+        ? /Execution context was destroyed|Cannot find context|Cannot find object with id|JSHandle is disposed/i.test(String(error.message))
+          ? 'SOURCE_CONTEXT_UNAVAILABLE' : 'SOURCE_OBSERVATION_ERROR' : 'DIAGNOSTIC_ERROR';
   // Do not send a further browser request after a possibly in-flight timeout.
   if (telemetry && !receipt.files.transport) {
     try { receipt.files.transport = await json('transport.json', telemetry); }
