@@ -272,7 +272,7 @@ it.each(['1.0.0', '1.0.0 (cv-ABCDEF0123456789)', '2.0.0 (cv-0123456789abcdef)', 
 
 it.each([false, true])('retries a failed initial page lookup without scanning automatically (bound=%s)', async bound => {
   vi.spyOn(document, 'hasFocus').mockReturnValue(true);
-  const target = { id: bound ? 17 : 1, title: 'Checkout', url: 'https://example.test/checkout' };
+  const target = { id: bound ? 17 : 1, title: 'Checkout', url: 'https://example.test/checkout' } as chrome.tabs.Tab;
   if (bound) {
     window.history.replaceState(null, '', '/?targetTabId=17');
     chrome.tabs.get = vi.fn().mockRejectedValueOnce(new Error('Temporary lookup failure')).mockResolvedValue(target);
@@ -1499,6 +1499,67 @@ it('shows the plain-language summary and keeps technical references collapsed', 
   expect(document.querySelector<HTMLDetailsElement>('.score-details')?.open).toBe(false);
 });
 
+it.each([
+  { label: 'missing image alternative', markup: '<img id="context-target">', rule: 'WCAG-1.1.1', image: true,
+    action: 'The site author should provide a meaningful text alternative or mark the image decorative.' },
+  { label: 'decorative image with focus setting', markup: '<img id="context-target" role="presentation" alt="" tabindex="0">', rule: 'WCAG-1.1.1', image: true,
+    action: 'The site author should check whether the image needs a meaningful text alternative or an unnecessary focus setting should be removed. No automatic change is offered.' },
+  { label: 'decorative image with global ARIA', markup: '<img id="context-target" role="presentation" alt="" aria-live="polite">', rule: 'WCAG-1.1.1', image: true,
+    action: 'The site author should resolve the conflicting accessibility settings and provide a meaningful text alternative when needed. No automatic change is offered.' },
+  { label: 'actual visible img text on a possible control', markup: '<span id="context-target" style="cursor:pointer">img</span>', rule: 'WCAG-2.1.1', image: false,
+    action: 'Check whether this element performs an action and whether the keyboard can reach and activate it. No automatic change is offered.' },
+])('distinguishes generated image context from quoted text: $label', async scenario => {
+  const source = document.createElement('section');
+  source.style.cssText = 'color:#111827;background:#fff;font-size:16px';
+  source.innerHTML = scenario.markup + '<label><input id="context-membership" type="checkbox" checked>Membership $29.99/mo</label>';
+  document.body.append(source);
+  report = scanDocument(source);
+  const target = source.querySelector<HTMLElement>('#context-target')!;
+  const matches = report.findings.filter(finding => finding.ruleId === scenario.rule && finding.clearviewId === target.getAttribute('data-clearview-id'));
+  expect(matches).toHaveLength(1);
+  const finding = matches[0];
+  expect(finding.isAutoRepairable).toBe(false);
+  expect(finding.evidenceText).toBe('img');
+  expect(finding.recommendedAction).toBe(scenario.action);
+  if (scenario.image) expect(finding.title).toBe("Check this image's text alternative");
+  else expect(target.textContent).toBe('img');
+  expect(report.summary.totalRecurringMonthly).toBe(29.99);
+  const scannedReport = JSON.stringify(report), originalSource = source.outerHTML;
+  await click('.scan-button');
+  const cards = [...document.querySelectorAll<HTMLElement>('.finding')].filter(card => card.querySelector('h4')?.textContent === finding.title);
+  expect(cards).toHaveLength(1);
+  const card = cards[0];
+  expect(card.querySelector('p')?.textContent).toBe(finding.plainLanguageExplanation);
+  expect(card.querySelector('.recommendation')?.textContent).toBe(scenario.action);
+  expect(card.querySelector('.finding-bottom')?.textContent).toContain('Needs a manual check');
+  if (scenario.image) {
+    expect(card.querySelector('div.finding-context')?.textContent).toBe('Image on this page');
+    expect(card.querySelector('blockquote')).toBeNull();
+  } else {
+    expect(card.querySelector('.finding-context')).toBeNull();
+    expect(card.querySelectorAll('blockquote')).toHaveLength(1);
+    expect(card.querySelector('blockquote')?.textContent).toBe('img');
+  }
+  const trigger = card.querySelector<HTMLButtonElement>('.finding-bottom button')!;
+  expect(trigger.getAttribute('aria-label')).toBe(`Find on Page: ${finding.title}`);
+  sendMessage.mockClear();
+  await act(async () => { trigger.click(); });
+  expect(sendMessage).toHaveBeenCalledTimes(1);
+  expect(sendMessage).toHaveBeenCalledWith(1, expect.objectContaining({
+    source: 'clearview-panel', action: 'locate', documentToken: 'document-1', reportId: 'report-1', clearviewId: finding.clearviewId,
+  }));
+  await click('.safe-button');
+  expect(document.querySelector(`#change-review [data-rule="${scenario.rule}"]`)).toBeNull();
+  expect(document.querySelector<HTMLInputElement>('#change-review [data-rule="DP-001"] input')?.checked).toBe(false);
+  await click('.cancel-review');
+  expect(sendMessage.mock.calls.map(([, request]) => request.action)).toEqual(['locate']);
+  expect(JSON.stringify(report)).toBe(scannedReport);
+  expect(report.findings.find(item => item.id === finding.id)?.evidenceText).toBe('img');
+  expect(source.outerHTML).toBe(originalSource);
+  expect(source.querySelector<HTMLInputElement>('#context-membership')?.checked).toBe(true);
+  expect(report.summary.totalRecurringMonthly).toBe(29.99);
+});
+
 function manualKeyboardFinding(index: number): AuditFinding {
   return {
     ...report.findings[0], id: `manual-${index}`, clearviewId: `control-${index}`,
@@ -1873,7 +1934,7 @@ it.each([
 ])('reveals the complete Restore recovery ring only for retained focus ($bottomInset px, moved=$moved)', async ({ bottomInset, moved, reveal }) => {
   const { finish } = await pendingRestore();
   const originalRect = HTMLElement.prototype.getBoundingClientRect;
-  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function () {
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
     return this.matches('.recovery-scan')
       ? new DOMRect(12, window.innerHeight - 52 - bottomInset, 360, 52)
       : originalRect.call(this);
@@ -2214,7 +2275,7 @@ it.each([
   { id: 17, url: 'https://example.test/checkout' },
 ])('does not focus an unverified tab activation result %j', async activated => {
   await boundLocateSetup();
-  vi.mocked(chrome.tabs.update).mockResolvedValueOnce(activated as chrome.tabs.Tab);
+  vi.mocked(chrome.tabs.update as (tabId: number, updateProperties: chrome.tabs.UpdateProperties) => Promise<chrome.tabs.Tab>).mockResolvedValueOnce(activated as chrome.tabs.Tab);
   await click('.receipt .source-link');
   expect(chrome.windows.update).not.toHaveBeenCalled();
   expect(document.querySelector('.notice')?.textContent).toContain('could not bring its window forward');
@@ -2223,7 +2284,7 @@ it.each([
 
 it('marks the report stale when activation discovers navigation before its event arrives', async () => {
   const { source } = await boundLocateSetup();
-  vi.mocked(chrome.tabs.update).mockResolvedValueOnce({ ...source, windowId: 8, url: 'https://example.test/new-page' } as chrome.tabs.Tab);
+  vi.mocked(chrome.tabs.update as (tabId: number, updateProperties: chrome.tabs.UpdateProperties) => Promise<chrome.tabs.Tab>).mockResolvedValueOnce({ ...source, windowId: 8, url: 'https://example.test/new-page' } as chrome.tabs.Tab);
   await click('.receipt .source-link');
   expect(chrome.windows.update).not.toHaveBeenCalled();
   expect(document.querySelector('.notice')?.textContent).toContain('source page changed after it was located');
@@ -2754,7 +2815,7 @@ it.each(['locate', 'export'] as const)('does not relabel a retained operation be
     await click('.receipt .source-link');
   } else {
     vi.stubGlobal('URL', class extends URL {
-      static createObjectURL() { throw new Error('Could not save this local report.'); }
+      static createObjectURL(): never { throw new Error('Could not save this local report.'); }
     });
     await click('.export-button');
   }
@@ -2911,7 +2972,7 @@ it('discards ordinary Scan focus and its late reply after the source tab changes
   document.querySelector<HTMLButtonElement>('.scan-button')!.focus();
   await click('.scan-button');
   focusDocumentBody();
-  vi.mocked(chrome.tabs.query).mockResolvedValue([{ id: 99, windowId: 1, url: 'https://other.test/', title: 'Other page' }]);
+  vi.mocked(chrome.tabs.query).mockResolvedValue([{ id: 99, windowId: 1, url: 'https://other.test/', title: 'Other page' } as chrome.tabs.Tab]);
   const activated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls.at(-1)![0];
   await act(async () => { activated({ tabId: 99, windowId: 1 }); });
   await act(async () => { finish(response()); });
@@ -3016,7 +3077,7 @@ it('discards recovery focus and the old reply when the active source tab changes
   sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
   recovery.focus();
   await click('.recovery-scan');
-  vi.mocked(chrome.tabs.query).mockResolvedValue([{ id: 99, url: 'https://other.test/', title: 'Other page' }]);
+  vi.mocked(chrome.tabs.query).mockResolvedValue([{ id: 99, url: 'https://other.test/', title: 'Other page' } as chrome.tabs.Tab]);
   const activated = vi.mocked(chrome.tabs.onActivated.addListener).mock.calls.at(-1)![0];
   await act(async () => { activated({ tabId: 99, windowId: 1 }); });
   await act(async () => { finish(response()); });

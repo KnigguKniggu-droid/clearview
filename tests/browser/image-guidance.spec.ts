@@ -212,7 +212,7 @@ for (const width of [320, 1440]) {
         const findings = scanned.parsed.report.findings.filter(finding => finding.clearviewId === image.clearViewSourceId && finding.ruleId === 'WCAG-1.1.1');
         expect(findings).toHaveLength(1);
         expect(findings[0]).toMatchObject({ id: `WCAG-1.1.1-${image.clearViewSourceId}`, title,
-          plainLanguageExplanation: item.explanation, recommendedAction: item.action, isAutoRepairable: false });
+          plainLanguageExplanation: item.explanation, recommendedAction: item.action, evidenceText: 'img', isAutoRepairable: false });
         expect(scanned.parsed.report.findings.filter(finding => finding.clearviewId === image.clearViewSourceId && finding.isAutoRepairable)).toEqual([]);
         findingIds.push(findings[0].id); sourceIds.push(image.clearViewSourceId!);
       }
@@ -227,7 +227,10 @@ for (const width of [320, 1440]) {
         renderedCards.push(await card.evaluate(element => ({ findingId: element.getAttribute('data-finding-id'),
           heading: element.querySelector('h4')?.textContent, paragraphs: Array.from(element.querySelectorAll('.finding-body > p')).map(p => p.textContent),
           locateLabel: element.querySelector('.show-source')?.getAttribute('aria-label'),
-          locateSourceId: element.querySelector('.show-source')?.getAttribute('data-cv-source'), markup: element.outerHTML })));
+          locateSourceId: element.querySelector('.show-source')?.getAttribute('data-cv-source'),
+          context: element.querySelector('.finding-context')?.textContent ?? null,
+          quotedEvidence: element.querySelector('blockquote')?.textContent ?? null,
+          evidenceTag: element.querySelector('.finding-evidence')?.tagName ?? null, markup: element.outerHTML })));
       }
       await page.getByTestId('safe-toggle').click();
       const dialog = page.getByRole('dialog', { name: 'Choose what ClearView changes.' }); await dialog.waitFor({ state: 'visible' });
@@ -247,13 +250,13 @@ for (const width of [320, 1440]) {
         const findingId = `WCAG-1.1.1-${sourceId}`, captured = renderedCards.filter(card => card.findingId === findingId);
         expect(captured).toHaveLength(1);
         expect(captured[0]).toMatchObject({ heading: title, paragraphs: [item.explanation, item.action],
-          locateLabel: `Find on Page: ${title}`, locateSourceId: sourceId });
+          locateLabel: `Find on Page: ${title}`, locateSourceId: sourceId, context: 'Image on this page', quotedEvidence: null, evidenceTag: 'DIV' });
         const card = page.locator(`[data-finding-id="${findingId}"]`);
         await expect(card.getByRole('heading', { name: title, exact: true })).toBeVisible();
         await expect(card.getByText(item.action, { exact: true })).toBeVisible();
         await expect(card.getByRole('button', { name: `Find on Page: ${title}`, exact: true })).toHaveAttribute('data-cv-source', sourceId);
         expect(reviewed.parsed.report.findings.find(finding => finding.id === findingId)).toMatchObject({
-          title, plainLanguageExplanation: item.explanation, recommendedAction: item.action, isAutoRepairable: false });
+          title, plainLanguageExplanation: item.explanation, recommendedAction: item.action, evidenceText: 'img', isAutoRepairable: false });
       }
       expect(reviewState).toEqual(afterScan); expect(afterReview).toEqual(afterScan);
       const expectedChoices = scanned.parsed.report.findings.filter(finding => finding.isAutoRepairable).map(finding => ({

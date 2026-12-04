@@ -59,6 +59,10 @@ it.each([
   const locate = vi.fn();
   await act(async () => root.render(createElement(FindingItem, { finding, onLocate: locate })));
 
+  expect(finding.evidenceText).toBe('img');
+  expect(container.querySelector('div.finding-context')?.textContent).toBe('Image on this page');
+  expect(container.querySelector('blockquote')).toBeNull();
+  expect(container.querySelector('.finding-evidence-label')).toBeNull();
   expect(container.querySelector('h4')?.textContent).toBe("Check this image's text alternative");
   expect([...container.querySelectorAll('p')].map(p => p.textContent)).toContain(action);
   expect(container.textContent).not.toContain('An image needs a description');
@@ -72,6 +76,17 @@ it.each([
   expect(document.activeElement).toBe(trigger);
   expect(source.innerHTML).toBe(original);
   expect(source.querySelector<HTMLInputElement>('#selected-membership')?.checked).toBe(true);
+});
+
+it('keeps actual visible img text as a page quotation for a manual control', async () => {
+  const finding = actualFinding('<span style="cursor:pointer">img</span>', 'WCAG-2.1.1');
+  expect(finding.isAutoRepairable).toBe(false);
+  expect(finding.evidenceText).toBe('img');
+  await act(async () => root.render(createElement(FindingItem, { finding })));
+  expect(container.querySelector('.finding-context')).toBeNull();
+  expect(container.querySelectorAll('blockquote')).toHaveLength(1);
+  expect(container.querySelector('blockquote')?.textContent).toContain('img');
+  expect(container.querySelector('.finding-evidence-label')?.textContent).toBe('From the page');
 });
 
 it.each([
