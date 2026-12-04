@@ -281,10 +281,12 @@ try {
         }
       }, tabId), 'real permission denial');
       const denial = probe.permission.error?.message ?? '';
+      // Chromium intentionally omits the URL when host access is absent.
+      // The target remains independently bound by the numeric tab and source document above.
+      const expectedDenial = 'Cannot access contents of the page. Extension manifest must request permission to access the respective host.';
       requireCross('precise missing-host-permission denial', probe.permission.allowed === false
-        && /Cannot access contents of url/i.test(denial)
-        && /Extension manifest must request permission to access this host/i.test(denial)
-        && denial.includes(secondUrl), { permission: probe.permission });
+        && denial === expectedDenial && probe.tabBeforeGrant.url === undefined,
+      { permission: probe.permission });
       const deniedStart = await panel.evaluate('globalThis.cvStaleMessages.length');
       await click('main .scan-button:not(.recovery-scan)');
       await until(async () => { const state = await ui(); return !!state.error && state.scanEnabled; },
