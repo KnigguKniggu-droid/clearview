@@ -1,4 +1,5 @@
-// Image-only semantic policy, not a computed browser accessibility-tree role.
+// Explicit-role catalog for image policy and conservative control ownership.
+// This is not a computed browser accessibility-tree role.
 // Concrete roles: ARIA 1.2 REC (2023-06-06), ARIA 1.3 WD additions (2026-06-04),
 // Graphics ARIA 1.0 REC (2018-10-02), DPUB-ARIA 1.1 REC (2025-06-12).
 // https://www.w3.org/TR/wai-aria-1.2/#role_definitions
@@ -34,9 +35,13 @@ const globalAttributes = `
   aria-braillelabel aria-brailleroledescription aria-description
 `.trim().split(/\s+/);
 
-export function imagePresentationState(element: Element): { exempt: boolean; conflict: boolean; hasFocusSetting: boolean } {
+export function firstRecognizedRole(element: Element): string | undefined {
   const tokens = (element.getAttribute('role') ?? '').replace(/[A-Z]/g, letter => letter.toLowerCase()).split(/[\t\n\f\r ]+/);
-  const role = tokens.find(token => concreteRoles.has(token));
+  return tokens.find(token => concreteRoles.has(token));
+}
+
+export function imagePresentationState(element: Element): { exempt: boolean; conflict: boolean; hasFocusSetting: boolean } {
+  const role = firstRecognizedRole(element);
   const alt = element.getAttribute('alt');
   const emptyAlt = alt !== null && alt.replace(/^[\t\n\f\r ]+|[\t\n\f\r ]+$/g, '') === '';
   const decorativeMarker = role === 'none' || role === 'presentation' || role === undefined && emptyAlt;

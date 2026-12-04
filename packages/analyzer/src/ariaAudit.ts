@@ -1,5 +1,5 @@
 import { accessibleName, elements, finding, hasControlLabel, hasImageTextAlternative, isVisible, styleOf, withAccessibleNameProposal } from './dom';
-import { imagePresentationState } from './imagePresentation';
+import { firstRecognizedRole, imagePresentationState } from './imagePresentation';
 import type { AuditFinding, AuditRoot } from './types';
 
 const nativeControlSelector = 'button, a[href], area[href], input:not([type="hidden"]), select, textarea, summary, label';
@@ -15,7 +15,7 @@ const hasExplicitClickEvidence = (element: HTMLElement): boolean => element.hasA
 const hasDirectClickEvidence = (element: HTMLElement): boolean => hasExplicitClickEvidence(element)
   || typeof element.onclick === 'function';
 const isExplicitControlOwner = (element: HTMLElement): boolean => element.matches(nativeControlSelector)
-  || interactiveRoles.has(roleOf(element)) || hasExplicitClickEvidence(element);
+  || interactiveRoles.has(firstRecognizedRole(element) ?? '') || hasExplicitClickEvidence(element);
 const isControlOwner = (element: HTMLElement): boolean => isExplicitControlOwner(element)
   || typeof element.onclick === 'function';
 

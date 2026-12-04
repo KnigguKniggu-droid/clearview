@@ -30,8 +30,8 @@ const matrix: MatrixCase[] = [
   { id: 'presentation-img', attributes: { role: 'presentation img' } },
   { id: 'img-presentation', attributes: { role: 'img presentation' } },
   { id: 'unknown-presentation', attributes: { role: 'not-a-role presentation' } },
-  // These ten additions collect evidence only. Their AX and product outcomes
-  // are intentionally excluded from the measured policy assertions below.
+  // C195 retained and independently reviewed these ten additional outcomes.
+  // A separate regression receipt below preserves the original 24-case contract.
   { id: 'uppercase-presentation', attributes: { role: 'PRESENTATION' } },
   { id: 'abstract-prefix', attributes: { role: 'widget presentation' } },
   { id: 'button-prefix', attributes: { role: 'button presentation' } },
@@ -366,10 +366,125 @@ for (const width of [320, 1440]) {
       measuredCaseCount: measuredManualIds.length + measuredExcludedIds.length,
       measuredManualIds, measuredExcludedIds, policyResults,
       observationOnlyIds, observationOnlyCasesAccepted: false,
-      scope: 'Only the original 24 measured Chromium cases are asserted: 15 source-bound manual findings and 9 exclusions. The ten new role-catalog/title/empty-alt-description cases remain raw observations requiring review, even when this test passes.',
+      scope: 'This receipt accepts only the original 24 measured Chromium cases: 15 source-bound manual findings and 9 exclusions. Its legacy observationOnlyIds remain outside this contract; a separate additional-regression receipt records assertions for those ten cases.',
       completeRoleOrAriaCatalogAcceptance: false, fullWcagOrAaaAcceptance: false,
       screenReaderSpeechMeasured: false, applyRestoreExercised: false,
     }, null, 2));
     await testInfo.attach('image-presentation-policy-regression', { path: policyPath, contentType: 'application/json' });
+
+    // C196 hardening of C195's independently reviewed observations. These checks
+    // do not retroactively change old receipts or the original 24-case contract.
+    const additionalExpectations: Array<{
+      caseId: string; role: string; ignored: boolean; description: string | null; acceptsFocus: boolean;
+    }> = [
+      { caseId: 'uppercase-presentation', role: 'none', ignored: true, description: null, acceptsFocus: false },
+      { caseId: 'abstract-prefix', role: 'none', ignored: true, description: null, acceptsFocus: false },
+      { caseId: 'button-prefix', role: 'button', ignored: false, description: null, acceptsFocus: false },
+      { caseId: 'image-alias-prefix', role: 'image', ignored: false, description: null, acceptsFocus: false },
+      { caseId: 'graphics-symbol-prefix', role: 'graphics-symbol', ignored: false, description: null, acceptsFocus: false },
+      { caseId: 'doc-cover-prefix', role: 'doc-cover', ignored: false, description: null, acceptsFocus: false },
+      { caseId: 'unknown-img-prefix', role: 'image', ignored: false, description: null, acceptsFocus: false },
+      { caseId: 'empty-alt-title-focus', role: 'image', ignored: false, description: 'Account illustration', acceptsFocus: true },
+      { caseId: 'presentation-empty-alt-title-focus', role: 'image', ignored: false, description: 'Account illustration', acceptsFocus: true },
+      { caseId: 'empty-alt-described', role: 'image', ignored: false, description: 'Illustration for account support.', acceptsFocus: false },
+    ];
+    expect(additionalExpectations.map(item => item.caseId).sort()).toEqual([...observationOnlyIds].sort());
+    const additionalResults: Array<{
+      caseId: string; disposition: 'manual' | 'excluded'; domId: string;
+      backendDOMNodeId: number | null; clearViewSourceId: string | null;
+      ignored: boolean | null; role: unknown; nameFieldPresent: boolean;
+      computedName: unknown; computedDescription: unknown; axFocusable: unknown;
+      tabIndexProperty: number; programmaticFocusAccepted: boolean; previousFocusRestored: boolean;
+      findingIds: string[];
+    }> = [];
+    for (const expected of additionalExpectations) {
+      const { caseId } = expected;
+      const matches = observations.images.filter(image => image.caseId === caseId);
+      expect(matches, caseId).toHaveLength(1);
+      const image = matches[0], dom = image.dom!;
+      const boundNodes = image.rawNodes.filter(node => node !== null && typeof node === 'object'
+        && 'backendDOMNodeId' in node && node.backendDOMNodeId === image.backendDOMNodeId);
+      expect(boundNodes, caseId).toHaveLength(1);
+      const rawNode = boundNodes[0] as {
+        name?: { value?: unknown }; description?: { value?: unknown };
+        properties?: Array<{ name: string; value: { value?: unknown } }>;
+      };
+      expect(rawNode, caseId).toMatchObject({ backendDOMNodeId: image.backendDOMNodeId,
+        ignored: expected.ignored, role: { value: expected.role } });
+      expect(image.ignored, caseId).toBe(expected.ignored);
+      expect(image.role, caseId).toBe(expected.role);
+      expect(dom.attributes, caseId).toMatchObject(image.requestedAttributes);
+      expect(dom.tabIndexProperty, caseId).toBe(expected.acceptsFocus ? 0 : -1);
+      expect(dom.programmaticFocusAccepted, caseId).toBe(expected.acceptsFocus);
+      expect(dom.previousFocusRestored, caseId).toBe(true);
+      const axFocusable = rawNode.properties?.find(property => property.name === 'focusable')?.value.value ?? null;
+      if (expected.acceptsFocus) expect(axFocusable, caseId).toBe(true);
+      else expect(axFocusable, caseId).not.toBe(true);
+      if (expected.description === null) expect(rawNode, caseId).not.toHaveProperty('description');
+      else expect(rawNode, caseId).toHaveProperty('description.value', expected.description);
+      expect(image.computedDescription, caseId).toBe(expected.description);
+
+      const currentSourceId = await page.locator(image.selector).getAttribute('data-clearview-id');
+      expect(currentSourceId, caseId).toBe(dom.clearViewSourceId);
+      if (expected.ignored) {
+        // An absent raw name is different from a present computed empty string.
+        expect(rawNode, caseId).not.toHaveProperty('name');
+        expect(rawNode, caseId).toMatchObject({ ignoredReasons: expect.arrayContaining([
+          expect.objectContaining({ name: 'presentationalRole', value: expect.objectContaining({ value: true }) }),
+        ]) });
+        expect(image.computedName, caseId).toBeNull();
+        expect(currentSourceId, caseId).toBeNull();
+        expect(image.matchingImageFindings, caseId).toEqual([]);
+      } else {
+        expect(rawNode, caseId).toHaveProperty('name.value', '');
+        expect(image.computedName, caseId).toBe('');
+        expect(currentSourceId, caseId).toMatch(/^cv-\d+$/);
+        expect(image.matchingImageFindings, caseId).toHaveLength(1);
+        expect(image.matchingImageFindings[0], caseId).toMatchObject({
+          id: `WCAG-1.1.1-${currentSourceId}`, ruleId: 'WCAG-1.1.1',
+          clearviewId: currentSourceId, isAutoRepairable: false,
+        });
+      }
+      if (expected.description !== null) {
+        expect(dom.attributes.alt, caseId).toBe('');
+        expect(rawNode, caseId).toMatchObject({ name: { sources: expect.arrayContaining([
+          expect.objectContaining({ attribute: 'alt', value: expect.objectContaining({ value: '' }),
+            attributeValue: expect.objectContaining({ value: '' }) }),
+        ]) } });
+        if (expected.acceptsFocus) expect(dom.attributes.title, caseId).toBe(expected.description);
+        else expect(rawNode, caseId).toMatchObject({ properties: expect.arrayContaining([
+          expect.objectContaining({ name: 'describedby', value: expect.objectContaining({
+            value: 'presentation-description', relatedNodes: expect.arrayContaining([
+              expect.objectContaining({ idref: 'presentation-description' }),
+            ]),
+          }) }),
+        ]) });
+      }
+      additionalResults.push({ caseId, disposition: expected.ignored ? 'excluded' : 'manual', domId: dom.domId,
+        backendDOMNodeId: image.backendDOMNodeId, clearViewSourceId: currentSourceId,
+        ignored: image.ignored, role: image.role, nameFieldPresent: Object.hasOwn(rawNode, 'name'),
+        computedName: image.computedName, computedDescription: image.computedDescription, axFocusable,
+        tabIndexProperty: dom.tabIndexProperty, programmaticFocusAccepted: dom.programmaticFocusAccepted,
+        previousFocusRestored: dom.previousFocusRestored,
+        findingIds: image.matchingImageFindings.map(finding => finding.id) });
+    }
+    const additionalManualIds = additionalResults.filter(result => result.disposition === 'manual').map(result => result.caseId);
+    const additionalExcludedIds = additionalResults.filter(result => result.disposition === 'excluded').map(result => result.caseId);
+    expect(additionalManualIds).toHaveLength(8);
+    expect(additionalExcludedIds).toHaveLength(2);
+    const additionalPath = testInfo.outputPath('image-presentation-additional-regression.json');
+    await writeFile(additionalPath, JSON.stringify({
+      status: 'ADDITIONAL_IMAGE_POLICY_REGRESSION_PASSED', width,
+      observationsSha256: createHash('sha256').update(observationText).digest('hex'),
+      expectedBehaviorEvidence: { sourceRevision: '39a2ebc0304a6206515e0a4e8b3d60502e5a8c2d',
+        runId: 47310824875, jobId: 144965416407,
+        review: 'goal-cycle-195/IMAGE_POLICY_BROWSER_REVIEW.md' },
+      additionalCaseCount: additionalResults.length, additionalManualIds, additionalExcludedIds, additionalResults,
+      original24AcceptanceContractUnchanged: true,
+      scope: 'Only these ten independently reviewed C195 Chromium outcomes are asserted here: eight source-bound manual findings and two exclusions. Exact roles, absent versus empty names, descriptions and programmatic focus are checked. The original 24-case receipt remains separate. This does not establish complete role/catalog coverage or broader accessibility conformance.',
+      completeRoleOrAriaCatalogAcceptance: false, fullWcagOrAaaAcceptance: false,
+      screenReaderSpeechMeasured: false, sequentialKeyboardTabOrderMeasured: false, applyRestoreExercised: false,
+    }, null, 2));
+    await testInfo.attach('image-presentation-additional-regression', { path: additionalPath, contentType: 'application/json' });
   });
 }
