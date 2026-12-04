@@ -1,4 +1,12 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page, type TestInfo } from '@playwright/test';
+import { writeFile } from 'node:fs/promises';
+
+async function saveGeometry(testInfo: TestInfo, name: string, geometry: unknown) {
+  // CI retains test-results even when successful traces are discarded.
+  const evidencePath = testInfo.outputPath(name);
+  await writeFile(evidencePath, JSON.stringify(geometry, null, 2));
+  await testInfo.attach(name, { path: evidencePath, contentType: 'application/json' });
+}
 
 async function sourceState(page: Page) {
   return page.getByTestId('portal-root').evaluate(root => ({
@@ -73,7 +81,7 @@ for (const viewport of [{ width: 640, height: 360 }, { width: 320, height: 360 }
         if (originalStyle === null) await expect(source).not.toHaveAttribute('style');
         else await expect(source).toHaveAttribute('style', originalStyle);
         const geometry = await sourceGeometry(page, sourceId!);
-        await testInfo.attach(`located-source-${attempt + 1}.json`, { body: JSON.stringify(geometry, null, 2), contentType: 'application/json' });
+        await saveGeometry(testInfo, `located-source-${attempt + 1}.json`, geometry);
         await page.screenshot({ path: testInfo.outputPath(`located-source-${attempt + 1}.png`), fullPage: false, caret: 'initial' });
         expect.soft(geometry.visible, 'The actual bound source must remain inside the viewport and clipping ancestors after Locate settles.').toBe(true);
         expect.soft(geometry.centerHit?.targetOrChild, 'The actual source center must not be covered by another element.').toBe(true);
@@ -90,7 +98,7 @@ for (const viewport of [{ width: 640, height: 360 }, { width: 320, height: 360 }
             centerHit: button.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)),
             fontSize: parseFloat(getComputedStyle(button).fontSize) };
         });
-        await testInfo.attach(`return-control-${attempt + 1}.json`, { body: JSON.stringify(returnGeometry, null, 2), contentType: 'application/json' });
+        await saveGeometry(testInfo, `return-control-${attempt + 1}.json`, returnGeometry);
         expect.soft(returnGeometry.visible, 'The return control must be visible while the located source is visible.').toBe(true);
         expect.soft(returnGeometry.centerHit, 'The return control must be reachable without scrolling or being covered.').toBe(true);
         expect(returnGeometry.rect.height).toBeGreaterThanOrEqual(44);
@@ -113,7 +121,7 @@ for (const viewport of [{ width: 640, height: 360 }, { width: 320, height: 360 }
             viewport: { width: innerWidth, height: innerHeight }, focused: document.activeElement === button,
             outline: getComputedStyle(button).outline, outlineOffset: getComputedStyle(button).outlineOffset,
             scrollY, inspectorScrollTop: document.querySelector('.hud-scroll')?.scrollTop }));
-          await testInfo.attach(`returned-opener-${attempt + 1}.json`, { body: JSON.stringify(returned, null, 2), contentType: 'application/json' });
+          await saveGeometry(testInfo, `returned-opener-${attempt + 1}.json`, returned);
         }
       }
     });
