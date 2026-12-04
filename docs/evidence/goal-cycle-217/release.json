@@ -205,6 +205,29 @@
     "completedSteps": 4,
     "terminalOutcomeClaimed": false
   },
+  "mainFollowUpTerminal": {
+    "observedAt": "2026-12-04T23:04:11.218265+00:00",
+    "runId": 47441746891,
+    "jobId": 145420964723,
+    "sourceRevision": "a292432f6c2308d9fa5d27c429aed83109ac5a74",
+    "branch": "main",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "completedSteps": 28,
+    "successfulSteps": 28,
+    "jobCompletedAt": "2026-12-04T23:03:10Z",
+    "reviewScope": "Provider metadata only; earlier pending snapshot retained.",
+    "additionalJobLogAudit": false,
+    "additionalArtifactAudit": false,
+    "additionalTestCountAudit": false,
+    "additionalImageAudit": false,
+    "metadataSha256": {
+      "run.json": "e4e4afbedd0015f347988c4e4d4aa44afcd94d43bf1fb524fbb487446482096e",
+      "jobs.json": "bfdd29f5971987d2d9218d2bee7def286533dee98276975997bd9299551b5358",
+      "observation.json": "d6ea35c269d920efb7bdafe67a75109da57cada8671fe2e27e994ec799fc5619"
+    }
+  },
   "loadingSiteDiagnostic": {
     "dispatchAcceptedAt": "2026-12-04T22:51:18.457272+00:00",
     "dispatchResponseStatus": 204,
