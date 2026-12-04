@@ -1,0 +1,47 @@
+name: Loading-page extension diagnostic
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  loading-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.sha }}
+      - name: Verify exact workflow source
+        shell: bash
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Observe one explicit loading-page Scan
+        shell: bash
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          mkdir -p work/extension-loading-site
+          timeout --signal=TERM --kill-after=15s 180s node tests/browser/extension-loading-site.mjs 2>&1 | tee work/extension-loading-site/ci-run.log
+      - name: Retain diagnostic evidence including refusals and failures
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: loading-site-evidence
+          if-no-files-found: warn
+          retention-days: 7
+          path: |
+            work/extension-loading-site/*/receipt.json
+            work/extension-loading-site/*/transport.json
+            work/extension-loading-site/*/observations.json
+            work/extension-loading-site/*/panel-native.png
+            work/extension-loading-site/*/source.png
+            work/extension-loading-site/ci-run.log

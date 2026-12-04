@@ -777,7 +777,7 @@ export function SidePanelApp() {
   const visibleNotice = hasLoadingAnnouncement ? notice.slice(0, -(PAGE_LOADING_NOTE.length + 1)) : notice;
 
   return <div className="panel">
-    <header className="brand"><div className="brand-mark"><ClearViewMark /></div><div><h1>ClearView Assistant</h1><p>Understand this page. Keep your choice.</p><p className="installed-build">Installed build <span data-testid="installed-build-id">{installedBuild() ?? 'unavailable'}</span></p></div></header>
+    <header className="brand"><div className="brand-mark"><ClearViewMark /></div><div><h1>ClearView Assistant</h1><p>Understand this page. Keep your choice.</p></div></header>
     <main>
       <section className="page-context" aria-label="Current page"><strong title={tab?.title}>{tab?.title || (error ? 'Page unavailable' : boundToPage ? 'Finding the original page…' : 'Finding your active tab…')}</strong><span className="host"><LockKeyhole size={16} aria-hidden="true" />{tab && !tab.url ? 'Page address unavailable' : hostname(tab?.url)}</span></section>
       {tab && !tab.url && !error && <p className="page-access-help source-return-help">{pageAccessHelp}</p>}
@@ -802,6 +802,7 @@ export function SidePanelApp() {
             <a className="install-guide-link" href="https://clearview-brown.vercel.app/?view=install" target="_blank" rel="noopener noreferrer" aria-describedby="install-guide-new-tab">Install or update ClearView</a>
             <p><span id="install-guide-new-tab">Opens in a new tab.</span> Downloading alone does not update an unpacked extension. The guide explains how to replace its files and reload it.</p>
           </div>
+          <p className="installed-build">Installed build <span data-testid="installed-build-id">{installedBuild() ?? 'unavailable'}</span></p>
         </div>
       </details>
       {report && <p className="scan-snapshot"><strong>Scanned at <time dateTime={report.timestamp}>{new Date(report.timestamp).toLocaleTimeString()}</time>.</strong> {stale ? 'Scan again before using these results. The page’s current state is unknown.' : 'This report does not update automatically. Scan again after the page changes.'}</p>}
