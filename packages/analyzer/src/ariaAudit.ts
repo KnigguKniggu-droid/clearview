@@ -1,4 +1,4 @@
-import { accessibleName, elements, finding, hasControlLabel, isVisible, styleOf, withAccessibleNameProposal } from './dom';
+import { accessibleName, elements, finding, hasControlLabel, hasImageTextAlternative, isVisible, styleOf, withAccessibleNameProposal } from './dom';
 import type { AuditFinding, AuditRoot } from './types';
 
 const nativeControlSelector = 'button, a[href], area[href], input:not([type="hidden"]), select, textarea, summary, label';
@@ -74,7 +74,7 @@ export function auditAria(root: AuditRoot, targets?: HTMLElement[]): AuditFindin
       }
     }
     if (element.tabIndex>0) findings.push(finding(element,'WCAG-2.4.3','accessibility','warning','Focus order overrides the page order','A positive tabindex moves this element ahead of natural keyboard order.',"Optional page change: put this control in the page's normal Tab order. Check the order with Tab and Shift+Tab.",true));
-    if (tag==='IMG' && !element.hasAttribute('alt') && !['presentation','none'].includes(element.getAttribute('role') ?? '')) findings.push(finding(element,'WCAG-1.1.1','accessibility','warning','Image has no text alternative','The image has no alt attribute. Its purpose requires human review.','The site author must add a meaningful alternative or mark the image decorative.',false));
+    if (tag==='IMG' && !['presentation','none'].includes(element.getAttribute('role') ?? '') && !hasImageTextAlternative(element)) findings.push(finding(element,'WCAG-1.1.1','accessibility','warning',"Check this image's text alternative",'ClearView did not find a supported text alternative. The image’s purpose requires human review.','The site author should provide a meaningful text alternative or mark the image decorative.',false));
   }
   return findings;
 }
