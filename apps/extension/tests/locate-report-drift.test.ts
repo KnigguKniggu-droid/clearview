@@ -184,7 +184,7 @@ describe('real Locate preflight for an excluded historical amount', () => {
     try {
       const refused = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken,
         reportId: scan.reportId, clearviewId: historical.clearviewId });
-      expect(refused).toMatchObject({ ok: false, code: 'STALE_REPORT' });
+      expect(refused).toMatchObject({ ok: false, code: 'STALE_REPORT', locateStale: { phase: 'before-highlight', category: 'automatic-evidence' } });
       expect(refused).not.toHaveProperty('report');
       expect(refused).not.toHaveProperty('reportId');
       expect(reports).toHaveLength(2); // Only the first preflight ran; no post-highlight scan.

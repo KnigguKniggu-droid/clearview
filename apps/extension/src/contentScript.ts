@@ -1,7 +1,7 @@
 import { accessibleName, applySafeMode, CLIPPED_SOURCE_MESSAGE, highlightElement, isSourceProvablyClipped, resolvePriceChoice, revertSafeMode, scanDocument } from '@clearview/analyzer';
 import type { AuditReport, FinancialCommitment, RepairSnapshot } from '@clearview/analyzer';
 import { isGuardRequest, PAGE_LOADING_NOTE } from './protocol';
-import type { GuardResponse, OperationResult } from './protocol';
+import type { GuardResponse, LocateStaleDiagnostic, OperationResult } from './protocol';
 
 // Compare the evidence the user reviewed, not volatile countdown copy or scores.
 // This preflight never becomes the report used for mutation.
@@ -19,6 +19,22 @@ function locateSignature(report: AuditReport): string {
     repairState: report.repairState,
     repairSummary: report.repairSummary,
   });
+}
+
+// Explain an already-established mismatch using only the exact serialized
+// components above. This optional label never determines whether Locate fails.
+function locateMismatchCategory(currentSignature: string, acceptedSignature: string): LocateStaleDiagnostic['category'] | undefined {
+  try {
+    const current = JSON.parse(currentSignature) as { evidence: string; safeModeActive: boolean; repairState: unknown; repairSummary: unknown };
+    const accepted = JSON.parse(acceptedSignature) as typeof current;
+    const currentEvidence = JSON.parse(current.evidence) as { repairs: unknown; prices: unknown };
+    const acceptedEvidence = JSON.parse(accepted.evidence) as typeof currentEvidence;
+    if (JSON.stringify(currentEvidence.repairs) !== JSON.stringify(acceptedEvidence.repairs)) return 'automatic-evidence';
+    if (JSON.stringify(currentEvidence.prices) !== JSON.stringify(acceptedEvidence.prices)) return 'price-evidence';
+    if (current.safeModeActive !== accepted.safeModeActive || JSON.stringify(current.repairState) !== JSON.stringify(accepted.repairState)
+      || JSON.stringify(current.repairSummary) !== JSON.stringify(accepted.repairSummary)) return 'repair-state';
+  } catch { /* A diagnostic failure must not replace or weaken the stale refusal. */ }
+  return undefined;
 }
 
 type OptionEvidence = { findingId: string; item: FinancialCommitment; source: HTMLElement; checkbox: HTMLInputElement; sourceText: string };
@@ -112,7 +128,7 @@ if (!guardWindow.__clearviewGuardInstalled) {
           // Another inspector can replace the accepted report on this document.
           // Locate must not adopt that report while retaining the caller's review.
           if (!lastReport || message.reportId !== reportId) {
-            sendResponse({ ok: false, code: 'STALE_REPORT', error: 'This report does not match the latest scan. Scan this page again before locating a source or using these results.' });
+            sendResponse({ ok: false, code: 'STALE_REPORT', error: 'This report does not match the latest scan. Scan this page again before locating a source or using these results.', locateStale: { phase: 'before-highlight', category: 'report-identity' } });
             return;
           }
           if (!lastReport?.findings.some(item => item.clearviewId === message.clearviewId) && !lastReport?.financialCommitments.some(item => item.clearviewId === message.clearviewId)) {
@@ -126,10 +142,18 @@ if (!guardWindow.__clearviewGuardInstalled) {
           const findingSource = lastReport!.findings.some(item => item.clearviewId === sourceId);
           const binding = findingSources.get(sourceId);
           const sourceChanged = () => findingSource && (!binding || uniqueSource(sourceId) !== binding.element || accessibleName(binding.element) !== binding.name);
-          const changed = () => sourceChanged() || location.href !== reportUrl || locateSignature(scanDocument(document)) !== locateSignature(lastReport!);
+          const changed = (): { stale: boolean; category?: LocateStaleDiagnostic['category'] } => {
+            if (sourceChanged()) return { stale: true, category: 'source-binding' };
+            if (location.href !== reportUrl) return { stale: true, category: 'url' };
+            const currentSignature = locateSignature(scanDocument(document));
+            const acceptedSignature = locateSignature(lastReport!);
+            const stale = currentSignature !== acceptedSignature;
+            return { stale, category: stale ? locateMismatchCategory(currentSignature, acceptedSignature) : undefined };
+          };
           const staleResponse = { ok: false, code: 'STALE_REPORT', error: 'The page changed after this scan. Scan page again before locating a source or using these results.' } as const;
-          if (changed()) {
-            sendResponse(staleResponse);
+          const before = changed();
+          if (before.stale) {
+            sendResponse(before.category ? { ...staleResponse, locateStale: { phase: 'before-highlight', category: before.category } } : staleResponse);
             return;
           }
           if (isSourceProvablyClipped(document, sourceId)) {
@@ -141,8 +165,9 @@ if (!guardWindow.__clearviewGuardInstalled) {
           // queued reactions settle before checking; keep the operation locked
           // and the reviewed report unchanged through this microtask checkpoint.
           await Promise.resolve();
-          if (changed()) {
-            sendResponse(staleResponse);
+          const after = changed();
+          if (after.stale) {
+            sendResponse(after.category ? { ...staleResponse, locateStale: { phase: 'after-highlight', category: after.category } } : staleResponse);
             return;
           }
         }

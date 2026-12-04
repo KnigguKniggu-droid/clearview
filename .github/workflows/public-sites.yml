@@ -6,6 +6,7 @@ on:
       - codex/review-command-semantics-c182
     paths:
       - tests/browser/extension-sites.mjs
+      - scripts/locate-diagnostic.mjs
       - .github/workflows/public-sites.yml
   workflow_dispatch:
 permissions:

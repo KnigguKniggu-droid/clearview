@@ -12,6 +12,10 @@ export interface GuardRequest {
   clearviewId?: string;
   findingIds?: string[];
 }
+export type LocateStaleDiagnostic = {
+  phase: 'before-highlight' | 'after-highlight';
+  category: 'report-identity' | 'source-binding' | 'url' | 'automatic-evidence' | 'price-evidence' | 'repair-state';
+};
 export type GuardResponse = {
   ok: true;
   documentToken: string;
@@ -23,7 +27,8 @@ export type GuardResponse = {
   operation?: OperationResult;
   selectedMonthlyOptionIds: string[];
   removedMonthlyOptionIds: string[];
-} | { ok: false; error: string; code?: 'STALE_REPORT' | 'PAGE_CHANGED' | 'PAGE_NOT_READY' | 'SOURCE_CLIPPED' };
+} | { ok: false; error: string; code: 'STALE_REPORT'; locateStale?: LocateStaleDiagnostic }
+  | { ok: false; error: string; code?: 'PAGE_CHANGED' | 'PAGE_NOT_READY' | 'SOURCE_CLIPPED'; locateStale?: never };
 
 export function isGuardRequest(value: unknown): value is GuardRequest {
   if (typeof value !== 'object' || value === null) return false;

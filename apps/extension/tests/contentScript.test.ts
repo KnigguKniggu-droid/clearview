@@ -668,7 +668,7 @@ describe('extension boundary', () => {
     armed = true;
     const result = await request({ source: 'clearview-panel', action: 'locate', documentToken: scan.documentToken, reportId: scan.reportId, clearviewId: finding.clearviewId });
     expect(armed).toBe(false);
-    expect(result).toMatchObject({ ok: false, code: 'STALE_REPORT' });
+    expect(result).toMatchObject({ ok: false, code: 'STALE_REPORT', locateStale: { phase: 'after-highlight', category: 'source-binding' } });
     expect(document.querySelector<HTMLElement>(tag)!.tabIndex).toBe(2);
   });
 
@@ -761,7 +761,8 @@ describe('extension boundary', () => {
     armed = true;
     const located = await request({ source: 'clearview-panel', action: 'locate', documentToken: apply.documentToken, reportId: apply.reportId, clearviewId: source.dataset.clearviewId });
     expect(armed).toBe(false);
-    expect(located).toMatchObject({ ok: false, code: 'STALE_REPORT' });
+    const category = { recheck: 'automatic-evidence', price: 'price-evidence', url: 'url', 'form-action': 'repair-state' }[change];
+    expect(located).toMatchObject({ ok: false, code: 'STALE_REPORT', locateStale: { phase: 'after-highlight', category } });
     expect(apply.report.repairState).toBe('active');
     expect(apply.report.summary.totalRecurringMonthly).toBe(0);
   });

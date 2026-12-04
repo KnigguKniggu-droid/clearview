@@ -18,6 +18,11 @@ const log = [];
 const sleep = ms => new Promise(done => setTimeout(done, ms));
 function note(value) { log.push(value); console.log(value); }
 function check(name, passed, details = {}) { receipt.checks.push({ name, passed: Boolean(passed), ...details }); note(`${passed ? 'PASS' : 'FAIL'} ${name}`); }
+function exactStaleDiagnostic(value, phase, category) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value)
+    && Object.keys(value).sort().join('|') === 'category|phase'
+    && value.phase === phase && value.category === category;
+}
 async function until(callback, label) {
   for (let i = 0; i < 120; i++) { if (await callback()) return; await sleep(100); }
   throw new Error(`Timed out waiting for ${label}`);
@@ -525,6 +530,8 @@ try {
         && probe.staleLocate.ok === false && probe.staleLocate.code === 'STALE_REPORT'
         && probe.staleHighlight.sameSource && !probe.staleHighlight.overflow
         && probe.staleHighlight.events.length === 0 && probe.staleHighlight.finalStyle === probe.locateBefore.style);
+      requireReport('old A refusal reports only its existing report-identity boundary',
+        exactStaleDiagnostic(probe.staleLocate.locateStale, 'before-highlight', 'report-identity'));
       requireReport('panel retains A as historical without adopting B or changing the selection',
         probe.staleView.timestamp === probe.scanA.report.timestamp && probe.staleView.timestamp !== scanB.report.timestamp
         && /Previous scan/.test(probe.staleView.heading ?? '') && /Previous review/.test(probe.staleView.reviewHeading ?? '')
@@ -561,7 +568,7 @@ try {
       const last = probe.messages.at(-1);
       probe.sourceAfter = await sourceState(); probe.documentAfter = await identity(); probe.markupAfter = await source.locator('body').innerHTML();
       requireReport('fresh Locate preserves C and exact target after real pulse cleanup',
-        probe.freshLocate.ok && probe.freshLocate.reportId === probe.scanC.reportId
+        probe.freshLocate.ok && !Object.hasOwn(probe.freshLocate, 'locateStale') && probe.freshLocate.reportId === probe.scanC.reportId
         && probe.freshLocate.documentToken === probe.scanC.documentToken && probe.freshLocate.url === probe.scanC.url
         && same(probe.freshLocate.report, probe.scanC.report) && probe.freshHighlight.sameSource && !probe.freshHighlight.overflow
         && probe.freshHighlight.finalStyle === probe.locateBefore.style
@@ -615,7 +622,7 @@ try {
     if (!applied.ok || initialState.first || !initialState.label) throw new Error(`Fixture apply did not establish both checkbox and label repairs: ${JSON.stringify({ applied, initialState })}`);
     check(`${mutation}: applied receipt records zero monthly and retains an owned label`, applied.report.summary.totalRecurringMonthly === 0 && applied.report.safeModeActive && Boolean(initialState.label));
     const unchanged = await locateFirstExtra(applied.report);
-    check(`${mutation}: unchanged Locate preserves report ID and exact report data`, unchanged.ok && unchanged.reportId === applied.reportId && JSON.stringify(unchanged.report) === JSON.stringify(applied.report));
+    check(`${mutation}: unchanged Locate preserves report ID and exact report data`, unchanged.ok && !Object.hasOwn(unchanged, 'locateStale') && unchanged.reportId === applied.reportId && JSON.stringify(unchanged.report) === JSON.stringify(applied.report));
     // Let the earlier pulse expire before arming the host callback.
     await sleep(1600);
     await source.locator(mutation === 'recheck' ? '#host-recheck' : mutation === 'price' ? '#change-price' : '#arm-outline-callback').click();
@@ -625,7 +632,10 @@ try {
     const hostState = await sourceState();
     if (mutation === 'outline-callback') check('Real custom-element outline callback rechecks the option once', hostState.outlineCallbackCount === 1 && hostState.first, { hostState });
     const staleUI = await panelState();
-    check(`${mutation}: changed evidence is rejected by Locate`, located.ok === false && located.code === 'STALE_REPORT', { response: { ok: located.ok, code: located.code, reportId: located.reportId } });
+    check(`${mutation}: changed evidence is rejected by Locate`, located.ok === false && located.code === 'STALE_REPORT', { response: { ok: located.ok, code: located.code, reportId: located.reportId, locateStale: located.locateStale } });
+    check(`${mutation}: refusal reports only the actual guard phase and first changed category`, exactStaleDiagnostic(located.locateStale,
+      mutation === 'outline-callback' ? 'after-highlight' : 'before-highlight',
+      mutation === 'price' ? 'price-evidence' : 'automatic-evidence'), { locateStale: located.locateStale });
     check(`${mutation}: old zero receipt is visibly historical with Rescan recovery`, staleUI.recovery && /Previous scan/.test(staleUI.heading ?? '') && /last scan/.test(staleUI.scope ?? '') && /last scan/.test(staleUI.totals[0] ?? '') && /last scan/.test(staleUI.totals[2] ?? '') && !/Restore Original Page/.test(staleUI.restore ?? ''), { staleUI });
     check(`${mutation}: stale Locate dispatches no option events or transaction`, JSON.stringify((await sourceState()).events) === JSON.stringify(before.events) && (await sourceState()).submissions === 0);
     await screenshot(`applied-${mutation}-locate`);

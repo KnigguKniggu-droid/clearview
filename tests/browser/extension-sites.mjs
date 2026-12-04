@@ -4,6 +4,7 @@ import { chromium } from '@playwright/test';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { extensionIdentity, readExtensionFiles } from '../../scripts/extension-identity.mjs';
+import { projectLocateStale } from '../../scripts/locate-diagnostic.mjs';
 
 // One navigation per site. Scan assigns source IDs; Locate briefly highlights.
 // No Apply/Restore, repairs, transactions, submissions or permission changes.
@@ -364,6 +365,10 @@ try {
           await click(selector);
           locate = await until(() => panel.evaluate(`globalThis.clearviewRecordedMessages.slice(${locateStart}).find(call => call.request.action === 'locate' && call.complete)`), 'Locate request/response');
           Object.assign(result.locate, { request: locate.request, responseOk: locate.response?.ok, code: locate.response?.code, error: locate.error ?? locate.response?.error });
+          // A bound category is diagnostic-only. Keep the raw error and refusal;
+          // it does not establish a cause or turn NOT_VERIFIED into success.
+          const staleDiagnostic = projectLocateStale({ call: locate, scanCall, sourceTabId: result.chromeTabId });
+          if (staleDiagnostic) result.locate.staleDiagnostic = staleDiagnostic;
           if (locate.error || !locate.response?.ok) {
             if (['STALE_REPORT', 'PAGE_CHANGED'].includes(locate.response?.code)) result.unverifiedReason = 'Locate returned STALE_REPORT/PAGE_CHANGED; source delta was not isolated; no rescan attempted';
             throw new Error(locate.error ?? locate.response?.error ?? 'Invalid Locate response');
