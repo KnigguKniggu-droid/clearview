@@ -20,6 +20,13 @@ type ReportState = { tabId: number; documentToken: string; reportId: string; url
 type PendingExportReveal = PendingFocus & { result: ReportState; attempt: number; message: string };
 type LocateError = { message: string; pending: PendingLocate; result: ReportState };
 type LocateFeedbackProps = { locateError: LocateError | null; errorMessage: RefObject<HTMLParagraphElement | null> };
+type TabStatusUpdate = { id: number; status: TabInfo['status'] };
+function withLatestTabStatus(tab: TabInfo, before: TabStatusUpdate | null, latest: TabStatusUpdate | null): TabInfo {
+  if (before === latest) return tab;
+  // An event can overtake its lookup reply. Before the initial tab is known,
+  // an event for another tab makes that reply's status uncertain, not complete.
+  return { ...tab, status: latest?.id === tab.id ? latest.status : undefined };
+}
 const filters: { value: Filter; label: string }[] = [
   { value: 'all', label: 'All issues' }, { value: 'money', label: 'Charges & choices' },
   { value: 'readability', label: 'Reading & controls' }
@@ -259,6 +266,7 @@ export function SidePanelApp() {
   const exportActions = useRef<HTMLDivElement>(null);
   const tabId = useRef<number | null>(initialSourceId);
   const tabWindowId = useRef<number | null>(null);
+  const tabStatusUpdate = useRef<TabStatusUpdate | null>(null);
   const reviewRegion = useRef<HTMLElement>(null);
   const primaryAction = useRef<HTMLButtonElement>(null);
   const scanAction = useRef<HTMLButtonElement>(null);
@@ -511,11 +519,12 @@ export function SidePanelApp() {
       // must still invalidate its pending snapshot. Activation supplies its new ID.
       tabId.current = sourceId;
       try {
+        const statusBeforeLookup = tabStatusUpdate.current;
         const next = await beforeDeadline(activeTab(), Date.now() + 15000);
         if (!disposed && request === epoch.current) {
           tabId.current = next.id;
           tabWindowId.current = next.windowId ?? null;
-          setTab(next);
+          setTab(withLatestTabStatus(next, statusBeforeLookup, tabStatusUpdate.current));
         }
       } catch (failure) {
         if (!disposed && request === epoch.current) setError(friendlyError(failure));
@@ -537,12 +546,19 @@ export function SidePanelApp() {
       void updateTab(false, null, activeInfo.tabId);
     };
     const onUpdated = (id: number, change: chrome.tabs.TabChangeInfo) => {
+      const hasStatus = Object.hasOwn(change, 'status');
+      const status = change.status === 'loading' || change.status === 'complete' ? change.status : undefined;
+      if (hasStatus && (tabId.current === null || id === tabId.current)) {
+        tabStatusUpdate.current = { id, status };
+      }
       if (id !== tabId.current) return;
       if (change.status === 'loading' || change.url) void updateTab(true);
-      else if (typeof change.title === 'string') {
+      else if (hasStatus || typeof change.title === 'string') {
         // Navigation can expose the URL as its temporary title. A later title
         // update is metadata only; it must not discard a review or its consent.
-        setTab(current => current?.id === id ? { ...current, title: change.title || 'Selected page' } : current);
+        setTab(current => current?.id === id ? { ...current,
+          ...(typeof change.title === 'string' ? { title: change.title || 'Selected page' } : {}),
+          ...(hasStatus ? { status } : {}) } : current);
       }
     };
     const onRemoved = (id: number) => { if (id === tabId.current) void updateTab(true); };
@@ -578,6 +594,7 @@ export function SidePanelApp() {
     let mutationDispatched = false;
     let knownStaleFailure = false;
     try {
+      const statusBeforeLookup = tabStatusUpdate.current;
       const current = await beforeDeadline(activeTab(), deadline);
       if (requestEpoch !== epoch.current) return;
       if (action !== 'scan' && (!result || current.id !== result.tabId || current.url !== result.url)) {
@@ -593,7 +610,7 @@ export function SidePanelApp() {
       }
       tabId.current = current.id;
       tabWindowId.current = current.windowId ?? null;
-      setTab(current);
+      setTab(withLatestTabStatus(current, statusBeforeLookup, tabStatusUpdate.current));
       if (action === 'scan') {
         await beforeDeadline(chrome.scripting.executeScript({ target: { tabId: current.id }, files: ['contentScript.js'], injectImmediately: true }), deadline);
       }
@@ -603,6 +620,7 @@ export function SidePanelApp() {
       mutationDispatched = action === 'apply' || action === 'revert';
       const response = await beforeDeadline(chrome.tabs.sendMessage<GuardRequest, GuardResponse>(current.id, message), deadline);
       if (requestEpoch !== epoch.current) return;
+      const statusBeforeConfirmation = tabStatusUpdate.current;
       const confirmed = await beforeDeadline(activeTab(), deadline);
       if (requestEpoch !== epoch.current) return;
       if (confirmed.id !== current.id) {
@@ -641,7 +659,7 @@ export function SidePanelApp() {
         setStale(false);
         setOperation(response.operation);
       }
-      setTab({ ...current, title: response.title || current.title, url: response.url });
+      setTab(withLatestTabStatus({ ...current, status: confirmed.status, title: response.title || current.title, url: response.url }, statusBeforeConfirmation, tabStatusUpdate.current));
       if (action === 'locate') {
         setLocatedId(clearviewId ?? null);
         const selectedCharge = context && response.report.financialCommitments.find(item => item.id === context.commitmentId && item.clearviewId === clearviewId);
@@ -754,6 +772,7 @@ export function SidePanelApp() {
   const sourceHint = boundToPage ? `Select the ${hostname(tab?.url)} tab if it does not open automatically.` : undefined;
   const scanActionLabel = stale || report ? 'Scan this page again' : boundToPage ? 'Scan this page' : 'Scan active tab';
   const displayedScanLabel = busy ? 'Checking this page…' : !tab ? 'Scan unavailable' : scanActionLabel;
+  const loadingHintId = tab?.status === 'loading' && !busy ? 'page-loading-hint' : undefined;
   const hasLoadingAnnouncement = notice.endsWith(` ${PAGE_LOADING_NOTE}`);
   const visibleNotice = hasLoadingAnnouncement ? notice.slice(0, -(PAGE_LOADING_NOTE.length + 1)) : notice;
 
@@ -764,7 +783,8 @@ export function SidePanelApp() {
       {tab && !tab.url && !error && <p className="page-access-help source-return-help">{pageAccessHelp}</p>}
       {boundToPage && !popup && <p className="source-return-help">This inspector stays with {tab?.url ? hostname(tab.url) : 'the page where you opened ClearView'}. Find on Page brings its tab forward when possible. To inspect another page, click its ClearView toolbar icon.</p>}
       {popup && <p className="popup-help">This inspector closes when you return to the page. Reopen ClearView and scan to continue or restore changes.</p>}
-      <button ref={scanAction} className="scan-button" disabled={busy || !tab} onClick={event => scanFromButton(event.currentTarget)}><ScanLine size={20} aria-hidden="true" />{displayedScanLabel}{report && !busy && <RefreshCw size={16} aria-hidden="true" />}</button>
+      <button ref={scanAction} className="scan-button" disabled={busy || !tab} aria-describedby={loadingHintId} onClick={event => scanFromButton(event.currentTarget)}><ScanLine size={20} aria-hidden="true" />{displayedScanLabel}{report && !busy && <RefreshCw size={16} aria-hidden="true" />}</button>
+      {loadingHintId && <p id={loadingHintId} className="page-loading-hint source-return-help">This page is still loading. Wait for it to finish for a more complete scan.</p>}
       <details className="how-to-help">
         <summary>How to use ClearView</summary>
         <div className="help-content">

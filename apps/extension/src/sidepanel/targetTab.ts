@@ -1,4 +1,4 @@
-export type TabInfo = { id: number; windowId?: number; title: string; url?: string };
+export type TabInfo = { id: number; windowId?: number; title: string; url?: string; status?: 'loading' | 'complete' };
 
 export async function inspectionTab(search = window.location.search): Promise<TabInfo> {
   const target = new URLSearchParams(search).get('targetTabId');
@@ -13,5 +13,6 @@ export async function inspectionTab(search = window.location.search): Promise<Ta
     [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   }
   if (typeof tab?.id !== 'number') throw new Error('No active tab was found. Open a webpage and try again.');
-  return { id: tab.id, windowId: tab.windowId, title: tab.title || 'Selected page', url: tab.url };
+  return { id: tab.id, windowId: tab.windowId, title: tab.title || 'Selected page', url: tab.url,
+    ...(tab.status === 'loading' || tab.status === 'complete' ? { status: tab.status } : {}) };
 }

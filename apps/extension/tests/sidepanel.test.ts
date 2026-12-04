@@ -44,6 +44,135 @@ afterEach(async () => {
 });
 async function click(selector: string) { await act(async () => { (document.querySelector(selector) as HTMLElement).click(); }); }
 
+const c208LoadingHint = 'This page is still loading. Wait for it to finish for a more complete scan.';
+
+it.each(['active', 'bound', 'popup'] as const)('C208 explains known loading before an explicit Scan in %s mode', async mode => {
+  const bound = mode !== 'active';
+  window.history.replaceState(null, '', bound ? '/?targetTabId=17' + (mode === 'popup' ? '&presentation=popup' : '') : '/');
+  const tab = { id: bound ? 17 : 1, windowId: 1, title: 'Loading page', url: 'https://example.test/checkout', status: 'loading' } as chrome.tabs.Tab;
+  chrome.tabs.get = vi.fn().mockResolvedValue(tab);
+  vi.mocked(chrome.tabs.query).mockResolvedValue([tab]);
+  sendMessage.mockClear(); vi.mocked(chrome.scripting.executeScript).mockClear();
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'c208-initial-' + mode })); });
+  const hint = document.querySelector('.page-loading-hint');
+  const scan = document.querySelector<HTMLButtonElement>('.scan-button')!;
+  expect(hint?.textContent).toBe(c208LoadingHint);
+  expect(hint?.closest('[role="alert"],[aria-live],.error')).toBeNull();
+  expect(scan.getAttribute('aria-describedby')).toBe(hint?.id);
+  expect(scan.disabled).toBe(false);
+  expect(scan.textContent).toBe(bound ? 'Scan this page' : 'Scan active tab');
+  expect(document.querySelector('.loading-snapshot,#summary-title')).toBeNull();
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+});
+
+it.each([undefined, 'complete', 'unloaded', 'unexpected'])('C208 does not invent a loading hint for status %s', async status => {
+  vi.mocked(chrome.tabs.query).mockResolvedValue([{ id: 1, windowId: 1, title: 'Page', url: 'https://example.test/checkout', status } as chrome.tabs.Tab]);
+  sendMessage.mockClear(); vi.mocked(chrome.scripting.executeScript).mockClear();
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'c208-unknown-' + status })); });
+  expect(document.querySelector('.page-loading-hint')).toBeNull();
+  expect(document.querySelector('.scan-button')?.hasAttribute('aria-describedby')).toBe(false);
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')!.disabled).toBe(false);
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+});
+
+it.each(['complete', 'unloaded', 'unexpected'])('C208 status %s changes metadata only and retains a partial scan and explicit review choices', async status => {
+  vi.mocked(chrome.tabs.query).mockResolvedValue([{ id: 1, windowId: 1, title: 'Page', url: 'https://example.test/checkout', status: 'loading' } as chrome.tabs.Tab]);
+  sendMessage.mockResolvedValue({ ...response(), pageLoading: true });
+  await click('.scan-button');
+  await click('.safe-button');
+  await click('[data-rule="DP-001"] input');
+  const heading = document.querySelector('#summary-title')?.textContent;
+  const snapshot = document.querySelector('.loading-snapshot')?.textContent;
+  const totals = document.querySelector('.totals')?.textContent;
+  const notice = document.querySelector('.notice')?.textContent;
+  const updated = vi.mocked(chrome.tabs.onUpdated.addListener).mock.calls.at(-1)![0];
+  sendMessage.mockClear(); vi.mocked(chrome.scripting.executeScript).mockClear();
+  await act(async () => { updated(99, { status: 'complete' }, { id: 99 } as chrome.tabs.Tab); });
+  expect(document.querySelector('.page-loading-hint')?.textContent).toBe(c208LoadingHint);
+  await act(async () => { updated(1, { title: 'Renamed page' }, { id: 1 } as chrome.tabs.Tab); });
+  expect(document.querySelector('.page-loading-hint')?.textContent).toBe(c208LoadingHint);
+  await act(async () => { updated(1, { status, title: 'Finished page' }, { id: 1 } as chrome.tabs.Tab); });
+  expect(document.querySelector('.page-loading-hint')).toBeNull();
+  expect(document.querySelector('.page-context strong')?.textContent).toBe('Finished page');
+  expect(document.querySelector('#summary-title')?.textContent).toBe(heading);
+  expect(document.querySelector('.loading-snapshot')?.textContent).toBe(snapshot);
+  expect(snapshot).toContain('The page was still loading when scanned.');
+  expect(document.querySelector('.totals')?.textContent).toBe(totals);
+  expect(document.querySelector('.notice')?.textContent).toBe(notice);
+  expect(document.querySelector<HTMLElement>('#change-review')?.hidden).toBe(false);
+  expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')?.checked).toBe(true);
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+});
+
+it.each([false, true])('C208 a completion event supersedes older pending initial lookup metadata (bound=%s)', async bound => {
+  if (bound) window.history.replaceState(null, '', '/?targetTabId=17');
+  const id = bound ? 17 : 1;
+  let finish!: (tab: chrome.tabs.Tab) => void;
+  const pending = new Promise<chrome.tabs.Tab>(resolve => { finish = resolve; });
+  if (bound) chrome.tabs.get = vi.fn().mockReturnValueOnce(pending);
+  else vi.mocked(chrome.tabs.query).mockImplementationOnce(() => pending.then(tab => [tab]));
+  sendMessage.mockClear(); vi.mocked(chrome.scripting.executeScript).mockClear();
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'c208-pending-' + bound })); });
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')!.disabled).toBe(true);
+  const updated = vi.mocked(chrome.tabs.onUpdated.addListener).mock.calls.at(-1)![0];
+  await act(async () => { updated(id, { status: 'complete' }, { id } as chrome.tabs.Tab); });
+  await act(async () => { finish({ id, title: 'Resolved page', url: 'https://example.test/checkout', status: 'loading' } as chrome.tabs.Tab); });
+  expect(document.querySelector('.page-loading-hint')).toBeNull();
+  expect(document.querySelector('.page-context strong')?.textContent).toBe('Resolved page');
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')!.disabled).toBe(false);
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+});
+
+it.each(['source lookup', 'source confirmation'])('C208 completion during %s is not overwritten by its older tab snapshot', async phase => {
+  const tab = { id: 1, windowId: 1, title: 'Page', url: 'https://example.test/checkout', status: 'loading' } as chrome.tabs.Tab;
+  vi.mocked(chrome.tabs.query).mockResolvedValue([tab]);
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'c208-scan-race' })); });
+  let finish!: (tabs: chrome.tabs.Tab[]) => void;
+  if (phase === 'source confirmation') vi.mocked(chrome.tabs.query).mockResolvedValueOnce([tab]);
+  vi.mocked(chrome.tabs.query).mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+  sendMessage.mockClear(); vi.mocked(chrome.scripting.executeScript).mockClear();
+  sendMessage.mockResolvedValue({ ...response(), pageLoading: true });
+  await click('.scan-button');
+  const updated = vi.mocked(chrome.tabs.onUpdated.addListener).mock.calls.at(-1)![0];
+  await act(async () => { updated(1, { status: 'complete' }, tab); });
+  vi.mocked(chrome.tabs.query).mockResolvedValue([{ ...tab, status: 'complete' }]);
+  await act(async () => { finish([tab]); });
+  expect(document.querySelector('.page-loading-hint')).toBeNull();
+  expect(document.querySelector('.loading-snapshot')?.textContent).toContain('The page was still loading when scanned.');
+  expect(sendMessage.mock.calls.map(([, request]) => request.action)).toEqual(['scan']);
+  expect(chrome.scripting.executeScript).toHaveBeenCalledTimes(1);
+});
+
+it('C208 completion does not clear PAGE_NOT_READY or start a retry', async () => {
+  const tab = { id: 1, windowId: 1, title: 'Page', url: 'https://example.test/checkout', status: 'loading' } as chrome.tabs.Tab;
+  vi.mocked(chrome.tabs.query).mockResolvedValue([tab]);
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'c208-not-ready' })); });
+  sendMessage.mockClear(); vi.mocked(chrome.scripting.executeScript).mockClear();
+  sendMessage.mockResolvedValueOnce({ ok: false, code: 'PAGE_NOT_READY', error: 'This page is still loading. ClearView cannot confirm a result yet. Wait for loading to finish. Then select the scan button to start a new scan.' });
+  await click('.scan-button');
+  const error = document.querySelector('.error')?.textContent;
+  expect(document.querySelector('.page-loading-hint')?.textContent).toBe(c208LoadingHint);
+  const updated = vi.mocked(chrome.tabs.onUpdated.addListener).mock.calls.at(-1)![0];
+  await act(async () => { updated(1, { status: 'complete' }, tab); });
+  expect(document.querySelector('.page-loading-hint')).toBeNull();
+  expect(document.querySelector('.error')?.textContent).toBe(error);
+  expect(error).toContain('cannot confirm a result yet');
+  expect(document.querySelector('.totals,#summary-title,.safe-button')).toBeNull();
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')!.disabled).toBe(false);
+  expect(document.querySelector('.scan-button')?.textContent).toBe('Scan this page again');
+  expect(sendMessage.mock.calls.map(([, request]) => request.action)).toEqual(['scan']);
+  expect(chrome.scripting.executeScript).toHaveBeenCalledTimes(1);
+  vi.mocked(chrome.tabs.query).mockResolvedValue([{ ...tab, status: 'complete' }]);
+  await click('.scan-button');
+  expect(document.querySelector('.error,.page-loading-hint')).toBeNull();
+  expect(document.querySelector('#summary-title')).not.toBeNull();
+  expect(sendMessage.mock.calls.map(([, request]) => request.action)).toEqual(['scan', 'scan']);
+});
+
 it('names the clicked receipt option when multiple charges share a native select source', async () => {
   const source = document.createElement('section');
   source.innerHTML = '<label>Plan<select><option>PlanAlpha $12/mo</option><option selected>PlanBeta $317/mo</option></select></label>';

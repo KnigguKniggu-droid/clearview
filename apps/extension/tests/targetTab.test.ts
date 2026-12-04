@@ -3,6 +3,17 @@ import { inspectionTab } from '../src/sidepanel/targetTab';
 
 afterEach(() => vi.unstubAllGlobals());
 
+it.each(['', '?targetTabId=17'])('C208 retains only known optional loading metadata for %s', async search => {
+  for (const status of ['loading', 'complete', 'unloaded', undefined, 'unexpected']) {
+    const tab = { id: 17, title: 'Page', url: 'https://example.test/', status };
+    vi.stubGlobal('chrome', { tabs: { query: vi.fn().mockResolvedValue([tab]), get: vi.fn().mockResolvedValue(tab) } });
+    const inspected = await inspectionTab(search);
+    expect(inspected).toMatchObject({ id: 17, title: 'Page', url: 'https://example.test/' });
+    expect(inspected).toHaveProperty('id', 17);
+    expect('status' in inspected ? inspected.status : undefined).toBe(status === 'loading' || status === 'complete' ? status : undefined);
+  }
+});
+
 it('queries the active browser tab for the normal side panel', async () => {
   const query = vi.fn().mockResolvedValue([{ id: 3, windowId: 7, title: 'Checkout', url: 'https://example.test/' }]);
   vi.stubGlobal('chrome', { tabs: { query } });
