@@ -21,6 +21,7 @@ const receipt = {
   method: 'Real unpacked extension in isolated Chromium. CDP Extensions.triggerAction grants normal toolbar activeTab access. No host-permission changes. chrome.sidePanel.open is deliberately rejected for the tab fallback; chrome.tabs.create is also deliberately rejected for the popup fallback. A separate sidePanel.open promise is held pending beyond the real opening deadline, then fulfilled late. All source pages are owned local fixtures.',
   limitations: ['The side-panel and extension-created-tab capability rejections, stalled side-panel call, and late reply are simulated.', 'This does not establish compatibility with the Codex app shell or Google Chrome.', 'Public websites, user profiles, and external accounts are not used.'],
   checks: [], screenshots: [], pageErrors: [], requests: [],
+  requestCapture: { status: 'not-collected', scope: 'Completed sendMessage responses from the bound inspector only.' },
   artifacts: { directory: relative(root, work).replaceAll('\\', '/') }
 };
 const logLines = [];
@@ -60,6 +61,34 @@ async function sourceState() {
     tabIndex: element.getAttribute('tabindex'),
     checked: element instanceof HTMLInputElement ? element.checked : null
   })));
+}
+async function toolbarObservation() {
+  return worker.evaluate(async () => {
+    const state = globalThis.clearviewHarnessToolbar;
+    if (!state) return { available: false, reason: 'Worker instrumentation unavailable.' };
+    const [tabs, windows] = await Promise.all([chrome.tabs.query({}), chrome.windows.getAll()]);
+    return { available: true, ...state, sidePanelAttempts: globalThis.clearviewHarnessSidePanelAttempts,
+      tabs: tabs.map(({ id, windowId, active, url }) => ({ id, windowId, active, url })),
+      windows: windows.map(({ id, focused }) => ({ id, focused })) };
+  });
+}
+async function captureRuntimeDiagnostics(phase) {
+  receipt.runtimeDiagnostics ??= [];
+  receipt.runtimeDiagnostics.push({ phase, worker: worker
+    ? await toolbarObservation().catch(error => ({ available: false, reason: error.message }))
+    : { available: false, reason: 'Worker not acquired.' } });
+  if (!inspector || inspector.isClosed()) {
+    receipt.requestCapture = { status: 'unavailable', phase, scope: 'Bound inspector unavailable; requests may be uncollected or from an earlier capture.' };
+    return;
+  }
+  try {
+    const requests = await inspector.evaluate(() => globalThis.clearviewHarnessRequests ?? null);
+    if (!requests) throw new Error('Inspector request instrumentation unavailable.');
+    receipt.requests = requests;
+    receipt.requestCapture = { status: 'captured', phase, scope: 'Completed sendMessage responses from the bound inspector only.' };
+  } catch (error) {
+    receipt.requestCapture = { status: 'unavailable', phase, reason: error.message, scope: 'Requests may be uncollected or from an earlier capture.' };
+  }
 }
 async function paginationGeometry(page, index) {
   return page.locator('.finding').nth(index).evaluate(article => {
@@ -217,10 +246,63 @@ try {
   receipt.extensionId = extension.id;
   worker = context.serviceWorkers().find(item => item.url().startsWith(`chrome-extension://${extension.id}/`)) ?? await context.waitForEvent('serviceworker');
   await worker.evaluate(() => {
+    // Observe real Chrome deliveries without replacing the product listener or
+    // changing native API promises. Keep bounded diagnostic events in this worker.
+    const state = globalThis.clearviewHarnessToolbar = { deliveredByTab: {}, sidePanelAttemptsByTab: {}, statusByTab: {}, productDeliveries: 0, acceptedInspectorReveals: 0, eventCount: 0, events: [] };
+    const record = (type, details = {}) => {
+      state.events.push({ sequence: ++state.eventCount, at: Date.now(), type, ...details });
+      if (state.events.length > 80) state.events.shift();
+    };
+    const delivered = tab => {
+      state.deliveredByTab[tab.id] = (state.deliveredByTab[tab.id] ?? 0) + 1;
+      record('action.onClicked', { tabId: tab.id, windowId: tab.windowId });
+    };
+    const activated = info => record('tabs.onActivated', info);
+    const focused = windowId => record('windows.onFocusChanged', { windowId });
+    chrome.action.onClicked.addListener(delivered);
+    chrome.tabs.onActivated.addListener(activated);
+    chrome.windows.onFocusChanged.addListener(focused);
+    const consoleMethods = {};
+    for (const method of ['info', 'warn', 'error']) {
+      consoleMethods[method] = console[method];
+      console[method] = function (...args) {
+        const message = typeof args[0] === 'string' ? args[0] : '';
+        if (message === '[ClearView] Toolbar action received.') state.productDeliveries += 1;
+        if (message === '[ClearView] Inspector tab opening request accepted.') state.acceptedInspectorReveals += 1;
+        record(`console.${method}`, { message: message.slice(0, 200) });
+        return Reflect.apply(consoleMethods[method], this, args);
+      };
+    }
+    const statusMethods = {};
+    for (const method of ['setPopup', 'setBadgeText', 'setTitle']) {
+      statusMethods[method] = chrome.action[method];
+      chrome.action[method] = function (...args) {
+        const tabId = args[0]?.tabId;
+        const byMethod = state.statusByTab[tabId] ??= {};
+        const counts = byMethod[method] ??= { started: 0, fulfilled: 0, rejected: 0 };
+        counts.started += 1;
+        record(`action.${method}.called`, { tabId });
+        let result;
+        try { result = Reflect.apply(statusMethods[method], this, args); }
+        catch (error) { counts.rejected += 1; record(`action.${method}.threw`, { tabId }); throw error; }
+        result.then(() => { counts.fulfilled += 1; record(`action.${method}.fulfilled`, { tabId }); },
+          () => { counts.rejected += 1; record(`action.${method}.rejected`, { tabId }); });
+        return result; // Keep the original native promise, arguments and receiver.
+      };
+    }
+    globalThis.clearviewHarnessRestoreTelemetry = () => {
+      chrome.action.onClicked.removeListener(delivered);
+      chrome.tabs.onActivated.removeListener(activated);
+      chrome.windows.onFocusChanged.removeListener(focused);
+      for (const [method, original] of Object.entries(consoleMethods)) console[method] = original;
+      for (const [method, original] of Object.entries(statusMethods)) chrome.action[method] = original;
+    };
     globalThis.clearviewHarnessOriginalSidePanelOpen = chrome.sidePanel.open;
     globalThis.clearviewHarnessSidePanelAttempts = 0;
-    chrome.sidePanel.open = async () => {
+    chrome.sidePanel.open = async options => {
       globalThis.clearviewHarnessSidePanelAttempts += 1;
+      state.sidePanelAttemptsByTab[options.tabId] = (state.sidePanelAttemptsByTab[options.tabId] ?? 0) + 1;
+      record('sidePanel.open', { tabId: options?.tabId, outcome: 'simulated-capability-rejection' });
       throw new Error('SIMULATED TEST CAPABILITY FAILURE: side panel unavailable');
     };
   });
@@ -275,12 +357,59 @@ try {
   check('Restore returns captured source properties after the explicit financial change', JSON.stringify(before) === JSON.stringify(await sourceState()) && await source.locator('[data-clearview-badge]').count() === 0, { comparedTargets: before.length });
 
   await inspector.locator('.filters [data-filter="money"]').click();
+  receipt.repeatedToolbar = { sourceTabId, scope: 'Observed deliveries, reveal marker and native status settlement; private controller pending state is not observed.' };
+  const statusMethods = ['setPopup', 'setBadgeText', 'setTitle'];
+  await until(async () => {
+    const observation = receipt.repeatedToolbar.initialObservation = await toolbarObservation();
+    return observation.available && statusMethods.every(method => {
+      const counts = observation.statusByTab[sourceTabId]?.[method];
+      return counts?.started >= 1 && counts.started === counts.fulfilled && counts.rejected === 0;
+    });
+  }, 'initial toolbar status settlement before the repeated-action baseline');
+  const repeatedStart = receipt.repeatedToolbar.before = receipt.repeatedToolbar.initialObservation;
+  const originalInspectorTabs = repeatedStart.tabs.filter(tab => tab.url === inspectorUrl);
+  if (originalInspectorTabs.length !== 1) throw new Error('Repeated-action baseline must have exactly one bound inspector.');
+  const repeatedReport = await inspector.evaluate(() => JSON.stringify(globalThis.clearviewHarnessLastReport));
+  if (typeof repeatedReport !== 'string') throw new Error('Repeated-action baseline must retain a real scanned report.');
+  const repeatedSource = await sourceState();
+  receipt.repeatedToolbar.inspectorTabId = originalInspectorTabs[0].id;
+  const statusDelta = end => Object.fromEntries(statusMethods.map(method => {
+    const start = repeatedStart.statusByTab[sourceTabId][method];
+    const finish = end.statusByTab[sourceTabId]?.[method] ?? start;
+    return [method, { started: finish.started - start.started, fulfilled: finish.fulfilled - start.fulfilled, rejected: finish.rejected - start.rejected }];
+  }));
   await toolbar(source);
   await toolbar(source);
-  await until(() => worker.evaluate(() => globalThis.clearviewHarnessSidePanelAttempts >= 3), 'repeated toolbar gestures');
-  await sleep(150);
-  const inspectorTabs = await worker.evaluate(url => chrome.tabs.query({}).then(tabs => tabs.filter(tab => tab.url === url)), inspectorUrl);
-  check('Repeated toolbar actions reuse the same bound report and preserve its filter', inspectorTabs.length === 1 && await inspector.locator('.filters [data-filter="money"]').getAttribute('aria-pressed') === 'true', { inspectorTabCount: inspectorTabs.length });
+  await until(async () => {
+    const end = receipt.repeatedToolbar.after = await toolbarObservation();
+    if (!end.available) return false;
+    const delivered = (end.deliveredByTab[sourceTabId] ?? 0) - (repeatedStart.deliveredByTab[sourceTabId] ?? 0);
+    const attempts = (end.sidePanelAttemptsByTab[sourceTabId] ?? 0) - (repeatedStart.sidePanelAttemptsByTab[sourceTabId] ?? 0);
+    const reveals = end.acceptedInspectorReveals - repeatedStart.acceptedInspectorReveals;
+    const settled = Object.values(statusDelta(end)).every(counts => counts.started === attempts && counts.fulfilled === attempts && counts.rejected === 0);
+    const active = end.tabs.find(tab => tab.id === originalInspectorTabs[0].id && tab.active);
+    return delivered >= 2 && attempts >= 1 && reveals === attempts && settled && active
+      && end.windows.some(window => window.id === active.windowId && window.focused);
+  }, 'both toolbar deliveries, inspector reveal and native status settlement');
+  const repeatedEnd = receipt.repeatedToolbar.after;
+  const inspectorTabs = repeatedEnd.tabs.filter(tab => tab.url === inspectorUrl);
+  const delivered = (repeatedEnd.deliveredByTab[sourceTabId] ?? 0) - (repeatedStart.deliveredByTab[sourceTabId] ?? 0);
+  const attempts = (repeatedEnd.sidePanelAttemptsByTab[sourceTabId] ?? 0) - (repeatedStart.sidePanelAttemptsByTab[sourceTabId] ?? 0);
+  const reveals = repeatedEnd.acceptedInspectorReveals - repeatedStart.acceptedInspectorReveals;
+  const reportUnchanged = repeatedReport === await inspector.evaluate(() => JSON.stringify(globalThis.clearviewHarnessLastReport));
+  const sourceUnchanged = JSON.stringify(repeatedSource) === JSON.stringify(await sourceState());
+  Object.assign(receipt.repeatedToolbar, { delivered, acceptedOpeningAttempts: attempts, acceptedInspectorReveals: reveals, statusDelta: statusDelta(repeatedEnd), reportUnchanged, sourceUnchanged });
+  // A same-source gesture may share an opening that is still pending. Both real
+  // deliveries must arrive, but the controller may accept one or two openings.
+  check('Repeated toolbar actions reuse the same bound report and preserve its filter', delivered === 2
+    && repeatedEnd.productDeliveries - repeatedStart.productDeliveries === 2
+    && attempts >= 1 && attempts <= 2 && reveals === attempts
+    && Object.values(statusDelta(repeatedEnd)).every(counts => counts.started === attempts && counts.fulfilled === attempts && counts.rejected === 0)
+    && inspectorTabs.length === 1 && inspectorTabs[0].id === originalInspectorTabs[0].id
+    && inspectorTabs[0].active && repeatedEnd.windows.some(window => window.id === inspectorTabs[0].windowId && window.focused)
+    && inspector.url() === inspectorUrl && Number(new URL(inspector.url()).searchParams.get('targetTabId')) === sourceTabId
+    && reportUnchanged && sourceUnchanged
+    && await inspector.locator('.filters [data-filter="money"]').getAttribute('aria-pressed') === 'true', receipt.repeatedToolbar);
   const unrelated = await context.newPage();
   await unrelated.goto(`${origin}/?standalone=utility`);
   await inspector.bringToFront();
@@ -394,6 +523,7 @@ try {
     && pagination.afterTab.nextAction?.fullyVisible && pagination.afterTab.nextAction?.centerHit, pagination.afterTab);
   await inspector.setViewportSize({ width: 1280, height: 900 });
   receipt.requests = await inspector.evaluate(() => globalThis.clearviewHarnessRequests);
+  receipt.requestCapture = { status: 'captured', phase: 'source-binding-assertion', scope: 'Completed sendMessage responses from the bound inspector only.' };
   check('Every scan, locate, apply and restore request used the bound source tab', receipt.requests.length > 0 && receipt.requests.every(item => item.tabId === sourceTabId), { sourceTabId, requestCount: receipt.requests.length });
   await source.close();
   await expect(inspector.locator('.safe-button')).toHaveCount(0);
@@ -590,9 +720,12 @@ try {
   }
   process.exitCode = 1;
 } finally {
+  await captureRuntimeDiagnostics(receipt.status === 'FAIL' ? 'failure-before-cleanup' : 'success-before-cleanup')
+    .catch(error => { receipt.diagnosticCaptureError = error.message; });
   if (worker) await worker.evaluate(() => {
     if (globalThis.clearviewHarnessOriginalSidePanelOpen) chrome.sidePanel.open = globalThis.clearviewHarnessOriginalSidePanelOpen;
     if (globalThis.clearviewHarnessOriginalTabsCreate) chrome.tabs.create = globalThis.clearviewHarnessOriginalTabsCreate;
+    globalThis.clearviewHarnessRestoreTelemetry?.();
   }).catch(() => {});
   if (context) await context.close();
   receipt.finishedAt = new Date().toISOString();
