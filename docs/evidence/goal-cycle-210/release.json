@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "cycle": 210,
   "recordedDate": "2026-12-04",
-  "status": "PRODUCTION_READY_MAIN_PUBLISHED_PUBLIC_HTTP_INCOMPLETE",
+  "status": "PUBLISHED_APP_SOURCE_HTTP_PENDING_NATIVE",
   "sourceRevision": "7bd9037dcc92faf1a5bf15838d5492de0473bb98",
   "predecessor": {
     "cycle": 205,
@@ -29,7 +29,8 @@
     "verifiedPackagedFiles": 25,
     "currentAndAddressedBytesEqual": true,
     "allC209DiagnosticFileFingerprintsMatch": true,
-    "ownerInstalledUpdateVerified": false
+    "ownerInstalledUpdateVerified": false,
+    "publicBytesVerified": true
   },
   "featureCi": {
     "runId": 47369129644,
@@ -47,13 +48,19 @@
     "confirmedAt": "2026-12-04T17:18:00Z",
     "timePrecision": "minute",
     "pushExitCode": 0,
-    "mainCiResult": "UNKNOWN",
-    "terminalMainCiResultClaimed": false,
-    "mainCiHandle": "UNKNOWN",
-    "mainCiLookupError": "WinError 10054"
+    "mainCiResult": "success",
+    "terminalMainCiResultClaimed": true,
+    "mainCiHandle": 47385320106,
+    "mainCiJobId": 145224005552,
+    "mainCiCompletedSteps": 26,
+    "mainCiAttempt": 1,
+    "mainCiSourceRevision": "7bd9037dcc92faf1a5bf15838d5492de0473bb98",
+    "mainCiHeadBranch": "main",
+    "mainCiCompletedAt": "2026-12-04T17:27:35Z",
+    "historicalLookupFailure": "WinError 10054"
   },
   "http": {
-    "status": "FOUR_TRANSPORT_FAILURES_PUBLIC_VERIFICATION_INCOMPLETE",
+    "status": "PASS_HTTP_PENDING_NATIVE",
     "firstAttempt": {
       "status": "FAIL",
       "error": "TypeError: fetch failed",
@@ -108,8 +115,54 @@
         "expected404s": 0,
         "inputsUnchanged": true,
         "completedAt": "2026-12-04T17:24:21.470Z"
+      },
+      {
+        "attempt": 5,
+        "phase": "first resumed check",
+        "status": "FAIL",
+        "error": "TypeError: fetch failed",
+        "matchedFiles": 3,
+        "routes": 0,
+        "expected404s": 0,
+        "inputsUnchanged": true,
+        "completedAt": "2026-12-04T20:08:53.798Z"
+      },
+      {
+        "attempt": 6,
+        "phase": "bounded transport reader",
+        "status": "PASS_HTTP_PENDING_NATIVE",
+        "matchedFiles": 41,
+        "routes": 8,
+        "expected404s": 3,
+        "inputsUnchanged": true,
+        "completedAt": "2026-12-04T20:27:41.474Z"
       }
-    ]
+    ],
+    "acceptanceRecordedInCycle": 212,
+    "publicAttempt": 6,
+    "files": 41,
+    "routes": 8,
+    "expected404s": 3,
+    "inputsUnchanged": true,
+    "completedAt": "2026-12-04T20:27:41.474Z",
+    "httpCompletedAt": "2026-12-04T20:27:41.418Z",
+    "sourceRevision": "7bd9037dcc92faf1a5bf15838d5492de0473bb98",
+    "bindingSha256": "a0093f76117d63d9ff8cd9476bff58ca5103d4ee0c6ea4f0162850acbf3dc501",
+    "logicalRequests": 52,
+    "transportAttempts": 52,
+    "perRequestRetries": 0,
+    "transportLimits": {
+      "maxAttempts": 3,
+      "requestTimeoutMs": 30000,
+      "overallTimeoutMs": 600000,
+      "backoffMs": [
+        250,
+        750
+      ]
+    },
+    "nativeWorkflowStatus": "PENDING_NATIVE",
+    "nativeCurrentAndPredecessorAcceptance": "PENDING_NATIVE",
+    "failedTransportAttemptsInSuccessfulPass": 0
   },
   "controlledContrast": {
     "widths": [
@@ -135,25 +188,52 @@
     "scope": "Real held HTTP resource, actual toolbar/side panel, completion without autoscan, then explicit completed-page scan.",
     "fullHeightVisualAccepted": false,
     "observedCaptureDefect": "Both 360x1000 images repeat rows 0-134 at rows 865-999. Cause not proven.",
-    "partialReportCompletionProofAccepted": false
+    "partialReportCompletionProofAccepted": false,
+    "captureIssueStatus": "OPEN"
   },
   "publicDiagnostic": {
-    "cycle": 209,
-    "runId": 47365280024,
-    "jobId": 145153293789,
+    "evidenceReviewedInCycle": 212,
+    "runId": 47385320168,
+    "jobId": 145224004877,
+    "sourceRevision": "7bd9037dcc92faf1a5bf15838d5492de0473bb98",
+    "headBranch": "main",
+    "attempt": 1,
     "status": "INCOMPLETE",
     "terminalConclusion": "failure",
+    "siteCounts": {
+      "PASS": 4,
+      "NOT_VERIFIED": 1,
+      "UNAVAILABLE": 1
+    },
     "completedScans": 5,
-    "completedLocateActions": 2,
+    "locateRequests": 2,
+    "successfulLocateActions": 1,
     "repairs": 0,
+    "wikipedia": {
+      "status": "NOT_VERIFIED",
+      "failureStage": "locate",
+      "responseCode": "STALE_REPORT",
+      "sourceDeltaIsolated": false,
+      "rescanAttempted": false,
+      "captureScope": "Visible stale-report warning and rescan button; button interaction/enabled state not independently verified."
+    },
     "bestBuy": {
-      "status": "READINESS_TIMEOUT_BEFORE_SCAN",
+      "status": "UNAVAILABLE",
+      "failureStage": "navigation",
+      "errorCode": "HARNESS_DEADLINE",
       "scanCommands": 0
     },
+    "all25DiagnosticFileFingerprintsMatchC210": true,
+    "artifact": {
+      "id": 15868395439,
+      "bytes": 2682626,
+      "sha256": "cd912d450911b4c7abd0371ff3f4c42de9c3865ef9d7dabd0b162ae352c7c898"
+    },
     "limits": [
+      "No arbitrary-site reliability, native Chrome, speech, comprehension or full AAA acceptance.",
       "Observed zero findings do not prove correctness.",
-      "Content may change between runs.",
-      "Complete extension file fingerprints agree; diagnostic raw extension bytes were not retained."
+      "Public content changes; C209 Locate success and timeout cause are not carried forward.",
+      "Main Verify provider success is not a separate review of its browser artifact."
     ]
   },
   "historicalFailedCandidate": {
@@ -181,6 +261,48 @@
     "CONTRAST_RUNTIME_REVIEW.md": "836aaafeb4234aa05caa0c9576b3a9d411778779886a04a1f66ac9fae81678ea",
     "ROOT_LOADING_REVIEW.md": "26439c006611d491f894467d7b383fba4a65ef16cf2d72bd5cdf1b4a03b72897",
     "LOADING_CAPTURE_BOUNDARY_REVIEW.md": "5153b28e144eebf3601350ba707b5ba00567d1ddf7162c123692342ded372db1",
-    "publicHttpFourthReceipt": "8d400a326a6b915f096a9c25aff93eceb8d383fc03bce9fd342bdebf60507710"
+    "publicHttpFourthReceipt": "8d400a326a6b915f096a9c25aff93eceb8d383fc03bce9fd342bdebf60507710",
+    "publicHttpSuccessfulReceipt": "2f0fa8b0fe7aa975da199ffda2f3597b587e6bf08ae95b0ada01df42011a72c3",
+    "publicHttpResumedFailureReceipt": "6bb0cd0ca7c6434e2218c48e7576cd610d0517ca8508be5e8e29e4ebebdd66bb",
+    "mainCiRunMetadata": "170949a5dc624f796e0a25edde4fa6ad74f055bc2de9f921982c40a04e2d2c15",
+    "mainCiJobsMetadata": "43a81b9dfaaadd1b6bf405c9d209219548c205fbe54df849e4113e5174d6834b",
+    "latestMainDiagnosticReview": "4a0e29a53867bb70a130d2657c09067a5e3067e5da6e4b47d80a9c99fc31cabf",
+    "latestMainDiagnosticManifest": "aadc5a3ecbb81a761c3fb143a95015b74713bb93927167d4d7b541ee827877a3"
+  },
+  "historicalPublicDiagnosticC209": {
+    "cycle": 209,
+    "runId": 47365280024,
+    "jobId": 145153293789,
+    "status": "INCOMPLETE",
+    "terminalConclusion": "failure",
+    "completedScans": 5,
+    "completedLocateActions": 2,
+    "repairs": 0,
+    "bestBuy": {
+      "status": "READINESS_TIMEOUT_BEFORE_SCAN",
+      "scanCommands": 0
+    },
+    "limits": [
+      "Observed zero findings do not prove correctness.",
+      "Content may change between runs.",
+      "Complete extension file fingerprints agree; diagnostic raw extension bytes were not retained."
+    ]
+  },
+  "separateCandidateSnapshot": {
+    "cycle": 212,
+    "sourcePrefix": "9c93989",
+    "ciRunId": 47418274345,
+    "ciStatus": "IN_PROGRESS",
+    "deployed": false,
+    "runtimeReviewed": false,
+    "closesLoadingCaptureIssue": false,
+    "historicalStatusReadError": "DNS resolution failed",
+    "observedAt": "2026-12-04T20:33Z",
+    "timePrecision": "minute",
+    "ciJobId": 145339690312,
+    "completedSteps": 8,
+    "currentStep": "test:e2e",
+    "failedSteps": [],
+    "terminalAcceptanceClaimed": false
   }
 }
