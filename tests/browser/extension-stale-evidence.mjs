@@ -430,7 +430,7 @@ try {
       heading:document.querySelector('#summary-title')?.textContent??null,
       reviewHeading:document.querySelector('#repair-title')?.textContent??null,
       reviewOpen:document.querySelector('#change-review')?.hidden===false,
-      financial:[...document.querySelectorAll('.repair-option[data-rule="DP-001"] input')].map(e=>({checked:e.checked,disabled:e.disabled})),
+      financial:[...document.querySelectorAll('.repair-option[data-rule="DP-001"] input')].map(e=>({checked:e.checked,disabled:e.disabled,effectivelyDisabled:e.matches(':disabled'),fieldsetDisabled:e.closest('fieldset')?.disabled??null})),
       applyDisabled:document.querySelector('.apply-button')?.disabled??null,
       recovery:!!document.querySelector('.recovery-scan:not(:disabled)'),
       error:document.querySelector('.error')?.textContent??null
@@ -452,7 +452,7 @@ try {
       probe.viewA = await view();
       requireReport('A has an explicit financial review selection without a source mutation',
         probe.viewA.timestamp === probe.scanA.report.timestamp && probe.viewA.reviewOpen
-        && probe.viewA.financial.length === 1 && probe.viewA.financial[0].checked && !probe.viewA.financial[0].disabled
+        && probe.viewA.financial.length === 1 && probe.viewA.financial[0].checked && !probe.viewA.financial[0].effectivelyDisabled && probe.viewA.financial[0].fieldsetDisabled === false
         && same(await sourceState(), probe.sourceBefore));
 
       probe.phase = 'second-client-scan-b';
@@ -529,7 +529,7 @@ try {
         probe.staleView.timestamp === probe.scanA.report.timestamp && probe.staleView.timestamp !== scanB.report.timestamp
         && /Previous scan/.test(probe.staleView.heading ?? '') && /Previous review/.test(probe.staleView.reviewHeading ?? '')
         && probe.staleView.recovery && probe.staleView.applyDisabled && probe.staleView.reviewOpen
-        && probe.staleView.financial.length === 1 && probe.staleView.financial[0].checked && probe.staleView.financial[0].disabled
+        && probe.staleView.financial.length === 1 && probe.staleView.financial[0].checked && probe.staleView.financial[0].effectivelyDisabled && probe.staleView.financial[0].fieldsetDisabled === true
         && same(probe.sourceAfterStale, probe.sourceBefore) && probe.markupAfterStale === probe.markupBefore);
       await screenshot('superseded-report-historical');
 
@@ -548,7 +548,7 @@ try {
       probe.freshView = await view();
       requireReport('fresh review resets financial opt-in without changing the source choice',
         !probe.freshView.recovery && probe.freshView.timestamp === probe.scanC.report.timestamp
-        && probe.freshView.financial.length === 1 && !probe.freshView.financial[0].checked && !probe.freshView.financial[0].disabled
+        && probe.freshView.financial.length === 1 && !probe.freshView.financial[0].checked && !probe.freshView.financial[0].effectivelyDisabled && probe.freshView.financial[0].fieldsetDisabled === false
         && same(await sourceState(), probe.sourceBefore));
 
       probe.phase = 'fresh-c-locate';
