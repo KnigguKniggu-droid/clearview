@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "recordedDateUtc": "2026-12-04",
+  "recordedAtUtc": "2026-12-04T11:40:40.922166+00:00",
+  "cycle": 199,
+  "sourceRevision": "5f968d808e9b3a7eb50a2a09ab24db4c64636639",
+  "predecessorRevision": "be1dae6acb8a56d003483ae5fafbd48a2c28235b",
+  "scope": "Supported control-role name checks, cautious manual certainty copy and site-owner guidance. Native accessible-name detection remains bounded; no guessed name or automatic name repair.",
+  "sourcePublication": {
+    "repository": "https://github.com/KnigguKniggu-droid/clearview",
+    "branch": "main",
+    "sourceCommitPublic": true,
+    "mainRun": 47325864472,
+    "mainJob": 145016736187,
+    "mainCiStatus": "IN_PROGRESS_AT_RECORDED_CHECKPOINT",
+    "mainCiObservedDateUtc": "2026-12-04",
+    "mainCiCompletedSteps": 19,
+    "mainCiFailedStepsObserved": 0,
+    "mainCiResultClaimed": false
+  },
+  "ci": {
+    "run": 47323515307,
+    "job": 145008700892,
+    "branch": "codex/review-command-semantics-c182",
+    "status": "success",
+    "successfulSteps": 25,
+    "workspaceTests": 1395,
+    "workspaceBreakdown": {
+      "analyzer": 823,
+      "reporting": 68,
+      "extension": 443,
+      "web": 61
+    },
+    "deploymentTests": 29,
+    "browserTests": 186,
+    "browserRunnerRetriesObserved": 0,
+    "repeatedAnalyzerCoverageExcludedFromTotal": true,
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/47323515307"
+  },
+  "deployment": {
+    "id": "dpl_GzM7HdewnrfqUCfSb8iV2oYywgHM",
+    "url": "https://clearview-j4yfqwarq-kartikeya-lathi.vercel.app",
+    "target": "production",
+    "readyState": "READY",
+    "aliases": [
+      "https://clearview-brown.vercel.app"
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "exitCode": 1,
+        "status": "FAILED_FETCH_AFTER_UPLOAD",
+        "error": "fetch failed",
+        "followingListLatestCycle": 196
+      },
+      {
+        "attempt": 2,
+        "exitCode": 0,
+        "status": "READY_PRODUCTION"
+      }
+    ]
+  },
+  "publicUrl": "https://clearview-brown.vercel.app/",
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-8be3011ee90532cc",
+    "payloadSha256": "8be3011ee90532ccc34a677f73bcd3bdcb26787706433d2464f02d06b62d5dcf",
+    "sha256": "c267e9f0ab3d3c4b87ee02991cbc68a7589d4e519d9e0964e82ffc727919ab5c",
+    "bytes": 469219,
+    "file": "clearview-extension-8be3011ee90532ccc34a677f73bcd3bdcb26787706433d2464f02d06b62d5dcf.zip"
+  },
+  "packageVerification": {
+    "filesMatchingExactCiArtifact": 25,
+    "currentAndAddressedZipEqual": true
+  },
+  "installedExtensionUpdate": {
+    "olderBuildsRequireUpdatedFilesAndReload": true,
+    "refreshSourcePageAndRescan": true,
+    "automaticUpdate": false,
+    "ownerInstallationVerified": false
+  },
+  "http": {
+    "stagedStatus": "PASS_HTTP_PENDING_NATIVE",
+    "publicStatus": "PASS_HTTP_PENDING_NATIVE",
+    "filesEachSuccessfulPass": 41,
+    "routesEachSuccessfulPass": 8,
+    "expectedMissing404EachSuccessfulPass": 3,
+    "inputsUnchangedSuccessfulPasses": true,
+    "stagedCompletedAt": "2026-12-04T11:30:00.650Z",
+    "publicCompletedAt": "2026-12-04T11:39:50.534Z",
+    "nativeWorkflowStatus": "PENDING_NATIVE",
+    "predecessorCycle": 196,
+    "arbitraryOlderSessionsCovered": false,
+    "publicAttempts": [
+      {
+        "attempt": 1,
+        "exitCode": 1,
+        "status": "FAIL",
+        "matchedFiles": 32,
+        "routesChecked": 0,
+        "expected404sChecked": 0,
+        "error": "TypeError: fetch failed",
+        "completedAt": "2026-12-04T11:35:47.950Z"
+      },
+      {
+        "attempt": 2,
+        "exitCode": 1,
+        "status": "FAIL",
+        "matchedFiles": 7,
+        "routesChecked": 0,
+        "expected404sChecked": 0,
+        "error": "TypeError: fetch failed",
+        "completedAt": "2026-12-04T11:37:17.969Z"
+      },
+      {
+        "attempt": 3,
+        "exitCode": 0,
+        "status": "PASS_HTTP_PENDING_NATIVE",
+        "matchedFiles": 41,
+        "routesChecked": 8,
+        "expected404sChecked": 3,
+        "completedAt": "2026-12-04T11:39:50.534Z"
+      }
+    ],
+    "failedPathsSubsequentlyReturnedExpectedBytes": true,
+    "transportOrTlsPolicyChanged": false,
+    "failedAttemptsRelabeledAsPassing": false
+  },
+  "delivery": {
+    "unchangedTextResourcesWithStrictNewlineEquivalence": 4,
+    "otherDeliveryFilesCiIdentical": true,
+    "extensionCiIdentical": true
+  },
+  "boundedBrowserEvidence": {
+    "widths": [
+      320,
+      1440
+    ],
+    "rawPhaseRecordsReviewed": 14,
+    "sameDirectoryLinksReviewed": 18,
+    "roleFamily": {
+      "casesPerWidth": 10,
+      "initialManualButtonFindings": 6,
+      "namedControlsExcluded": 3,
+      "groupFirstControlExcluded": 1,
+      "intentionalRoleChangesRescanned": 2,
+      "currentSourceBindingsRetained": true
+    },
+    "certaintyFamily": {
+      "casesPerWidth": 3,
+      "nativeExplicitRoleHasBrowserNameAndManualFinding": true,
+      "nativeImplicitRoleHasBrowserNameAndNoFinding": true,
+      "emptyRoleButtonHasEmptyBrowserNameAndManualFinding": true,
+      "nativeValueNameCollectionAdded": false,
+      "manualCopyMatchesExportAndCardDom": true,
+      "sourceBoundFindControlLabelRetained": true,
+      "fixtureActivations": 0,
+      "sourceUnchangedThroughCapture": true
+    },
+    "manualNameRepairChoices": 0,
+    "financialRemovalOptInSelected": false,
+    "sourceMembershipRemainsSelected": true,
+    "allFiveFinancialCommitmentsEqualBaseline": true,
+    "dueToday": 334,
+    "monthly": 29.99,
+    "currency": "USD",
+    "syntheticPrivateMarkersAbsentFromParsedExports": true,
+    "applyRestoreExercisedByNewCases": false,
+    "keyboardActivationMeasuredByNewCases": false,
+    "sequentialTabOrderMeasuredByNewCases": false,
+    "screenReaderSpeechMeasured": false,
+    "completeAccessibleNameOrRoleCatalogAccepted": false,
+    "fullWcagAaaAcceptanceClaimed": false
+  },
+  "visualReview": {
+    "actualCardCropsViewed": 2,
+    "viewports": [
+      320,
+      1440
+    ],
+    "completeCardGuidanceVisible": true,
+    "clippingOrOverlapObserved": false,
+    "scope": "Only the captured finding card; no full-page, contrast, speech or comprehension acceptance.",
+    "fullPageAcceptanceClaimed": false
+  },
+  "queuedGap": {
+    "rule": "WCAG-1.1.1",
+    "surface": "web finding card",
+    "status": "QUEUED_NOT_FIXED",
+    "description": "The visible image title can overstate a manual finding and omit its conditional next step; the extension retains analyzer guidance.",
+    "introducedByThisRelease": false,
+    "automaticRepairOffered": false
+  },
+  "remainingGates": {
+    "ownerInstalledChrome": "PENDING",
+    "screenReaderSpeech": "UNVERIFIED",
+    "representativeUserComprehension": "UNVERIFIED",
+    "arbitrarySiteReliability": "UNVERIFIED",
+    "fullWcagAaa": "UNVERIFIED",
+    "originalGoogleConversationHumanCheck": "PENDING",
+    "normalSpeedLiam1080p60AudiovisualReview": "PENDING",
+    "publicVideoHosting": "PENDING_SEPARATE_AUTHORIZATION",
+    "participantEligibility": "UNCONFIRMED",
+    "lateSubmissionPermission": "UNCONFIRMED",
+    "finalDevpostSubmission": "NOT_SUBMITTED"
+  },
+  "evidenceDigests": {
+    "deploymentResult": "7a3e0a6ca6e47d4807bc65e1299fe4b1f4d2af1dce3f040a577a5dae824427b7",
+    "packageReview": "7c1a4af79551815057d3341bf36b1c2559eafb68e20e851216bbe71faf13ac73",
+    "stageBindings": "04802a613a60ca67cef936837e5c8422ffcfde4249bfab60ba7eab6b8d7bbd5a",
+    "independentBrowserReview": "ce4e46a149b731ff3dfac8cc95dfe274ee5fe4c14a5bb463d719ec07d2967753",
+    "rootBrowserCardReview": "18bfebf25470987608e23431530fc58657e58b738d263afe85913d0b77da0230",
+    "successfulJobLog": "38b62895dd21c7e13596d62afcd6a6fb35c812c0c3bff07ecbe9c4259584a00a",
+    "failedPublicAttempt1": "d5a6858972a7df08b371f73a66dacab15a6952227999eb66d85aaf75b2fe5258",
+    "failedPublicAttempt2": "a6e3a69d4cce38cf90b280a05cb5884050b4959aca39057d6fbaa8f8001373d5",
+    "completedPublicAttempt3": "cb4354c3dfdb5d833db67b30ca60567b25ac27976943bfc8eb97fcfa88f24348"
+  },
+  "limits": [
+    "Native-name detection can disagree with the measured browser name; a manual finding is not proof of an absent name or WCAG failure.",
+    "Controlled browser and cropped-card results do not establish native installed-extension acceptance, full visual acceptance, speech or all-site reliability.",
+    "The new role-name and certainty cases do not exercise Apply/Restore or keyboard activation.",
+    "C197 and C198 were not deployed; their held or failed evidence retains its original status.",
+    "Private Liam 1080p60 media retains open normal-speed audiovisual review and separate publication/submission gates."
+  ]
+}
