@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "cycle": 210,
+  "recordedDate": "2026-12-04",
+  "status": "PRODUCTION_READY_MAIN_PUBLISHED_PUBLIC_HTTP_INCOMPLETE",
+  "sourceRevision": "7bd9037dcc92faf1a5bf15838d5492de0473bb98",
+  "predecessor": {
+    "cycle": 205,
+    "sourceRevision": "1d7b4accb07afdc34ab9c725d8d2f93dc0db2363",
+    "evidence": "../goal-cycle-205/release.json"
+  },
+  "deployment": {
+    "deploymentId": "dpl_CExGwJxbCc76gyutGKaRDERcF51u",
+    "deploymentUrl": "https://clearview-ops2b9v12-kartikeya-lathi.vercel.app",
+    "alias": "https://clearview-brown.vercel.app",
+    "readyState": "READY",
+    "target": "production",
+    "deployExitCode": 1,
+    "deployError": "fetch failed after upload",
+    "inspectExitCode": 0
+  },
+  "extension": {
+    "version": "1.0.0",
+    "buildId": "cv-8239d314dd240b3e",
+    "payloadSha256": "8239d314dd240b3e22390a3cd2a5c75d1114901aec3f564693ac1932eab9d298",
+    "sha256": "d9a1dd6aa1b179c0ab8e9d35a656e59b59c0ee3813f76e901f743d0d5bc8aad3",
+    "bytes": 470048,
+    "file": "clearview-extension-8239d314dd240b3e22390a3cd2a5c75d1114901aec3f564693ac1932eab9d298.zip",
+    "verifiedPackagedFiles": 25,
+    "currentAndAddressedBytesEqual": true,
+    "allC209DiagnosticFileFingerprintsMatch": true,
+    "ownerInstalledUpdateVerified": false
+  },
+  "featureCi": {
+    "runId": 47369129644,
+    "jobId": 145166957124,
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/47369129644",
+    "sourceRevision": "7bd9037dcc92faf1a5bf15838d5492de0473bb98",
+    "attempt": 1,
+    "conclusion": "success",
+    "completedSteps": 26
+  },
+  "mainPublication": {
+    "status": "PUBLISHED",
+    "sourceRevision": "7bd9037dcc92faf1a5bf15838d5492de0473bb98",
+    "previousSourceRevision": "1d7b4accb07afdc34ab9c725d8d2f93dc0db2363",
+    "confirmedAt": "2026-12-04T17:18:00Z",
+    "timePrecision": "minute",
+    "pushExitCode": 0,
+    "mainCiResult": "UNKNOWN",
+    "terminalMainCiResultClaimed": false,
+    "mainCiHandle": "UNKNOWN",
+    "mainCiLookupError": "WinError 10054"
+  },
+  "http": {
+    "status": "FOUR_TRANSPORT_FAILURES_PUBLIC_VERIFICATION_INCOMPLETE",
+    "firstAttempt": {
+      "status": "FAIL",
+      "error": "TypeError: fetch failed",
+      "matchedFiles": 0,
+      "completedAt": "2026-12-04T17:11:00.692Z"
+    },
+    "staged": {
+      "status": "PASS_HTTP_PENDING_NATIVE",
+      "files": 41,
+      "routes": 8,
+      "expected404s": 3,
+      "inputsUnchanged": true,
+      "completedAt": "2026-12-04T17:05:46.350Z"
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "status": "FAIL",
+        "error": "TypeError: fetch failed",
+        "matchedFiles": 0,
+        "routes": 0,
+        "expected404s": 0,
+        "inputsUnchanged": true,
+        "completedAt": "2026-12-04T17:11:00.692Z"
+      },
+      {
+        "attempt": 2,
+        "status": "FAIL",
+        "error": "TypeError: fetch failed",
+        "matchedFiles": 0,
+        "routes": 0,
+        "expected404s": 0,
+        "inputsUnchanged": true,
+        "completedAt": "2026-12-04T17:13:03.197Z"
+      },
+      {
+        "attempt": 3,
+        "status": "FAIL",
+        "error": "TypeError: fetch failed",
+        "matchedFiles": 0,
+        "routes": 0,
+        "expected404s": 0,
+        "inputsUnchanged": true,
+        "completedAt": "2026-12-04T17:18:21.533Z"
+      },
+      {
+        "attempt": 4,
+        "status": "FAIL",
+        "error": "TypeError: fetch failed",
+        "matchedFiles": 9,
+        "routes": 0,
+        "expected404s": 0,
+        "inputsUnchanged": true,
+        "completedAt": "2026-12-04T17:24:21.470Z"
+      }
+    ]
+  },
+  "controlledContrast": {
+    "widths": [
+      320,
+      1440
+    ],
+    "cases": 6,
+    "phases": [
+      "baseline",
+      "revealed",
+      "re-hidden"
+    ],
+    "status": "BOUNDED_REGRESSION_ACCEPTED",
+    "scope": "Far-offscreen direct-text heuristic; partial and later visible lines retain contrast findings and Review choices. Source, financial choices and report bindings preserved.",
+    "limits": [
+      "Controlled source-first/tall narrow fixture, not normal mobile layout acceptance.",
+      "Not formal glyph invisibility proof, icon contrast acceptance, or full accessibility certification."
+    ]
+  },
+  "controlledLoading": {
+    "checks": 77,
+    "status": "FUNCTIONAL_AND_HINT_REGION_ACCEPTED_FULL_HEIGHT_VISUAL_HELD",
+    "scope": "Real held HTTP resource, actual toolbar/side panel, completion without autoscan, then explicit completed-page scan.",
+    "fullHeightVisualAccepted": false,
+    "observedCaptureDefect": "Both 360x1000 images repeat rows 0-134 at rows 865-999. Cause not proven.",
+    "partialReportCompletionProofAccepted": false
+  },
+  "publicDiagnostic": {
+    "cycle": 209,
+    "runId": 47365280024,
+    "jobId": 145153293789,
+    "status": "INCOMPLETE",
+    "terminalConclusion": "failure",
+    "completedScans": 5,
+    "completedLocateActions": 2,
+    "repairs": 0,
+    "bestBuy": {
+      "status": "READINESS_TIMEOUT_BEFORE_SCAN",
+      "scanCommands": 0
+    },
+    "limits": [
+      "Observed zero findings do not prove correctness.",
+      "Content may change between runs.",
+      "Complete extension file fingerprints agree; diagnostic raw extension bytes were not retained."
+    ]
+  },
+  "historicalFailedCandidate": {
+    "cycle": 209,
+    "runId": 47365280002,
+    "conclusion": "failure",
+    "reason": "Both contrast cases and retries exceeded the 1MiB JSON cap before final assertions. C210 changes evidence serialization and explicit limits without weakening acceptance assertions."
+  },
+  "remainingGates": {
+    "ownerInstalledChrome": "UNKNOWN",
+    "arbitrarySiteReliability": "UNKNOWN",
+    "screenReaderSpeech": "UNKNOWN",
+    "representativeComprehension": "UNKNOWN",
+    "fullWcagAaa": "NOT_ESTABLISHED",
+    "originalGoogleAiConversation": "HUMAN_CHALLENGE_PENDING",
+    "liam1080p60Media": "PRESERVED_NOT_NEWLY_VERIFIED",
+    "normalSpeedAudiovisualReview": "PENDING",
+    "publicVideoUpload": "NOT_DONE",
+    "devpostSubmission": "NOT_DONE",
+    "eligibility": "UNKNOWN",
+    "lateEntryPermission": "UNKNOWN"
+  },
+  "evidenceSha256": {
+    "BUILD_IDENTITY_REVIEW.md": "f9370d5f7f8d033998b5e60963b8d7a1aece1e1cd6e6d2b6a2ff010ab4b5aa7b",
+    "CONTRAST_RUNTIME_REVIEW.md": "836aaafeb4234aa05caa0c9576b3a9d411778779886a04a1f66ac9fae81678ea",
+    "ROOT_LOADING_REVIEW.md": "26439c006611d491f894467d7b383fba4a65ef16cf2d72bd5cdf1b4a03b72897",
+    "LOADING_CAPTURE_BOUNDARY_REVIEW.md": "5153b28e144eebf3601350ba707b5ba00567d1ddf7162c123692342ded372db1",
+    "publicHttpFourthReceipt": "8d400a326a6b915f096a9c25aff93eceb8d383fc03bce9fd342bdebf60507710"
+  }
+}
