@@ -1,0 +1,53 @@
+name: Probe unpacked extension reload
+
+on:
+  push:
+    paths:
+      - '.github/workflows/extension-reload-probe.yml'
+      - 'tests/browser/extension-reload-runtime.mjs'
+  pull_request:
+    paths:
+      - '.github/workflows/extension-reload-probe.yml'
+      - 'tests/browser/extension-reload-runtime.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Observe reload and documented recovery
+        timeout-minutes: 8
+        env:
+          E2E_BASE_URL: http://127.0.0.1:4173
+        run: |
+          mkdir -p work/browser-extension-reload
+          node node_modules/vite/bin/vite.js preview apps/web-sandbox --host 127.0.0.1 --port 4173 --strictPort > work/browser-extension-reload/preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true; wait "$preview_pid" 2>/dev/null || true' EXIT
+          node --input-type=module -e 'let ready = false; for (let attempt = 0; attempt < 45; attempt++) { try { const response = await fetch("http://127.0.0.1:4173/?standalone=medical", { signal: AbortSignal.timeout(1000) }); if (response.ok) { ready = true; break; } } catch {} await new Promise(done => setTimeout(done, 250)); } if (!ready) throw new Error("Built sandbox preview did not become ready.");'
+          kill -0 "$preview_pid"
+          node tests/browser/extension-reload-runtime.mjs 2>&1 | tee work/browser-extension-reload/ci-run.log
+      - name: Retain reload observations
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: extension-reload-evidence
+          if-no-files-found: warn
+          path: |
+            work/browser-extension-reload/preview.log
+            work/browser-extension-reload/ci-run.log
+            work/browser-extension-reload/*/receipt.json
+            work/browser-extension-reload/*/runtime.log
+            work/browser-extension-reload/*/*.png
