@@ -1,0 +1,48 @@
+name: Public-site extension diagnostic
+on:
+  push:
+    branches:
+      - main
+      - codex/review-command-semantics-c182
+    paths:
+      - tests/browser/extension-sites.mjs
+      - .github/workflows/public-sites.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-sites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Inspect public sites once without repairs
+        shell: bash
+        timeout-minutes: 14
+        env:
+          CLEARVIEW_EXPECTED_BUILD: cv-6c685a610252fee2
+        run: |
+          set -euo pipefail
+          mkdir -p work/extension-sites
+          timeout --signal=TERM --kill-after=20s 12m npm run test:extension-sites 2>&1 | tee work/extension-sites/ci-run.log
+      - name: Retain diagnostic evidence including failed observations
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: public-site-evidence
+          if-no-files-found: warn
+          retention-days: 7
+          path: |
+            work/extension-sites/*/receipt.json
+            work/extension-sites/*/site-*/result.json
+            work/extension-sites/*/site-*/scan-response.json
+            work/extension-sites/*/site-*/messages.json
+            work/extension-sites/*/site-*/*.png
+            work/extension-sites/ci-run.log
