@@ -50,9 +50,11 @@ Safe Mode consumes that report and changes only supported targets. The caller re
 | `WCAG-4.1.2` | Interactive control without a recognized name | Report the missing name for review |
 | `WCAG-2.1.1` | Detected non-semantic click target without keyboard access | Add button semantics, focusability, and Enter/Space activation where supported |
 | `WCAG-2.4.3` | Positive `tabindex` | Normalize the value to zero |
-| `WCAG-1.1.1` | Image without `alt`, excluding specified decorative cases | Report the missing alternative; do not invent an image description |
+| `WCAG-1.1.1` | Visible IMG with no supported text alternative, excluding specified decorative cases | Request manual review; never guess or automatically apply an image description |
 
 Rule names identify relevant WCAG criteria. The implementation does not cover every requirement in those criteria.
+
+For IMG, the bounded check recognizes `alt` presence (including empty decorative alt), nonempty `aria-label`, supported `aria-labelledby` text and nonempty titles. Explicit hidden authored references can supply text. HTML label-for and wrapping labels do not name an image for this check. Implicit figure captions remain manual: the tested Chromium tree exposed no image name, while an explicit caption reference supplied one. Entered values stay outside the name traversal. This does not assess alternative quality, implement full Accessible Name Computation, or extend the rule to `input type="image"`. A manual finding is not a confirmed WCAG violation.
 
 ## Contrast calculations
 

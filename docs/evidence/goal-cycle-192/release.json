@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "cycle": 192,
+  "recordedAt": "2026-12-04T09:16:00.631409+00:00",
+  "status": "VERIFIED_PUBLIC_HTTP_PENDING_NATIVE",
+  "sourceRevision": "b071f1c45753d0c5bb21a29ec6e0706652f7408b",
+  "featureCi": {
+    "run": 47301947651,
+    "job": 144935401280,
+    "status": "completed",
+    "conclusion": "success",
+    "workspaceTests": 1265,
+    "deploymentTests": 29,
+    "browserTests": 178,
+    "testRetriesObserved": false,
+    "coverageRepeatsAnalyzerTests": true
+  },
+  "mainCiSnapshot": {
+    "run": 47304593911,
+    "job": 144944280744,
+    "status": "in_progress",
+    "conclusion": null,
+    "scope": "Dated release snapshot; separate main-run completion is not claimed."
+  },
+  "deployment": {
+    "id": "dpl_4wdSKwuzJY5VhjEbY8gGZ3xypyKf",
+    "providerUrl": "https://clearview-9bvdqh87m-kartikeya-lathi.vercel.app",
+    "aliases": [
+      "https://clearview-brown.vercel.app",
+      "https://clearview-kartikeya-lathi.vercel.app"
+    ],
+    "readyState": "READY",
+    "target": "production"
+  },
+  "extensionRelease": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-0c7fafe345611334",
+    "payloadSha256": "0c7fafe34561133401cc0d3acf652b00a15f3986f56906d171386171798c2555",
+    "sha256": "7ba12dd0fb7838c5787c1be80f792c46e1de53a26ea13f764ff1e2f2a6a47750",
+    "bytes": 467522,
+    "file": "clearview-extension-0c7fafe34561133401cc0d3acf652b00a15f3986f56906d171386171798c2555.zip"
+  },
+  "buildArtifact": {
+    "id": 15824593634,
+    "bytes": 3353137,
+    "sha256": "001d6552b6b6dc6ea4c1b26a7ed289f842bddccd86b9d849f8ec002e68482cb5",
+    "files": 64,
+    "extensionFileCount": 25,
+    "packageMatchesArtifactDist": true
+  },
+  "browserArtifact": {
+    "id": 15825398355,
+    "bytes": 26307569,
+    "sha256": "24e2a9b0aa2602cb887b94850e5374f4af1dea657c43a7d39fbb5d08dc957b3e",
+    "axReceipts": 2,
+    "finalImageAssertionReceipts": 2,
+    "imageWidths": [
+      320,
+      1440
+    ],
+    "specializedReceiptGroups": 10,
+    "imagesDisplayed": false,
+    "rawCompleteExportsRetained": false
+  },
+  "http": {
+    "files": 41,
+    "routes": 8,
+    "expected404s": 3,
+    "inputsUnchanged": true,
+    "completedAt": "2026-12-04T09:15:07.407Z"
+  },
+  "webJavaScript": {
+    "path": "assets/index-CHLbEgqX.js",
+    "sha256": "f1e8343c628a53331fecf257803841af6f305b4521f867459d548a1d8420ac7f"
+  },
+  "predecessor": {
+    "sourceRevision": "3a92161d437ea35e6836b946aead83db1fb76a62",
+    "extensionBuildId": "cv-e4d4eaae528d02f8",
+    "addressedZipRetained": true
+  },
+  "deliveryNewlineOverrides": [
+    "THIRD_PARTY_NOTICES.txt",
+    "favicon.svg",
+    "fonts/IBM-Plex-OFL.txt",
+    "fonts/ibm-plex.css"
+  ],
+  "evidenceSha256": {
+    "STAGE_BINDINGS.json": "932fd9d2c31894f5ff9b6c3199f8e68670450cdf9a8bc00160a79095300991b4",
+    "PACKAGE_REVIEW.json": "abe7bb2a3bca28f5380dd3d885b2bd8d530ce897549779d4d881c09273e3ce07",
+    "vercel-deploy.log": "d7136c00f2934fa39bd8cb04020d30208a1c87d1d0ffe8260fa74943434ee942",
+    "vercel-inspect.log": "9f118a607ce5acb5b4a3b87aa1cb3fdfdd4725f026449b805df081d5b1a2b03a",
+    "staged-http/receipt.json": "5940806afa838a4816a3a8e7780872c2d391d68f38f3489dee2a3af74931d32b",
+    "public-http/receipt.json": "adbc7c23030221709235b323331a24d77f036ec000b162c683e53652ec59d264",
+    "BROWSER_IMAGE_EVIDENCE.json": "6ffb6b15921d44def9df3b0e19626155cf479c2ebdcb55c521f648c252807423",
+    "BROWSER_MEMORY_REVIEW.json": "0d81d2c09a84d9f1d7c9a8120126bd39572941c4001adf7431de082aecddec4a",
+    "BUILD_AND_AX_REVIEW.md": "38d7fad563480014e4f37cf7e41d9c8227ae4cd1f521949a238009379a163a7f"
+  },
+  "limits": [
+    "Owner-installed Chrome, actual speech and fullWCAG/AAA acceptance remain unverified.",
+    "Existing unpacked installations require updated files, extension reload, source refresh and rescan.",
+    "Original Google AI human verification remains pending; no replacement conversation.",
+    "No new media, audiovisual listening acceptance, publicvideo or finalDevpost submission.",
+    "Image cases do not exercise Apply or Restore.",
+    "AX nodes and final assertion receipts do not establish screen-reader speech or independent full-report recomputation."
+  ]
+}
