@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ArrowDownToLine, ArrowRight, ChevronDown, FileJson, FileText, FolderOpen, LockKeyhole, PanelRight, RefreshCw, RotateCcw, ShieldCheck, X } from 'lucide-react';
+import { ArrowRight, FileJson, FolderOpen, LockKeyhole, PanelRight, RefreshCw, RotateCcw, ShieldCheck, X } from 'lucide-react';
 import { applySafeMode, CLIPPED_SOURCE_MESSAGE, highlightElement, isSourceProvablyClipped, resolvePriceChoice, revertSafeMode, scanDocument } from '@clearview/analyzer';
 import type { AuditReport, FinancialCommitment, RepairSnapshot } from '@clearview/analyzer';
 import { AUDIT_EXPORT_LIMITS, createAuditExport, formatAuditMarkdown, parseAuditExport, serializeAuditExport } from '@clearview/reporting';
@@ -13,6 +13,7 @@ import { GuardPanel } from './components/GuardPanel';
 import type { SourceLocateError } from './components/SourceLocateButton';
 import { RepairDialog } from './components/RepairDialog';
 import { InstallExtension } from './components/InstallExtension';
+import { ExportMenu } from './components/ExportMenu';
 import { useAuditMotion } from './hooks/useAuditMotion';
 import { readView, viewUrl, type View } from './viewUrl';
 import './hooks/auditMotion.css';
@@ -456,7 +457,7 @@ function Workspace() {
           </> : <p>{'Sample page · ' + selected.detail}</p>}
         </div>
           <div className="toolbar-actions">{view === 'workspace' ? <><button className="secondary-button" ref={rescanButton} onClick={rescan} aria-label="Rescan portal" aria-describedby={notice === SOURCE_CHANGED_MESSAGE ? "clearview-session-notice" : undefined}><RefreshCw size={16} /><span>Rescan</span></button></> : <button className="secondary-button" onClick={event => openReport(event.currentTarget)} disabled={loadingFile}><FolderOpen size={16} />Open another</button>}
-            <details className="export-menu"><summary className="secondary-button" aria-label="Export report"><ArrowDownToLine size={16} /><span>Export report</span><ChevronDown size={13} /></summary><div><button disabled={!displayedReport} onClick={event => { exportReport('json'); const menu = event.currentTarget.closest('details'); menu?.removeAttribute('open'); menu?.querySelector('summary')?.focus(); }}><FileJson size={16} />JSON · Reopen in ClearView</button><button disabled={!displayedReport} onClick={event => { exportReport('markdown'); const menu = event.currentTarget.closest('details'); menu?.removeAttribute('open'); menu?.querySelector('summary')?.focus(); }}><FileText size={16} />Markdown · Read and share</button></div></details>
+            <ExportMenu disabled={!displayedReport} onExport={exportReport} />
           </div>
         </div>
         <div ref={sessionNotice} id="clearview-session-notice" className="session-notice" role="status" aria-live="polite" aria-atomic="true">{notice || (view === 'report' ? 'Read-only report. Open the original page with the extension to run a fresh scan.' : '')}</div>
