@@ -33,6 +33,7 @@
     "test:extension-source-feedback": "node tests/browser/extension-source-feedback.mjs",
     "test:contrast-extension": "node tests/browser/contrast-extension.mjs",
     "test:extension-sites": "node tests/browser/extension-sites.mjs",
+    "test:extension-loading": "node tests/browser/extension-loading-evidence.mjs",
     "lint": "eslint .",
     "test:extension-windows": "node tests/browser/extension-window-movement.mjs"
   },

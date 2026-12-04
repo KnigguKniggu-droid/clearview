@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { chromium } from '@playwright/test';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { extensionIdentity, readExtensionFiles } from '../../scripts/extension-identity.mjs';
 
 // One navigation per site. Scan assigns source IDs; Locate briefly highlights.
 // No Apply/Restore, repairs, transactions, submissions or permission changes.
@@ -159,17 +160,22 @@ function assertIdentity(call, result, scan) {
 try {
   receipt.distBefore = await bindings(extensionPath);
   assert.equal(receipt.distBefore.length, 25, 'Expected all 25 frozen dist files');
-  const manifest = JSON.parse(await readFile(resolve(extensionPath, 'manifest.json'), 'utf8'));
+  const identityFiles = await readExtensionFiles(extensionPath);
+  receipt.identityInputs = Object.entries(identityFiles).map(([path, bytes]) => ({
+    path, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex')
+  })).sort((a, b) => a.path.localeCompare(b.path));
+  assert.deepEqual(receipt.identityInputs, receipt.distBefore, 'Extension identity inputs differ from the frozen dist inventory');
+  receipt.identityInputsMatchDistBefore = true;
+  receipt.extensionIdentity = extensionIdentity(identityFiles, { requireStamp: true });
+  const manifest = JSON.parse(identityFiles['manifest.json'].toString('utf8'));
   receipt.manifest = { versionName: manifest.version_name, permissions: manifest.permissions, hostPermissions: manifest.host_permissions ?? [] };
   assert.deepEqual([...(manifest.permissions ?? [])].sort(), ['activeTab', 'scripting', 'sidePanel']);
   assert.deepEqual(manifest.host_permissions ?? [], [], 'Production extension must not have host permissions');
   assert.deepEqual(manifest.optional_permissions ?? [], [], 'Production extension must not add optional permissions');
   assert.deepEqual(manifest.optional_host_permissions ?? [], [], 'Production extension must not add optional host permissions');
-  const manifestBuild = /\((cv-[a-f0-9]+)\)$/.exec(manifest.version_name ?? '')?.[1];
-  assert.ok(manifestBuild, 'Dist manifest version_name has no ClearView build fingerprint');
-  receipt.expectedBuild = requestedBuild ?? manifestBuild;
-  receipt.buildPinSource = requestedBuild ? 'environment' : 'dist-manifest';
-  assert.equal(manifestBuild, receipt.expectedBuild, 'Unexpected extension build');
+  receipt.expectedBuild = requestedBuild ?? receipt.extensionIdentity.buildId;
+  receipt.buildPinSource = requestedBuild !== undefined ? 'environment' : 'computed-payload';
+  assert.equal(receipt.extensionIdentity.buildId, receipt.expectedBuild, 'Unexpected extension build');
   context = await bounded(() => chromium.launchPersistentContext(resolve(output, 'profile'), {
     channel: 'chromium', headless: true, timeout: 45000, viewport: { width: 1440, height: 1000 },
     args: ['--enable-unsafe-extension-debugging', `--disable-extensions-except=${extensionPath}`, `--load-extension=${extensionPath}`]

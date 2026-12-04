@@ -255,13 +255,79 @@ function hasTinyOffCanvasClip(element: HTMLElement): boolean {
     return false;
   }
 }
+
+// Contrast eligibility heuristic for far-offscreen direct text. Range rectangles
+// describe text advance, not glyph ink: require substantial separation from the
+// own overflow clip. This is not a formal paint proof. Names, price evidence and
+// the public CSS ratio stay outside this exception.
+function hasFarOffscreenIndentedText(element: HTMLElement, style: CSSStyleDeclaration): boolean {
+  const clipped = (value: string): boolean => value === 'hidden' || value === 'clip';
+  if (!/^-(?:\d+(?:\.\d+)?|\.\d+)px$/.test(style.textIndent) || !(parseFloat(style.textIndent) < 0)
+    || !clipped(style.overflowX || style.overflow) || !clipped(style.overflowY || style.overflow)
+    || !['block', 'inline-block', 'flow-root'].includes(style.display)) return false;
+  if (!/^(?:\d+(?:\.\d+)?|\.\d+)px$/.test(style.fontSize)) return false;
+  const fontSize = parseFloat(style.fontSize), separation = Math.max(256, 4 * fontSize);
+  if (!Number.isFinite(fontSize) || fontSize <= 0 || !Number.isFinite(separation)) return false;
+  const document = element.ownerDocument;
+  if (!document.defaultView || element === document.body || element === document.documentElement) return false;
+  try {
+    // An expanded clip, coordinate change or text effect makes this narrow
+    // heuristic uncertain. Ordinary candidates stop before any Range read.
+    if (style.overflowClipMargin && style.overflowClipMargin !== '0px') return false;
+    let ancestors = 0;
+    for (let node: HTMLElement | null = element; node; node = node.parentElement) {
+      if (++ancestors > 64) return false;
+      const s = node === element ? style : styleOf(node), zoom = s.getPropertyValue('zoom');
+      const stroke = s.getPropertyValue('-webkit-text-stroke-width');
+      if (node.matches('dialog[open], [popover]')
+        || !none(s.transform) || !none(s.rotate) || !none(s.scale) || !none(s.translate)
+        || !none(s.perspective) || !none(s.offsetPath) || !none(s.filter) || !none(s.backdropFilter)
+        || !none(s.clipPath) || s.clip && s.clip !== 'auto' || !none(s.maskImage)
+        || !none(s.textShadow) || stroke && !/^(?:0|0px)$/.test(stroke)
+        || s.fontStyle && s.fontStyle !== 'normal'
+        || zoom && zoom !== '1' && zoom !== 'normal'
+        || /layout|paint|strict|content/.test(s.contain) || /transform|perspective|filter|contain/.test(s.willChange)
+        || s.contentVisibility && s.contentVisibility !== 'visible'
+        || s.direction && s.direction !== 'ltr' || s.writingMode && s.writingMode !== 'horizontal-tb'
+        || node.scrollLeft !== 0 || node.scrollTop !== 0) return false;
+    }
+    const bounds = element.getBoundingClientRect();
+    if (!positiveBox(bounds) || element.childNodes.length > 64) return false;
+    const separatedLeft = bounds.left - separation;
+    if (!Number.isFinite(separatedLeft)) return false;
+    let fragments = 0, characters = 0;
+    for (const node of element.childNodes) {
+      if (node.nodeType !== 3) continue;
+      const text = node.textContent ?? '';
+      characters += text.length;
+      if (characters > 4096) return false;
+      if (!text.trim()) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      if (typeof range.getClientRects !== 'function') return false;
+      const rects = range.getClientRects();
+      if (!Number.isInteger(rects.length) || rects.length < 1 || rects.length > 64 - fragments) return false;
+      for (let i = 0; i < rects.length; i++) {
+        const rect = rects[i];
+        // Keep candidates at or inside the uncertainty margin. Do not treat
+        // advance rectangles touching the clip as glyph-ink bounds.
+        if (!rect || !positiveBox(rect) || rect.right >= separatedLeft) return false;
+        fragments++;
+      }
+    }
+    return fragments > 0;
+  } catch {
+    return false;
+  }
+}
+
 export function auditContrast(root: AuditRoot, targets = elements(root)): AuditFinding[] {
   return targets.flatMap(element => {
     if (!isVisible(element) || !ownText(element)) return [];
     const style=styleOf(element),size=parseFloat(style.fontSize || '16'),weight=style.fontWeight;
     const threshold=size>=24 || size>=18.66 && (Number(weight)>=700 || weight==='bold') ? 3 : 4.5;
     const ratio=contrastBelow(element,threshold);
-    if (ratio===null || ratio>=threshold || hasTinyOffCanvasClip(element)) return [];
+    if (ratio===null || ratio>=threshold || hasTinyOffCanvasClip(element) || hasFarOffscreenIndentedText(element,style)) return [];
     return [finding(element,'WCAG-1.4.3','accessibility','warning','Text is difficult to read',`Measured contrast is ${ratio.toFixed(2)}:1; this text needs at least ${threshold}:1.`, 'Optional page change: add dark text on a light background and enlarge small text.',true,`${ownText(element)} (${ratio.toFixed(2)}:1)`)];
   });
 }

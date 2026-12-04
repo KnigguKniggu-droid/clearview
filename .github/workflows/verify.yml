@@ -38,6 +38,12 @@ jobs:
       - run: npm run test:receipt-zoom
       - run: npm run test:extension-receipt-zoom
       - run: npm run test:extension-source-feedback
+      - name: Verify extension loading hint and explicit Scan
+        shell: bash
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=15s 160s npm run test:extension-loading
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:
@@ -67,6 +73,8 @@ jobs:
             work/browser-extension-source-feedback/*/results.json
             work/browser-extension-source-feedback/*/*.png
             work/browser-extension-source-feedback/*/run.log
+            work/extension-loading/*/*.json
+            work/extension-loading/*/*.png
             work/goal-cycle-34/browser/reference-price-*/receipt.json
             work/goal-cycle-34/browser/reference-price-*/*.png
             work/goal-cycle-34/browser/reference-price-*/run.log

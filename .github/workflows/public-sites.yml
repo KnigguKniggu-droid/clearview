@@ -26,8 +26,6 @@ jobs:
       - name: Inspect public sites once without repairs
         shell: bash
         timeout-minutes: 14
-        env:
-          CLEARVIEW_EXPECTED_BUILD: cv-6c685a610252fee2
         run: |
           set -euo pipefail
           mkdir -p work/extension-sites
