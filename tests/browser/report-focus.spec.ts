@@ -352,11 +352,21 @@ for (const input of ['control', 'trusted wheel'] as const) {
         const probe = (window as Window & { reportImportAttention: ReportImportAttentionProbe }).reportImportAttention;
         probe.arm(); return probe.sample();
       });
+      let wheelSetup: { distance: number; viewportHeight: number; availableScroll: number } | null = null;
       if (input === 'trusted wheel') {
+        wheelSetup = await opener.evaluate(element => ({
+          distance: Math.ceil(Math.max(0, element.getBoundingClientRect().bottom) + innerHeight),
+          viewportHeight: innerHeight,
+          availableScroll: document.documentElement.scrollHeight - innerHeight - scrollY
+        }));
+        expect(wheelSetup.availableScroll).toBeGreaterThanOrEqual(wheelSetup.distance);
+        // Keep the opener one viewport above the visible area so inline-error layout growth
+        // cannot be mistaken for a focus rollback. Derive the wheel input from geometry.
         // The outer margin is outside the nested inspector scroller. Do not click or focus.
-        await page.mouse.move(2, 400); await page.mouse.wheel(0, 700);
+        await page.mouse.move(2, 400); await page.mouse.wheel(0, wheelSetup.distance);
         await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before.y + 100);
         await expect.poll(() => opener.evaluate(element => element.getBoundingClientRect().bottom)).toBeLessThan(0);
+        await expect.poll(() => opener.evaluate(element => element.getBoundingClientRect().bottom)).toBeLessThanOrEqual(-wheelSetup.viewportHeight);
         await page.waitForTimeout(200);
       }
       const afterInput = await page.evaluate(() => {
@@ -365,6 +375,7 @@ for (const input of ['control', 'trusted wheel'] as const) {
       });
       expect(afterInput.sameFocus).toBe(true);
       expect(afterInput.events.filter(event => ['keydown', 'pointerdown', 'focusin'].includes(event.type))).toEqual([]);
+      if (wheelSetup) expect(afterInput.openerBottom).toBeLessThanOrEqual(-wheelSetup.viewportHeight);
       if (input === 'trusted wheel') expect(afterInput.events.some(event => event.type === 'wheel' && event.trusted && event.deltaY !== 0)).toBe(true);
       else expect(afterInput.events).toEqual([]);
       await page.evaluate(() => (window as Window & { reportImportAttention: ReportImportAttentionProbe }).reportImportAttention.release());
@@ -375,7 +386,7 @@ for (const input of ['control', 'trusted wheel'] as const) {
         const probe = (window as Window & { reportImportAttention: ReportImportAttentionProbe }).reportImportAttention;
         return { ...probe.sample(), events: [...probe.events], samples: [...probe.samples], outcome: probe.outcome };
       });
-      await testInfo.attach('import-attention-observation', { body: JSON.stringify({ input, before, afterInput, after }, null, 2), contentType: 'application/json' });
+      await testInfo.attach('import-attention-observation', { body: JSON.stringify({ input, before, wheelSetup, afterInput, after }, null, 2), contentType: 'application/json' });
       await page.screenshot({ path: testInfo.outputPath('import-attention-after.png'), fullPage: false });
       if (input === 'control') {
         await expect(opener).toBeFocused();
