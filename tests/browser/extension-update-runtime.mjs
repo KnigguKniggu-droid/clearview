@@ -38,7 +38,7 @@ required(binding.schema === 'clearview-unpacked-update-bindings-v1' && binding.r
 const pins = binding.admission;
 const evidence = join(root, 'evidence'), installed = join(root, 'installed'), backup = join(root, 'replaced-old-files');
 const receipt = { status: 'RUNNING', phase: 'admission', startedAt: new Date().toISOString(), harnessSource: binding.harnessSource,
-  admissionSha256: binding.admissionSha256, bindingsSha256: hash(bindingBytes), checks: [], screenshots: [], lifecycle: [], actions: [], panelInteractions: [],
+  admissionSha256: binding.admissionSha256, bindingsSha256: hash(bindingBytes), checks: [], screenshots: [], lifecycle: [], actions: [], panelInteractions: [], panelFocusSetup: [],
   limits: ['Owned remote Chromium only; not owner Chrome, Windows unzip/picker UX or arbitrary-site validation.',
     'Initial loading uses the harness. The update must use the actual extensions-settings Reload control.',
     'No active repair session, transaction, Apply or Restore is exercised. No public C237 deployment is inferred.'] };
@@ -273,7 +273,50 @@ async function openPanel(page, id) {
   const panel = await attach(targets[0].targetId); currentPanel = panel;
   await until(() => panel.evaluate("!!document.querySelector('main .scan-button:not(:disabled)')"), 'actual inspector ready');
   await panel.evaluate('document.fonts.ready');
-  return panel;
+  const readFocus = () => panel.evaluate(`({id:chrome.runtime.id,url:location.href,timeOrigin:performance.timeOrigin,
+    documentFocused:document.hasFocus(),visibility:document.visibilityState,readyState:document.readyState})`);
+  const readActiveTab = () => panel.evaluate("chrome.tabs.query({active:true,currentWindow:true}).then(tabs=>tabs.map(tab=>({id:tab.id,url:tab.url,windowId:tab.windowId})))");
+  const record = { targetId: panel.targetId, expectedUrl: `chrome-extension://${id}/index.html`, status: 'RUNNING', activated: false,
+    scope: 'Explicit native harness focus setup; this does not prove automatic focus from the extension toolbar action.', before: await readFocus() };
+  receipt.panelFocusSetup.push(record); await save();
+  try {
+    required(record.before.id === id && record.before.url === record.expectedUrl && Number.isFinite(record.before.timeOrigin), 'Actual panel identity required before focus setup.');
+    if (!record.before.documentFocused) {
+      record.sourceBefore = await sourceSnapshot(page);
+      record.activeTabBefore = await readActiveTab();
+      required(record.sourceBefore.url === page.url() && record.activeTabBefore.length === 1 &&
+        Number.isInteger(record.activeTabBefore[0].id) && record.activeTabBefore[0].url === record.sourceBefore.url,
+      'Exact active medical tab required before native panel activation.');
+      record.activationStartedAt = Date.now();
+      receipt.actions.push({ action: 'Target.activateTarget', targetId: panel.targetId, extensionId: id,
+        reason: 'Measured panel document was unfocused', at: record.activationStartedAt });
+      await save();
+      try {
+        // Activate the already measured native target once; never emulate focus or reload a panel.
+        await session.send('Target.activateTarget', { targetId: panel.targetId });
+        await until(async () => {
+          record.after = await readFocus();
+          required(record.after.id === record.before.id && record.after.url === record.before.url &&
+            record.after.timeOrigin === record.before.timeOrigin, 'Panel document changed during native focus setup.');
+          return record.after.documentFocused && record.after.visibility === 'visible' && record.after.readyState === 'complete';
+        }, 'actual native panel focus after explicit target activation');
+        record.activated = true;
+        record.targetsAfter = (await session.send('Target.getTargets')).targetInfos.filter(item => item.url === record.expectedUrl);
+      } finally {
+        record.activeTabAfter = await readActiveTab().catch(error => ({ diagnosticError: error.message }));
+        record.sourceAfter = await sourceSnapshot(page).catch(error => ({ diagnosticError: error.message }));
+      }
+      await check('Explicit native panel activation preserves target, medical tab and source', record.targetsAfter.length === 1 &&
+        record.targetsAfter[0].targetId === panel.targetId && JSON.stringify(record.activeTabAfter) === JSON.stringify(record.activeTabBefore) &&
+        JSON.stringify(record.sourceAfter) === JSON.stringify(record.sourceBefore), record);
+    } else record.after = record.before;
+    record.status = 'PASS'; await save();
+    return panel;
+  } catch (error) {
+    record.status = 'FAIL'; record.error = error.message;
+    await save().catch(failure => { record.diagnosticSaveError = failure.message; });
+    throw error;
+  }
 }
 async function installedBuild(panel, label, expected) {
   if (!await panel.evaluate("document.querySelector('.how-to-help').open")) await activatePanel(panel, label + '-help-open', 'help', true);
