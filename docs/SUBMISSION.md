@@ -1,8 +1,18 @@
 # Submission and release evidence
 
+## Current handoff — December 5, 2026 UTC
+
+Use [current release evidence](CURRENT_RELEASE.md) for the deployed runtime, extension build, measured checks and remaining limits. Follow the [installation guide](https://clearview-brown.vercel.app/?view=install) for the current install and update instructions.
+
+The new private full film runs 124.333333 seconds (2:04.333) at 1080p60. Picture and technical checks passed within recorded scopes; full-speed playback and perceptual listening remain unperformed. It is 25.666667 seconds shorter than the master spec's approximate 2:30 target. The dated rules checks below found no fixed video-duration bound; no fresh rules check has been made for this update. Eligibility and late-entry permission remain UNKNOWN. There is no public video URL or completed Devpost submission. Concrete video-hosting approval and final submission authorization remain pending.
+
+The December 4 and earlier checkpoints below preserve historical build IDs, media and review states. They are not current installation instructions or evidence of acceptance for this new film. In particular, the old Google human-verification statement describes its dated checkpoint, not the current browser state.
+
+## Historical checkpoint introduction — December 4, 2026 UTC
+
 At this December 4, 2026 UTC checkpoint, C217 runtime `a292432f6c2308d9fa5d27c429aed83109ac5a74` and extension **cv-18d650414e1a2789** are deployed. Production is READY and source is published on main. Public HTTP/package checks passed 40 files, eight routes and three expected 404s with unchanged inputs at 22:50:27.701 UTC. All 51 requests succeeded without retry. See [current release evidence](CURRENT_RELEASE.md) and [the C217 record](evidence/goal-cycle-217/release.json). No submission is claimed. Eligibility, public video hosting and final submission authorization remain pending; the deadline has passed and late-entry permission is UNKNOWN.
 
-## Current release and submission state — December 4, 2026 UTC
+## Historical release and submission state — December 4, 2026 UTC
 
 Feature Verify `47439258526`/job `145412345763` passed 28 steps: 1,492 workspace tests, 169 deployment tests and 190 Chromium tests. All 15 specialized families passed. The named Help/support gate and nine reviewed original images verify the moved build details at 320/420/620 pixels within controlled CI scope. Expanded Help remains text-heavy. Owner-installed Chrome, speech, comprehension and full WCAG/AAA acceptance remain open.
 
