@@ -125,8 +125,8 @@ async function panelInputState(panel) {
 async function nativeKey(panel, key, shift = false) {
   const code = key === 'Tab' ? 9 : 13;
   await panel.send('Input.dispatchKeyEvent', { type: 'keyDown', key, code: key, windowsVirtualKeyCode: code,
-    modifiers: shift ? 1 : 0, ...(key === 'Enter' ? { text: '\r', unmodifiedText: '\r' } : {}) });
-  await panel.send('Input.dispatchKeyEvent', { type: 'keyUp', key, code: key, windowsVirtualKeyCode: code, modifiers: shift ? 1 : 0 });
+    modifiers: shift ? 8 : 0, ...(key === 'Enter' ? { text: '\r', unmodifiedText: '\r' } : {}) });
+  await panel.send('Input.dispatchKeyEvent', { type: 'keyUp', key, code: key, windowsVirtualKeyCode: code, modifiers: shift ? 8 : 0 });
 }
 function nativeActivationObserved(state, expectedHelpOpen, expectedShift) {
   if (!state || state.overflow || !state.documentFocused || !state.target.original || !state.target.connected || !state.target.unique) return false;

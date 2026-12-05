@@ -1,0 +1,687 @@
+{
+  "schema": "clearview-unpacked-update-v1",
+  "repository": "KnigguKniggu-droid/clearview",
+  "tools": {
+    "tests/browser/extension-update-runtime.mjs": "3d9b285011ab64c4dfa3943b47a9c43d2805d55123796a2b9c46e82ffcca5079",
+    "tools/extension-update/prepare_update.py": "6a5e958cf1d062cf3efbe9754f9d780d1378b75af9a38b6c1260ac4f3e059fd8",
+    "scripts/extension-identity.mjs": "5157eed5e256ffbf543c7f4210d1e80f9e5bf6b3ae35b7bd1407b950b61a4dab",
+    "scripts/package-extension.mjs": "b20f69acd7165a777b4648d159e9f0204a2f1724046696f1cb15ecebc6ed00b6",
+    "package-lock.json": "aa2d3075e78129eeddfe4306d8ba88bcc1b031e01af6ddae7a8cc747f5960f3b"
+  },
+  "old": {
+    "source": "d5bb1e14e441cb6f4d82ce84222a241955b0a281",
+    "run": 47517478339,
+    "job": 145666133580,
+    "attempt": 1,
+    "workflow": 432410168,
+    "branch": "codex/review-command-semantics-c182",
+    "steps": 29,
+    "artifact": 15932490697,
+    "archiveBytes": 3370477,
+    "archiveSha256": "6b1e8abb64c94a558b2add3faa984f0892ee5fe90869e5c22ce6a7ce76af6aab",
+    "buildId": "cv-875b116e684e3a40",
+    "payloadSha256": "875b116e684e3a400a87a1614d0aae533054fc7434f1f34a4cb38f56e6630168",
+    "zipBytes": 471984,
+    "zipSha256": "d008953dec3836eab3ea1b96b7e2aa931d910e0037cc3ee41360bef299380be2",
+    "files": [
+      {
+        "path": "web-sandbox/dist/THIRD_PARTY_NOTICES.txt",
+        "bytes": 22024,
+        "sha256": "e2cdf4cae9d8164ed13cf37e189f76a21671d774289cb1bdcc6d7e52c49e0bd4"
+      },
+      {
+        "path": "web-sandbox/dist/art/electric-meter.webp",
+        "bytes": 63052,
+        "sha256": "b31f944fe8927ab693a33ef4ebb5352071cc1ec87f83d8ea009baf56460baf3f"
+      },
+      {
+        "path": "web-sandbox/dist/art/folded-receipt.webp",
+        "bytes": 36280,
+        "sha256": "e336f7a91d515cad0f09befa7d09750f972c535b89c094182903ca68d1f5b1a4"
+      },
+      {
+        "path": "web-sandbox/dist/art/inspection-frame.webp",
+        "bytes": 48390,
+        "sha256": "08de0ea533e1373c4cb260cdd6bb4be8bd18e786c463891e3ab568d1d5d06487"
+      },
+      {
+        "path": "web-sandbox/dist/art/intro-background.webp",
+        "bytes": 58150,
+        "sha256": "221715bb4ea6f7deedd7c6ce8b97a0e709e3e2496c1332355c645ac1bcc2a609"
+      },
+      {
+        "path": "web-sandbox/dist/art/intro-frame.webp",
+        "bytes": 52120,
+        "sha256": "e8b7ab316124e7716876d2c3dc111059c499072232ee97c88c6ca8666e096ea0"
+      },
+      {
+        "path": "web-sandbox/dist/art/intro-receipt.webp",
+        "bytes": 45132,
+        "sha256": "2e3f640618ee6e219706ec7aee363451b8671cc6ea7115491c7f2b098fcdd68f"
+      },
+      {
+        "path": "web-sandbox/dist/art/magnifier.webp",
+        "bytes": 55930,
+        "sha256": "a45fdfe125790c367e2bbcd56af435fb42bebcd5cf42abb81df0ea2840b52f68"
+      },
+      {
+        "path": "web-sandbox/dist/art/medical-clipboard.webp",
+        "bytes": 36172,
+        "sha256": "8d21f6f92338cac1761ea976aad18071f402f26e6bac37937fb3911852419e54"
+      },
+      {
+        "path": "web-sandbox/dist/art/router.webp",
+        "bytes": 46034,
+        "sha256": "7be3ecddb1f5a051f603c4b2aee9aea5581c5869fbf66c260ec8efde7c25543c"
+      },
+      {
+        "path": "web-sandbox/dist/assets/index-BcsNt21i.js",
+        "bytes": 388407,
+        "sha256": "b418edd9de6f0655754a19cb11189baf3709ea77d188e82ed48a496a2ce3cb80"
+      },
+      {
+        "path": "web-sandbox/dist/assets/index-i8m_sp7-.css",
+        "bytes": 48045,
+        "sha256": "bd46c995728daa6b2c685e264e8cf81c29517334c12c2fbe287ef5706909fadb"
+      },
+      {
+        "path": "web-sandbox/dist/downloads/clearview-extension-875b116e684e3a400a87a1614d0aae533054fc7434f1f34a4cb38f56e6630168.zip",
+        "bytes": 471984,
+        "sha256": "d008953dec3836eab3ea1b96b7e2aa931d910e0037cc3ee41360bef299380be2"
+      },
+      {
+        "path": "web-sandbox/dist/downloads/clearview-extension-release.json",
+        "bytes": 371,
+        "sha256": "a979df36af7a1b254bd02a05100bd0ef0b978d6115ac6848a3c4d36589d54372"
+      },
+      {
+        "path": "web-sandbox/dist/downloads/clearview-extension.zip",
+        "bytes": 471984,
+        "sha256": "d008953dec3836eab3ea1b96b7e2aa931d910e0037cc3ee41360bef299380be2"
+      },
+      {
+        "path": "web-sandbox/dist/favicon.svg",
+        "bytes": 347,
+        "sha256": "1904adf52d33f2555b8e4c7803c8743c6802b5f74922c6fa698ccfe61af0ba2e"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/IBM-Plex-OFL.txt",
+        "bytes": 4363,
+        "sha256": "37784b44044a4ffd9256702b7c0982c37e5c8887ba90c6dca0479aea93dc898d"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/IBMPlexMono-400.woff2",
+        "bytes": 14648,
+        "sha256": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/IBMPlexMono-500.woff2",
+        "bytes": 14904,
+        "sha256": "6e618344335cc436ffd25deba4f4cb5a60ca6c3a4832e67f236ca43922f74eea"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/IBMPlexMono-600.woff2",
+        "bytes": 15588,
+        "sha256": "cecb8f0bc58b996a828bc0a23e2814e4acec33f0f531adf565c0248e242061e1"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/IBMPlexSans-400.woff2",
+        "bytes": 45712,
+        "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/IBMPlexSans-500.woff2",
+        "bytes": 45712,
+        "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/IBMPlexSans-600.woff2",
+        "bytes": 45712,
+        "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/IBMPlexSans-700.woff2",
+        "bytes": 45712,
+        "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/Inter-OFL.txt",
+        "bytes": 4377,
+        "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/Inter-latin.woff2",
+        "bytes": 48256,
+        "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/Manrope-Variable.ttf",
+        "bytes": 164700,
+        "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/Manrope-OFL.txt",
+        "bytes": 4386,
+        "sha256": "d6a309fcfb963d329a93baf9df66fa5f3c23a4be2b5f67edf24d6cafecde12ac"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/Manrope-Variable.woff2",
+        "bytes": 53824,
+        "sha256": "af9e02c20829b5559efe9ffe337ec3711e3034bab476759e2fa85528bdf21147"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/ibm-plex.css",
+        "bytes": 2594,
+        "sha256": "a62d629910a60c2398dc795682c1f7aef14f88d3fba002b91d001ab2700afc14"
+      },
+      {
+        "path": "web-sandbox/dist/index.html",
+        "bytes": 1872,
+        "sha256": "593a4ac8fd4fc385a72a837bd146a372548874700a9a3199e3b651df4625dda1"
+      },
+      {
+        "path": "web-sandbox/dist/review/capture.json",
+        "bytes": 1311,
+        "sha256": "ab537d3d469fc1dfee4250a2de1ff92293f4e5d9f021ab96a6820255f60cedfe"
+      },
+      {
+        "path": "web-sandbox/dist/review/applied-2026-12-01.jpg",
+        "bytes": 148999,
+        "sha256": "111148f8bfe559305af2f7b7979ba15c6a33279733e4dc57872f3b4788223e14"
+      },
+      {
+        "path": "web-sandbox/dist/review/applied.png",
+        "bytes": 214408,
+        "sha256": "d7a2b09acf1ecae1688f8465b7434eec5267d36005a10ec8238a640f3578e66b"
+      },
+      {
+        "path": "web-sandbox/dist/review/index.html",
+        "bytes": 12123,
+        "sha256": "a229cea083fbdf128daf84882f74c46880b4f8259cf9da28213ddf4ab250d7ef"
+      },
+      {
+        "path": "web-sandbox/dist/review/review-2026-12-01.jpg",
+        "bytes": 101947,
+        "sha256": "769bcd410787673a0fd08ca24a22301a3c109d588953f9e59aaae5320f7c64c0"
+      },
+      {
+        "path": "web-sandbox/dist/review/review.png",
+        "bytes": 244380,
+        "sha256": "9b5efe892f2cd8cc1de088bf632c7113bccf256001aae2193720309739616f5a"
+      },
+      {
+        "path": "web-sandbox/dist/review/workspace-2026-12-01.jpg",
+        "bytes": 135874,
+        "sha256": "6e776ab11c4ff154098fd634b37b8cec8669edbdd5007c06d6166b5d31164310"
+      },
+      {
+        "path": "web-sandbox/dist/review/workspace.png",
+        "bytes": 207642,
+        "sha256": "a4d0832c5575a168b3cdda19c4b9ebd6748f4f856cfaa8768157b8de5891a63e"
+      },
+      {
+        "path": "extension/dist/assets/index-Raq6C_CL.css",
+        "bytes": 23576,
+        "sha256": "0b845900d50a7c76bfebbd9dac6ae6fc43327e2b84ff1886b9a735b6a2aaf890"
+      },
+      {
+        "path": "extension/dist/THIRD_PARTY_NOTICES.txt",
+        "bytes": 22024,
+        "sha256": "e2cdf4cae9d8164ed13cf37e189f76a21671d774289cb1bdcc6d7e52c49e0bd4"
+      },
+      {
+        "path": "extension/dist/assets/index-D1StDgRy.js",
+        "bytes": 294489,
+        "sha256": "2ec848b45fa61262804b519c3f985e405b821cddda774b20049c8cc4b72496bf"
+      },
+      {
+        "path": "extension/dist/background.js",
+        "bytes": 5402,
+        "sha256": "be54201bb5f629c9b22ff20e54e70f76d46878fb98cffa0becaf4b3443cf79b6"
+      },
+      {
+        "path": "extension/dist/fonts/IBM-Plex-OFL.txt",
+        "bytes": 4363,
+        "sha256": "37784b44044a4ffd9256702b7c0982c37e5c8887ba90c6dca0479aea93dc898d"
+      },
+      {
+        "path": "extension/dist/contentScript.js",
+        "bytes": 62867,
+        "sha256": "1d173ae4b3ad94af9c8eac87f416340c93ad65497983bc76d3ac6ee4ace967d2"
+      },
+      {
+        "path": "extension/dist/fonts/IBM-Plex-NOTICE.txt",
+        "bytes": 886,
+        "sha256": "1683471c82b2c706d9fb7aec8132ba36e27b586d7bb3974db547995bbb9c9a07"
+      },
+      {
+        "path": "extension/dist/fonts/IBMPlexMono-400.woff2",
+        "bytes": 14648,
+        "sha256": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f"
+      },
+      {
+        "path": "extension/dist/fonts/IBMPlexMono-500.woff2",
+        "bytes": 14904,
+        "sha256": "6e618344335cc436ffd25deba4f4cb5a60ca6c3a4832e67f236ca43922f74eea"
+      },
+      {
+        "path": "extension/dist/fonts/IBMPlexMono-600.woff2",
+        "bytes": 15588,
+        "sha256": "cecb8f0bc58b996a828bc0a23e2814e4acec33f0f531adf565c0248e242061e1"
+      },
+      {
+        "path": "extension/dist/fonts/IBMPlexSans-400.woff2",
+        "bytes": 45712,
+        "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+      },
+      {
+        "path": "extension/dist/fonts/IBMPlexSans-500.woff2",
+        "bytes": 45712,
+        "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+      },
+      {
+        "path": "extension/dist/fonts/IBMPlexSans-600.woff2",
+        "bytes": 45712,
+        "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+      },
+      {
+        "path": "extension/dist/fonts/IBMPlexSans-700.woff2",
+        "bytes": 45712,
+        "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+      },
+      {
+        "path": "extension/dist/fonts/Inter-OFL.txt",
+        "bytes": 4377,
+        "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+      },
+      {
+        "path": "extension/dist/fonts/Inter-latin.woff2",
+        "bytes": 48256,
+        "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+      },
+      {
+        "path": "extension/dist/fonts/Manrope-OFL.txt",
+        "bytes": 4386,
+        "sha256": "d6a309fcfb963d329a93baf9df66fa5f3c23a4be2b5f67edf24d6cafecde12ac"
+      },
+      {
+        "path": "extension/dist/fonts/Manrope-Variable.woff2",
+        "bytes": 53824,
+        "sha256": "af9e02c20829b5559efe9ffe337ec3711e3034bab476759e2fa85528bdf21147"
+      },
+      {
+        "path": "extension/dist/fonts/ibm-plex.css",
+        "bytes": 2594,
+        "sha256": "a62d629910a60c2398dc795682c1f7aef14f88d3fba002b91d001ab2700afc14"
+      },
+      {
+        "path": "extension/dist/icons/icon-128.png",
+        "bytes": 1732,
+        "sha256": "1b822b3ea5446c494dbf1efbcd5a132265dacd65c280aa769abb985c0e31ce0f"
+      },
+      {
+        "path": "extension/dist/icons/icon-16.png",
+        "bytes": 326,
+        "sha256": "9f5f0df6730f85f8a6abe07e5fe5405bd6e4e1332bef9e72c947dd03f77ca12e"
+      },
+      {
+        "path": "extension/dist/icons/icon-32.png",
+        "bytes": 539,
+        "sha256": "a2a0907b78a6bbaa76cd0f91280333d6432dba604e908c60964a89dd412667db"
+      },
+      {
+        "path": "extension/dist/icons/icon-48.png",
+        "bytes": 741,
+        "sha256": "fa84b12d9b21e67c575737cbb4d88947fc7d8e02c4d9eac73529d9fd22716d42"
+      },
+      {
+        "path": "extension/dist/index.html",
+        "bytes": 367,
+        "sha256": "a834c897ff1b96888d2179b9ce6b7f9918f31f975c0fbc5e62343c89a7f8ef53"
+      },
+      {
+        "path": "extension/dist/manifest.json",
+        "bytes": 804,
+        "sha256": "dbf49df4074127b5de907259d056322f9394d2af46960c36b68d3b377720cd2a"
+      }
+    ]
+  },
+  "new": {
+    "source": "3e79020d0121ea1a9dbd86e54d79e07df5c6eeec",
+    "run": 47525352241,
+    "job": 145690599865,
+    "attempt": 1,
+    "workflow": 432410168,
+    "branch": "codex/review-command-semantics-c182",
+    "steps": 29,
+    "artifact": 15935142984,
+    "archiveBytes": 3371363,
+    "archiveSha256": "9f8fc4b240fb33cc2d988d03f7cacd61c87893708f49baa506ccbe1207841601",
+    "buildId": "cv-6c01123409f543aa",
+    "payloadSha256": "6c01123409f543aa272667d111e9e67f49028d4a586974d7bb088e59aa35e65c",
+    "zipBytes": 472016,
+    "zipSha256": "45ebb3d20da31dc1e333d945dc4320ff3fe6f77988506885b1bad89dff7860a0",
+    "files": [
+      {
+        "path": "web-sandbox/dist/THIRD_PARTY_NOTICES.txt",
+        "bytes": 22024,
+        "sha256": "e2cdf4cae9d8164ed13cf37e189f76a21671d774289cb1bdcc6d7e52c49e0bd4"
+      },
+      {
+        "path": "web-sandbox/dist/art/folded-receipt.webp",
+        "bytes": 36280,
+        "sha256": "e336f7a91d515cad0f09befa7d09750f972c535b89c094182903ca68d1f5b1a4"
+      },
+      {
+        "path": "web-sandbox/dist/art/electric-meter.webp",
+        "bytes": 63052,
+        "sha256": "b31f944fe8927ab693a33ef4ebb5352071cc1ec87f83d8ea009baf56460baf3f"
+      },
+      {
+        "path": "web-sandbox/dist/art/inspection-frame.webp",
+        "bytes": 48390,
+        "sha256": "08de0ea533e1373c4cb260cdd6bb4be8bd18e786c463891e3ab568d1d5d06487"
+      },
+      {
+        "path": "web-sandbox/dist/art/intro-background.webp",
+        "bytes": 58150,
+        "sha256": "221715bb4ea6f7deedd7c6ce8b97a0e709e3e2496c1332355c645ac1bcc2a609"
+      },
+      {
+        "path": "web-sandbox/dist/art/intro-frame.webp",
+        "bytes": 52120,
+        "sha256": "e8b7ab316124e7716876d2c3dc111059c499072232ee97c88c6ca8666e096ea0"
+      },
+      {
+        "path": "web-sandbox/dist/art/intro-receipt.webp",
+        "bytes": 45132,
+        "sha256": "2e3f640618ee6e219706ec7aee363451b8671cc6ea7115491c7f2b098fcdd68f"
+      },
+      {
+        "path": "web-sandbox/dist/art/magnifier.webp",
+        "bytes": 55930,
+        "sha256": "a45fdfe125790c367e2bbcd56af435fb42bebcd5cf42abb81df0ea2840b52f68"
+      },
+      {
+        "path": "web-sandbox/dist/art/medical-clipboard.webp",
+        "bytes": 36172,
+        "sha256": "8d21f6f92338cac1761ea976aad18071f402f26e6bac37937fb3911852419e54"
+      },
+      {
+        "path": "web-sandbox/dist/art/router.webp",
+        "bytes": 46034,
+        "sha256": "7be3ecddb1f5a051f603c4b2aee9aea5581c5869fbf66c260ec8efde7c25543c"
+      },
+      {
+        "path": "web-sandbox/dist/assets/index-BThprLMu.js",
+        "bytes": 391066,
+        "sha256": "3f9abaab7d77a707ae467bf38a86c5a98a611ca3776d469f0b1ad8ebe072775f"
+      },
+      {
+        "path": "web-sandbox/dist/assets/index-D8MT38n0.css",
+        "bytes": 48294,
+        "sha256": "d7284a4e50221d46a95657fabf9ab85fe0f524032cc88d69ac2ab06b66dc2ca6"
+      },
+      {
+        "path": "web-sandbox/dist/downloads/clearview-extension-6c01123409f543aa272667d111e9e67f49028d4a586974d7bb088e59aa35e65c.zip",
+        "bytes": 472016,
+        "sha256": "45ebb3d20da31dc1e333d945dc4320ff3fe6f77988506885b1bad89dff7860a0"
+      },
+      {
+        "path": "web-sandbox/dist/downloads/clearview-extension-release.json",
+        "bytes": 371,
+        "sha256": "9e5eb2367e14d1d2ce3eac2516e5f14cf0ade377c2d181a99669eec4f9da5b18"
+      },
+      {
+        "path": "web-sandbox/dist/downloads/clearview-extension.zip",
+        "bytes": 472016,
+        "sha256": "45ebb3d20da31dc1e333d945dc4320ff3fe6f77988506885b1bad89dff7860a0"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/IBM-Plex-OFL.txt",
+        "bytes": 4363,
+        "sha256": "37784b44044a4ffd9256702b7c0982c37e5c8887ba90c6dca0479aea93dc898d"
+      },
+      {
+        "path": "web-sandbox/dist/favicon.svg",
+        "bytes": 347,
+        "sha256": "1904adf52d33f2555b8e4c7803c8743c6802b5f74922c6fa698ccfe61af0ba2e"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/IBMPlexMono-400.woff2",
+        "bytes": 14648,
+        "sha256": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/IBMPlexMono-500.woff2",
+        "bytes": 14904,
+        "sha256": "6e618344335cc436ffd25deba4f4cb5a60ca6c3a4832e67f236ca43922f74eea"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/IBMPlexMono-600.woff2",
+        "bytes": 15588,
+        "sha256": "cecb8f0bc58b996a828bc0a23e2814e4acec33f0f531adf565c0248e242061e1"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/IBMPlexSans-400.woff2",
+        "bytes": 45712,
+        "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/IBMPlexSans-500.woff2",
+        "bytes": 45712,
+        "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/IBMPlexSans-600.woff2",
+        "bytes": 45712,
+        "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/IBMPlexSans-700.woff2",
+        "bytes": 45712,
+        "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/Inter-OFL.txt",
+        "bytes": 4377,
+        "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/Inter-latin.woff2",
+        "bytes": 48256,
+        "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/Manrope-OFL.txt",
+        "bytes": 4386,
+        "sha256": "d6a309fcfb963d329a93baf9df66fa5f3c23a4be2b5f67edf24d6cafecde12ac"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/Manrope-Variable.ttf",
+        "bytes": 164700,
+        "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/Manrope-Variable.woff2",
+        "bytes": 53824,
+        "sha256": "af9e02c20829b5559efe9ffe337ec3711e3034bab476759e2fa85528bdf21147"
+      },
+      {
+        "path": "web-sandbox/dist/fonts/ibm-plex.css",
+        "bytes": 2594,
+        "sha256": "a62d629910a60c2398dc795682c1f7aef14f88d3fba002b91d001ab2700afc14"
+      },
+      {
+        "path": "web-sandbox/dist/index.html",
+        "bytes": 1872,
+        "sha256": "70080e5ae2fbdaa9efb3cae15db0603494188f1655f0771b2fd9f7ef60c96212"
+      },
+      {
+        "path": "web-sandbox/dist/review/applied-2026-12-01.jpg",
+        "bytes": 148999,
+        "sha256": "111148f8bfe559305af2f7b7979ba15c6a33279733e4dc57872f3b4788223e14"
+      },
+      {
+        "path": "web-sandbox/dist/review/capture.json",
+        "bytes": 1311,
+        "sha256": "ab537d3d469fc1dfee4250a2de1ff92293f4e5d9f021ab96a6820255f60cedfe"
+      },
+      {
+        "path": "web-sandbox/dist/review/applied.png",
+        "bytes": 214408,
+        "sha256": "d7a2b09acf1ecae1688f8465b7434eec5267d36005a10ec8238a640f3578e66b"
+      },
+      {
+        "path": "web-sandbox/dist/review/index.html",
+        "bytes": 12123,
+        "sha256": "a229cea083fbdf128daf84882f74c46880b4f8259cf9da28213ddf4ab250d7ef"
+      },
+      {
+        "path": "web-sandbox/dist/review/review-2026-12-01.jpg",
+        "bytes": 101947,
+        "sha256": "769bcd410787673a0fd08ca24a22301a3c109d588953f9e59aaae5320f7c64c0"
+      },
+      {
+        "path": "web-sandbox/dist/review/review.png",
+        "bytes": 244380,
+        "sha256": "9b5efe892f2cd8cc1de088bf632c7113bccf256001aae2193720309739616f5a"
+      },
+      {
+        "path": "web-sandbox/dist/review/workspace-2026-12-01.jpg",
+        "bytes": 135874,
+        "sha256": "6e776ab11c4ff154098fd634b37b8cec8669edbdd5007c06d6166b5d31164310"
+      },
+      {
+        "path": "web-sandbox/dist/review/workspace.png",
+        "bytes": 207642,
+        "sha256": "a4d0832c5575a168b3cdda19c4b9ebd6748f4f856cfaa8768157b8de5891a63e"
+      },
+      {
+        "path": "extension/dist/THIRD_PARTY_NOTICES.txt",
+        "bytes": 22024,
+        "sha256": "e2cdf4cae9d8164ed13cf37e189f76a21671d774289cb1bdcc6d7e52c49e0bd4"
+      },
+      {
+        "path": "extension/dist/assets/index-DNmXIGU_.js",
+        "bytes": 294643,
+        "sha256": "dcbca89a5f1ec4041e371d20af0065f762e11539832296dc0b411b76273045bd"
+      },
+      {
+        "path": "extension/dist/assets/index-Raq6C_CL.css",
+        "bytes": 23576,
+        "sha256": "0b845900d50a7c76bfebbd9dac6ae6fc43327e2b84ff1886b9a735b6a2aaf890"
+      },
+      {
+        "path": "extension/dist/background.js",
+        "bytes": 5402,
+        "sha256": "be54201bb5f629c9b22ff20e54e70f76d46878fb98cffa0becaf4b3443cf79b6"
+      },
+      {
+        "path": "extension/dist/contentScript.js",
+        "bytes": 62867,
+        "sha256": "1d173ae4b3ad94af9c8eac87f416340c93ad65497983bc76d3ac6ee4ace967d2"
+      },
+      {
+        "path": "extension/dist/fonts/IBM-Plex-NOTICE.txt",
+        "bytes": 886,
+        "sha256": "1683471c82b2c706d9fb7aec8132ba36e27b586d7bb3974db547995bbb9c9a07"
+      },
+      {
+        "path": "extension/dist/fonts/IBM-Plex-OFL.txt",
+        "bytes": 4363,
+        "sha256": "37784b44044a4ffd9256702b7c0982c37e5c8887ba90c6dca0479aea93dc898d"
+      },
+      {
+        "path": "extension/dist/fonts/IBMPlexMono-400.woff2",
+        "bytes": 14648,
+        "sha256": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f"
+      },
+      {
+        "path": "extension/dist/fonts/IBMPlexMono-500.woff2",
+        "bytes": 14904,
+        "sha256": "6e618344335cc436ffd25deba4f4cb5a60ca6c3a4832e67f236ca43922f74eea"
+      },
+      {
+        "path": "extension/dist/fonts/IBMPlexMono-600.woff2",
+        "bytes": 15588,
+        "sha256": "cecb8f0bc58b996a828bc0a23e2814e4acec33f0f531adf565c0248e242061e1"
+      },
+      {
+        "path": "extension/dist/fonts/IBMPlexSans-400.woff2",
+        "bytes": 45712,
+        "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+      },
+      {
+        "path": "extension/dist/fonts/IBMPlexSans-500.woff2",
+        "bytes": 45712,
+        "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+      },
+      {
+        "path": "extension/dist/fonts/IBMPlexSans-600.woff2",
+        "bytes": 45712,
+        "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+      },
+      {
+        "path": "extension/dist/fonts/IBMPlexSans-700.woff2",
+        "bytes": 45712,
+        "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+      },
+      {
+        "path": "extension/dist/fonts/Inter-OFL.txt",
+        "bytes": 4377,
+        "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+      },
+      {
+        "path": "extension/dist/fonts/Inter-latin.woff2",
+        "bytes": 48256,
+        "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+      },
+      {
+        "path": "extension/dist/fonts/Manrope-OFL.txt",
+        "bytes": 4386,
+        "sha256": "d6a309fcfb963d329a93baf9df66fa5f3c23a4be2b5f67edf24d6cafecde12ac"
+      },
+      {
+        "path": "extension/dist/fonts/Manrope-Variable.woff2",
+        "bytes": 53824,
+        "sha256": "af9e02c20829b5559efe9ffe337ec3711e3034bab476759e2fa85528bdf21147"
+      },
+      {
+        "path": "extension/dist/fonts/ibm-plex.css",
+        "bytes": 2594,
+        "sha256": "a62d629910a60c2398dc795682c1f7aef14f88d3fba002b91d001ab2700afc14"
+      },
+      {
+        "path": "extension/dist/icons/icon-128.png",
+        "bytes": 1732,
+        "sha256": "1b822b3ea5446c494dbf1efbcd5a132265dacd65c280aa769abb985c0e31ce0f"
+      },
+      {
+        "path": "extension/dist/icons/icon-16.png",
+        "bytes": 326,
+        "sha256": "9f5f0df6730f85f8a6abe07e5fe5405bd6e4e1332bef9e72c947dd03f77ca12e"
+      },
+      {
+        "path": "extension/dist/icons/icon-32.png",
+        "bytes": 539,
+        "sha256": "a2a0907b78a6bbaa76cd0f91280333d6432dba604e908c60964a89dd412667db"
+      },
+      {
+        "path": "extension/dist/icons/icon-48.png",
+        "bytes": 741,
+        "sha256": "fa84b12d9b21e67c575737cbb4d88947fc7d8e02c4d9eac73529d9fd22716d42"
+      },
+      {
+        "path": "extension/dist/index.html",
+        "bytes": 367,
+        "sha256": "557ab942f29a8ce7fc9b1f881ce20fd85b2aee5384102cf7e2f65001c68185d6"
+      },
+      {
+        "path": "extension/dist/manifest.json",
+        "bytes": 804,
+        "sha256": "5b80b277220dc140bb2a2387c23e3e056ee875d59f44cb72b216325453d0dba6"
+      }
+    ]
+  }
+}
