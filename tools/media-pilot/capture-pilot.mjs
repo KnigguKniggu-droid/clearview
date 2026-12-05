@@ -396,8 +396,10 @@ async function locateSource(name, actionName, targetSelector, evidence) {
   assert.equal(moment.inlineOutlineAfterImage.priority, 'important');
   moment.geometryAfterImage = await geometry(targetSelector);
   moment.stateDuring = await state();
-  const { sourceMarkup: temporaryMarkup, ...duringValues } = sourceOnly(moment.stateDuring);
-  const { sourceMarkup: originalMarkup, ...originalValues } = original;
+  const duringValues = { ...sourceOnly(moment.stateDuring) };
+  const originalValues = { ...original };
+  delete duringValues.sourceMarkup;
+  delete originalValues.sourceMarkup;
   // A located checkbox owns a temporary style attribute. Normalize only that
   // target's style for the transient comparison; exact full markup is checked below.
   duringValues.inputs = duringValues.inputs.map(input => {
