@@ -11,12 +11,22 @@ on:
         options:
           - focus-components
           - report-reading
+          - unpacked-update
+      update_admission:
+        description: Required for unpacked-update; committed tools/extension-update/admissions/name.json with reviewed old/new artifact pins
+        required: false
+        type: string
+      expected_update_sha:
+        description: Required for unpacked-update; exact reviewed harness commit
+        required: false
+        type: string
 
 permissions:
   contents: read
 
 jobs:
   focus-recovery:
+    if: ${{ inputs.study != 'unpacked-update' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -120,3 +130,81 @@ jobs:
             work/extension-report-reading/runtime-*.json
             docs/evidence/extension-report-reading-*/receipt.json
             docs/evidence/extension-report-reading-*/*.png
+
+  unpacked-update:
+    if: ${{ inputs.study == 'unpacked-update' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    env:
+      UPDATE_ADMISSION: ${{ inputs.update_admission }}
+      EXPECTED_UPDATE_SHA: ${{ inputs.expected_update_sha }}
+    steps:
+      - name: Check out the exact update harness
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Admit both exact verified artifacts without rebuilding
+        id: admit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 tools/extension-update/prepare_update.py admit
+      - name: Fetch only the admitted old raw archive
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ steps.admit.outputs.old_artifact }}
+          run-id: ${{ steps.admit.outputs.old_run }}
+          repository: KnigguKniggu-droid/clearview
+          github-token: ${{ github.token }}
+          path: ${{ steps.admit.outputs.old_download }}
+          skip-decompress: true
+          digest-mismatch: error
+      - name: Fetch only the admitted new raw archive
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ steps.admit.outputs.new_artifact }}
+          run-id: ${{ steps.admit.outputs.new_run }}
+          repository: KnigguKniggu-droid/clearview
+          github-token: ${{ github.token }}
+          path: ${{ steps.admit.outputs.new_download }}
+          skip-decompress: true
+          digest-mismatch: error
+      - name: Verify every byte and extract immutable inputs
+        id: extract
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/extension-update/prepare_update.py extract
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install harness dependencies only
+        run: npm ci
+      - name: Install owned remote Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Update the same unpacked folder through actual settings Reload
+        timeout-minutes: 5
+        shell: bash
+        env:
+          CLEARVIEW_UPDATE_GO: '1'
+          CLEARVIEW_UPDATE_BINDINGS: ${{ steps.extract.outputs.bindings }}
+          CLEARVIEW_UPDATE_BINDINGS_SHA256: ${{ steps.extract.outputs.bindings_sha256 }}
+        run: |
+          set -euo pipefail
+          command -v xvfb-run >/dev/null
+          timeout --signal=TERM --kill-after=15s 250s xvfb-run -a --server-args="-screen 0 1920x1200x24" node tests/browser/extension-update-runtime.mjs 2>&1 | tee "${RUNNER_TEMP}/clearview-update-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/evidence/runtime.log"
+      - name: Preserve update evidence and failures
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: extension-update-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 7
+          path: ${{ runner.temp }}/clearview-update-${{ github.run_id }}-${{ github.run_attempt }}/evidence/
