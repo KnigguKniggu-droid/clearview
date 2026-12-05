@@ -24,6 +24,7 @@ type Scenario = 'medical' | 'subscription' | 'senior' | 'utility';
 type RemovalCandidate = { findingId: string; item: FinancialCommitment; source: HTMLElement; checkbox: HTMLInputElement };
 type RemovedFocusTarget = { element: HTMLElement; intent: number };
 type SelectedSource = { id: string; text: string };
+type AcceptedSource = { root: HTMLDivElement; target: HTMLElement; id: string; evidence: string; selection: SelectedSource; context?: SourceLocateContext };
 type WorkspaceLocateError = SourceLocateError & { clippedSource?: { root: HTMLDivElement; target: HTMLElement; id: string } };
 const SOURCE_CHANGED_MESSAGE = 'This source changed or is no longer on the page. Rescan to review the current content.';
 function uniqueSource(root: HTMLElement, id: string): HTMLElement | undefined {
@@ -105,10 +106,11 @@ function Workspace() {
   const [selectedSource, setSelectedSource] = useState<SelectedSource | null>(null);
   const [locateError, setLocateError] = useState<WorkspaceLocateError | null>(null);
   const sourceOpener = useRef<HTMLElement | null>(null);
+  const acceptedSource = useRef<AcceptedSource | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const latestScan = useRef<{ root: HTMLDivElement; report: AuditReport } | null>(null);
-  const pendingLocate = useRef<{ root: HTMLDivElement; target: HTMLElement; id: string; evidence: string | null; selection: SelectedSource; feedback: Omit<SourceLocateError, 'message'>; focusedTrigger: boolean } | null>(null);
-  const pendingLocateRecovery = useRef<Omit<SourceLocateError, 'message'> | null>(null);
+  const pendingLocate = useRef<{ root: HTMLDivElement; target: HTMLElement; id: string; evidence: string | null; selection: SelectedSource; feedback: Omit<SourceLocateError, 'message'>; focusedTrigger: boolean; context?: SourceLocateContext; repeat?: boolean } | null>(null);
+  const pendingLocateRecovery = useRef<SourceLocateError | null>(null);
   const pendingSourceReturn = useRef<{ sourceRoot: HTMLDivElement | null; opener: HTMLElement | null; message: string; sequence: number; intent: number; departure: number } | null>(null);
   const rescanButton = useRef<HTMLButtonElement>(null);
   const sessionNotice = useRef<HTMLDivElement>(null);
@@ -177,30 +179,48 @@ function Workspace() {
     if (!request || selectedSource !== request.selection || report !== latestScan.current?.report) return;
     pendingLocate.current = null; pendingLocateRecovery.current = null;
     if (view !== 'workspace' || root.current !== request.root || latestScan.current?.root !== request.root) return;
-    // Locate only after the source explanation has committed its layout.
-    if (uniqueSource(request.root, request.id) !== request.target || !request.evidence || sourceEvidence(report, request.id) !== request.evidence) {
-      const message = SOURCE_CHANGED_MESSAGE;
+    if (request.repeat && !request.feedback.canReveal()) {
+      setNotice('Highlight canceled. Select Highlight again when you are ready.');
+      return;
+    }
+    const reject = (message: string, clippedSource?: WorkspaceLocateError['clippedSource']) => {
+      acceptedSource.current = null;
       setSelectedSource(null);
-      // A replaced receipt row removes its button and its local feedback host.
-      // Keep that action's result in the existing status region. Recover only
-      // focus lost with this exact action; later attention always takes priority.
-      const hasFeedbackHost = request.feedback.trigger.isConnected;
-      if (!hasFeedbackHost && request.focusedTrigger) pendingLocateRecovery.current = request.feedback;
+      // Repeating from the source box removes its own feedback host on failure.
+      // Keep that result in the persistent status and recover only lost focus.
+      const hasFeedbackHost = !request.repeat && request.feedback.trigger.isConnected;
+      if (!hasFeedbackHost && request.focusedTrigger) pendingLocateRecovery.current = { ...request.feedback, message };
       setNotice(hasFeedbackHost ? '' : message);
-      setLocateError(hasFeedbackHost ? { ...request.feedback, message } : null);
+      setLocateError(hasFeedbackHost ? { ...request.feedback, message, ...(clippedSource ? { clippedSource } : {}) } : null);
+    };
+    let currentEvidence = sourceEvidence(report, request.id);
+    if (request.repeat) {
+      // A scan can reassign duplicated IDs. Reject ambiguity before that write,
+      // then check identity again afterwards in case the page reacts to it.
+      if (!request.root.isConnected || root.current !== request.root || uniqueSource(request.root, request.id) !== request.target) {
+        reject(SOURCE_CHANGED_MESSAGE); return;
+      }
+      // The observer is debounced. A new click must not trust an older report
+      // while a changed amount or equal-looking replacement awaits that scan.
+      try { currentEvidence = sourceEvidence(scanDocument(request.root), request.id); }
+      catch { reject('This source could not be checked. Rescan to review the current content.'); return; }
+      if (!request.feedback.canReveal()) { setNotice('Highlight canceled. Select Highlight again when you are ready.'); return; }
+    }
+    // Locate only after the source explanation has committed its layout.
+    if (!request.root.isConnected || root.current !== request.root || uniqueSource(request.root, request.id) !== request.target || !request.evidence || currentEvidence !== request.evidence) {
+      reject(SOURCE_CHANGED_MESSAGE);
     } else if (isSourceProvablyClipped(request.root, request.id)) {
-      setSelectedSource(null); setNotice('');
-      setLocateError({ ...request.feedback, message: CLIPPED_SOURCE_MESSAGE, clippedSource: { root: request.root, target: request.target, id: request.id } });
+      reject(CLIPPED_SOURCE_MESSAGE, { root: request.root, target: request.target, id: request.id });
     } else if (!highlightElement(request.root, request.id)) {
-      setSelectedSource(null); setNotice('');
-      setLocateError({ ...request.feedback, message: 'This source is no longer on the page. Rescan to review the current content.' });
+      reject('This source is no longer on the page. Rescan to review the current content.');
     } else {
+      acceptedSource.current = { root: request.root, target: request.target, id: request.id, evidence: request.evidence, selection: request.selection, context: request.context };
       setNotice('Matching source found. ClearView tried to scroll to it and briefly added an outline. No charge was removed or disputed. Use Back to the finding I opened to continue.');
     }
   }, [selectedSource, view, report]);
   useLayoutEffect(() => {
     const recovery = pendingLocateRecovery.current;
-    if (!recovery || selectedSource || notice !== SOURCE_CHANGED_MESSAGE) return;
+    if (!recovery || selectedSource || notice !== recovery.message) return;
     pendingLocateRecovery.current = null;
     const control = rescanButton.current;
     const message = sessionNotice.current;
@@ -311,6 +331,7 @@ function Workspace() {
 
   const clearSession = useCallback(() => {
     pendingLocate.current = null; pendingLocateRecovery.current = null;
+    acceptedSource.current = null; sourceOpener.current = null;
     latestScan.current = null;
     setLocateError(null);
     if (root.current && snapshot.current) revertSafeMode(root.current, snapshot.current);
@@ -354,6 +375,7 @@ function Workspace() {
   };
   const rescan = () => {
     pendingLocate.current = null; pendingLocateRecovery.current = null;
+    acceptedSource.current = null;
     setSelectedSource(null);
     const result = scan(true);
     if (result) setNotice('Scan updated. ' + result.summary.totalFindings + ' findings on this page.');
@@ -361,6 +383,7 @@ function Workspace() {
   const apply = (ids: string[]) => {
     if (!root.current || !review) return;
     setLocateError(null); pendingLocate.current = null; pendingLocateRecovery.current = null;
+    acceptedSource.current = null;
     try {
       if (snapshot.current) revertSafeMode(root.current, snapshot.current);
       setBaseline(review);
@@ -379,6 +402,7 @@ function Workspace() {
   const revert = () => {
     if (!root.current || !snapshot.current) return;
     setLocateError(null); pendingLocate.current = null; pendingLocateRecovery.current = null;
+    acceptedSource.current = null;
     const previous = snapshot.current;
     revertSafeMode(root.current, previous);
     snapshot.current = null; removalEvidence.current = []; setBaseline(null);
@@ -389,6 +413,7 @@ function Workspace() {
   };
   const locate = (id: string, trigger: HTMLButtonElement, context?: SourceLocateContext) => {
     pendingLocate.current = null; pendingLocateRecovery.current = null;
+    acceptedSource.current = null;
     setLocateError(null);
     if (!root.current) return;
     const sourceRoot = root.current;
@@ -404,11 +429,35 @@ function Workspace() {
     const charge = report?.financialCommitments.find(item => item.clearviewId === id);
     const selection = { id, text: selectedCharge?.label || finding?.evidenceText || charge?.label || finding?.title || 'Selected page item' };
     pendingLocate.current = { root: root.current, target, id, evidence: sourceEvidence(report, id), selection, feedback,
-      focusedTrigger: document.activeElement === trigger };
+      focusedTrigger: document.activeElement === trigger, context };
+    setSelectedSource(selection); setError(''); setExportError(''); setNotice('');
+  };
+  const repeatHighlight = (trigger: HTMLButtonElement) => {
+    pendingLocate.current = null; pendingLocateRecovery.current = null;
+    setLocateError(null);
+    const binding = acceptedSource.current;
+    if (!binding || binding.root !== root.current || binding.id !== selectedSource?.id) return;
+    const intent = focusIntent.current;
+    const departure = importDepartureGeneration.current;
+    const feedback = { trigger, canReveal: () => focusIntent.current === intent && importDepartureGeneration.current === departure
+      && root.current === binding.root && !document.hidden && document.hasFocus() };
+    if (!report || !latestScan.current || latestScan.current.root !== binding.root) {
+      // A failed passive scan has no report commit for the pending path to await.
+      // Preserve its error and give this explicit action a stable recovery route.
+      const message = 'This source could not be checked. Rescan to review the current content.';
+      acceptedSource.current = null;
+      if (document.activeElement === trigger) pendingLocateRecovery.current = { ...feedback, message };
+      setSelectedSource(null); setNotice(message);
+      return;
+    }
+    const selection = { ...binding.selection };
+    // Keep the original source opener and the selected receipt item's identity.
+    pendingLocate.current = { ...binding, selection, feedback, repeat: true, focusedTrigger: document.activeElement === trigger };
     setSelectedSource(selection); setError(''); setExportError(''); setNotice('');
   };
   const returnToFinding = () => {
     pendingLocate.current = null; pendingLocateRecovery.current = null;
+    acceptedSource.current = null;
     const opener = sourceOpener.current?.isConnected ? sourceOpener.current : null;
     const message = (opener ? 'Back at the finding you opened.' : 'That finding is no longer visible. You are now at ClearView Assistant.') + ' To change the page, use Review Suggested Changes, then Apply Selected Changes.';
     pendingSourceReturn.current = { sourceRoot: root.current, opener, message, sequence: importSequence.current,
@@ -501,7 +550,7 @@ function Workspace() {
         <div ref={sessionNotice} id="clearview-session-notice" className="session-notice" role="status" aria-live="polite" aria-atomic="true">{loadingFile ? 'Reading report. You can cancel opening and choose a file again.' : notice || (view === 'report' ? 'Read-only report. Open the original page with the extension to run a fresh scan.' : '')}</div>
         <div className={'split-view ' + (view === 'report' ? 'snapshot-view' : '')}>
           <GuardPanel key={view + scenario + generation + ':' + (view === 'report' ? importGeneration : 0)} report={displayedReport} baseline={view === 'workspace' ? baseline : null} verifiedRemovals={removedOptions} selectedOptions={selectedOptions} onReview={() => { const current = scan(); if (current) setReview(current); }} onRevert={revert} onLocate={view === 'workspace' ? locate : undefined} locateError={view === 'workspace' ? locateError : null} readOnly={view === 'report'} error={error} />
-          {view === 'workspace' ? <PortalFrame key={scenario + generation} portalRef={root} domain={selected.domain} scenario={scenario} report={report} selectedSource={selectedSource} onReturn={returnToFinding}><Portal scenario={scenario} /></PortalFrame> :
+          {view === 'workspace' ? <PortalFrame key={scenario + generation} portalRef={root} domain={selected.domain} scenario={scenario} report={report} selectedSource={selectedSource} onReturn={returnToFinding} onRepeat={repeatHighlight}><Portal scenario={scenario} /></PortalFrame> :
             <section className="snapshot-context"><span className="eyebrow">Saved evidence</span><h2>{imported!.source.label}</h2><dl><div><dt>Source</dt><dd>{imported!.source.kind === 'extension' ? 'Chrome extension' : 'Simulated sample'}</dd></div><div><dt>Origin</dt><dd>{imported!.source.origin || 'Not included'}</dd></div><div><dt>Scanned</dt><dd>{new Date(imported!.report.timestamp).toLocaleString()}</dd></div></dl><h3>What this report can tell you</h3><p>These findings describe the page when it was scanned. Prices, selections, and page content may have changed since then.</p><h3>Analysis limits</h3><ul>{imported!.report.limitations.map(item => <li key={item}>{item}</li>)}</ul><button className="secondary-button" onClick={() => navigate('install')}><PanelRight size={16} />Inspect a live page</button></section>}
         </div>
       </>}

@@ -100,7 +100,9 @@ it('shows the clicked selected plan in the source banner and returns to its exac
   expect(container.querySelector('.source-selection p')?.textContent).toBe('PlanBeta $317/mo');
   expect(select.selectedIndex).toBe(1);
   expect(container.querySelector('[data-testid="receipt-monthly"]')?.textContent).toBe(amount);
-  await click(container.querySelector<HTMLButtonElement>('.source-selection button')!);
+  const back = [...container.querySelectorAll<HTMLButtonElement>('.source-selection button')]
+    .find(control => control.textContent?.trim() === 'Back to the finding I opened')!;
+  await click(back);
   expect(document.activeElement).toBe(trigger);
   expect(container.querySelector('.source-selection')).toBeNull();
   expect(select.selectedIndex).toBe(1);

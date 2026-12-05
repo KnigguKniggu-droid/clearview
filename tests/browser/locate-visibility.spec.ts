@@ -108,6 +108,35 @@ for (const viewport of [{ width: 640, height: 360 }, { width: 320, height: 360 }
         expect.soft(sourceRect && (sourceRect.bottom + 17 <= backRect.top || sourceRect.top - 17 >= backRect.bottom
           || sourceRect.right + 17 <= backRect.left || sourceRect.left - 17 >= backRect.right),
         'The return focus ring and source highlight must not overlap.').toBe(true);
+        const repeat = page.getByRole('button', { name: 'Highlight again', exact: true });
+        const repeatGeometry = await repeat.evaluate(button => {
+          const rect = button.getBoundingClientRect();
+          return { rect: rect.toJSON(), visible: rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 && rect.bottom <= innerHeight,
+            centerHit: button.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)),
+            reserve: getComputedStyle(document.documentElement).getPropertyValue('--cv-source-actions-space') };
+        });
+        await saveGeometry(testInfo, `repeat-control-${attempt + 1}.json`, repeatGeometry);
+        expect.soft(repeatGeometry.visible, 'Repeat must be visible beside Back without a test scroll correction.').toBe(true);
+        expect.soft(repeatGeometry.centerHit, 'Repeat must not be covered.').toBe(true);
+        expect(repeatGeometry.rect.height).toBeGreaterThanOrEqual(44);
+        const repeatRect = repeatGeometry.rect;
+        expect.soft(repeatRect.bottom <= backRect.top || repeatRect.top >= backRect.bottom
+          || repeatRect.right <= backRect.left || repeatRect.left >= backRect.right, 'The source actions must not overlap.').toBe(true);
+        await returnButton.focus();
+        await returnButton.press('Tab');
+        await expect(repeat).toBeFocused();
+        await repeat.press(attempt === 0 ? 'Enter' : 'Space');
+        await expect(source).toHaveAttribute('style', /outline/);
+        await expect(repeat).toBeFocused();
+        if (originalStyle === null) await expect(source).not.toHaveAttribute('style');
+        else await expect(source).toHaveAttribute('style', originalStyle);
+        const repeatedGeometry = await sourceGeometry(page, sourceId!);
+        await saveGeometry(testInfo, `repeated-source-${attempt + 1}.json`, repeatedGeometry);
+        expect.soft(repeatedGeometry.visible).toBe(true);
+        expect.soft(repeatedGeometry.centerHit?.targetOrChild).toBe(true);
+        expect(await sourceState(page)).toEqual(originalState);
+        expect(await page.evaluate(() => Reflect.get(window, '__clearviewLocateEvents'))).toEqual([]);
+        await page.screenshot({ path: testInfo.outputPath(`repeated-source-${attempt + 1}.png`), caret: 'initial' });
         await returnButton.click();
         await expect(opener).toBeFocused();
         await expect(page.locator('.source-selection')).toHaveCount(0);
