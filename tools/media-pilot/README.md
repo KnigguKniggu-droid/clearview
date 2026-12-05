@@ -12,6 +12,6 @@ A successful capture does not approve a final video. Native raster and cadence, 
 
 Run the focused helper checks with `python -B tools/media-pilot/test_capture_helpers.py`. These pure checks use synthetic data and preserve their small fixtures. They run no browser, capture, GPG or provider request.
 
-The first native pilot produced960x540PNG and video despite page DPR2. The rendering candidate uses native browser scale2 and an explicit2560x1600virtual display, with original screenshots before and after recording starts. Passing still-image checks does not accept video resolution or cadence. Retain failed takes and decode the native movie before acceptance.
+The first native pilot produced 960x540 PNGs and video despite a page DPR of 2. The rendering candidate uses a native browser scale of 2 and an explicit 2560x1600 virtual display. It captures original screenshots before and after recording starts. Passing still-image checks does not accept video resolution or cadence. Retain failed takes and decode the native movie before acceptance.
 
 The isolated capture boundary checks run with `PILOT_CHECK_REPO` set to the repository absolute path, followed by `node --test tools/media-pilot/boundary-checks.mjs`. They exercise actual parsed functions with fabricated filesystem/engine/response inputs. They do not run a browser or certify media quality.
