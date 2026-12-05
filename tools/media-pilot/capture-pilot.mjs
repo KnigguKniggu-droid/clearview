@@ -124,8 +124,8 @@ const receipt = {
   toolchain: { node: process.version, playwright: require('@playwright/test/package.json').version,
     captureLockfileSha256: hash(readFileSync(join(repo, 'package-lock.json'))) },
   url: binding.url, sourceKind: binding.sourceKind, method: binding.captureMethod,
-  viewportPlanned: { width: 960, height: 540, deviceScaleFactor: 2 },
-  originalPngRasterRequired: { width: 1920, height: 1080 },
+  viewportPlanned: { width: 960, height: 444, deviceScaleFactor: 2 },
+  originalPngRasterRequired: { width: 1920, height: 888 },
   decodedVideoRaster: 'UNKNOWN_PENDING_FFPROBE', captionClearance: 'PENDING_NO_OVERLAY_IN_PILOT',
   native60fps: 'UNKNOWN_UNMEASURED', visualAcceptance: false, audioAcceptance: 'NOT_IN_SCOPE',
   ownerChromeAcceptance: false, fullFilmAcceptance: false,
@@ -320,8 +320,8 @@ async function frame(name, selector, holdMs = 4000, position = true) {
   row.source = await state(); row.geometryAfterImage = await geometry(selector); save();
   assert.deepEqual(sourceOnly(row.source), sourceOnly(row.sourceBeforeImage), 'Screenshot must not mutate source');
   assert.deepEqual(row.geometryAfterImage, measurement, 'Native screenshot must not move or restyle the logical region');
-  assert.deepEqual(measurement.viewport, { width: 960, height: 540, dpr: 2 });
-  assert.equal(row.image.width, 1920); assert.equal(row.image.height, 1080);
+  assert.deepEqual(measurement.viewport, { width: 960, height: 444, dpr: 2 });
+  assert.equal(row.image.width, 1920); assert.equal(row.image.height, 888);
   assert(stable >= 2, 'No settled geometry within bounded observation');
   assert(measurement.regions.every(r => r.complete), `${name}: required logical region clipped; keep evidence, stop pilot`);
   row.originalPngPixelsPerCssPixel = row.image.width / measurement.viewport.width;
@@ -389,7 +389,7 @@ try {
     xvfbScreen: '2560x1600x24', evidence: 'CONFIGURED_NOT_OBSERVED' };
   receipt.nativeLaunchBudgetMs = Math.min(10000, Math.floor(deadline - performance.now()));
   browser = await launchOwnedBrowser(chromium, receipt.nativeLaunchBudgetMs);
-  context = await bounded(browser.newContext({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 2,
+  context = await bounded(browser.newContext({ viewport: { width: 960, height: 444 }, deviceScaleFactor: 2,
     locale: 'en-US', timezoneId: 'America/Chicago' }), 'Create isolated development capture context');
   page = await context.newPage(); page.setDefaultTimeout(10000); page.setDefaultNavigationTimeout(20000);
   page.on('pageerror', error => { fatalAsync ??= error; receipt.errors.push({ kind: 'pageerror', message: error.message }); });
@@ -419,7 +419,7 @@ try {
   assert(original.inputs.find(e => e.type === 'checkbox').checked);
   await observeNativeRaster('before-recording');
   await frame('native-raster-before-recording', '.workspace-toolbar', 0, false);
-  receipt.startParameters = { audio: false, maxWidth: 1920, maxHeight: 1080, frameRate: 60, captureArea: 'target' };
+  receipt.startParameters = { audio: false, maxWidth: 1920, maxHeight: 888, frameRate: 60, captureArea: 'target' };
   receipt.startCall = { before: stamp() }; save();
   let start;
   try { start = await bounded(cdp.send('Page.startScreenRecording', receipt.startParameters), 'Native page recorder start'); }
