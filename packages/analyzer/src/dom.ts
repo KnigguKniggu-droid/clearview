@@ -7,6 +7,14 @@ interface AccessibleNameProposal { name: string; kind: string; source: Element; 
 const nameProposals = new WeakMap<AuditFinding, AccessibleNameProposal>();
 const reviewedTargets = new WeakMap<AuditReport, Map<string, { element: HTMLElement; signature: string; checkbox?: CheckboxEvidence; nameProposal?: AccessibleNameProposal }>>();
 
+function isNegativeFocusContainer(element: Element): boolean {
+  const raw = element.getAttribute('tabindex')?.trim() ?? '';
+  const value = Number(raw);
+  return element.matches('div, section, main, article, aside, nav, header, footer, form, fieldset')
+    && /^-\d+$/.test(raw) && Number.isSafeInteger(value) && value < 0
+    && (element as HTMLElement).tabIndex === value;
+}
+
 function nearbyNameProposal(element: HTMLElement): AccessibleNameProposal | undefined {
   const wrapper = element.parentElement, sibling = element.previousElementSibling;
   // A small, dedicated wrapper and a corroborating authored identifier limit
@@ -18,8 +26,9 @@ function nearbyNameProposal(element: HTMLElement): AccessibleNameProposal | unde
   const textControl = element.tagName === 'INPUT'
     && ['text', 'email', 'tel', 'url', 'search', 'password', 'number', 'date', 'datetime-local', 'month', 'week', 'time'].includes((element as HTMLInputElement).type);
   if (!textControl && element.tagName !== 'SELECT' && element.tagName !== 'TEXTAREA') return undefined;
-  const excludedContext = `${privateTextContent}, [aria-hidden="true" i], [inert], [role], [tabindex], [onclick], [data-clickable], a, button, label`;
-  if (sibling.closest(excludedContext) || wrapper.closest(excludedContext) || !isVisible(sibling)
+  const excludedContext = `${privateTextContent}, [aria-hidden="true" i], [inert], [role], [onclick], [data-clickable], a, button, label`;
+  if (sibling.hasAttribute('tabindex') || wrapper.hasAttribute('tabindex')
+    || sibling.closest(excludedContext) || wrapper.closest(excludedContext) || !isVisible(sibling)
     || typeof (sibling as HTMLElement).onclick === 'function' || typeof wrapper.onclick === 'function'
     || styleOf(sibling).cursor === 'pointer') return undefined;
   const name = visibleText(sibling);
@@ -27,7 +36,12 @@ function nearbyNameProposal(element: HTMLElement): AccessibleNameProposal | unde
   if (!name || name.length > 80 || !/\p{L}/u.test(name)
     || normalize(identifier.replace(/[-_]/g, ' ')).toLowerCase() !== name.toLowerCase()) return undefined;
   const nearbyAncestors: Element[] = [];
-  for (let ancestor: Element | null = wrapper; ancestor; ancestor = ancestor.parentElement) nearbyAncestors.push(ancestor);
+  for (let ancestor: Element | null = wrapper; ancestor; ancestor = ancestor.parentElement) {
+    // A programmatic focus destination does not itself own the nested field.
+    // Keep direct focus settings and other interactive/private contexts excluded.
+    if (ancestor.hasAttribute('tabindex') && !isNegativeFocusContainer(ancestor)) return undefined;
+    nearbyAncestors.push(ancestor);
+  }
   return { name, kind: 'qualified-nearby-label', source: sibling, context: name, nearbyAncestors };
 }
 

@@ -21,6 +21,65 @@ function scanField(root: HTMLElement, field: HTMLElement) {
 afterEach(() => { document.body.innerHTML = ''; });
 
 describe('qualified nearby field-name proposals', () => {
+  it.each(['-1', '-2', ' -1 '])('allows ordinary outer containers with valid negative tabindex %s', tabindex => {
+    const { root, field, membership } = fixture(`<main tabindex="${tabindex}"><section tabindex="${tabindex}">${fieldMarkup}</section></main>`);
+    const { report, finding } = scanField(root, field);
+    expect(finding.proposedAccessibleName).toBe('Patient date of birth');
+    const snapshot = applySafeMode(root, report, { findingIds: [finding.id] });
+    expect(field.getAttribute('aria-label')).toBe('Patient date of birth');
+    expect(membership.checked).toBe(true);
+    revertSafeMode(root, snapshot);
+    expect(field.hasAttribute('aria-label')).toBe(false);
+    expect(root.querySelector('main')!.getAttribute('tabindex')).toBe(tabindex);
+    expect(root.querySelector('main section')!.getAttribute('tabindex')).toBe(tabindex);
+  });
+
+  it.each(['0', '1', '-0', '', 'invalid', '-1x', '-1.0', '-2147483649'])('does not allow the outer tabindex value %s', tabindex => {
+    const { root, field } = fixture(`<main tabindex="${tabindex}">${fieldMarkup}</main>`);
+    expect(scanField(root, field).finding.proposedAccessibleName).toBe('MM / DD / YYYY');
+  });
+
+  it.each(['candidate', 'wrapper'])('still rejects a direct %s tabindex even when negative', target => {
+    const { root, field } = fixture(`<main tabindex="-1">${fieldMarkup}</main>`);
+    (target === 'candidate' ? field.previousElementSibling! : field.parentElement!).setAttribute('tabindex', '-1');
+    expect(scanField(root, field).finding.proposedAccessibleName).toBe('MM / DD / YYYY');
+  });
+
+  it.each(['role="button"', 'role="region"', 'onclick="return false"', 'data-clickable', 'contenteditable="plaintext-only"'])('retains the outer negative-tabindex exclusion for %s', attributes => {
+    const { root, field } = fixture(`<main tabindex="-1" ${attributes}>${fieldMarkup}</main>`);
+    expect(scanField(root, field).finding.proposedAccessibleName).toBe('MM / DD / YYYY');
+  });
+
+  it.each(['hidden', 'style="display:none"', 'aria-hidden="true"', 'inert'])('does not offer a field-name repair inside a %s negative-tabindex ancestor', attributes => {
+    const { root, field } = fixture(`<main tabindex="-1" ${attributes}>${fieldMarkup}</main>`);
+    expect(scanDocument(root).findings.some(item => item.ruleId === 'WCAG-3.3.2' && item.clearviewId === field.dataset.clearviewId)).toBe(false);
+  });
+
+  it('does not treat a native interactive ancestor as an ordinary focus container', () => {
+    const { root, field } = fixture(`<details open><summary tabindex="-1">${fieldMarkup}</summary></details>`);
+    expect(scanField(root, field).finding.proposedAccessibleName).toBe('MM / DD / YYYY');
+  });
+
+  it.each(['nonnegative', 'malformed', 'interactive', 'private', 'same-shape-movement'] as const)('expires a reviewed name after outer negative-tabindex context changes: %s', change => {
+    const { root, field, membership } = fixture(`<main tabindex="-1"><section tabindex="-1">${fieldMarkup}</section></main>`);
+    const { report, finding } = scanField(root, field);
+    expect(finding.proposedAccessibleName).toBe('Patient date of birth');
+    const ancestor = root.querySelector('main section')!;
+    if (change === 'nonnegative') ancestor.setAttribute('tabindex', '0');
+    if (change === 'malformed') ancestor.setAttribute('tabindex', '-1x');
+    if (change === 'interactive') ancestor.setAttribute('role', 'button');
+    if (change === 'private') ancestor.setAttribute('contenteditable', 'true');
+    if (change === 'same-shape-movement') {
+      const replacement = ancestor.cloneNode(false);
+      ancestor.replaceWith(replacement);
+      replacement.appendChild(field.parentElement!);
+    }
+    const snapshot = applySafeMode(root, report, { findingIds: [finding.id] });
+    expect(snapshot.outcomes[0].status).toBe('skipped');
+    expect(field.hasAttribute('aria-label')).toBe(false);
+    expect(membership.checked).toBe(true);
+  });
+
   it.each([
     ['medical date', fieldMarkup, 'Patient date of birth'],
     ['insurance', '<div data-field><span>Insurance member ID</span><input name="insurance_member_id" placeholder="Member ID"></div>', 'Insurance member ID'],

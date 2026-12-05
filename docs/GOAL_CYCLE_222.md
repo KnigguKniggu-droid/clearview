@@ -8,11 +8,19 @@ This remains a guessed name for review. It does not establish semantic correctne
 
 Financial consent and the sample's deliberately missing native labels are unchanged. The implementation does not read entered field values to create a proposal.
 
-## Verification at preparation
+## First candidate: browser failure retained
 
 - 40 new focused cases cover qualified proposals, ambiguous/private contexts, changed relationships, per-action checks and Restore conflicts.
 - All 99 focused cases passed, including the 20 unchanged proposal cases.
 - All 1,532 workspace tests passed: 911 analyzer, 68 reporting, 485 extension and 68 web-sandbox tests.
 - Analyzer typecheck and scoped lint passed.
 - Independent source review found no blocking defect in the two-file implementation candidate.
-- Actual Chromium Review, accessibility-tree and Restore verification is pending. Unit and source checks do not establish spoken screen-reader behavior, arbitrary-site correctness or WCAG certification.
+- Actual Chromium checks disproved the first candidate. Run 47456729624, job 145471945446, attempt 1 failed both new medical tests and their retries. The proposed name remained `MM / DD / YYYY` at 320px and 1440px. No verified build or deployment was produced.
+
+## Correction: ordinary programmatic-focus ancestors
+
+The actual page places its fields inside a section and main with `tabindex="-1"`. The first candidate rejected every tabindex ancestor. The correction permits strictly parsed negative tabindex values only on ordinary structural ancestors whose native `tabIndex` reflection agrees. Direct candidate and field-wrapper tabindex remain excluded. Hidden, private, role-marked and explicitly interactive contexts retain their exclusions. Ancestor replacement or a later eligibility change still expires the review.
+
+The real ancestor structure is now included in the unit fixture. It failed before the correction and passed afterward. All 127 focused tests passed, including 68 nearby-proposal cases and the unchanged legacy name cases. Analyzer typecheck and scoped lint passed. Independent correction review found no blocker. The complete local `npm test` passed all 1,560 workspace tests and 250 deployment tests. The browser expectations and simulated portal markup are unchanged. A new exact-source browser run is required before release.
+
+Unit and source checks do not establish spoken screen-reader behavior, arbitrary-site correctness or WCAG certification.
