@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "cycle": 238,
+  "status": "PUBLIC_RUNTIME_VERIFIED_WITH_SCOPED_LIMITS",
+  "recordedAt": "2026-12-05T14:54:44.670812+00:00",
+  "runtimeSource": "085b720145f5b046d3f709609dcfcacd807e6388",
+  "predecessorSource": "3e79020d0121ea1a9dbd86e54d79e07df5c6eeec",
+  "publicUrl": "https://clearview-brown.vercel.app/",
+  "deployment": {
+    "id": "dpl_HkPeQZrDuDU4N6azmNJqx55LvaBt",
+    "providerUrl": "https://clearview-8qy5zdff3-kartikeya-lathi.vercel.app",
+    "target": "production",
+    "readyState": "READY",
+    "projectId": "prj_Ft6tv6X2Ue69ktHiWRq9ts1PquCc",
+    "orgId": "team_7wOAWJqf7wCETlZ8mZEyZ6va",
+    "deploymentOutputSha256": "5168be794b560a544749d7c104f6ff997a74032940b7b75e3fdac67cd5c4ae6b",
+    "inspectionSha256": "fa11aa9173ffcd687c7f044e13c4b1c6175e921b350363e86625c0b86319d50c"
+  },
+  "verification": {
+    "run": 47531307239,
+    "job": 145708896304,
+    "workflow": 432410168,
+    "attempt": 1,
+    "stepsPassed": 29,
+    "workspaceTests": 1681,
+    "workspaceBreakdown": {
+      "analyzer": 945,
+      "reporting": 68,
+      "extension": 559,
+      "web-sandbox": 109
+    },
+    "deploymentTests": 250,
+    "browserE2E": 197,
+    "nativeFocusCases": 26,
+    "nativeReportReadingCases": 6,
+    "coverageExecutionCountedAgain": false,
+    "testCountsSha256": "310228fe6bf2e3b5183759a55bb683443fc3d67b6a992c57701a304e28d094bb",
+    "ciResultSha256": "ec6a7695d0902468a1cab6ae3d54b5bd850771438f2f9d2f54e2394bf47a5277"
+  },
+  "extensionRelease": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-d27f446ab59b4531",
+    "payloadSha256": "d27f446ab59b4531ef25f9251252ca26ddaae14796cbb30da28a702d0500928c",
+    "sha256": "27ac4355226e7a30d2bce3cfb09587fefdb9672ad4d3db19c2d74d54515e112a",
+    "bytes": 471911,
+    "file": "clearview-extension-d27f446ab59b4531ef25f9251252ca26ddaae14796cbb30da28a702d0500928c.zip"
+  },
+  "stage": {
+    "bindingsSha256": "4f0b3d21fd66a3a350323ceafca50ade36267155c1c411dd544f7d6059dadd1a",
+    "manifestSha256": "80607a5dd2623603d8d60f605293a09399480fdbec1c8bcf6fe9babff2c892ee",
+    "currentFiles": 39,
+    "retainedFiles": 1,
+    "compiledRuntimeAndExtensionCiExact": true,
+    "newlineEquivalentPredecessorOverrides": [
+      "THIRD_PARTY_NOTICES.txt",
+      "favicon.svg",
+      "fonts/IBM-Plex-OFL.txt",
+      "fonts/ibm-plex.css"
+    ]
+  },
+  "http": {
+    "local": {
+      "status": "PASS_HTTP_PENDING_NATIVE",
+      "receiptSha256": "9aebe9fb2efaf715bd1a0c5b6dd2d8fb2f7281546238a3a2f7e3df93fd61c207",
+      "files": 40,
+      "routes": 8,
+      "expected404s": 3,
+      "completedAt": "2026-12-05T14:52:21.338Z"
+    },
+    "public": {
+      "status": "PASS_HTTP_PENDING_NATIVE",
+      "receiptSha256": "9b4f23edb97e7c56f0548e965b4fa1e73a6181948c749c9af4e4cdeaf2863f6b",
+      "files": 40,
+      "routes": 8,
+      "expected404s": 3,
+      "completedAt": "2026-12-05T14:53:30.943Z"
+    }
+  },
+  "nativeEvidence": {
+    "artifactId": 15937368113,
+    "archiveBytes": 35659653,
+    "archiveSha256": "f7c429d1e4b01624c792365f4e9a34d02bcdc7b7ed6e17726a6b77dfe6e07f6a",
+    "rootReviewSha256": "1eafa468f357e2c7112c51f31e41743e37ac1f434550ec923046f1b6c900abae",
+    "clarityViewports": [
+      [
+        360,
+        800
+      ],
+      [
+        320,
+        568
+      ]
+    ],
+    "independentImagesReviewed": 22,
+    "maxReadingDisplacementPx": 0.59375,
+    "financialDefaultOff": true,
+    "sampleTotals": [
+      "$334.00",
+      "$29.99"
+    ],
+    "sourceEventsUnchanged": true,
+    "all32CasesCleanup": true
+  },
+  "nativeGuide": {
+    "localReviewSha256": "77d772bf20d3f6f4527ea994efb2e2d195d4ca73001ea99db624db81a9e06561",
+    "publicReviewSha256": "4caad21c877277573008453b86dac7fdf9965e40dec37bb836bbcd808b675879",
+    "status": "PASS_SCOPED_GUIDE_KEYBOARD_AND_BUILD_CHECK"
+  },
+  "changes": [
+    "Shorter fresh-scan copy and a compact header retain readable text, source identity and visible caution.",
+    "Restore returns an explicit zero-change outcome when no repair snapshot remains. An unconfirmed action response no longer falls back to a Scan-success notice.",
+    "Native coverage adds medical clarity checks at 360x800 and 320x568 and reading continuity at both sizes."
+  ],
+  "limits": [
+    "Owner-installed Chrome and an actual same-folder update to C238 are not established. The prior controlled update evidence covers C235 to C237 only.",
+    "At 320x568 the fresh Review button requires scrolling; native Tab brings its entire control and focus ring into view.",
+    "Financial checkbox state is recorded DOM evidence; it lies below the initial review screenshot.",
+    "No full WCAG AAA, all-site reliability, human comprehension or assistive-technology speech claim.",
+    "No fresh Google AI critique. Preserve the original conversation.",
+    "HTTP/package and scoped guide checks do not establish general native current/predecessor document workflows.",
+    "Financial changes require explicit selection. Page repairs do not establish actual liability or server-side cancellation.",
+    "Public video hosting, final Devpost submission, eligibility and late-entry acceptance remain separately pending."
+  ]
+}

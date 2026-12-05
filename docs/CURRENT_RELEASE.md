@@ -1,30 +1,30 @@
-# Current release — clearer extension installation and updates
+# Current release — clearer extension panel and truthful Restore feedback
 
-Source [`3e79020d`](https://github.com/KnigguKniggu-droid/clearview/commit/3e79020d0121ea1a9dbd86e54d79e07df5c6eeec) is deployed at [ClearView](https://clearview-brown.vercel.app/). Vercel deployment `dpl_9c6zMKh6GBZ2kuE4NizPAXuRVJi6` is READY production. Public HTTP/package checks matched **42 files, eight routes and three expected 404s**. See [C237 release evidence](evidence/goal-cycle-237/release.json).
+Source [`085b7201`](https://github.com/KnigguKniggu-droid/clearview/commit/085b720145f5b046d3f709609dcfcacd807e6388) is deployed at [ClearView](https://clearview-brown.vercel.app/). Vercel deployment `dpl_HkPeQZrDuDU4N6azmNJqx55LvaBt` is READY production. Public HTTP/package checks matched **40 files, eight routes and three expected 404s**. See [C238 release evidence](evidence/goal-cycle-238/release.json).
 
 ## What changed
 
-The extension now links directly to the [update guide](https://clearview-brown.vercel.app/?view=install&setup=update). It opens and focuses the update instructions before the first-install steps. Download metadata and copy completion do not reopen the disclosure or take focus back. The guide distinguishes matching, mismatched and unavailable build identifiers. It explains how to identify the loaded folder and how to recover when the folder or installed copy is unclear.
+The extension has a more compact header and shorter fresh-scan guidance. It retains the inspected page identity, readable text, caution about missed problems and separate Review and Apply actions. The scan notice now says: “Scan complete. Scanning did not apply changes.” The issue count appears in the report heading.
 
-The guide keeps the same-folder replacement and Chrome Reload steps explicit. It warns that Reload can end an active repair session. It asks the reader to refresh the target page and scan again after confirming the new build. Chrome command text is 16 px. Financial changes still require explicit selection; downloading or scanning never selects them.
+Restore now returns an explicit result when no recorded changes remain. It no longer falls back to a Scan-success notice. If an Apply or Restore response lacks a confirmed outcome, the inspector says that the action could not be confirmed and asks the reader to check the page and scan again. Existing source checks and conflict-aware restoration remain in place.
 
 ## Verification
 
-[Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47525352241), job `145690599865`, passed all 29 steps:
+[Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47531307239), job `145708896304`, passed all 29 steps:
 
-- **1,675 workspace tests:** 945 analyzer, 68 reporting, 553 extension and 109 web.
+- **1,681 workspace tests:** 945 analyzer, 68 reporting, 559 extension and 109 web.
 - **250 deployment tests** and **197 browser E2E tests**.
-- **24 native focus cases** and **two native report-reading cases**, counted separately.
+- **26 native focus/clarity cases** and **six native report-reading cases**, counted separately.
 
-The first candidate failed because command text was below 16 px. The corrected candidate passed. Four-width onboarding screenshots and independent review found no scoped blocker. The published update route was also checked in the native in-app browser: correct build, initial disclosure focus, Return to collapse, Space to expand and retained focus. This is a scoped browser observation, not full accessibility certification.
+Independent review inspected ten clarity screenshots and twelve reading screenshots from that exact CI artifact. At 360×800, the fresh report shows the full Review button. At 320×568, native Tab scrolls the full button and its 3px focus ring into view. Text wraps without horizontal clipping. The financial proposal remains off, and scanning preserves the sample page choices, source events, $334 due today and $29.99 monthly. The checkbox state is recorded DOM evidence; it sits below the initial review screenshot.
 
-A separate [controlled same-folder update](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47529231467) passed 31 checks and three keyboard adapter tests. It replaced the admitted C235 build with C237, activated the actual Chrome settings Reload control, retained one extension ID and folder, showed the new build and performed a genuine fresh Scan after page refresh. Medical source choices and $334.00/$29.99 totals remained unchanged. Optional financial changes stayed unselected. Browser/server cleanup passed.
+All six reading cases retain their original connected findings and text anchors. Maximum measured movement is 0.59375px. The expanded 24-row list stays expanded. All 32 cases completed cleanup. These are controlled Chromium observations, not full accessibility certification.
 
-That update test explicitly activated the measured panel target when native focus was absent. This is test setup; automatic toolbar focus remains unproven. The observed predecessor was C235, not a direct C236-to-C237 transition. Earlier failures remain recorded. Source comparisons exclude scanner identity-marker bookkeeping.
+The staged and public update guides also passed native in-app browser checks: correct build, initial disclosure focus, Return to collapse, Space to expand and retained focus. These checks cover the guide. The earlier same-folder update study covered C235 to C237; an actual update to C238 remains unverified.
 
 ## Install or update
 
-Build **cv-6c01123409f543aa** is available in the [installation guide](https://clearview-brown.vercel.app/?view=install) and [extension ZIP](https://clearview-brown.vercel.app/downloads/clearview-extension.zip). The ZIP is **472,016 bytes**, SHA-256 `45ebb3d20da31dc1e333d945dc4320ff3fe6f77988506885b1bad89dff7860a0`. Payload SHA-256: `6c01123409f543aa272667d111e9e67f49028d4a586974d7bb088e59aa35e65c`.
+Build **cv-d27f446ab59b4531** is available through the [update guide](https://clearview-brown.vercel.app/?view=install&setup=update) and [extension ZIP](https://clearview-brown.vercel.app/downloads/clearview-extension.zip). The ZIP is **471,911 bytes**, SHA-256 `27ac4355226e7a30d2bce3cfb09587fefdb9672ad4d3db19c2d74d54515e112a`. Payload SHA-256: `d27f446ab59b4531ef25f9251252ca26ddaae14796cbb30da28a702d0500928c`.
 
 Restore page changes where possible. Follow the update guide to replace files in the existing loaded folder. Select Reload in Chrome. Reopen ClearView and compare Installed build with Download build. Refresh the webpage and scan again. A website deployment does not update an unpacked extension automatically.
 
@@ -34,4 +34,6 @@ Owner-installed Chrome, Windows extraction/picker usability, update of an active
 
 No fresh Google AI critique was obtained. The original conversation remains the review source. General public current/predecessor-document workflows remain separate from the scoped native guide check.
 
-The private visual recut retains Liam, 84 caption timings and 7,460 frames at 1920 × 1080 / 60 fps. It improves the introduction framing, medical qualifier and extension-panel composition. Technical and sampled visual checks passed. Full-speed playback and perceptual listening remain unperformed. The source recordings are not native 60 fps, some footage shows older runtime versions, and the 124.333333-second film remains 25.666667 seconds below the specification's approximate 2:30 target. Public video hosting, final Devpost submission, eligibility and late-entry acceptance remain separately pending.
+The private visual recut retains Liam, 84 caption timings and 7,460 frames at 1920×1080 / 60 fps. Normal-speed muted playback completed at 1× with four browser-reported dropped frames, no waiting events and no media errors. The reviewer inspected discrete screenshots, not every moving frame. Perceptual listening remains unperformed. Five measured internal pauses span chapter transitions. A shorter-pause preview is prepared but unrendered; the full film remains unchanged.
+
+The source recordings are not native 60 fps, some footage shows older runtime versions, and the 124.333333-second film remains below the specification’s approximate 2:30 target. Public video hosting, final Devpost submission, eligibility and late-entry acceptance remain separately pending.
