@@ -512,7 +512,13 @@ try {
   await screenshot(inspector, 'stress-fallback-320');
   await inspector.setViewportSize({ width: 1280, height: 900 });
   await scan();
-  check('Rescan returns the large report to its first bounded set', await inspector.locator('.finding').count() === 12);
+  check('Same-page Rescan retains all deliberately revealed findings', await inspector.locator('.finding').count() === 100);
+
+  // Start the next independent pagination case through the user's filter controls.
+  await inspector.locator('.filters [data-filter="money"]').click();
+  await expect(inspector.locator('.finding')).toHaveCount(0);
+  await inspector.locator('.filters [data-filter="all"]').click();
+  await expect(inspector.locator('.finding')).toHaveCount(12);
 
   // Preserve the desktop journey above. This separate short-window case uses
   // only keyboard actions after Show next; no helper scrolls its revealed item.
