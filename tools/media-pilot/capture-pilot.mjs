@@ -242,7 +242,8 @@ function readSourceSnapshot({ internet = false } = {}) {
       if (root.querySelectorAll('.portal.telecom').length !== 1) throw new Error('Internet sample identity missing');
       const selector = '.urgency-banner[data-countdown] > span > b';
       const clocks = root.querySelectorAll(selector);
-      if (clocks.length !== 1 || clocks[0].childNodes.length !== 1 || clocks[0].firstChild.nodeType !== 3
+      if (clocks.length !== 1 || clocks[0].childNodes.length === 0
+        || !Array.from(clocks[0].childNodes).every(node => node.nodeType === 3)
         || !/^\d{2}:\d{2}$/.test(clocks[0].textContent)) throw new Error('Exactly one known live countdown required');
       countdown = { selector, value: clocks[0].textContent, performanceMs: performance.now() };
       const structural = root.cloneNode(true);

@@ -337,12 +337,53 @@ if (process.env.PILOT_CHECK_INVENTORY_ONLY !== '1') {
       assert.notDeepEqual(c.sourceOnly(first), c.sourceOnly(changed));
     } finally { dom.window.close(); }
   });
-  test('timer normalization rejects absent, duplicate and unexpected timer format', () => {
+  test('timer snapshot accepts actual React split text children without mutating source nodes', async () => {
+    const { dom, c } = domFixture();
+    const previousWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
+    const previousDocument = Object.getOwnPropertyDescriptor(globalThis, 'document');
+    const previousActEnvironment = Object.getOwnPropertyDescriptor(globalThis, 'IS_REACT_ACT_ENVIRONMENT');
+    let reactRoot, act;
+    try {
+      Object.defineProperty(globalThis, 'window', { configurable: true, value: dom.window });
+      Object.defineProperty(globalThis, 'document', { configurable: true, value: dom.window.document });
+      Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', { configurable: true, value: true });
+      const { createElement, act: reactAct } = require('react');
+      act = reactAct;
+      const { createRoot } = require('react-dom/client');
+      const root = dom.window.document.querySelector('[data-testid="portal-root"]');
+      const span = root.querySelector('[data-countdown] > span');
+      reactRoot = createRoot(span);
+      const seconds = 299;
+      await act(() => reactRoot.render(createElement('b', null,
+        String(Math.floor(seconds / 60)).padStart(2, '0'), ':', String(seconds % 60).padStart(2, '0'))));
+      const clock = span.querySelector('b');
+      const nodes = Array.from(clock.childNodes);
+      assert.deepEqual(nodes.map(node => [node.nodeType, node.nodeValue]), [[3, '04'], [3, ':'], [3, '59']]);
+      const raw = root.outerHTML;
+      const observed = c.readSourceSnapshot({ internet: true });
+      assert.equal(observed.countdown.value, '04:59');
+      assert.equal(observed.sourceMarkup, raw);
+      assert.equal(root.outerHTML, raw);
+      assert(nodes.every((node, index) => clock.childNodes[index] === node));
+      assert.equal(observed.structuralSourceMarkup.match(/\[RUNNING_COUNTDOWN\]/g).length, 1);
+    } finally {
+      if (reactRoot) await act(() => reactRoot.unmount());
+      for (const [name, previous] of [['window', previousWindow], ['document', previousDocument],
+        ['IS_REACT_ACT_ENVIRONMENT', previousActEnvironment]]) {
+        if (previous) Object.defineProperty(globalThis, name, previous);
+        else delete globalThis[name];
+      }
+      dom.window.close();
+    }
+  });
+  test('timer normalization rejects absent, duplicate, empty, nested, comment and unexpected timer text', () => {
     for (const mutation of [
       root => root.querySelector('[data-countdown]').remove(),
       root => root.append(root.querySelector('[data-countdown]').cloneNode(true)),
       root => { root.querySelector('[data-countdown] b').textContent = 'Timer unavailable'; },
+      root => { root.querySelector('[data-countdown] b').textContent = ''; },
       root => { root.querySelector('[data-countdown] b').innerHTML = '<span>04:59</span>'; },
+      root => { root.querySelector('[data-countdown] b').innerHTML = '04<!--hidden-->:59'; },
     ]) {
       const { dom, c } = domFixture();
       try { mutation(dom.window.document.querySelector('[data-testid="portal-root"]')); assert.throws(() => c.readSourceSnapshot({ internet: true }), /Exactly one known/); }
