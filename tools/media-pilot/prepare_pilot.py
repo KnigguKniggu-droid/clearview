@@ -19,12 +19,12 @@ RUN, JOB, ATTEMPT, WORKFLOW = 47491290491, 145584388695, 1, 432410168
 ARTIFACT, ARTIFACT_BYTES = 15920931319, 3366431
 ARTIFACT_SHA = "5f168d6f4f9cddc002128bac901d3a2c854d88bee91d92d4808fb0e7328369ce"
 ADMISSION_SHA = "2a81f9b8f0af20a851702890c0d3feabba0705a33049ff840c125501ab08abd7"
-CAPTURE_SHA = "a6d4be28401b2131a684a2aff11232e5271c912844a77cb6447aedddac70fd0d"
+CAPTURE_SHA = "daff1a920b0c5d71d9471b45fc709f9ac5fe39ca39b763a6b3293b7a4a12ad0a"
 MIB = 1024 * 1024
 TEACHING_FIXTURE = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local accessibility teaching sample</title>
 <style>body{margin:32px;color:#111827;background:#fff;font:18px/1.65 system-ui,sans-serif}main{max-width:780px;margin:auto}h1{font-size:30px;line-height:1.2}section{margin:24px 0;padding:20px;border:1px solid #374151}input,button{font:inherit;min-height:44px;padding:8px}button{color:#111827;background:#fff;border:1px solid #374151}input{color:#111827;background:#fff;border:1px solid #374151}.sample-note{padding:12px;background:#f6f5f1}.manual-item{cursor:pointer;border:1px dashed #374151;padding:12px}</style>
 <main><h1>Local accessibility teaching sample</h1><p class="sample-note">Deliberately contains barriers. Fictional information only. No payment, account or submission is available.</p>
-<section><h2>Read the application steps</h2><p id="barrier-copy" data-fixture style="color:#aaaaaa;background-color:#ffffff">Read these application steps before you continue.</p></section>
+<section><h2>Read the application steps</h2><p id="barrier-copy" data-fixture style="color: rgb(170, 170, 170); background-color: rgb(255, 255, 255);">Read these application steps before you continue.</p></section>
 <section><h2>Review the reference field</h2><p>The empty field below has a placeholder but no persistent label.</p><input id="reference-field" data-fixture type="text" name="application_reference" placeholder="Application reference" autocomplete="off"></section>
 <section><h2>Check the keyboard order</h2><button id="order-button" data-fixture type="button" tabindex="3">Example control — no action</button><div id="manual-review" data-fixture class="manual-item">This looks clickable, but its behavior is unknown. It needs human review.</div></section></main>
 <script>window.fixtureEvents=[];window.fixtureSubmissions=0;for(const type of ['input','change','click','submit'])document.addEventListener(type,event=>{if(window.fixtureEvents.length>=100)throw Error('Fixture event cap');window.fixtureEvents.push({type,id:event.target.id,isTrusted:event.isTrusted});if(type==='submit'){event.preventDefault();window.fixtureSubmissions++;}},true);</script></html>
@@ -38,7 +38,7 @@ def require(condition, code):
 
 def reviewed_scene():
     scene = os.environ.get("CLEARVIEW_MEDIA_SCENE", "medical-review")
-    kinds = {"medical-review": "built-in-medical-sample", "wide-locate": "built-in-medical-sample",
+    kinds = {"medical-review": "built-in-medical-sample", "wide-locate": "built-in-medical-sample", "workspace-export": "built-in-medical-sample",
              "internet-review": "built-in-internet-sample", "extension-review": "owned-local-accessibility-teaching-fixture"}
     require(scene in kinds, "UNREVIEWED_SCENE")
     return scene, kinds[scene]

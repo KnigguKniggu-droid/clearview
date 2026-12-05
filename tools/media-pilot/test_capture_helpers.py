@@ -39,6 +39,10 @@ def validate_fixture(raw, admission):
 
 
 class Helpers(unittest.TestCase):
+    def test_workspace_export_is_exact_admitted_medical_scene(self):
+        with mock.patch.dict(os.environ, {"CLEARVIEW_MEDIA_SCENE": "workspace-export"}):
+            self.assertEqual(p.reviewed_scene(), ("workspace-export", "built-in-medical-sample"))
+
     def extraction_root(self):
         root = Path(__file__).resolve().parents[2] / "work/media-pilot-helper-tests" / ("extraction-fixture-" + uuid.uuid4().hex)
         root.mkdir(parents=True)

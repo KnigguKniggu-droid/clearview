@@ -24,6 +24,7 @@ function reviewedScene(name, sourceKind) {
   const scenes = {
     'medical-review': { sourceKind: 'built-in-medical-sample', scenario: 'medical', width: 960, height: 444, deviceScaleFactor: 2 },
     'wide-locate': { sourceKind: 'built-in-medical-sample', scenario: 'medical', width: 1920, height: 888, deviceScaleFactor: 1 },
+    'workspace-export': { sourceKind: 'built-in-medical-sample', scenario: 'medical', width: 1920, height: 888, deviceScaleFactor: 1 },
     'internet-review': { sourceKind: 'built-in-internet-sample', scenario: 'subscription', width: 1920, height: 888, deviceScaleFactor: 1 },
     'extension-review': { sourceKind: 'owned-local-accessibility-teaching-fixture', scenario: 'extension', width: 1920, height: 888, deviceScaleFactor: 1 },
   };
@@ -36,6 +37,7 @@ const scene = process.env.CLEARVIEW_MEDIA_SCENE ?? 'medical-review';
 assert.equal(binding.scene, scene, 'Scene must match the preparer binding');
 const sceneConfig = reviewedScene(scene, binding.sourceKind);
 const extensionScene = scene === 'extension-review';
+const workspaceExportScene = scene === 'workspace-export';
 assert.equal(binding.url, extensionScene ? 'http://127.0.0.1:4174/extension-teaching.html' : 'http://127.0.0.1:4173/', 'Only the exact reviewed local route');
 assert.equal(binding.captureMethod, extensionScene ? 'remote-owned-chromium-native-browser-window-recording' : 'remote-owned-chromium-native-page-recording');
 assert.equal(binding.buildAdmission.status, 'ROOT_REVIEWED_EXACT_BUILD');
@@ -189,6 +191,68 @@ function healthy() {
 let browser, context, page, cdp, sourceHandle, fixtureServer, panelConnection, recording = false, traceStop = false, traceJob, responseCollectionSealed = false;
 const streams = new Set(), responseJobs = [];
 let screenshotBytes = 0, sourceBinding, original;
+let reportPhase = 'workspace', exportDownloadArmed = false, exportDownloadCount = 0;
+function assertReportBlobUrl(value) {
+  assert.match(value, /^blob:http:\/\/127\.0\.0\.1:4173\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/, 'Only the actual local report blob');
+}
+async function readBoundedDownload(stream) {
+  assert(stream && typeof stream[Symbol.asyncIterator] === 'function', 'Completed download must expose a readable stream');
+  const chunks = []; let bytes = 0;
+  try {
+    for await (const chunk of stream) {
+      const data = Buffer.from(chunk); bytes += data.length;
+      assert(bytes <= 128 * 1024, 'Report download byte cap'); chunks.push(data);
+    }
+    assert(bytes > 0, 'Report download is empty');
+    return Buffer.concat(chunks, bytes);
+  } catch (error) { stream.destroy(); throw error; }
+}
+function assertReportDownload(raw, metadata) {
+  assert(Buffer.isBuffer(raw) && raw.length > 0 && raw.length <= 128 * 1024, 'Bounded actual report bytes');
+  assert.equal(metadata.filename, 'clearview-audit.json'); assertReportBlobUrl(metadata.url);
+  const rawJson = raw.toString('utf8'); assert(Buffer.from(rawJson, 'utf8').equals(raw), 'Exact valid UTF-8 report bytes');
+  const value = JSON.parse(rawJson);
+  assert.deepEqual(Object.keys(value).sort(), ['createdAt', 'report', 'schemaVersion', 'source']);
+  assert.equal(value.schemaVersion, 1);
+  assert.equal(value.source.label, 'Medical Bill · Simulated portal'); assert.equal(value.source.kind, 'sample');
+  assert.equal(value.source.origin, 'http://127.0.0.1:4173');
+  for (const timestamp of [value.createdAt, value.report.timestamp]) assert(typeof timestamp === 'string' && Number.isFinite(Date.parse(timestamp)), 'Report timestamps');
+  assert.equal(value.report.safeModeActive, false); assert.equal(value.report.repairState, 'inactive');
+  assert.deepEqual(value.report.repairSummary, { applied: 0, skipped: 0, conflicted: 0, nodes: 0 });
+  assert.equal(value.report.summary.totalImmediateDue, 334); assert.equal(value.report.summary.totalRecurringMonthly, 29.99);
+  for (const field of ['findings', 'financialCommitments', 'limitations']) assert(Array.isArray(value.report[field]) && value.report[field].length > 0 && value.report[field].length <= 500, `Bounded ${field}`);
+  return { ...metadata, rawJson, bytes: raw.length, sha256: hash(raw),
+    validationScope: 'Capture bindings only; the admitted application validates the full report schema when these exact bytes are opened.' };
+}
+function readSavedReportSnapshot() {
+  const main = document.querySelector('main');
+  if (!main) throw new Error('Actual report main is absent');
+  return { kind: 'saved-report', url: location.href, timeOrigin: performance.timeOrigin, readyState: document.readyState,
+    reportMarkup: main.outerHTML, portalCount: document.querySelectorAll('[data-testid="portal-root"]').length,
+    liveActions: document.querySelectorAll('[data-testid="safe-toggle"], [aria-label="Rescan portal"], button[aria-label^="Find on Page:"], .repair-dialog').length,
+    emptyHeading: document.querySelector('.report-empty h1')?.textContent ?? null,
+    savedLabel: document.querySelector('.saved-report-label')?.textContent ?? null,
+    heading: document.querySelector('.saved-report-heading h1')?.textContent ?? null,
+    snapshotNotice: document.querySelector('.snapshot-notice')?.textContent ?? null,
+    context: document.querySelector('[aria-label="Saved report context"]')?.textContent ?? null,
+    due: document.querySelector('[data-testid="receipt-due"]')?.textContent ?? null,
+    monthly: document.querySelector('[data-testid="receipt-monthly"]')?.textContent ?? null,
+    status: document.querySelector('#clearview-session-notice')?.textContent ?? document.querySelector('.import-status')?.textContent ?? null };
+}
+function assertSavedReport(value, timeOrigin, phase) {
+  assert.equal(value.kind, 'saved-report'); assert.equal(value.url, 'http://127.0.0.1:4173/?view=report');
+  assert.equal(value.timeOrigin, timeOrigin, 'Same document through the real report route');
+  assert.equal(value.portalCount, 0, 'Live source is unmounted on the report route');
+  assert.equal(value.liveActions, 0, 'Saved report must offer no live repair, source Locate or rescan');
+  assert(phase === 'empty' || phase === 'saved', 'Only settled report states');
+  if (phase === 'empty') {
+    assert.equal(value.emptyHeading, 'Keep the evidence in view.'); assert.equal(value.savedLabel, null);
+  } else {
+    assert.equal(value.savedLabel, 'Saved report'); assert.equal(value.heading, 'Medical Bill · Simulated portal');
+    assert.equal(value.snapshotNotice, 'This is a saved report. Open the original page with the extension to check it again or make changes.');
+    assert.equal(value.due, '$334.00'); assert.equal(value.monthly, '$29.99');
+  }
+}
 async function launchOwnedBrowser(engine, remainingMs, scale = 2) {
   assert(Number.isFinite(remainingMs) && remainingMs > 0, 'Finite positive native launch budget');
   assert(scale === 1 || scale === 2, 'Reviewed native scale only');
@@ -302,6 +366,10 @@ function readSourceSnapshot({ internet = false } = {}) {
 
 }
 async function state() {
+  if (workspaceExportScene && reportPhase !== 'workspace') {
+    const value = await bounded(page.evaluate(readSavedReportSnapshot), 'Read actual saved-report view');
+    assertSavedReport(value, sourceBinding.timeOrigin, reportPhase); return value;
+  }
   const value = await bounded(page.evaluate(readSourceSnapshot, { internet: scene === 'internet-review' }), 'Read genuine source');
   assert.equal(value.url, binding.url);
   if (sourceBinding) {
@@ -313,6 +381,7 @@ async function state() {
   return value;
 }
 function sourceOnly(value) {
+  if (value.kind === 'saved-report') return { kind: value.kind, reportMarkup: value.reportMarkup, portalCount: value.portalCount, liveActions: value.liveActions, due: value.due, monthly: value.monthly };
   const { sourceMarkup, inputs, due, monthly, sourceDue, sourceMonthly, paymentMessage, repairBadges } = value;
   return { sourceMarkup: value.structuralSourceMarkup ?? sourceMarkup, inputs, due, monthly, sourceDue, sourceMonthly, paymentMessage, repairBadges };
 }
@@ -455,6 +524,74 @@ async function action(name, locator, key = 'Enter') {
   healthy();
   await bounded(page.keyboard.press(key), `${name}: actual keyboard action`);
   row.finished = stamp(); save();
+}
+async function workspaceExport() {
+  receipt.workspaceExport = { sourceKind: 'built-in-medical-sample', started: stamp(),
+    captureScope: 'Actual completed download and same-byte local reopen; no recorded operating-system file picker.' };
+  const audit = receipt.workspaceExport;
+  const events = await bounded(page.getByTestId('portal-root').evaluateHandle(root => {
+    const seen = []; const listener = event => { if (seen.length < 20) seen.push({ type: event.type, at: performance.now() }); };
+    for (const type of ['input', 'change', 'submit']) root.addEventListener(type, listener);
+    return { seen, remove: () => { for (const type of ['input', 'change', 'submit']) root.removeEventListener(type, listener); } };
+  }), 'Read-only export source event observer');
+  try {
+    await frame('export-workspace-context', '.workspace-toolbar, .portal-brand', 3000, false);
+    await action('Open actual export menu', page.getByLabel('Export report', { exact: true }));
+    await expect(page.getByRole('button', { name: 'JSON · Reopen in ClearView', exact: true })).toBeVisible();
+    await frame('export-json-choice', '.export-menu', 2500, false);
+    exportDownloadArmed = true;
+    const pendingDownload = page.waitForEvent('download', { timeout: 10000 }).then(download => ({ download }), error => ({ error }));
+    await action('Export actual JSON report', page.getByRole('button', { name: 'JSON · Reopen in ClearView', exact: true }));
+    const result = await bounded(pendingDownload, 'Actual report download event');
+    if (result.error) throw result.error;
+    const download = result.download;
+    assert.equal(exportDownloadCount, 1, 'Exactly one real download');
+    assert.equal(await bounded(download.failure(), 'Actual completed download status'), null, 'Browser download completes successfully');
+    const stream = await bounded(download.createReadStream(), 'Read actual completed download');
+    let raw;
+    try { raw = await bounded(readBoundedDownload(stream), 'Read bounded actual report bytes'); }
+    finally { stream?.destroy(); }
+    audit.download = { ...assertReportDownload(raw, { filename: download.suggestedFilename(), url: download.url() }), completed: stamp(), failure: null };
+    exportDownloadArmed = false;
+    for (const request of receipt.requests.filter(row => row.url.startsWith('blob:'))) assert.equal(request.url, audit.download.url, 'Every blob request belongs to the actual download');
+    audit.sourceAfterDownload = await state();
+    assert.deepEqual(sourceOnly(audit.sourceAfterDownload), original, 'Export preserves exact source markup, inputs, charges and repair state');
+    await expect(page.locator('#clearview-session-notice')).toHaveText('JSON report prepared. Check your browser’s downloads. Entered form values are not included. Export attempt 1.');
+    await frame('export-completed-notice', '.workspace-toolbar, #clearview-session-notice', 3000, false);
+    await frame('open-saved-report-control', '.page-footer', 2000);
+    audit.sourceBeforeNavigation = await state();
+    assert.deepEqual(sourceOnly(audit.sourceBeforeNavigation), original, 'Source remains unchanged before real report navigation');
+    audit.sourceEvents = await events.evaluate(value => { value.remove(); return value.seen; });
+    assert.deepEqual(audit.sourceEvents, [], 'Export dispatches no source input, change or submit');
+    audit.sourceVerifiedBeforeUnmount = stamp(); save();
+    await action('Open actual saved-report route', page.getByRole('button', { name: 'Open report', exact: true }));
+    await expect(page.locator('.report-empty h1')).toHaveText('Keep the evidence in view.');
+    reportPhase = 'empty';
+    audit.emptyReport = await state();
+    assert.equal(await sourceHandle.evaluate(element => element.isConnected), false, 'Original source unmounts only when leaving the workspace');
+    await frame('report-empty-local-open', '.report-empty', 3000);
+    const pendingChooser = page.waitForEvent('filechooser', { timeout: 10000 }).then(chooser => ({ chooser }), error => ({ error }));
+    await action('Open actual local report file chooser', page.getByRole('button', { name: 'Open a ClearView report', exact: true }));
+    const selected = await bounded(pendingChooser, 'Actual local file chooser event');
+    if (selected.error) throw selected.error;
+    assert.equal(selected.chooser.isMultiple(), false);
+    audit.fileChooser = { requested: stamp(), filename: audit.download.filename, bytes: raw.length, sha256: hash(raw),
+      evidence: 'Real browser fileChooser fulfilled with the exact completed download bytes. The operating-system picker is not recorded.' };
+    assert.equal(audit.fileChooser.sha256, audit.download.sha256);
+    await bounded(selected.chooser.setFiles({ name: audit.download.filename, mimeType: 'application/json', buffer: raw }), 'Choose the same downloaded report bytes');
+    await expect(page.locator('.saved-report-label')).toHaveText('Saved report');
+    await expect(page.locator('#clearview-session-notice')).toHaveText('Report opened locally. This is a saved snapshot; it cannot change a live page.');
+    reportPhase = 'saved'; audit.fileChooser.fulfilled = stamp();
+    audit.savedReport = await state();
+    const envelope = JSON.parse(audit.download.rawJson);
+    const importedTimes = await page.locator('.saved-report-metadata time').evaluateAll(nodes => nodes.map(node => node.getAttribute('datetime')));
+    assert.deepEqual(importedTimes, [envelope.report.timestamp, envelope.createdAt], 'Actual report view displays the downloaded scan and export timestamps');
+    assert(audit.savedReport.context.includes(envelope.source.origin), 'Actual saved report shows the exported source origin');
+    await frame('saved-report-context', '.saved-report-heading, .snapshot-notice', 4500);
+    await frame('saved-report-charges', '.receipt-heading, .receipt-scope, .receipt-totals', 5000);
+    audit.finalReport = await state();
+    assert.equal(exportDownloadCount, 1); audit.finished = stamp(); save();
+  } finally { await events.evaluate(value => value.remove()).catch(() => {}); await events.dispose(); }
 }
 async function observeSourceHighlight(name, targetSelector, sourceId, originalStyle) {
   const target = page.locator(targetSelector);
@@ -897,16 +1034,11 @@ async function extensionReview() {
     for (let count = 0; count < 100 && performance.now() < end; count++) { healthy(); if (await callback()) return; await sleep(100); }
     throw new Error(`${label}: deadline`);
   };
-  receipt.startParameters = { audio: false, maxWidth: 1920, maxHeight: 888, frameRate: 60, captureArea: 'browserWindow' };
-  receipt.startCall = { before: stamp() }; save();
-  const start = await bounded(cdp.send('Page.startScreenRecording', receipt.startParameters), 'Native whole-window recorder start');
-  recording = true; assert.equal(typeof start.stream, 'string'); streams.add(start.stream);
-  receipt.startCall.after = stamp(); receipt.nativeApiStatus = 'STARTED_WHOLE_WINDOW_PENDING_DECODE';
-  traceJob = extensionTrace().catch(error => { fatalAsync ??= error; });
   const targets = await bounded(session.send('Target.getTargets', { filter: [{ type: 'tab', exclude: false }, { exclude: true }] }), 'Original native tab target');
   const sourceTargets = targets.targetInfos.filter(t => t.url === binding.url); assert.equal(sourceTargets.length, 1);
   receipt.extensionSourceTarget = sourceTargets[0];
-  const toolbar = { name: 'Actual extension toolbar action', before: stamp(), extensionId: id, targetId: sourceTargets[0].targetId };
+  const toolbar = { name: 'Actual extension toolbar action', recorded: false, before: stamp(), extensionId: id, targetId: sourceTargets[0].targetId,
+    scope: 'Real native authorization and panel opening precede recording; the film begins with the settled panel.' };
   receipt.actions.push(toolbar); save();
   await bounded(session.send('Extensions.triggerAction', { id, targetId: sourceTargets[0].targetId }), 'Actual toolbar action'); toolbar.after = stamp();
   receipt.extensionSourceAfterToolbar = await bounded(worker.evaluate(async tabId => {
@@ -933,6 +1065,28 @@ async function extensionReview() {
   const panelRead = async () => { const value = await panelConnection.evaluate(`(${readExtensionPanel.toString()})()`); assert.equal(value.url, `chrome-extension://${id}/index.html`); assert(!value.error, 'No panel error'); return value; };
   await until(async () => (await panelRead()).busy === false, 'Panel ready');
   await panelConnection.evaluate('document.fonts.ready.then(()=>true)');
+  receipt.extensionStartup = { started: stamp(), observations: [],
+    rationale: 'Bounded startup experiment after a historical PTS reset of unknown cause; native timestamps still require full decoded verification.' };
+  await settleNativePanelGeometry(async () => {
+    healthy();
+    const [source, panel, actualWindow] = await Promise.all([
+      bounded(page.evaluate(readTargetRegion, 'h1'), 'Source startup geometry'),
+      panelConnection.evaluate(`(${readTargetRegion.toString()})('.scan-button')`),
+      bounded(session.send('Browser.getWindowBounds', { windowId: window.windowId }), 'Window startup geometry'),
+    ]);
+    return { source, panel, window: actualWindow };
+  }, sleep, () => performance.now(), Math.min(deadline, performance.now() + 5000), receipt.extensionStartup.observations);
+  await sameNodes();
+  receipt.extensionStartup.source = await sourceRead();
+  assert.deepEqual(teachingProperties(receipt.extensionStartup.source), originalProperties, 'Panel opening preserves original source properties');
+  receipt.extensionStartup.finished = stamp();
+  assert(!recording && !receipt.startCall, 'Only one recorder start after native panel settlement');
+  receipt.startParameters = { audio: false, maxWidth: 1920, maxHeight: 888, frameRate: 60, captureArea: 'browserWindow' };
+  receipt.startCall = { before: stamp() }; save();
+  const start = await bounded(cdp.send('Page.startScreenRecording', receipt.startParameters), 'Native whole-window recorder start');
+  recording = true; assert.equal(typeof start.stream, 'string'); streams.add(start.stream);
+  receipt.startCall.after = stamp(); receipt.nativeApiStatus = 'STARTED_WHOLE_WINDOW_PENDING_DECODE';
+  traceJob = extensionTrace().catch(error => { fatalAsync ??= error; });
   async function click(selector, name) {
     healthy(); const before = await sourceRead();
     const point = await panelConnection.evaluate(`(()=>{const items=document.querySelectorAll(${JSON.stringify(selector)});if(items.length!==1)throw Error('Exactly one actual control required');const e=items[0];if(e.disabled)throw Error('Control disabled');e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();if(r.width<=0||r.height<=0||r.left<0||r.top<0||r.right>innerWidth+.5||r.bottom>innerHeight+.5)throw Error('Actual control clipped');return {x:r.x+r.width/2,y:r.y+r.height/2,text:e.textContent,checked:e.checked}})()`);
@@ -979,7 +1133,11 @@ async function extensionReview() {
   await until(() => page.locator('#barrier-copy').evaluate(e => e.style.outline.includes('3px')), 'Actual source outline');
   receipt.extensionLocated = { source: await sourceRead(), panel: await panelRead(), observed: stamp() };
   await shot('extension-located', '.source-location-confirmation', 1800, '#barrier-copy');
-  await until(async () => JSON.stringify(teachingProperties(await sourceRead())) === JSON.stringify(originalProperties), 'Locate pulse restores original properties');
+  await until(async () => {
+    // One overwritten diagnostic snapshot preserves the actual final style on timeout.
+    receipt.extensionLocateCleanupLatest = await sourceRead();
+    return JSON.stringify(teachingProperties(receipt.extensionLocateCleanupLatest)) === JSON.stringify(originalProperties);
+  }, 'Locate pulse restores original properties');
   await click('.safe-button', 'Open actual suggested changes');
   await until(async () => (await panelRead()).reviewOpen, 'Actual review opens');
   receipt.extensionReviewDefault = { source: await sourceRead(), panel: await panelRead() };
@@ -1026,6 +1184,25 @@ async function extensionReview() {
   for (const node of sourceNodes) await node.dispose();
   receipt.flowAssertionsPassed = true;
 }
+async function settleNativePanelGeometry(read, pause, now, end, observations) {
+  assert(Number.isFinite(end) && end > now(), 'Finite native settlement budget');
+  let previous, stable = 0;
+  for (let count = 0; count < 20 && now() < end; count++) {
+    const value = await read();
+    for (const region of [value.source, value.panel]) {
+      assert(region.complete, 'Startup evidence region must be complete');
+      assert(region.viewport.width > 0 && region.viewport.height > 0 && region.viewport.dpr === 1, 'Native startup raster');
+    }
+    assert(value.window.bounds.width === 1920 && value.window.bounds.height === 888, 'Exact owned native window');
+    const signature = JSON.stringify(value);
+    observations.push({ at: now(), geometry: value, sha256: hash(signature) });
+    assert(now() < end, 'Native panel geometry did not settle before deadline');
+    stable = signature === previous ? stable + 1 : 0; previous = signature;
+    if (stable >= 5) return;
+    await pause(Math.min(250, Math.max(0, end - now())));
+  }
+  throw new Error('Native panel geometry did not settle within twenty observations');
+}
 function readTargetRegion(selector) {
   const nodes = document.querySelectorAll(selector);
   if (nodes.length !== 1) throw new Error('Exactly one native evidence region required');
@@ -1043,7 +1220,7 @@ async function extensionTrace() {
   const file = join(output, 'motion-observations.jsonl'); writeFileSync(file, '', { flag: 'wx' }); let bytes = 0;
   while (!traceStop) {
     assert(receipt.traceSamples < receipt.limits.traceSamples);
-    const sample = await bounded(page.evaluate(() => ({ wallMs: Date.now(), performanceMs: performance.now(), timeOrigin: performance.timeOrigin,
+    const sample = await bounded(page.evaluate(() => ({ wallMs: Date.now(), performanceMs: performance.now(), timeOrigin: performance.timeOrigin, url: location.href,
       scrollX, scrollY, sourceOutline: document.querySelector('#barrier-copy')?.style.outline,
       sourceLabel: document.querySelector('#reference-field')?.getAttribute('aria-label'),
       sourceTabIndex: document.querySelector('#order-button')?.getAttribute('tabindex'),
@@ -1108,11 +1285,21 @@ try {
   context = await bounded(browser.newContext({ viewport: { width: captureViewport.width, height: captureViewport.height }, deviceScaleFactor: captureViewport.deviceScaleFactor,
     locale: 'en-US', timezoneId: 'America/Chicago' }), 'Create isolated development capture context');
   page = await context.newPage(); page.setDefaultTimeout(10000); page.setDefaultNavigationTimeout(20000);
+  if (workspaceExportScene) page.on('download', download => {
+    try {
+      exportDownloadCount++; assert(exportDownloadArmed && exportDownloadCount === 1, 'Only one explicitly requested report download');
+      assert.equal(download.suggestedFilename(), 'clearview-audit.json'); assertReportBlobUrl(download.url());
+    } catch (error) { fatalAsync ??= error; }
+  });
   page.on('pageerror', error => { fatalAsync ??= error; receipt.errors.push({ kind: 'pageerror', message: error.message }); });
   page.on('request', request => {
     if (receipt.requests.length >= receipt.limits.requests) { fatalAsync ??= new Error('Request count cap'); return; }
     const row = { method: request.method(), url: request.url(), ...stamp() };
     receipt.requests.push(row);
+    if (workspaceExportScene && row.url.startsWith('blob:')) {
+      try { assert(exportDownloadArmed, 'Blob request only during explicit export'); assert.equal(row.method, 'GET'); assertReportBlobUrl(row.url); }
+      catch (error) { fatalAsync ??= error; } return;
+    }
     if (row.method !== 'GET' || new URL(row.url).origin !== new URL(binding.url).origin) fatalAsync ??= new Error('Unexpected request; no further capture actions');
   });
   page.on('response', onResponse);
@@ -1158,6 +1345,8 @@ try {
   traceJob = trace().catch(error => { fatalAsync ??= error; });
   if (scene === 'internet-review') {
     await internetReview();
+  } else if (workspaceExportScene) {
+    await workspaceExport();
   } else if (scene === 'wide-locate') {
     await frame('wide-medical-context', '.workspace-toolbar, .portal-brand, .protection-card', 3500, false);
     const events = await page.getByTestId('portal-root').evaluateHandle(root => {

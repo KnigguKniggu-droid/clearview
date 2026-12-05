@@ -28,6 +28,85 @@ test('extension scene is bound to only its owned fixture kind', () => {
   assert.equal(scene.scenario, 'extension'); assert.equal(scene.deviceScaleFactor, 1);
   assert.throws(() => c.reviewedScene('extension-review', 'built-in-medical-sample'), /source kind/);
 });
+test('native panel startup needs six stable observations and stops at its bounded deadline', async () => {
+  const c = load(['settleNativePanelGeometry']);
+  const sample = { source: { complete: true, viewport: { width: 1400, height: 740, dpr: 1 } },
+    panel: { complete: true, viewport: { width: 500, height: 740, dpr: 1 } }, window: { bounds: { width: 1920, height: 888 } } };
+  let clock = 0, calls = 0;
+  const observations = [];
+  await c.settleNativePanelGeometry(async () => { calls++; return structuredClone(sample); }, async ms => { clock += ms; }, () => clock, 5000, observations);
+  assert.equal(calls, 6); assert.equal(clock, 1250); assert.equal(observations.length, 6);
+  clock = 0; calls = 0;
+  await assert.rejects(c.settleNativePanelGeometry(async () => { calls++; const value = structuredClone(sample); value.panel.viewport.width += calls; return value; }, async ms => { clock += ms; }, () => clock, 5000, []), /did not settle/);
+  assert.equal(calls, 20);
+  await assert.rejects(c.settleNativePanelGeometry(async () => { throw Error('actual protocol error'); }, async () => {}, () => 0, 5000, []), /actual protocol error/);
+  const clipped = structuredClone(sample); clipped.panel.complete = false;
+  await assert.rejects(c.settleNativePanelGeometry(async () => clipped, async () => {}, () => 0, 5000, []), /complete/);
+});
+test('workspace export admits only the wide actual medical scene', () => {
+  const c = load(['reviewedScene']);
+  const config = c.reviewedScene('workspace-export', 'built-in-medical-sample');
+  assert.equal(config.width, 1920); assert.equal(config.height, 888); assert.equal(config.deviceScaleFactor, 1);
+  assert.throws(() => c.reviewedScene('workspace-export', 'saved-report-fixture'), /source kind/);
+});
+function syntheticExport() {
+  return Buffer.from(JSON.stringify({ schemaVersion: 1, createdAt: '2026-12-05T00:00:00.000Z',
+    source: { label: 'Medical Bill · Simulated portal', kind: 'sample', origin: 'http://127.0.0.1:4173' },
+    report: { timestamp: '2026-12-05T00:00:00.000Z', safeModeActive: false, repairState: 'inactive',
+      repairSummary: { applied: 0, skipped: 0, conflicted: 0, nodes: 0 },
+      summary: { totalImmediateDue: 334, totalRecurringMonthly: 29.99 },
+      findings: [{ id: 'test-only' }], financialCommitments: [{ id: 'test-only' }], limitations: ['Test-only limitation'] } }));
+}
+test('download envelope requires exact local blob, bounded UTF-8, current medical amounts and inactive repairs', () => {
+  const c = load(['assertReportBlobUrl', 'assertReportDownload']); const raw = syntheticExport();
+  const metadata = { filename: 'clearview-audit.json', url: 'blob:http://127.0.0.1:4173/12345678-1234-1234-1234-123456789abc' };
+  const result = c.assertReportDownload(raw, metadata);
+  assert.equal(result.rawJson, raw.toString('utf8')); assert.equal(result.sha256, hash(raw));
+  for (const changed of [{ ...metadata, filename: '../clearview-audit.json' }, { ...metadata, url: 'https://example.com/report' },
+    { ...metadata, url: 'blob:http://127.0.0.1:4174/12345678-1234-1234-1234-123456789abc' }]) assert.throws(() => c.assertReportDownload(raw, changed));
+  for (const bytes of [Buffer.alloc(0), Buffer.alloc(131073), Buffer.from([0xff]), Buffer.from('{')]) assert.throws(() => c.assertReportDownload(bytes, metadata));
+  for (const mutate of [v => { v.schemaVersion = 2; }, v => { v.source.kind = 'webpage'; }, v => { v.source.origin = 'https://example.com'; },
+    v => { v.report.summary.totalRecurringMonthly = 0; }, v => { v.report.summary.totalImmediateDue = 0; },
+    v => { v.report.safeModeActive = true; }, v => { v.report.repairSummary.nodes = 1; }, v => { v.report.findings = []; }]) {
+    const value = JSON.parse(raw); mutate(value); assert.throws(() => c.assertReportDownload(Buffer.from(JSON.stringify(value)), metadata));
+  }
+});
+test('download stream is read once with a strict byte cap and preserves every byte', async () => {
+  const c = load(['readBoundedDownload']); const { Readable } = require('node:stream');
+  const raw = syntheticExport();
+  assert.deepEqual(await c.readBoundedDownload(Readable.from([raw.subarray(0, 25), raw.subarray(25)])), raw);
+  await assert.rejects(c.readBoundedDownload(Readable.from([])), /empty/);
+  const tooBig = Readable.from([Buffer.alloc(131072), Buffer.from('x')]);
+  await assert.rejects(c.readBoundedDownload(tooBig), /byte cap/); assert.equal(tooBig.destroyed, true);
+  await assert.rejects(c.readBoundedDownload(Readable.from((async function* () { yield Buffer.from('partial'); throw Error('transport interrupted'); })())), /transport interrupted/);
+});
+test('saved report requires exact route, document, label, amounts and no live source actions', () => {
+  const c = load(['assertSavedReport']);
+  const value = { kind: 'saved-report', url: 'http://127.0.0.1:4173/?view=report', timeOrigin: 123,
+    portalCount: 0, liveActions: 0, savedLabel: 'Saved report', heading: 'Medical Bill · Simulated portal',
+    snapshotNotice: 'This is a saved report. Open the original page with the extension to check it again or make changes.',
+    due: '$334.00', monthly: '$29.99' };
+  c.assertSavedReport(value, 123, 'saved');
+  for (const mutate of [v => { v.url += '&unexpected=1'; }, v => { v.timeOrigin++; }, v => { v.portalCount = 1; },
+    v => { v.liveActions = 1; }, v => { v.heading = 'Different report'; }, v => { v.monthly = '$0.00'; },
+    v => { v.snapshotNotice = ''; }, v => { v.savedLabel = ''; }]) {
+    const changed = structuredClone(value); mutate(changed); assert.throws(() => c.assertSavedReport(changed, 123, 'saved'));
+  }
+});
+test('saved-report snapshots retain the actual DOM and expose every live action even if hidden', () => {
+  const { JSDOM } = require('jsdom');
+  const dom = new JSDOM('<main><div class="saved-report-heading"><h1>Medical Bill · Simulated portal</h1></div><p class="saved-report-label">Saved report</p><div class="snapshot-notice">This is a saved report. Open the original page with the extension to check it again or make changes.</div><strong data-testid="receipt-due">$334.00</strong><strong data-testid="receipt-monthly">$29.99</strong></main>', { url: 'http://127.0.0.1:4173/?view=report' });
+  const c = load(['readSavedReportSnapshot', 'assertSavedReport', 'sourceOnly'], { document: dom.window.document, location: dom.window.location, performance: { timeOrigin: 123 } });
+  try {
+    const before = c.readSavedReportSnapshot(); c.assertSavedReport(before, 123, 'saved');
+    assert.equal(c.sourceOnly(before).reportMarkup, dom.window.document.querySelector('main').outerHTML);
+    for (const html of ['<button data-testid="safe-toggle" hidden>Review</button>', '<button aria-label="Rescan portal" hidden>Rescan</button>',
+      '<button aria-label="Find on Page: example" hidden>Find</button>', '<dialog class="repair-dialog"></dialog>', '<div data-testid="portal-root"></div>']) {
+      const holder = dom.window.document.createElement('div'); holder.innerHTML = html; dom.window.document.body.append(holder);
+      assert.throws(() => c.assertSavedReport(c.readSavedReportSnapshot(), 123, 'saved')); holder.remove();
+    }
+  } finally { dom.window.close(); }
+});
 test('extension request boundary rejects nonlocal, non-GET, extra paths and wrong extension IDs', () => {
   const c = load(['assertExtensionRequest']); const id = 'a'.repeat(32), files = { 'index.html': {}, 'assets/test.js': {} };
   for (const url of ['http://127.0.0.1:4174/extension-teaching.html', 'http://127.0.0.1:4174/favicon.ico', `chrome-extension://${id}/index.html`]) c.assertExtensionRequest(url, 'GET', id, files);
@@ -118,6 +197,26 @@ test('actual analyzer finds three supported changes plus one manual issue in the
   assert.equal(after.filter(f => f.repairable).length, 3);
   assert.deepEqual(after.filter(f => f.rule === 'WCAG-2.1.1'), [{ rule: 'WCAG-2.1.1', repairable: false, evidence: 'This looks clickable, but its behavior is unknown. It needs human review.' }]);
   assert.deepEqual(before, after.filter(f => f.rule !== 'WCAG-2.1.1'));
+});
+test('owned fixture preserves its exact style through actual analyzer Locate and cleanup', () => {
+  const root = resolve(process.env.PILOT_CHECK_REPO);
+  const fixture = readFileSync(join(root, 'tools/media-pilot/prepare_pilot.py'), 'utf8').match(/TEACHING_FIXTURE = """([\s\S]*?)"""/)[1];
+  const { JSDOM } = require('jsdom');
+  const compiled = require('esbuild').buildSync({ entryPoints: [join(root, 'packages/analyzer/src/index.ts')], bundle: true, write: false, format: 'cjs', platform: 'node', logLevel: 'silent' }).outputFiles[0].text;
+  const dom = new JSDOM(fixture, { url: 'http://127.0.0.1:4174/extension-teaching.html' });
+  try {
+    const timers = [], module = { exports: {} }, context = { module, exports: module.exports, window: dom.window, document: dom.window.document,
+      getComputedStyle: dom.window.getComputedStyle.bind(dom.window), setTimeout: (fn, delay) => { timers.push({ fn, delay }); return timers.length; }, clearTimeout() {} };
+    for (const name of ['Node', 'NodeFilter', 'Element', 'HTMLElement', 'HTMLInputElement', 'HTMLSelectElement', 'HTMLTextAreaElement', 'HTMLButtonElement', 'HTMLImageElement', 'Document', 'Text', 'CSS']) context[name] = dom.window[name];
+    vm.runInNewContext(compiled, context, { timeout: 1000 });
+    const report = module.exports.scanDocument(dom.window.document), finding = report.findings.find(f => f.ruleId === 'WCAG-1.4.3');
+    const element = dom.window.document.querySelector('#barrier-copy'), before = element.getAttribute('style');
+    assert(module.exports.highlightElement(dom.window.document, finding.clearviewId));
+    assert.match(element.style.outline, /3px solid/); assert.equal(timers.length, 1); assert.equal(timers[0].delay, 1500);
+    timers[0].fn(); assert.equal(element.style.outline, '');
+    assert.equal(element.getAttribute('style'), before, 'Exact fixture style, not a relaxed comparison');
+    assert.equal(element.style.color, 'rgb(170, 170, 170)'); assert.equal(element.style.backgroundColor, 'rgb(255, 255, 255)');
+  } finally { dom.window.close(); }
 });
 function fakeFs(entries) {
   const root = resolve('X:/owned-build');
