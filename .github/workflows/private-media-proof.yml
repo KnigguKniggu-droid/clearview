@@ -1,0 +1,141 @@
+name: Private media transport proof
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-transport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PACKER_SHA256: c229868b1299801059cdf976837e6ecb51471d4f343e764043c8aa223927c347
+      GENERATOR_SHA256: 7b198b976fa165862f948b5b82cc441481d087c4e1bcf6cdff1edc177bdad194
+      PUBLIC_KEY_SHA256: e2763f119778dd65b029e9f0fe6b0f034d641284e4ef02116c90ae8ab5542a4e
+      RECIPIENT_FINGERPRINT: 8DAEC4144A570AF8931EE9980F12AE6BFD3356C3
+      PROOF_ROOT: ${{ runner.temp }}/clearview-media-proof-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - name: Check out exact dispatch source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Validate existing tools and pinned inputs
+        id: preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v python3 >/dev/null
+          command -v gpg >/dev/null
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import hashlib, os, pathlib, re, shutil, stat, sys
+          if sys.version_info < (3, 11):
+              raise SystemExit('PYTHON_VERSION_UNSUPPORTED')
+          for relative, variable, cap in (
+              ('tools/private-media/pack_media.py', 'PACKER_SHA256', 1024 * 1024),
+              ('tools/private-media/make_proof_fixture.py', 'GENERATOR_SHA256', 65536),
+              ('tools/private-media/recipient.asc', 'PUBLIC_KEY_SHA256', 131072),
+          ):
+              expected = os.environ[variable]
+              if not re.fullmatch(r'[a-f0-9]{64}', expected):
+                  raise SystemExit('UNBOUND_OR_INVALID_INPUT_PIN')
+              path = pathlib.Path(os.environ['GITHUB_WORKSPACE']) / relative
+              for candidate in (path, *path.parents):
+                  if candidate.is_symlink():
+                      raise SystemExit('LINKED_INPUT')
+              info = path.stat()
+              if not stat.S_ISREG(info.st_mode) or not 0 < info.st_size <= cap:
+                  raise SystemExit('INPUT_SIZE_OR_TYPE')
+              if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+                  raise SystemExit('INPUT_HASH_MISMATCH')
+          gpg = pathlib.Path(shutil.which('gpg')).resolve(strict=True)
+          if not gpg.is_file() or any(c in str(gpg) for c in '\r\n'):
+              raise SystemExit('GPG_PATH_INVALID')
+          root = pathlib.Path(os.environ['PROOF_ROOT'])
+          root.mkdir(mode=0o700)
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as stream:
+              stream.write('gpg_path=' + str(gpg) + '\n')
+          PY
+          python3 --version
+          "$(command -v gpg)" --version
+
+      - name: Create closed synthetic fixture
+        id: fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/private-media/make_proof_fixture.py \
+            --output-dir "$PROOF_ROOT/fixture" > "$PROOF_ROOT/fixture-result.json"
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re
+          root = pathlib.Path(os.environ['PROOF_ROOT'])
+          raw = (root / 'fixture-result.json').read_bytes()
+          if len(raw) > 4096:
+              raise SystemExit('FIXTURE_RESULT_LIMIT')
+          result = json.loads(raw)
+          pin = result.get('receiptSha256')
+          if result.get('status') != 'SYNTHETIC_FIXTURE_READY' or result.get('realMedia') is not False:
+              raise SystemExit('SYNTHETIC_FIXTURE_REQUIRED')
+          if not isinstance(pin, str) or not re.fullmatch(r'[a-f0-9]{64}', pin):
+              raise SystemExit('FIXTURE_RECEIPT_PIN_REQUIRED')
+          if hashlib.sha256((root / 'fixture' / 'receipt.json').read_bytes()).hexdigest() != pin:
+              raise SystemExit('FIXTURE_RECEIPT_CHANGED')
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as stream:
+              stream.write('receipt_sha256=' + pin + '\n')
+          PY
+
+      - name: Encrypt synthetic bundle with pinned public recipient
+        id: pack
+        shell: bash
+        env:
+          RECEIPT_SHA256: ${{ steps.fixture.outputs.receipt_sha256 }}
+          GPG_EXECUTABLE: ${{ steps.preflight.outputs.gpg_path }}
+        run: |
+          set -euo pipefail
+          python3 tools/private-media/pack_media.py \
+            --input-dir "$PROOF_ROOT/fixture" \
+            --receipt-sha256 "$RECEIPT_SHA256" \
+            --public-key "$GITHUB_WORKSPACE/tools/private-media/recipient.asc" \
+            --public-key-sha256 "$PUBLIC_KEY_SHA256" \
+            --recipient-fingerprint "$RECIPIENT_FINGERPRINT" \
+            --gpg "$GPG_EXECUTABLE" \
+            --gpg-path-style native \
+            --output-dir "$PROOF_ROOT/packed"
+
+      - name: Upload only encrypted synthetic proof
+        if: ${{ success() && steps.pack.outcome == 'success' }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: private-media-proof-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.PROOF_ROOT }}/packed/public/media.tar.gpg
+            ${{ env.PROOF_ROOT }}/packed/public/transport.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+          overwrite: false
+
+      - name: Record non-sensitive workflow provenance
+        if: ${{ success() && steps.pack.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, re
+          run = os.environ['GITHUB_RUN_ID']
+          attempt = os.environ['GITHUB_RUN_ATTEMPT']
+          source = os.environ['GITHUB_SHA']
+          repository = os.environ['GITHUB_REPOSITORY']
+          if not re.fullmatch(r'[0-9]+', run) or not re.fullmatch(r'[0-9]+', attempt):
+              raise SystemExit('RUN_IDENTITY_INVALID')
+          if not re.fullmatch(r'[a-f0-9]{40}', source) or not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repository):
+              raise SystemExit('SOURCE_IDENTITY_INVALID')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+              summary.write('Synthetic encrypted transport proof only. Windows decryption and unpack verification remain pending.\n\n')
+              summary.write(f'Repository: `{repository}`\n\nRun: `{run}`; attempt: `{attempt}`\n\nSource: `{source}`\n')
+              summary.write('\nNo real media was captured. This result does not establish video, audio or visual quality.\n')
+          PY
