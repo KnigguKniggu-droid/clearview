@@ -254,9 +254,10 @@ function Workspace() {
       || importDepartureGeneration.current !== request.departure || document.hidden || !document.hasFocus()) return;
     const target = request.opener?.isConnected ? request.opener : document.getElementById('clearview-review');
     // The return message and removed source explanation both change geometry.
-    // Reveal the original action only after those changes have committed.
+    // Reveal the original action after those changes commit. Focus recovery
+    // must be visible immediately; a smooth return leaves focus offscreen.
     target?.focus({ preventScroll: true });
-    target?.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    target?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   }, [notice, selectedSource, view]);
   useEffect(() => {
     if (locateError && !locateError.trigger.isConnected) setLocateError(null);

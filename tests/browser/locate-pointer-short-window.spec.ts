@@ -73,8 +73,8 @@ function installPointerProbe() {
       phase = 'payment-viewport-setup';
       record('before-setup-scroll');
       // Preserve a visible center while the lower edge is ~2px outside the
-      // viewport, matching the reported short-window precondition. This can
-      // interrupt Back's smooth scroll; it is not an uninterrupted-race claim.
+      // viewport, matching the reported short-window precondition. This is
+      // explicit viewport setup, not an uninterrupted owner-Chrome race claim.
       window.scrollBy({ top: Math.round(rect(payment).bottom - innerHeight - 2), behavior: 'instant' });
       record('after-setup-scroll');
       return snapshot();
@@ -188,6 +188,14 @@ for (const motion of ['no-preference', 'reduce'] as const) {
           await expect(page.locator('.source-selection')).toHaveCount(0);
           const returned = await mark(page, 'after-payment-back');
           expect(returned.active?.withinPayment, 'Back must focus the exact original payment finding opener').toBe(true);
+          // Inspect the first committed return without waiting for scrolling,
+          // focusing the opener again, or correcting its viewport position.
+          expect(returned.paymentBox.top, 'The restored focus must already be on screen').toBeGreaterThanOrEqual(0);
+          expect(returned.paymentBox.bottom).toBeLessThanOrEqual(returned.viewport.height);
+          expect(returned.paymentBox.left).toBeGreaterThanOrEqual(0);
+          expect(returned.paymentBox.right).toBeLessThanOrEqual(returned.viewport.width);
+          expect(returned.center.hitsPayment, 'The exact restored opener must be exposed immediately').toBe(true);
+          expect(returned.notice).toContain('Back at the finding you opened.');
         } else {
           expect(afterPointer.selection).toBe('');
         }
@@ -195,7 +203,7 @@ for (const motion of ['no-preference', 'reduce'] as const) {
         await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
       } finally {
         const result = await page.evaluate(() => (window as ProbeWindow).clearviewPointerProbe!.finish());
-        const evidence = { scope: 'Controlled Chromium native pointer at 320x226; viewport-only partial-target setup interrupts any Back smooth scroll. No owner-Chrome or physical-pointer claim.',
+        const evidence = { scope: 'Controlled Chromium native pointer at 320x226; explicit viewport-only partial-target setup, followed by immediate Back exposure checks. No owner-Chrome or physical-pointer claim.',
           motion, timing, delivered, precondition, ...result };
         const path = testInfo.outputPath('short-window-pointer.json');
         await writeFile(path, JSON.stringify(evidence, null, 2));
