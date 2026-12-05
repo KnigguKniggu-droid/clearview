@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type RefObject } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { AlertTriangle, Check, Download, Info, LocateFixed, LockKeyhole, Receipt, RefreshCw, RotateCcw, ScanLine, ShieldCheck, ShieldAlert } from 'lucide-react';
 import type { AuditFinding, AuditReport, FinancialCommitment } from '@clearview/analyzer';
 import { AMBIGUOUS_PRICE_CHOICE_REASON } from '@clearview/analyzer';
@@ -9,15 +9,17 @@ import { PAGE_LOADING_NOTE } from '../protocol';
 import { inspectionTab as activeTab, type TabInfo } from './targetTab';
 import { beforeDeadline, PageRequestTimeout } from './requestDeadline';
 import { installedBuild } from './installedBuild';
+import { captureReadingPosition, preserveReadingPosition, type ReadingPosition } from './readingPosition';
 
 type Filter = 'all' | 'money' | 'readability';
-type PendingFocus = { requestEpoch: number; trigger: HTMLButtonElement; cancelled: boolean };
+type PendingFocus = { requestEpoch: number; trigger: HTMLButtonElement; cancelled: boolean; cancelledByScroll?: boolean };
 type PendingSourceLookupFocus = Omit<PendingFocus, 'trigger'> & { trigger: HTMLElement };
 type PendingRetryFocus = Omit<PendingFocus, 'requestEpoch'> & { requestEpoch: number | null };
 type PendingLocate = PendingFocus & { targetTabId: number; activating: boolean };
 type LocateSource = (id: string, trigger: HTMLButtonElement, context?: { commitmentId: string }) => void;
 type ReportState = { tabId: number; documentToken: string; reportId: string; url: string; report: AuditReport; pageLoading: boolean; selectedMonthlyOptionIds: string[] };
 type PendingMutationFocus = PendingFocus & { result: ReportState | null; failedBeforeDispatch?: boolean };
+type PendingReadingPosition = { position: ReadingPosition; result: ReportState; intent: PendingFocus; requestEpoch: number; inputSerial: number };
 type PendingExportReveal = PendingFocus & { result: ReportState; attempt: number; message: string };
 type LocateError = { message: string; pending: PendingLocate; result: ReportState };
 type LocateFeedbackProps = { locateError: LocateError | null; errorMessage: RefObject<HTMLParagraphElement | null> };
@@ -274,6 +276,9 @@ export function SidePanelApp() {
   const recoveryAction = useRef<HTMLButtonElement>(null);
   const summaryTitle = useRef<HTMLHeadingElement>(null);
   const recoveryFocus = useRef<PendingFocus | null>(null);
+  const panelContent = useRef<HTMLElement>(null);
+  const readingPosition = useRef<PendingReadingPosition | null>(null);
+  const readingInputSerial = useRef(0);
   const sourceLookupFocus = useRef<PendingSourceLookupFocus | null>(null);
   const mutationFocus = useRef<PendingMutationFocus | null>(null);
   const locateFocus = useRef<PendingLocate | null>(null);
@@ -360,41 +365,50 @@ export function SidePanelApp() {
   }
   useEffect(() => {
     const pendingFocus = () => [recoveryFocus.current, mutationFocus.current, locateFocus.current, failedLocateFocus.current, sourceLookupFocus.current, retryFocus.current, exportReveal.current];
-    const cancelFocus = () => { for (const pending of pendingFocus()) if (pending) pending.cancelled = true; };
+    const cancel = (pending: PendingFocus | PendingSourceLookupFocus | PendingRetryFocus) => { pending.cancelled = true; pending.cancelledByScroll = false; };
+    const cancelFocus = () => { for (const pending of pendingFocus()) if (pending) cancel(pending); };
     const cancelScrollFocus = () => {
+      const scan = recoveryFocus.current;
+      // A later scroll cannot renew an intent already cancelled by another action.
+      if (scan && (!scan.cancelled || scan.cancelledByScroll)) scan.cancelledByScroll = true;
       for (const pending of [recoveryFocus.current, mutationFocus.current, locateFocus.current, failedLocateFocus.current, sourceLookupFocus.current, retryFocus.current, exportReveal.current]) if (pending) pending.cancelled = true;
     };
     const onFocus = (event: FocusEvent) => {
+      readingInputSerial.current += 1;
       // Disabling or removing the initiating button can send native focus to the body.
       for (const pending of pendingFocus()) {
-        if (pending && event.target !== pending.trigger && event.target !== document.body && event.target !== document.documentElement) pending.cancelled = true;
+        if (pending && event.target !== pending.trigger && event.target !== document.body && event.target !== document.documentElement) cancel(pending);
       }
     };
     const onPointer = (event: PointerEvent) => {
+      readingInputSerial.current += 1;
       for (const pending of pendingFocus()) {
-        if (pending && (!(event.target instanceof Node) || !pending.trigger.contains(event.target))) pending.cancelled = true;
+        if (pending && (!(event.target instanceof Node) || !pending.trigger.contains(event.target))) cancel(pending);
       }
     };
     const onExportFocusOut = (event: FocusEvent) => {
       if (exportReveal.current?.trigger === event.target) exportReveal.current.cancelled = true;
     };
     const onKey = (event: KeyboardEvent) => {
+      readingInputSerial.current += 1;
       if (event.key === 'Tab') cancelFocus();
       else if (['PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(event.key)) cancelScrollFocus();
     };
     const onWheel = (event: WheelEvent) => {
-      if (event.deltaX !== 0 || event.deltaY !== 0 || event.deltaZ !== 0) cancelScrollFocus();
+      if (event.deltaX !== 0 || event.deltaY !== 0 || event.deltaZ !== 0) { readingInputSerial.current += 1; cancelScrollFocus(); }
     };
-    const onVisibility = () => { if (document.hidden) cancelFocus(); };
+    const onVisibility = () => { if (document.hidden) { readingInputSerial.current += 1; cancelFocus(); } };
+    const onBlur = () => { readingInputSerial.current += 1; cancelFocus(); };
     document.addEventListener('focusin', onFocus, true);
     document.addEventListener('focusout', onExportFocusOut, true);
     document.addEventListener('pointerdown', onPointer, true);
     document.addEventListener('keydown', onKey, true);
     document.addEventListener('wheel', onWheel, { capture: true, passive: true });
     document.addEventListener('visibilitychange', onVisibility);
-    window.addEventListener('blur', cancelFocus);
+    window.addEventListener('blur', onBlur);
     return () => {
       recoveryFocus.current = null;
+      readingPosition.current = null;
       sourceLookupFocus.current = null;
       retryFocus.current = null;
       mutationFocus.current = null;
@@ -407,9 +421,17 @@ export function SidePanelApp() {
       document.removeEventListener('keydown', onKey, true);
       document.removeEventListener('wheel', onWheel, true);
       document.removeEventListener('visibilitychange', onVisibility);
-      window.removeEventListener('blur', cancelFocus);
+      window.removeEventListener('blur', onBlur);
     };
   }, []);
+  useLayoutEffect(() => {
+    const pending = readingPosition.current;
+    readingPosition.current = null;
+    if (!pending) return;
+    preserveReadingPosition(pending.position, () => pending.result === result
+      && pending.requestEpoch === epoch.current && pending.inputSerial === readingInputSerial.current
+      && tabId.current === pending.result.tabId && pending.intent.cancelledByScroll === true);
+  }, [result]);
   useEffect(() => {
     const pending = recoveryFocus.current;
     if (!pending || busy) return;
@@ -536,7 +558,7 @@ export function SidePanelApp() {
     const onActivated = (activeInfo: chrome.tabs.TabActiveInfo) => {
       if (retryFocus.current) retryFocus.current.cancelled = true;
       if (sourceLookupFocus.current) sourceLookupFocus.current.cancelled = true;
-      if (recoveryFocus.current) recoveryFocus.current.cancelled = true;
+      if (recoveryFocus.current) { recoveryFocus.current.cancelled = true; recoveryFocus.current.cancelledByScroll = false; }
       if (mutationFocus.current) mutationFocus.current.cancelled = true;
       if (failedLocateFocus.current) failedLocateFocus.current.cancelled = true;
       if (exportReveal.current) exportReveal.current.cancelled = true;
@@ -583,6 +605,7 @@ export function SidePanelApp() {
 
   async function run(action: GuardAction, clearviewId?: string, context?: { commitmentId: string }) {
     if (busy) return;
+    readingPosition.current = null;
     const requestEpoch = ++epoch.current;
     const deadline = Date.now() + 15000;
     setBusy(true);
@@ -649,10 +672,22 @@ export function SidePanelApp() {
         throw new Error('The page navigated during this operation. Scan this page again.');
       }
       if (!Array.isArray(response.report?.findings) || !Array.isArray(response.report.financialCommitments)) throw new Error('The page report is incomplete. Scan again.');
+      const nextResult: ReportState = { tabId: current.id, documentToken: response.documentToken, reportId: response.reportId, url: response.url, report: response.report, pageLoading: response.pageLoading === true, selectedMonthlyOptionIds: response.selectedMonthlyOptionIds ?? [] };
+      const scanIntent = recoveryFocus.current;
+      // A response may replace status text above the reader. Preserve one unchanged
+      // reading anchor only after deliberate scrolling on this exact source document.
+      if (action === 'scan' && result && scanIntent?.requestEpoch === requestEpoch && scanIntent.cancelledByScroll
+        && result.tabId === current.id && current.id === confirmed.id
+        && result.url === current.url && current.url === confirmed.url && confirmed.url === response.url
+        && result.documentToken === response.documentToken && panelContent.current) {
+        const inputSerial = readingInputSerial.current;
+        const position = captureReadingPosition(panelContent.current);
+        if (position && inputSerial === readingInputSerial.current) readingPosition.current = { position, result: nextResult, intent: scanIntent, requestEpoch, inputSerial };
+      }
       if (action === 'apply' && report && response.operation?.action === 'apply' && response.operation.applied > 0) setBefore(report.summary);
       setRemovedExtras(response.report.financialCommitments.filter(item => response.removedMonthlyOptionIds?.includes(item.id)));
       if (action === 'revert' || !response.report.safeModeActive) setBefore(null);
-      setResult({ tabId: current.id, documentToken: response.documentToken, reportId: response.reportId, url: response.url, report: response.report, pageLoading: response.pageLoading === true, selectedMonthlyOptionIds: response.selectedMonthlyOptionIds ?? [] });
+      setResult(nextResult);
       if (action !== 'locate') {
         setVisibleCount(PAGE_SIZE);
         setVisiblePriceCount(PRICE_PAGE_SIZE);
@@ -786,7 +821,7 @@ export function SidePanelApp() {
 
   return <div className="panel">
     <header className="brand"><div className="brand-mark"><ClearViewMark /></div><div><h1>ClearView Assistant</h1><p>Understand this page. Keep your choice.</p></div></header>
-    <main>
+    <main ref={panelContent}>
       <section className="page-context" aria-label="Current page"><strong title={tab?.title}>{tab?.title || (error ? 'Page unavailable' : boundToPage ? 'Finding the original page…' : 'Finding your active tab…')}</strong><span className="host"><LockKeyhole size={16} aria-hidden="true" />{tab && !tab.url ? 'Page address unavailable' : hostname(tab?.url)}</span></section>
       {tab && !tab.url && !error && <p className="page-access-help source-return-help">{pageAccessHelp}</p>}
       {boundToPage && !popup && <p className="source-return-help">This inspector stays with {tab?.url ? hostname(tab.url) : 'the page where you opened ClearView'}. Find on Page brings its tab forward when possible. To inspect another page, click its ClearView toolbar icon.</p>}

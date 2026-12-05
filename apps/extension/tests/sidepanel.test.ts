@@ -3255,6 +3255,120 @@ it.each(['ordinary Scan', 'in-card rescan'] as const)('C234 preserves retained-a
   expect(document.querySelector('.notice')?.textContent).toContain('Scanning did not apply changes.');
 });
 
+async function c235PendingReadingScan(kind: 'scan' | 'rescan', residual = 86.390625) {
+  if (kind === 'rescan') await staleRecovery();
+  const anchor = document.querySelector<HTMLElement>('.summary-card .review-summary dt')!;
+  const text = anchor.textContent;
+  let finish!: (value: GuardResponse) => void;
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  const selector = kind === 'scan' ? '.scan-button' : '.recovery-scan';
+  document.querySelector<HTMLButtonElement>(selector)!.focus();
+  await click(selector);
+  focusDocumentBody();
+  vi.spyOn(document, 'hasFocus').mockReturnValue(true);
+  vi.spyOn(document, 'hidden', 'get').mockReturnValue(false);
+  const scroll = vi.spyOn(window, 'scrollBy').mockImplementation(() => {});
+  const originalRect = HTMLElement.prototype.getBoundingClientRect;
+  const options = { visible: true, widthChange: false, heightChange: false, onCommittedRead: null as null | (() => void) };
+  const committed = () => Boolean(document.querySelector('.notice')?.textContent?.includes('Scanning did not apply changes.'));
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function () {
+    if (this !== anchor) return originalRect.call(this);
+    const after = committed();
+    if (after && options.onCommittedRead) { const callback = options.onCommittedRead; options.onCommittedRead = null; callback(); }
+    return new DOMRect(20, (options.visible ? 80 : window.innerHeight + 100) + (after ? residual : 0),
+      150 + (after && options.widthChange ? 1 : 0), 24 + (after && options.heightChange ? 1 : 0));
+  });
+  return { anchor, text, finish, scroll, options };
+}
+
+for (const kind of ['scan', 'rescan'] as const) it.each(['wheel', 'PageDown'] as const)('C235 preserves the same visible text after ' + kind + ' cancelled by %s', async movement => {
+  const pending = await c235PendingReadingScan(kind);
+  if (movement === 'wheel') document.body.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, bubbles: true }));
+  else document.body.dispatchEvent(new KeyboardEvent('keydown', { key: movement, bubbles: true }));
+  await act(async () => { pending.finish(response()); });
+  expect(pending.scroll).toHaveBeenCalledOnce();
+  expect(pending.scroll).toHaveBeenCalledWith({ left: 0, top: 86.390625, behavior: 'instant' });
+  expect(pending.anchor.isConnected).toBe(true);
+  expect(pending.anchor.textContent).toBe(pending.text);
+  expect(document.activeElement).toBe(document.body);
+  expect(sendMessage.mock.calls.at(-1)![1]).toMatchObject({ action: 'scan' });
+  expect(sendMessage.mock.calls.at(-1)![1].findingIds).toBeUndefined();
+  expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')?.checked).not.toBe(true);
+  // A later render must not repeat the compensation.
+  await click('.filters button[data-filter="money"]');
+  expect(pending.scroll).toHaveBeenCalledOnce();
+});
+
+it.each([0, -0.40625, 0.203125, 1, -1])('C235 leaves native anchoring alone for residual %s', async residual => {
+  const pending = await c235PendingReadingScan('scan', residual);
+  document.body.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, bubbles: true }));
+  await act(async () => { pending.finish(response()); });
+  expect(pending.scroll).not.toHaveBeenCalled();
+  expect(document.activeElement).toBe(document.body);
+});
+
+it('C235 compensates a negative residual without changing horizontal scroll', async () => {
+  const pending = await c235PendingReadingScan('scan', -30);
+  vi.stubGlobal('scrollX', 19);
+  document.body.dispatchEvent(new WheelEvent('wheel', { deltaY: -120, bubbles: true }));
+  await act(async () => { pending.finish(response()); });
+  expect(pending.scroll).toHaveBeenCalledOnce();
+  expect(pending.scroll).toHaveBeenCalledWith({ left: 0, top: -30, behavior: 'instant' });
+  expect(window.scrollX).toBe(19);
+  expect(document.activeElement).toBe(document.body);
+});
+
+it.each(['Tab', 'help', 'pointer', 'blur', 'hidden'] as const)('C235 does not renew scroll compensation after generic cancellation via %s', async movement => {
+  const pending = await c235PendingReadingScan('scan');
+  document.body.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, bubbles: true }));
+  const help = document.querySelector<HTMLElement>('.how-to-help summary')!;
+  if (movement === 'Tab') document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+  else if (movement === 'help') help.focus();
+  else if (movement === 'pointer') help.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+  else if (movement === 'blur') window.dispatchEvent(new Event('blur'));
+  else { vi.spyOn(document, 'hidden', 'get').mockReturnValue(true); document.dispatchEvent(new Event('visibilitychange')); vi.spyOn(document, 'hidden', 'get').mockReturnValue(false); }
+  document.body.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, bubbles: true }));
+  await act(async () => { pending.finish(response()); });
+  expect(pending.scroll).not.toHaveBeenCalled();
+  expect(document.activeElement).toBe(movement === 'help' ? help : document.body);
+});
+
+it.each(['no input', 'zero wheel', 'failed response', 'new document', 'new source', 'new epoch', 'no visible anchor', 'hidden document', 'unfocused document'] as const)('C235 rejects ineligible reading compensation: %s', async reason => {
+  const pending = await c235PendingReadingScan('scan');
+  if (reason === 'zero wheel') document.body.dispatchEvent(new WheelEvent('wheel', { deltaY: 0, bubbles: true }));
+  else if (reason !== 'no input') document.body.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, bubbles: true }));
+  if (reason === 'no visible anchor') pending.options.visible = false;
+  if (reason === 'hidden document') vi.spyOn(document, 'hidden', 'get').mockReturnValue(true);
+  if (reason === 'unfocused document') vi.spyOn(document, 'hasFocus').mockReturnValue(false);
+  if (reason === 'new epoch') await act(async () => { vi.mocked(chrome.tabs.onUpdated.addListener).mock.calls.at(-1)![0](1, { status: 'loading' }, { id: 1 } as chrome.tabs.Tab); });
+  let reply = response();
+  if (reason === 'failed response') reply = { ok: false, error: 'Scan failed.' };
+  else if (reason === 'new document') reply = { ...response(), documentToken: 'document-2' };
+  else if (reason === 'new source') {
+    vi.mocked(chrome.tabs.query).mockResolvedValueOnce([{ id: 1, url: 'https://example.test/changed', title: 'Changed' } as chrome.tabs.Tab]);
+    reply = { ...response(), url: 'https://example.test/changed' };
+  }
+  await act(async () => { pending.finish(reply); });
+  expect(pending.scroll).not.toHaveBeenCalled();
+});
+
+it.each(['changed text', 'detached anchor', 'changed width', 'changed height', 'new input', 'new focus', 'new viewport', 'new visibility'] as const)('C235 cancels a captured reading anchor on %s before correction', async change => {
+  const pending = await c235PendingReadingScan('scan');
+  document.body.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, bubbles: true }));
+  if (change === 'changed width') pending.options.widthChange = true;
+  else if (change === 'changed height') pending.options.heightChange = true;
+  else pending.options.onCommittedRead = () => {
+    if (change === 'changed text') pending.anchor.textContent = 'Different information';
+    else if (change === 'detached anchor') pending.anchor.remove();
+    else if (change === 'new input') document.body.dispatchEvent(new WheelEvent('wheel', { deltaY: 12, bubbles: true }));
+    else if (change === 'new focus') document.querySelector<HTMLElement>('.how-to-help summary')!.focus();
+    else if (change === 'new viewport') vi.stubGlobal('innerHeight', window.innerHeight + 10);
+    else vi.spyOn(document, 'hidden', 'get').mockReturnValue(true);
+  };
+  await act(async () => { pending.finish(response()); });
+  expect(pending.scroll).not.toHaveBeenCalled();
+});
+
 it('discards ordinary Scan focus and its late reply after the source tab changes', async () => {
   let finish: (value: GuardResponse) => void = () => {};
   sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
