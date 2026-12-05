@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "status": "PUBLISHED_VERIFIED_WITH_LIMITS",
+  "recordedAtUtc": "2026-12-05T11:14:41.090597+00:00",
+  "sourceRevision": "7e42090a9011e2168427717c9b548164f93c9151",
+  "predecessorRevision": "f3bcba44c168dbf11cf84fe75b46c3f8328f7300",
+  "sourceBranch": "codex/review-command-semantics-c182",
+  "publicUrl": "https://clearview-brown.vercel.app/",
+  "deployment": {
+    "id": "dpl_6wfp7k3TTq8ToFUsSDFX5bPHELDw",
+    "url": "https://clearview-nkaapo9xu-kartikeya-lathi.vercel.app",
+    "inspectorUrl": "https://vercel.com/kartikeya-lathi/clearview/6wfp7k3TTq8ToFUsSDFX5bPHELDw",
+    "readyState": "READY",
+    "target": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_6wfp7k3TTq8ToFUsSDFX5bPHELDw",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    }
+  },
+  "ci": {
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/47512270665",
+    "runId": 47512270665,
+    "jobId": 145650030123,
+    "attempt": 1,
+    "completedAt": "2026-12-05T11:11:05Z",
+    "successfulSteps": 28,
+    "tests": {
+      "workspace": {
+        "analyzer": 945,
+        "reporting": 68,
+        "extension": 515,
+        "web-sandbox": 105
+      },
+      "workspace_total": 1633,
+      "deployment": 250,
+      "deployment_failures": 0,
+      "browser_e2e": 196,
+      "browser_e2e_minutes": 5.9,
+      "coverage_percent": {
+        "statements": 98.64,
+        "branches": 95.72,
+        "functions": 97.33,
+        "lines": 98.64
+      },
+      "coverage_is_repeated_analyzer_execution_not_additive": true,
+      "source": "Parsed from this exact terminal job log; no C233 counts copied."
+    },
+    "verifiedBuildArtifact": {
+      "id": 15930395284,
+      "bytes": 3367801,
+      "sha256": "c6c6655bef7e5e89af51ed1a6cc0b933ad38717d71dc636805446960e9243493"
+    },
+    "reportSha256": "38e508b7c4dd2c502b05d8adae00c6a47c268221e7e05c175131cb37108e69ae"
+  },
+  "changes": [
+    "Delayed Scan and in-card Rescan cancel pending automatic focus recovery after deliberate nonzero wheel or navigation keys.",
+    "Known non-timeout Apply/Restore lookup failure before dispatch can recover the exact original trigger when source, report, request and user attention remain valid. No automatic command retry."
+  ],
+  "delivery": {
+    "status": "PASS_DERIVED_NEWLINE_DELIVERY",
+    "currentFiles": 39,
+    "retainedFiles": 1,
+    "manifestSha256": "8dfddb06dc906a89f89f73638b536447fd81d8ecf89f18c7d85b5b6ac9767b6a",
+    "bindingSha256": "6e23579e8fe78b7c0d1409581f5891c7251ff9d3016410dd4955065c42a6b1a9",
+    "newlineEquivalentPredecessorFiles": [
+      "THIRD_PARTY_NOTICES.txt",
+      "favicon.svg",
+      "fonts/IBM-Plex-OFL.txt",
+      "fonts/ibm-plex.css"
+    ],
+    "compiledRuntimeAndExtension": "CI exact; four listed stable text assets retain verified newline-equivalent predecessor bytes"
+  },
+  "httpVerification": {
+    "local": {
+      "status": "PASS_HTTP_PENDING_NATIVE",
+      "origin": "http://127.0.0.1:4188",
+      "httpCompletedAt": "2026-12-05T11:13:06.801Z",
+      "completedAt": "2026-12-05T11:13:20.996Z",
+      "files": 40,
+      "routes": 8,
+      "expected404s": 3,
+      "receiptSha256": "d3943171933edc1486219862c9d6c5872e03ff2cfa2d23a03f1601e43e9f90ac",
+      "inputsUnchanged": true,
+      "nativeWorkflowStatus": "PENDING_NATIVE"
+    },
+    "public": {
+      "status": "PASS_HTTP_PENDING_NATIVE",
+      "origin": "https://clearview-brown.vercel.app",
+      "httpCompletedAt": "2026-12-05T11:13:56.281Z",
+      "completedAt": "2026-12-05T11:13:56.332Z",
+      "files": 40,
+      "routes": 8,
+      "expected404s": 3,
+      "receiptSha256": "2469270c4f5cae4157900572b1a1c845cd2c7291a4475bd5ab12d99ab8d3f902",
+      "inputsUnchanged": true,
+      "nativeWorkflowStatus": "PENDING_NATIVE"
+    }
+  },
+  "extensionRelease": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-096e8304f293b246",
+    "payloadSha256": "096e8304f293b2468f09a0ae255b1ca02d9219381193278456fb82b9aa7faa31",
+    "sha256": "fdf6eedb4389fe636d4212011a6cf0540265e1a9468917c88c71799be7464383",
+    "bytes": 471093,
+    "file": "clearview-extension-096e8304f293b2468f09a0ae255b1ca02d9219381193278456fb82b9aa7faa31.zip"
+  },
+  "localRegressionEvidence": {
+    "scanAttentionResultSha256": "3df3272eb69d9cfd15c6e2e52c3c951a4fdb647716d3ab81705f936795bbfa42",
+    "preDispatchFocusResultSha256": "4f8749bad55e96ab77a7dc1c607f8d6f8b61c98ca90ede3209dfd3d03a051c19",
+    "nativeCoverageAuditSha256": "59bbf281c41216d39ddbf67470118b9275f2f161107d7630ad38307cabe37a81"
+  },
+  "limits": [
+    "The new focus regressions use JSDOM. Exact delayed-scroll and pre-dispatch-failure native Chromium checks remain unperformed. Existing native and browser suites passed only their implemented scopes.",
+    "No fresh owner-Chrome spot check or installed unpacked-extension update is claimed. The C233 Chrome observation is historical.",
+    "No new Google AI critique was obtained. Preserve the original conversation; its input is untrusted review, not proof.",
+    "Controlled CI receipt runners use real tabs.setZoom/getZoom. Owner-Chrome docked-panel zoom, screen-reader speech, representative-user comprehension and full WCAG AAA remain unverified.",
+    "ClearView does not verify actual bills or cancel provider subscriptions. Financial changes require explicit choice. Restore remains source-bound and conflict-aware.",
+    "One predecessor is retained; arbitrary older sessions are not covered.",
+    "Private Liam film remains 124.333333 seconds, 1920x1080 at 60fps. Full-speed playback and perceptual listening remain unperformed. It uses documented earlier captures and does not show C233/C234 fixes.",
+    "Public video hosting and final Devpost submission require separate authorization and eligibility confirmation. Late-entry acceptance remains unconfirmed."
+  ]
+}
