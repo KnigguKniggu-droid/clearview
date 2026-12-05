@@ -294,5 +294,130 @@ if (process.env.PILOT_CHECK_INVENTORY_ONLY !== '1') {
   });
 }
 
+// Internet admission, consent and restoration boundaries use the actual parsed
+// production helpers with synthetic input. No browser is launched by these tests.
+{
+  const { JSDOM } = require('jsdom');
+  test('reviewed scene binds Internet to only its exact source kind and raster', () => {
+    const c = load(['reviewedScene']);
+    const internet = c.reviewedScene('internet-review', 'built-in-internet-sample');
+    assert.equal(internet.scenario, 'subscription');
+    assert.deepEqual([internet.width, internet.height, internet.deviceScaleFactor], [1920, 888, 1]);
+    assert.equal(c.reviewedScene('medical-review', 'built-in-medical-sample').deviceScaleFactor, 2);
+    assert.equal(c.reviewedScene('wide-locate', 'built-in-medical-sample').deviceScaleFactor, 1);
+    for (const invalid of ['constructor', '__proto__', 'internet', 'tax-review']) assert.throws(() => c.reviewedScene(invalid, 'built-in-internet-sample'), /Only reviewed/);
+    assert.throws(() => c.reviewedScene('internet-review', 'built-in-medical-sample'), /source kind/);
+    assert.throws(() => c.reviewedScene('medical-review', 'built-in-internet-sample'), /source kind/);
+  });
+  function domFixture() {
+    const dom = new JSDOM(`<div data-testid="portal-root"><div class="portal telecom">
+      <div class="urgency-banner" data-countdown><span>Reserved <b>04:59</b></span></div>
+      <section><span>Charge text stays exact</span><input type="checkbox" checked data-clearview-id="cv-1"></section>
+    </div></div>`, { url: 'http://127.0.0.1:4173/' });
+    return { dom, c: load(['readSourceSnapshot', 'sourceOnly'], { document: dom.window.document,
+      location: dom.window.location, performance: { now: () => 1234, timeOrigin: 1000 } }) };
+  }
+  test('timer comparison preserves untouched raw DOM and normalizes only detached timer text', () => {
+    const { dom, c } = domFixture();
+    try {
+      const root = dom.window.document.querySelector('[data-testid="portal-root"]');
+      const before = root.outerHTML;
+      const first = c.readSourceSnapshot({ internet: true });
+      assert.equal(root.outerHTML, before); assert.equal(first.sourceMarkup, before);
+      assert.equal(first.countdown.value, '04:59'); assert.equal(first.countdown.performanceMs, 1234);
+      root.querySelector('[data-countdown] b').textContent = '04:58';
+      const second = c.readSourceSnapshot({ internet: true });
+      assert.notEqual(first.sourceMarkup, second.sourceMarkup);
+      assert.equal(first.structuralSourceMarkup, second.structuralSourceMarkup);
+      assert.deepEqual(c.sourceOnly(first), c.sourceOnly(second));
+      assert.equal(root.querySelector('[data-countdown] b').textContent, '04:58');
+      root.querySelector('section span').textContent = 'Changed charge text';
+      const changed = c.readSourceSnapshot({ internet: true });
+      assert.notEqual(first.structuralSourceMarkup, changed.structuralSourceMarkup);
+      assert.notDeepEqual(c.sourceOnly(first), c.sourceOnly(changed));
+    } finally { dom.window.close(); }
+  });
+  test('timer normalization rejects absent, duplicate and unexpected timer format', () => {
+    for (const mutation of [
+      root => root.querySelector('[data-countdown]').remove(),
+      root => root.append(root.querySelector('[data-countdown]').cloneNode(true)),
+      root => { root.querySelector('[data-countdown] b').textContent = 'Timer unavailable'; },
+      root => { root.querySelector('[data-countdown] b').innerHTML = '<span>04:59</span>'; },
+    ]) {
+      const { dom, c } = domFixture();
+      try { mutation(dom.window.document.querySelector('[data-testid="portal-root"]')); assert.throws(() => c.readSourceSnapshot({ internet: true }), /Exactly one known/); }
+      finally { dom.window.close(); }
+    }
+  });
+  test('medical source comparison does not ignore a changing source text', () => {
+    const { dom, c } = domFixture();
+    try {
+      const first = c.readSourceSnapshot();
+      dom.window.document.querySelector('[data-countdown] b').textContent = '04:58';
+      const second = c.readSourceSnapshot();
+      assert.equal(first.structuralSourceMarkup, undefined);
+      assert.notDeepEqual(c.sourceOnly(first), c.sourceOnly(second));
+    } finally { dom.window.close(); }
+  });
+  function financialFixture(checked = true) {
+    return { due: '$0.00', monthly: checked ? '$84.98' : '$55.00',
+      sourceMonthly: checked ? '$84.98/mo' : '$55.00/mo', sourceDue: checked ? '$84.98/mo' : '$55.00/mo',
+      paymentMessage: null, renewalText: 'Promotional rate auto-renews at $89.99/mo after 12 months.',
+      inputs: [1, 2].map(() => ({ type: 'checkbox', checked, indeterminate: false })),
+      financialOptions: [
+        { label: 'Whole-Home Device Shield', amount: '$19.99/mo', sourceId: 'cv-1', checked },
+        { label: 'Priority Router Care', amount: '$9.99/mo', sourceId: 'cv-2', checked },
+      ] };
+  }
+  test('Internet financial gate accepts original and applied values while renewal stays separate', () => {
+    const c = load(['assertInternetFinancialState']);
+    c.assertInternetFinancialState(financialFixture(), true);
+    c.assertInternetFinancialState(financialFixture(false), false);
+  });
+  test('Internet gate rejects renewal included in totals and partial source removal', () => {
+    const c = load(['assertInternetFinancialState']);
+    for (const mutate of [
+      value => { value.monthly = '$144.99'; },
+      value => { value.sourceMonthly = '$84.98/mo'; },
+      value => { value.financialOptions[1].checked = true; },
+      value => { value.inputs[1].checked = true; },
+      value => { value.due = '$55.00'; },
+    ]) { const value = financialFixture(false); mutate(value); assert.throws(() => c.assertInternetFinancialState(value, false)); }
+  });
+  test('Internet gate rejects changed charge identity, renewal text and checkout action', () => {
+    const c = load(['assertInternetFinancialState']);
+    for (const mutate of [
+      value => { value.financialOptions[1].sourceId = 'cv-1'; },
+      value => { value.financialOptions[0].amount = '$9.99/mo'; },
+      value => { value.financialOptions[0].label = 'Priority Router Care'; },
+      value => { value.renewalText = 'Renews immediately at $89.99/mo'; },
+      value => { value.paymentMessage = 'Plan confirmed'; },
+    ]) { const value = financialFixture(); mutate(value); assert.throws(() => c.assertInternetFinancialState(value, true)); }
+  });
+  function proposalFixture(checked = [false, false]) {
+    return { reviewChoices: ['Whole-Home Device Shield', 'Priority Router Care'].map((evidence, index) => ({ financial: true, checked: checked[index], disabled: false, evidence })) };
+  }
+  test('proposal gate records default off, first opt-in alone, then both opt-ins', () => {
+    const c = load(['assertInternetProposals']);
+    for (const selected of [[false, false], [true, false], [true, true]]) c.assertInternetProposals(proposalFixture(selected), selected);
+    assert.throws(() => c.assertInternetProposals(proposalFixture([true, true]), [false, false]), /explicit proposal/);
+    assert.throws(() => c.assertInternetProposals(proposalFixture([true, true]), [true, false]), /explicit proposal/);
+    const value = proposalFixture(); value.reviewChoices[1].evidence = 'Unknown add-on';
+    assert.throws(() => c.assertInternetProposals(value, [false, false]), /original option/);
+  });
+  const eventFixture = checked => ['cv-1', 'cv-2'].flatMap(sourceId => ['input', 'change'].map(type => ({ type, sourceId, checked, inputType: 'checkbox' })));
+  test('actual input evidence requires both input/change pairs for Apply and Restore', () => {
+    const c = load(['assertInternetInputEvents']);
+    for (const checked of [false, true]) c.assertInternetInputEvents(eventFixture(checked), ['cv-1', 'cv-2'], checked);
+    assert.throws(() => c.assertInternetInputEvents([], ['cv-1', 'cv-2'], false), /Exactly one/);
+    for (const mutate of [
+      events => { events[0].type = 'submit'; },
+      events => { events[0].sourceId = 'cv-unrelated'; },
+      events => { events[0].checked = true; },
+      events => { events[0].type = 'change'; },
+    ]) { const events = eventFixture(false); mutate(events); assert.throws(() => c.assertInternetInputEvents(events, ['cv-1', 'cv-2'], false)); }
+  });
+}
+
 // No browser, recorder, network, source file mutation or persistent fixture was used.
 assert(names.every(name => typeof name === 'string'));

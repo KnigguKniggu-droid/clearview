@@ -19,13 +19,21 @@ RUN, JOB, ATTEMPT, WORKFLOW = 47491290491, 145584388695, 1, 432410168
 ARTIFACT, ARTIFACT_BYTES = 15920931319, 3366431
 ARTIFACT_SHA = "5f168d6f4f9cddc002128bac901d3a2c854d88bee91d92d4808fb0e7328369ce"
 ADMISSION_SHA = "2a81f9b8f0af20a851702890c0d3feabba0705a33049ff840c125501ab08abd7"
-CAPTURE_SHA = "03319a0bddb812e0e20e1148796314cae0c5ada461f6b8e81193626ae3a4808c"
+CAPTURE_SHA = "00a511bf809e8f1b263dab174fa7db22349641cf9660a7c27aa13344f9b26c5e"
 MIB = 1024 * 1024
 
 
 def require(condition, code):
     if not condition:
         raise ValueError(code)
+
+
+def reviewed_scene():
+    scene = os.environ.get("CLEARVIEW_MEDIA_SCENE", "medical-review")
+    kinds = {"medical-review": "built-in-medical-sample", "wide-locate": "built-in-medical-sample",
+             "internet-review": "built-in-internet-sample"}
+    require(scene in kinds, "UNREVIEWED_SCENE")
+    return scene, kinds[scene]
 
 
 def sha(data):
@@ -70,6 +78,7 @@ def output(name, value):
 
 
 def context():
+    reviewed_scene()  # Reject an unreviewed scene before provider or archive work.
     require(os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("CI") == "true", "REMOTE_ONLY")
     capture = os.environ.get("EXPECTED_CAPTURE_SHA", "")
     require(re.fullmatch(r"[a-f0-9]{40}", capture) is not None
@@ -222,8 +231,9 @@ def extract():
     archive.close()
     require(not os.path.lexists(target), "FRESH_WEB_DIST_REQUIRED")
     stage.rename(target)
+    scene, source_kind = reviewed_scene()
     binding = {"schema": "clearview-media-pilot-v1", "captureSourceRevision": os.environ["GITHUB_SHA"],
-        "productSourceRevision": SOURCE, "sourceKind": "built-in-medical-sample",
+        "productSourceRevision": SOURCE, "scene": scene, "sourceKind": source_kind,
         "captureMethod": "remote-owned-chromium-native-page-recording", "url": "http://127.0.0.1:4173/",
         "webDist": "apps/web-sandbox/dist", "webFiles": admission["webFiles"],
         "buildAdmission": {"status": "ROOT_REVIEWED_EXACT_BUILD", "sourceRevision": SOURCE,

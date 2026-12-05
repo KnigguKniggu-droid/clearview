@@ -14,6 +14,7 @@ on:
         options:
           - medical-review
           - wide-locate
+          - internet-review
 permissions:
   contents: read
   actions: read
@@ -23,8 +24,9 @@ jobs:
     timeout-minutes: 8
     env:
       EXPECTED_CAPTURE_SHA: ${{ inputs.expected_capture_sha }}
+      CLEARVIEW_MEDIA_SCENE: ${{ inputs.scene }}
       TRANSPORT_REVIEW_SHA256: 8b887bdd759ab3231ae0ece74b8fccf2aabe0a8553ea85e228043ef5f5e1b385
-      PREPARER_SHA256: c0563fb3e76b874ddcc4c4410bebbe28e2ea464b1c8bd61caff8e7e349cb10bb
+      PREPARER_SHA256: 14ef04789c7f43116a35ab7b0e58e10b21eef5c5508b481302aade44da775ca5
       CLOSER_SHA256: e64b83c96ef6f50701c28ec3b17b2f66c8292007811da02a679a0cf2e8ea0a2b
       PACKER_SHA256: c229868b1299801059cdf976837e6ecb51471d4f343e764043c8aa223927c347
       PUBLIC_KEY_SHA256: e2763f119778dd65b029e9f0fe6b0f034d641284e4ef02116c90ae8ab5542a4e
@@ -116,7 +118,7 @@ jobs:
           set -euo pipefail
           command -v xvfb-run >/dev/null
           command -v timeout >/dev/null
-          printf '%s  %s\n' '03319a0bddb812e0e20e1148796314cae0c5ada461f6b8e81193626ae3a4808c' tools/media-pilot/capture-pilot.mjs | sha256sum --check --strict -
+          printf '%s  %s\n' '00a511bf809e8f1b263dab174fa7db22349641cf9660a7c27aa13344f9b26c5e' tools/media-pilot/capture-pilot.mjs | sha256sum --check --strict -
           export CLEARVIEW_MEDIA_BINDINGS="$GITHUB_WORKSPACE/work/media-input/BINDINGS.json"
           preview_pid=''
           stop_preview() {

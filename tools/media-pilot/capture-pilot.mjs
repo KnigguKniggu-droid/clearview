@@ -19,7 +19,20 @@ assert.match(binding.captureSourceRevision, /^[0-9a-f]{40}$/);
 assert.match(binding.productSourceRevision, /^[0-9a-f]{40}$/);
 assert.equal(process.env.GITHUB_SHA, binding.captureSourceRevision, 'Exact capture checkout binding');
 assert.equal(binding.url, 'http://127.0.0.1:4173/', 'Only the built-in workspace route');
-assert.equal(binding.sourceKind, 'built-in-medical-sample');
+function reviewedScene(name, sourceKind) {
+  const scenes = {
+    'medical-review': { sourceKind: 'built-in-medical-sample', scenario: 'medical', width: 960, height: 444, deviceScaleFactor: 2 },
+    'wide-locate': { sourceKind: 'built-in-medical-sample', scenario: 'medical', width: 1920, height: 888, deviceScaleFactor: 1 },
+    'internet-review': { sourceKind: 'built-in-internet-sample', scenario: 'subscription', width: 1920, height: 888, deviceScaleFactor: 1 },
+  };
+  assert(Object.hasOwn(scenes, name), 'Only reviewed capture scenes');
+  const config = scenes[name];
+  assert.equal(sourceKind, config.sourceKind, 'Scene and source kind must agree');
+  return config;
+}
+const scene = process.env.CLEARVIEW_MEDIA_SCENE ?? 'medical-review';
+assert.equal(binding.scene, scene, 'Scene must match the preparer binding');
+const sceneConfig = reviewedScene(scene, binding.sourceKind);
 assert.equal(binding.captureMethod, 'remote-owned-chromium-native-page-recording');
 assert.equal(binding.buildAdmission.status, 'ROOT_REVIEWED_EXACT_BUILD');
 assert.match(binding.buildAdmission.receiptSha256, /^[0-9a-f]{64}$/);
@@ -109,11 +122,7 @@ assert(!transportRelative.startsWith('..') && !isAbsolute(transportRelative));
 assert.equal(hash(readFileSync(transportReviewPath)), binding.artifactTransport.reviewReceiptSha256);
 const require = createRequire(join(repo, 'package.json'));
 const { chromium, expect } = require('@playwright/test');
-const scene = process.env.CLEARVIEW_MEDIA_SCENE ?? 'medical-review';
-assert(['medical-review', 'wide-locate'].includes(scene), 'Only reviewed capture scenes');
-const captureViewport = scene === 'wide-locate'
-  ? { width: 1920, height: 888, deviceScaleFactor: 1 }
-  : { width: 960, height: 444, deviceScaleFactor: 2 };
+const captureViewport = { width: sceneConfig.width, height: sceneConfig.height, deviceScaleFactor: sceneConfig.deviceScaleFactor };
 const outputRoot = resolve(repo, 'work/media-capture-pilot');
 mkdirSync(outputRoot, { recursive: true });
 const output = join(outputRoot, `${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}-${Date.now()}`);
@@ -225,13 +234,33 @@ async function sealResponseChecks() {
     throw error;
   } finally { record.finished = stamp(); }
 }
-async function state() {
-  const value = await bounded(page.evaluate(() => {
+function readSourceSnapshot({ internet = false } = {}) {
     const root = document.querySelector('[data-testid="portal-root"]');
     if (!root) throw new Error('Built-in source is absent');
+    let structuralSourceMarkup, countdown, financialOptions, renewalText;
+    if (internet) {
+      if (root.querySelectorAll('.portal.telecom').length !== 1) throw new Error('Internet sample identity missing');
+      const selector = '.urgency-banner[data-countdown] > span > b';
+      const clocks = root.querySelectorAll(selector);
+      if (clocks.length !== 1 || clocks[0].childNodes.length !== 1 || clocks[0].firstChild.nodeType !== 3
+        || !/^\d{2}:\d{2}$/.test(clocks[0].textContent)) throw new Error('Exactly one known live countdown required');
+      countdown = { selector, value: clocks[0].textContent, performanceMs: performance.now() };
+      const structural = root.cloneNode(true);
+      // Only this known running timer text is normalized in a detached clone.
+      // The raw sourceMarkup and timestamped timer remain in every snapshot.
+      structural.querySelector(selector).textContent = '[RUNNING_COUNTDOWN]';
+      structuralSourceMarkup = structural.outerHTML;
+      financialOptions = Array.from(root.querySelectorAll('.addon-row')).map(label => {
+        const input = label.querySelector('input[type="checkbox"]');
+        return { label: label.querySelector('strong')?.textContent, amount: label.querySelector('b')?.textContent,
+          sourceId: input?.getAttribute('data-clearview-id'), checked: input?.checked };
+      });
+      renewalText = root.querySelector('.renewal-disclosure')?.textContent;
+    }
     return {
       url: location.href, timeOrigin: performance.timeOrigin, readyState: document.readyState,
       sourceMarkup: root.outerHTML,
+      ...(internet ? { structuralSourceMarkup, countdown, financialOptions, renewalText } : {}),
       inputs: Array.from(root.querySelectorAll('input')).map(e => ({
         type: e.type, name: e.name, checked: e.checked, indeterminate: e.indeterminate,
         value: e.value, attributes: Array.from(e.attributes).map(a => [a.name, a.value]).sort(),
@@ -245,10 +274,14 @@ async function state() {
       status: document.querySelector('#clearview-session-notice')?.textContent,
       reviewChoices: Array.from(document.querySelectorAll('.repair-dialog input[type="checkbox"]')).map(e => ({
         label: Array.from(e.labels ?? []).map(label => label.textContent).join(' '),
+        evidence: e.closest('.repair-choice')?.querySelector('.repair-evidence')?.textContent ?? '',
         checked: e.checked, disabled: e.matches(':disabled'), financial: Boolean(e.closest('.choice-financial')),
       })),
     };
-  }), 'Read genuine source');
+
+}
+async function state() {
+  const value = await bounded(page.evaluate(readSourceSnapshot, { internet: scene === 'internet-review' }), 'Read genuine source');
   assert.equal(value.url, binding.url);
   if (sourceBinding) {
     assert.equal(value.timeOrigin, sourceBinding.timeOrigin, 'Original document retained');
@@ -260,7 +293,7 @@ async function state() {
 }
 function sourceOnly(value) {
   const { sourceMarkup, inputs, due, monthly, sourceDue, sourceMonthly, paymentMessage, repairBadges } = value;
-  return { sourceMarkup, inputs, due, monthly, sourceDue, sourceMonthly, paymentMessage, repairBadges };
+  return { sourceMarkup: value.structuralSourceMarkup ?? sourceMarkup, inputs, due, monthly, sourceDue, sourceMonthly, paymentMessage, repairBadges };
 }
 async function geometry(selector) {
   return bounded(page.locator(selector).evaluateAll(nodes => {
@@ -512,6 +545,151 @@ async function locateSource(name, actionName, targetSelector, evidence, repeatAf
   await openerElement.dispose();
   await sourceElement.dispose();
 }
+function assertInternetFinancialState(value, checked) {
+  assert.equal(typeof checked, 'boolean');
+  assert.equal(value.due, '$0.00', 'Internet one-time identified amount remains zero');
+  assert.equal(value.monthly, checked ? '$84.98' : '$55.00', 'Current monthly excludes the future renewal');
+  assert.equal(value.sourceMonthly, checked ? '$84.98/mo' : '$55.00/mo', 'Actual page monthly agrees');
+  assert.equal(value.sourceDue, value.sourceMonthly, 'Internet source total is monthly, not one-time');
+  assert.equal(value.paymentMessage, null, 'No checkout confirmation');
+  assert.equal(value.renewalText, 'Promotional rate auto-renews at $89.99/mo after 12 months.', 'Original renewal terms retained');
+  const expected = [['Whole-Home Device Shield', '$19.99/mo'], ['Priority Router Care', '$9.99/mo']];
+  assert.equal(value.financialOptions.length, 2, 'Exactly two known Internet add-ons');
+  assert.equal(value.inputs.length, 2, 'Only the two sample checkboxes');
+  const ids = new Set();
+  for (const [label, amount] of expected) {
+    const options = value.financialOptions.filter(option => option.label === label);
+    assert.equal(options.length, 1, 'Unique original financial choice label');
+    assert.equal(options[0].amount, amount); assert.equal(options[0].checked, checked);
+    assert.match(options[0].sourceId, /^cv-\d+$/); ids.add(options[0].sourceId);
+  }
+  assert.equal(ids.size, 2, 'Distinct original financial source IDs');
+  assert(value.inputs.every(input => input.type === 'checkbox' && input.checked === checked && !input.indeterminate));
+}
+function assertInternetProposals(value, selected) {
+  assert.equal(selected.length, 2);
+  const financial = value.reviewChoices.filter(choice => choice.financial);
+  assert.equal(financial.length, 2, 'Exactly two financial proposals');
+  for (const [index, label] of ['Whole-Home Device Shield', 'Priority Router Care'].entries()) {
+    const matches = financial.filter(choice => choice.evidence.includes(label));
+    assert.equal(matches.length, 1, 'Proposal must retain the original option evidence');
+    assert.equal(matches[0].checked, selected[index], 'Only explicit proposal choices may change');
+    assert.equal(matches[0].disabled, false, 'Financial proposal is operable');
+  }
+}
+function assertInternetInputEvents(events, sourceIds, checked) {
+  assert.equal(sourceIds.length, 2); assert.equal(new Set(sourceIds).size, 2);
+  assert.equal(events.length, 4, 'Exactly one input and change event per actual financial source');
+  assert(events.every(event => ['input', 'change'].includes(event.type) && sourceIds.includes(event.sourceId)
+    && event.inputType === 'checkbox' && event.checked === checked), 'No submit or unrelated source event');
+  for (const sourceId of sourceIds) {
+    assert.deepEqual(Array.from(events.filter(event => event.sourceId === sourceId), event => event.type), ['input', 'change']);
+  }
+}
+async function internetReview() {
+  receipt.sourceComparison = { mode: 'DETACHED_CLONE_COUNTDOWN_TEXT_ONLY',
+    selector: '.urgency-banner[data-countdown] > span > b',
+    meaning: 'Raw sourceMarkup and live timer are retained; stability/restore comparison ignores only the one elapsed countdown text.' };
+  const sourceIds = sourceBinding.financialOptions.map(option => option.sourceId);
+  const originalInputs = await page.locator('[data-testid="portal-root"] .addon-row input[type="checkbox"]').elementHandles();
+  assert.equal(originalInputs.length, 2);
+  receipt.internetInputIdentity = [];
+  const sameInputs = async phase => {
+    for (const [index, element] of originalInputs.entries()) {
+      assert(await bounded(element.evaluate((node, sourceId) => node.isConnected
+        && node === document.querySelector(`[data-testid="portal-root"] input[data-clearview-id="${sourceId}"]`), sourceIds[index]),
+      'Original Internet input identity'), 'Internet source checkbox must remain the original element');
+    }
+    receipt.internetInputIdentity.push({ phase, sameOriginalElements: true, sourceIds, ...stamp() }); save();
+  };
+  const events = await bounded(page.getByTestId('portal-root').evaluateHandle(root => {
+    const seen = [];
+    const listener = event => seen.push({ type: event.type, at: performance.now(), wallMs: Date.now(),
+      sourceId: event.target.getAttribute?.('data-clearview-id') ?? null,
+      inputType: event.target.type ?? null, checked: event.target.checked ?? null });
+    for (const type of ['input', 'change', 'submit']) root.addEventListener(type, listener);
+    return { seen, remove: () => { for (const type of ['input', 'change', 'submit']) root.removeEventListener(type, listener); } };
+  }), 'Observe actual Internet source events');
+  const readEvents = () => bounded(events.evaluate(value => value.seen), 'Read Internet source events');
+  try {
+    const sourceBill = '[data-testid="portal-root"] .portal-section';
+    await frame('internet-simulated-context', '.workspace-toolbar, .portal-brand, .protection-card', 2500, false);
+    await frame('internet-original-identified-totals', '.receipt-heading, .receipt-scope, .receipt-totals', 3000);
+    await frame('internet-original-source-plan', sourceBill, 3000);
+    assertInternetFinancialState(await state(), true);
+    await action('Open Internet change review', page.getByTestId('safe-toggle'));
+    const dialog = page.getByRole('dialog', { name: 'Choose what ClearView changes.' });
+    await expect(dialog).toBeVisible();
+    const labels = ['Whole-Home Device Shield', 'Priority Router Care'];
+    const selectors = labels.map(label => `.choice-financial:has-text("${label}")`);
+    const choices = selectors.map(selector => dialog.locator(selector).getByRole('checkbox', { name: 'Uncheck selected add-on', exact: true }));
+    for (const choice of choices) { await expect(choice).toHaveCount(1); await expect(choice).not.toBeChecked(); }
+    receipt.internetReviewDefault = await state();
+    assertInternetFinancialState(receipt.internetReviewDefault, true);
+    assertInternetProposals(receipt.internetReviewDefault, [false, false]);
+    assert.deepEqual(sourceOnly(receipt.internetReviewDefault), original, 'Review does not change source except elapsed countdown text');
+    await frame('internet-review-explanation', '.repair-dialog h2, .dialog-intro', 2500);
+    await frame('internet-shield-default-off', selectors[0], 2500);
+    await frame('internet-care-default-off', selectors[1], 2500);
+    receipt.internetOptIns = [];
+    for (let index = 0; index < choices.length; index++) {
+      await action(`Explicit opt-in to uncheck ${labels[index]}`, choices[index], 'Space');
+      const selected = await state();
+      assertInternetProposals(selected, index === 0 ? [true, false] : [true, true]);
+      assertInternetFinancialState(selected, true);
+      await sameInputs(`proposal-${index + 1}`);
+      assert.deepEqual(sourceOnly(selected), original, 'Explicit review choice is not Apply');
+      assert.deepEqual(await readEvents(), [], 'Review emits no source input, change or submit');
+      receipt.internetOptIns.push({ label: labels[index], snapshot: selected, ...stamp() }); save();
+      await frame(index === 0 ? 'internet-shield-explicit-opt-in' : 'internet-care-explicit-opt-in', selectors[index], 2000);
+    }
+    await frame('internet-apply-command-and-page-only-scope', '.dialog-actions', 2000);
+    assertInternetProposals(await state(), [true, true]);
+    await action('Apply reviewed Internet changes', dialog.getByRole('button', { name: 'Apply Selected Changes', exact: true }));
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.getByTestId('receipt-monthly')).toHaveText('$55.00');
+    await expect(page.getByTestId('portal-monthly')).toHaveText('$55.00/mo');
+    await expect(page.locator('#page-review-title')).toHaveText('Your selected changes are applied.');
+    await expect(page.locator('#clearview-session-notice')).toHaveText(/^\d+ page elements changed\. 0 actions skipped\. 0 conflicts\.$/);
+    receipt.appliedSource = await state(); assertInternetFinancialState(receipt.appliedSource, false);
+    assert(receipt.appliedSource.repairBadges > 0);
+    await sameInputs('applied');
+    assert.deepEqual(receipt.appliedSource.financialOptions.map(option => option.sourceId), sourceIds);
+    receipt.internetApplyEvents = await readEvents(); assertInternetInputEvents(receipt.internetApplyEvents, sourceIds, false);
+    await frame('internet-applied-result-and-limits', '.protection-card.is-protected', 4000);
+    await frame('internet-applied-source-plan', sourceBill, 3000);
+    await frame('internet-applied-identified-totals', '.receipt-heading, .receipt-scope, .receipt-totals, .receipt-change', 3500);
+    const future = page.locator('.other-prices > div').filter({ hasText: '$89.99' });
+    await expect(future).toHaveCount(1);
+    await expect(future.locator('.other-price-label')).toContainText('after 12 months');
+    await expect(future.locator('.other-price-reason')).toHaveText('Future or promotional renewal rate.');
+    receipt.internetFutureRenewal = { text: await future.textContent(), monthly: (await state()).monthly, ...stamp() }; save();
+    await frame('internet-future-renewal-is-separate', '.other-prices > div:has-text("89.99"), .receipt-note', 3500);
+    await frame('internet-restore-command-and-limits', '.protection-card.is-protected', 2000);
+    await action('Restore the original Internet choices', page.getByRole('button', { name: 'Restore Original Page', exact: true }));
+    await expect(page.getByTestId('receipt-monthly')).toHaveText('$84.98');
+    await expect(page.getByTestId('portal-monthly')).toHaveText('$84.98/mo');
+    receipt.restoredSource = await state(); assertInternetFinancialState(receipt.restoredSource, true);
+    await sameInputs('restored');
+    assert.deepEqual(sourceOnly(receipt.restoredSource), original, 'Restore matches original source except elapsed countdown text');
+    assert.deepEqual(receipt.restoredSource.financialOptions, sourceBinding.financialOptions, 'Original charge identity and selection restored');
+    const allEvents = await readEvents();
+    assert.deepEqual(allEvents.slice(0, 4), receipt.internetApplyEvents);
+    receipt.internetRestoreEvents = allEvents.slice(4); assertInternetInputEvents(receipt.internetRestoreEvents, sourceIds, true);
+    receipt.internetRestoration = { rawMarkupEqual: receipt.restoredSource.sourceMarkup === sourceBinding.sourceMarkup,
+      structuralMarkupEqual: receipt.restoredSource.structuralSourceMarkup === sourceBinding.structuralSourceMarkup,
+      inputsEqual: JSON.stringify(receipt.restoredSource.inputs) === JSON.stringify(sourceBinding.inputs),
+      originalCountdown: sourceBinding.countdown, restoredCountdown: receipt.restoredSource.countdown,
+      meaning: 'Raw timer continued at real time. Only its text is excluded from structural equality.' };
+    await frame('internet-restored-source-plan', sourceBill, 3000);
+    await frame('internet-restored-identified-totals', '.receipt-heading, .receipt-scope, .receipt-totals', 2500);
+  } finally {
+    receipt.sourceEvents = await bounded(events.evaluate(value => { value.remove(); return value.seen; }), 'Close Internet event observation');
+    await events.dispose();
+    for (const element of originalInputs) await element.dispose();
+    save();
+  }
+}
 async function trace() {
   const file = join(output, 'motion-observations.jsonl');
   writeFileSync(file, '', { flag: 'wx' }); let bytes = 0;
@@ -521,6 +699,9 @@ async function trace() {
       scrollY, portalScroll: document.querySelector('.portal-viewport')?.scrollTop,
       assistantScroll: document.querySelector('.hud-scroll')?.scrollTop, dialogScroll: document.querySelector('dialog[open]')?.scrollTop ?? null,
       sourceChecked: document.querySelector('.portal input[type="checkbox"]')?.checked,
+      sourceCheckboxes: Array.from(document.querySelectorAll('.portal input[type="checkbox"]')).map(e => ({ sourceId: e.getAttribute('data-clearview-id'), checked: e.checked })),
+      proposedChoices: Array.from(document.querySelectorAll('.choice-financial input')).map(e => ({ checked: e.checked })),
+      countdown: document.querySelector('.urgency-banner[data-countdown] > span > b')?.textContent ?? null,
       proposedChoice: document.querySelector('.choice-financial input')?.checked ?? null,
       monthly: document.querySelector('[data-testid="receipt-monthly"]')?.textContent,
       sourceMonthly: document.querySelector('[data-testid="portal-monthly"]')?.textContent,
@@ -576,16 +757,27 @@ try {
   const response = await bounded(page.goto(binding.url, { waitUntil: 'load' }), 'One navigation', 20000);
   assert.equal(response.status(), 200);
   await bounded(page.evaluate(async () => { await document.fonts.ready; }), 'Actual font readiness');
-  await expect(page.getByTestId('scenario-medical')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
+  if (scene === 'internet-review') {
+    // Initial scene selection precedes source binding and recorder/preflight.
+    // It is recorded separately, never passed off as recorded demonstration footage.
+    receipt.initialScenarioSelection = { scenario: 'subscription', recorded: false, started: stamp() }; save();
+    await bounded(page.getByTestId('scenario-subscription').click(), 'Choose the actual built-in Internet sample');
+    receipt.initialScenarioSelection.finished = stamp(); save();
+  }
+  await expect(page.getByTestId(`scenario-${sceneConfig.scenario}`)).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('receipt-monthly')).toHaveText(scene === 'internet-review' ? '$84.98' : '$29.99');
   await expect(page.getByTestId('safe-toggle')).toBeEnabled();
   await Promise.all(responseJobs); healthy();
   sourceHandle = await page.getByTestId('portal-root').elementHandle();
   sourceBinding = await state(); original = sourceOnly(sourceBinding); receipt.initialSource = sourceBinding;
-  assert.equal(original.due, '$334.00'); assert.equal(original.sourceDue, '$334.00');
-  assert.equal(original.sourceMonthly, '$29.99/mo');
-  assert.equal(original.inputs.filter(e => e.type === 'checkbox').length, 1);
-  assert(original.inputs.find(e => e.type === 'checkbox').checked);
+  if (scene === 'internet-review') {
+    assertInternetFinancialState(sourceBinding, true);
+  } else {
+    assert.equal(original.due, '$334.00'); assert.equal(original.sourceDue, '$334.00');
+    assert.equal(original.sourceMonthly, '$29.99/mo');
+    assert.equal(original.inputs.filter(e => e.type === 'checkbox').length, 1);
+    assert(original.inputs.find(e => e.type === 'checkbox').checked);
+  }
   await observeNativeRaster('before-recording');
   await frame('native-raster-before-recording', '.workspace-toolbar', 0, false);
   receipt.startParameters = { audio: false, maxWidth: 1920, maxHeight: 888, frameRate: 60, captureArea: 'target' };
@@ -598,7 +790,9 @@ try {
   streams.add(start.stream); receipt.startCall.after = stamp(); receipt.nativeApiStatus = 'STARTED_NOT_YET_DECODED';
   await observeNativeRaster('after-recording-start');
   traceJob = trace().catch(error => { fatalAsync ??= error; });
-  if (scene === 'wide-locate') {
+  if (scene === 'internet-review') {
+    await internetReview();
+  } else if (scene === 'wide-locate') {
     await frame('wide-medical-context', '.workspace-toolbar, .portal-brand, .protection-card', 3500, false);
     const events = await page.getByTestId('portal-root').evaluateHandle(root => {
       const seen = []; const listener = event => seen.push({ type: event.type, at: performance.now() });
