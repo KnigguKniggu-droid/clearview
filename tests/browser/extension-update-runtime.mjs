@@ -38,11 +38,11 @@ required(binding.schema === 'clearview-unpacked-update-bindings-v1' && binding.r
 const pins = binding.admission;
 const evidence = join(root, 'evidence'), installed = join(root, 'installed'), backup = join(root, 'replaced-old-files');
 const receipt = { status: 'RUNNING', phase: 'admission', startedAt: new Date().toISOString(), harnessSource: binding.harnessSource,
-  admissionSha256: binding.admissionSha256, bindingsSha256: hash(bindingBytes), checks: [], screenshots: [], lifecycle: [], actions: [],
+  admissionSha256: binding.admissionSha256, bindingsSha256: hash(bindingBytes), checks: [], screenshots: [], lifecycle: [], actions: [], panelInteractions: [],
   limits: ['Owned remote Chromium only; not owner Chrome, Windows unzip/picker UX or arbitrary-site validation.',
     'Initial loading uses the harness. The update must use the actual extensions-settings Reload control.',
     'No active repair session, transaction, Apply or Restore is exercised. No public C237 deployment is inferred.'] };
-let context, server, session;
+let context, server, session, currentPanel;
 const deadline = Date.now() + 230000;
 async function save() { await writeFile(join(evidence, 'receipt.json'), JSON.stringify(receipt, null, 2) + '\n'); }
 async function check(name, condition, details) {
@@ -88,10 +88,131 @@ async function attach(targetId) {
     await writeFile(join(evidence, name + '.png'), bytes); receipt.screenshots.push({ name: name + '.png', sha256: hash(bytes) }); await save();
   } };
 }
-async function clickPanel(panel, selector) {
-  const point = await panel.evaluate(`(()=>{const nodes=document.querySelectorAll(${JSON.stringify(selector)});if(nodes.length!==1)throw Error('Ambiguous actual control');const e=nodes[0];if(e.disabled)throw Error('Disabled control');e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();if(!r.width||!r.height)throw Error('Invisible control');return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);
-  await panel.send('Input.dispatchMouseEvent', { type: 'mousePressed', ...point, button: 'left', clickCount: 1 });
-  await panel.send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...point, button: 'left', clickCount: 1 });
+const scanSelector = 'main .scan-button:not(.recovery-scan)';
+const helpSelector = '.how-to-help > summary';
+function usablePanelControl(state, name) {
+  const control = state?.[name], rect = control?.rect, viewport = state?.viewport;
+  return !!(state?.readyState === 'complete' && state.visibility === 'visible' && control?.unique &&
+    control.connected && control.original && control.visible && !control.disabled && rect && viewport &&
+    [...Object.values(rect), ...viewport].every(Number.isFinite) && rect.width >= 44 && rect.height >= 44 &&
+    rect.left >= 0 && rect.top >= 0 && rect.right <= viewport[0] && rect.bottom <= viewport[1]);
+}
+function samePanelControl(previous, current, name) {
+  return usablePanelControl(previous, name) && usablePanelControl(current, name) &&
+    previous.url === current.url && previous.timeOrigin === current.timeOrigin &&
+    JSON.stringify(previous.viewport) === JSON.stringify(current.viewport) &&
+    Object.keys(current[name].rect).every(key => Math.abs(previous[name].rect[key] - current[name].rect[key]) <= 0.5);
+}
+async function panelInputState(panel) {
+  return panel.evaluate(`(() => {
+    const state = globalThis.cvUpdateKeyboard;
+    if (!state) return null;
+    const describe = (element, selector) => {
+      const nodes = document.querySelectorAll(selector), rect = element.getBoundingClientRect(), style = getComputedStyle(element);
+      return { tag:element.tagName, text:element.textContent, unique:nodes.length===1, connected:element.isConnected,
+        original:nodes[0]===element, disabled:element.matches(':disabled')||element.getAttribute('aria-disabled')==='true',
+        visible:style.display!=='none'&&style.visibility==='visible'&&Number(style.opacity)>0,
+        focused:document.activeElement===element,
+        rect:{left:rect.left,top:rect.top,right:rect.right,bottom:rect.bottom,width:rect.width,height:rect.height} };
+    };
+    return { url:location.href,timeOrigin:performance.timeOrigin,readyState:document.readyState,visibility:document.visibilityState,
+      documentFocused:document.hasFocus(),viewport:[innerWidth,innerHeight],scroll:[scrollX,scrollY],
+      helpOpen:document.querySelector('.how-to-help')?.open,
+      seed:describe(state.seed,state.seedSelector),target:describe(state.target,state.targetSelector),
+      events:state.events,overflow:state.overflow };
+  })()`);
+}
+async function nativeKey(panel, key, shift = false) {
+  const code = key === 'Tab' ? 9 : 13;
+  await panel.send('Input.dispatchKeyEvent', { type: 'keyDown', key, code: key, windowsVirtualKeyCode: code,
+    modifiers: shift ? 1 : 0, ...(key === 'Enter' ? { text: '\r', unmodifiedText: '\r' } : {}) });
+  await panel.send('Input.dispatchKeyEvent', { type: 'keyUp', key, code: key, windowsVirtualKeyCode: code, modifiers: shift ? 1 : 0 });
+}
+function nativeActivationObserved(state, expectedHelpOpen, expectedShift) {
+  if (!state || state.overflow || !state.documentFocused || !state.target.original || !state.target.connected || !state.target.unique) return false;
+  const events = state.events;
+  const keys = events.filter(event => ['keydown', 'keyup'].includes(event.type));
+  if (keys.length !== 4 || keys.map(event => event.type + ':' + event.key).join() !== 'keydown:Tab,keyup:Tab,keydown:Enter,keyup:Enter' ||
+    events.filter(event => event.type === 'click').length !== 1 ||
+    events.filter(event => event.type === 'toggle').length !== (expectedHelpOpen === null ? 0 : 1)) return false;
+  const count = (type, key, target) => events.filter(event => event.type === type && event.trusted &&
+    (key === undefined || event.key === key) && (target === undefined || event.target === target)).length;
+  return count('keydown', 'Tab', 'seed') === 1 && count('keyup', 'Tab', 'target') === 1 &&
+    count('keydown', 'Enter', 'target') === 1 && count('keyup', 'Enter') === 1 && count('click', undefined, 'target') === 1 &&
+    events.filter(event => ['keydown', 'keyup', 'click'].includes(event.type)).every(event => event.trusted && event.documentFocused) &&
+    events.filter(event => event.key === 'Tab').every(event => event.shift === expectedShift) &&
+    events.filter(event => event.key === 'Enter').every(event => event.shift === false) &&
+    (expectedHelpOpen === null || state.helpOpen === expectedHelpOpen && state.target.focused &&
+      events.some(event => event.type === 'toggle' && event.trusted && event.documentFocused && event.target === 'help-details' && event.open === expectedHelpOpen));
+}
+async function activatePanel(panel, label, kind, expectedHelpOpen = null) {
+  const targetSelector = kind === 'help' ? helpSelector : scanSelector;
+  const seedSelector = kind === 'help' ? scanSelector : helpSelector;
+  const interaction = { label, kind, status: 'RUNNING', targetId: panel.targetId, expectedHelpOpen,
+    setup: { method: 'programmatic-focus-seed-then-native-keyboard', seedSelector, targetSelector,
+      traversal: kind === 'help' ? 'Tab' : 'Shift+Tab', limit: 'The focus seed is harness setup, not evidence of natural initial focus.' } };
+  receipt.panelInteractions.push(interaction); await save();
+  try {
+    await panel.evaluate(`(() => {
+      globalThis.cvUpdateKeyboard?.controller.abort();
+      const seedSelector=${JSON.stringify(seedSelector)},targetSelector=${JSON.stringify(targetSelector)};
+      const seeds=document.querySelectorAll(seedSelector),targets=document.querySelectorAll(targetSelector);
+      if(seeds.length!==1||targets.length!==1)throw Error('Unique actual keyboard controls required');
+      const state=globalThis.cvUpdateKeyboard={seed:seeds[0],target:targets[0],seedSelector,targetSelector,events:[],overflow:false,controller:new AbortController()};
+      for(const type of ['keydown','keyup','focusin','focusout','click','toggle'])document.addEventListener(type,event=>{
+        if(state.events.length>=64){state.overflow=true;return;}
+        state.events.push({type,trusted:event.isTrusted,key:event.key,shift:event.shiftKey,
+          target:event.target===state.seed?'seed':event.target===state.target?'target':event.target===document.querySelector('.how-to-help')?'help-details':event.target?.tagName,
+          at:performance.now(),open:document.querySelector('.how-to-help')?.open,documentFocused:document.hasFocus()});
+      },{capture:true,signal:state.controller.signal});
+      state.seed.scrollIntoView({block:'center'});
+    })()`);
+    let previous;
+    await until(async () => {
+      const state = await panelInputState(panel); interaction.setupObservation = state;
+      const ready = samePanelControl(previous, state, 'seed'); previous = state; return ready;
+    }, label + ' visible stable keyboard seed');
+    await panel.screenshot(label + '-before-keyboard');
+    // This seed establishes a known starting point only. Native Tab must reach the real target.
+    await panel.evaluate('cvUpdateKeyboard.seed.focus({preventScroll:true})');
+    await until(async () => {
+      const state = await panelInputState(panel); interaction.seeded = state;
+      return usablePanelControl(state, 'seed') && state.documentFocused && state.seed.focused;
+    }, label + ' focused native document and seed');
+    await nativeKey(panel, 'Tab', kind === 'scan');
+    previous = undefined;
+    await until(async () => {
+      const state = await panelInputState(panel); interaction.reached = state;
+      const ready = samePanelControl(previous, state, 'target') && state.documentFocused && state.target.focused &&
+        state.url === interaction.seeded.url && state.timeOrigin === interaction.seeded.timeOrigin && !state.overflow;
+      previous = state; return ready;
+    }, label + ' actual keyboard target');
+    await panel.screenshot(label + '-before-enter');
+    const dispatchState = await panelInputState(panel);
+    required(samePanelControl(interaction.reached, dispatchState, 'target') && dispatchState.documentFocused &&
+      dispatchState.target.focused && !dispatchState.overflow, label + ' keyboard target changed before Enter');
+    interaction.beforeEnter = dispatchState; await save();
+    await nativeKey(panel, 'Enter');
+    await until(async () => {
+      const state = await panelInputState(panel); interaction.after = state;
+      return state.url === dispatchState.url && state.timeOrigin === dispatchState.timeOrigin && nativeActivationObserved(state, expectedHelpOpen, kind === 'scan');
+    }, label + ' trusted native activation and actual state');
+    await panel.screenshot(label + '-after-keyboard');
+    interaction.status = 'PASS';
+  } catch (error) {
+    interaction.status = 'FAIL'; interaction.error = error.message; throw error;
+  } finally {
+    interaction.final = await panelInputState(panel).catch(error => ({ diagnosticError: error.message }));
+    interaction.listenerCleanup = await panel.evaluate('(() => { const state=globalThis.cvUpdateKeyboard; state?.controller.abort(); return !state || state.controller.signal.aborted; })()')
+      .catch(error => { interaction.listenerCleanupError = error.message; return false; });
+    const cleanupFailure = !interaction.listenerCleanup && interaction.status !== 'FAIL' ? Error(label + ' input listener cleanup failed') : null;
+    if (cleanupFailure) { interaction.status = 'FAIL'; interaction.error = cleanupFailure.message; }
+    await save().catch(error => {
+      if (interaction.status !== 'FAIL') throw error;
+      interaction.diagnosticSaveError = error.message;
+    });
+    if (cleanupFailure) throw cleanupFailure;
+  }
 }
 async function inventory(label) {
   const pin = pins[label], folder = await owned(join(root, label, 'extension/dist'));
@@ -149,23 +270,23 @@ async function openPanel(page, id) {
     targets = (await session.send('Target.getTargets')).targetInfos.filter(item => item.url === `chrome-extension://${id}/index.html`);
     return targets.length === 1;
   }, 'one actual side panel');
-  const panel = await attach(targets[0].targetId);
+  const panel = await attach(targets[0].targetId); currentPanel = panel;
   await until(() => panel.evaluate("!!document.querySelector('main .scan-button:not(:disabled)')"), 'actual inspector ready');
   await panel.evaluate('document.fonts.ready');
   return panel;
 }
 async function installedBuild(panel, label, expected) {
-  if (!await panel.evaluate("document.querySelector('.how-to-help').open")) await clickPanel(panel, '.how-to-help summary');
+  if (!await panel.evaluate("document.querySelector('.how-to-help').open")) await activatePanel(panel, label + '-help-open', 'help', true);
   await until(() => panel.evaluate("document.querySelector('.how-to-help').open"), 'actual Help disclosure');
   const result = await panel.evaluate(`(()=>{const build=document.querySelector('[data-testid="installed-build-id"]');build.scrollIntoView({block:'center'});return {text:build.textContent,versionName:chrome.runtime.getManifest().version_name,id:chrome.runtime.id,timeOrigin:performance.timeOrigin,url:location.href,helpHref:document.querySelector('.install-guide-link')?.href,reportPresent:!!document.querySelector('.summary-card')};})()`);
   await check(label + ' visible build matches actual manifest', result.text === expected && result.versionName === `1.0.0 (${expected})`, result);
   await panel.screenshot(label + '-installed-build'); return result;
 }
 async function scan(panel, page, label, id) {
-  if (await panel.evaluate("document.querySelector('.how-to-help').open")) await clickPanel(panel, '.how-to-help summary');
+  if (await panel.evaluate("document.querySelector('.how-to-help').open")) await activatePanel(panel, label + '-help-close', 'help', false);
   const before = await sourceSnapshot(page);
   await panel.evaluate(`(()=>{const original=chrome.tabs.sendMessage,execute=chrome.scripting.executeScript;globalThis.cvUpdateScan={calls:[],injections:[],reply:null};chrome.tabs.sendMessage=async function(...args){cvUpdateScan.calls.push({tabId:args[0],request:args[1]});const reply=await Reflect.apply(original,this,args);cvUpdateScan.reply=reply;return reply;};chrome.scripting.executeScript=async function(...args){cvUpdateScan.injections.push(args[0]);return Reflect.apply(execute,this,args);};})()`);
-  await clickPanel(panel, 'main .scan-button:not(.recovery-scan)');
+  await activatePanel(panel, label + '-scan', 'scan');
   await until(() => panel.evaluate("!!cvUpdateScan.reply && !!document.querySelector('.summary-card') && !!document.querySelector('main .scan-button:not(:disabled)')"), label + ' real Scan');
   const actual = await panel.evaluate(`({trace:cvUpdateScan,totals:[...document.querySelectorAll('.totals strong')].map(e=>e.textContent),financial:[...document.querySelectorAll('[data-rule="DP-001"] input')].map(e=>e.checked),error:document.querySelector('.error')?.textContent,id:chrome.runtime.id})`);
   const after = await sourceSnapshot(page), reply = actual.trace.reply;
@@ -315,6 +436,10 @@ try {
 } catch (error) {
   receipt.status = 'FAIL'; receipt.error = error.message;
   receipt.failureKind = receipt.phase === 'settings-reload' || receipt.phase === 'old-copy' ? 'SETTINGS_OR_NATIVE_FAILURE_REQUIRES_REVIEW' : 'ASSERTION_OR_PREPARATION_FAILURE';
+  if (currentPanel) {
+    receipt.failurePanelState = await panelInputState(currentPanel).catch(failure => ({ diagnosticError: failure.message }));
+    await currentPanel.screenshot('failure-panel').catch(failure => { receipt.failurePanelScreenshotError = failure.message; });
+  }
   if (session) receipt.failureTargets = await session.send('Target.getTargets').catch(() => null);
   if (context) {
     const page = context.pages().find(item => item.url().startsWith('chrome://extensions')) ?? context.pages()[0];
