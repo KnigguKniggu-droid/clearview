@@ -118,9 +118,9 @@ if (!guardWindow.__clearviewGuardInstalled) {
           snapshot = applySafeMode(document, lastReport, { findingIds: message.findingIds });
           operation = { action: 'apply', applied: snapshot.outcomes.filter(item => item.status === 'applied').length, appliedNodes: new Set(snapshot.outcomes.filter(item => item.status === 'applied').map(item => item.clearviewId)).size, skipped: snapshot.outcomes.filter(item => item.status === 'skipped').length, conflicted: snapshot.outcomes.filter(item => item.status === 'conflict').length };
         }
-        if (message.action === 'revert' && snapshot) {
-          revertSafeMode(document, snapshot);
-          operation = { action: 'revert', restored: snapshot.revertOutcomes?.filter(item => item.status === 'restored').length ?? 0, conflicted: snapshot.revertOutcomes?.filter(item => item.status === 'conflict').length ?? 0, detached: snapshot.revertOutcomes?.filter(item => item.status === 'detached').length ?? 0 };
+        if (message.action === 'revert') {
+          if (snapshot) revertSafeMode(document, snapshot);
+          operation = { action: 'revert', restored: snapshot?.revertOutcomes?.filter(item => item.status === 'restored').length ?? 0, conflicted: snapshot?.revertOutcomes?.filter(item => item.status === 'conflict').length ?? 0, detached: snapshot?.revertOutcomes?.filter(item => item.status === 'detached').length ?? 0 };
           snapshot = null;
           removalEvidence = [];
         }

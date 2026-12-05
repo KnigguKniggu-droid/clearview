@@ -157,7 +157,7 @@ function evaluateReadingPosition(before, after) {
 
 async function runFocusCases(panel, page, extensionId, sourceTabId) {
   receipt.focusCases = [];
-  receipt.focusScope = 'Native disabled-control focus and input; genuine Scan replies; injected one-shot pre-dispatch lookup rejection. Not a Chrome outage reproduction or timeout test.';
+  receipt.focusScope = '24 native focus cases plus two fresh medical clarity cases; genuine Scan replies and native Help/review navigation; injected one-shot pre-dispatch lookup rejection. Not a Chrome outage reproduction or timeout test.';
   const readSource = () => page.evaluate(() => ({
     url: location.href, timeOrigin: performance.timeOrigin, events: globalThis.cvFocusSourceEvents,
     fields: [...document.querySelectorAll('input,[data-charge],[data-receipt-total],[data-clickable]')].map(node => ({
@@ -300,7 +300,7 @@ async function runFocusCases(panel, page, extensionId, sourceTabId) {
       globalThis.cvFocusProbe = probe;
     }.toString() + ')(' + JSON.stringify(lookup) + ',' + sourceTabId + ')');
   }
-  async function setup(lookup, width) {
+  async function setup(lookup, width, height = 568, clarityRecord) {
     await page.reload({ waitUntil: 'load' });
     await page.locator('input[type=checkbox]').waitFor();
     await page.evaluate(() => {
@@ -313,8 +313,14 @@ async function runFocusCases(panel, page, extensionId, sourceTabId) {
     await panel.send('Page.navigate', { url: 'chrome-extension://' + extensionId + '/index.html' + (lookup === 'get' ? '?targetTabId=' + sourceTabId : '') });
     await until(() => panel.evaluate("performance.timeOrigin!==" + previousDocument + " && document.readyState==='complete' && !!document.querySelector('main .scan-button:not(:disabled)')").catch(() => false), 'fresh inspector document ready');
     await panel.evaluate('document.fonts.ready');
-    await panel.send('Emulation.setDeviceMetricsOverride', { width, height: 568, deviceScaleFactor: 1, mobile: false });
+    await panel.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
     await installHook(lookup);
+    if (clarityRecord) {
+      await panel.evaluate('new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))');
+      clarityRecord.sourceBefore = await readSource();
+      clarityRecord.unscannedLayout = await readClarityLayout();
+      await panel.screenshot(resolve(evidence, clarityRecord.name + '-unscanned.png'));
+    }
     await click(panel, 'main .scan-button:not(.recovery-scan)');
     await until(() => panel.evaluate("!!document.querySelector('.safe-button:not(:disabled)') && !document.querySelector('.error')"), 'genuine seed report');
     const seed = await panel.evaluate("cvFocusProbe.messages.find(item=>item.action==='scan')");
@@ -323,6 +329,29 @@ async function runFocusCases(panel, page, extensionId, sourceTabId) {
     if (JSON.stringify(report.totals) !== JSON.stringify(['$334.00', '$29.99']) || source.charges !== 3 || source.totals !== 2) throw Error('Genuine seed must identify the known medical amounts and all three charges/two source totals.');
     return { ...seed, totals: report.totals, sourceChargeCount: source.charges, sourceTotalCount: source.totals };
   }
+  const readClarityLayout = () => panel.evaluate(`(() => {
+    const measure = selector => {
+      const node = document.querySelector(selector);
+      if (!node) return null;
+      const rect = node.getBoundingClientRect(), css = getComputedStyle(node);
+      return { text: node.textContent, connected: node.isConnected, ...rect.toJSON(),
+        font: parseFloat(css.fontSize), lineHeight: css.lineHeight, display: css.display, visibility: css.visibility,
+        clientWidth: node.clientWidth, scrollWidth: node.scrollWidth, focused: document.activeElement === node,
+        outlineWidth: parseFloat(css.outlineWidth), outlineOffset: parseFloat(css.outlineOffset), outlineStyle: css.outlineStyle };
+    };
+    return { timeOrigin: performance.timeOrigin, viewport: [innerWidth, innerHeight], dpr: devicePixelRatio,
+      clientWidth: document.documentElement.clientWidth, documentWidth: document.documentElement.scrollWidth,
+      documentHeight: document.documentElement.scrollHeight, scrollX, scrollY, documentFocused: document.hasFocus(),
+      scan: measure('main .scan-button:not(.recovery-scan)'), help: measure('.how-to-help summary'),
+      notice: measure('.notice'), snapshot: measure('.scan-snapshot'), summary: measure('#summary-title'),
+      warning: measure('.summary-card > p:first-of-type'), review: measure('.safe-button'),
+      scope: measure('.summary-card .action-scope'), financialWarning: measure('.summary-card .extra-summary'),
+      helpParagraph: measure('.help-content > p'), helpOpen: !!document.querySelector('.how-to-help')?.open,
+      reviewOpen: document.querySelector('#change-review')?.hidden === false,
+      reviewFocused: document.activeElement?.id === 'change-review',
+      financial: [...document.querySelectorAll('.repair-option[data-rule="DP-001"] input')].map(node => ({ id: node.id, checked: node.checked })),
+      applied: !!document.querySelector('.safe-button.active'), error: document.querySelector('.error')?.textContent ?? null };
+  })()`);
   async function begin(selector, kind, record) {
     await panel.evaluate('cvFocusProbe.arm(' + JSON.stringify(kind) + ')');
     record.initiation = await panel.evaluate('(()=>{const p=cvFocusProbe;p.trigger=document.querySelector(' + JSON.stringify(selector) + ");if(!p.trigger||p.trigger.disabled)throw Error('Trigger unavailable');p.trigger.focus();return {timeOrigin:performance.timeOrigin,atMs:performance.now(),documentFocused:document.hasFocus(),triggerFocused:document.activeElement===p.trigger,tag:document.activeElement?.tagName,triggerDisabled:p.trigger.disabled};})()");
@@ -467,6 +496,90 @@ async function runFocusCases(panel, page, extensionId, sourceTabId) {
       }
     });
   }
+  for (const [width, height] of [[360, 800], [320, 568]]) {
+    await runCase('fresh-medical-clarity-' + width + 'x' + height, async record => {
+      record.requestedViewport = { width, height, deviceScaleFactor: 1 };
+      record.seed = await setup('query', width, height, record);
+      await settle();
+      // Observe the actual fresh report before any focus/scroll helper can reveal its Review control.
+      record.freshLayout = await readClarityLayout();
+      record.reportBefore = await readReport();
+      await panel.screenshot(resolve(evidence, record.name + '-fresh-report.png'));
+      const within = (box, layout, inset = 0) => box && [box.left, box.right, box.top, box.bottom, box.width, box.height].every(Number.isFinite)
+        && box.width > 0 && box.height > 0 && box.left - inset >= 0 && box.right + inset <= layout.clientWidth
+        && box.top - inset >= 0 && box.bottom + inset <= layout.viewport[1];
+      const readable = box => box && box.connected && box.display !== 'none' && box.visibility === 'visible'
+        && box.width > 0 && box.height > 0 && box.font >= 16 && box.scrollWidth <= box.clientWidth;
+      check(record, 'Exact requested unscanned and fresh report viewport without horizontal overflow',
+        [record.unscannedLayout, record.freshLayout].every(layout => layout.viewport[0] === width && layout.viewport[1] === height
+          && layout.dpr === 1 && layout.documentWidth <= layout.clientWidth && layout.scrollX === 0)
+        && !record.unscannedLayout.summary && !record.unscannedLayout.helpOpen && !record.freshLayout.helpOpen
+        && record.unscannedLayout.timeOrigin === record.freshLayout.timeOrigin);
+      check(record, 'Fresh report keeps readable warnings, financial context and an unapplied default-off choice',
+        !record.freshLayout.error && !record.freshLayout.applied && !record.freshLayout.reviewOpen
+        && [record.freshLayout.scan, record.freshLayout.help, record.freshLayout.notice, record.freshLayout.warning,
+          record.freshLayout.review, record.freshLayout.scope, record.freshLayout.financialWarning].every(readable)
+        && record.freshLayout.review.height >= 44 && record.freshLayout.financial.length > 0
+        && record.freshLayout.financial.every(item => !item.checked)
+        && record.freshLayout.notice.text === 'Scan complete. Scanning did not apply changes.'
+        && record.freshLayout.financialWarning.text.includes('$29.99/month'));
+      if (width === 360) check(record, 'Fresh 360x800 report exposes the entire Review control with its 3px outline and 3px offset reserve',
+        within(record.freshLayout.review, record.freshLayout, 6));
+      check(record, 'Scan identifies the original medical page and leaves its selected membership and source events unchanged',
+        record.seed.reply.source === record.sourceBefore.url && record.seed.reply.safeModeActive === false
+        && record.sourceBefore.fields.some(field => field.checked === true)
+        && record.sourceBefore.events.length === 0 && JSON.stringify(await readSource()) === JSON.stringify(record.sourceBefore));
+
+      // Initial framing is already recorded. Start the existing native Scan-to-Help keyboard route.
+      await panel.evaluate("document.querySelector('main .scan-button:not(.recovery-scan)').focus()");
+      await key('Tab');
+      record.helpFocus = await readClarityLayout();
+      check(record, 'Native Tab reaches fully visible Help with a 3px keyboard outline', record.helpFocus.help.focused
+        && record.helpFocus.help.height >= 44 && record.helpFocus.help.outlineStyle === 'solid'
+        && record.helpFocus.help.outlineWidth === 3 && record.helpFocus.help.outlineOffset === 3
+        && within(record.helpFocus.help, record.helpFocus, 6));
+      await key('Enter');
+      await until(() => panel.evaluate("document.querySelector('.how-to-help').open"), 'clarity Help opens by native Enter');
+      record.helpOpen = await readClarityLayout();
+      await panel.screenshot(resolve(evidence, record.name + '-help-open.png'));
+      check(record, 'Expanded Help stays readable and preserves the real medical report', record.helpOpen.helpOpen
+        && readable(record.helpOpen.helpParagraph) && record.helpOpen.documentWidth <= record.helpOpen.clientWidth
+        && JSON.stringify(await readReport()) === JSON.stringify(record.reportBefore));
+      await key('Enter');
+      await until(() => panel.evaluate("!document.querySelector('.how-to-help').open"), 'clarity Help closes by native Enter');
+      await key('Tab');
+      await settle();
+      record.reviewFocus = await readClarityLayout();
+      await panel.screenshot(resolve(evidence, record.name + '-review-focus.png'));
+      check(record, 'Native navigation exposes the full Review control and keyboard outline at this size', record.reviewFocus.review.focused
+        && record.reviewFocus.review.outlineWidth === 3 && record.reviewFocus.review.outlineOffset === 3
+        && record.reviewFocus.review.outlineStyle === 'solid' && within(record.reviewFocus.review, record.reviewFocus, 6));
+      await key('Enter');
+      await until(() => panel.evaluate("document.activeElement?.id==='change-review' && document.querySelector('#change-review').hidden===false"), 'clarity focused review');
+      record.reviewOpen = await readClarityLayout();
+      await panel.screenshot(resolve(evidence, record.name + '-review-open.png'));
+      check(record, 'Review opens without applying and every financial proposal remains off', record.reviewOpen.reviewOpen
+        && record.reviewOpen.reviewFocused && !record.reviewOpen.applied && record.reviewOpen.financial.length > 0
+        && record.reviewOpen.financial.every(item => !item.checked) && JSON.stringify(await readSource()) === JSON.stringify(record.sourceBefore));
+      await click(panel, '.cancel-review');
+      await until(() => panel.evaluate("document.querySelector('#change-review').hidden && document.activeElement===document.querySelector('.safe-button')"), 'clarity Cancel restores Review focus');
+      record.after = await panel.evaluate('cvFocusProbe.snapshot()');
+      record.sourceAfter = await readSource();
+      record.reportAfter = await readReport();
+      record.cancelLayout = await readClarityLayout();
+      check(record, 'Cancel preserves source, exact amounts, all proposal choices and the same inspector document',
+        JSON.stringify(record.sourceAfter) === JSON.stringify(record.sourceBefore) && record.sourceAfter.events.length === 0
+        && JSON.stringify(record.reportAfter) === JSON.stringify(record.reportBefore) && !record.cancelLayout.reviewOpen
+        && record.cancelLayout.timeOrigin === record.freshLayout.timeOrigin && record.cancelLayout.review.focused);
+      check(record, 'Only the one genuine source-bound Scan and its injection occurred; no Apply or Restore',
+        record.after.messages.length === 1 && record.after.messages[0].action === 'scan' && record.after.messages[0].tabId === sourceTabId
+        && record.after.messages[0].reply.ok === true && record.after.messages[0].reply.documentToken === record.seed.reply.documentToken
+        && record.after.messages[0].reply.reportId === record.seed.reply.reportId && record.after.injections.length === 1
+        && record.after.injections[0] === sourceTabId && !record.after.inputOverflow
+        && record.after.inputs.some(event => event.trusted && event.type === 'keydown' && event.key === 'Tab')
+        && record.after.inputs.some(event => event.trusted && event.type === 'keydown' && event.key === 'Enter'));
+    });
+  }
   const failures = receipt.focusCases.filter(record => record.status !== 'PASS');
   receipt.checks.push({ name: 'Focused native cases', total: receipt.focusCases.length, failed: failures.length, passed: failures.length === 0 });
   if (failures.length) throw Error(failures.length + ' focused native cases failed; every case and cleanup is recorded.');
@@ -475,7 +588,7 @@ async function runFocusCases(panel, page, extensionId, sourceTabId) {
 
 async function runReportReadingCases(panel, page, extensionId, sourceTabId) {
   receipt.reportReadingCases = [];
-  receipt.reportReadingScope = 'Two owned-fixture cases; genuine held Scan reply, native wheel navigation, original lower-finding nodes. No Apply/Restore, synthetic report, forced pending/settlement scroll or replacement anchors.';
+  receipt.reportReadingScope = 'Two owned-fixture cases at each of 420x568, 360x800 and 320x568; genuine held Scan reply, native wheel navigation, original lower-finding nodes. No Apply/Restore, synthetic report, forced pending/settlement scroll or replacement anchors.';
   const readSource = () => page.evaluate(() => {
     const clone = document.documentElement.cloneNode(true);
     for (const node of clone.querySelectorAll('[data-clearview-id]')) node.removeAttribute('data-clearview-id');
@@ -609,8 +722,9 @@ async function runReportReadingCases(panel, page, extensionId, sourceTabId) {
       globalThis.cvReportReading = probe;
     }.toString() + ')()');
   }
-  for (const [name, ordinal] of [['surviving-lower-finding', 2], ['expanded-finding-13', 13]]) {
-    const record = { name, ordinal, status: 'RUNNING', assertions: [], navigation: [],
+  for (const [width, height] of [[420, 568], [360, 800], [320, 568]]) for (const [baseName, ordinal] of [['surviving-lower-finding', 2], ['expanded-finding-13', 13]]) {
+    const name = width === 420 ? baseName : baseName + '-' + width + 'x' + height;
+    const record = { name, ordinal, requestedViewport: { width, height, deviceScaleFactor: 1 }, status: 'RUNNING', assertions: [], navigation: [],
       financialScope: 'This owned fixture has no financial choices or charges. Empty choice lists do not establish consent safety on financial pages.' };
     receipt.reportReadingCases.push(record);
     try {
@@ -627,7 +741,10 @@ async function runReportReadingCases(panel, page, extensionId, sourceTabId) {
       await panel.send('Page.navigate', { url: 'chrome-extension://' + extensionId + '/index.html?targetTabId=' + sourceTabId });
       await until(() => panel.evaluate("performance.timeOrigin!==" + oldDocument + " && document.readyState==='complete' && !!document.querySelector('main .scan-button:not(:disabled)')").catch(() => false), 'fresh report-reading inspector');
       await panel.evaluate('document.fonts.ready');
-      await panel.send('Emulation.setDeviceMetricsOverride', { width: 420, height: 568, deviceScaleFactor: 1, mobile: false });
+      await panel.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+      record.initialViewport = await panel.evaluate('({width:innerWidth,height:innerHeight,dpr:devicePixelRatio,documentWidth:document.documentElement.scrollWidth,clientWidth:document.documentElement.clientWidth,scrollX,scrollY})');
+      check(record, 'Exact reading viewport before Scan or helper scrolling', record.initialViewport.width === width
+        && record.initialViewport.height === height && record.initialViewport.dpr === 1, true);
       await installHook();
       await click(panel, 'main .scan-button:not(.recovery-scan)');
       await until(() => panel.evaluate("!!cvReportReading.latest && document.querySelectorAll('.finding').length===12 && !!document.querySelector('main .scan-button:not(:disabled)')"), 'real 100-finding seed report');

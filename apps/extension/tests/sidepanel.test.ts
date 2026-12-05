@@ -44,6 +44,63 @@ afterEach(async () => {
 });
 async function click(selector: string) { await act(async () => { (document.querySelector(selector) as HTMLElement).click(); }); }
 
+it('C238 keeps a compact header and actual source identity before and after Scan', async () => {
+  const page = { id: 1, windowId: 1, url: 'https://example.test/checkout', title: 'Your clinic statement' } as chrome.tabs.Tab;
+  vi.mocked(chrome.tabs.query).mockResolvedValue([page]);
+  sendMessage.mockResolvedValue({ ...response(), title: page.title });
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'c238-header' })); });
+  const header = document.querySelector('.brand')!;
+  const initialHeader = header.innerHTML;
+  const status = document.querySelector('.notice[role="status"][aria-live="polite"][aria-atomic="true"]');
+  const scan = document.querySelector<HTMLButtonElement>('.scan-button')!;
+  const help = document.querySelector<HTMLDetailsElement>('.how-to-help')!;
+  expect(header.querySelector('h1')?.textContent).toBe('ClearView Assistant');
+  expect(header.querySelector('p')).toBeNull();
+  expect(document.querySelector('.page-context strong')?.textContent).toBe(page.title);
+  expect(document.querySelector('.host')?.textContent).toBe('example.test');
+  expect(scan.compareDocumentPosition(help) & Node.DOCUMENT_POSITION_FOLLOWING).not.toBe(0);
+  expect(help.open).toBe(false);
+  expect(status).not.toBeNull();
+  expect(document.querySelector('#summary-title')).toBeNull();
+  scan.focus();
+  await click('.scan-button');
+  expect(document.querySelector('.brand')).toBe(header);
+  expect(header.innerHTML).toBe(initialHeader);
+  expect(document.querySelector('.page-context strong')?.textContent).toBe(page.title);
+  expect(document.querySelector('.host')?.textContent).toBe('example.test');
+  expect(document.querySelector('.scan-button')).toBe(scan);
+  expect(document.querySelector('.how-to-help')).toBe(help);
+  expect(document.querySelector('.notice')).toBe(status);
+  expect(document.querySelector('.scan-snapshot time')?.getAttribute('datetime')).toBe(report.timestamp);
+  expect(document.querySelector('.scan-snapshot')?.textContent).toContain('Scan again if the page changes.');
+  expect(document.activeElement).toBe(document.querySelector('#summary-title'));
+});
+
+it('C238 gives the fresh overview one issue count without changing Review consent', async () => {
+  const sourceEvidence = JSON.stringify(report);
+  const status = document.querySelector('.notice[role="status"][aria-live="polite"][aria-atomic="true"]');
+  expect(status?.textContent).toBe('Scan complete. Scanning did not apply changes.');
+  expect(document.querySelector('#summary-title')?.textContent).toBe(`${report.findings.length} possible issues to review`);
+  expect(document.querySelector('.summary-card > p')?.textContent).toBe('These checks can miss problems. Check the page before choosing changes.');
+  expect(document.querySelector('.first-step')).toBeNull();
+  expect(document.querySelector('.action-scope')?.textContent).toBe('Opening the review does not change the page.');
+  sendMessage.mockClear();
+  await click('.safe-button');
+  const review = document.querySelector<HTMLElement>('#change-review')!;
+  expect(review.hidden).toBe(false);
+  expect(document.querySelector('.notice')).toBe(status);
+  expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')?.checked).toBe(false);
+  expect(document.querySelector('.selection-explanation')?.textContent).toContain('Nothing applied yet');
+  expect(document.querySelector('.apply-button')?.textContent).toBe('Apply Selected Changes');
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(JSON.stringify(report)).toBe(sourceEvidence);
+  await click('.cancel-review');
+  expect(document.querySelector('#change-review')).toBe(review);
+  expect(review.hidden).toBe(true);
+  expect(document.querySelector('.notice')).toBe(status);
+  expect(sendMessage).not.toHaveBeenCalled();
+});
+
 const c208LoadingHint = 'This page is still loading. Wait for it to finish for a more complete scan.';
 
 it.each(['active', 'bound', 'popup'] as const)('C208 explains known loading before an explicit Scan in %s mode', async mode => {
@@ -298,11 +355,11 @@ it('loading scan caveat stays visible across title updates and Locate until a ne
   await click('.scan-button');
   expect(document.querySelector('.loading-snapshot')?.textContent).toContain('After loading finishes, select the scan button to start a new scan.');
   const status = document.querySelector('.notice[role="status"][aria-live="polite"][aria-atomic="true"]');
-  expect(status?.textContent).toBe(`${report.findings.length} possible issues identified in this scan. Scanning did not apply changes. ${loadingNote}`);
+  expect(status?.textContent).toBe(`Scan complete. Scanning did not apply changes. ${loadingNote}`);
   const qualifier = status?.querySelector('.sr-only');
   expect(qualifier?.textContent).toBe(` ${loadingNote}`);
   expect(qualifier?.hasAttribute('aria-hidden')).toBe(false);
-  expect(status?.firstChild?.textContent).toBe(`${report.findings.length} possible issues identified in this scan. Scanning did not apply changes.`);
+  expect(status?.firstChild?.textContent).toBe('Scan complete. Scanning did not apply changes.');
   expect(document.querySelector('.loading-snapshot')?.closest('[role="status"],[aria-live]')).toBeNull();
   const updated = vi.mocked(chrome.tabs.onUpdated.addListener).mock.calls.at(-1)![0];
   await act(async () => { updated(1, { status: 'complete', title: 'Finished page' }, { id: 1 } as chrome.tabs.Tab); });
@@ -361,7 +418,7 @@ it.each([false, true])('distinguishes zero findings from identified charges with
   sendMessage.mockClear();
   await click('.scan-button');
   expect(document.querySelector('#summary-title')?.textContent).toBe('No issues found in these checks');
-  expect(document.querySelector('.notice')?.textContent).toBe('0 possible issues identified in this scan. Scanning did not apply changes.');
+  expect(document.querySelector('.notice')?.textContent).toBe('Scan complete. Scanning did not apply changes.');
   expect(document.querySelector('.summary-card')?.textContent).toContain('Other issues may still be present.');
   expect(document.querySelector<HTMLButtonElement>('.safe-button')?.disabled).toBe(true);
   expect(JSON.stringify(report)).toBe(evidence);
@@ -2320,8 +2377,7 @@ it('keeps an ambiguous price separate without implying it is free or removed', a
 });
 
 it('explains the first step and distinguishes selected proposals from applied changes', async () => {
-  expect(document.querySelector('.first-step')?.textContent).toContain('Start here');
-  expect(document.querySelector('.first-step')?.textContent).toContain('No page changes');
+  expect(document.querySelector('.action-scope')?.textContent).toBe('Opening the review does not change the page.');
   sendMessage.mockClear();
   await click('.safe-button');
   expect(document.querySelector('.selection-explanation')?.textContent).toContain('Nothing applied yet');
@@ -2736,6 +2792,29 @@ async function applyResult(operation = completeApply, result: Partial<AuditRepor
   document.querySelector<HTMLButtonElement>('.apply-button')!.focus();
   await click('.apply-button');
 }
+
+it.each(['apply', 'revert'] as const)('C238 gives action-specific uncertainty when %s returns no operation details', async action => {
+  const original = report;
+  if (action === 'revert') await applyResult();
+  else await click('.safe-button');
+  const status = document.querySelector('.notice');
+  const financialId = original.findings.find(item => item.ruleId === 'DP-001')!.id;
+  report = original;
+  const evidence = JSON.stringify(report);
+  sendMessage.mockClear();
+  sendMessage.mockResolvedValueOnce(response());
+  await click(action === 'apply' ? '.apply-button' : '.safe-button');
+  expect(document.querySelector('.notice')).toBe(status);
+  expect(status?.textContent).toBe(`ClearView could not confirm what ${action === 'apply' ? 'Apply' : 'Restore'} changed. Check the page and scan again before making another change.`);
+  expect(status?.textContent).not.toMatch(/Scan complete|Scanning did not apply|undid|saved|removed|cancelled/);
+  expect(document.querySelector('.operation-result')).toBeNull();
+  expect(document.querySelector('.extra-summary,.removed-extras')).toBeNull();
+  expect(JSON.stringify(report)).toBe(evidence);
+  expect(sendMessage).toHaveBeenCalledOnce();
+  const sent = sendMessage.mock.calls[0][1] as GuardRequest;
+  expect(sent).toMatchObject({ action, documentToken: 'document-1' });
+  if (action === 'apply') expect(sent.findingIds).not.toContain(financialId);
+});
 
 it('marks stale Locate evidence historical and restores access to retained repairs after explicit Rescan', async () => {
   await applyResult();

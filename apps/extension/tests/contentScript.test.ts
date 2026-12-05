@@ -242,6 +242,45 @@ describe('extension boundary', () => {
     expect(document.querySelectorAll('[data-clearview-badge]')).toHaveLength(0);
   });
 
+  it.each([false, true])('C238 returns zero Restore counts without a snapshot (previously restored=%s)', async previouslyRestored => {
+    const scan = await request({ source: 'clearview-panel', action: 'scan' });
+    if (!scan.ok) throw new Error(scan.error);
+    const checkbox = document.querySelector<HTMLInputElement>('input[type=checkbox]')!;
+    const field = document.querySelector<HTMLInputElement>('input[placeholder]')!;
+    field.value = 'Keep this entered value';
+    if (previouslyRestored) {
+      const extra = scan.report.findings.find(item => item.ruleId === 'DP-001')!;
+      const applied = await request({ source: 'clearview-panel', action: 'apply', documentToken: scan.documentToken, reportId: scan.reportId, findingIds: [extra.id] });
+      if (!applied.ok) throw new Error(applied.error);
+      expect(applied.operation).toEqual({ action: 'apply', applied: 1, appliedNodes: 1, skipped: 0, conflicted: 0 });
+      expect(checkbox.checked).toBe(false);
+      const restored = await request({ source: 'clearview-panel', action: 'revert', documentToken: scan.documentToken });
+      if (!restored.ok) throw new Error(restored.error);
+      expect(restored.operation).toEqual({ action: 'revert', restored: 1, conflicted: 0, detached: 0 });
+      expect(restored.report.summary.totalRecurringMonthly).toBe(29.99);
+      expect(checkbox.checked).toBe(true);
+      // A later choice must not be undone using the already-consumed snapshot.
+      checkbox.checked = false;
+    }
+    const html = document.body.innerHTML;
+    const changes = vi.fn();
+    checkbox.addEventListener('input', changes); checkbox.addEventListener('change', changes);
+    const wrongDocument = await request({ source: 'clearview-panel', action: 'revert', documentToken: 'another-document' });
+    expect(wrongDocument).toMatchObject({ ok: false, code: 'PAGE_CHANGED' });
+    const result = await request({ source: 'clearview-panel', action: 'revert', documentToken: scan.documentToken });
+    if (!result.ok) throw new Error(result.error);
+    expect(result.operation).toEqual({ action: 'revert', restored: 0, conflicted: 0, detached: 0 });
+    expect(result.documentToken).toBe(scan.documentToken);
+    expect(result.report.safeModeActive).toBe(false);
+    expect(result.report.summary.totalRecurringMonthly).toBe(previouslyRestored ? 0 : 29.99);
+    expect(result.removedMonthlyOptionIds).toEqual([]);
+    expect(result.selectedMonthlyOptionIds).toHaveLength(previouslyRestored ? 0 : 1);
+    expect(checkbox.checked).toBe(!previouslyRestored);
+    expect(field.value).toBe('Keep this entered value');
+    expect(document.body.innerHTML).toBe(html);
+    expect(changes).not.toHaveBeenCalled();
+  });
+
   it('rejects stale document tokens before mutation', async () => {
     const result = await request({ source: 'clearview-panel', action: 'apply', documentToken: 'old-document', reportId: 'old-report', findingIds: [] });
     expect(result.ok).toBe(false);
