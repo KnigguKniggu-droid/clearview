@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "cycle": 235,
+  "status": "PUBLIC_RUNTIME_VERIFIED_WITH_SCOPED_LIMITS",
+  "recordedAt": "2026-12-05T12:21:18.323888+00:00",
+  "runtimeSource": "d5bb1e14e441cb6f4d82ce84222a241955b0a281",
+  "predecessorSource": "7e42090a9011e2168427717c9b548164f93c9151",
+  "publicUrl": "https://clearview-brown.vercel.app/",
+  "deployment": {
+    "id": "dpl_6ASRzYsm5uV6cgXrgtEFyomz5Qh4",
+    "providerUrl": "https://clearview-hhtdyiiuy-kartikeya-lathi.vercel.app",
+    "target": "production",
+    "readyState": "READY",
+    "projectId": "prj_Ft6tv6X2Ue69ktHiWRq9ts1PquCc",
+    "orgId": "team_7wOAWJqf7wCETlZ8mZEyZ6va"
+  },
+  "verification": {
+    "run": 47517478339,
+    "job": 145666133580,
+    "workflow": 432410168,
+    "attempt": 1,
+    "stepsPassed": 29,
+    "workspaceTests": 1665,
+    "workspaceBreakdown": {
+      "analyzer": 945,
+      "reporting": 68,
+      "extension": 547,
+      "web": 105
+    },
+    "deploymentTests": 250,
+    "browserE2E": 196,
+    "nativeFocusCases": 24,
+    "coverageExecutionCountedAgain": false,
+    "ciReportSha256": "a072ab35cbec2d1f4fdf7bae4c0bd1a757fbaa22456728d1db67e6e50dbb67ca"
+  },
+  "nativeReading": {
+    "redRun": 47516872999,
+    "redSource": "5ab34757c11bbf266c567394b628593a04cc1638",
+    "redPassed": 22,
+    "redFailed": 2,
+    "greenPassed": 24,
+    "baselineWheelDisplacementsPx": [
+      86.390625,
+      49.578125
+    ],
+    "candidateWheelDisplacementsPx": [
+      0.390625,
+      -0.421875
+    ],
+    "candidatePageDownDisplacementsPx": [
+      -0.40625,
+      0.203125
+    ],
+    "maximumAbsoluteAnchorDisplacementPx": 0.421875,
+    "originalUnchangedAnchors": 10,
+    "sourceChoicesAndTotalsUnchanged": true,
+    "independentVisualReviewSha256": "c96b1e3cbf01b7a0f30a4a21c49e06ad4e5f0b2076f84598270e4bc657155379",
+    "rootReceiptReviewSha256": "d79d7e1c1b63930499bcbc432c850f9f9db41d4b95d4c9bbc7ed44236d560e33",
+    "scope": "Same visible summary text in controlled native Chromium. No settled double compensation observed."
+  },
+  "artifacts": {
+    "build": {
+      "id": 15932490697,
+      "bytes": 3370477,
+      "sha256": "6b1e8abb64c94a558b2add3faa984f0892ee5fe90869e5c22ce6a7ce76af6aab"
+    },
+    "native": {
+      "id": 15932096225,
+      "bytes": 33375005,
+      "sha256": "daa593265533f2a4ced590c2ec120f5bdee8967b50f1a62dcc0432a83991cac9"
+    }
+  },
+  "extensionRelease": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-875b116e684e3a40",
+    "payloadSha256": "875b116e684e3a400a87a1614d0aae533054fc7434f1f34a4cb38f56e6630168",
+    "sha256": "d008953dec3836eab3ea1b96b7e2aa931d910e0037cc3ee41360bef299380be2",
+    "bytes": 471984,
+    "file": "clearview-extension-875b116e684e3a400a87a1614d0aae533054fc7434f1f34a4cb38f56e6630168.zip"
+  },
+  "stage": {
+    "manifestSha256": "e2bf571e10ca220db296ce7bc4e912b8ae02050f0faf4254b1b5bc35b1094290",
+    "bindingsSha256": "17054ac0d1ec2a1e4388e5f787f76cacd11bab31d6dd633c4fb6c2ec1f123d60",
+    "currentFiles": 39,
+    "retainedFiles": 1,
+    "newlineEquivalentPredecessorOverrides": [
+      "THIRD_PARTY_NOTICES.txt",
+      "favicon.svg",
+      "fonts/IBM-Plex-OFL.txt",
+      "fonts/ibm-plex.css"
+    ],
+    "compiledRuntimeAndExtensionCiExact": true
+  },
+  "http": {
+    "local": {
+      "status": "PASS_HTTP_PENDING_NATIVE",
+      "completedAt": "2026-12-05T12:18:50.642Z",
+      "receiptSha256": "be865af24d83425f47539353bf5a2e407d5e7402b551e0e6c7828d5192053e90"
+    },
+    "public": {
+      "status": "PASS_HTTP_PENDING_NATIVE",
+      "completedAt": "2026-12-05T12:20:04.182Z",
+      "receiptSha256": "03c5acb3d700ba7bf6f9a2af835dfa6dec225353583779ceeaf9b054dfb93f80"
+    },
+    "filesPerGate": 40,
+    "routesPerGate": 8,
+    "expected404sPerGate": 3,
+    "nativeDocumentWorkflowStatus": "PENDING_NATIVE"
+  },
+  "ownedServer": {
+    "session": 21024,
+    "closed": true,
+    "exitCode": 0,
+    "reason": "stdin-stop"
+  },
+  "limits": [
+    "Capture covers visible summary labels/text; deeper receipt/findings reading continuity remains unmeasured.",
+    "Owner-installed Chrome update, docked-panel zoom and assistive-technology speech remain unverified.",
+    "No fresh Google AI critique; original conversation remains the review source.",
+    "No full WCAG AAA, arbitrary-site reliability or actual financial-liability claim.",
+    "Private Liam film unchanged; full-speed playback/perceptual listening unperformed; older captures do not show current fixes.",
+    "Public video hosting, final Devpost submission, eligibility and late-entry acceptance remain pending separate authorization/confirmation."
+  ]
+}
