@@ -339,10 +339,11 @@ function clearHighlight(element:HTMLElement):void {
   if(!initial.hadStyle && !element.style.cssText){element.getAttribute('style');element.removeAttribute('style');}
   highlights.delete(element);
 }
-export function highlightElement(root:AuditRoot,clearviewId:string):boolean {
+export type HighlightOptions = { reveal?: 'native' | 'none' };
+export function highlightElement(root:AuditRoot,clearviewId:string,options:HighlightOptions={}):boolean {
   const element=findElement(root,clearviewId);if(!element)return false;
   const reducedMotion=element.ownerDocument.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-  element.scrollIntoView?.({behavior:reducedMotion ? 'auto' : 'smooth',block:'center',inline:'nearest'});
+  if(options.reveal!=='none') element.scrollIntoView?.({behavior:reducedMotion ? 'auto' : 'smooth',block:'center',inline:'nearest'});
   // Clear only still-owned locator values before starting another pulse. A host
   // focus/validation update becomes the new baseline, never our old snapshot.
   clearHighlight(element);

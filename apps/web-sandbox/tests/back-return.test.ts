@@ -177,10 +177,11 @@ it.each([false, true])('reveals the exact receipt opener immediately after commi
   await click(opener);
   expect(container.querySelector('.source-selection p')?.textContent).toBe('PlanBeta $317/mo');
   expect(target.style.outline).not.toBe('');
-  // Back recovery must not change the separate Find motion preference.
+  // Find aligns outer ancestors instantly. Source-pane replay preserves the
+  // motion preference and is covered by source-reveal.test.ts.
   const findCall = scroll.mock.contexts.findIndex(context => context === target);
   expect(findCall).toBeGreaterThanOrEqual(0);
-  expect(scroll.mock.calls[findCall][0]).toMatchObject({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  expect(scroll.mock.calls[findCall][0]).toEqual({ behavior: 'instant', block: 'center', inline: 'nearest' });
   scroll.mockClear();
   const atReveal: { target: HTMLElement; active: Element | null; hasSelection: boolean; notice: string | null }[] = [];
   scroll.mockImplementation(function (this: HTMLElement) {

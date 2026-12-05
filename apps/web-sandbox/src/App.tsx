@@ -17,6 +17,7 @@ import { ExportMenu } from './components/ExportMenu';
 import { useAuditMotion } from './hooks/useAuditMotion';
 import { readView, viewUrl, type View } from './viewUrl';
 import { readReportFile } from './readReportFile';
+import { revealSampleSource } from './revealSampleSource';
 import './hooks/auditMotion.css';
 import './portals/portals.css';
 
@@ -109,6 +110,7 @@ function Workspace() {
   const sourceOpener = useRef<HTMLElement | null>(null);
   const acceptedSource = useRef<AcceptedSource | null>(null);
   const root = useRef<HTMLDivElement>(null);
+  const portalViewport = useRef<HTMLDivElement>(null);
   const latestScan = useRef<{ root: HTMLDivElement; report: AuditReport } | null>(null);
   const pendingLocate = useRef<{ root: HTMLDivElement; target: HTMLElement; id: string; evidence: string | null; selection: SelectedSource; feedback: Omit<SourceLocateError, 'message'>; focusedTrigger: boolean; context?: SourceLocateContext; repeat?: boolean } | null>(null);
   const pendingLocateRecovery = useRef<SourceLocateError | null>(null);
@@ -194,6 +196,10 @@ function Workspace() {
       setNotice(hasFeedbackHost ? '' : message);
       setLocateError(hasFeedbackHost ? { ...request.feedback, message, ...(clippedSource ? { clippedSource } : {}) } : null);
     };
+    const cancel = () => {
+      if (request.repeat) setNotice('Highlight canceled. Select Highlight again when you are ready.');
+      else reject('Source highlight canceled. Try Find on Page again when you are ready.');
+    };
     let currentEvidence = sourceEvidence(report, request.id);
     if (request.repeat) {
       // A scan can reassign duplicated IDs. Reject ambiguity before that write,
@@ -213,6 +219,7 @@ function Workspace() {
     } else if (isSourceProvablyClipped(request.root, request.id)) {
       reject(CLIPPED_SOURCE_MESSAGE, { root: request.root, target: request.target, id: request.id });
     } else {
+      if (!request.feedback.canReveal()) { cancel(); return; }
       // Commit the status as well as the source box before measuring the final
       // scroll destination. Updating this paragraph after starting a smooth
       // scroll moves the source under the fixed controls on a short viewport.
@@ -222,7 +229,15 @@ function Workspace() {
         setNotice(SOURCE_FOUND_MESSAGE);
         return;
       }
-      if (!highlightElement(request.root, request.id)) {
+      const opener = sourceOpener.current;
+      const ownsSource = () => root.current === request.root && request.root.isConnected
+        && uniqueSource(request.root, request.id) === request.target && sourceOpener.current === opener;
+      const result = revealSampleSource(request.root, request.target, portalViewport.current,
+        () => ownsSource() && request.feedback.canReveal());
+      if (!request.feedback.canReveal()) { cancel(); return; }
+      if (!ownsSource()) { reject(SOURCE_CHANGED_MESSAGE); return; }
+      if (result !== 'revealed') { reject('This source could not be shown in its sample pane. Rescan and try Find on Page again.'); return; }
+      if (!highlightElement(request.root, request.id, { reveal: 'none' })) {
         reject('This source is no longer on the page. Rescan to review the current content.');
       } else {
         acceptedSource.current = { root: request.root, target: request.target, id: request.id, evidence: request.evidence, selection: request.selection, context: request.context };
@@ -582,7 +597,7 @@ function Workspace() {
         <div ref={sessionNotice} id="clearview-session-notice" className="session-notice" role="status" aria-live="polite" aria-atomic="true">{loadingFile ? 'Reading report. You can cancel opening and choose a file again.' : notice || (view === 'report' ? 'Read-only report. Open the original page with the extension to run a fresh scan.' : '')}</div>
         <div className={'split-view ' + (view === 'report' ? 'snapshot-view' : '')}>
           <GuardPanel key={view + scenario + generation + ':' + (view === 'report' ? importGeneration : 0)} report={displayedReport} baseline={view === 'workspace' ? baseline : null} verifiedRemovals={removedOptions} selectedOptions={selectedOptions} onReview={() => { const current = scan(); if (current) setReview(current); }} onRevert={revert} onLocate={view === 'workspace' ? locate : undefined} locateError={view === 'workspace' ? locateError : null} readOnly={view === 'report'} error={error} />
-          {view === 'workspace' ? <PortalFrame key={scenario + generation} portalRef={root} domain={selected.domain} scenario={scenario} report={report} selectedSource={selectedSource} onReturn={returnToFinding} onRepeat={repeatHighlight}><Portal scenario={scenario} /></PortalFrame> :
+          {view === 'workspace' ? <PortalFrame key={scenario + generation} portalRef={root} viewportRef={portalViewport} domain={selected.domain} scenario={scenario} report={report} selectedSource={selectedSource} onReturn={returnToFinding} onRepeat={repeatHighlight}><Portal scenario={scenario} /></PortalFrame> :
             <section className="snapshot-context"><span className="eyebrow">Saved evidence</span><h2>{imported!.source.label}</h2><dl><div><dt>Source</dt><dd>{imported!.source.kind === 'extension' ? 'Chrome extension' : 'Simulated sample'}</dd></div><div><dt>Origin</dt><dd>{imported!.source.origin || 'Not included'}</dd></div><div><dt>Scanned</dt><dd>{new Date(imported!.report.timestamp).toLocaleString()}</dd></div></dl><h3>What this report can tell you</h3><p>These findings describe the page when it was scanned. Prices, selections, and page content may have changed since then.</p><h3>Analysis limits</h3><ul>{imported!.report.limitations.map(item => <li key={item}>{item}</li>)}</ul><button className="secondary-button" onClick={() => navigate('install')}><PanelRight size={16} />Inspect a live page</button></section>}
         </div>
       </>}

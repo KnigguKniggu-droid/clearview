@@ -12,6 +12,7 @@ export { accessibleName } from './dom';
 export { CLIPPED_SOURCE_MESSAGE, isSourceProvablyClipped } from './locateVisibility';
 export { AMBIGUOUS_PRICE_CHOICE_REASON, resolvePriceChoice } from './priceChoice';
 export {applySafeMode,revertSafeMode,highlightElement} from './autoRepair';
+export type { HighlightOptions } from './autoRepair';
 export {parseColor,relativeLuminance,contrastRatio,resolveBackground,getContrastRatio,composite} from './contrast';
 export function scanDocument(root:AuditRoot):AuditReport {
   const findings=[...auditDarkPatterns(root),...auditAria(root),...auditContrast(root)];

@@ -1,8 +1,8 @@
 import {useLayoutEffect, useRef, type ReactNode, type RefObject} from 'react';
 import type {AuditReport} from '@clearview/analyzer';
 import {LockKeyhole, ExternalLink, ArrowUpRight, LocateFixed, ShieldCheck, AlertTriangle} from 'lucide-react';
-export function PortalFrame({children,portalRef,domain,scenario,report,selectedSource,onReturn,onRepeat}: {
-  children: ReactNode; portalRef: RefObject<HTMLDivElement|null>; domain:string; scenario:string; report:AuditReport|null; selectedSource:{ id:string; text:string }|null; onReturn:() => void; onRepeat:(trigger:HTMLButtonElement) => void;
+export function PortalFrame({children,portalRef,viewportRef,domain,scenario,report,selectedSource,onReturn,onRepeat}: {
+  children: ReactNode; portalRef: RefObject<HTMLDivElement|null>; viewportRef: RefObject<HTMLDivElement|null>; domain:string; scenario:string; report:AuditReport|null; selectedSource:{ id:string; text:string }|null; onReturn:() => void; onRepeat:(trigger:HTMLButtonElement) => void;
 }) {
   const actions = useRef<HTMLDivElement>(null);
   const sourceId = selectedSource?.id;
@@ -46,7 +46,7 @@ export function PortalFrame({children,portalRef,domain,scenario,report,selectedS
       <div className="browser-chrome"><div className="address"><LockKeyhole size={16} /><span>{domain}</span></div></div>
       <div className="source-context"><span>Simulated website. No real transaction.</span></div>
       {selectedSource && <div className="source-selection" role="status"><strong>You are inspecting this item</strong><p>{selectedSource.text}</p><p>Finding this item does not remove or dispute a charge.</p><div ref={actions} className="source-selection-actions"><button onClick={onReturn}>Back to the finding I opened <ArrowUpRight aria-hidden="true" size={18} /></button><button onClick={event => onRepeat(event.currentTarget)}><LocateFixed aria-hidden="true" size={18} />Highlight again</button></div></div>}
-      <div className="portal-viewport"><div ref={portalRef} data-testid="portal-root">{children}</div></div>
+      <div ref={viewportRef} className="portal-viewport"><div ref={portalRef} data-testid="portal-root">{children}</div></div>
     </div><p className="portal-caption">This sample contains deliberate problems. Changes affect this page only, not a provider’s records.</p>
   </section>;
 }
