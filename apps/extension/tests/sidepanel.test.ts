@@ -1734,7 +1734,7 @@ it('groups a large report and reveals the next bounded set without losing source
   expect(document.querySelectorAll('.finding')).toHaveLength(25);
 });
 
-it('resets the bounded list on filter changes and rescans without changing review choices', async () => {
+it('C236 resets findings on filter changes but retains expansion on a same-document Scan with fresh consent', async () => {
   const financial = report.findings.find(item => item.ruleId === 'DP-001')!;
   const findings = [financial, ...Array.from({ length: 25 }, (_, index) => manualKeyboardFinding(index + 1))];
   report = { ...report, findings, summary: { ...report.summary, totalFindings: findings.length } };
@@ -1750,8 +1750,15 @@ it('resets the bounded list on filter changes and rescans without changing revie
   expect(document.querySelector('.finding-count')?.textContent).toBe('Showing 12 of 25 issues');
   expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')!.checked).toBe(true);
   await click('.show-more-findings');
+  const originalFinding = document.querySelectorAll('.finding')[12];
+  sendMessage.mockResolvedValueOnce({ ...response(), reportId: 'report-after-expansion' });
   await click('.scan-button');
-  expect(document.querySelectorAll('.finding')).toHaveLength(12);
+  expect(document.querySelector<HTMLElement>('#change-review')!.hidden).toBe(true);
+  expect(document.querySelector('.filters button[data-filter="readability"]')?.getAttribute('aria-pressed')).toBe('true');
+  await click('.safe-button');
+  expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')!.checked).toBe(false);
+  expect(document.querySelectorAll('.finding')).toHaveLength(24);
+  expect(document.querySelectorAll('.finding')[12]).toBe(originalFinding);
 });
 
 it('keeps non-total price disclosures visible and does not show an invented zero bill', async () => {
@@ -1780,7 +1787,7 @@ it('explains how to return to the source when the host keeps the inspector tab o
   expect(chrome.tabs.update).toHaveBeenCalledWith(17, { active: true });
 });
 
-it('pages other amounts without hiding selected charges or losing source access', async () => {
+it('C236 retains expanded other amounts on a same-document Scan without hiding selected charges or source access', async () => {
   const current = report.financialCommitments[0];
   const other = Array.from({ length: 9 }, (_, index) => ({ ...current, id: `other-${index}`, clearviewId: `price-${index}`, includedInTotals: false, label: `Future price ${index}`, exclusionReason: 'Future pricing is not a current fixed charge.' }));
   report = { ...report, financialCommitments: [current, ...other] };
@@ -1795,8 +1802,99 @@ it('pages other amounts without hiding selected charges or losing source access'
   await click('.show-more-prices');
   expect(document.querySelectorAll('.other-prices .receipt-line')).toHaveLength(9);
   expect(document.querySelector('.show-more-prices')).toBeNull();
+  const originalPrice = document.querySelectorAll('.other-prices .receipt-line')[4];
+  sendMessage.mockResolvedValueOnce({ ...response(), reportId: 'report-after-price-expansion' });
   await click('.scan-button');
+  expect(document.querySelectorAll('.receipt > ul .receipt-line')).toHaveLength(1);
+  expect(document.querySelectorAll('.other-prices .receipt-line')).toHaveLength(9);
+  expect(document.querySelectorAll('.other-prices .source-link')).toHaveLength(9);
+  expect(document.querySelector('.price-count')?.textContent).toBe('Showing 9 of 9 amounts');
+  expect(document.querySelectorAll('.other-prices .receipt-line')[4]).toBe(originalPrice);
+});
+
+async function c236ExpandedReport() {
+  const current = report.financialCommitments[0];
+  const findings = [...report.findings, ...Array.from({ length: 25 }, (_, index) => manualKeyboardFinding(index + 1))];
+  const other = Array.from({ length: 9 }, (_, index) => ({ ...current, id: `c236-other-${index}`, clearviewId: `c236-price-${index}`,
+    includedInTotals: false, label: `Future price ${index}`, exclusionReason: 'Future pricing is not a current fixed charge.' }));
+  report = { ...report, findings, financialCommitments: [current, ...other], summary: { ...report.summary, totalFindings: findings.length } };
+  await act(async () => { root.render(createElement(SidePanelApp, { key: 'c236-pagination' })); });
+  expect(document.querySelector('.finding,.other-prices')).toBeNull();
+  await click('.scan-button');
+  expect(document.querySelectorAll('.finding')).toHaveLength(12);
   expect(document.querySelectorAll('.other-prices .receipt-line')).toHaveLength(4);
+  await click('.show-more-findings');
+  await click('.show-more-prices');
+  expect(document.querySelectorAll('.finding')).toHaveLength(24);
+  expect(document.querySelectorAll('.other-prices .receipt-line')).toHaveLength(8);
+}
+
+it.each(['tab', 'url', 'document'] as const)('C236 resets both expanded lists when the Scan source %s changes', async change => {
+  await c236ExpandedReport();
+  const next = { id: change === 'tab' ? 2 : 1, windowId: 1, url: change === 'url' ? 'https://example.test/other' : 'https://example.test/checkout', title: 'Checkout' };
+  vi.mocked(chrome.tabs.query).mockResolvedValue([next]);
+  sendMessage.mockResolvedValueOnce({ ...response(), url: next.url, documentToken: change === 'document' ? 'document-2' : 'document-1', reportId: 'new-source-report' });
+  sendMessage.mockClear();
+  await click('.scan-button');
+  expect(sendMessage.mock.calls.map(([id, request]) => [id, request.action])).toEqual([[next.id, 'scan']]);
+  expect(document.querySelector('.error')).toBeNull();
+  expect(document.querySelectorAll('.finding')).toHaveLength(12);
+  expect(document.querySelectorAll('.other-prices .receipt-line')).toHaveLength(4);
+  expect(document.querySelector('.filters button[data-filter="all"]')?.getAttribute('aria-pressed')).toBe('true');
+});
+
+it.each([17, 0])('C236 renders only the fresh shorter report after a same-source Scan (%i findings)', async size => {
+  await c236ExpandedReport();
+  const oldFinding = document.querySelectorAll('.finding')[12];
+  const oldPrice = document.querySelectorAll('.other-prices .receipt-line')[4];
+  const findings = Array.from({ length: size }, (_, index) => manualKeyboardFinding(index + 101));
+  const prices = report.financialCommitments.filter(item => !item.includedInTotals).slice(0, size ? 6 : 0)
+    .map((item, index) => ({ ...item, id: `fresh-price-${index}`, clearviewId: `fresh-price-source-${index}`, label: `Updated future price ${index}` }));
+  report = { ...report, findings, financialCommitments: prices, summary: { ...report.summary, totalFindings: size, totalImmediateDue: 0, totalRecurringMonthly: 0 } };
+  sendMessage.mockResolvedValueOnce({ ...response(), reportId: 'shorter-report' });
+  await click('.scan-button');
+  expect(oldFinding.isConnected).toBe(false);
+  expect(oldPrice.isConnected).toBe(false);
+  expect.soft([...document.querySelectorAll('.finding blockquote')].map(node => node.textContent)).toEqual(findings.map(item => item.evidenceText));
+  expect.soft([...document.querySelectorAll('.other-prices .receipt-source-quote')].map(node => node.textContent)).toEqual(prices.map(item => item.label));
+  expect.soft(document.querySelectorAll('.finding')).toHaveLength(size);
+  expect.soft(document.querySelectorAll('.other-prices .receipt-line')).toHaveLength(prices.length);
+  expect.soft(document.querySelector('.show-more-findings,.show-more-prices')).toBeNull();
+});
+
+it('C236 still resets expanded lists after Apply and Restore and keeps financial consent off', async () => {
+  await c236ExpandedReport();
+  const original = report;
+  const financial = original.findings.find(item => item.ruleId === 'DP-001')!;
+  const selected = original.findings.filter(item => item.isAutoRepairable && item.ruleId !== 'DP-001').map(item => item.id);
+  await click('.safe-button');
+  expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')!.checked).toBe(false);
+  sendMessage.mockClear();
+  sendMessage.mockImplementation(async (_id: number, request: GuardRequest) => {
+    report = request.action === 'apply'
+      ? { ...original, safeModeActive: true, repairState: 'active', repairSummary: { applied: 1, nodes: 1, skipped: 0, conflicted: 0 } }
+      : original;
+    return response(request.action === 'apply'
+      ? { action: 'apply', applied: 1, appliedNodes: 1, skipped: 0, conflicted: 0 }
+      : { action: 'revert', restored: 1, conflicted: 0, detached: 0 });
+  });
+  await click('.apply-button');
+  expect(sendMessage.mock.calls[0][1]).toMatchObject({ action: 'apply', findingIds: selected });
+  expect(sendMessage.mock.calls[0][1].findingIds).not.toContain(financial.id);
+  expect(document.querySelector('#change-review')).toBeNull();
+  expect(document.querySelectorAll('.finding')).toHaveLength(12);
+  expect(document.querySelectorAll('.other-prices .receipt-line')).toHaveLength(4);
+  await click('.show-more-findings');
+  await click('.show-more-prices');
+  expect(document.querySelectorAll('.finding')).toHaveLength(24);
+  expect(document.querySelectorAll('.other-prices .receipt-line')).toHaveLength(8);
+  await click('.safe-button');
+  expect(sendMessage.mock.calls.map(([, request]) => request.action)).toEqual(['apply', 'revert']);
+  expect(document.querySelectorAll('.finding')).toHaveLength(12);
+  expect(document.querySelectorAll('.other-prices .receipt-line')).toHaveLength(4);
+  expect(document.querySelector<HTMLElement>('#change-review')!.hidden).toBe(true);
+  await click('.safe-button');
+  expect(document.querySelector<HTMLInputElement>('[data-rule="DP-001"] input')!.checked).toBe(false);
 });
 
 it.each(['stale', 'busy'] as const)('keeps keyboard focus with the newly revealed amount while source actions are %s', async state => {

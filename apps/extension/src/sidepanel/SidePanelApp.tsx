@@ -689,8 +689,16 @@ export function SidePanelApp() {
       if (action === 'revert' || !response.report.safeModeActive) setBefore(null);
       setResult(nextResult);
       if (action !== 'locate') {
-        setVisibleCount(PAGE_SIZE);
-        setVisiblePriceCount(PRICE_PAGE_SIZE);
+        const sameDocumentScan = action === 'scan' && result !== null
+          && result.tabId === current.id && current.id === confirmed.id
+          && result.url === current.url && current.url === confirmed.url && confirmed.url === response.url
+          && result.documentToken === response.documentToken;
+        // Keep the reader's expanded lists on this document. Each fresh report
+        // still resets the review and requires new consent for financial changes.
+        if (!sameDocumentScan) {
+          setVisibleCount(PAGE_SIZE);
+          setVisiblePriceCount(PRICE_PAGE_SIZE);
+        }
         setSelection(defaultSelection(response.report));
         setReviewOpen(false);
         focusAfterMutation.current = action === 'apply' || action === 'revert';
