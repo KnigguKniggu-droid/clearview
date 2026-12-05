@@ -1,0 +1,171 @@
+name: Encrypted ClearView capture pilot
+on:
+  workflow_dispatch:
+    inputs:
+      expected_capture_sha:
+        description: Exact reviewed capture workflow commit (40 lowercase hex)
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      EXPECTED_CAPTURE_SHA: ${{ inputs.expected_capture_sha }}
+      TRANSPORT_REVIEW_SHA256: 8b887bdd759ab3231ae0ece74b8fccf2aabe0a8553ea85e228043ef5f5e1b385
+      PREPARER_SHA256: bb2bcbde9cf2ffd4d8668fb64025afb4e6c17682a5422424ec629b322d3a9e1e
+      CLOSER_SHA256: e64b83c96ef6f50701c28ec3b17b2f66c8292007811da02a679a0cf2e8ea0a2b
+      PACKER_SHA256: c229868b1299801059cdf976837e6ecb51471d4f343e764043c8aa223927c347
+      PUBLIC_KEY_SHA256: e2763f119778dd65b029e9f0fe6b0f034d641284e4ef02116c90ae8ab5542a4e
+      RECIPIENT_FINGERPRINT: 8DAEC4144A570AF8931EE9980F12AE6BFD3356C3
+    steps:
+      - name: Check out exact capture source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Admit exact source, tools and build provider metadata
+        id: prepare
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          command -v python3 >/dev/null
+          command -v gpg >/dev/null
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import hashlib, os, pathlib, re, shutil, stat, sys
+          if sys.version_info < (3, 11):
+              raise SystemExit('PYTHON_VERSION_UNSUPPORTED')
+          expected = os.environ['EXPECTED_CAPTURE_SHA']
+          if not re.fullmatch(r'[a-f0-9]{40}', expected) or expected != os.environ['GITHUB_SHA']:
+              raise SystemExit('CAPTURE_SOURCE_MISMATCH')
+          for relative, key in (
+              ('tools/media-pilot/prepare_pilot.py', 'PREPARER_SHA256'),
+              ('tools/media-pilot/close_pilot.py', 'CLOSER_SHA256'),
+              ('tools/private-media/pack_media.py', 'PACKER_SHA256'),
+              ('tools/private-media/recipient.asc', 'PUBLIC_KEY_SHA256'),
+              ('tools/media-pilot/transport-review.json', 'TRANSPORT_REVIEW_SHA256'),
+          ):
+              pin = os.environ[key]
+              if not re.fullmatch(r'[a-f0-9]{64}', pin):
+                  raise SystemExit('REQUIRED_PIN_UNBOUND')
+              path = pathlib.Path(relative)
+              if any(p.is_symlink() for p in (path, *path.parents)):
+                  raise SystemExit('LINKED_INPUT')
+              info = path.stat()
+              if not stat.S_ISREG(info.st_mode) or not 0 < info.st_size <= 1048576:
+                  raise SystemExit('INPUT_SIZE_OR_TYPE')
+              if hashlib.sha256(path.read_bytes()).hexdigest() != pin:
+                  raise SystemExit('INPUT_PIN_MISMATCH')
+          gpg = pathlib.Path(shutil.which('gpg')).resolve(strict=True)
+          if not gpg.is_file() or any(c in str(gpg) for c in '\r\n'):
+              raise SystemExit('GPG_PATH_INVALID')
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as stream:
+              stream.write('gpg_path=' + str(gpg) + '\n')
+          PY
+          python3 tools/media-pilot/prepare_pilot.py metadata
+
+      - name: Download only the admitted raw build archive
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: '15901367252'
+          run-id: '47446613943'
+          repository: KnigguKniggu-droid/clearview
+          github-token: ${{ github.token }}
+          path: ${{ steps.prepare.outputs.download_dir }}
+          skip-decompress: true
+          digest-mismatch: error
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install capture dependencies without rebuilding product
+        run: npm ci
+      - name: Install owned Linux Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Verify every archived file and restore admitted web bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' "$PREPARER_SHA256" tools/media-pilot/prepare_pilot.py "$CLOSER_SHA256" tools/media-pilot/close_pilot.py "$PACKER_SHA256" tools/private-media/pack_media.py "$PUBLIC_KEY_SHA256" tools/private-media/recipient.asc | sha256sum --check --strict -
+          python3 tools/media-pilot/prepare_pilot.py extract
+
+      - name: Capture once and classify the closed receipt
+        id: capture
+        timeout-minutes: 5
+        shell: bash
+        env:
+          CLEARVIEW_MEDIA_PILOT_GO: '1'
+        run: |
+          set -euo pipefail
+          command -v xvfb-run >/dev/null
+          command -v timeout >/dev/null
+          printf '%s  %s\n' '103cb625afab2a706c47b6de0729554594459f30db4b7fc79e5a30beaa73b5f5' tools/media-pilot/capture-pilot.mjs | sha256sum --check --strict -
+          export CLEARVIEW_MEDIA_BINDINGS="$GITHUB_WORKSPACE/work/media-input/BINDINGS.json"
+          preview_pid=''
+          stop_preview() {
+            if [[ -n "$preview_pid" ]]; then
+              kill -TERM "$preview_pid" 2>/dev/null || true
+              for i in {1..20}; do
+                if ! kill -0 "$preview_pid" 2>/dev/null; then break; fi
+                sleep 0.1
+              done
+              if kill -0 "$preview_pid" 2>/dev/null; then kill -KILL "$preview_pid" 2>/dev/null || true; fi
+              wait "$preview_pid" 2>/dev/null || true
+              preview_pid=''
+            fi
+          }
+          trap stop_preview EXIT
+          node node_modules/vite/bin/vite.js preview apps/web-sandbox --host 127.0.0.1 --port 4173 --strictPort > work/media-input/preview.log 2>&1 &
+          preview_pid=$!
+          node --input-type=module -e 'let ready=false;for(let i=0;i<20;i++){try{const r=await fetch("http://127.0.0.1:4173/",{signal:AbortSignal.timeout(250)});if(r.ok){ready=true;break}}catch{}await new Promise(r=>setTimeout(r,250))}if(!ready)throw new Error("Owned preview unavailable")'
+          kill -0 "$preview_pid"
+          set +e
+          timeout --signal=TERM --kill-after=10s 270s xvfb-run -a node tools/media-pilot/capture-pilot.mjs > work/media-input/capture.log 2>&1
+          capture_exit=$?
+          set -e
+          stopped_pid=$preview_pid
+          stop_preview
+          python3 tools/media-pilot/close_pilot.py close --capture-exit "$capture_exit" --preview-pid "$stopped_pid"
+
+      - name: Encrypt the closed pilot, including a valid failed pilot
+        id: pack
+        if: ${{ success() && steps.capture.outputs.pack_eligible == 'true' }}
+        shell: bash
+        env:
+          CAPTURE_DIR: ${{ steps.capture.outputs.capture_dir }}
+          RECEIPT_SHA256: ${{ steps.capture.outputs.receipt_sha256 }}
+          PILOT_ROOT: ${{ steps.prepare.outputs.pilot_root }}
+          GPG_EXECUTABLE: ${{ steps.prepare.outputs.gpg_path }}
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' "$PACKER_SHA256" tools/private-media/pack_media.py "$PUBLIC_KEY_SHA256" tools/private-media/recipient.asc | sha256sum --check --strict -
+          python3 tools/private-media/pack_media.py \
+            --input-dir "$CAPTURE_DIR" --receipt-sha256 "$RECEIPT_SHA256" \
+            --public-key "$GITHUB_WORKSPACE/tools/private-media/recipient.asc" \
+            --public-key-sha256 "$PUBLIC_KEY_SHA256" --recipient-fingerprint "$RECIPIENT_FINGERPRINT" \
+            --gpg "$GPG_EXECUTABLE" --gpg-path-style native --output-dir "$PILOT_ROOT/packed"
+
+      - name: Upload only the encrypted pilot transport
+        if: ${{ success() && steps.pack.outcome == 'success' }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: clearview-media-pilot-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ steps.prepare.outputs.pilot_root }}/packed/public/media.tar.gpg
+            ${{ steps.prepare.outputs.pilot_root }}/packed/public/transport.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+          overwrite: false
+
+      - name: Preserve the actual capture result after encrypted upload
+        if: ${{ success() && steps.pack.outcome == 'success' }}
+        run: python3 tools/media-pilot/close_pilot.py final

@@ -1,0 +1,36 @@
+{
+  "schema": "clearview-media-transport-review-v1",
+  "status": "ROOT_REVIEWED_ENCRYPT_BEFORE_PUBLIC_ARTIFACT_UPLOAD",
+  "plaintextPublicUpload": false,
+  "publicRepositoryArtifactAccess": "readable by repository readers; ciphertext only",
+  "scope": "One root-admitted current-product native remote capture; not public video hosting",
+  "recipient": {
+    "fingerprint": "8DAEC4144A570AF8931EE9980F12AE6BFD3356C3",
+    "publicKeySha256": "e2763f119778dd65b029e9f0fe6b0f034d641284e4ef02116c90ae8ab5542a4e"
+  },
+  "packSha256": "c229868b1299801059cdf976837e6ecb51471d4f343e764043c8aa223927c347",
+  "decryptSha256": "142f980b8a6cd95144a1d3c547beffedeea9996696ea6b2735dfc8405d305ef4",
+  "unpackSha256": "880651d96bf16430f2a3837154f5a0a30329719e60845611f654c9344f562df5",
+  "syntheticProof": {
+    "runId": 47451790423,
+    "jobId": 145455155087,
+    "source": "1ef6b086efabee2a7817ca39a316df5f7df551e0",
+    "resultSha256": "7f675420d172ad4f283672c08d2104859b3356d037524069dd70dc85538d396d",
+    "status": "PASS_LINUX_TO_WINDOWS_SYNTHETIC_ENCRYPTED_TRANSFER"
+  },
+  "allowedPublicMembers": [
+    "media.tar.gpg",
+    "transport.json"
+  ],
+  "captureAcceptance": "PENDING_ACTUAL_CAPTURE_DECODE_AND_VISUAL_REVIEW",
+  "streamRetrievalSha256": "0fe46f91af321ecda485b7dbe5818341d97e15c9151312c6fe83a7087688cc4d",
+  "reviewedAt": "2026-12-05T00:15:03.726519+00:00",
+  "independentStreamReviewSha256": "4c3f96097a83f1e3dc29aaff50bb2b2249f0272e55ebbd8aa4746ff8a6c66daa",
+  "realStreamingIntegration": {
+    "status": "PASS_REAL_SMALL_ENCRYPTED_ARTIFACT_STREAMING_DOWNLOAD",
+    "artifactId": 15902840955,
+    "artifactBytes": 11156,
+    "receiptSha256": "fedbfa32c98eb11a679daa0206298136142cfab29fd78c63dc83838a2f156999"
+  },
+  "reviewScope": "Standard-crypto encrypted transport and bounded retrieval. The capture workflow and exact source receive separate root review before manual execution. This record is not a workflow execution authorization."
+}

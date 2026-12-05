@@ -1,0 +1,489 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
+import { readFileSync, writeFileSync, appendFileSync, mkdirSync, lstatSync, opendirSync, openSync, fstatSync, readSync, closeSync, constants } from 'node:fs';
+import { resolve, join, relative, sep, isAbsolute } from 'node:path';
+import { performance } from 'node:perf_hooks';
+
+// PRIVATE PILOT. Preparation does not authorize execution or publication.
+assert.equal(process.env.CI, 'true', 'Remote CI only');
+assert.equal(process.env.GITHUB_ACTIONS, 'true', 'Owned GitHub runner only');
+assert.equal(process.env.CLEARVIEW_MEDIA_PILOT_GO, '1', 'Explicit root admission required');
+const repo = resolve(process.env.GITHUB_WORKSPACE ?? '.');
+const bindingPath = resolve(process.env.CLEARVIEW_MEDIA_BINDINGS ?? 'MISSING_BINDINGS.json');
+const bindingBytes = readFileSync(bindingPath);
+const binding = JSON.parse(bindingBytes.toString('utf8'));
+const hash = value => createHash('sha256').update(value).digest('hex');
+assert.equal(binding.schema, 'clearview-media-pilot-v1');
+assert.match(binding.captureSourceRevision, /^[0-9a-f]{40}$/);
+assert.match(binding.productSourceRevision, /^[0-9a-f]{40}$/);
+assert.equal(process.env.GITHUB_SHA, binding.captureSourceRevision, 'Exact capture checkout binding');
+assert.equal(binding.url, 'http://127.0.0.1:4173/', 'Only the built-in workspace route');
+assert.equal(binding.sourceKind, 'built-in-medical-sample');
+assert.equal(binding.captureMethod, 'remote-owned-chromium-native-page-recording');
+assert.equal(binding.buildAdmission.status, 'ROOT_REVIEWED_EXACT_BUILD');
+assert.match(binding.buildAdmission.receiptSha256, /^[0-9a-f]{64}$/);
+assert.match(binding.buildAdmission.runId, /^\d+$/);
+assert.equal(binding.buildAdmission.sourceRevision, binding.productSourceRevision);
+assert.equal(binding.buildAdmission.currentRelease, true, 'Root must admit the current product build');
+assert.equal(binding.webDist, 'apps/web-sandbox/dist');
+const dist = resolve(repo, binding.webDist);
+function inventory(directory, expected) {
+  const keys = Object.keys(expected), directories = new Set();
+  assert(keys.length > 0 && keys.length <= 500, 'Admitted file count');
+  let admittedBytes = 0;
+  for (const key of keys) {
+    const parts = key.split('/'), file = expected[key];
+    assert(key.length <= 512 && parts.length <= 32 && !isAbsolute(key) && !key.includes('\\') && !key.includes('\0')
+      && parts.every(part => part && part !== '.' && part !== '..'), 'Safe admitted relative path');
+    assert(Number.isSafeInteger(file.bytes) && file.bytes >= 0 && file.bytes <= 32 * 1024 * 1024, 'Admitted file byte cap');
+    assert.match(file.sha256, /^[0-9a-f]{64}$/);
+    admittedBytes += file.bytes; assert(admittedBytes <= 64 * 1024 * 1024, 'Admitted build byte cap');
+    for (let index = 1; index < parts.length; index++) directories.add(parts.slice(0, index).join('/'));
+  }
+  assert(directories.size <= 1000, 'Admitted directory count');
+  const rootStat = lstatSync(directory);
+  assert(rootStat.isDirectory() && !rootStat.isSymbolicLink(), 'Regular build root');
+  const files = [], result = {};
+  let actualBytes = 0, entries = 0, directoryCount = 0;
+  function walk(folder) {
+    // Streaming enumeration rejects unexpected entries before descending or reading files.
+    const handle = opendirSync(folder);
+    try {
+      let entry;
+      while ((entry = handle.readSync()) !== null) {
+        entries++; assert(entries <= keys.length + directories.size, 'Actual entry count');
+        const path = join(folder, entry.name), key = relative(directory, path).split(sep).join('/');
+        assert(Object.hasOwn(expected, key) || directories.has(key), 'Unexpected build path');
+        const stat = lstatSync(path);
+        assert(!stat.isSymbolicLink(), 'No build symlinks');
+        if (stat.isDirectory()) {
+          assert(directories.has(key), 'Unexpected build directory');
+          directoryCount++; assert(directoryCount <= directories.size && directoryCount <= 1000, 'Actual directory count');
+          walk(path);
+        } else {
+          assert(stat.isFile() && Object.hasOwn(expected, key), 'Only admitted regular build files');
+          assert(Number.isSafeInteger(stat.size) && stat.size >= 0 && stat.size <= 32 * 1024 * 1024, 'Actual file byte cap');
+          assert.equal(stat.size, expected[key].bytes, 'Actual/admitted file size');
+          actualBytes += stat.size; assert(actualBytes <= 64 * 1024 * 1024 && actualBytes <= admittedBytes, 'Actual aggregate byte cap');
+          files.push({ path, key, stat }); assert(files.length <= keys.length && files.length <= 500, 'Actual file count');
+        }
+      }
+    } finally { handle.closeSync(); }
+  }
+  walk(directory);
+  assert.equal(files.length, keys.length, 'Every admitted file exists');
+  // Complete membership/count/stat admission happens before any content read.
+  for (const { path, key, stat } of files.sort((a, b) => a.key.localeCompare(b.key))) {
+    const fd = openSync(path, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0));
+    try {
+      const before = fstatSync(fd);
+      assert(before.isFile() && before.dev === stat.dev && before.ino === stat.ino && before.size === stat.size, 'Same admitted regular file');
+      const digest = createHash('sha256'), buffer = Buffer.allocUnsafe(64 * 1024);
+      let bytes = 0;
+      for (;;) {
+        const count = readSync(fd, buffer, 0, Math.min(buffer.length, stat.size - bytes + 1), null);
+        if (count === 0) break;
+        bytes += count; assert(bytes <= stat.size, 'File grew beyond admitted bytes');
+        digest.update(buffer.subarray(0, count));
+      }
+      const after = fstatSync(fd);
+      assert.equal(bytes, stat.size, 'Complete admitted file read');
+      assert(after.isFile() && after.dev === stat.dev && after.ino === stat.ino && after.size === stat.size, 'File remained bound while hashing');
+      result[key] = { bytes, sha256: digest.digest('hex') };
+    } finally { closeSync(fd); }
+  }
+  return result;
+}
+assert.deepEqual(inventory(dist, binding.webFiles), binding.webFiles, 'Root-admitted exact built bytes');
+const admissionPath = resolve(repo, binding.buildAdmission.receiptPath);
+const admissionRelative = relative(repo, admissionPath);
+assert(!admissionRelative.startsWith('..') && !isAbsolute(admissionRelative));
+assert.equal(hash(readFileSync(admissionPath)), binding.buildAdmission.receiptSha256);
+assert.equal(binding.artifactTransport.status, 'ROOT_REVIEWED_ENCRYPT_BEFORE_PUBLIC_ARTIFACT_UPLOAD');
+assert.equal(binding.artifactTransport.plaintextPublicUpload, false);
+assert.match(binding.artifactTransport.reviewReceiptSha256, /^[0-9a-f]{64}$/);
+const transportReviewPath = resolve(repo, binding.artifactTransport.reviewReceiptPath);
+const transportRelative = relative(repo, transportReviewPath);
+assert(!transportRelative.startsWith('..') && !isAbsolute(transportRelative));
+assert.equal(hash(readFileSync(transportReviewPath)), binding.artifactTransport.reviewReceiptSha256);
+const require = createRequire(join(repo, 'package.json'));
+const { chromium, expect } = require('@playwright/test');
+const outputRoot = resolve(repo, 'work/media-capture-pilot');
+mkdirSync(outputRoot, { recursive: true });
+const output = join(outputRoot, `${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}-${Date.now()}`);
+mkdirSync(output); // Exclusive run directory. Never overwrite an old take.
+const started = performance.now(), deadline = started + 180_000;
+const receipt = {
+  status: 'RUNNING', schema: 'clearview-media-pilot-v1', captureSourceRevision: binding.captureSourceRevision,
+  productSourceRevision: binding.productSourceRevision,
+  runId: process.env.GITHUB_RUN_ID, attempt: process.env.GITHUB_RUN_ATTEMPT,
+  bindingsSha256: hash(bindingBytes), buildAdmission: binding.buildAdmission,
+  artifactTransport: binding.artifactTransport,
+  scriptSha256: hash(readFileSync(import.meta.filename)), webFiles: binding.webFiles,
+  toolchain: { node: process.version, playwright: require('@playwright/test/package.json').version,
+    captureLockfileSha256: hash(readFileSync(join(repo, 'package-lock.json'))) },
+  url: binding.url, sourceKind: binding.sourceKind, method: binding.captureMethod,
+  viewportPlanned: { width: 960, height: 540, deviceScaleFactor: 2 },
+  originalPngRasterRequired: { width: 1920, height: 1080 },
+  decodedVideoRaster: 'UNKNOWN_PENDING_FFPROBE', captionClearance: 'PENDING_NO_OVERLAY_IN_PILOT',
+  native60fps: 'UNKNOWN_UNMEASURED', visualAcceptance: false, audioAcceptance: 'NOT_IN_SCOPE',
+  ownerChromeAcceptance: false, fullFilmAcceptance: false,
+  limits: { runMs: 180000, operationMs: 10000, streamBytes: 128 * 1024 * 1024,
+    screenshotCount: 18, screenshotBytesEach: 8 * 1024 * 1024, screenshotBytesTotal: 48 * 1024 * 1024,
+    traceSamples: 1500, traceBytes: 2 * 1024 * 1024, receiptBytes: 6 * 1024 * 1024, requests: 150 },
+  actions: [], views: [], traceSamples: 0, requests: [], responses: [], errors: [], cleanup: {},
+};
+function save() {
+  const bytes = Buffer.from(JSON.stringify(receipt, null, 2) + '\n');
+  assert(bytes.length <= receipt.limits.receiptBytes, 'Receipt byte cap');
+  writeFileSync(join(output, 'receipt.json'), bytes);
+}
+const stamp = () => ({ wallMs: Date.now(), elapsedMs: performance.now() - started });
+const sleep = ms => new Promise(done => setTimeout(done, ms));
+let fatalAsync = null;
+async function bounded(promise, label, ms = 10000, cleanup = false) {
+  const remaining = cleanup ? ms : Math.min(ms, deadline - performance.now());
+  assert(remaining > 0, `${label}: overall deadline`);
+  let timer;
+  try {
+    return await Promise.race([promise, new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error(`${label}: deadline; stop take, no subsequent action`)), remaining);
+    })]);
+  } finally { clearTimeout(timer); }
+}
+function healthy() {
+  if (fatalAsync) throw fatalAsync;
+  assert(performance.now() < deadline, 'Overall deadline');
+}
+let browser, context, page, cdp, sourceHandle, recording = false, traceStop = false, traceJob, responseCollectionSealed = false;
+const streams = new Set(), responseJobs = [];
+let screenshotBytes = 0, sourceBinding, original;
+async function launchOwnedBrowser(engine, remainingMs) {
+  assert(Number.isFinite(remainingMs) && remainingMs > 0, 'Finite positive native launch budget');
+  const timeout = Math.min(10000, Math.floor(remainingMs));
+  assert(timeout > 0, 'Native launch budget exhausted');
+  // Await the native timeout directly: never abandon ownership with an external race.
+  return await engine.launch({ headless: false, timeout });
+}
+function onResponse(response) {
+  if (responseCollectionSealed) { fatalAsync ??= new Error('Response received after verification sealed'); return; }
+  if (responseJobs.length >= receipt.limits.requests) { fatalAsync ??= new Error('Response count cap'); return; }
+  const row = { url: response.url(), status: 'VERIFYING', started: stamp() };
+  receipt.responses.push(row);
+  const job = (async () => {
+    try {
+      const url = new URL(response.url());
+      assert.equal(url.origin, new URL(binding.url).origin);
+      const key = url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname).slice(1);
+      row.path = key; row.httpStatus = response.status();
+      assert(Object.hasOwn(binding.webFiles, key), `Unbound served resource: ${key}`);
+      assert.equal(response.status(), 200);
+      const bytes = await bounded(response.body(), 'Verify actual served bytes');
+      row.bytes = bytes.length; row.sha256 = hash(bytes);
+      assert.equal(bytes.length, binding.webFiles[key].bytes); assert.equal(row.sha256, binding.webFiles[key].sha256);
+      row.status = 'VERIFIED';
+    } catch (error) {
+      row.status = 'FAILED'; row.error = { message: error.message, name: error.name };
+      fatalAsync ??= error;
+    } finally { row.finished = stamp(); }
+  })();
+  responseJobs.push(job);
+}
+async function sealResponseChecks() {
+  // The caller first closes the owned context/browser. No new jobs may then join.
+  responseCollectionSealed = true;
+  if (page) page.off('response', onResponse);
+  const record = { sealed: stamp(), jobs: responseJobs.length, records: receipt.responses.length, status: 'SETTLING' };
+  receipt.responseVerification = record;
+  try {
+    const results = await bounded(Promise.allSettled(responseJobs), 'Settle every served-byte verification', 12000, true);
+    record.jobOutcomes = results.map(result => result.status === 'fulfilled' ? { status: result.status }
+      : { status: result.status, reason: String(result.reason) });
+    assert.equal(record.records, record.jobs, 'One retained record per verification');
+    assert(results.every(result => result.status === 'fulfilled'), 'Response verification job rejected');
+    assert(receipt.responses.every(row => row.status === 'VERIFIED'), 'Every served response must verify');
+    record.status = 'ALL_SETTLED_AND_VERIFIED';
+  } catch (error) {
+    record.status = 'FAILED'; record.error = { message: error.message, name: error.name };
+    throw error;
+  } finally { record.finished = stamp(); }
+}
+async function state() {
+  const value = await bounded(page.evaluate(() => {
+    const root = document.querySelector('[data-testid="portal-root"]');
+    if (!root) throw new Error('Built-in source is absent');
+    return {
+      url: location.href, timeOrigin: performance.timeOrigin, readyState: document.readyState,
+      sourceMarkup: root.outerHTML,
+      inputs: Array.from(root.querySelectorAll('input')).map(e => ({
+        type: e.type, name: e.name, checked: e.checked, indeterminate: e.indeterminate,
+        value: e.value, attributes: Array.from(e.attributes).map(a => [a.name, a.value]).sort(),
+      })),
+      due: document.querySelector('[data-testid="receipt-due"]')?.textContent,
+      monthly: document.querySelector('[data-testid="receipt-monthly"]')?.textContent,
+      sourceDue: root.querySelector('.portal-total strong')?.textContent,
+      sourceMonthly: root.querySelector('[data-testid="portal-monthly"]')?.textContent,
+      paymentMessage: root.querySelector('.portal-message')?.textContent ?? null,
+      repairBadges: root.querySelectorAll('[data-clearview-badge]').length,
+      status: document.querySelector('#clearview-session-notice')?.textContent,
+      reviewChoices: Array.from(document.querySelectorAll('.repair-dialog input[type="checkbox"]')).map(e => ({
+        label: Array.from(e.labels ?? []).map(label => label.textContent).join(' '),
+        checked: e.checked, disabled: e.matches(':disabled'), financial: Boolean(e.closest('.choice-financial')),
+      })),
+    };
+  }), 'Read genuine source');
+  assert.equal(value.url, binding.url);
+  if (sourceBinding) {
+    assert.equal(value.timeOrigin, sourceBinding.timeOrigin, 'Original document retained');
+    assert(await bounded(sourceHandle.evaluate(e => e.isConnected && e === document.querySelector('[data-testid="portal-root"]')), 'Original source identity'));
+  }
+  assert(value.inputs.every(e => e.type === 'checkbox' || e.value === ''), 'No personal input values');
+  assert.equal(value.paymentMessage, null, 'Never activate payment');
+  return value;
+}
+function sourceOnly(value) {
+  const { sourceMarkup, inputs, due, monthly, sourceDue, sourceMonthly, paymentMessage, repairBadges } = value;
+  return { sourceMarkup, inputs, due, monthly, sourceDue, sourceMonthly, paymentMessage, repairBadges };
+}
+async function geometry(selector) {
+  return bounded(page.locator(selector).evaluateAll(nodes => {
+    if (!nodes.length) throw new Error('No logical capture region');
+    const regions = nodes.map(e => {
+      const r = e.getBoundingClientRect(), s = getComputedStyle(e);
+      let clip = { left: 0, top: 0, right: innerWidth, bottom: innerHeight };
+      const ancestors = [];
+      for (let p = e.parentElement; p; p = p.parentElement) {
+        const a = getComputedStyle(p), b = p.getBoundingClientRect();
+        if (/auto|scroll|hidden|clip/.test(a.overflowX + a.overflowY)) {
+          const box = { left: b.left + p.clientLeft, top: b.top + p.clientTop,
+            right: b.left + p.clientLeft + p.clientWidth, bottom: b.top + p.clientTop + p.clientHeight };
+          if (/auto|scroll|hidden|clip/.test(a.overflowX)) { clip.left = Math.max(clip.left, box.left); clip.right = Math.min(clip.right, box.right); }
+          if (/auto|scroll|hidden|clip/.test(a.overflowY)) { clip.top = Math.max(clip.top, box.top); clip.bottom = Math.min(clip.bottom, box.bottom); }
+          ancestors.push({ tag: p.tagName, className: p.className, rect: b.toJSON(), scrollTop: p.scrollTop, scrollLeft: p.scrollLeft });
+        }
+      }
+      const text = [];
+      for (const n of [e, ...e.querySelectorAll('*')]) {
+        if (!Array.from(n.childNodes).some(t => t.nodeType === Node.TEXT_NODE && t.textContent.trim())) continue;
+        const ns = getComputedStyle(n), nr = n.getBoundingClientRect();
+        if (ns.display === 'none' || ns.visibility !== 'visible' || !nr.width || !nr.height) continue;
+        text.push({ text: n.textContent.slice(0, 600), rect: nr.toJSON(), fontSize: ns.fontSize,
+          lineHeight: ns.lineHeight, fontFamily: ns.fontFamily, color: ns.color, background: ns.backgroundColor });
+      }
+      return { tag: e.tagName, className: e.className, text: e.textContent, rect: r.toJSON(), clip, ancestors,
+        fontSize: s.fontSize, textMetrics: text,
+        complete: r.width > 0 && r.height > 0 && r.left >= clip.left - .5 && r.top >= clip.top - .5 && r.right <= clip.right + .5 && r.bottom <= clip.bottom + .5 };
+    });
+    return { viewport: { width: innerWidth, height: innerHeight, dpr: devicePixelRatio }, scrollX, scrollY, regions };
+  }), 'Measure original logical regions');
+}
+async function frame(name, selector, holdMs = 4000, position = true) {
+  healthy();
+  if (position) {
+    receipt.actions.push({ name: 'Ordinary framing scroll', selector, ...stamp() });
+    await bounded(page.locator(selector).first().evaluate(e => e.scrollIntoView({ block: 'start', inline: 'nearest', behavior: 'smooth' })), 'Ordinary scroll');
+  }
+  let previous, stable = 0, measurement;
+  const samples = [], end = performance.now() + 3000;
+  while (performance.now() < end && samples.length < 30) {
+    measurement = await geometry(selector);
+    const key = JSON.stringify({ viewport: measurement.viewport, scrollX: measurement.scrollX, scrollY: measurement.scrollY,
+      boxes: measurement.regions.map(r => ({ rect: r.rect, clip: r.clip, ancestors: r.ancestors })) });
+    samples.push({ ...stamp(), geometrySha256: hash(key) });
+    stable = previous === key ? stable + 1 : 0;
+    previous = key;
+    if (stable >= 2) break;
+    await sleep(100);
+  }
+  const row = { name, selector, ...stamp(), geometry: measurement, settlement: samples, heldMsRequested: holdMs, acceptance: false };
+  receipt.views.push(row); save();
+  assert(receipt.views.length <= receipt.limits.screenshotCount);
+  row.sourceBeforeImage = await state();
+  const image = await bounded(cdp.send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false }), 'Original PNG');
+  const bytes = Buffer.from(image.data, 'base64');
+  assert(bytes.length <= receipt.limits.screenshotBytesEach);
+  screenshotBytes += bytes.length; assert(screenshotBytes <= receipt.limits.screenshotBytesTotal);
+  const file = `${String(receipt.views.length).padStart(2, '0')}-${name}.png`;
+  writeFileSync(join(output, file), bytes, { flag: 'wx' });
+  row.image = { file, bytes: bytes.length, sha256: hash(bytes), width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20), ...stamp() };
+  row.source = await state(); row.geometryAfterImage = await geometry(selector); save();
+  assert.deepEqual(sourceOnly(row.source), sourceOnly(row.sourceBeforeImage), 'Screenshot must not mutate source');
+  assert.deepEqual(row.geometryAfterImage, measurement, 'Native screenshot must not move or restyle the logical region');
+  assert.deepEqual(measurement.viewport, { width: 960, height: 540, dpr: 2 });
+  assert.equal(row.image.width, 1920); assert.equal(row.image.height, 1080);
+  assert(stable >= 2, 'No settled geometry within bounded observation');
+  assert(measurement.regions.every(r => r.complete), `${name}: required logical region clipped; keep evidence, stop pilot`);
+  row.originalPngPixelsPerCssPixel = row.image.width / measurement.viewport.width;
+  row.fontProjection = [1920, 1100, 640].map(width => ({ width,
+    minimumObservedTextPx: Math.min(...measurement.regions.flatMap(r => r.textMetrics.map(t => parseFloat(t.fontSize)))) * row.originalPngPixelsPerCssPixel * width / row.image.width,
+    acceptance: 'REQUIRES_ORIGINAL_PIXEL_REVIEW_NOT_A_CSS_FONT_SIZE_CERTIFICATION' }));
+  await bounded(sleep(holdMs), 'Genuine reading hold', holdMs + 1000);
+  row.holdEnded = stamp(); row.sourceAfterHold = await state();
+  assert.deepEqual(sourceOnly(row.sourceAfterHold), sourceOnly(row.source), 'Hold must not change source');
+  row.completeLogicalViewObserved = true; save();
+}
+async function action(name, locator, key = 'Enter') {
+  healthy();
+  const row = { name, key, before: await state(), started: stamp() };
+  receipt.actions.push(row); save();
+  healthy();
+  await bounded(locator.focus(), `${name}: focus`);
+  healthy();
+  await bounded(page.keyboard.press(key), `${name}: actual keyboard action`);
+  row.finished = stamp(); save();
+}
+async function trace() {
+  const file = join(output, 'motion-observations.jsonl');
+  writeFileSync(file, '', { flag: 'wx' }); let bytes = 0;
+  while (!traceStop) {
+    if (receipt.traceSamples >= receipt.limits.traceSamples) throw new Error('Trace sample cap');
+    const sample = await bounded(page.evaluate(() => ({ wallMs: Date.now(), performanceMs: performance.now(), timeOrigin: performance.timeOrigin,
+      scrollY, portalScroll: document.querySelector('.portal-viewport')?.scrollTop,
+      assistantScroll: document.querySelector('.hud-scroll')?.scrollTop, dialogScroll: document.querySelector('dialog[open]')?.scrollTop ?? null,
+      sourceChecked: document.querySelector('.portal input[type="checkbox"]')?.checked,
+      proposedChoice: document.querySelector('.choice-financial input')?.checked ?? null,
+      monthly: document.querySelector('[data-testid="receipt-monthly"]')?.textContent,
+      sourceMonthly: document.querySelector('[data-testid="portal-monthly"]')?.textContent,
+    })), 'Read-only motion observation');
+    const line = JSON.stringify({ received: stamp(), sample }) + '\n';
+    bytes += Buffer.byteLength(line); assert(bytes <= receipt.limits.traceBytes);
+    appendFileSync(file, line); receipt.traceSamples++;
+    await sleep(100);
+  }
+  receipt.motionObservationFile = { file: 'motion-observations.jsonl', bytes, sha256: hash(readFileSync(file)),
+    meaning: 'Observed DOM/browser times, NOT encoded frame PTS or measured native cadence' };
+}
+async function drain(handle) {
+  const file = join(output, 'native-recording.bin');
+  writeFileSync(file, '', { flag: 'wx' });
+  const record = { file: 'native-recording.bin', chunks: [], bytes: 0, eof: false, started: stamp() };
+  receipt.recording = record; save();
+  const end = performance.now() + 30000;
+  for (let index = 0; index < 256 && performance.now() < end; index++) {
+    const chunk = await bounded(cdp.send('IO.read', { handle, size: 1024 * 1024 }), 'Native stream read', Math.min(10000, end - performance.now()), true);
+    const bytes = Buffer.from(chunk.data, chunk.base64Encoded ? 'base64' : 'utf8');
+    assert(record.bytes + bytes.length <= receipt.limits.streamBytes, 'Native stream cap');
+    appendFileSync(file, bytes); record.bytes += bytes.length;
+    record.chunks.push({ bytes: bytes.length, eof: Boolean(chunk.eof), ...stamp() });
+    if (chunk.eof) { record.eof = true; break; }
+    if (!bytes.length) await sleep(20);
+  }
+  record.sha256 = hash(readFileSync(file)); record.finished = stamp(); save();
+  assert(record.eof && record.bytes > 0, 'Complete nonempty original native stream required');
+}
+
+save();
+try {
+  receipt.nativeLaunchBudgetMs = Math.min(10000, Math.floor(deadline - performance.now()));
+  browser = await launchOwnedBrowser(chromium, receipt.nativeLaunchBudgetMs);
+  context = await bounded(browser.newContext({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 2,
+    locale: 'en-US', timezoneId: 'America/Chicago' }), 'Create isolated development capture context');
+  page = await context.newPage(); page.setDefaultTimeout(10000); page.setDefaultNavigationTimeout(20000);
+  page.on('pageerror', error => { fatalAsync ??= error; receipt.errors.push({ kind: 'pageerror', message: error.message }); });
+  page.on('request', request => {
+    if (receipt.requests.length >= receipt.limits.requests) { fatalAsync ??= new Error('Request count cap'); return; }
+    const row = { method: request.method(), url: request.url(), ...stamp() };
+    receipt.requests.push(row);
+    if (row.method !== 'GET' || new URL(row.url).origin !== new URL(binding.url).origin) fatalAsync ??= new Error('Unexpected request; no further capture actions');
+  });
+  page.on('response', onResponse);
+  cdp = await context.newCDPSession(page);
+  receipt.browserVersion = await bounded(cdp.send('Browser.getVersion'), 'Actual browser version');
+  try { receipt.browserCommandLine = await bounded(cdp.send('Browser.getBrowserCommandLine'), 'Actual browser flags'); }
+  catch (error) { receipt.browserCommandLine = { unavailable: error.message }; }
+  const response = await bounded(page.goto(binding.url, { waitUntil: 'load' }), 'One navigation', 20000);
+  assert.equal(response.status(), 200);
+  await bounded(page.evaluate(async () => { await document.fonts.ready; }), 'Actual font readiness');
+  await expect(page.getByTestId('scenario-medical')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
+  await expect(page.getByTestId('safe-toggle')).toBeEnabled();
+  await Promise.all(responseJobs); healthy();
+  sourceHandle = await page.getByTestId('portal-root').elementHandle();
+  sourceBinding = await state(); original = sourceOnly(sourceBinding); receipt.initialSource = sourceBinding;
+  assert.equal(original.due, '$334.00'); assert.equal(original.sourceDue, '$334.00');
+  assert.equal(original.sourceMonthly, '$29.99/mo');
+  assert.equal(original.inputs.filter(e => e.type === 'checkbox').length, 1);
+  assert(original.inputs.find(e => e.type === 'checkbox').checked);
+  receipt.startParameters = { audio: false, maxWidth: 1920, maxHeight: 1080, frameRate: 60, captureArea: 'target' };
+  receipt.startCall = { before: stamp() }; save();
+  let start;
+  try { start = await bounded(cdp.send('Page.startScreenRecording', receipt.startParameters), 'Native page recorder start'); }
+  catch (error) { receipt.nativeApiStatus = 'UNAVAILABLE_OR_START_FAILED'; throw error; }
+  recording = true;
+  assert.equal(typeof start.stream, 'string', 'Native recorder must return an actual stream');
+  streams.add(start.stream); receipt.startCall.after = stamp(); receipt.nativeApiStatus = 'STARTED_NOT_YET_DECODED';
+  traceJob = trace().catch(error => { fatalAsync ??= error; });
+  await frame('sample-context', '.workspace-toolbar', 3000, false);
+  await action('Explicit rescan of built-in medical sample', page.getByRole('button', { name: 'Rescan portal', exact: true }));
+  await expect(page.locator('#clearview-session-notice')).toContainText('Scan updated.');
+  assert.deepEqual(sourceOnly(await state()), original, 'Scan is read-only apart from already-present stable source IDs');
+  await frame('review-summary', '.protection-card', 5000);
+  await frame('identified-totals-and-limits', '.receipt-heading, .receipt-scope, .receipt-totals', 6000);
+  const sourceBill = '[data-testid="portal-root"] .portal-section:last-of-type';
+  await frame('original-source-bill', sourceBill, 5000);
+  await action('Open real review', page.getByTestId('safe-toggle'));
+  const dialog = page.getByRole('dialog', { name: 'Choose what ClearView changes.' });
+  await expect(dialog).toBeVisible();
+  const choice = dialog.getByRole('checkbox', { name: /^Uncheck selected add-on/ });
+  await expect(choice).not.toBeChecked(); assert.deepEqual(sourceOnly(await state()), original);
+  await frame('review-explanation', '.repair-dialog h2, .dialog-intro', 6500);
+  await frame('financial-choice-off-and-limits', '.choice-financial', 6500);
+  await action('Explicit opt-in to uncheck the sample membership', choice, 'Space');
+  await expect(choice).toBeChecked(); assert.deepEqual(sourceOnly(await state()), original, 'Review choice must not mutate source');
+  await frame('financial-choice-on-and-limits', '.choice-financial', 3500, false);
+  await frame('apply-command-and-scope', '.dialog-actions', 3000);
+  await action('Apply selected changes', dialog.getByRole('button', { name: 'Apply Selected Changes', exact: true }));
+  await expect(page.getByRole('button', { name: 'Restore Original Page', exact: true })).toBeVisible();
+  await expect(page.getByTestId('receipt-monthly')).toHaveText('$0.00');
+  await expect(page.locator('#page-review-title')).toHaveText('Your selected changes are applied.');
+  await expect(page.locator('#clearview-session-notice')).toHaveText(/^\d+ page elements changed\. 0 actions skipped\. 0 conflicts\.$/);
+  const applied = await state(); receipt.appliedSource = applied;
+  assert.equal(applied.due, '$334.00'); assert.equal(applied.sourceDue, '$334.00');
+  assert.equal(applied.sourceMonthly, '$0.00/mo'); assert.equal(applied.inputs.find(e => e.type === 'checkbox').checked, false);
+  assert.notEqual(applied.sourceMarkup, original.sourceMarkup); assert(applied.repairBadges > 0);
+  await frame('applied-result-and-qualifications', '.protection-card.is-protected', 8000);
+  await frame('applied-source-bill', sourceBill, 5000);
+  await frame('applied-totals-and-limits', '.receipt-heading, .receipt-scope, .receipt-totals, .receipt-change', 6500);
+  await frame('restore-command-and-limits', '.protection-card.is-protected', 4000);
+  await action('Restore this source', page.getByRole('button', { name: 'Restore Original Page', exact: true }));
+  await expect(page.getByTestId('receipt-monthly')).toHaveText('$29.99');
+  receipt.restoredSource = await state(); assert.deepEqual(sourceOnly(receipt.restoredSource), original, 'Exact source properties and markup restored');
+  await frame('restored-result', '.protection-card', 4000);
+  await frame('restored-source-bill', sourceBill, 4000);
+  receipt.flowAssertionsPassed = true;
+  healthy();
+  receipt.status = 'FLOW_COMPLETE_CLEANUP_PENDING';
+} catch (error) {
+  receipt.status = 'FAILED_PILOT'; receipt.failure = { message: error.message, stack: error.stack, ...stamp() };
+  process.exitCode = 1;
+} finally {
+  traceStop = true;
+  if (traceJob) try { await bounded(traceJob, 'Stop read-only trace', 12000, true); } catch (error) { receipt.cleanup.traceError = error.message; }
+  if (recording) {
+    try {
+      receipt.stopCall = { before: stamp() };
+      const stop = await bounded(cdp.send('Page.stopScreenRecording'), 'Stop native recording once', 10000, true);
+      recording = false; assert.equal(typeof stop.stream, 'string'); streams.add(stop.stream); receipt.stopCall.after = stamp();
+      await drain(stop.stream);
+    } catch (error) { receipt.cleanup.recordingError = error.message; }
+  }
+  for (const handle of streams) {
+    try { await bounded(cdp.send('IO.close', { handle }), 'Close owned stream', 3000, true); }
+    catch (error) { (receipt.cleanup.streamErrors ??= []).push(error.message); }
+  }
+  if (context) try { await bounded(context.close(), 'Close owned context', 5000, true); receipt.cleanup.contextClosed = true; }
+  catch (error) { receipt.cleanup.contextError = error.message; }
+  if (browser) try { await bounded(browser.close(), 'Close owned browser', 5000, true); receipt.cleanup.browserClosed = true; }
+  catch (error) { receipt.cleanup.browserError = error.message; }
+  try { await sealResponseChecks(); receipt.cleanup.responseChecksSealed = true; }
+  catch (error) { receipt.cleanup.responseVerificationError = error.message; }
+  try { assert.deepEqual(inventory(dist, binding.webFiles), binding.webFiles); receipt.cleanup.buildUnchanged = true; }
+  catch (error) { receipt.cleanup.buildError = error.message; }
+  if (fatalAsync || Object.keys(receipt.cleanup).some(key => /error/i.test(key)) || !receipt.recording?.eof
+    || receipt.responseVerification?.status !== 'ALL_SETTLED_AND_VERIFIED') {
+    receipt.status = 'FAILED_PILOT'; receipt.asyncFailure = fatalAsync?.message ?? null; process.exitCode = 1;
+  } else if (receipt.flowAssertionsPassed && receipt.status !== 'FAILED_PILOT') receipt.status = 'CAPTURED_PENDING_DECODE_AND_VISUAL_REVIEW';
+  receipt.finished = stamp(); save();
+  console.log(JSON.stringify({ status: receipt.status, output, native60fps: receipt.native60fps, visualAcceptance: false }));
+}
