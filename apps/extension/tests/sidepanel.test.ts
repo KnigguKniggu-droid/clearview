@@ -1998,6 +1998,101 @@ it.each(['apply', 'revert'] as const)('keeps a known pre-dispatch %s lookup fail
   expect(document.querySelector<HTMLButtonElement>(action === 'apply' ? '.apply-button' : '.safe-button')?.disabled).toBe(false);
 });
 
+async function pendingMutationLookup(action: 'apply' | 'revert', bound = false) {
+  if (bound) {
+    window.history.replaceState(null, '', '/?targetTabId=17');
+    chrome.tabs.get = vi.fn().mockResolvedValue({ id: 17, windowId: 1, url: 'https://example.test/checkout', title: 'Checkout' });
+    await act(async () => { root.render(createElement(SidePanelApp, { key: 'c234-bound-mutation-' + action })); });
+    await click('.scan-button');
+  }
+  if (action === 'revert') await applyResult();
+  else {
+    await click('.safe-button');
+    await click('[data-rule="DP-001"] input');
+  }
+  const selector = action === 'apply' ? '.apply-button' : '.safe-button';
+  const trigger = document.querySelector<HTMLButtonElement>(selector)!;
+  const retained = {
+    summary: document.querySelector('#summary-title')?.textContent,
+    totals: document.querySelector('.totals')?.textContent,
+    operation: document.querySelector('.operation-result')?.textContent,
+    choices: [...document.querySelectorAll<HTMLInputElement>('#change-review input')].map(input => input.checked),
+  };
+  sendMessage.mockClear();
+  vi.mocked(chrome.scripting.executeScript).mockClear();
+  let fail!: (reason: Error) => void;
+  if (bound) vi.mocked(chrome.tabs.get).mockImplementationOnce(() => new Promise<chrome.tabs.Tab>((_resolve, reject) => { fail = reject; }));
+  else vi.mocked(chrome.tabs.query).mockImplementationOnce(() => new Promise<chrome.tabs.Tab[]>((_resolve, reject) => { fail = reject; }));
+  trigger.focus();
+  await click(selector);
+  expect(trigger.disabled).toBe(true);
+  expect(sendMessage).not.toHaveBeenCalled();
+  focusDocumentBody();
+  return { trigger, selector, retained, fail };
+}
+
+for (const action of ['apply', 'revert'] as const) it.each([false, true])('C234 pre-dispatch ' + action + ' failure restores the exact retained trigger (bound=%s)', async bound => {
+  const { trigger, selector, retained, fail } = await pendingMutationLookup(action, bound);
+  await act(async () => { fail(new Error('Page lookup failed.')); });
+  expect(document.activeElement).toBe(trigger);
+  expect(document.querySelector(selector)).toBe(trigger);
+  expect(trigger.isConnected).toBe(true);
+  expect(trigger.disabled).toBe(false);
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(chrome.scripting.executeScript).not.toHaveBeenCalled();
+  expect(document.querySelector('.error')?.textContent).toContain(bound ? 'could not reach the original page' : 'Page lookup failed.');
+  expect(document.querySelector('.recovery-scan')).toBeNull();
+  expect(document.querySelector('#summary-title')?.textContent).toBe(retained.summary);
+  expect(document.querySelector('.totals')?.textContent).toBe(retained.totals);
+  expect(document.querySelector('.operation-result')?.textContent).toBe(retained.operation);
+  expect([...document.querySelectorAll<HTMLInputElement>('#change-review input')].map(input => input.checked)).toEqual(retained.choices);
+});
+
+for (const action of ['apply', 'revert'] as const) it.each(['help', 'Tab', 'PageDown', 'wheel', 'window blur', 'outside pointer'] as const)('C234 pre-dispatch ' + action + ' failure respects newer attention via %s', async movement => {
+  const { trigger, fail } = await pendingMutationLookup(action);
+  const help = document.querySelector<HTMLElement>('.how-to-help summary')!;
+  if (movement === 'help') help.focus();
+  else if (movement === 'Tab' || movement === 'PageDown') document.body.dispatchEvent(new KeyboardEvent('keydown', { key: movement, bubbles: true }));
+  else if (movement === 'wheel') document.body.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, bubbles: true }));
+  else if (movement === 'window blur') window.dispatchEvent(new Event('blur'));
+  else help.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+  await act(async () => { fail(new Error('Page lookup failed.')); });
+  expect(document.activeElement).toBe(movement === 'help' ? help : document.body);
+  expect(trigger.disabled).toBe(false);
+  expect(sendMessage).not.toHaveBeenCalled();
+  expect(document.querySelector('.error')?.textContent).toBe('Page lookup failed.');
+});
+
+it.each(['apply', 'revert'] as const)('C234 pre-dispatch %s failure cannot recover a trigger from a superseded source', async action => {
+  const { trigger, fail } = await pendingMutationLookup(action);
+  const updated = vi.mocked(chrome.tabs.onUpdated.addListener).mock.calls.at(-1)![0];
+  await act(async () => { updated(1, { status: 'loading' }, {} as chrome.tabs.Tab); });
+  expect(trigger.isConnected).toBe(false);
+  await act(async () => { fail(new Error('Old page lookup failed.')); });
+  expect(document.activeElement).not.toBe(trigger);
+  expect(document.querySelector('#summary-title')).toBeNull();
+  expect(document.querySelector('.error')).toBeNull();
+  expect(sendMessage).not.toHaveBeenCalled();
+});
+
+it.each(['apply', 'revert'] as const)('C234 pre-dispatch %s timeout keeps stale recovery and ignores a late rejection', async action => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  const { fail } = await pendingMutationLookup(action);
+  await act(async () => { await vi.advanceTimersByTimeAsync(15001); });
+  const recovery = document.querySelector<HTMLButtonElement>('.recovery-scan');
+  expect(recovery).not.toBeNull();
+  expect(document.activeElement).toBe(recovery);
+  expect(recovery?.textContent).toBe('Scan this page again');
+  expect(document.querySelector('#summary-title')?.textContent).toBe('Previous scan — rescan needed');
+  const error = document.querySelector('.error')?.textContent;
+  expect(error).toContain('did not respond');
+  expect(sendMessage).not.toHaveBeenCalled();
+  await act(async () => { fail(new Error('Late lookup failure.')); });
+  expect(document.querySelector('.error')?.textContent).toBe(error);
+  expect(document.activeElement).toBe(recovery);
+  expect(sendMessage).not.toHaveBeenCalled();
+});
+
 async function pendingRestore() {
   const original = report;
   await applyResult();

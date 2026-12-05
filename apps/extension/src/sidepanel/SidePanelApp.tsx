@@ -17,6 +17,7 @@ type PendingRetryFocus = Omit<PendingFocus, 'requestEpoch'> & { requestEpoch: nu
 type PendingLocate = PendingFocus & { targetTabId: number; activating: boolean };
 type LocateSource = (id: string, trigger: HTMLButtonElement, context?: { commitmentId: string }) => void;
 type ReportState = { tabId: number; documentToken: string; reportId: string; url: string; report: AuditReport; pageLoading: boolean; selectedMonthlyOptionIds: string[] };
+type PendingMutationFocus = PendingFocus & { result: ReportState | null; failedBeforeDispatch?: boolean };
 type PendingExportReveal = PendingFocus & { result: ReportState; attempt: number; message: string };
 type LocateError = { message: string; pending: PendingLocate; result: ReportState };
 type LocateFeedbackProps = { locateError: LocateError | null; errorMessage: RefObject<HTMLParagraphElement | null> };
@@ -274,7 +275,7 @@ export function SidePanelApp() {
   const summaryTitle = useRef<HTMLHeadingElement>(null);
   const recoveryFocus = useRef<PendingFocus | null>(null);
   const sourceLookupFocus = useRef<PendingSourceLookupFocus | null>(null);
-  const mutationFocus = useRef<PendingFocus | null>(null);
+  const mutationFocus = useRef<PendingMutationFocus | null>(null);
   const locateFocus = useRef<PendingLocate | null>(null);
   const failedLocateFocus = useRef<PendingLocate | null>(null);
   const errorMessage = useRef<HTMLParagraphElement>(null);
@@ -354,7 +355,7 @@ export function SidePanelApp() {
   }
   function changeFromButton(action: 'apply' | 'revert', trigger: HTMLButtonElement) {
     if (busy) return;
-    mutationFocus.current = { requestEpoch: epoch.current + 1, trigger, cancelled: document.activeElement !== trigger };
+    mutationFocus.current = { requestEpoch: epoch.current + 1, trigger, cancelled: document.activeElement !== trigger, result };
     void run(action);
   }
   useEffect(() => {
@@ -425,17 +426,19 @@ export function SidePanelApp() {
     const succeeded = focusAfterMutation.current;
     mutationFocus.current = null;
     focusAfterMutation.current = false;
-    if ((!succeeded && !stale) || !pending || pending.cancelled || pending.requestEpoch !== epoch.current) return;
+    const retryOriginal = pending?.failedBeforeDispatch === true && pending.result !== null && pending.result === result && !stale && error !== '';
+    if ((!succeeded && !stale && !retryOriginal) || !pending || pending.cancelled || pending.requestEpoch !== epoch.current) return;
     const focused = document.activeElement;
     if (focused !== pending.trigger && focused !== document.body && focused !== document.documentElement) return;
-    const target = stale ? recoveryAction.current ?? scanAction.current
+    const target = retryOriginal ? (pending.trigger.isConnected && !pending.trigger.disabled ? pending.trigger : null)
+      : stale ? recoveryAction.current ?? scanAction.current
       : primaryAction.current && !primaryAction.current.disabled ? primaryAction.current : summaryTitle.current;
     if (target) {
       target.focus();
       // Native focus can expose the control while clipping its 3px + 3px outline.
       if (document.activeElement === target) revealLocalFeedback(target, target, false, 6);
     }
-  }, [busy, result, stale]);
+  }, [busy, result, stale, error]);
   useEffect(() => {
     const pending = sourceLookupFocus.current;
     if (!pending) return;
@@ -710,7 +713,12 @@ export function SidePanelApp() {
           } else if (recoverableLocateFailure && result && pending?.requestEpoch === requestEpoch && pending.trigger.isConnected) {
             failedLocateFocus.current = pending;
             setLocateError({ message: friendlyError(failure), pending, result });
-          } else setError(friendlyError(failure));
+          } else {
+            const pendingMutation = mutationFocus.current;
+            // Only a known failure before dispatch may restore the original action's focus.
+            if (!mutationDispatched && (action === 'apply' || action === 'revert') && pendingMutation?.requestEpoch === requestEpoch) pendingMutation.failedBeforeDispatch = true;
+            setError(friendlyError(failure));
+          }
         }
       }
     } finally {
