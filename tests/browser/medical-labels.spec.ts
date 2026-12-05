@@ -103,7 +103,9 @@ for (const width of [320, 1440]) {
         await card.getByRole('checkbox').check();
         await card.locator('q').scrollIntoViewIfNeeded();
         await expect(card.locator('q')).toBeInViewport();
-        await page.screenshot({ path: testInfo.outputPath(`medical-label-review-${field.image}.png`) });
+        expect(await sourceState()).toEqual(original);
+        await page.screenshot({ path: testInfo.outputPath(`medical-label-review-${field.image}.png`), caret: 'initial' });
+        expect(await sourceState()).toEqual(original);
         await expect(portal.locator(`input[name="${field.name}"]`)).not.toHaveAttribute('aria-label');
       }
       await expect(review.locator('input[type="checkbox"]:checked')).toHaveCount(2);
