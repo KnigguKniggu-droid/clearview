@@ -1,43 +1,37 @@
-# Current release — keep expanded findings while Scan finishes
+# Current release — clearer extension installation and updates
 
-Source [`223d4170`](https://github.com/KnigguKniggu-droid/clearview/commit/223d4170f9a22d03e163b2f381e666281fd688fd) is deployed at [ClearView](https://clearview-brown.vercel.app/). Vercel deployment `dpl_7qPPZze4PGsZTZph7nAnNA3dbipV` is READY production, with provider URL [clearview-8j932ap3k](https://clearview-8j932ap3k-kartikeya-lathi.vercel.app). Public HTTP/package checks matched **40 files, eight routes and three expected 404s** at **13:10:05 UTC on December 5, 2026**. See [C236 release evidence](evidence/goal-cycle-236/release.json).
+Source [`3e79020d`](https://github.com/KnigguKniggu-droid/clearview/commit/3e79020d0121ea1a9dbd86e54d79e07df5c6eeec) is deployed at [ClearView](https://clearview-brown.vercel.app/). Vercel deployment `dpl_9c6zMKh6GBZ2kuE4NizPAXuRVJi6` is READY production. Public HTTP/package checks matched **42 files, eight routes and three expected 404s**. See [C237 release evidence](evidence/goal-cycle-237/release.json).
 
 ## What changed
 
-A Scan on the same page now keeps the expanded findings and “Other prices” lists open. ClearView refreshes the report while retaining the number of rows the reader chose to show. The tab, URL and document token must still match. Source changes reset the lists. Reading-position recovery continues to track original visible text and respect later user input.
+The extension now links directly to the [update guide](https://clearview-brown.vercel.app/?view=install&setup=update). It opens and focuses the update instructions before the first-install steps. Download metadata and copy completion do not reopen the disclosure or take focus back. The guide distinguishes matching, mismatched and unavailable build identifiers. It explains how to identify the loaded folder and how to recover when the folder or installed copy is unclear.
 
-Display preferences remain separate from consent. Every refreshed report closes the change review and resets its selections. Optional financial removals remain off until the user selects them. Warm Civic Daylight, exact source binding and conflict-aware Restore remain in place.
-
-The native baseline exposed a concrete failure: Scan reduced 24 rendered findings to 12 and removed finding 13 from the page, although the fresh report still contained it. In the candidate, the same original finding-13 node remains connected, with 24 findings before and after Scan. Its three original text anchors move **0.59375 px vertically and 0 px horizontally**. Finding 2 also remains connected, within **0.40625 px**. Both meet the unchanged 2 px tolerance. Independent review checked the measurements and actual before/after images.
-
-These lower-report cases use a nonfinancial fixture. They establish reading continuity for the measured findings, not financial consent or the geometry of “Other prices” rows.
+The guide keeps the same-folder replacement and Chrome Reload steps explicit. It warns that Reload can end an active repair session. It asks the reader to refresh the target page and scan again after confirming the new build. Chrome command text is 16 px. Financial changes still require explicit selection; downloading or scanning never selects them.
 
 ## Verification
 
-[Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47521873540), job `145679805105`, passed **all 29 steps**:
+[Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47525352241), job `145690599865`, passed all 29 steps:
 
-- **1,671 workspace tests:** 945 analyzer, 68 reporting, 553 extension and 105 web tests.
-- **250 deployment tests** and **196 browser E2E tests**.
-- **24 native focus cases** and **two native lower-report reading cases**, recorded separately from the E2E count.
+- **1,675 workspace tests:** 945 analyzer, 68 reporting, 553 extension and 109 web.
+- **250 deployment tests** and **197 browser E2E tests**.
+- **24 native focus cases** and **two native report-reading cases**, counted separately.
 
-Repeated analyzer coverage execution is not added to these totals. The native suites use the actual unpacked extension in controlled Chromium. The focus cases cover retained and moved attention during Scan/Rescan and one-shot lookup failures before Apply/Restore dispatch. The separate medical cases retain populated choices and totals and verify optional financial changes stay off. All 26 native cases and cleanup checks passed.
+The first candidate failed because command text was below 16 px. The corrected candidate passed. Four-width onboarding screenshots and independent review found no scoped blocker. The published update route was also checked in the native in-app browser: correct build, initial disclosure focus, Return to collapse, Space to expand and retained focus. This is a scoped browser observation, not full accessibility certification.
 
-The [first candidate CI failure](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47521452728) remains recorded. An obsolete browser assertion expected Rescan to collapse the expanded list. The assertion was updated to require retained rows, with an explicit filter reset before the independent pagination check. The later exact-source run above passed. Native focus and reading steps were skipped in the failed run; they are not counted as observed there.
+A separate [controlled same-folder update](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47529231467) passed 31 checks and three keyboard adapter tests. It replaced the admitted C235 build with C237, activated the actual Chrome settings Reload control, retained one extension ID and folder, showed the new build and performed a genuine fresh Scan after page refresh. Medical source choices and $334.00/$29.99 totals remained unchanged. Optional financial changes stayed unselected. Browser/server cleanup passed.
 
-The release uses the successful CI artifact. Four stable text assets retain explicitly checked newline-equivalent predecessor bytes; compiled runtime and extension files remain CI-exact. Local and public HTTP gates verified package bytes and staged files. The addressed C235 package remains available. These gates do not establish native current/predecessor-document interaction on the public site.
+That update test explicitly activated the measured panel target when native focus was absent. This is test setup; automatic toolbar focus remains unproven. The observed predecessor was C235, not a direct C236-to-C237 transition. Earlier failures remain recorded. Source comparisons exclude scanner identity-marker bookkeeping.
 
-## Install or update the extension
+## Install or update
 
-Build **cv-f0abf6d3f39cce30** is available from the [installation guide](https://clearview-brown.vercel.app/?view=install) and [extension ZIP](https://clearview-brown.vercel.app/downloads/clearview-extension.zip).
+Build **cv-6c01123409f543aa** is available in the [installation guide](https://clearview-brown.vercel.app/?view=install) and [extension ZIP](https://clearview-brown.vercel.app/downloads/clearview-extension.zip). The ZIP is **472,016 bytes**, SHA-256 `45ebb3d20da31dc1e333d945dc4320ff3fe6f77988506885b1bad89dff7860a0`. Payload SHA-256: `6c01123409f543aa272667d111e9e67f49028d4a586974d7bb088e59aa35e65c`.
 
-The ZIP is **472,003 bytes**, SHA-256 `1e84096e7a345deb7aed67ce520bfc6faaaff467645f42b34c2892cac7112d38`. Payload SHA-256: `f0abf6d3f39cce3058aacb1c234411e99a407b114bed793d294d7b423fb870bb`.
-
-Restore page changes where possible. Replace the files in the permanent unpacked-extension folder. Select **Reload** in Chrome and reopen ClearView. Under **How to use ClearView**, confirm **Installed build cv-f0abf6d3f39cce30**. Refresh the webpage and scan again. Reload can end the previous repair session. Downloading a ZIP or deploying the website does not update an unpacked extension automatically.
+Restore page changes where possible. Follow the update guide to replace files in the existing loaded folder. Select Reload in Chrome. Reopen ClearView and compare Installed build with Download build. Refresh the webpage and scan again. A website deployment does not update an unpacked extension automatically.
 
 ## Remaining limits
 
-Native reading measurements cover summary text and two finding rows at controlled viewports. They do not establish amount-row geometry, every changed report, or every zoom level. The user’s installed Chrome copy, docked-panel zoom, screen-reader speech and participant comprehension remain unverified. The earlier [C233 public Chrome spot check](evidence/goal-cycle-233/release.json) retains its original scope. Controlled CI checks do not establish full WCAG AAA conformance or arbitrary-site reliability.
+Owner-installed Chrome, Windows extraction/picker usability, update of an active repair session, docked-panel zoom, assistive-technology speech and human comprehension remain unverified. Controlled checks do not establish full WCAG AAA conformance, arbitrary-site reliability, actual financial liability or cancellation of server-side subscriptions. Imported reports remain read-only.
 
-There is no fresh Google AI critique. The original conversation remains the review source. ClearView does not confirm actual financial liability or cancel server-side subscriptions. Imported reports remain read-only. Earlier public-site loading limits remain documented in [C217](evidence/goal-cycle-217/release.json) and [C218](evidence/goal-cycle-218/diagnostic.json).
+No fresh Google AI critique was obtained. The original conversation remains the review source. General public current/predecessor-document workflows remain separate from the scoped native guide check.
 
-The private Liam film remains 124.333333 seconds, 7,460 frames, 1920×1080 at 60fps, with 84 captions. Technical checks and sampled picture joins passed their recorded scope. Full-speed playback and perceptual listening remain unperformed. Its C224/C232 captures do not show the later fixes. It remains 25.666667 seconds shorter than the master specification’s approximate 2:30 target. Public video hosting, final Devpost submission, eligibility and late-entry acceptance remain pending separate authorization or confirmation.
+The private visual recut retains Liam, 84 caption timings and 7,460 frames at 1920 × 1080 / 60 fps. It improves the introduction framing, medical qualifier and extension-panel composition. Technical and sampled visual checks passed. Full-speed playback and perceptual listening remain unperformed. The source recordings are not native 60 fps, some footage shows older runtime versions, and the 124.333333-second film remains 25.666667 seconds below the specification's approximate 2:30 target. Public video hosting, final Devpost submission, eligibility and late-entry acceptance remain separately pending.

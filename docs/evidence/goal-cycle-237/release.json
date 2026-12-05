@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "cycle": 237,
+  "status": "PUBLIC_RUNTIME_VERIFIED_WITH_SCOPED_LIMITS",
+  "recordedAt": "2026-12-05T14:20:14.131868+00:00",
+  "runtimeSource": "3e79020d0121ea1a9dbd86e54d79e07df5c6eeec",
+  "predecessorSource": "223d4170f9a22d03e163b2f381e666281fd688fd",
+  "publicUrl": "https://clearview-brown.vercel.app/",
+  "deployment": {
+    "id": "dpl_9c6zMKh6GBZ2kuE4NizPAXuRVJi6",
+    "providerUrl": "https://clearview-5zmehtibx-kartikeya-lathi.vercel.app",
+    "target": "production",
+    "readyState": "READY",
+    "projectId": "prj_Ft6tv6X2Ue69ktHiWRq9ts1PquCc",
+    "orgId": "team_7wOAWJqf7wCETlZ8mZEyZ6va",
+    "inspectionSha256": "8cdbf6db12cdd45dfa4fae51e5e9aae2a7e4cd7fb179fa977e6b7dc9ca2e6989"
+  },
+  "verification": {
+    "run": 47525352241,
+    "job": 145690599865,
+    "workflow": 432410168,
+    "attempt": 1,
+    "stepsPassed": 29,
+    "workspaceTests": 1675,
+    "workspaceBreakdown": {
+      "analyzer": 945,
+      "reporting": 68,
+      "extension": 553,
+      "web_sandbox": 109
+    },
+    "deploymentTests": 250,
+    "browserE2E": 197,
+    "nativeFocusCases": 24,
+    "nativeReportReadingCases": 2,
+    "coverageExecutionCountedAgain": false,
+    "testCountsSha256": "a437a35c7e6d5f13c6cd02d7db887a6b23c5ffa8baa4cb99712a63e8b2a19753"
+  },
+  "extensionRelease": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-6c01123409f543aa",
+    "payloadSha256": "6c01123409f543aa272667d111e9e67f49028d4a586974d7bb088e59aa35e65c",
+    "sha256": "45ebb3d20da31dc1e333d945dc4320ff3fe6f77988506885b1bad89dff7860a0",
+    "bytes": 472016,
+    "file": "clearview-extension-6c01123409f543aa272667d111e9e67f49028d4a586974d7bb088e59aa35e65c.zip"
+  },
+  "stage": {
+    "bindingsSha256": "1cf6d0a950400a1ab5f203dd653f8513d5bc4663ee4c9e9a7fb58ec50c3d3b18",
+    "manifestSha256": "71dbdd8e441955441ff88c428b10f0ea83e6b1d1e78468eb470649f88098dcfa",
+    "currentFiles": 39,
+    "retainedFiles": 3,
+    "compiledRuntimeAndExtensionCiExact": true,
+    "newlineEquivalentPredecessorOverrides": [
+      "THIRD_PARTY_NOTICES.txt",
+      "favicon.svg",
+      "fonts/IBM-Plex-OFL.txt",
+      "fonts/ibm-plex.css"
+    ]
+  },
+  "http": {
+    "local": {
+      "status": "PASS_HTTP_PENDING_NATIVE",
+      "completedAt": "2026-12-05T14:09:57.538Z",
+      "receiptSha256": "36c19137062a9b399da83a0ffea125e9788231c41a8c6c20991ffb53f9f3ce16"
+    },
+    "public": {
+      "status": "PASS_HTTP_PENDING_NATIVE",
+      "completedAt": "2026-12-05T14:19:32.393Z",
+      "receiptSha256": "ce01284b429afac932857daffdde17c6821e751409cf609e56e5f9fcd263444b"
+    },
+    "filesPerGate": 42,
+    "routesPerGate": 8,
+    "expected404sPerGate": 3,
+    "generalNativeDocumentWorkflows": "PENDING_NATIVE"
+  },
+  "nativeUpdate": {
+    "scope": "Observed C235 to C237 same-folder update in owned remote Chromium, followed by host refresh and genuine Scan.",
+    "run": 47529231467,
+    "job": 145702478640,
+    "workflow": 441975441,
+    "attempt": 1,
+    "harnessSource": "f252f1175340be7201e92f2293e9624a4aded7f7",
+    "oldBuild": "cv-875b116e684e3a40",
+    "newBuild": "cv-6c01123409f543aa",
+    "checksPassed": 31,
+    "adapterTestsPassed": 3,
+    "artifact": 15935934877,
+    "artifactBytes": 1775039,
+    "artifactSha256": "599163e731992759608a3e85c975f6b17082dc173e33b4914f27f05acf187f48",
+    "receiptSha256": "138942772d3cab9df7ca0e845dc850bc937d3413690195415b6e7ad9f715b506",
+    "independentReviewSha256": "e5e32160c974312900efc3a3c653f17dbc19b521682522ee10d89adf4ad3c68d",
+    "rootReviewSha256": "ce75ccb5e91c68e35de2a4fd47ac1399f4fe50b72f45b5b9b2c433d23426ab8f",
+    "explicitTargetActivation": "Harness setup only; automatic toolbar focus not established.",
+    "sourceUnchanged": "Normalized source snapshot excludes scanner data-clearview-id bookkeeping.",
+    "cleanup": {
+      "browserClosed": true,
+      "serverClosed": true
+    },
+    "preservedFailedRuns": [
+      47527036018,
+      47527954195,
+      47528371658
+    ]
+  },
+  "nativeGuide": {
+    "localReviewSha256": "5b7406fc2a285e014050bc889511f2ced377346aed599fde5fc7534dd592dd11",
+    "publicReviewSha256": "b803310297e46e937ea02944a8ac59915ec783c4e964efc4ff281956e5f74e85",
+    "scope": "Update route loaded correct build, disclosure initially focused and expanded; native Return collapsed and Space expanded; focus retained.",
+    "publicBrowser": "Codex native in-app browser2/tab5, closed after review",
+    "screenshots": "Displayed in tool results; not saved as local files."
+  },
+  "preservedMainFailure": {
+    "run": 47524255316,
+    "source": "3a4d9dcfb410dded956846a8aab20184f822f0ce",
+    "reason": "Command code text below required16px; explicit16px candidate passed."
+  },
+  "limits": [
+    "Owner-installed Chrome, Windows extraction/picker usability, automatic toolbar focus and update of an active repair session remain unverified.",
+    "The measured update predecessor was C235; a direct C236 to C237 transition was not observed.",
+    "Screen-reader speech, human comprehension, full WCAG AAA and arbitrary-site reliability remain unverified.",
+    "No fresh Google AI critique; original conversation remains the review source.",
+    "Private video recut is under visual review; full-speed playback and perceptual listening remain unperformed.",
+    "Public video hosting, final Devpost submission, eligibility and late-entry acceptance remain pending separate authorization/confirmation."
+  ]
+}
