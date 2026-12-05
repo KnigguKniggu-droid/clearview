@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "cycle": 232,
+  "date": "2026-12-05",
+  "source": "7023aa0834638175b8b6598e1a36b3eba537c5ec",
+  "status": "DEPLOYED_HTTP_VERIFIED_WITH_BOUNDED_CHROME_SPOT_CHECK",
+  "deployment": {
+    "deploymentId": "dpl_sDWNzxStVK5jSerSihpd1gEK4CCQ",
+    "providerUrl": "https://clearview-q874wyfvr-kartikeya-lathi.vercel.app",
+    "alias": "https://clearview-brown.vercel.app",
+    "readyState": "READY",
+    "target": "production"
+  },
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-64459de596ad04cb",
+    "payloadSha256": "64459de596ad04cb8ed77ee5623f2ce6ead0e20c062b1e912334657a87cb7e09",
+    "sha256": "5ebfc7e8500e96b9ee0215a0e3cbf4b7d11e71c157d903ea66d8b286564d4d0c",
+    "bytes": 470941,
+    "file": "clearview-extension-64459de596ad04cb8ed77ee5623f2ce6ead0e20c062b1e912334657a87cb7e09.zip"
+  },
+  "extensionChangedFromC224": false,
+  "ci": {
+    "run": 47491290491,
+    "job": 145584388695,
+    "attempt": 1,
+    "successfulSteps": 28,
+    "browserTests": 192,
+    "localWebTests": 85,
+    "separateMainCI": "NOT_CLAIMED"
+  },
+  "browserEvidence": {
+    "artifactId": 15921061134,
+    "bytes": 31370560,
+    "sha256": "1ba19886b91675f2bbd52cf67d3e9612e63d74525cdfe7967f0c0a80f778ffeb",
+    "visibilityCases": 14,
+    "passiveCases": 10,
+    "filesHashVerified": 228,
+    "sourceGeometryRecords": 56,
+    "actionGeometryRecords": 56,
+    "originalOpenerRecords": 28,
+    "independentJsonReviewSha256": "e50b4db405fb5e95212a0f359c16fdcf4ae4dfd7a4be229f7eba3374614ac42e",
+    "independentVisualReviewSha256": "3e3ee2d7133e8d9c99d0375e65a05186213e06d75f9d768d303e21a3466f0716",
+    "originalImagesViewedByVisualReviewer": 14
+  },
+  "verifiedBuild": {
+    "artifactId": 15920931319,
+    "bytes": 3366431,
+    "sha256": "5f168d6f4f9cddc002128bac901d3a2c854d88bee91d92d4808fb0e7328369ce"
+  },
+  "http": {
+    "files": 41,
+    "routes": 8,
+    "expected404s": 3,
+    "httpCompletedAt": "2026-12-05T07:12:25.323Z",
+    "inputsUnchanged": true,
+    "receiptSha256": "f892063d56d4f9656e8895d6c854ae2911ce8b75a9520d298a3836fd98ab90d0",
+    "providerInspectLogSha256": "39e8bb8f434428f74cea6236fbe001521e19cc46480fb394de8acae2bff844ad",
+    "automatedNativeWorkflowStatus": "PENDING_NATIVE"
+  },
+  "chromeSpotChecks": {
+    "integration": "normal user Chrome",
+    "stagedViewport": [
+      320,
+      360
+    ],
+    "stagedFeeTopBottom": [
+      92.390625,
+      105.890625
+    ],
+    "stagedFeeCenterExposed": true,
+    "publicViewport": [
+      1080,
+      1729
+    ],
+    "enterRepeatAndExactBackFocus": true,
+    "scope": "Medical fee receipt action only; no private browser or full extension workflow."
+  },
+  "retainedFailures": [
+    {
+      "source": "1e367e58c8d6b10add42745bc2f2f22f8050663b",
+      "run": 47488498267,
+      "cause": "Capture-tool global lint failed before browser checks."
+    },
+    {
+      "source": "40552e340066f1ef2b5fdb3dff8b58ae31929cf7",
+      "run": 47489056520,
+      "cause": "Seven geometry cases failed; 185 passed. Status insertion moved the source after smooth-scroll measurement; provisional padding disturbed attention anchoring."
+    }
+  ],
+  "limits": [
+    "Full WCAG AAA is not established.",
+    "Screen-reader announcements and representative-user comprehension are unmeasured.",
+    "Current source-bar behavior below 240px viewport height and actual browser zoom require a later check.",
+    "Short-screen controls can cover neighboring bill context, although the selected target stays exposed.",
+    "Installed unpacked extension update and arbitrary-site reliability are not established.",
+    "Page changes do not cancel provider subscriptions or verify bills.",
+    "The full Liam film is unfinished; public video hosting and Devpost remain separately unauthorized."
+  ]
+}
