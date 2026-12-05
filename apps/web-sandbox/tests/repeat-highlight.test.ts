@@ -17,6 +17,7 @@ beforeEach(() => {
   vi.spyOn(document, 'hasFocus').mockReturnValue(true);
   vi.spyOn(document, 'hidden', 'get').mockReturnValue(false);
   Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, value: vi.fn() });
+  vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
   // Real clipping, wrapping and native keyboard activation belong to browser tests.
   vi.spyOn(HTMLElement.prototype, 'getClientRects').mockImplementation(() => [new DOMRect(0, 0, 100, 44)] as unknown as DOMRectList);
   history.replaceState(null, '', '/');

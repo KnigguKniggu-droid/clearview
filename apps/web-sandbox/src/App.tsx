@@ -469,11 +469,31 @@ function Workspace() {
   };
   const returnToFinding = () => {
     pendingLocate.current = null; pendingLocateRecovery.current = null;
+    const binding = acceptedSource.current;
     acceptedSource.current = null;
     const opener = sourceOpener.current?.isConnected ? sourceOpener.current : null;
     const message = (opener ? 'Back at the finding you opened.' : 'That finding is no longer visible. You are now at ClearView Assistant.') + ' To change the page, use Review Suggested Changes, then Apply Selected Changes.';
-    pendingSourceReturn.current = { sourceRoot: root.current, opener, message, sequence: importSequence.current,
+    const request = { sourceRoot: root.current, opener, message, sequence: importSequence.current,
       intent: focusIntent.current, departure: importDepartureGeneration.current };
+    pendingSourceReturn.current = request;
+    const canStop = () => binding && view === 'workspace' && binding.id === selectedSource?.id
+      && root.current === binding.root && binding.target.isConnected
+      && uniqueSource(binding.root, binding.id) === binding.target
+      && importSequence.current === request.sequence && focusIntent.current === request.intent
+      && importDepartureGeneration.current === request.departure && !document.hidden && document.hasFocus();
+    if (binding && canStop()) {
+      // End the source's old smooth scroll before removing its reserved space.
+      // A later opener reveal alone can be overwritten by that pending scroll.
+      for (let ancestor = binding.target.parentElement; ancestor && canStop(); ancestor = ancestor.parentElement) {
+        if (ancestor === document.body || ancestor === document.documentElement) continue;
+        const style = getComputedStyle(ancestor);
+        if (/(auto|scroll|hidden)/.test(`${style.overflowX} ${style.overflowY}`)
+          && (ancestor.scrollHeight > ancestor.clientHeight || ancestor.scrollWidth > ancestor.clientWidth)) {
+          ancestor.scrollTo?.({ left: ancestor.scrollLeft, top: ancestor.scrollTop, behavior: 'instant' });
+        }
+      }
+      if (canStop()) window.scrollTo({ left: window.scrollX, top: window.scrollY, behavior: 'instant' });
+    }
     setSelectedSource(null);
     setNotice(message);
   };
