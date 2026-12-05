@@ -349,19 +349,8 @@ async function action(name, locator, key = 'Enter') {
   await bounded(page.keyboard.press(key), `${name}: actual keyboard action`);
   row.finished = stamp(); save();
 }
-async function locateSource(name, actionName, targetSelector, evidence) {
-  const opener = page.getByRole('button', { name: actionName, exact: true });
+async function observeSourceHighlight(name, targetSelector, sourceId, originalStyle) {
   const target = page.locator(targetSelector);
-  const sourceId = await opener.getAttribute('data-cv-source');
-  assert.match(sourceId, /^cv-\d+$/);
-  await expect(target).toHaveAttribute('data-clearview-id', sourceId);
-  assert.deepEqual(sourceOnly(await state()), original);
-  const originalStyle = await target.getAttribute('style');
-  await action(`Find actual ${name} source`, opener);
-  await expect(page.locator('.source-selection')).toContainText('You are inspecting this item');
-  await expect(page.locator('.source-selection')).toContainText(evidence);
-  await expect(page.locator('.source-selection')).toContainText('Finding this item does not remove or dispute a charge.');
-  await expect(page.locator('#clearview-session-notice')).toHaveText('Matching source found. ClearView tried to scroll to it and briefly added an outline. No charge was removed or disputed. Use Back to the finding I opened to continue.');
   // Observe product-driven scrolling. Never scroll or restyle the source here.
   await bounded(page.waitForFunction(selector => {
     const e = document.querySelector(selector); if (!e) return false;
@@ -379,7 +368,7 @@ async function locateSource(name, actionName, targetSelector, evidence) {
   const moment = { name: `${name}-actual-highlight`, sourceId, targetSelector, originalStyle, ...stamp(),
     kind: 'TRANSIENT_PRODUCT_HIGHLIGHT_NOT_SETTLED_HOLD', acceptance: false };
   receipt.views.push(moment); assert(receipt.views.length <= receipt.limits.screenshotCount); save();
-  // Capture before additional geometry reads consume the1500ms product pulse.
+  // Capture before additional geometry reads consume the 1500ms product pulse.
   const png = await bounded(cdp.send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false }), 'Actual temporary highlight PNG');
   const bytes = Buffer.from(png.data, 'base64');
   assert(bytes.length <= receipt.limits.screenshotBytesEach);
@@ -414,15 +403,61 @@ async function locateSource(name, actionName, targetSelector, evidence) {
   moment.finished = stamp();
   (receipt.locateObservations ??= []).push({ name, sourceId, viewIndex: receipt.views.length - 1,
     exactSourceRestored: true, finished: moment.finished }); save();
+  return moment;
+}
+async function locateSource(name, actionName, targetSelector, evidence, repeatAfterExpiry = false) {
+  const opener = page.getByRole('button', { name: actionName, exact: true });
+  const target = page.locator(targetSelector);
+  const openerElement = await opener.elementHandle();
+  const sourceElement = await target.elementHandle();
+  assert(openerElement && sourceElement, 'Original opener and source have exact element bindings');
+  const sourceId = await opener.getAttribute('data-cv-source');
+  assert.match(sourceId, /^cv-\d+$/);
+  await expect(target).toHaveAttribute('data-clearview-id', sourceId);
+  assert.deepEqual(sourceOnly(await state()), original);
+  const originalStyle = await target.getAttribute('style');
+  await action(`Find actual ${name} source`, opener);
+  const firstHighlight = await observeSourceHighlight(name, targetSelector, sourceId, originalStyle);
+  await expect(page.locator('.source-selection')).toContainText('You are inspecting this item');
+  await expect(page.locator('.source-selection')).toContainText(evidence);
+  await expect(page.locator('.source-selection')).toContainText('Finding this item does not remove or dispute a charge.');
+  await expect(page.locator('#clearview-session-notice')).toHaveText('Matching source found. ClearView tried to scroll to it and briefly added an outline. No charge was removed or disputed. Use Back to the finding I opened to continue.');
   await frame(`${name}-located-source`, `.source-selection, ${targetSelector}`, 2500, false);
+  if (repeatAfterExpiry) {
+    const repeat = page.getByRole('button', { name: 'Highlight again', exact: true });
+    await expect(repeat).toHaveCount(1);
+    await expect(repeat).toBeEnabled();
+    await expect(target).toHaveAttribute('data-clearview-id', sourceId);
+    assert.equal(await target.getAttribute('style'), originalStyle);
+    assert(await target.evaluate((element, originalElement) => element === originalElement, sourceElement), 'Repeat keeps the exact original source element');
+    assert.deepEqual(sourceOnly(await state()), original, 'First pulse expired before the repeat action');
+    const selectedText = await page.locator('.source-selection').textContent();
+    await action(`Highlight actual ${name} source again after expiry`, repeat);
+    const repeatedHighlight = await observeSourceHighlight(`${name}-repeat`, targetSelector, sourceId, originalStyle);
+    await expect(repeat).toBeFocused();
+    await expect(target).toHaveAttribute('data-clearview-id', sourceId);
+    assert(await target.evaluate((element, originalElement) => element === originalElement, sourceElement), 'Repeat does not replace the source element');
+    assert.equal(await page.locator('.source-selection').textContent(), selectedText, 'Repeat retains the exact selected-source explanation');
+    assert(repeatedHighlight.elapsedMs > firstHighlight.finished.elapsedMs, 'Repeat follows the recorded first cleanup');
+    (receipt.repeatObservations ??= []).push({ name, sourceId, firstHighlightName: firstHighlight.name,
+      repeatedHighlightName: repeatedHighlight.name, originalSourceRestoredBeforeRepeat: true,
+      originalSourceRestoredAfterRepeat: true, sameSourceElement: true, repeatFocusedAfterCleanup: true, ...stamp() }); save();
+    await frame(`${name}-repeat-located-source`, `.source-selection, ${targetSelector}`, 2500, false);
+  }
   await action(`Return from ${name} to its original finding`, page.getByRole('button', { name: 'Back to the finding I opened', exact: true }));
   await expect(page.locator('.source-selection')).toHaveCount(0);
   await expect(opener).toBeFocused();
+  assert(await openerElement.evaluate(element => element.isConnected && document.activeElement === element), 'Back restores the exact original opener element');
+  assert(await target.evaluate((element, originalElement) => element === originalElement, sourceElement), 'Back preserves the exact original source element');
   await expect(page.locator('#clearview-session-notice')).toHaveText('Back at the finding you opened. To change the page, use Review Suggested Changes, then Apply Selected Changes.');
   assert.deepEqual(sourceOnly(await state()), original);
   const openerSelector = `.finding button[aria-label=${JSON.stringify(actionName)}]`;
   await expect(page.locator(openerSelector)).toHaveCount(1);
   await frame(`${name}-return-to-finding`, openerSelector, 1500, false);
+  (receipt.returnObservations ??= []).push({ name, sourceId, originalOpenerFocused: true,
+    sameSourceElement: true, exactSourceRestored: true, ...stamp() }); save();
+  await openerElement.dispose();
+  await sourceElement.dispose();
 }
 async function trace() {
   const file = join(output, 'motion-observations.jsonl');
@@ -518,11 +553,11 @@ try {
       return { seen, remove: () => { for (const type of ['input', 'change', 'submit']) root.removeEventListener(type, listener); } };
     });
     await frame('fee-finding-and-source-context', '.finding[data-finding-category="hidden-fee"]', 3000);
-    await locateSource('fee', 'Find on Page: A price is easy to miss', '[data-testid="facility-fee"]', 'Administrative Facility Fee');
+    await locateSource('fee', 'Find on Page: A price is easy to miss', '[data-testid="facility-fee"]', 'Administrative Facility Fee', true);
     await frame('membership-finding-and-source-context', '.finding[data-finding-category="dark-pattern"]', 3000);
     await locateSource('membership', 'Find on Page: An option is already selected', '[data-testid="portal-root"] input[type="checkbox"]', 'Priority Telehealth Membership');
     receipt.sourceEvents = await events.evaluate(value => { value.remove(); return value.seen; });
-    await events.dispose(); assert.deepEqual(receipt.sourceEvents, [], 'Locate and Back dispatch no input, change or submit');
+    await events.dispose(); assert.deepEqual(receipt.sourceEvents, [], 'Locate, Highlight again and Back dispatch no input, change or submit');
     await expect(page.getByRole('dialog')).toHaveCount(0);
     receipt.locateOnlyFinalSource = await state();
     assert.deepEqual(sourceOnly(receipt.locateOnlyFinalSource), original);

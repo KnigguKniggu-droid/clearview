@@ -1,12 +1,12 @@
 {
   "schema": "clearview-media-build-admission-v1",
   "status": "ROOT_REVIEWED_EXACT_BUILD",
-  "sourceRevision": "b88c58fa5f8622bc042aeaeef0a13423e6504fed",
+  "sourceRevision": "7023aa0834638175b8b6598e1a36b3eba537c5ec",
   "currentRelease": true,
-  "reviewedAt": "2026-12-05T01:39:41.662730+00:00",
+  "reviewedAt": "2026-12-05T07:18:28.392894+00:00",
   "run": {
-    "id": 47460387130,
-    "jobId": 145484205609,
+    "id": 47491290491,
+    "jobId": 145584388695,
     "attempt": 1,
     "workflowId": 432410168,
     "branch": "codex/review-command-semantics-c182",
@@ -14,10 +14,10 @@
     "steps": 28
   },
   "artifact": {
-    "id": 15907840200,
+    "id": 15920931319,
     "name": "verified-build",
-    "bytes": 3365655,
-    "sha256": "5840de25941144a3537bbccac795557c5275f24f10f5f7183f2b228bb5d1ee78"
+    "bytes": 3366431,
+    "sha256": "5f168d6f4f9cddc002128bac901d3a2c854d88bee91d92d4808fb0e7328369ce"
   },
   "archiveMembers": {
     "web-sandbox/dist/THIRD_PARTY_NOTICES.txt": {
@@ -60,13 +60,13 @@
       "bytes": 46034,
       "sha256": "7be3ecddb1f5a051f603c4b2aee9aea5581c5869fbf66c260ec8efde7c25543c"
     },
-    "web-sandbox/dist/assets/index-BS-cNk6F.css": {
-      "bytes": 47720,
-      "sha256": "b0af8343679d305c7c9a34538445ba838e9143e451c48221dc5e539d44b183be"
+    "web-sandbox/dist/assets/index-CNSB84es.js": {
+      "bytes": 385263,
+      "sha256": "996821f5e87c462f164a31beb2a2422155e5bef3fe6fefd932e8ac518af171a6"
     },
-    "web-sandbox/dist/assets/index-Bkuiu5T5.js": {
-      "bytes": 382421,
-      "sha256": "87e301748fae4bdc0e31e7e0fb48a4c2ee02fa04943e07adb8a83bd9396cc14c"
+    "web-sandbox/dist/assets/index-i8m_sp7-.css": {
+      "bytes": 48045,
+      "sha256": "bd46c995728daa6b2c685e264e8cf81c29517334c12c2fbe287ef5706909fadb"
     },
     "web-sandbox/dist/downloads/clearview-extension-64459de596ad04cb8ed77ee5623f2ce6ead0e20c062b1e912334657a87cb7e09.zip": {
       "bytes": 470941,
@@ -76,13 +76,13 @@
       "bytes": 371,
       "sha256": "624c108b8725942a17d16c48b3a8bc9647f8fb59f510d50afbc60c5be094639c"
     },
-    "web-sandbox/dist/downloads/clearview-extension.zip": {
-      "bytes": 470941,
-      "sha256": "5ebfc7e8500e96b9ee0215a0e3cbf4b7d11e71c157d903ea66d8b286564d4d0c"
-    },
     "web-sandbox/dist/favicon.svg": {
       "bytes": 347,
       "sha256": "1904adf52d33f2555b8e4c7803c8743c6802b5f74922c6fa698ccfe61af0ba2e"
+    },
+    "web-sandbox/dist/downloads/clearview-extension.zip": {
+      "bytes": 470941,
+      "sha256": "5ebfc7e8500e96b9ee0215a0e3cbf4b7d11e71c157d903ea66d8b286564d4d0c"
     },
     "web-sandbox/dist/fonts/IBM-Plex-OFL.txt": {
       "bytes": 4363,
@@ -142,19 +142,19 @@
     },
     "web-sandbox/dist/index.html": {
       "bytes": 1872,
-      "sha256": "f84bc7de344ba0c1234d2c758f60b18ef1a6fe04f1548e44c8849fb80e196b7c"
+      "sha256": "224a533409f701ccf0db211f536a72ee24c3f5b5eab468041473c840d4d04ff0"
     },
     "web-sandbox/dist/review/applied-2026-12-01.jpg": {
       "bytes": 148999,
       "sha256": "111148f8bfe559305af2f7b7979ba15c6a33279733e4dc57872f3b4788223e14"
     },
-    "web-sandbox/dist/review/capture.json": {
-      "bytes": 1311,
-      "sha256": "ab537d3d469fc1dfee4250a2de1ff92293f4e5d9f021ab96a6820255f60cedfe"
-    },
     "web-sandbox/dist/review/applied.png": {
       "bytes": 214408,
       "sha256": "d7a2b09acf1ecae1688f8465b7434eec5267d36005a10ec8238a640f3578e66b"
+    },
+    "web-sandbox/dist/review/capture.json": {
+      "bytes": 1311,
+      "sha256": "ab537d3d469fc1dfee4250a2de1ff92293f4e5d9f021ab96a6820255f60cedfe"
     },
     "web-sandbox/dist/review/index.html": {
       "bytes": 12123,
@@ -232,13 +232,13 @@
       "bytes": 45712,
       "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
     },
-    "extension/dist/fonts/Inter-latin.woff2": {
-      "bytes": 48256,
-      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
-    },
     "extension/dist/fonts/Inter-OFL.txt": {
       "bytes": 4377,
       "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+    },
+    "extension/dist/fonts/Inter-latin.woff2": {
+      "bytes": 48256,
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
     },
     "extension/dist/fonts/Manrope-OFL.txt": {
       "bytes": 4386,
@@ -318,13 +318,13 @@
       "bytes": 46034,
       "sha256": "7be3ecddb1f5a051f603c4b2aee9aea5581c5869fbf66c260ec8efde7c25543c"
     },
-    "assets/index-BS-cNk6F.css": {
-      "bytes": 47720,
-      "sha256": "b0af8343679d305c7c9a34538445ba838e9143e451c48221dc5e539d44b183be"
+    "assets/index-CNSB84es.js": {
+      "bytes": 385263,
+      "sha256": "996821f5e87c462f164a31beb2a2422155e5bef3fe6fefd932e8ac518af171a6"
     },
-    "assets/index-Bkuiu5T5.js": {
-      "bytes": 382421,
-      "sha256": "87e301748fae4bdc0e31e7e0fb48a4c2ee02fa04943e07adb8a83bd9396cc14c"
+    "assets/index-i8m_sp7-.css": {
+      "bytes": 48045,
+      "sha256": "bd46c995728daa6b2c685e264e8cf81c29517334c12c2fbe287ef5706909fadb"
     },
     "downloads/clearview-extension-64459de596ad04cb8ed77ee5623f2ce6ead0e20c062b1e912334657a87cb7e09.zip": {
       "bytes": 470941,
@@ -334,13 +334,13 @@
       "bytes": 371,
       "sha256": "624c108b8725942a17d16c48b3a8bc9647f8fb59f510d50afbc60c5be094639c"
     },
-    "downloads/clearview-extension.zip": {
-      "bytes": 470941,
-      "sha256": "5ebfc7e8500e96b9ee0215a0e3cbf4b7d11e71c157d903ea66d8b286564d4d0c"
-    },
     "favicon.svg": {
       "bytes": 347,
       "sha256": "1904adf52d33f2555b8e4c7803c8743c6802b5f74922c6fa698ccfe61af0ba2e"
+    },
+    "downloads/clearview-extension.zip": {
+      "bytes": 470941,
+      "sha256": "5ebfc7e8500e96b9ee0215a0e3cbf4b7d11e71c157d903ea66d8b286564d4d0c"
     },
     "fonts/IBM-Plex-OFL.txt": {
       "bytes": 4363,
@@ -400,19 +400,19 @@
     },
     "index.html": {
       "bytes": 1872,
-      "sha256": "f84bc7de344ba0c1234d2c758f60b18ef1a6fe04f1548e44c8849fb80e196b7c"
+      "sha256": "224a533409f701ccf0db211f536a72ee24c3f5b5eab468041473c840d4d04ff0"
     },
     "review/applied-2026-12-01.jpg": {
       "bytes": 148999,
       "sha256": "111148f8bfe559305af2f7b7979ba15c6a33279733e4dc57872f3b4788223e14"
     },
-    "review/capture.json": {
-      "bytes": 1311,
-      "sha256": "ab537d3d469fc1dfee4250a2de1ff92293f4e5d9f021ab96a6820255f60cedfe"
-    },
     "review/applied.png": {
       "bytes": 214408,
       "sha256": "d7a2b09acf1ecae1688f8465b7434eec5267d36005a10ec8238a640f3578e66b"
+    },
+    "review/capture.json": {
+      "bytes": 1311,
+      "sha256": "ab537d3d469fc1dfee4250a2de1ff92293f4e5d9f021ab96a6820255f60cedfe"
     },
     "review/index.html": {
       "bytes": 12123,
@@ -439,26 +439,26 @@
     {
       "path": "index.html",
       "bytes": 1872,
-      "sha256": "f84bc7de344ba0c1234d2c758f60b18ef1a6fe04f1548e44c8849fb80e196b7c",
+      "sha256": "224a533409f701ccf0db211f536a72ee24c3f5b5eab468041473c840d4d04ff0",
       "httpStatus": 200
     },
     {
-      "path": "assets/index-BS-cNk6F.css",
-      "bytes": 47720,
-      "sha256": "b0af8343679d305c7c9a34538445ba838e9143e451c48221dc5e539d44b183be",
+      "path": "assets/index-CNSB84es.js",
+      "bytes": 385263,
+      "sha256": "996821f5e87c462f164a31beb2a2422155e5bef3fe6fefd932e8ac518af171a6",
       "httpStatus": 200
     },
     {
-      "path": "assets/index-Bkuiu5T5.js",
-      "bytes": 382421,
-      "sha256": "87e301748fae4bdc0e31e7e0fb48a4c2ee02fa04943e07adb8a83bd9396cc14c",
+      "path": "assets/index-i8m_sp7-.css",
+      "bytes": 48045,
+      "sha256": "bd46c995728daa6b2c685e264e8cf81c29517334c12c2fbe287ef5706909fadb",
       "httpStatus": 200
     }
   ],
   "publicRelease": {
     "alias": "https://clearview-brown.vercel.app/",
-    "deploymentId": "dpl_4zDRkAZnRtdFF3tm5WPehKgWuQG5",
-    "runtimeSource": "b88c58fa5f8622bc042aeaeef0a13423e6504fed"
+    "deploymentId": "dpl_sDWNzxStVK5jSerSihpd1gEK4CCQ",
+    "runtimeSource": "7023aa0834638175b8b6598e1a36b3eba537c5ec"
   },
   "limits": {
     "archiveBytes": 8388608,
@@ -466,5 +466,5 @@
     "memberBytes": 33554432,
     "aggregateBytes": 67108864
   },
-  "qualification": "Capture the original C224 CI build. Four published text-only resources retain strictly newline-equivalent predecessor bytes; app index and requested JS/CSS are verified exact to the public alias. No reconstruction or new product build."
+  "qualification": "Capture the original C232 CI build for runtime 7023aa0834638175b8b6598e1a36b3eba537c5ec. Four published text-only resources retain strictly newline-equivalent predecessor bytes; app index and requested JS/CSS are verified exact to the public alias. Documentation publication 8351b86 does not replace the runtime artifact. No reconstruction or new product build."
 }
