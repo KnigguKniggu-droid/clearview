@@ -118,10 +118,16 @@ async function runFocusCases(panel, page, extensionId, sourceTabId) {
       if (globalThis.cvFocusProbe) throw Error('Previous focus hook was not cleaned up');
       const original = { send: chrome.tabs.sendMessage, query: chrome.tabs.query, get: chrome.tabs.get, execute: chrome.scripting.executeScript };
       let scanArmed = false, lookupArmed = false, heldScan, heldLookup, restored = false;
-      const probe = { messages: [], injections: [], lookups: [], inputs: [], trigger: null, keptFocus: null };
-      const input = event => probe.inputs.push({ type: event.type, key: event.key, deltaY: event.deltaY, trusted: event.isTrusted });
-      document.addEventListener('keydown', input, true);
-      document.addEventListener('wheel', input, true);
+      const probe = { messages: [], injections: [], lookups: [], inputs: [], inputOverflow: false, trigger: null, keptFocus: null, anchors: [] };
+      const observedEvents = ['keydown', 'keyup', 'wheel', 'focusin', 'focusout'];
+      const input = event => {
+        if (probe.inputs.length >= 64) { probe.inputOverflow = true; return; }
+        probe.inputs.push({ type: event.type, key: event.key, deltaY: event.deltaY, trusted: event.isTrusted,
+          atMs: performance.now(), timeOrigin: performance.timeOrigin, targetTag: event.target?.tagName, targetId: event.target?.id,
+          targetIsTrigger: event.target === probe.trigger, targetIsBody: event.target === document.body || event.target === document.documentElement,
+          activeTag: document.activeElement?.tagName, documentFocused: document.hasFocus() });
+      };
+      for (const name of observedEvents) document.addEventListener(name, input, true);
       chrome.tabs.sendMessage = async function (...args) {
         const hold = scanArmed && args[1]?.action === 'scan';
         if (hold) scanArmed = false;
@@ -130,7 +136,7 @@ async function runFocusCases(panel, page, extensionId, sourceTabId) {
         const response = await Reflect.apply(original.send, this, args);
         item.reply = { ok: response?.ok, code: response?.code, reportId: response?.reportId, documentToken: response?.documentToken,
           source: response?.url, safeModeActive: response?.report?.safeModeActive };
-        if (hold && !restored) return new Promise(resolve => { heldScan = { response, resolve }; });
+        if (hold && !restored) return new Promise(resolve => { heldScan = { response, resolve, atMs: performance.now() }; });
         return response;
       };
       chrome.scripting.executeScript = function (...args) {
@@ -141,14 +147,15 @@ async function runFocusCases(panel, page, extensionId, sourceTabId) {
         const relevant = method === lookup && (method === 'get' ? args[0] === sourceId : args[0]?.active === true && args[0]?.currentWindow === true);
         if (lookupArmed && relevant) {
           lookupArmed = false;
-          probe.lookups.push({ method, args });
-          return new Promise((_resolve, reject) => { heldLookup = { reject }; });
+          probe.lookups.push({ method, args, atMs: performance.now() });
+          return new Promise((_resolve, reject) => { heldLookup = { reject, atMs: performance.now() }; });
         }
         return Reflect.apply(original[method], this, args);
       };
       probe.arm = kind => {
         if (scanArmed || lookupArmed || heldScan || heldLookup) throw Error('Already holding an operation');
         probe.messages.length = 0; probe.injections.length = 0; probe.inputs.length = 0;
+        probe.inputOverflow = false; probe.armedAtMs = performance.now(); probe.anchors = [];
         scanArmed = kind === 'scan'; lookupArmed = kind === 'lookup';
       };
       probe.ready = kind => !!(kind === 'scan' ? heldScan : heldLookup);
@@ -168,13 +175,50 @@ async function runFocusCases(panel, page, extensionId, sourceTabId) {
           sameAttention: active === probe.keptFocus, summaryFocused: active === document.querySelector('#summary-title'),
           scrollX, scrollY, viewport: [innerWidth, innerHeight], documentFocused: document.hasFocus(),
           busy: !!document.querySelector('main .scan-button:disabled'), error: document.querySelector('.error')?.textContent ?? null,
-          messages: probe.messages, injections: probe.injections, lookups: probe.lookups, inputs: probe.inputs };
+          atMs: performance.now(), timeOrigin: performance.timeOrigin, armedAtMs: probe.armedAtMs,
+          heldScan: !!heldScan, heldLookup: !!heldLookup, heldAtMs: heldScan?.atMs ?? heldLookup?.atMs ?? null,
+          messages: probe.messages, injections: probe.injections, lookups: probe.lookups, inputs: probe.inputs, inputOverflow: probe.inputOverflow };
       };
+      const geometry = node => {
+        if (!node) return null;
+        const rect = node.getBoundingClientRect();
+        return { connected: node.isConnected, text: node.textContent, top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right,
+          width: rect.width, height: rect.height, documentTop: rect.top + scrollY };
+      };
+      probe.captureAnchors = () => {
+        // Keep the same node references across completion. Do not scroll or replace
+        // a missing/changed anchor to manufacture apparent reading-position stability.
+        const selectors = ['.summary-card .review-summary dt'];
+        if (!document.querySelector('.recovery-scan')) selectors.push('.summary-card .safe-button span',
+          '.summary-card .action-scope', '.summary-card .first-step', '#summary-title', '.summary-card > p:first-of-type');
+        const seen = new Set();
+        probe.anchors = [];
+        for (const selector of selectors) for (const node of document.querySelectorAll(selector)) {
+          if (seen.has(node) || probe.anchors.length >= 3) continue;
+          seen.add(node);
+          const before = geometry(node);
+          if (before.width > 0 && before.height > 0 && before.bottom > 0 && before.top < innerHeight &&
+              before.right > 0 && before.left < innerWidth) probe.anchors.push({ node, selector, before });
+        }
+        return probe.geometry();
+      };
+      probe.geometry = () => ({
+        atMs: performance.now(), timeOrigin: performance.timeOrigin, scrollX, scrollY, viewport: [innerWidth, innerHeight],
+        documentHeight: document.documentElement.scrollHeight, documentWidth: document.documentElement.scrollWidth,
+        anchorsAvailable: probe.anchors.length > 0,
+        anchors: probe.anchors.map(({ node, selector, before }) => {
+          const after = geometry(node);
+          return { selector, before, after, textUnchanged: before.text === after.text,
+            viewportTopDelta: after.top - before.top, documentTopDelta: after.documentTop - before.documentTop };
+        }),
+        notice: geometry(document.querySelector('.notice')), snapshot: geometry(document.querySelector('.scan-snapshot')),
+        summary: geometry(document.querySelector('.summary-card')),
+      });
       probe.restore = () => {
         restored = true; scanArmed = false; lookupArmed = false;
         chrome.tabs.sendMessage = original.send; chrome.tabs.query = original.query; chrome.tabs.get = original.get;
         chrome.scripting.executeScript = original.execute;
-        document.removeEventListener('keydown', input, true); document.removeEventListener('wheel', input, true);
+        for (const name of observedEvents) document.removeEventListener(name, input, true);
         if (heldScan) { const value = heldScan; heldScan = null; value.resolve(value.response); }
         if (heldLookup) { const value = heldLookup; heldLookup = null; value.reject(Error('Injected lookup cleanup before dispatch.')); }
         delete globalThis.cvFocusProbe;
@@ -207,15 +251,31 @@ async function runFocusCases(panel, page, extensionId, sourceTabId) {
   }
   async function begin(selector, kind, record) {
     await panel.evaluate('cvFocusProbe.arm(' + JSON.stringify(kind) + ')');
-    record.initiation = await panel.evaluate('(()=>{const p=cvFocusProbe;p.trigger=document.querySelector(' + JSON.stringify(selector) + ");if(!p.trigger||p.trigger.disabled)throw Error('Trigger unavailable');p.trigger.focus();return {documentFocused:document.hasFocus(),triggerFocused:document.activeElement===p.trigger,tag:document.activeElement?.tagName,triggerDisabled:p.trigger.disabled};})()");
+    record.initiation = await panel.evaluate('(()=>{const p=cvFocusProbe;p.trigger=document.querySelector(' + JSON.stringify(selector) + ");if(!p.trigger||p.trigger.disabled)throw Error('Trigger unavailable');p.trigger.focus();return {timeOrigin:performance.timeOrigin,atMs:performance.now(),documentFocused:document.hasFocus(),triggerFocused:document.activeElement===p.trigger,tag:document.activeElement?.tagName,triggerDisabled:p.trigger.disabled};})()");
     if (!record.initiation.documentFocused || !record.initiation.triggerFocused) throw Object.assign(Error('Native trigger initiation requires an actually focused panel document.'), { code: 'NATIVE_SETUP_UNMET' });
     await key('Enter');
     await until(() => panel.evaluate('cvFocusProbe.ready(' + JSON.stringify(kind) + ') && cvFocusProbe.trigger.disabled'), 'held operation with disabled native trigger');
-    const state = await panel.evaluate('cvFocusProbe.snapshot()');
-    // Do not force BODY. A Chromium variant that retains disabled-control focus
-    // needs a separately reviewed mechanism; it must not silently pass this case.
-    if (!state.body) throw Object.assign(Error('Native disabled-trigger BODY focus was not observed: ' + JSON.stringify(state)), { code: 'NATIVE_SETUP_UNMET' });
-    return state;
+    const observation = record.bodyObservation = { intervalMs: 50, limitMs: 1000, samples: [] };
+    const started = performance.now();
+    // Observe native lifecycle progress only. No focus, blur, input, layout write,
+    // command retry or promise release is allowed inside this bounded window.
+    while (true) {
+      const state = await panel.evaluate('cvFocusProbe.snapshot()');
+      observation.samples.push(state);
+      observation.elapsedMs = performance.now() - started;
+      const unexpectedAttention = state.inputs.some(event =>
+        event.type === 'wheel' || (['keydown', 'keyup'].includes(event.type) && event.key !== 'Enter') ||
+        (event.type === 'focusin' && !event.targetIsTrigger && !event.targetIsBody));
+      if (!state.documentFocused || !state.triggerConnected || !state.triggerDisabled || !state.busy ||
+          state.timeOrigin !== record.initiation.timeOrigin || !(kind === 'scan' ? state.heldScan : state.heldLookup) ||
+          state.inputOverflow || unexpectedAttention || (!state.body && !state.triggerFocused)) {
+        throw Object.assign(Error('Native disabled-trigger observation lost its original request/document/attention.'), { code: 'NATIVE_SETUP_UNMET' });
+      }
+      if (state.body && observation.elapsedMs <= observation.limitMs) return state;
+      if (observation.elapsedMs >= observation.limitMs) break;
+      await sleep(Math.min(observation.intervalMs, observation.limitMs - observation.elapsedMs));
+    }
+    throw Object.assign(Error('Native disabled-trigger BODY focus was not observed within 1000ms.'), { code: 'NATIVE_SETUP_UNMET' });
   }
   async function moveAttention(movement) {
     if (movement === 'Tab' || movement === 'PageDown') {
@@ -267,12 +327,19 @@ async function runFocusCases(panel, page, extensionId, sourceTabId) {
       record.disabled = await begin(trigger === 'rescan' ? '.recovery-scan' : 'main .scan-button:not(.recovery-scan)', 'scan', record);
       record.beforeRelease = await moveAttention(movement);
       const cancelled = movement === 'wheel' || movement === 'PageDown';
+      if (cancelled) {
+        record.geometryBefore = await panel.evaluate('cvFocusProbe.captureAnchors()');
+        record.preReleaseScreenshot = resolve(evidence, record.name + '-before-release.png');
+        await panel.screenshot(record.preReleaseScreenshot);
+        record.afterPreReleaseCapture = await panel.evaluate('cvFocusProbe.snapshot()');
+      }
       check(record, 'Scrolling leaves native BODY focus', !cancelled || record.beforeRelease.body);
       check(record, 'Nonzero native input actually scrolls', !cancelled || record.beforeRelease.scrollY > record.disabled.scrollY + 1);
       await panel.evaluate("cvFocusProbe.finish('scan')");
       await until(() => panel.evaluate("!!document.querySelector('.safe-button:not(:disabled)') && !document.querySelector('.error') && !document.querySelector('.recovery-scan')"), 'held genuine scan completes');
       await settle();
       record.after = await panel.evaluate('cvFocusProbe.snapshot()');
+      if (cancelled) record.geometryAfter = await panel.evaluate('cvFocusProbe.geometry()');
       record.sourceAfter = await readSource();
       check(record, 'Focus respects current attention', cancelled ? record.after.sameAttention && record.after.body : record.after.summaryFocused);
       check(record, 'Cancelled recovery preserves reading position', !cancelled || Math.abs(record.after.scrollY - record.beforeRelease.scrollY) <= 2);
