@@ -73,7 +73,15 @@ To test the extension against an isolated sample, select **Open sample** above t
 
 ## Load the Chrome extension
 
-For the packaged preview, select **Get extension** on [the live sandbox](https://clearview-brown.vercel.app/). Download and extract the ZIP. Keep the extracted folder in a permanent location. Follow the installation guide, then use the fictional medical sample for the first scan. The folder selected in **Load unpacked** must contain `manifest.json`. For an existing installation, restore page changes where possible, replace files in the same permanent folder with the new ZIP contents, and select **Reload** on its Chrome extension card. Reopen the inspector, compare Installed build with Download build, then refresh the webpage and rescan. Reload can end the previous repair session. Downloading the ZIP does not update the extension automatically.
+For the packaged preview, select **Get extension** on [the live sandbox](https://clearview-brown.vercel.app/). Download and extract the ZIP. Keep the extracted folder in a permanent location. Follow the installation guide, then use the fictional medical sample for the first scan. The folder selected in **Load unpacked** must contain `manifest.json`.
+
+For an existing installation, open the [update guide](https://clearview-brown.vercel.app/?view=install&setup=update):
+
+1. Restore page changes where possible. Reload can end the previous repair session.
+2. In `chrome://extensions`, select **Details** on the existing **ClearView — Page Guard** card. Look under **Source** for **Loaded from**. If a folder path is shown, it identifies the existing folder; selecting it can open the file manager. If the path is absent or several cards remain ambiguous, stop and get help identifying the loaded copy before replacing files or removing any card.
+3. Replace the files in that same folder with the extracted ZIP contents. Keep `manifest.json` at the top level. Use **Reload** on the existing card, not another **Load unpacked**.
+4. Reopen the inspector. Its **Installed build** must match this guide's **Download build**. A matching ordinary version, such as `1.0.0`, is insufficient. If the build differs, recheck the loaded folder and card. If either build is unavailable, refresh the guide and reopen the inspector; keep the update unverified until both are available and match.
+5. Refresh the webpage and run a fresh scan. Do not rely on an old report or Restore after an update. Downloading the ZIP alone does not update the extension.
 
 To build the extension from source:
 

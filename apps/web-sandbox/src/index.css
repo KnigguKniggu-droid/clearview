@@ -293,6 +293,10 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .extension-build p+p { margin-top: 8px; }
 .extension-build strong { color: var(--cv-ink); }
 .extension-build code { display: inline-block; max-width: 100%; font-size: 16px; }
+.install-browser-address { margin-top: 20px; color: var(--cv-muted); overflow-wrap: anywhere; }
+.install-browser-address p { font-size: 16px; line-height: 1.6; }
+.install-browser-address code { color: var(--cv-ink); }
+.install-update-help { margin: 20px 0 32px; }
 .local-guarantee { display: flex; align-items: start; gap: 14px; border-top: 1.5px solid var(--cv-border); padding-top: 24px; margin-top: 32px; max-width: 470px; }
 .local-guarantee svg { color: var(--cv-safe); }
 .local-guarantee strong { font-size: 16px; font-weight: 650; }

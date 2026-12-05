@@ -702,7 +702,7 @@ it('offers an optional first-use guide without automatically scanning or changin
   expect(help.querySelectorAll('button, input')).toHaveLength(0);
   const guideLinks = help.querySelectorAll('a');
   expect(guideLinks).toHaveLength(1);
-  expect(guideLinks[0].href).toBe('https://clearview-brown.vercel.app/?view=install');
+  expect(guideLinks[0].href).toBe('https://clearview-brown.vercel.app/?view=install&setup=update');
   expect(guideLinks[0].target).toBe('_blank');
   expect(guideLinks[0].relList.contains('noopener')).toBe(true);
   expect(guideLinks[0].relList.contains('noreferrer')).toBe(true);

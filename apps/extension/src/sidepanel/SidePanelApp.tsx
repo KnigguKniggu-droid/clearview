@@ -850,7 +850,7 @@ export function SidePanelApp() {
           <p>ClearView does not upload page content. The website can respond to a changed checkbox. A repaired button still runs the website’s action when you activate it. Check the result before continuing. Unchecking an extra here does not cancel a subscription.</p>
           <p>Downloaded reports can contain visible page text; review them before sharing.</p>
           <div className="help-install">
-            <a className="install-guide-link" href="https://clearview-brown.vercel.app/?view=install" target="_blank" rel="noopener noreferrer" aria-describedby="install-guide-new-tab">Install or update ClearView</a>
+            <a className="install-guide-link" href="https://clearview-brown.vercel.app/?view=install&setup=update" target="_blank" rel="noopener noreferrer" aria-describedby="install-guide-new-tab">Install or update ClearView</a>
             <p><span id="install-guide-new-tab">Opens in a new tab.</span> Downloading alone does not update an unpacked extension. The guide explains how to replace its files and reload it.</p>
           </div>
           <p className="installed-build">Installed build <span data-testid="installed-build-id">{installedBuild() ?? 'unavailable'}</span></p>

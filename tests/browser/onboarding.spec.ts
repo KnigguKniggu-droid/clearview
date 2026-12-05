@@ -14,8 +14,8 @@ test('download build matches the addressed archive and gives update comparison i
   await expect(page.getByRole('link', { name: 'Download extension ZIP' })).toHaveAttribute('href', `/downloads/${releaseFixture.file}`);
   await expect(page.getByRole('link', { name: 'Download extension ZIP' })).toHaveAttribute('download', 'clearview-extension.zip');
   await page.getByText('Already installed? Update ClearView', { exact: true }).click();
-  await expect(page.locator('.install-help')).toContainText('Installed build');
-  await expect(page.locator('.install-help')).toContainText('Refresh these instructions');
+  await expect(page.locator('.install-update-help')).toContainText('Installed build');
+  await expect(page.locator('.install-update-help')).toContainText('Refresh these instructions');
   await expect(page.locator('.install-steps')).toContainText('On real sites, changing a choice can trigger');
   await expect(page.locator('.install-steps')).not.toContainText('They do not make payments or cancel subscriptions.');
 });
@@ -31,8 +31,35 @@ for (const failure of ['missing', 'malformed', 'mismatch'] as const) {
     await expect(page.getByTestId('download-build')).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'Download extension ZIP' })).toHaveAttribute('href', '/downloads/clearview-extension.zip');
     await expect(page.locator('.install-note')).toContainText('cannot confirm whether it is installed');
+    await page.getByText('Already installed? Update ClearView', { exact: true }).click();
+    await expect(page.locator('#update-clearview')).toContainText('The update is not confirmed');
+    await expect(page.locator('#update-clearview')).toContainText('If either identifier is still unavailable');
   });
 }
+
+test('an existing inspector link opens keyboard-operable update guidance before first installation', async ({ page }) => {
+  await page.route('**/downloads/clearview-extension-release.json', route => route.fulfill({ json: releaseFixture }));
+  await page.goto('/?view=install&setup=update');
+  const update = page.locator('#update-clearview');
+  const summary = update.locator('summary');
+  await expect(update).toHaveAttribute('open');
+  await expect(summary).toBeFocused();
+  await expect(summary).toBeInViewport();
+  await expect(summary).toHaveCSS('outline-width', '3px');
+  const target = await summary.boundingBox();
+  expect(target!.height).toBeGreaterThanOrEqual(52);
+  expect(await update.evaluate(element => Boolean(element.compareDocumentPosition(document.getElementById('first-install-title')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  await expect(update).toContainText('Loaded from');
+  await expect(update).toContainText('Use Reload for this update; do not choose Load unpacked again');
+  await expect(update).toContainText('If you still cannot identify the copy, stop');
+  await expect(update).toContainText('The update is not confirmed');
+  await page.keyboard.press('Enter');
+  await expect(update).not.toHaveAttribute('open');
+  await expect(summary).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(update).toHaveAttribute('open');
+  await expect(summary).toBeFocused();
+});
 
 test('first visit exposes setup and guides a real sample-tab handoff', async ({ page, context }) => {
   await page.goto('/');
