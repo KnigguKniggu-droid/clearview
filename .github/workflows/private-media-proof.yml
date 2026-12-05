@@ -15,7 +15,6 @@ jobs:
       GENERATOR_SHA256: 7b198b976fa165862f948b5b82cc441481d087c4e1bcf6cdff1edc177bdad194
       PUBLIC_KEY_SHA256: e2763f119778dd65b029e9f0fe6b0f034d641284e4ef02116c90ae8ab5542a4e
       RECIPIENT_FINGERPRINT: 8DAEC4144A570AF8931EE9980F12AE6BFD3356C3
-      PROOF_ROOT: ${{ runner.temp }}/clearview-media-proof-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - name: Check out exact dispatch source
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -55,8 +54,16 @@ jobs:
           gpg = pathlib.Path(shutil.which('gpg')).resolve(strict=True)
           if not gpg.is_file() or any(c in str(gpg) for c in '\r\n'):
               raise SystemExit('GPG_PATH_INVALID')
-          root = pathlib.Path(os.environ['PROOF_ROOT'])
+          run = os.environ['GITHUB_RUN_ID']
+          attempt = os.environ['GITHUB_RUN_ATTEMPT']
+          if not re.fullmatch(r'[0-9]+', run) or not re.fullmatch(r'[0-9]+', attempt):
+              raise SystemExit('RUN_IDENTITY_INVALID')
+          root = pathlib.Path(os.environ['RUNNER_TEMP']) / f'clearview-media-proof-{run}-{attempt}'
+          if not root.is_absolute() or any(c in str(root) for c in '\r\n'):
+              raise SystemExit('PROOF_ROOT_INVALID')
           root.mkdir(mode=0o700)
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as stream:
+              stream.write('PROOF_ROOT=' + str(root) + '\n')
           with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as stream:
               stream.write('gpg_path=' + str(gpg) + '\n')
           PY
