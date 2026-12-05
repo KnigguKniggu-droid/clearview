@@ -83,6 +83,73 @@ async function applyReviewed(panel) {
   await openReview(panel);
   await click(panel, '.apply-button');
 }
+function evaluateReadingPosition(before, after) {
+  const result = { passed: false, tolerancePx: 2, failures: [], anchors: [], rawScrollDelta: null };
+  const fail = message => { result.failures.push(message); };
+  const finite = value => typeof value === 'number' && Number.isFinite(value);
+  const close = (left, right, tolerance = 0.05) => Math.abs(left - right) <= tolerance;
+  const validFrame = value => value && finite(value.timeOrigin) && value.timeOrigin > 0 && finite(value.atMs) &&
+    finite(value.captureAtMs) && value.captureAtMs >= 0 && value.captureAtMs <= value.atMs &&
+    finite(value.scrollX) && finite(value.scrollY) && finite(value.documentHeight) && value.documentHeight > 0 &&
+    finite(value.documentWidth) && value.documentWidth > 0 && Array.isArray(value.viewport) && value.viewport.length === 2 &&
+    value.viewport.every(size => finite(size) && size > 0);
+  if (!validFrame(before) || !validFrame(after)) {
+    fail('Missing or nonfinite document, viewport, capture or scroll geometry');
+    return result;
+  }
+  result.rawScrollDelta = { x: after.scrollX - before.scrollX, y: after.scrollY - before.scrollY };
+  if (before.timeOrigin !== after.timeOrigin || before.captureAtMs !== after.captureAtMs || after.atMs < before.atMs)
+    fail('Document or original capture identity changed');
+  if (before.viewport.some((size, index) => size !== after.viewport[index])) fail('Viewport changed');
+  if (before.anchorsAvailable !== true || after.anchorsAvailable !== true || !Array.isArray(before.anchors) ||
+      !Array.isArray(after.anchors) || before.anchors.length < 1 || before.anchors.length > 3 ||
+      before.anchors.length !== after.anchors.length) {
+    fail('Original visible anchors are missing or their count changed');
+    return result;
+  }
+  const rectKeys = ['top', 'bottom', 'left', 'right', 'width', 'height', 'documentTop'];
+  const validRect = box => box && rectKeys.every(key => finite(box[key])) && box.width > 0 && box.height > 0 &&
+    close(box.right - box.left, box.width) && close(box.bottom - box.top, box.height);
+  const visible = (box, viewport) => box.bottom > 0 && box.top < viewport[1] && box.right > 0 && box.left < viewport[0];
+  const sameOriginal = (left, right) => left?.connected === true && right?.connected === true &&
+    left.text === right.text && rectKeys.every(key => left[key] === right[key]);
+  const ids = new Set();
+  for (let index = 0; index < before.anchors.length; index++) {
+    const prior = before.anchors[index], current = after.anchors[index];
+    const label = 'Anchor ' + index + ': ';
+    if (!prior || !current || prior.anchorId !== 'anchor-' + index || current.anchorId !== prior.anchorId ||
+        ids.has(prior.anchorId) || typeof prior.selector !== 'string' || !prior.selector ||
+        prior.selector !== current.selector) {
+      fail(label + 'retained node identity changed');
+      continue;
+    }
+    ids.add(prior.anchorId);
+    const original = prior.before, initial = prior.after, final = current.after;
+    if (!validRect(original) || !validRect(initial) || !validRect(current.before) || !validRect(final)) {
+      fail(label + 'missing, nonfinite or incoherent rectangle');
+      continue;
+    }
+    if (!sameOriginal(original, current.before)) fail(label + 'original capture was replaced');
+    if (original.connected !== true || initial.connected !== true || final.connected !== true)
+      fail(label + 'original node is disconnected');
+    if (typeof original.text !== 'string' || !original.text.trim() || initial.text !== original.text || final.text !== original.text)
+      fail(label + 'original readable text changed or is empty');
+    if (!visible(original, before.viewport) || !visible(initial, before.viewport) || !visible(final, after.viewport))
+      fail(label + 'original or final node is not visible');
+    if (!close(initial.documentTop, initial.top + before.scrollY) || !close(final.documentTop, final.top + after.scrollY))
+      fail(label + 'document and viewport coordinates disagree');
+    const delta = Object.fromEntries(rectKeys.map(key => [key, final[key] - initial[key]]));
+    const vertical = Math.max(...['top', 'bottom', 'height'].map(key => Math.abs(delta[key])));
+    const horizontal = Math.max(...['left', 'right', 'width'].map(key => Math.abs(delta[key])));
+    result.anchors.push({ anchorId: prior.anchorId, selector: prior.selector, text: original.text, delta,
+      maxVerticalDisplacementPx: vertical, maxHorizontalDisplacementPx: horizontal });
+    if (vertical > result.tolerancePx || horizontal > result.tolerancePx)
+      fail(label + 'visible rectangle moved or changed by more than 2px');
+  }
+  result.passed = result.failures.length === 0;
+  return result;
+}
+
 async function runFocusCases(panel, page, extensionId, sourceTabId) {
   receipt.focusCases = [];
   receipt.focusScope = 'Native disabled-control focus and input; genuine Scan replies; injected one-shot pre-dispatch lookup rejection. Not a Chrome outage reproduction or timeout test.';
@@ -118,7 +185,7 @@ async function runFocusCases(panel, page, extensionId, sourceTabId) {
       if (globalThis.cvFocusProbe) throw Error('Previous focus hook was not cleaned up');
       const original = { send: chrome.tabs.sendMessage, query: chrome.tabs.query, get: chrome.tabs.get, execute: chrome.scripting.executeScript };
       let scanArmed = false, lookupArmed = false, heldScan, heldLookup, restored = false;
-      const probe = { messages: [], injections: [], lookups: [], inputs: [], inputOverflow: false, trigger: null, keptFocus: null, anchors: [] };
+      const probe = { messages: [], injections: [], lookups: [], inputs: [], inputOverflow: false, trigger: null, keptFocus: null, anchors: [], anchorCaptureAtMs: null };
       const observedEvents = ['keydown', 'keyup', 'wheel', 'focusin', 'focusout'];
       const input = event => {
         if (probe.inputs.length >= 64) { probe.inputOverflow = true; return; }
@@ -155,7 +222,7 @@ async function runFocusCases(panel, page, extensionId, sourceTabId) {
       probe.arm = kind => {
         if (scanArmed || lookupArmed || heldScan || heldLookup) throw Error('Already holding an operation');
         probe.messages.length = 0; probe.injections.length = 0; probe.inputs.length = 0;
-        probe.inputOverflow = false; probe.armedAtMs = performance.now(); probe.anchors = [];
+        probe.inputOverflow = false; probe.armedAtMs = performance.now(); probe.anchors = []; probe.anchorCaptureAtMs = null;
         scanArmed = kind === 'scan'; lookupArmed = kind === 'lookup';
       };
       probe.ready = kind => !!(kind === 'scan' ? heldScan : heldLookup);
@@ -186,6 +253,8 @@ async function runFocusCases(panel, page, extensionId, sourceTabId) {
           width: rect.width, height: rect.height, documentTop: rect.top + scrollY };
       };
       probe.captureAnchors = () => {
+        if (probe.anchorCaptureAtMs !== null) throw Error('Original reading anchors must not be recaptured');
+        probe.anchorCaptureAtMs = performance.now();
         // Keep the same node references across completion. Do not scroll or replace
         // a missing/changed anchor to manufacture apparent reading-position stability.
         const selectors = ['.summary-card .review-summary dt'];
@@ -198,17 +267,17 @@ async function runFocusCases(panel, page, extensionId, sourceTabId) {
           seen.add(node);
           const before = geometry(node);
           if (before.width > 0 && before.height > 0 && before.bottom > 0 && before.top < innerHeight &&
-              before.right > 0 && before.left < innerWidth) probe.anchors.push({ node, selector, before });
+              before.right > 0 && before.left < innerWidth) probe.anchors.push({ node, anchorId: 'anchor-' + probe.anchors.length, selector, before });
         }
         return probe.geometry();
       };
       probe.geometry = () => ({
         atMs: performance.now(), timeOrigin: performance.timeOrigin, scrollX, scrollY, viewport: [innerWidth, innerHeight],
         documentHeight: document.documentElement.scrollHeight, documentWidth: document.documentElement.scrollWidth,
-        anchorsAvailable: probe.anchors.length > 0,
-        anchors: probe.anchors.map(({ node, selector, before }) => {
+        captureAtMs: probe.anchorCaptureAtMs, anchorsAvailable: probe.anchors.length > 0,
+        anchors: probe.anchors.map(({ node, anchorId, selector, before }) => {
           const after = geometry(node);
-          return { selector, before, after, textUnchanged: before.text === after.text,
+          return { anchorId, selector, before, after, textUnchanged: before.text === after.text,
             viewportTopDelta: after.top - before.top, documentTopDelta: after.documentTop - before.documentTop };
         }),
         notice: geometry(document.querySelector('.notice')), snapshot: geometry(document.querySelector('.scan-snapshot')),
@@ -342,9 +411,12 @@ async function runFocusCases(panel, page, extensionId, sourceTabId) {
       if (cancelled) record.geometryAfter = await panel.evaluate('cvFocusProbe.geometry()');
       record.sourceAfter = await readSource();
       check(record, 'Focus respects current attention', cancelled ? record.after.sameAttention && record.after.body : record.after.summaryFocused);
-      check(record, 'Cancelled recovery preserves reading position', !cancelled || Math.abs(record.after.scrollY - record.beforeRelease.scrollY) <= 2);
       check(record, 'Exactly one genuine Scan and no page-change command', record.after.messages.length === 1 && record.after.messages[0].action === 'scan' && record.after.messages[0].reply?.ok === true);
       check(record, 'Scan preserves source choices, totals and repair state', JSON.stringify(record.sourceAfter) === JSON.stringify(record.sourceBefore));
+      if (cancelled) {
+        record.readingPosition = evaluateReadingPosition(record.geometryBefore, record.geometryAfter);
+        check(record, 'Cancelled recovery preserves the same visible reading anchors', record.readingPosition.passed);
+      }
     });
   }
   for (const action of ['apply', 'revert']) for (const lookup of ['query', 'get']) for (const movement of ['retained', 'Tab', 'wheel', 'source']) {
