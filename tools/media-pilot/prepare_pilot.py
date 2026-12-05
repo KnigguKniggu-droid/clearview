@@ -19,7 +19,7 @@ RUN, JOB, ATTEMPT, WORKFLOW = 47491290491, 145584388695, 1, 432410168
 ARTIFACT, ARTIFACT_BYTES = 15920931319, 3366431
 ARTIFACT_SHA = "5f168d6f4f9cddc002128bac901d3a2c854d88bee91d92d4808fb0e7328369ce"
 ADMISSION_SHA = "2a81f9b8f0af20a851702890c0d3feabba0705a33049ff840c125501ab08abd7"
-CAPTURE_SHA = "e8a12c1af998205d3894530085cf3d861aadb30509cc09494197ca2d4f570c8e"
+CAPTURE_SHA = "9d7115be308550b761237df2cd8ff7a78b2de263d1794dc45e5b18254e05d659"
 MIB = 1024 * 1024
 TEACHING_FIXTURE = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local accessibility teaching sample</title>
 <style>body{margin:32px;color:#111827;background:#fff;font:18px/1.65 system-ui,sans-serif}main{max-width:780px;margin:auto}h1{font-size:30px;line-height:1.2}section{margin:24px 0;padding:20px;border:1px solid #374151}input,button{font:inherit;min-height:44px;padding:8px}button{color:#111827;background:#fff;border:1px solid #374151}input{color:#111827;background:#fff;border:1px solid #374151}.sample-note{padding:12px;background:#f6f5f1}.manual-item{cursor:pointer;border:1px dashed #374151;padding:12px}</style>

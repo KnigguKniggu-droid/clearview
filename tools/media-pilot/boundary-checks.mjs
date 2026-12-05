@@ -80,7 +80,11 @@ test('native startup retains invalid raster and window evidence but rejects with
   const c = load(['settleNativePanelGeometry']);
   const sample = { source: { complete: true, viewport: { width: 1400, height: 740, dpr: 1 } },
     panel: { complete: true, viewport: { width: 500, height: 740, dpr: 1 } }, window: { bounds: { width: 1920, height: 888 } } };
-  for (const mutate of [value => { value.source.viewport.dpr = 2; }, value => { value.panel.viewport.width = 0; }, value => { value.window.bounds.width = 1919; }]) {
+  const invalid = [value => { value.source.viewport.dpr = 2; }, value => { value.panel.viewport.dpr = 2; }, value => { value.window.bounds.width = 1919; }];
+  for (const region of ['source', 'panel']) for (const dimension of ['width', 'height']) for (const size of [-1, NaN, Infinity, -Infinity]) {
+    invalid.push(value => { value[region].viewport[dimension] = size; });
+  }
+  for (const mutate of invalid) {
     const value = structuredClone(sample); mutate(value); const observations = [];
     await assert.rejects(c.settleNativePanelGeometry(async () => value, async () => assert.fail('Invalid raster must not wait'), () => 0, 5000, observations), /raster|window/);
     assert.equal(observations.length, 1); assert.equal(observations[0].geometry, value);
@@ -89,6 +93,41 @@ test('native startup retains invalid raster and window evidence but rejects with
   await assert.rejects(c.settleNativePanelGeometry(async () => { clock = 5000; return structuredClone(sample); },
     async () => assert.fail('Expired measurement must not wait'), () => clock, 5000, observations), /deadline/);
   assert.equal(observations.length, 1, 'A read that finishes late is retained but cannot authorize recording');
+});
+
+test('native startup retains the observed zero-size panel transition and restarts six-read readiness', async () => {
+  const c = load(['settleNativePanelGeometry']);
+  const settled = { source: { complete: true, viewport: { width: 1534, height: 793, dpr: 1 } },
+    panel: { complete: true, viewport: { width: 360, height: 753, dpr: 1 } }, window: { bounds: { width: 1920, height: 888 } } };
+  // Geometry values come from the retained failed capture; calls remain fabricated.
+  const opening = { source: { complete: true, viewport: { width: 1920, height: 801, dpr: 1 } },
+    panel: { complete: false, viewport: { width: 0, height: 0, dpr: 1 },
+      rect: { x: 16, y: 262.375, width: 248, height: 48 } }, window: { bounds: { width: 1920, height: 888 } } };
+  for (const zeroAt of [[1, 2, 3], [6]]) {
+    let clock = 0, calls = 0; const observations = [];
+    await c.settleNativePanelGeometry(async () => {
+      calls++; return structuredClone(zeroAt.includes(calls) ? opening : settled);
+    }, async ms => { clock += ms; }, () => clock, 5000, observations);
+    assert.equal(calls, zeroAt.at(-1) + 6); assert.equal(observations.length, calls);
+    assert.equal(clock, (calls - 1) * 250);
+    for (const index of zeroAt) assert.deepEqual(observations[index - 1].geometry, opening);
+    assert(observations.slice(-6).every(row => row.geometry.panel.viewport.width > 0 && row.geometry.panel.complete));
+  }
+});
+
+test('native startup cannot count zero-sized source or panel geometry even if it reports complete', async () => {
+  const c = load(['settleNativePanelGeometry']);
+  for (const region of ['source', 'panel']) for (const dimensions of [[0, 753], [360, 0], [0, 0]]) for (const advanceClock of [true, false]) {
+    let clock = 0, calls = 0; const observations = [];
+    const sample = { source: { complete: true, viewport: { width: 1534, height: 793, dpr: 1 } },
+      panel: { complete: true, viewport: { width: 360, height: 753, dpr: 1 } }, window: { bounds: { width: 1920, height: 888 } } };
+    [sample[region].viewport.width, sample[region].viewport.height] = dimensions;
+    await assert.rejects(c.settleNativePanelGeometry(async () => { calls++; return structuredClone(sample); },
+      async ms => { if (advanceClock) clock += ms; }, () => clock, 5000, observations), /did not settle/);
+    assert.equal(calls, 20); assert.equal(observations.length, 20);
+    assert.equal(clock, advanceClock ? 5000 : 0);
+    assert(observations.every(row => row.geometry[region].viewport.width === dimensions[0] && row.geometry[region].viewport.height === dimensions[1]));
+  }
 });
 test('workspace export admits only the wide actual medical scene', () => {
   const c = load(['reviewedScene']);

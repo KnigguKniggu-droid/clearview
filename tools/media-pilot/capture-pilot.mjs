@@ -1191,12 +1191,14 @@ async function settleNativePanelGeometry(read, pause, now, end, observations) {
     const value = await read();
     const signature = JSON.stringify(value);
     observations.push({ at: now(), geometry: value, sha256: hash(signature) });
-    for (const region of [value.source, value.panel]) {
-      assert(region.viewport.width > 0 && region.viewport.height > 0 && region.viewport.dpr === 1, 'Native startup raster');
+    const regions = [value.source, value.panel];
+    for (const region of regions) {
+      const { width, height, dpr } = region.viewport;
+      assert(Number.isFinite(width) && Number.isFinite(height) && width >= 0 && height >= 0 && dpr === 1, 'Native startup raster');
     }
     assert(value.window.bounds.width === 1920 && value.window.bounds.height === 888, 'Exact owned native window');
     assert(now() < end, 'Native panel geometry did not settle before deadline');
-    if (value.source.complete === true && value.panel.complete === true) {
+    if (regions.every(region => region.complete === true && region.viewport.width > 0 && region.viewport.height > 0)) {
       stable = signature === previous ? stable + 1 : 0; previous = signature;
       if (stable >= 5) return;
     } else {

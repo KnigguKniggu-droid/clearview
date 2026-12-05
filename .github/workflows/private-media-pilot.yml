@@ -28,7 +28,7 @@ jobs:
       EXPECTED_CAPTURE_SHA: ${{ inputs.expected_capture_sha }}
       CLEARVIEW_MEDIA_SCENE: ${{ inputs.scene }}
       TRANSPORT_REVIEW_SHA256: 8b887bdd759ab3231ae0ece74b8fccf2aabe0a8553ea85e228043ef5f5e1b385
-      PREPARER_SHA256: cdd05fb1a4fe207d1a601ab3cf0fec2507f811b5b180066fb69cababd27755f6
+      PREPARER_SHA256: 0d269184660c2fcdaa20b5307ec85cbb9ff016d49bf59128d4b335b45e70414f
       CLOSER_SHA256: e64b83c96ef6f50701c28ec3b17b2f66c8292007811da02a679a0cf2e8ea0a2b
       PACKER_SHA256: c229868b1299801059cdf976837e6ecb51471d4f343e764043c8aa223927c347
       PUBLIC_KEY_SHA256: e2763f119778dd65b029e9f0fe6b0f034d641284e4ef02116c90ae8ab5542a4e
@@ -120,7 +120,7 @@ jobs:
           set -euo pipefail
           command -v xvfb-run >/dev/null
           command -v timeout >/dev/null
-          printf '%s  %s\n' 'e8a12c1af998205d3894530085cf3d861aadb30509cc09494197ca2d4f570c8e' tools/media-pilot/capture-pilot.mjs | sha256sum --check --strict -
+          printf '%s  %s\n' '9d7115be308550b761237df2cd8ff7a78b2de263d1794dc45e5b18254e05d659' tools/media-pilot/capture-pilot.mjs | sha256sum --check --strict -
           export CLEARVIEW_MEDIA_BINDINGS="$GITHUB_WORKSPACE/work/media-input/BINDINGS.json"
           preview_pid=''
           stop_preview() {
