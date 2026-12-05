@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "cycle": 239,
+  "status": "PUBLIC_RUNTIME_VERIFIED_WITH_SCOPED_LIMITS",
+  "recordedAt": "2026-12-05T15:22:35.845482+00:00",
+  "runtimeSource": "39b174ea128dde3a0887f0cecc99486b5790f576",
+  "predecessorSource": "085b720145f5b046d3f709609dcfcacd807e6388",
+  "publicUrl": "https://clearview-brown.vercel.app/",
+  "deployment": {
+    "id": "dpl_BRriMk4jmqtrv9X3LwinTsXiLM3x",
+    "providerUrl": "https://clearview-5wvs1hktb-kartikeya-lathi.vercel.app",
+    "target": "production",
+    "readyState": "READY",
+    "projectId": "prj_Ft6tv6X2Ue69ktHiWRq9ts1PquCc",
+    "orgId": "team_7wOAWJqf7wCETlZ8mZEyZ6va",
+    "deploymentOutputSha256": "7fc75203926bf89fbefc1a5894c76475c02dde3832e1f647cba80892bee8f368",
+    "inspectionSha256": "650b5a76aa06d4e382cc6d147d0aa107d5dc316b12c937fff6166e5d6d0d206a"
+  },
+  "changes": [
+    "Descriptive owned-sandbox titles follow standalone sample, selected scenario, installation and read-only report state.",
+    "The telecom standalone alias now opens the Internet sample without rewriting its URL.",
+    "Extension runtime and ZIP remain byte-identical to C238."
+  ],
+  "verification": {
+    "run": 47534179606,
+    "job": 145717807766,
+    "workflow": 432410168,
+    "attempt": 1,
+    "stepsPassed": 29,
+    "workspaceTests": 1693,
+    "workspaceBreakdown": {
+      "analyzer": 945,
+      "reporting": 68,
+      "extension": 559,
+      "web-sandbox": 121
+    },
+    "deploymentTests": 250,
+    "browserE2E": 201,
+    "nativeFocusCases": 26,
+    "nativeReportReadingCases": 6,
+    "coverageExecutionCountedAgain": false,
+    "testCountsSha256": "16d451340c793d8504a68bc8175c806eb450b374d446ac8df0cd40f5e1f57413",
+    "ciResultSha256": "e1eecbff421cf06eb65f687d7af2b24eeff2ba8a81dc8b3a2ff1d4a2b08adf2d"
+  },
+  "extensionRelease": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-d27f446ab59b4531",
+    "payloadSha256": "d27f446ab59b4531ef25f9251252ca26ddaae14796cbb30da28a702d0500928c",
+    "sha256": "27ac4355226e7a30d2bce3cfb09587fefdb9672ad4d3db19c2d74d54515e112a",
+    "bytes": 471911,
+    "file": "clearview-extension-d27f446ab59b4531ef25f9251252ca26ddaae14796cbb30da28a702d0500928c.zip"
+  },
+  "stage": {
+    "bindingsSha256": "18700e6354d19f474a38f816989940ba416a3ab3eb20483a81e344e979676d1a",
+    "manifestSha256": "d58f5f706a59b0da6d858256739714872c92ddd1d1cb3f0b29569104d378fb05",
+    "currentFiles": 39,
+    "retainedFiles": 1,
+    "compiledRuntimeAndExtensionCiExact": true,
+    "newlineEquivalentPredecessorOverrides": [
+      "THIRD_PARTY_NOTICES.txt",
+      "favicon.svg",
+      "fonts/IBM-Plex-OFL.txt",
+      "fonts/ibm-plex.css"
+    ]
+  },
+  "http": {
+    "local": {
+      "status": "PASS_HTTP_PENDING_NATIVE",
+      "receiptSha256": "61ce6788d32fde872568e66e3ecf73dba7eab52faee82922cb124a5a0a6d6836",
+      "files": 40,
+      "routes": 8,
+      "expected404s": 3,
+      "completedAt": "2026-12-05T15:20:14.100Z"
+    },
+    "public": {
+      "status": "PASS_HTTP_PENDING_NATIVE",
+      "receiptSha256": "b16429d34354d998020c465553192582d86c78eef98b03322ae6e5f703477e0b",
+      "files": 40,
+      "routes": 8,
+      "expected404s": 3,
+      "completedAt": "2026-12-05T15:20:56.081Z"
+    }
+  },
+  "nativeEvidence": {
+    "artifactId": 15939191635,
+    "archiveBytes": 35650273,
+    "archiveSha256": "2f40dad75f2ce531e44a16b19098655322326236584d026a19c396f4b7e77c6e",
+    "titleReviewSha256": "06970afd7dccf958569d181d4a16c13b571dc30cd67689d5e5ec8051189dfdf9",
+    "reviewerImplementedTitleFix": true,
+    "rootViewed": [
+      "360x800 fresh medical report",
+      "320x568 focused Review control"
+    ],
+    "localWebReviewSha256": "830a19344cb1fb1bc0ed5439212f0bb65988dd43b1d340f55edcfa1ee0d84d99",
+    "publicWebReviewSha256": "18866398d3ef305953087419417e6fdbee500880b1e228cfff79b42c72af3c98"
+  },
+  "sameFolderUpdate": {
+    "status": "PASS_SCOPED_C237_TO_C238_UPDATE",
+    "run": 47534187442,
+    "job": 145717833722,
+    "harnessSource": "39b174ea128dde3a0887f0cecc99486b5790f576",
+    "artifactId": 15938790891,
+    "archiveSha256": "1f9888a9a4bb0bdc518fd12bd2e8bdd0e49c339b3064d4bbb95b26125a5c691e",
+    "reviewSha256": "b3203a943f271d09480550a765c4edae49cce3fbec0836a598fddec25ec3c1d9",
+    "checksPassed": 31,
+    "checkCountIncludesRepeatedAssertions": true,
+    "sameIdAndFolder": true,
+    "sourceSelectionsPreserved": true,
+    "explicitFocusActivationAfterHostRefresh": true,
+    "ownerChromeVerified": false
+  },
+  "video": {
+    "currentFilmSha256": "6e07cf611bee79bb721edc62c89e63bbce7fcbea3fb985f2d23a0718189ef25c",
+    "currentFilmUnchanged": true,
+    "privatePacingProofManifestSha256": "de3c9cdf1618ee3d1043736f1f48edf9605ae4abea6fa07727461e1bc9893c82",
+    "rootPictureReviewSha256": "fbc77ffbd2e3996288475e70680c93f5cf93f5d07befce8282b43181db15ff89",
+    "listeningReviewManifestSha256": "13113a4923828e6f164a8a2b4d5f903ed37711b1b05b157a6a81a52cd135af30",
+    "removedSilenceSeconds": 0.5333333333333333,
+    "retainedPcmExact": true,
+    "listening": "NOT_PERFORMED",
+    "fullFilmTimingChangeAccepted": false
+  },
+  "limits": [
+    "Original Google AI conversation remains the review source; no fresh critique was obtained.",
+    "Controlled Chromium and in-app browser observations do not establish owner Chrome operation, automatic toolbar focus, Windows extraction/picker usability or active repair preservation across updates.",
+    "No full WCAG AAA, assistive-technology, arbitrary-site, liability or server-side subscription-cancellation claim.",
+    "Current private 124.333333-second film retains Liam and 1080p60 output; source footage is not native60fps and some footage shows older runtime versions.",
+    "Public video hosting, final Devpost submission, eligibility and late-entry acceptance remain separately pending."
+  ]
+}
