@@ -1,9 +1,11 @@
 """Pure helper tests. No capture, GPG, provider request or artifact download."""
 import contextlib
+import ast
 import copy
 import io
 import json
 import os
+import re
 from pathlib import Path
 import stat
 import sys
@@ -14,6 +16,22 @@ import zipfile
 
 import prepare_pilot as p
 import close_pilot as c
+
+
+def assert_capture_hash_chain(capture_bytes, preparer_bytes, workflow_text):
+    """Check actual byte digests at all three executable capture admission gates."""
+    assignments = [node for node in ast.parse(preparer_bytes).body
+                   if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id == "CAPTURE_SHA" for target in node.targets)]
+    assert len(assignments) == 1, "Exactly one preparer capture pin"
+    capture_pin = ast.literal_eval(assignments[0].value)
+    capture_hash = p.sha(capture_bytes)
+    assert capture_pin == capture_hash, "Actual capture bytes must match preparer CAPTURE_SHA"
+    preparer_pins = re.findall(r"^\s+PREPARER_SHA256: ([a-f0-9]{64})\s*$", workflow_text, re.MULTILINE)
+    assert len(preparer_pins) == 1, "Exactly one workflow preparer pin"
+    assert preparer_pins[0] == p.sha(preparer_bytes), "Actual preparer bytes must match workflow PREPARER_SHA256"
+    inline_pins = re.findall(r"'([a-f0-9]{64})' tools/media-pilot/capture-pilot\.mjs \| sha256sum --check --strict -", workflow_text)
+    assert len(inline_pins) == 1, "Exactly one inline capture checksum gate"
+    assert inline_pins[0] == capture_hash, "Actual capture bytes must match workflow inline checksum gate"
 
 
 def fixture_zip(changes=None, extra=None, symlink=False):
@@ -39,6 +57,29 @@ def validate_fixture(raw, admission):
 
 
 class Helpers(unittest.TestCase):
+    def test_actual_capture_hash_chain_covers_every_executable_link(self):
+        root = Path(__file__).resolve().parents[2]
+        assert_capture_hash_chain((root / "tools/media-pilot/capture-pilot.mjs").read_bytes(),
+                                  (root / "tools/media-pilot/prepare_pilot.py").read_bytes(),
+                                  (root / ".github/workflows/private-media-pilot.yml").read_text(encoding="utf-8"))
+
+    def test_capture_hash_chain_rejects_stale_missing_and_duplicate_links(self):
+        capture = b"// Isolated synthetic capture bytes.\n"
+        preparer = ('CAPTURE_SHA = "' + p.sha(capture) + '"\n').encode()
+        inline = "'" + p.sha(capture) + "' tools/media-pilot/capture-pilot.mjs | sha256sum --check --strict -"
+        workflow = "      PREPARER_SHA256: " + p.sha(preparer) + "\n          " + inline + "\n"
+        assert_capture_hash_chain(capture, preparer, workflow)
+        for label, actual_capture, actual_preparer, actual_workflow in [
+            ("capture", capture + b"changed", preparer, workflow),
+            ("preparer", capture, preparer + b"\n", workflow),
+            ("inline", capture, preparer, workflow.replace(inline, inline.replace(p.sha(capture), "0" * 64))),
+            ("missing inline", capture, preparer, workflow.replace(inline, "")),
+            ("duplicate inline", capture, preparer, workflow + "          " + inline + "\n"),
+            ("duplicate preparer", capture, preparer, workflow + "      PREPARER_SHA256: " + p.sha(preparer) + "\n"),
+        ]:
+            with self.subTest(label=label), self.assertRaises(AssertionError):
+                assert_capture_hash_chain(actual_capture, actual_preparer, actual_workflow)
+
     def test_workspace_export_is_exact_admitted_medical_scene(self):
         with mock.patch.dict(os.environ, {"CLEARVIEW_MEDIA_SCENE": "workspace-export"}):
             self.assertEqual(p.reviewed_scene(), ("workspace-export", "built-in-medical-sample"))
