@@ -20,6 +20,7 @@
     "verify": "npm test && npm run lint && npm run typecheck && npm run build",
     "test:e2e": "playwright test",
     "test:extension-runtime": "node tests/browser/extension-runtime.mjs",
+    "test:extension-focus": "node tests/browser/extension-runtime.mjs --focus-only",
     "test:extension-fallback": "node tests/browser/extension-fallback-runtime.mjs",
     "test:extension-stale": "node tests/browser/extension-stale-evidence.mjs",
     "test:extension-association": "node tests/browser/extension-price-association.mjs",

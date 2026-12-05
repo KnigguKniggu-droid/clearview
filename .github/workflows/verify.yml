@@ -38,6 +38,18 @@ jobs:
           node --input-type=module -e 'let ready = false; for (let attempt = 0; attempt < 45; attempt++) { try { const response = await fetch("http://127.0.0.1:4173/?standalone=medical", { signal: AbortSignal.timeout(1000) }); if (response.ok) { ready = true; break; } } catch {} await new Promise(done => setTimeout(done, 250)); } if (!ready) throw new Error("Built sandbox preview did not become ready.");'
           kill -0 "$preview_pid"
           timeout --signal=TERM --kill-after=15s 160s npm run test:extension-runtime -- --help-only 2>&1 | tee work/extension-help/runtime.log
+      - name: Verify native extension scan and pre-dispatch focus recovery
+        shell: bash
+        timeout-minutes: 6
+        run: |
+          set -euo pipefail
+          mkdir -p work/extension-focus
+          node node_modules/vite/bin/vite.js preview apps/web-sandbox --host 127.0.0.1 --port 4173 --strictPort > work/extension-focus/preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true; wait "$preview_pid" 2>/dev/null || true' EXIT
+          node --input-type=module -e 'let ready = false; for (let attempt = 0; attempt < 45; attempt++) { try { const response = await fetch("http://127.0.0.1:4173/?standalone=medical", { signal: AbortSignal.timeout(1000) }); if (response.ok) { ready = true; break; } } catch {} await new Promise(done => setTimeout(done, 250)); } if (!ready) throw new Error("Built sandbox preview did not become ready.");'
+          kill -0 "$preview_pid"
+          timeout --signal=TERM --kill-after=15s 320s npm run test:extension-focus 2>&1 | tee work/extension-focus/runtime.log
       - run: npm run test:e2e
       - run: npm run test:contrast-extension
       - run: npm run test:extension-stale
@@ -73,6 +85,11 @@ jobs:
             work/extension-help/runtime-*.json
             work/extension-help/runtime.log
             work/extension-help/preview.log
+            docs/evidence/extension-focus-*/receipt.json
+            docs/evidence/extension-focus-*/*.png
+            work/extension-focus/runtime-*.json
+            work/extension-focus/runtime.log
+            work/extension-focus/preview.log
             work/extension-fallback/preview.log
             work/extension-fallback/*/receipt.json
             work/extension-fallback/*/runtime.log

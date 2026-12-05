@@ -1,0 +1,91 @@
+name: Extension focus regression study
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  focus-recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        component: [current, before-c234]
+    env:
+      COMPONENT_VARIANT: ${{ matrix.component }}
+      BASELINE_REVISION: 3ab3d8b5a5d987972e3d074d6ed55b04dbb1c339
+      BASELINE_SHA256: f8db4303219e69f88cea7bc1dce49a6ddd6e5cb467cd14ac8a5bbfc1a85f5fdc
+    steps:
+      - name: Check out the exact test harness
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Bind the component and harness provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if [ "$COMPONENT_VARIANT" = 'before-c234' ]; then
+            git fetch --no-tags --depth=1 origin "$BASELINE_REVISION"
+            test "$(git rev-parse FETCH_HEAD)" = "$BASELINE_REVISION"
+            git show "$BASELINE_REVISION:apps/extension/src/sidepanel/SidePanelApp.tsx" > "$RUNNER_TEMP/baseline-sidepanel.tsx"
+            printf '%s  %s\n' "$BASELINE_SHA256" "$RUNNER_TEMP/baseline-sidepanel.tsx" | sha256sum --check --status
+            cp "$RUNNER_TEMP/baseline-sidepanel.tsx" apps/extension/src/sidepanel/SidePanelApp.tsx
+          fi
+          mkdir -p work/extension-focus
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib
+          root = pathlib.Path.cwd()
+          paths = (
+              'apps/extension/src/sidepanel/SidePanelApp.tsx',
+              'tests/browser/extension-runtime.mjs',
+              'package.json',
+              '.github/workflows/focus-recovery.yml',
+          )
+          record = {
+              'variant': os.environ['COMPONENT_VARIANT'],
+              'harnessRevision': os.environ['GITHUB_SHA'],
+              'runId': os.environ['GITHUB_RUN_ID'],
+              'attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'baselineRevision': os.environ['BASELINE_REVISION'],
+              'files': {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in paths},
+              'scope': 'Same candidate harness. The before-c234 variant replaces only SidePanelApp.tsx with the pinned pre-fix component; it is not a full historical checkout. Failures remain failures and require inspection.',
+          }
+          (root / 'work/extension-focus/provenance.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
+          PY
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Observe native focus recovery with controlled faults
+        shell: bash
+        timeout-minutes: 9
+        run: |
+          set -euo pipefail
+          node node_modules/vite/bin/vite.js preview apps/web-sandbox --host 127.0.0.1 --port 4173 --strictPort > work/extension-focus/preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true; wait "$preview_pid" 2>/dev/null || true' EXIT
+          node --input-type=module -e 'let ready = false; for (let attempt = 0; attempt < 45; attempt++) { try { const response = await fetch("http://127.0.0.1:4173/?standalone=medical", { signal: AbortSignal.timeout(1000) }); if (response.ok) { ready = true; break; } } catch {} await new Promise(done => setTimeout(done, 250)); } if (!ready) throw new Error("Built sandbox preview did not become ready.");'
+          kill -0 "$preview_pid"
+          timeout --signal=TERM --kill-after=15s 480s npm run test:extension-focus 2>&1 | tee work/extension-focus/runtime.log
+      - name: Preserve observations and failures
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: extension-focus-${{ matrix.component }}-${{ github.run_id }}
+          if-no-files-found: warn
+          retention-days: 7
+          path: |
+            work/extension-focus/provenance.json
+            work/extension-focus/preview.log
+            work/extension-focus/runtime.log
+            work/extension-focus/runtime-*.json
+            docs/evidence/extension-focus-*/receipt.json
+            docs/evidence/extension-focus-*/*.png

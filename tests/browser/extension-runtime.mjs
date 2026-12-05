@@ -4,12 +4,13 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve, relative } from 'node:path';
 
 const args = process.argv.slice(2);
-if (args.length > 1 || args.some(arg => arg !== '--help-only')) throw new Error('Usage: extension-runtime.mjs [--help-only]');
+if (args.length > 1 || args.some(arg => !['--help-only', '--focus-only'].includes(arg))) throw new Error('Usage: extension-runtime.mjs [--help-only | --focus-only]');
 const helpOnly = args[0] === '--help-only';
-const scope = helpOnly ? 'help-only' : 'full-runtime';
+const focusOnly = args[0] === '--focus-only';
+const scope = focusOnly ? 'focus-only' : helpOnly ? 'help-only' : 'full-runtime';
 const root = resolve(import.meta.dirname, '../..');
-const evidence = resolve(root, 'docs/evidence', `${helpOnly ? 'extension-help' : 'extension-runtime'}-${new Date().toISOString().replaceAll(':', '-')}`);
-const work = resolve(root, helpOnly ? 'work/extension-help' : 'work/extension');
+const evidence = resolve(root, 'docs/evidence', `${focusOnly ? 'extension-focus' : helpOnly ? 'extension-help' : 'extension-runtime'}-${new Date().toISOString().replaceAll(':', '-')}`);
+const work = resolve(root, focusOnly ? 'work/extension-focus' : helpOnly ? 'work/extension-help' : 'work/extension');
 await mkdir(evidence, { recursive: true });
 await mkdir(work, { recursive: true });
 const extensionPath = resolve(root, 'apps/extension/dist');
@@ -24,10 +25,11 @@ async function saveReceipt() {
   const summary = JSON.stringify({
     checkedAt, scope, status: receipt.status, browser: receipt.browser, method: receipt.method,
     checks: receipt.checks, error: receipt.error,
+    ...(focusOnly ? { focusScope: receipt.focusScope, focusCases: receipt.focusCases } : {}),
     screenshots: receipt.screenshots.filter(path => !path.includes('failure')).map(path => relative(root, path).replaceAll('\\', '/'))
   }, null, 2);
   await writeFile(resolve(evidence, 'receipt.json'), summary);
-  if (receipt.status === 'PASS' && !helpOnly) await writeFile(resolve(root, 'docs/evidence/extension-browser-receipt.json'), summary);
+  if (receipt.status === 'PASS' && !helpOnly && !focusOnly) await writeFile(resolve(root, 'docs/evidence/extension-browser-receipt.json'), summary);
 }
 const contrastResultExpression = `axe.run(document,{runOnly:{type:'rule',values:['color-contrast']}}).then(result=>({
   violations:result.violations.map(rule=>({id:rule.id,nodes:rule.nodes.map(node=>({target:node.target,summary:node.failureSummary,data:node.any.map(check=>check.data)}))})),
@@ -81,6 +83,252 @@ async function applyReviewed(panel) {
   await openReview(panel);
   await click(panel, '.apply-button');
 }
+async function runFocusCases(panel, page, extensionId, sourceTabId) {
+  receipt.focusCases = [];
+  receipt.focusScope = 'Native disabled-control focus and input; genuine Scan replies; injected one-shot pre-dispatch lookup rejection. Not a Chrome outage reproduction or timeout test.';
+  const readSource = () => page.evaluate(() => ({
+    url: location.href, timeOrigin: performance.timeOrigin, events: globalThis.cvFocusSourceEvents,
+    fields: [...document.querySelectorAll('input,[data-charge],[data-receipt-total],[data-clickable]')].map(node => ({
+      text: node.textContent, checked: node instanceof HTMLInputElement ? node.checked : null,
+      value: node instanceof HTMLInputElement ? node.value : null,
+      attributes: [...node.attributes].filter(attribute => attribute.name !== 'data-clearview-id').map(attribute => [attribute.name, attribute.value]),
+    })),
+    charges: document.querySelectorAll('[data-charge]').length, totals: document.querySelectorAll('[data-receipt-total]').length,
+    badges: document.querySelectorAll('[data-clearview-badge]').length,
+  }));
+  const readReport = () => panel.evaluate("({heading:document.querySelector('#summary-title')?.textContent,totals:[...document.querySelectorAll('.totals strong')].map(node=>node.textContent),operation:document.querySelector('.operation-result')?.textContent,applied:!!document.querySelector('.safe-button.active'),choices:[...document.querySelectorAll('#change-review input')].map(node=>({id:node.id,checked:node.checked}))})");
+  async function key(name) {
+    const code = { Enter: 13, Tab: 9, PageDown: 34 }[name];
+    await panel.send('Input.dispatchKeyEvent', { type: 'keyDown', key: name, code: name, windowsVirtualKeyCode: code,
+      ...(name === 'Enter' ? { text: '\r', unmodifiedText: '\r' } : {}) });
+    await panel.send('Input.dispatchKeyEvent', { type: 'keyUp', key: name, code: name, windowsVirtualKeyCode: code });
+  }
+  async function settle() {
+    await sleep(200);
+    let previous, stable = 0;
+    await until(async () => {
+      const value = await panel.evaluate('JSON.stringify([scrollX,scrollY])');
+      stable = value === previous ? stable + 1 : 0;
+      previous = value;
+      return stable >= 2;
+    }, 'native viewport settled');
+  }
+  async function installHook(lookup) {
+    await panel.evaluate('(' + function (lookup, sourceId) {
+      if (globalThis.cvFocusProbe) throw Error('Previous focus hook was not cleaned up');
+      const original = { send: chrome.tabs.sendMessage, query: chrome.tabs.query, get: chrome.tabs.get, execute: chrome.scripting.executeScript };
+      let scanArmed = false, lookupArmed = false, heldScan, heldLookup, restored = false;
+      const probe = { messages: [], injections: [], lookups: [], inputs: [], trigger: null, keptFocus: null };
+      const input = event => probe.inputs.push({ type: event.type, key: event.key, deltaY: event.deltaY, trusted: event.isTrusted });
+      document.addEventListener('keydown', input, true);
+      document.addEventListener('wheel', input, true);
+      chrome.tabs.sendMessage = async function (...args) {
+        const hold = scanArmed && args[1]?.action === 'scan';
+        if (hold) scanArmed = false;
+        const item = { tabId: args[0], action: args[1]?.action, documentToken: args[1]?.documentToken, reportId: args[1]?.reportId };
+        probe.messages.push(item);
+        const response = await Reflect.apply(original.send, this, args);
+        item.reply = { ok: response?.ok, code: response?.code, reportId: response?.reportId, documentToken: response?.documentToken,
+          source: response?.url, safeModeActive: response?.report?.safeModeActive };
+        if (hold && !restored) return new Promise(resolve => { heldScan = { response, resolve }; });
+        return response;
+      };
+      chrome.scripting.executeScript = function (...args) {
+        probe.injections.push(args[0]?.target?.tabId);
+        return Reflect.apply(original.execute, this, args);
+      };
+      for (const method of ['query', 'get']) chrome.tabs[method] = function (...args) {
+        const relevant = method === lookup && (method === 'get' ? args[0] === sourceId : args[0]?.active === true && args[0]?.currentWindow === true);
+        if (lookupArmed && relevant) {
+          lookupArmed = false;
+          probe.lookups.push({ method, args });
+          return new Promise((_resolve, reject) => { heldLookup = { reject }; });
+        }
+        return Reflect.apply(original[method], this, args);
+      };
+      probe.arm = kind => {
+        if (scanArmed || lookupArmed || heldScan || heldLookup) throw Error('Already holding an operation');
+        probe.messages.length = 0; probe.injections.length = 0; probe.inputs.length = 0;
+        scanArmed = kind === 'scan'; lookupArmed = kind === 'lookup';
+      };
+      probe.ready = kind => !!(kind === 'scan' ? heldScan : heldLookup);
+      probe.finish = kind => {
+        if (kind === 'scan') {
+          if (!heldScan) throw Error('No genuine Scan reply held');
+          const value = heldScan; heldScan = null; value.resolve(value.response);
+        } else {
+          if (!heldLookup) throw Error('No lookup held');
+          const value = heldLookup; heldLookup = null; value.reject(Error('Injected initial lookup rejection before dispatch.'));
+        }
+      };
+      probe.snapshot = () => {
+        const active = document.activeElement;
+        return { tag: active?.tagName, id: active?.id, className: active?.className, body: active === document.body || active === document.documentElement,
+          triggerFocused: active === probe.trigger, triggerConnected: !!probe.trigger?.isConnected, triggerDisabled: !!probe.trigger?.disabled,
+          sameAttention: active === probe.keptFocus, summaryFocused: active === document.querySelector('#summary-title'),
+          scrollX, scrollY, viewport: [innerWidth, innerHeight], documentFocused: document.hasFocus(),
+          busy: !!document.querySelector('main .scan-button:disabled'), error: document.querySelector('.error')?.textContent ?? null,
+          messages: probe.messages, injections: probe.injections, lookups: probe.lookups, inputs: probe.inputs };
+      };
+      probe.restore = () => {
+        restored = true; scanArmed = false; lookupArmed = false;
+        chrome.tabs.sendMessage = original.send; chrome.tabs.query = original.query; chrome.tabs.get = original.get;
+        chrome.scripting.executeScript = original.execute;
+        document.removeEventListener('keydown', input, true); document.removeEventListener('wheel', input, true);
+        if (heldScan) { const value = heldScan; heldScan = null; value.resolve(value.response); }
+        if (heldLookup) { const value = heldLookup; heldLookup = null; value.reject(Error('Injected lookup cleanup before dispatch.')); }
+        delete globalThis.cvFocusProbe;
+      };
+      globalThis.cvFocusProbe = probe;
+    }.toString() + ')(' + JSON.stringify(lookup) + ',' + sourceTabId + ')');
+  }
+  async function setup(lookup, width) {
+    await page.reload({ waitUntil: 'load' });
+    await page.locator('input[type=checkbox]').waitFor();
+    await page.evaluate(() => {
+      globalThis.cvFocusSourceEvents = [];
+      for (const name of ['input', 'change', 'submit']) document.addEventListener(name, event => {
+        globalThis.cvFocusSourceEvents.push({ type: name, name: event.target?.getAttribute('name') });
+      }, true);
+    });
+    const previousDocument = await panel.evaluate('performance.timeOrigin');
+    await panel.send('Page.navigate', { url: 'chrome-extension://' + extensionId + '/index.html' + (lookup === 'get' ? '?targetTabId=' + sourceTabId : '') });
+    await until(() => panel.evaluate("performance.timeOrigin!==" + previousDocument + " && document.readyState==='complete' && !!document.querySelector('main .scan-button:not(:disabled)')").catch(() => false), 'fresh inspector document ready');
+    await panel.evaluate('document.fonts.ready');
+    await panel.send('Emulation.setDeviceMetricsOverride', { width, height: 568, deviceScaleFactor: 1, mobile: false });
+    await installHook(lookup);
+    await click(panel, 'main .scan-button:not(.recovery-scan)');
+    await until(() => panel.evaluate("!!document.querySelector('.safe-button:not(:disabled)') && !document.querySelector('.error')"), 'genuine seed report');
+    const seed = await panel.evaluate("cvFocusProbe.messages.find(item=>item.action==='scan')");
+    if (!seed?.reply?.ok || !seed.reply.documentToken || !seed.reply.reportId || seed.tabId !== sourceTabId) throw Error('A genuine source-bound report is required');
+    const report = await readReport(), source = await readSource();
+    if (JSON.stringify(report.totals) !== JSON.stringify(['$334.00', '$29.99']) || source.charges !== 3 || source.totals !== 2) throw Error('Genuine seed must identify the known medical amounts and all three charges/two source totals.');
+    return { ...seed, totals: report.totals, sourceChargeCount: source.charges, sourceTotalCount: source.totals };
+  }
+  async function begin(selector, kind, record) {
+    await panel.evaluate('cvFocusProbe.arm(' + JSON.stringify(kind) + ')');
+    record.initiation = await panel.evaluate('(()=>{const p=cvFocusProbe;p.trigger=document.querySelector(' + JSON.stringify(selector) + ");if(!p.trigger||p.trigger.disabled)throw Error('Trigger unavailable');p.trigger.focus();return {documentFocused:document.hasFocus(),triggerFocused:document.activeElement===p.trigger,tag:document.activeElement?.tagName,triggerDisabled:p.trigger.disabled};})()");
+    if (!record.initiation.documentFocused || !record.initiation.triggerFocused) throw Object.assign(Error('Native trigger initiation requires an actually focused panel document.'), { code: 'NATIVE_SETUP_UNMET' });
+    await key('Enter');
+    await until(() => panel.evaluate('cvFocusProbe.ready(' + JSON.stringify(kind) + ') && cvFocusProbe.trigger.disabled'), 'held operation with disabled native trigger');
+    const state = await panel.evaluate('cvFocusProbe.snapshot()');
+    // Do not force BODY. A Chromium variant that retains disabled-control focus
+    // needs a separately reviewed mechanism; it must not silently pass this case.
+    if (!state.body) throw Object.assign(Error('Native disabled-trigger BODY focus was not observed: ' + JSON.stringify(state)), { code: 'NATIVE_SETUP_UNMET' });
+    return state;
+  }
+  async function moveAttention(movement) {
+    if (movement === 'Tab' || movement === 'PageDown') {
+      await key(movement);
+      await until(() => panel.evaluate("cvFocusProbe.inputs.some(event=>event.type==='keydown'&&event.key===" + JSON.stringify(movement) + "&&event.trusted)"), 'trusted navigation key');
+    } else if (movement === 'wheel' || movement === 'zero-wheel') {
+      const point = await panel.evaluate('({x:innerWidth-24,y:Math.min(240,innerHeight-24)})');
+      await panel.send('Input.dispatchMouseEvent', { type: 'mouseWheel', ...point, deltaX: 0, deltaY: movement === 'wheel' ? 240 : 0 });
+      await until(() => panel.evaluate("cvFocusProbe.inputs.some(event=>event.type==='wheel'&&event.trusted)"), 'trusted wheel delivery');
+    }
+    await settle();
+    return panel.evaluate('(()=>{cvFocusProbe.keptFocus=document.activeElement;return cvFocusProbe.snapshot();})()');
+  }
+  function check(record, name, condition) {
+    record.assertions.push({ name, passed: !!condition });
+    if (!condition) throw Error(name);
+  }
+  async function runCase(name, operation) {
+    const record = { name, status: 'RUNNING', assertions: [] };
+    receipt.focusCases.push(record);
+    try { await operation(record); record.status = 'PASS'; }
+    catch (error) {
+      record.status = 'FAIL'; record.error = error.message; record.failureKind = error.code ?? 'ASSERTION_OR_RUNTIME';
+      record.failureState = await panel.evaluate('globalThis.cvFocusProbe?.snapshot()').catch(() => null);
+    } finally {
+      try { await panel.screenshot(resolve(evidence, name + '.png')); }
+      catch (error) { record.status = 'FAIL'; record.screenshotError = error.message; }
+      try {
+        await panel.evaluate('globalThis.cvFocusProbe?.restore()');
+        record.cleanup = await panel.evaluate('typeof globalThis.cvFocusProbe==="undefined"');
+        if (!record.cleanup) throw Error('Hook cleanup did not complete');
+      } catch (error) { record.status = 'FAIL'; record.cleanupError = error.message; }
+    }
+    console.log(JSON.stringify({ focusCase: name, status: record.status, error: record.error }));
+    await saveReceipt();
+  }
+  for (const trigger of ['scan', 'rescan']) for (const movement of ['retained', 'zero-wheel', 'wheel', 'PageDown']) {
+    await runCase(trigger + '-' + movement, async record => {
+      record.seed = await setup('query', movement === 'retained' ? 620 : movement === 'PageDown' ? 420 : 320);
+      if (trigger === 'rescan') {
+        // Real source drift yields a real STALE_REPORT refusal. No response is fabricated.
+        await page.locator('[data-testid="facility-fee"]').evaluate(node => { node.textContent = 'Administrative Facility Fee: $149.01'; });
+        await click(panel, '.source-link');
+        await until(() => panel.evaluate("!!document.querySelector('.recovery-scan:not(:disabled)')"), 'genuine stale report recovery control');
+        record.staleReply = await panel.evaluate("cvFocusProbe.messages.find(item=>item.action==='locate')");
+        check(record, 'Real Locate refused the changed source', record.staleReply?.reply?.ok === false && record.staleReply.reply.code === 'STALE_REPORT');
+      }
+      record.sourceBefore = await readSource();
+      record.disabled = await begin(trigger === 'rescan' ? '.recovery-scan' : 'main .scan-button:not(.recovery-scan)', 'scan', record);
+      record.beforeRelease = await moveAttention(movement);
+      const cancelled = movement === 'wheel' || movement === 'PageDown';
+      check(record, 'Scrolling leaves native BODY focus', !cancelled || record.beforeRelease.body);
+      check(record, 'Nonzero native input actually scrolls', !cancelled || record.beforeRelease.scrollY > record.disabled.scrollY + 1);
+      await panel.evaluate("cvFocusProbe.finish('scan')");
+      await until(() => panel.evaluate("!!document.querySelector('.safe-button:not(:disabled)') && !document.querySelector('.error') && !document.querySelector('.recovery-scan')"), 'held genuine scan completes');
+      await settle();
+      record.after = await panel.evaluate('cvFocusProbe.snapshot()');
+      record.sourceAfter = await readSource();
+      check(record, 'Focus respects current attention', cancelled ? record.after.sameAttention && record.after.body : record.after.summaryFocused);
+      check(record, 'Cancelled recovery preserves reading position', !cancelled || Math.abs(record.after.scrollY - record.beforeRelease.scrollY) <= 2);
+      check(record, 'Exactly one genuine Scan and no page-change command', record.after.messages.length === 1 && record.after.messages[0].action === 'scan' && record.after.messages[0].reply?.ok === true);
+      check(record, 'Scan preserves source choices, totals and repair state', JSON.stringify(record.sourceAfter) === JSON.stringify(record.sourceBefore));
+    });
+  }
+  for (const action of ['apply', 'revert']) for (const lookup of ['query', 'get']) for (const movement of ['retained', 'Tab', 'wheel', 'source']) {
+    await runCase(action + '-' + lookup + '-' + movement, async record => {
+      record.seed = await setup(lookup, 420);
+      await openReview(panel);
+      const choices = await panel.evaluate("({financial:[...document.querySelectorAll('[data-rule=\"DP-001\"] input')].map(node=>node.checked),selected:[...document.querySelectorAll('#change-review input:checked')].length})");
+      check(record, 'Financial removals stay default-off; readability choices exist', choices.financial.length > 0 && choices.financial.every(value => !value) && choices.selected > 0);
+      if (action === 'revert') {
+        await click(panel, '.apply-button');
+        await until(() => panel.evaluate("!!document.querySelector('.safe-button.active:not(:disabled)')"), 'explicitly reviewed readability Apply');
+        record.restoreSetup = await panel.evaluate("cvFocusProbe.messages.find(item=>item.action==='apply')");
+        check(record, 'Restore setup used a genuine successful Apply', record.restoreSetup?.reply?.ok === true && record.restoreSetup.reply.safeModeActive === true);
+        check(record, 'Restore setup kept the source add-on selected', await page.locator('input[type=checkbox]').isChecked());
+      }
+      record.sourceBefore = await readSource();
+      record.reportBefore = await readReport();
+      record.disabled = await begin(action === 'apply' ? '.apply-button' : '.safe-button.active', 'lookup', record);
+      if (movement === 'source') {
+        await page.reload({ waitUntil: 'load' });
+        await until(() => panel.evaluate("!cvFocusProbe.trigger.isConnected && !document.querySelector('#summary-title') && !!document.querySelector('main .scan-button:not(:disabled)')"), 'real source navigation invalidates the report');
+        record.sourceAfterNavigation = await readSource();
+      }
+      record.beforeRelease = await moveAttention(movement);
+      check(record, 'Tab moves to another connected control', movement !== 'Tab' || !record.beforeRelease.body && !record.beforeRelease.triggerFocused);
+      await panel.evaluate("cvFocusProbe.finish('lookup')");
+      if (movement !== 'source') await until(() => panel.evaluate("!!document.querySelector('.error') && !cvFocusProbe.trigger.disabled"), 'known initial lookup error');
+      await settle();
+      record.after = await panel.evaluate('cvFocusProbe.snapshot()');
+      record.reportAfter = await readReport();
+      record.sourceAfter = await readSource();
+      check(record, 'One initial lookup was rejected without dispatch or injection', record.after.lookups.length === 1 && record.after.lookups[0].method === lookup && record.after.messages.length === 0 && record.after.injections.length === 0);
+      if (movement === 'source') {
+        check(record, 'Late rejection cannot restore the old trigger or report', !record.after.triggerConnected && !record.after.triggerFocused && !record.reportAfter.heading && !record.after.error);
+        check(record, 'Late rejection leaves the new source unchanged', JSON.stringify(record.sourceAfter) === JSON.stringify(record.sourceAfterNavigation));
+      } else {
+        check(record, 'Lookup error remains visible', !!record.after.error?.includes(lookup === 'get' ? 'could not reach the original page' : 'Injected initial lookup rejection'));
+        check(record, 'Exact original trigger recovers only with retained attention', movement === 'retained'
+          ? record.after.triggerFocused && record.after.triggerConnected && !record.after.triggerDisabled
+          : record.after.sameAttention && !record.after.triggerFocused);
+        check(record, 'Failed lookup preserves review choices, totals and applied record', JSON.stringify(record.reportAfter) === JSON.stringify(record.reportBefore));
+        check(record, 'Failed lookup leaves the source unchanged', JSON.stringify(record.sourceAfter) === JSON.stringify(record.sourceBefore));
+      }
+    });
+  }
+  const failures = receipt.focusCases.filter(record => record.status !== 'PASS');
+  receipt.checks.push({ name: 'Focused native cases', total: receipt.focusCases.length, failed: failures.length, passed: failures.length === 0 });
+  if (failures.length) throw Error(failures.length + ' focused native cases failed; every case and cleanup is recorded.');
+  if (receipt.checks.some(check => check.name === 'Panel runtime exception')) throw Error('Panel runtime exception during focused native cases.');
+}
+
 async function runRuntime() {
 try {
   const browser = context.browser();
@@ -124,6 +372,15 @@ try {
   receipt.panelTabs = await panel.evaluate('chrome.tabs.query({active:true,currentWindow:true})');
   await until(() => panel.evaluate(`Boolean(document.querySelector('.scan-button:not(:disabled)'))`), 'panel ready');
   await panel.evaluate('document.fonts.ready');
+  // This branch must precede help-only's early return and the full-runtime path.
+  if (focusOnly) {
+    const sourceTabId = receipt.afterActionAccess.actionTab?.id;
+    if (!Number.isInteger(sourceTabId) || !receipt.afterActionAccess.permitted) throw Error('Focused native cases require genuine toolbar-granted source access.');
+    await runFocusCases(panel, page, extension.id, sourceTabId);
+    receipt.status = 'PASS';
+    await saveReceipt();
+    return;
+  }
   let helpSourceBefore;
   if (helpOnly) {
     helpSourceBefore = await page.evaluate(() => ({ url: location.href, timeOrigin: performance.timeOrigin,
@@ -624,7 +881,7 @@ try {
   receipt.status = 'FAIL'; receipt.error = error.message;
   if (currentPanel) {
     receipt.failurePanel = await currentPanel.evaluate('document.body.innerText').catch(() => 'Unavailable');
-    await currentPanel.screenshot(resolve(helpOnly ? evidence : work, 'extension-failure.png')).catch(() => {});
+    await currentPanel.screenshot(resolve(helpOnly || focusOnly ? evidence : work, 'extension-failure.png')).catch(() => {});
   }
   console.log(JSON.stringify({ status: receipt.status, error: receipt.error, checks: receipt.checks, rollbackDifferences: receipt.rollbackDifferences }, null, 2));
   await saveReceipt();
