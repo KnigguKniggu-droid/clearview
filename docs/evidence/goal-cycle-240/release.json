@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "cycle": 240,
+  "status": "PUBLIC_RUNTIME_VERIFIED_WITH_SCOPED_LIMITS",
+  "recordedAt": "2026-12-05T16:00:41.596469+00:00",
+  "runtimeSource": "7e26573760f734112a153386d694547400e00481",
+  "predecessorSource": "39b174ea128dde3a0887f0cecc99486b5790f576",
+  "publicUrl": "https://clearview-brown.vercel.app/",
+  "deployment": {
+    "id": "dpl_G8wt55nff1zamCR42zDWCw5ir9Ru",
+    "providerUrl": "https://clearview-px4n9akgg-kartikeya-lathi.vercel.app",
+    "target": "production",
+    "readyState": "READY",
+    "projectId": "prj_Ft6tv6X2Ue69ktHiWRq9ts1PquCc",
+    "orgId": "team_7wOAWJqf7wCETlZ8mZEyZ6va",
+    "deploymentOutputSha256": "2c8620c627e4c244f12564f3b3ca12832c71b1d82c53926c233baa3f18fee3f6",
+    "inspectionSha256": "16681491946377e3f56cc38cef0c635de1efb8dd452d90399f8a565c679f6fe7"
+  },
+  "changes": [
+    "An unconfirmed dispatched Scan now makes previous results historical and disables old Apply/Restore/Locate.",
+    "Recovery requires an explicit fresh Scan and resets financial opt-in. Pre-dispatch errors remain retryable."
+  ],
+  "verification": {
+    "run": 47537381930,
+    "job": 145727736834,
+    "workflow": 432410168,
+    "attempt": 1,
+    "stepsPassed": 29,
+    "workspaceTests": 1703,
+    "workspaceBreakdown": {
+      "analyzer": 945,
+      "reporting": 68,
+      "extension": 569,
+      "web-sandbox": 121
+    },
+    "deploymentTests": 250,
+    "browserE2E": 201,
+    "nativeFocusCases": 28,
+    "nativeReportReadingCases": 6,
+    "coverageExecutionCountedAgain": false,
+    "ciLogSha256": "9fc894e70b26e5173fd56739d06d290bfa924c39f42737abe80e16ccc1cb318c"
+  },
+  "extensionRelease": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-20adbee3e30e298c",
+    "payloadSha256": "20adbee3e30e298cfb84ea0dfe60e4db919d5149cb8f68114a081a2857753663",
+    "sha256": "b010f38ba5cdbad42084b5dabd8712a56c0314ae36f560526add2a58a9707402",
+    "bytes": 471963,
+    "file": "clearview-extension-20adbee3e30e298cfb84ea0dfe60e4db919d5149cb8f68114a081a2857753663.zip"
+  },
+  "stage": {
+    "bindingsSha256": "b819aecd196a59eb03d5768b5b59cb6d45220bc2b6879528090eacb01ec57b61",
+    "manifestSha256": "042f529a69aacc1c5eac98ffae15f176be51cc07b63d94ca2bcfd66bd2ee6408",
+    "currentFiles": 39,
+    "retainedFiles": 1,
+    "compiledRuntimeAndExtensionCiExact": true,
+    "newlineEquivalentPredecessorOverrides": [
+      "THIRD_PARTY_NOTICES.txt",
+      "favicon.svg",
+      "fonts/IBM-Plex-OFL.txt",
+      "fonts/ibm-plex.css"
+    ]
+  },
+  "http": {
+    "local": {
+      "status": "PASS_HTTP_PENDING_NATIVE",
+      "receiptSha256": "12772d5cbeaba366ef14e128ebe40a7f3764dbe8db3743d13981a54f73356243",
+      "files": 40,
+      "routes": 8,
+      "expected404s": 3,
+      "completedAt": "2026-12-05T15:58:15.234Z"
+    },
+    "public": {
+      "status": "PASS_HTTP_PENDING_NATIVE",
+      "receiptSha256": "75e60542fe9fb2234de44ab2c5e2c5fbc3edaf006a7c9ba88144879a04a525bb",
+      "files": 40,
+      "routes": 8,
+      "expected404s": 3,
+      "completedAt": "2026-12-05T15:59:45.490Z"
+    }
+  },
+  "nativeEvidence": {
+    "artifact": {
+      "id": 15940591404,
+      "name": "browser-evidence",
+      "bytes": 36052214,
+      "sha256": "962b0fc98b785ddd08778e8f95f624d9339eec7d8d07ec5526dc4883e54a9198"
+    },
+    "reviewSha256": "c97671fc36e978f2c4fc273dd24eb58f0b07a30126a6aa4177aa3dc69956fd14",
+    "reviewerImplementedRecoveryFix": false,
+    "rootViewed": [
+      "lost-scan-reply-query-historical.png",
+      "lost-scan-reply-get.png"
+    ],
+    "localWebReviewSha256": "3a30fbeef23a3b5630bfaf8b8391cd6b695376f8358816287e99ae515da4ce44",
+    "publicWebReviewSha256": "524e742c9ac1fc0c254cd4e4a6f92640041b5634b415935b701d819dee0f0aee",
+    "financialOffEvidence": "DOM state; checkbox below fresh screenshot viewport",
+    "faultScope": "Injected loss after a genuine content Scan response, not a naturally occurring browser outage"
+  },
+  "limits": [
+    "Owner-installed Chrome remains unverified.",
+    "Newly discovered compact inline-style Locate-to-Apply rejection remains in this release; a separate fix is in progress.",
+    "No fresh Google AI critique. Original conversation retained.",
+    "The private film is unchanged; current external-page chapter capture and Liam replacement audio remain incomplete.",
+    "Full WCAG conformance, assistive-technology speech, human comprehension and arbitrary-site reliability are not established.",
+    "Public video hosting, final Devpost submission, eligibility and late-entry acceptance remain separately pending."
+  ]
+}

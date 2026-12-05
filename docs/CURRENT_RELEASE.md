@@ -1,6 +1,26 @@
 # Current verified release
 
-The public app is [ClearView](https://clearview-brown.vercel.app/). Runtime source `39b174ea128dde3a0887f0cecc99486b5790f576` is deployed as `dpl_BRriMk4jmqtrv9X3LwinTsXiLM3x`. Vercel reports READY/production. [Release evidence](evidence/goal-cycle-239/release.json) records the exact CI, artifact, deployment and review bindings.
+The public app is [ClearView](https://clearview-brown.vercel.app/). Runtime source `7e26573760f734112a153386d694547400e00481` is deployed as `dpl_G8wt55nff1zamCR42zDWCw5ir9Ru`. Vercel reports READY/production. [Current release evidence](evidence/goal-cycle-240/release.json) records exact source, CI, artifact, deployment and review bindings.
+
+## C240 scan recovery
+
+If a dispatched Scan cannot be confirmed, the extension now labels previous results **Previous scan — rescan needed**. Old Apply, Restore and Locate actions become unavailable. A focused **Scan this page again** control provides explicit recovery. A successful fresh scan resets financial choices to off. Errors before a Scan was dispatched retain ordinary retry behavior.
+
+Exact-source Verify run `47537381930`, job `145727736834`, passed all29steps:1,703workspace tests,250deployment tests and201browser tests. The separately repeated analyzer coverage execution is not counted twice. All28native focus cases and6reading cases passed. The two new cases inject lost delivery after the actual content script accepts a Scan. They establish historical state, explicit recovery, unchanged source controls and renewed financial consent. They do not reproduce a naturally occurring Chrome outage.
+
+An independent reviewer rehashed63evidence files and inspected18screenshots. Root also inspected a historical recovery screenshot and a fresh review screenshot. Financial choices being off is established by recorded DOM state; that checkbox sits below the fresh screenshot viewport. No broader accessibility claim follows.
+
+Local and public HTTP/package checks each verified40files,8routes and3expected404s. Separate native in-app browser checks confirmed the current update build, Return/Space disclosure operation and retained focus. The immediately preceding page also loaded correctly against the staged resources. The public update guide is open in the app.
+
+Build **cv-20adbee3e30e298c** is available through the [update guide](https://clearview-brown.vercel.app/?view=install&setup=update). The ZIP is471,963bytes, SHA-256 `b010f38ba5cdbad42084b5dabd8712a56c0314ae36f560526add2a58a9707402`. Payload SHA-256: `20adbee3e30e298cfb84ea0dfe60e4db919d5149cb8f68114a081a2857753663`. An unpacked extension does not update automatically when the website is deployed. Follow the guide and compare Installed build with Download build.
+
+Known remaining defect: Locate can normalize compact inline-style serialization and cause a subsequent Apply to reject an otherwise unchanged element. A separate narrowly scoped fix is in progress. The public package does not yet contain that fix.
+
+The private film remains unchanged. A current-extension chapter on W3C's deliberately inaccessible teaching page is in preparation. Its actual capture, replacement Liam narration, listening and final assembly are incomplete. No fresh Google AI critique occurred. Owner-installed Chrome, assistive-technology speech, full WCAG conformance and arbitrary-site reliability remain unverified. Public video hosting, final Devpost submission, eligibility and late-entry acceptance remain separately pending.
+
+## Historical C239 release
+
+The following record describes the previous runtime `39b174ea128dde3a0887f0cecc99486b5790f576` and build `cv-d27f446ab59b4531`. It is retained as history and is superseded by C240 above. [C239 evidence](evidence/goal-cycle-239/release.json).
 
 ## What changed
 
