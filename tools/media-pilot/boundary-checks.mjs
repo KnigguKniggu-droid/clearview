@@ -95,6 +95,30 @@ test('native target geometry refuses clipped or ambiguous evidence regions', () 
     parent.append(proof.cloneNode(true)); assert.throws(() => c.readTargetRegion('.proof'), /Exactly one/);
   } finally { dom.window.close(); }
 });
+test('actual analyzer finds three supported changes plus one manual issue in the exact teaching fixture', () => {
+  const root = resolve(process.env.PILOT_CHECK_REPO);
+  const fixture = readFileSync(join(root, 'tools/media-pilot/prepare_pilot.py'), 'utf8').match(/TEACHING_FIXTURE = """([\s\S]*?)"""/)[1];
+  assert(fixture.includes('<div id="manual-review" data-fixture class="manual-item">'));
+  const previous = fixture.replace('<div id="manual-review" data-fixture class="manual-item">', '<p id="manual-review" data-fixture class="manual-item">').replace('It needs human review.</div>', 'It needs human review.</p>');
+  const { JSDOM } = require('jsdom');
+  const compiled = require('esbuild').buildSync({ entryPoints: [join(root, 'packages/analyzer/src/index.ts')], bundle: true, write: false, format: 'cjs', platform: 'node', logLevel: 'silent' }).outputFiles[0].text;
+  function actualScan(html) {
+    const dom = new JSDOM(html, { url: 'http://127.0.0.1:4174/extension-teaching.html' });
+    try {
+      const module = { exports: {} }, context = { module, exports: module.exports, window: dom.window, document: dom.window.document,
+        getComputedStyle: dom.window.getComputedStyle.bind(dom.window) };
+      for (const name of ['Node', 'NodeFilter', 'Element', 'HTMLElement', 'HTMLInputElement', 'HTMLSelectElement', 'HTMLTextAreaElement', 'HTMLButtonElement', 'HTMLImageElement', 'Document', 'Text', 'CSS']) context[name] = dom.window[name];
+      vm.runInNewContext(compiled, context, { timeout: 1000 });
+      const report = module.exports.scanDocument(dom.window.document);
+      return JSON.parse(JSON.stringify(report.findings.map(f => ({ rule: f.ruleId, repairable: f.isAutoRepairable, evidence: f.evidenceText }))));
+    } finally { dom.window.close(); }
+  }
+  const before = actualScan(previous), after = actualScan(fixture);
+  assert.equal(before.length, 3); assert.equal(after.length, 4);
+  assert.equal(after.filter(f => f.repairable).length, 3);
+  assert.deepEqual(after.filter(f => f.rule === 'WCAG-2.1.1'), [{ rule: 'WCAG-2.1.1', repairable: false, evidence: 'This looks clickable, but its behavior is unknown. It needs human review.' }]);
+  assert.deepEqual(before, after.filter(f => f.rule !== 'WCAG-2.1.1'));
+});
 function fakeFs(entries) {
   const root = resolve('X:/owned-build');
   const nodes = new Map([['', { kind: 'dir', ino: 1 }]]);

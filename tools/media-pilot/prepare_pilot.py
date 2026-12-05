@@ -26,7 +26,7 @@ TEACHING_FIXTURE = """<!doctype html><html lang="en"><meta charset="utf-8"><meta
 <main><h1>Local accessibility teaching sample</h1><p class="sample-note">Deliberately contains barriers. Fictional information only. No payment, account or submission is available.</p>
 <section><h2>Read the application steps</h2><p id="barrier-copy" data-fixture style="color:#aaaaaa;background-color:#ffffff">Read these application steps before you continue.</p></section>
 <section><h2>Review the reference field</h2><p>The empty field below has a placeholder but no persistent label.</p><input id="reference-field" data-fixture type="text" name="application_reference" placeholder="Application reference" autocomplete="off"></section>
-<section><h2>Check the keyboard order</h2><button id="order-button" data-fixture type="button" tabindex="3">Example control — no action</button><p id="manual-review" data-fixture class="manual-item">This looks clickable, but its behavior is unknown. It needs human review.</p></section></main>
+<section><h2>Check the keyboard order</h2><button id="order-button" data-fixture type="button" tabindex="3">Example control — no action</button><div id="manual-review" data-fixture class="manual-item">This looks clickable, but its behavior is unknown. It needs human review.</div></section></main>
 <script>window.fixtureEvents=[];window.fixtureSubmissions=0;for(const type of ['input','change','click','submit'])document.addEventListener(type,event=>{if(window.fixtureEvents.length>=100)throw Error('Fixture event cap');window.fixtureEvents.push({type,id:event.target.id,isTrusted:event.isTrusted});if(type==='submit'){event.preventDefault();window.fixtureSubmissions++;}},true);</script></html>
 """
 
