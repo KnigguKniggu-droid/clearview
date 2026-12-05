@@ -11,3 +11,7 @@ Only GPG ciphertext and minimal transport metadata may enter public repository a
 A successful capture does not approve a final video. Native raster and cadence, complete readable views, caption clearance, Liam narration, audio levels, small-player readability and the full film still require verification. Public video hosting and final hackathon submission remain separate authorized actions.
 
 Run the focused helper checks with `python -B tools/media-pilot/test_capture_helpers.py`. These pure checks use synthetic data and preserve their small fixtures. They run no browser, capture, GPG or provider request.
+
+The first native pilot produced960x540PNG and video despite page DPR2. The rendering candidate uses native browser scale2 and an explicit2560x1600virtual display, with original screenshots before and after recording starts. Passing still-image checks does not accept video resolution or cadence. Retain failed takes and decode the native movie before acceptance.
+
+The isolated capture boundary checks run with `PILOT_CHECK_REPO` set to the repository absolute path, followed by `node --test tools/media-pilot/boundary-checks.mjs`. They exercise actual parsed functions with fabricated filesystem/engine/response inputs. They do not run a browser or certify media quality.

@@ -164,7 +164,17 @@ async function launchOwnedBrowser(engine, remainingMs) {
   const timeout = Math.min(10000, Math.floor(remainingMs));
   assert(timeout > 0, 'Native launch budget exhausted');
   // Await the native timeout directly: never abandon ownership with an external race.
-  return await engine.launch({ headless: false, timeout });
+  return await engine.launch({ headless: false, timeout, args: ['--force-device-scale-factor=2'] });
+}
+async function observeNativeRaster(phase) {
+  const row = { phase, ...stamp() };
+  (receipt.nativeRasterObservations ??= []).push(row); save();
+  row.layoutMetrics = await bounded(cdp.send('Page.getLayoutMetrics'), 'Native raster layout metrics');
+  try {
+    row.windowForTarget = await bounded(cdp.send('Browser.getWindowForTarget'), 'Native raster window identity');
+    row.windowBounds = await bounded(cdp.send('Browser.getWindowBounds', { windowId: row.windowForTarget.windowId }), 'Native raster window bounds');
+  } catch (error) { row.windowUnavailable = error.message; }
+  row.finished = stamp(); save();
 }
 function onResponse(response) {
   if (responseCollectionSealed) { fatalAsync ??= new Error('Response received after verification sealed'); return; }
@@ -375,6 +385,8 @@ async function drain(handle) {
 
 save();
 try {
+  receipt.nativeRasterConfiguration = { browserArguments: ['--force-device-scale-factor=2'],
+    xvfbScreen: '2560x1600x24', evidence: 'CONFIGURED_NOT_OBSERVED' };
   receipt.nativeLaunchBudgetMs = Math.min(10000, Math.floor(deadline - performance.now()));
   browser = await launchOwnedBrowser(chromium, receipt.nativeLaunchBudgetMs);
   context = await bounded(browser.newContext({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 2,
@@ -405,6 +417,8 @@ try {
   assert.equal(original.sourceMonthly, '$29.99/mo');
   assert.equal(original.inputs.filter(e => e.type === 'checkbox').length, 1);
   assert(original.inputs.find(e => e.type === 'checkbox').checked);
+  await observeNativeRaster('before-recording');
+  await frame('native-raster-before-recording', '.workspace-toolbar', 0, false);
   receipt.startParameters = { audio: false, maxWidth: 1920, maxHeight: 1080, frameRate: 60, captureArea: 'target' };
   receipt.startCall = { before: stamp() }; save();
   let start;
@@ -413,6 +427,7 @@ try {
   recording = true;
   assert.equal(typeof start.stream, 'string', 'Native recorder must return an actual stream');
   streams.add(start.stream); receipt.startCall.after = stamp(); receipt.nativeApiStatus = 'STARTED_NOT_YET_DECODED';
+  await observeNativeRaster('after-recording-start');
   traceJob = trace().catch(error => { fatalAsync ??= error; });
   await frame('sample-context', '.workspace-toolbar', 3000, false);
   await action('Explicit rescan of built-in medical sample', page.getByRole('button', { name: 'Rescan portal', exact: true }));
