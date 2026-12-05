@@ -6,6 +6,14 @@ on:
         description: Exact reviewed capture workflow commit (40 lowercase hex)
         required: true
         type: string
+      scene:
+        description: Reviewed capture scene
+        required: true
+        type: choice
+        default: medical-review
+        options:
+          - medical-review
+          - wide-locate
 permissions:
   contents: read
   actions: read
@@ -16,7 +24,7 @@ jobs:
     env:
       EXPECTED_CAPTURE_SHA: ${{ inputs.expected_capture_sha }}
       TRANSPORT_REVIEW_SHA256: 8b887bdd759ab3231ae0ece74b8fccf2aabe0a8553ea85e228043ef5f5e1b385
-      PREPARER_SHA256: d170c54625fc276b596f81b12933f3bc387ead53aa11795c74203e99424c5b9d
+      PREPARER_SHA256: d9dc4a677aea4da4f7962588e087ac636d7021f0794e27bc83c0a0ac08137ead
       CLOSER_SHA256: e64b83c96ef6f50701c28ec3b17b2f66c8292007811da02a679a0cf2e8ea0a2b
       PACKER_SHA256: c229868b1299801059cdf976837e6ecb51471d4f343e764043c8aa223927c347
       PUBLIC_KEY_SHA256: e2763f119778dd65b029e9f0fe6b0f034d641284e4ef02116c90ae8ab5542a4e
@@ -103,11 +111,12 @@ jobs:
         shell: bash
         env:
           CLEARVIEW_MEDIA_PILOT_GO: '1'
+          CLEARVIEW_MEDIA_SCENE: ${{ inputs.scene }}
         run: |
           set -euo pipefail
           command -v xvfb-run >/dev/null
           command -v timeout >/dev/null
-          printf '%s  %s\n' 'b1ad15ef3f8346ac3b8e40c4325dca7129ef09dd2ab795be03ec9520e50bad25' tools/media-pilot/capture-pilot.mjs | sha256sum --check --strict -
+          printf '%s  %s\n' 'a0a9b17cea8bb29eeecd53d53d64a8467e6f905a7ced2213dbab36af6ffe201d' tools/media-pilot/capture-pilot.mjs | sha256sum --check --strict -
           export CLEARVIEW_MEDIA_BINDINGS="$GITHUB_WORKSPACE/work/media-input/BINDINGS.json"
           preview_pid=''
           stop_preview() {

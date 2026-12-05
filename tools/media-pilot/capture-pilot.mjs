@@ -109,6 +109,11 @@ assert(!transportRelative.startsWith('..') && !isAbsolute(transportRelative));
 assert.equal(hash(readFileSync(transportReviewPath)), binding.artifactTransport.reviewReceiptSha256);
 const require = createRequire(join(repo, 'package.json'));
 const { chromium, expect } = require('@playwright/test');
+const scene = process.env.CLEARVIEW_MEDIA_SCENE ?? 'medical-review';
+assert(['medical-review', 'wide-locate'].includes(scene), 'Only reviewed capture scenes');
+const captureViewport = scene === 'wide-locate'
+  ? { width: 1920, height: 888, deviceScaleFactor: 1 }
+  : { width: 960, height: 444, deviceScaleFactor: 2 };
 const outputRoot = resolve(repo, 'work/media-capture-pilot');
 mkdirSync(outputRoot, { recursive: true });
 const output = join(outputRoot, `${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}-${Date.now()}`);
@@ -124,7 +129,7 @@ const receipt = {
   toolchain: { node: process.version, playwright: require('@playwright/test/package.json').version,
     captureLockfileSha256: hash(readFileSync(join(repo, 'package-lock.json'))) },
   url: binding.url, sourceKind: binding.sourceKind, method: binding.captureMethod,
-  viewportPlanned: { width: 960, height: 444, deviceScaleFactor: 2 },
+  scene, viewportPlanned: captureViewport,
   originalPngRasterRequired: { width: 1920, height: 888 },
   decodedVideoRaster: 'UNKNOWN_PENDING_FFPROBE', captionClearance: 'PENDING_NO_OVERLAY_IN_PILOT',
   native60fps: 'UNKNOWN_UNMEASURED', visualAcceptance: false, audioAcceptance: 'NOT_IN_SCOPE',
@@ -159,12 +164,13 @@ function healthy() {
 let browser, context, page, cdp, sourceHandle, recording = false, traceStop = false, traceJob, responseCollectionSealed = false;
 const streams = new Set(), responseJobs = [];
 let screenshotBytes = 0, sourceBinding, original;
-async function launchOwnedBrowser(engine, remainingMs) {
+async function launchOwnedBrowser(engine, remainingMs, scale = 2) {
   assert(Number.isFinite(remainingMs) && remainingMs > 0, 'Finite positive native launch budget');
+  assert(scale === 1 || scale === 2, 'Reviewed native scale only');
   const timeout = Math.min(10000, Math.floor(remainingMs));
   assert(timeout > 0, 'Native launch budget exhausted');
   // Await the native timeout directly: never abandon ownership with an external race.
-  return await engine.launch({ headless: false, timeout, args: ['--force-device-scale-factor=2'] });
+  return await engine.launch({ headless: false, timeout, args: [`--force-device-scale-factor=${scale}`] });
 }
 async function observeNativeRaster(phase) {
   const row = { phase, ...stamp() };
@@ -320,7 +326,7 @@ async function frame(name, selector, holdMs = 4000, position = true) {
   row.source = await state(); row.geometryAfterImage = await geometry(selector); save();
   assert.deepEqual(sourceOnly(row.source), sourceOnly(row.sourceBeforeImage), 'Screenshot must not mutate source');
   assert.deepEqual(row.geometryAfterImage, measurement, 'Native screenshot must not move or restyle the logical region');
-  assert.deepEqual(measurement.viewport, { width: 960, height: 444, dpr: 2 });
+  assert.deepEqual(measurement.viewport, { width: captureViewport.width, height: captureViewport.height, dpr: captureViewport.deviceScaleFactor });
   assert.equal(row.image.width, 1920); assert.equal(row.image.height, 888);
   assert(stable >= 2, 'No settled geometry within bounded observation');
   assert(measurement.regions.every(r => r.complete), `${name}: required logical region clipped; keep evidence, stop pilot`);
@@ -342,6 +348,79 @@ async function action(name, locator, key = 'Enter') {
   healthy();
   await bounded(page.keyboard.press(key), `${name}: actual keyboard action`);
   row.finished = stamp(); save();
+}
+async function locateSource(name, actionName, targetSelector, evidence) {
+  const opener = page.getByRole('button', { name: actionName, exact: true });
+  const target = page.locator(targetSelector);
+  const sourceId = await opener.getAttribute('data-cv-source');
+  assert.match(sourceId, /^cv-\d+$/);
+  await expect(target).toHaveAttribute('data-clearview-id', sourceId);
+  assert.deepEqual(sourceOnly(await state()), original);
+  const originalStyle = await target.getAttribute('style');
+  await action(`Find actual ${name} source`, opener);
+  await expect(page.locator('.source-selection')).toContainText('You are inspecting this item');
+  await expect(page.locator('.source-selection')).toContainText(evidence);
+  await expect(page.locator('.source-selection')).toContainText('Finding this item does not remove or dispute a charge.');
+  await expect(page.locator('#clearview-session-notice')).toHaveText('Matching source found. ClearView tried to scroll to it and briefly added an outline. No charge was removed or disputed. Use Back to the finding I opened to continue.');
+  // Observe product-driven scrolling. Never scroll or restyle the source here.
+  await bounded(page.waitForFunction(selector => {
+    const e = document.querySelector(selector); if (!e) return false;
+    const r = e.getBoundingClientRect();
+    let left = 0, top = 0, right = innerWidth, bottom = innerHeight;
+    for (let p = e.parentElement; p; p = p.parentElement) {
+      const s = getComputedStyle(p), b = p.getBoundingClientRect();
+      if (/auto|scroll|hidden|clip/.test(s.overflowX)) { left = Math.max(left, b.left + p.clientLeft); right = Math.min(right, b.left + p.clientLeft + p.clientWidth); }
+      if (/auto|scroll|hidden|clip/.test(s.overflowY)) { top = Math.max(top, b.top + p.clientTop); bottom = Math.min(bottom, b.top + p.clientTop + p.clientHeight); }
+    }
+    const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+    return r.width > 0 && r.height > 0 && r.left >= left && r.top >= top && r.right <= right && r.bottom <= bottom
+      && (hit === e || e.contains(hit)) && e.style.outlineStyle === 'solid';
+  }, targetSelector, { timeout: 1200 }), `${name}: actual visible highlighted source`, 1400);
+  const moment = { name: `${name}-actual-highlight`, sourceId, targetSelector, originalStyle, ...stamp(),
+    kind: 'TRANSIENT_PRODUCT_HIGHLIGHT_NOT_SETTLED_HOLD', acceptance: false };
+  receipt.views.push(moment); assert(receipt.views.length <= receipt.limits.screenshotCount); save();
+  // Capture before additional geometry reads consume the1500ms product pulse.
+  const png = await bounded(cdp.send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false }), 'Actual temporary highlight PNG');
+  const bytes = Buffer.from(png.data, 'base64');
+  assert(bytes.length <= receipt.limits.screenshotBytesEach);
+  screenshotBytes += bytes.length; assert(screenshotBytes <= receipt.limits.screenshotBytesTotal);
+  assert.equal(bytes.readUInt32BE(16), 1920); assert.equal(bytes.readUInt32BE(20), 888);
+  const file = `${String(receipt.views.length).padStart(2, '0')}-${moment.name}.png`; writeFileSync(join(output, file), bytes, { flag: 'wx' });
+  moment.image = { file, bytes: bytes.length, sha256: hash(bytes), width: 1920, height: 888, ...stamp() };
+  save();
+  moment.inlineOutlineAfterImage = await target.evaluate(e => ({ value: e.style.getPropertyValue('outline'), style: e.style.outlineStyle,
+    width: e.style.outlineWidth, color: e.style.outlineColor, priority: e.style.getPropertyPriority('outline'), offset: e.style.outlineOffset }));
+  moment.postImageCheck = stamp();
+  assert.equal(moment.inlineOutlineAfterImage.style, 'solid'); assert.equal(moment.inlineOutlineAfterImage.width, '3px');
+  assert.equal(moment.inlineOutlineAfterImage.color, 'rgb(239, 68, 68)');
+  assert.equal(moment.inlineOutlineAfterImage.priority, 'important');
+  moment.geometryAfterImage = await geometry(targetSelector);
+  moment.stateDuring = await state();
+  const { sourceMarkup: temporaryMarkup, ...duringValues } = sourceOnly(moment.stateDuring);
+  const { sourceMarkup: originalMarkup, ...originalValues } = original;
+  // A located checkbox owns a temporary style attribute. Normalize only that
+  // target's style for the transient comparison; exact full markup is checked below.
+  duringValues.inputs = duringValues.inputs.map(input => {
+    if (!input.attributes.some(([key, value]) => key === 'data-clearview-id' && value === sourceId)) return input;
+    const before = originalValues.inputs.find(item => item.attributes.some(([key, value]) => key === 'data-clearview-id' && value === sourceId));
+    assert(before, 'Located input belongs to the original source');
+    return { ...input, attributes: [...input.attributes.filter(([key]) => key !== 'style'), ...before.attributes.filter(([key]) => key === 'style')].sort() };
+  });
+  assert.deepEqual(duringValues, originalValues, 'Locate must not change financial/input values or create repairs');
+  await expect.poll(() => target.getAttribute('style'), { timeout: 3000 }).toBe(originalStyle);
+  assert.deepEqual(sourceOnly(await state()), original, 'Locate highlight cleanup restores exact original source');
+  moment.finished = stamp();
+  (receipt.locateObservations ??= []).push({ name, sourceId, viewIndex: receipt.views.length - 1,
+    exactSourceRestored: true, finished: moment.finished }); save();
+  await frame(`${name}-located-source`, `.source-selection, ${targetSelector}`, 2500, false);
+  await action(`Return from ${name} to its original finding`, page.getByRole('button', { name: 'Back to the finding I opened', exact: true }));
+  await expect(page.locator('.source-selection')).toHaveCount(0);
+  await expect(opener).toBeFocused();
+  await expect(page.locator('#clearview-session-notice')).toHaveText('Back at the finding you opened. To change the page, use Review Suggested Changes, then Apply Selected Changes.');
+  assert.deepEqual(sourceOnly(await state()), original);
+  const openerSelector = `.finding button[aria-label=${JSON.stringify(actionName)}]`;
+  await expect(page.locator(openerSelector)).toHaveCount(1);
+  await frame(`${name}-return-to-finding`, openerSelector, 1500, false);
 }
 async function trace() {
   const file = join(output, 'motion-observations.jsonl');
@@ -385,11 +464,11 @@ async function drain(handle) {
 
 save();
 try {
-  receipt.nativeRasterConfiguration = { browserArguments: ['--force-device-scale-factor=2'],
+  receipt.nativeRasterConfiguration = { browserArguments: [`--force-device-scale-factor=${captureViewport.deviceScaleFactor}`],
     xvfbScreen: '2560x1600x24', evidence: 'CONFIGURED_NOT_OBSERVED' };
   receipt.nativeLaunchBudgetMs = Math.min(10000, Math.floor(deadline - performance.now()));
-  browser = await launchOwnedBrowser(chromium, receipt.nativeLaunchBudgetMs);
-  context = await bounded(browser.newContext({ viewport: { width: 960, height: 444 }, deviceScaleFactor: 2,
+  browser = await launchOwnedBrowser(chromium, receipt.nativeLaunchBudgetMs, captureViewport.deviceScaleFactor);
+  context = await bounded(browser.newContext({ viewport: { width: captureViewport.width, height: captureViewport.height }, deviceScaleFactor: captureViewport.deviceScaleFactor,
     locale: 'en-US', timezoneId: 'America/Chicago' }), 'Create isolated development capture context');
   page = await context.newPage(); page.setDefaultTimeout(10000); page.setDefaultNavigationTimeout(20000);
   page.on('pageerror', error => { fatalAsync ??= error; receipt.errors.push({ kind: 'pageerror', message: error.message }); });
@@ -429,6 +508,23 @@ try {
   streams.add(start.stream); receipt.startCall.after = stamp(); receipt.nativeApiStatus = 'STARTED_NOT_YET_DECODED';
   await observeNativeRaster('after-recording-start');
   traceJob = trace().catch(error => { fatalAsync ??= error; });
+  if (scene === 'wide-locate') {
+    await frame('wide-medical-context', '.workspace-toolbar, .portal-brand, .protection-card', 3500, false);
+    const events = await page.getByTestId('portal-root').evaluateHandle(root => {
+      const seen = []; const listener = event => seen.push({ type: event.type, at: performance.now() });
+      for (const type of ['input', 'change', 'submit']) root.addEventListener(type, listener);
+      return { seen, remove: () => { for (const type of ['input', 'change', 'submit']) root.removeEventListener(type, listener); } };
+    });
+    await frame('fee-finding-and-source-context', '.finding[data-finding-category="hidden-fee"]', 3000);
+    await locateSource('fee', 'Find on Page: A price is easy to miss', '[data-testid="facility-fee"]', 'Administrative Facility Fee');
+    await frame('membership-finding-and-source-context', '.finding[data-finding-category="dark-pattern"]', 3000);
+    await locateSource('membership', 'Find on Page: An option is already selected', '[data-testid="portal-root"] input[type="checkbox"]', 'Priority Telehealth Membership');
+    receipt.sourceEvents = await events.evaluate(value => { value.remove(); return value.seen; });
+    await events.dispose(); assert.deepEqual(receipt.sourceEvents, [], 'Locate and Back dispatch no input, change or submit');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    receipt.locateOnlyFinalSource = await state();
+    assert.deepEqual(sourceOnly(receipt.locateOnlyFinalSource), original);
+  } else {
   await frame('sample-context', '.workspace-toolbar', 3000, false);
   await action('Explicit rescan of built-in medical sample', page.getByRole('button', { name: 'Rescan portal', exact: true }));
   await expect(page.locator('#clearview-session-notice')).toContainText('Scan updated.');
@@ -466,6 +562,7 @@ try {
   receipt.restoredSource = await state(); assert.deepEqual(sourceOnly(receipt.restoredSource), original, 'Exact source properties and markup restored');
   await frame('restored-result', '.protection-card', 4000);
   await frame('restored-source-bill', sourceBill, 4000);
+  }
   receipt.flowAssertionsPassed = true;
   healthy();
   receipt.status = 'FLOW_COMPLETE_CLEANUP_PENDING';

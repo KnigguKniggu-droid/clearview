@@ -2,6 +2,8 @@
 
 This manual pilot records the real ClearView medical sample from an admitted CI build. It checks source binding, default-off financial choices, explicit opt-in, Apply, qualified results and Restore. The workflow uses an isolated remote Chromium instance and never the owner's browser profile.
 
+The `medical-review` scene retains that flow at960×444CSS/DPR2. The `wide-locate` scene uses1920×888CSS/DPR1 for desktop context and actual fee/membership Find on Page actions. It records the temporary highlight without scrolling the source itself, confirms unchanged financial values and no input/change/submit events, verifies exact source restoration after the highlight expires, and checks Back returns focus to the originating finding. Wide footage supplies context and interaction evidence; it does not replace readable detail shots.
+
 The capture preserves the app's pixels and ordinary scrolling. It does not reconstruct the interface, change styles, replace the animation clock or interpolate frames. The requested viewport and recording settings are not proof of video resolution or frame cadence. Actual footage needs decoding and visual review before use.
 
 `build-admission.json` identifies the current product artifact and its complete inventory. The capture checkout is bound separately to the manually supplied expected source revision. `transport-review.json` records the reviewed encrypted transfer method. Root reviews the full workflow before dispatch.
