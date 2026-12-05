@@ -39,6 +39,62 @@ def validate_fixture(raw, admission):
 
 
 class Helpers(unittest.TestCase):
+    def extraction_root(self):
+        root = Path(__file__).resolve().parents[2] / "work/media-pilot-helper-tests" / ("extraction-fixture-" + uuid.uuid4().hex)
+        root.mkdir(parents=True)
+        return root
+
+    def test_extension_subset_is_exact_and_missing_extra_or_unsafe_members_fail(self):
+        _, admission = fixture_zip()
+        selected = p.extension_files(admission)
+        self.assertEqual(len(selected), 25)
+        self.assertEqual(sum(v["bytes"] for v in selected.values()), sum(v["bytes"] for k, v in admission["archiveMembers"].items() if k.startswith("extension/dist/")))
+        for mode in ("missing", "extra", "unsafe"):
+            changed = copy.deepcopy(admission)
+            if mode == "missing": del changed["archiveMembers"]["extension/dist/file-0.txt"]
+            if mode == "extra": changed["archiveMembers"]["extension/dist/extra.txt"] = {"bytes": 0, "sha256": p.sha(b"")}
+            if mode == "unsafe": changed["archiveMembers"]["extension/dist/../escape"] = changed["archiveMembers"].pop("extension/dist/file-0.txt")
+            with self.subTest(mode=mode), self.assertRaises(ValueError): p.extension_files(changed)
+
+    def test_extension_extraction_promotes_only_all_exact_files(self):
+        raw, admission = fixture_zip(); root = self.extraction_root(); target = root / "dist"
+        with validate_fixture(raw, admission) as archive:
+            selected = p.extension_files(admission)
+            p.extract_group(archive, target, selected, "extension/dist/")
+        actual = {str(path.relative_to(target)).replace("\\", "/"): {"bytes": path.stat().st_size, "sha256": p.sha(path.read_bytes())} for path in target.rglob("*") if path.is_file()}
+        self.assertEqual(actual, selected)
+        self.assertFalse(target.with_name("dist.media-incomplete").exists())
+        self.assertFalse(any("web" in name for name in actual))
+
+    def test_existing_dist_stage_or_wrong_prefix_is_not_overwritten(self):
+        raw, admission = fixture_zip()
+        for mode in ("dist", "stage", "prefix"):
+            root = self.extraction_root(); target = root / "dist"
+            occupied = target if mode == "dist" else target.with_name("dist.media-incomplete")
+            if mode != "prefix": occupied.mkdir(); (occupied / "keep.txt").write_bytes(b"keep")
+            with validate_fixture(raw, admission) as archive, self.assertRaises(ValueError):
+                p.extract_group(archive, target, p.extension_files(admission), "other/" if mode == "prefix" else "extension/dist/")
+            if mode != "prefix": self.assertEqual((occupied / "keep.txt").read_bytes(), b"keep")
+
+    def test_bad_extracted_hash_retains_partial_stage_without_promotion(self):
+        raw, admission = fixture_zip(); selected = copy.deepcopy(p.extension_files(admission))
+        selected["file-0.txt"]["sha256"] = "0" * 64
+        target = self.extraction_root() / "dist"
+        with validate_fixture(raw, admission) as archive, self.assertRaisesRegex(ValueError, "EXTRACTED_FILE_HASH"):
+            p.extract_group(archive, target, selected, "extension/dist/")
+        self.assertFalse(target.exists()); self.assertTrue(target.with_name("dist.media-incomplete").exists())
+
+    def test_extension_scene_and_small_owned_fixture(self):
+        with mock.patch.dict(os.environ, {"CLEARVIEW_MEDIA_SCENE": "extension-review"}):
+            self.assertEqual(p.reviewed_scene(), ("extension-review", "owned-local-accessibility-teaching-fixture"))
+        html = p.TEACHING_FIXTURE
+        self.assertLess(len(html.encode("utf-8")), 65536)
+        self.assertIn("Deliberately contains barriers", html)
+        self.assertIn("No payment, account or submission", html)
+        for forbidden in ("https://", "<form", "src=", "href="):
+            self.assertNotIn(forbidden, html)
+        self.assertEqual(html.count(" data-fixture"), 4)
+
     def test_valid_64_members_and_39_web_hashes(self):
         raw, admission = fixture_zip()
         with validate_fixture(raw, admission) as archive:

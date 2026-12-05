@@ -1,4 +1,4 @@
-"""Admit one pinned CI build and restore only its web files. No product build."""
+"""Admit one pinned CI build and restore exact scene files. No product build."""
 import argparse
 import hashlib
 import io
@@ -19,8 +19,16 @@ RUN, JOB, ATTEMPT, WORKFLOW = 47491290491, 145584388695, 1, 432410168
 ARTIFACT, ARTIFACT_BYTES = 15920931319, 3366431
 ARTIFACT_SHA = "5f168d6f4f9cddc002128bac901d3a2c854d88bee91d92d4808fb0e7328369ce"
 ADMISSION_SHA = "2a81f9b8f0af20a851702890c0d3feabba0705a33049ff840c125501ab08abd7"
-CAPTURE_SHA = "a29156f816c6ecbb8df8f1aabce19e7aded1a58dcf7ba74d12575dc48d0b656c"
+CAPTURE_SHA = "a6d4be28401b2131a684a2aff11232e5271c912844a77cb6447aedddac70fd0d"
 MIB = 1024 * 1024
+TEACHING_FIXTURE = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local accessibility teaching sample</title>
+<style>body{margin:32px;color:#111827;background:#fff;font:18px/1.65 system-ui,sans-serif}main{max-width:780px;margin:auto}h1{font-size:30px;line-height:1.2}section{margin:24px 0;padding:20px;border:1px solid #374151}input,button{font:inherit;min-height:44px;padding:8px}button{color:#111827;background:#fff;border:1px solid #374151}input{color:#111827;background:#fff;border:1px solid #374151}.sample-note{padding:12px;background:#f6f5f1}.manual-item{cursor:pointer;border:1px dashed #374151;padding:12px}</style>
+<main><h1>Local accessibility teaching sample</h1><p class="sample-note">Deliberately contains barriers. Fictional information only. No payment, account or submission is available.</p>
+<section><h2>Read the application steps</h2><p id="barrier-copy" data-fixture style="color:#aaaaaa;background-color:#ffffff">Read these application steps before you continue.</p></section>
+<section><h2>Review the reference field</h2><p>The empty field below has a placeholder but no persistent label.</p><input id="reference-field" data-fixture type="text" name="application_reference" placeholder="Application reference" autocomplete="off"></section>
+<section><h2>Check the keyboard order</h2><button id="order-button" data-fixture type="button" tabindex="3">Example control — no action</button><p id="manual-review" data-fixture class="manual-item">This looks clickable, but its behavior is unknown. It needs human review.</p></section></main>
+<script>window.fixtureEvents=[];window.fixtureSubmissions=0;for(const type of ['input','change','click','submit'])document.addEventListener(type,event=>{if(window.fixtureEvents.length>=100)throw Error('Fixture event cap');window.fixtureEvents.push({type,id:event.target.id,isTrusted:event.isTrusted});if(type==='submit'){event.preventDefault();window.fixtureSubmissions++;}},true);</script></html>
+"""
 
 
 def require(condition, code):
@@ -31,7 +39,7 @@ def require(condition, code):
 def reviewed_scene():
     scene = os.environ.get("CLEARVIEW_MEDIA_SCENE", "medical-review")
     kinds = {"medical-review": "built-in-medical-sample", "wide-locate": "built-in-medical-sample",
-             "internet-review": "built-in-internet-sample"}
+             "internet-review": "built-in-internet-sample", "extension-review": "owned-local-accessibility-teaching-fixture"}
     require(scene in kinds, "UNREVIEWED_SCENE")
     return scene, kinds[scene]
 
@@ -205,6 +213,37 @@ def validate_zip(raw, admission):
     return archive
 
 
+def extension_files(admission):
+    files = {name.removeprefix("extension/dist/"): value for name, value in admission["archiveMembers"].items()
+             if name.startswith("extension/dist/")}
+    require(len(files) == 25, "EXTENSION_INVENTORY_COUNT")
+    for name in files:
+        safe_name(name)
+    return files
+
+
+def extract_group(archive, target, files, prefix):
+    require(prefix in ("web-sandbox/dist/", "extension/dist/"), "EXTRACTION_PREFIX")
+    require(not os.path.lexists(target), "FRESH_DIST_REQUIRED")
+    stage = target.with_name("dist.media-incomplete")
+    require(not os.path.lexists(stage), "FRESH_STAGE_REQUIRED")
+    require(shutil.disk_usage(target.parent).free >= 100 * MIB + sum(v["bytes"] for v in files.values()), "DISK_RESERVE")
+    stage.mkdir(mode=0o700)
+    for name, expected in files.items():
+        path = stage.joinpath(*safe_name(name))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        count, digest = 0, hashlib.sha256()
+        with archive.open(prefix + name) as source, path.open("xb") as destination:
+            while chunk := source.read(65536):
+                count += len(chunk)
+                require(count <= expected["bytes"], "EXTRACTION_EXPANSION")
+                destination.write(chunk)
+                digest.update(chunk)
+        require(count == expected["bytes"] and digest.hexdigest() == expected["sha256"], "EXTRACTED_FILE_HASH")
+    require(not os.path.lexists(target), "FRESH_DIST_REQUIRED")
+    stage.rename(target)
+
+
 def extract():
     workspace, root, admission = context()
     directory = root / "download"
@@ -212,26 +251,12 @@ def extract():
     require(len(paths) == 1, "ONE_RAW_ARCHIVE_REQUIRED")
     raw = read_regular(paths[0], 8 * MIB)
     archive = validate_zip(raw, admission)
-    target = workspace / "apps/web-sandbox/dist"
-    require(not os.path.lexists(target), "FRESH_WEB_DIST_REQUIRED")
-    stage = target.with_name("dist.media-incomplete")
-    require(shutil.disk_usage(target.parent).free >= 100 * MIB + sum(v["bytes"] for v in admission["webFiles"].values()), "DISK_RESERVE")
-    stage.mkdir(mode=0o700)
-    for name, expected in admission["webFiles"].items():
-        path = stage.joinpath(*safe_name(name))
-        path.parent.mkdir(parents=True, exist_ok=True)
-        count, digest = 0, hashlib.sha256()
-        with archive.open("web-sandbox/dist/" + name) as source, path.open("xb") as destination:
-            while chunk := source.read(65536):
-                count += len(chunk)
-                require(count <= expected["bytes"], "WEB_EXPANSION")
-                destination.write(chunk)
-                digest.update(chunk)
-        require(count == expected["bytes"] and digest.hexdigest() == expected["sha256"], "EXTRACTED_WEB_HASH")
-    archive.close()
-    require(not os.path.lexists(target), "FRESH_WEB_DIST_REQUIRED")
-    stage.rename(target)
     scene, source_kind = reviewed_scene()
+    extension = extension_files(admission) if scene == "extension-review" else None
+    extract_group(archive, workspace / "apps/web-sandbox/dist", admission["webFiles"], "web-sandbox/dist/")
+    if extension is not None:
+        extract_group(archive, workspace / "apps/extension/dist", extension, "extension/dist/")
+    archive.close()
     binding = {"schema": "clearview-media-pilot-v1", "captureSourceRevision": os.environ["GITHUB_SHA"],
         "productSourceRevision": SOURCE, "scene": scene, "sourceKind": source_kind,
         "captureMethod": "remote-owned-chromium-native-page-recording", "url": "http://127.0.0.1:4173/",
@@ -242,9 +267,16 @@ def extract():
         "artifactTransport": {"status": "ROOT_REVIEWED_ENCRYPT_BEFORE_PUBLIC_ARTIFACT_UPLOAD",
             "plaintextPublicUpload": False, "reviewReceiptPath": "tools/media-pilot/transport-review.json",
             "reviewReceiptSha256": os.environ["TRANSPORT_REVIEW_SHA256"]}}
+    if extension is not None:
+        fixture = TEACHING_FIXTURE.encode("utf-8")
+        require(0 < len(fixture) <= 64 * 1024, "FIXTURE_SIZE")
+        binding.update({"captureMethod": "remote-owned-chromium-native-browser-window-recording",
+            "url": "http://127.0.0.1:4174/extension-teaching.html", "extensionDist": "apps/extension/dist",
+            "extensionFiles": extension, "fixture": {"html": TEACHING_FIXTURE, "bytes": len(fixture), "sha256": sha(fixture)}})
     write_new(workspace / "work/media-input/BINDINGS.json", binding)
     write_new(workspace / "work/media-input/extraction.json", {"status": "EXACT_WEB_EXTRACTED", "archiveSha256": sha(raw),
-        "allMembersVerified": 64, "webFilesExtracted": 39, "productSource": SOURCE, "productRebuilt": False})
+        "allMembersVerified": 64, "webFilesExtracted": 39, "extensionFilesExtracted": len(extension or {}),
+        "productSource": SOURCE, "productRebuilt": False})
 
 
 def main():

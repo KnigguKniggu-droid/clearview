@@ -4,6 +4,8 @@ import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync, appendFileSync, mkdirSync, lstatSync, opendirSync, openSync, fstatSync, readSync, closeSync, constants } from 'node:fs';
 import { resolve, join, relative, sep, isAbsolute } from 'node:path';
 import { performance } from 'node:perf_hooks';
+import { createServer } from 'node:http';
+import { extensionIdentity } from '../../scripts/extension-identity.mjs';
 
 // PRIVATE PILOT. Preparation does not authorize execution or publication.
 assert.equal(process.env.CI, 'true', 'Remote CI only');
@@ -18,12 +20,12 @@ assert.equal(binding.schema, 'clearview-media-pilot-v1');
 assert.match(binding.captureSourceRevision, /^[0-9a-f]{40}$/);
 assert.match(binding.productSourceRevision, /^[0-9a-f]{40}$/);
 assert.equal(process.env.GITHUB_SHA, binding.captureSourceRevision, 'Exact capture checkout binding');
-assert.equal(binding.url, 'http://127.0.0.1:4173/', 'Only the built-in workspace route');
 function reviewedScene(name, sourceKind) {
   const scenes = {
     'medical-review': { sourceKind: 'built-in-medical-sample', scenario: 'medical', width: 960, height: 444, deviceScaleFactor: 2 },
     'wide-locate': { sourceKind: 'built-in-medical-sample', scenario: 'medical', width: 1920, height: 888, deviceScaleFactor: 1 },
     'internet-review': { sourceKind: 'built-in-internet-sample', scenario: 'subscription', width: 1920, height: 888, deviceScaleFactor: 1 },
+    'extension-review': { sourceKind: 'owned-local-accessibility-teaching-fixture', scenario: 'extension', width: 1920, height: 888, deviceScaleFactor: 1 },
   };
   assert(Object.hasOwn(scenes, name), 'Only reviewed capture scenes');
   const config = scenes[name];
@@ -33,7 +35,9 @@ function reviewedScene(name, sourceKind) {
 const scene = process.env.CLEARVIEW_MEDIA_SCENE ?? 'medical-review';
 assert.equal(binding.scene, scene, 'Scene must match the preparer binding');
 const sceneConfig = reviewedScene(scene, binding.sourceKind);
-assert.equal(binding.captureMethod, 'remote-owned-chromium-native-page-recording');
+const extensionScene = scene === 'extension-review';
+assert.equal(binding.url, extensionScene ? 'http://127.0.0.1:4174/extension-teaching.html' : 'http://127.0.0.1:4173/', 'Only the exact reviewed local route');
+assert.equal(binding.captureMethod, extensionScene ? 'remote-owned-chromium-native-browser-window-recording' : 'remote-owned-chromium-native-page-recording');
 assert.equal(binding.buildAdmission.status, 'ROOT_REVIEWED_EXACT_BUILD');
 assert.match(binding.buildAdmission.receiptSha256, /^[0-9a-f]{64}$/);
 assert.match(binding.buildAdmission.runId, /^\d+$/);
@@ -109,10 +113,22 @@ function inventory(directory, expected) {
   return result;
 }
 assert.deepEqual(inventory(dist, binding.webFiles), binding.webFiles, 'Root-admitted exact built bytes');
+let extensionDist;
+if (extensionScene) {
+  assert.equal(binding.extensionDist, 'apps/extension/dist');
+  extensionDist = resolve(repo, binding.extensionDist);
+  assert.equal(Object.keys(binding.extensionFiles).length, 25);
+  assert.deepEqual(inventory(extensionDist, binding.extensionFiles), binding.extensionFiles);
+}
 const admissionPath = resolve(repo, binding.buildAdmission.receiptPath);
 const admissionRelative = relative(repo, admissionPath);
 assert(!admissionRelative.startsWith('..') && !isAbsolute(admissionRelative));
 assert.equal(hash(readFileSync(admissionPath)), binding.buildAdmission.receiptSha256);
+if (extensionScene) {
+  const admitted = JSON.parse(readFileSync(admissionPath, 'utf8'));
+  assert.deepEqual(binding.extensionFiles, Object.fromEntries(Object.entries(admitted.archiveMembers)
+    .filter(([name]) => name.startsWith('extension/dist/')).map(([name, value]) => [name.slice('extension/dist/'.length), value])), 'Exact admission extension subset');
+}
 assert.equal(binding.artifactTransport.status, 'ROOT_REVIEWED_ENCRYPT_BEFORE_PUBLIC_ARTIFACT_UPLOAD');
 assert.equal(binding.artifactTransport.plaintextPublicUpload, false);
 assert.match(binding.artifactTransport.reviewReceiptSha256, /^[0-9a-f]{64}$/);
@@ -139,7 +155,7 @@ const receipt = {
     captureLockfileSha256: hash(readFileSync(join(repo, 'package-lock.json'))) },
   url: binding.url, sourceKind: binding.sourceKind, method: binding.captureMethod,
   scene, viewportPlanned: captureViewport,
-  originalPngRasterRequired: { width: 1920, height: 888 },
+  originalPngRasterRequired: extensionScene ? 'INDIVIDUAL_NATIVE_SOURCE_AND_PANEL_TARGETS_NOT_FULL_WINDOW' : { width: 1920, height: 888 },
   decodedVideoRaster: 'UNKNOWN_PENDING_FFPROBE', captionClearance: 'PENDING_NO_OVERLAY_IN_PILOT',
   native60fps: 'UNKNOWN_UNMEASURED', visualAcceptance: false, audioAcceptance: 'NOT_IN_SCOPE',
   ownerChromeAcceptance: false, fullFilmAcceptance: false,
@@ -170,7 +186,7 @@ function healthy() {
   if (fatalAsync) throw fatalAsync;
   assert(performance.now() < deadline, 'Overall deadline');
 }
-let browser, context, page, cdp, sourceHandle, recording = false, traceStop = false, traceJob, responseCollectionSealed = false;
+let browser, context, page, cdp, sourceHandle, fixtureServer, panelConnection, recording = false, traceStop = false, traceJob, responseCollectionSealed = false;
 const streams = new Set(), responseJobs = [];
 let screenshotBytes = 0, sourceBinding, original;
 async function launchOwnedBrowser(engine, remainingMs, scale = 2) {
@@ -199,14 +215,17 @@ function onResponse(response) {
   const job = (async () => {
     try {
       const url = new URL(response.url());
-      assert.equal(url.origin, new URL(binding.url).origin);
+      if (extensionScene) assertExtensionRequest(response.url(), response.request().method(), receipt.extensionIdentity?.id, binding.extensionFiles);
+      else assert.equal(url.origin, new URL(binding.url).origin);
       const key = url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname).slice(1);
       row.path = key; row.httpStatus = response.status();
-      assert(Object.hasOwn(binding.webFiles, key), `Unbound served resource: ${key}`);
+      const expected = extensionScene ? (url.protocol === 'chrome-extension:' ? binding.extensionFiles[key]
+        : key === 'extension-teaching.html' ? binding.fixture : { bytes: 0, sha256: hash(Buffer.alloc(0)) }) : binding.webFiles[key];
+      assert(expected, `Unbound served resource: ${key}`);
       assert.equal(response.status(), 200);
       const bytes = await bounded(response.body(), 'Verify actual served bytes');
       row.bytes = bytes.length; row.sha256 = hash(bytes);
-      assert.equal(bytes.length, binding.webFiles[key].bytes); assert.equal(row.sha256, binding.webFiles[key].sha256);
+      assert.equal(bytes.length, expected.bytes); assert.equal(row.sha256, expected.sha256);
       row.status = 'VERIFIED';
     } catch (error) {
       row.status = 'FAILED'; row.error = { message: error.message, name: error.name };
@@ -219,6 +238,7 @@ async function sealResponseChecks() {
   // The caller first closes the owned context/browser. No new jobs may then join.
   responseCollectionSealed = true;
   if (page) page.off('response', onResponse);
+  if (extensionScene && context) context.off('response', onResponse);
   const record = { sealed: stamp(), jobs: responseJobs.length, records: receipt.responses.length, status: 'SETTLING' };
   receipt.responseVerification = record;
   try {
@@ -691,6 +711,348 @@ async function internetReview() {
     save();
   }
 }
+function assertExtensionRequest(value, method, extensionId, files) {
+  const url = new URL(value);
+  assert.equal(method, 'GET', 'Only read-only fixture/extension requests');
+  assert(!url.username && !url.password && !url.search && !url.hash, 'Exact local resource only');
+  if (url.protocol === 'chrome-extension:') {
+    assert(extensionId && url.hostname === extensionId, 'Only the admitted extension origin');
+    const path = decodeURIComponent(url.pathname).slice(1);
+    assert(Object.hasOwn(files, path), 'Only admitted extension resource paths');
+  } else {
+    assert.equal(url.origin, 'http://127.0.0.1:4174', 'No external page requests');
+    assert(['/extension-teaching.html', '/favicon.ico'].includes(url.pathname), 'Only reviewed fixture routes');
+  }
+}
+function assertExtensionManifest(manifest) {
+  assert.equal(manifest.manifest_version, 3);
+  assert.deepEqual([...manifest.permissions].sort(), ['activeTab', 'scripting', 'sidePanel']);
+  for (const key of ['host_permissions', 'optional_host_permissions', 'optional_permissions', 'content_scripts']) {
+    assert(!manifest[key] || manifest[key].length === 0, 'No broad or additional permissions');
+  }
+  assert.equal(manifest.background.service_worker, 'background.js');
+  assert.equal(manifest.side_panel.default_path, 'index.html');
+}
+async function launchOwnedExtension(engine, profile, extensionPath, remainingMs) {
+  assert(Number.isFinite(remainingMs) && remainingMs > 0, 'Finite positive native launch budget');
+  return await engine.launchPersistentContext(profile, { channel: 'chromium', headless: false,
+    timeout: Math.min(10000, Math.floor(remainingMs)), viewport: null, locale: 'en-US', timezoneId: 'America/Chicago',
+    args: ['--force-device-scale-factor=1', '--window-size=1920,888', '--disable-background-networking',
+      '--enable-unsafe-extension-debugging', `--disable-extensions-except=${extensionPath}`, `--load-extension=${extensionPath}`] });
+}
+function readTeachingSource() {
+  return { url: location.href, timeOrigin: performance.timeOrigin, rawMarkup: document.documentElement.outerHTML,
+    targets: Array.from(document.querySelectorAll('[data-fixture]')).map(node => ({ id: node.id,
+      attributes: Array.from(node.attributes).filter(a => a.name !== 'data-clearview-id').map(a => [a.name, a.value]).sort(),
+      text: node.textContent, value: node instanceof HTMLInputElement ? node.value : null })),
+    events: [...window.fixtureEvents], submissions: window.fixtureSubmissions,
+    repairBadges: document.querySelectorAll('[data-clearview-badge]').length,
+    viewport: { width: innerWidth, height: innerHeight, dpr: devicePixelRatio }, scrollX, scrollY };
+}
+function teachingProperties(value) {
+  return { url: value.url, timeOrigin: value.timeOrigin, targets: value.targets, events: value.events,
+    submissions: value.submissions, repairBadges: value.repairBadges };
+}
+function assertTeachingSource(value, expectedUrl) {
+  assert.equal(value.url, expectedUrl);
+  assert.deepEqual(Array.from(value.targets, row => row.id), ['barrier-copy', 'reference-field', 'order-button', 'manual-review']);
+  assert(value.targets.every(row => row.value === null || row.value === ''), 'No personal values');
+  assert.equal(value.submissions, 0); assert.equal(value.events.length, 0, 'No source input/change/click/submit event');
+}
+function assertTeachingSelection(panel, expectedCount) {
+  const rules = ['WCAG-1.4.3', 'WCAG-3.3.2', 'WCAG-2.4.3'];
+  assert(panel.reviewOpen, 'Actual review must be open');
+  assert.equal(panel.choices.length, 3, 'Exactly three actual supported proposals');
+  for (const rule of rules) assert.equal(panel.choices.filter(c => c.rule === rule && !c.disabled).length, 1, 'One enabled intended proposal');
+  assert.equal(panel.choices.filter(c => c.checked).length, expectedCount, 'Actual selected count');
+}
+function readExtensionPanel() {
+  return { url: location.href, timeOrigin: performance.timeOrigin,
+    title: document.title, scan: document.querySelector('.scan-button')?.textContent,
+    busy: document.querySelector('.scan-button')?.disabled, error: document.querySelector('.error')?.textContent,
+    notice: document.querySelector('.notice')?.textContent, count: Number(document.querySelector('.count')?.textContent),
+    safe: document.querySelector('.safe-button')?.textContent,
+    reviewOpen: document.querySelector('#change-review')?.hidden === false,
+    reviewText: document.querySelector('#change-review')?.textContent,
+    result: document.querySelector('.apply-result')?.textContent,
+    summary: document.querySelector('.summary-card')?.textContent,
+    choices: Array.from(document.querySelectorAll('.repair-option')).map(label => ({ rule: label.getAttribute('data-rule'),
+      text: label.textContent, checked: label.querySelector('input').checked, disabled: label.querySelector('input').disabled })),
+    findings: Array.from(document.querySelectorAll('.finding-list .finding')).map(e => e.textContent),
+    viewport: { width: innerWidth, height: innerHeight, dpr: devicePixelRatio }, scrollX, scrollY };
+}
+async function connectNativePanel(session, targetId) {
+  const { sessionId } = await bounded(session.send('Target.attachToTarget', { targetId, flatten: false }), 'Attach native side panel');
+  let serial = 0;
+  const pending = new Map();
+  const listener = event => {
+    if (event.sessionId !== sessionId) return;
+    const message = JSON.parse(event.message);
+    if (message.method === 'Runtime.exceptionThrown') fatalAsync ??= new Error('Native panel runtime exception');
+    if (message.method === 'Network.requestWillBeSent') {
+      const request = message.params.request;
+      try {
+        assert(receipt.requests.length < receipt.limits.requests, 'Request cap');
+        assertExtensionRequest(request.url, request.method, receipt.extensionIdentity.id, binding.extensionFiles);
+        receipt.requests.push({ targetId, url: request.url, method: request.method, ...stamp() });
+      } catch (error) { fatalAsync ??= error; }
+    }
+    const waiter = pending.get(message.id);
+    if (waiter) { pending.delete(message.id); clearTimeout(waiter.timer);
+      if (message.error) waiter.reject(new Error(message.error.message)); else waiter.resolve(message.result); }
+  };
+  session.on('Target.receivedMessageFromTarget', listener);
+  const send = (method, params = {}) => new Promise((resolveSend, reject) => {
+    const id = ++serial;
+    const timer = setTimeout(() => { pending.delete(id); reject(new Error(`Native panel ${method}: deadline`)); }, 10000);
+    pending.set(id, { resolve: resolveSend, reject, timer });
+    void session.send('Target.sendMessageToTarget', { sessionId, message: JSON.stringify({ id, method, params }) })
+      .catch(error => { clearTimeout(timer); pending.delete(id); reject(error); });
+  });
+  await bounded(send('Runtime.enable'), 'Panel Runtime'); await bounded(send('Page.enable'), 'Panel Page');
+  await bounded(send('Network.enable'), 'Panel Network');
+  return { send, targetId, async evaluate(expression) {
+    const result = await bounded(send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }), 'Read actual panel');
+    assert(!result.exceptionDetails, 'Native panel evaluation failed'); return result.result.value;
+  }, async close() {
+    session.off('Target.receivedMessageFromTarget', listener);
+    for (const waiter of pending.values()) { clearTimeout(waiter.timer); waiter.reject(new Error('Native panel closing')); }
+    pending.clear(); await bounded(session.send('Target.detachFromTarget', { sessionId }), 'Detach native panel', 3000, true);
+  } };
+}
+async function extensionReview() {
+  const fixture = Buffer.from(binding.fixture.html, 'utf8');
+  assert(fixture.length > 0 && fixture.length <= 64 * 1024);
+  assert.equal(fixture.length, binding.fixture.bytes); assert.equal(hash(fixture), binding.fixture.sha256);
+  const files = Object.fromEntries(Object.keys(binding.extensionFiles).map(key => [key, readFileSync(join(extensionDist, key))]));
+  const manifest = JSON.parse(files['manifest.json'].toString('utf8')); assertExtensionManifest(manifest);
+  const identity = extensionIdentity(files, { requireStamp: true });
+  receipt.extensionBuild = { ...identity, files: binding.extensionFiles, manifest,
+    identityHelperSha256: hash(readFileSync(join(repo, 'scripts/extension-identity.mjs'))) };
+  receipt.fixture = { url: binding.url, bytes: fixture.length, sha256: hash(fixture), localOnly: true };
+  receipt.sourceComparison = { mode: 'EXACT_CAPTURED_FIXTURE_PROPERTIES', rawMarkupRetained: true,
+    excludedAttribute: 'data-clearview-id', reason: 'Analyzer evidence identifiers are retained in raw markup; they are not repaired source properties.' };
+  fixtureServer = createServer((request, response) => {
+    try {
+      assert.equal(request.headers.host, '127.0.0.1:4174');
+      assertExtensionRequest(`http://${request.headers.host}${request.url}`, request.method, null, {});
+      assert(!request.headers['content-length'] && !request.headers['transfer-encoding'], 'No request body');
+      response.writeHead(200, { 'Content-Type': request.url === '/favicon.ico' ? 'image/x-icon' : 'text/html; charset=utf-8',
+        'Cache-Control': 'no-store', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'" });
+      response.end(request.url === '/favicon.ico' ? Buffer.alloc(0) : fixture);
+    } catch (error) { fatalAsync ??= error; response.writeHead(403); response.end(); }
+  });
+  await bounded(new Promise((resolveListen, reject) => { fixtureServer.once('error', reject); fixtureServer.listen(4174, '127.0.0.1', resolveListen); }), 'Owned fixture server');
+  const profile = join(repo, 'work/media-browser-profiles', `${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}-${Date.now()}`);
+  mkdirSync(join(repo, 'work/media-browser-profiles'), { recursive: true }); mkdirSync(profile);
+  receipt.ownedProfile = { pathRelative: relative(repo, profile), fresh: true, remoteOnly: true };
+  context = await launchOwnedExtension(chromium, profile, extensionDist, deadline - performance.now()); browser = context.browser();
+  context.on('page', candidate => candidate.on('pageerror', error => { fatalAsync ??= error; }));
+  await bounded(context.route('**/*', route => {
+    try { assertExtensionRequest(route.request().url(), route.request().method(), receipt.extensionIdentity?.id, binding.extensionFiles); return route.continue(); }
+    catch (error) { fatalAsync ??= error; return route.abort('blockedbyclient'); }
+  }), 'Local-only page request gate');
+  const session = await bounded(browser.newBrowserCDPSession(), 'Owned browser protocol');
+  receipt.browserVersion = await bounded(session.send('Browser.getVersion'), 'Actual browser version');
+  const loaded = await bounded(session.send('Extensions.getExtensions'), 'Discover actual loaded extension');
+  const extension = loaded.extensions.filter(item => resolve(item.path) === extensionDist);
+  assert.equal(extension.length, 1); assert.match(extension[0].id, /^[a-p]{32}$/);
+  receipt.extensionIdentity = { id: extension[0].id, path: extension[0].path, buildId: identity.buildId };
+  const id = extension[0].id;
+  const worker = context.serviceWorkers().find(w => w.url() === `chrome-extension://${id}/background.js`)
+    ?? await bounded(context.waitForEvent('serviceworker', { predicate: w => w.url() === `chrome-extension://${id}/background.js`, timeout: 10000 }), 'Exact extension service worker');
+  page = context.pages()[0] ?? await bounded(context.newPage(), 'Owned source tab');
+  page.setDefaultTimeout(10000); page.setDefaultNavigationTimeout(20000);
+  page.on('pageerror', error => { fatalAsync ??= error; }); context.on('response', onResponse);
+  context.on('request', request => {
+    try { assert(receipt.requests.length < receipt.limits.requests); assertExtensionRequest(request.url(), request.method(), id, binding.extensionFiles);
+      receipt.requests.push({ target: 'owned-extension-context', url: request.url(), method: request.method(), ...stamp() }); }
+    catch (error) { fatalAsync ??= error; }
+  });
+  assert.equal((await bounded(page.goto(binding.url, { waitUntil: 'load' }), 'One local teaching navigation', 20000)).status(), 200);
+  await bounded(page.evaluate(() => document.fonts.ready.then(() => true)), 'Source fonts');
+  cdp = await bounded(context.newCDPSession(page), 'Original source protocol');
+  const window = await bounded(cdp.send('Browser.getWindowForTarget'), 'Source window identity');
+  await bounded(session.send('Browser.setWindowBounds', { windowId: window.windowId, bounds: { left: 0, top: 0, width: 1920, height: 888, windowState: 'normal' } }), 'Native window framing');
+  receipt.nativeWindow = { requested: { width: 1920, height: 888 }, observed: await bounded(session.send('Browser.getWindowBounds', { windowId: window.windowId }), 'Measure native window'), acceptance: 'PENDING_NATIVE_DECODE' };
+  const sourceTab = await bounded(worker.evaluate(async () => {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    let denied = false;
+    try { await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: () => location.href }); }
+    catch { denied = true; }
+    return { id: tab.id, windowId: tab.windowId, url: tab.url ?? null, deniedBeforeToolbar: denied };
+  }), 'Verify activeTab denies page access before toolbar');
+  assert(sourceTab.deniedBeforeToolbar, 'No page access before the genuine toolbar gesture');
+  // Chrome extension window IDs and CDP native-window IDs have different API contracts.
+  // Retain both namespaces; bind via the original source target and actual active tab.
+  receipt.extensionSourceTab = sourceTab;
+  receipt.windowIdentityNamespaces = { chromeWindowId: sourceTab.windowId, cdpWindowId: window.windowId, numericEqualityAssumed: false };
+  const sourceRead = async () => { const value = await bounded(page.evaluate(readTeachingSource), 'Actual teaching source'); assertTeachingSource(value, binding.url); return value; };
+  const sourceNodes = await page.locator('[data-fixture]').elementHandles(); assert.equal(sourceNodes.length, 4);
+  const sameNodes = async () => { for (const node of sourceNodes) assert(await bounded(node.evaluate(e => e.isConnected && e === document.getElementById(e.id)), 'Original fixture node identity')); };
+  receipt.extensionOriginal = await sourceRead();
+  const originalProperties = teachingProperties(receipt.extensionOriginal);
+  const until = async (callback, label) => {
+    const end = Math.min(deadline, performance.now() + 10000);
+    for (let count = 0; count < 100 && performance.now() < end; count++) { healthy(); if (await callback()) return; await sleep(100); }
+    throw new Error(`${label}: deadline`);
+  };
+  receipt.startParameters = { audio: false, maxWidth: 1920, maxHeight: 888, frameRate: 60, captureArea: 'browserWindow' };
+  receipt.startCall = { before: stamp() }; save();
+  const start = await bounded(cdp.send('Page.startScreenRecording', receipt.startParameters), 'Native whole-window recorder start');
+  recording = true; assert.equal(typeof start.stream, 'string'); streams.add(start.stream);
+  receipt.startCall.after = stamp(); receipt.nativeApiStatus = 'STARTED_WHOLE_WINDOW_PENDING_DECODE';
+  traceJob = extensionTrace().catch(error => { fatalAsync ??= error; });
+  const targets = await bounded(session.send('Target.getTargets', { filter: [{ type: 'tab', exclude: false }, { exclude: true }] }), 'Original native tab target');
+  const sourceTargets = targets.targetInfos.filter(t => t.url === binding.url); assert.equal(sourceTargets.length, 1);
+  receipt.extensionSourceTarget = sourceTargets[0];
+  const toolbar = { name: 'Actual extension toolbar action', before: stamp(), extensionId: id, targetId: sourceTargets[0].targetId };
+  receipt.actions.push(toolbar); save();
+  await bounded(session.send('Extensions.triggerAction', { id, targetId: sourceTargets[0].targetId }), 'Actual toolbar action'); toolbar.after = stamp();
+  receipt.extensionSourceAfterToolbar = await bounded(worker.evaluate(async tabId => {
+    const original = await chrome.tabs.get(tabId), active = await chrome.tabs.query({ active: true, windowId: original.windowId });
+    return { original: { id: original.id, windowId: original.windowId, url: original.url, active: original.active }, activeIds: active.map(tab => tab.id) };
+  }, sourceTab.id), 'Bind granted source to original active tab');
+  assert.equal(receipt.extensionSourceAfterToolbar.original.id, sourceTab.id);
+  assert.equal(receipt.extensionSourceAfterToolbar.original.windowId, sourceTab.windowId);
+  assert.equal(receipt.extensionSourceAfterToolbar.original.url, binding.url);
+  assert(receipt.extensionSourceAfterToolbar.original.active);
+  assert.deepEqual(receipt.extensionSourceAfterToolbar.activeIds, [sourceTab.id], 'Only the original source is active in its Chrome window');
+  let panelTarget;
+  await until(async () => {
+    const all = await bounded(session.send('Target.getTargets'), 'Find real native side panel');
+    const matches = all.targetInfos.filter(t => t.url === `chrome-extension://${id}/index.html`);
+    assert(matches.length <= 1, 'Exactly one native panel'); panelTarget = matches[0]; return Boolean(panelTarget);
+  }, 'Native panel creation');
+  panelConnection = await connectNativePanel(session, panelTarget.targetId);
+  receipt.extensionPanelTarget = panelTarget;
+  assert.equal(await panelConnection.evaluate('chrome.windows.getCurrent().then(w=>w.id)'), sourceTab.windowId);
+  // A fallback inspector would be a normal tab; it cannot satisfy the native-panel scene.
+  const normalTabs = await bounded(worker.evaluate(() => chrome.tabs.query({}).then(tabs => tabs.map(t => ({ id: t.id, url: t.url })))), 'Verify real side-panel presentation');
+  assert(!normalTabs.some(t => t.url?.startsWith(`chrome-extension://${id}/index.html`)), 'No tab/popup stand-in for native side panel');
+  const panelRead = async () => { const value = await panelConnection.evaluate(`(${readExtensionPanel.toString()})()`); assert.equal(value.url, `chrome-extension://${id}/index.html`); assert(!value.error, 'No panel error'); return value; };
+  await until(async () => (await panelRead()).busy === false, 'Panel ready');
+  await panelConnection.evaluate('document.fonts.ready.then(()=>true)');
+  async function click(selector, name) {
+    healthy(); const before = await sourceRead();
+    const point = await panelConnection.evaluate(`(()=>{const items=document.querySelectorAll(${JSON.stringify(selector)});if(items.length!==1)throw Error('Exactly one actual control required');const e=items[0];if(e.disabled)throw Error('Control disabled');e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();if(r.width<=0||r.height<=0||r.left<0||r.top<0||r.right>innerWidth+.5||r.bottom>innerHeight+.5)throw Error('Actual control clipped');return {x:r.x+r.width/2,y:r.y+r.height/2,text:e.textContent,checked:e.checked}})()`);
+    const action = { name, selector, targetId: panelTarget.targetId, point, sourceBefore: before, before: stamp() }; receipt.actions.push(action); save();
+    await bounded(panelConnection.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: point.x, y: point.y, button: 'left', clickCount: 1 }), 'Actual panel pointer press');
+    await bounded(panelConnection.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: point.x, y: point.y, button: 'left', clickCount: 1 }), 'Actual panel pointer release');
+    action.after = stamp(); save();
+  }
+  async function shot(name, selector, holdMs = 1800, sourceSelector = 'h1') {
+    healthy();
+    if (selector) await panelConnection.evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)throw Error('Required panel region missing');e.scrollIntoView({block:'start'});})()`);
+    if (name !== 'extension-located') await bounded(page.locator(sourceSelector).scrollIntoViewIfNeeded(), 'Ordinary source framing');
+    await sleep(250);
+    const before = await sourceRead();
+    const panelGeometry = await panelConnection.evaluate(`(${readTargetRegion.toString()})(${JSON.stringify(selector)})`);
+    const sourceGeometry = await bounded(page.evaluate(readTargetRegion, sourceSelector), 'Original source region geometry');
+    for (const [targetName, channel] of [['source', cdp], ['panel', panelConnection]]) {
+      const row = { name: `${name}-${targetName}`, targetId: targetName === 'panel' ? panelTarget.targetId : sourceTargets[0].targetId,
+        observationOnly: 'Individual native target; simultaneity comes from whole-window film', before: stamp(), source: before, panel: await panelRead(),
+        geometry: targetName === 'panel' ? panelGeometry : sourceGeometry, acceptance: false };
+      receipt.views.push(row); assert(receipt.views.length <= receipt.limits.screenshotCount); save();
+      const shotResult = await bounded(channel.send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false }), 'Original target PNG');
+      const bytes = Buffer.from(shotResult.data, 'base64'); assert(bytes.length > 24 && bytes.length <= receipt.limits.screenshotBytesEach);
+      screenshotBytes += bytes.length; assert(screenshotBytes <= receipt.limits.screenshotBytesTotal);
+      const file = `${String(receipt.views.length).padStart(2, '0')}-${row.name}.png`; writeFileSync(join(output, file), bytes, { flag: 'wx' });
+      row.image = { file, bytes: bytes.length, sha256: hash(bytes), width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) }; row.after = stamp(); save();
+      assert(row.geometry.complete, `${name}/${targetName}: required native region clipped; preserve evidence`);
+      assert.equal(row.image.width, Math.round(row.geometry.viewport.width * row.geometry.viewport.dpr));
+      assert.equal(row.image.height, Math.round(row.geometry.viewport.height * row.geometry.viewport.dpr));
+    }
+    await bounded(sleep(holdMs), 'Actual extension reading hold', holdMs + 1000); await sameNodes();
+    const after = await sourceRead(); assertTeachingSource(after, binding.url);
+    if (name !== 'extension-located') assert.deepEqual(teachingProperties(after), teachingProperties(before), 'Image/reading hold changes no source properties');
+  }
+  await shot('extension-onboarding', '.scan-button');
+  await click('.scan-button', 'Scan the actual local source');
+  await until(async () => { const state = await panelRead(); return !state.busy && state.safe === 'Review Suggested Changes'; }, 'Actual extension report');
+  receipt.extensionScanned = { source: await sourceRead(), panel: await panelRead() };
+  assert.deepEqual(teachingProperties(receipt.extensionScanned.source), originalProperties, 'Scan does not change source properties');
+  assert(receipt.extensionScanned.panel.count >= 4, 'Real teaching barriers required');
+  await shot('extension-scanned', '.summary-heading');
+  const locateSelector = await panelConnection.evaluate(`(()=>{const cards=[...document.querySelectorAll('.finding-list .finding')];const card=cards.find(e=>e.textContent.includes('Read these application steps'));if(!card)throw Error('Original quoted finding missing');const b=card.querySelector('.finding-bottom button');if(!b)throw Error('Find control missing');return 'button[aria-label='+JSON.stringify(b.getAttribute('aria-label'))+']';})()`);
+  await click(locateSelector, 'Find the original low-contrast text');
+  await until(() => page.locator('#barrier-copy').evaluate(e => e.style.outline.includes('3px')), 'Actual source outline');
+  receipt.extensionLocated = { source: await sourceRead(), panel: await panelRead(), observed: stamp() };
+  await shot('extension-located', '.source-location-confirmation', 1800, '#barrier-copy');
+  await until(async () => JSON.stringify(teachingProperties(await sourceRead())) === JSON.stringify(originalProperties), 'Locate pulse restores original properties');
+  await click('.safe-button', 'Open actual suggested changes');
+  await until(async () => (await panelRead()).reviewOpen, 'Actual review opens');
+  receipt.extensionReviewDefault = { source: await sourceRead(), panel: await panelRead() };
+  assert.deepEqual(teachingProperties(receipt.extensionReviewDefault.source), originalProperties, 'Review changes no source properties');
+  const rules = ['WCAG-1.4.3', 'WCAG-3.3.2', 'WCAG-2.4.3'];
+  assertTeachingSelection(receipt.extensionReviewDefault.panel, 3);
+  await shot('extension-review-default', '#repair-title');
+  for (const rule of rules) await click(`.repair-option[data-rule="${rule}"] input`, `Deselect ${rule} before choosing deliberately`);
+  receipt.extensionDeselected = { source: await sourceRead(), panel: await panelRead() };
+  assertTeachingSelection(receipt.extensionDeselected.panel, 0);
+  assert.deepEqual(teachingProperties(receipt.extensionDeselected.source), originalProperties, 'Deselecting proposals changes no source properties');
+  receipt.extensionSelectedSteps = [];
+  for (const rule of rules) {
+    await click(`.repair-option[data-rule="${rule}"] input`, `Select actual ${rule} proposal`);
+    const selected = { rule, source: await sourceRead(), panel: await panelRead() }; receipt.extensionSelectedSteps.push(selected);
+    assertTeachingSelection(selected.panel, receipt.extensionSelectedSteps.length);
+    assert.deepEqual(teachingProperties(selected.source), originalProperties, 'Selecting one proposal changes no source properties');
+  }
+  receipt.extensionSelection = { source: await sourceRead(), panel: await panelRead() };
+  assertTeachingSelection(receipt.extensionSelection.panel, 3);
+  assert.deepEqual(teachingProperties(receipt.extensionSelection.source), originalProperties, 'Selection is not Apply');
+  await shot('extension-review-selection', '#repair-title');
+  const proposal = '.repair-option[data-rule="WCAG-3.3.2"]';
+  const proposalState = await panelConnection.evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(proposal)});e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return {text:e.textContent,complete:r.left>=0&&r.top>=0&&r.right<=innerWidth+.5&&r.bottom<=innerHeight+.5}})()`);
+  assert(proposalState.complete && proposalState.text.includes('Proposed screen-reader name:') && /check/i.test(proposalState.text), 'Complete proposed-label explanation required');
+  receipt.extensionProposedLabel = proposalState;
+  await shot('extension-label-warning', proposal, 3000, '#reference-field');
+  await shot('extension-apply-command', '.apply-button');
+  await click('.apply-button', 'Apply the three actual selected changes');
+  await until(async () => { const state = await panelRead(); return !state.busy && state.safe === 'Restore Original Page'; }, 'Actual Apply finishes');
+  receipt.extensionApplied = { source: await sourceRead(), panel: await panelRead() };
+  assert.equal(receipt.extensionApplied.source.repairBadges, 3, 'Three actual repaired page targets');
+  assert(receipt.extensionApplied.panel.count > 0, 'Actual remaining findings required');
+  assert(receipt.extensionApplied.panel.notice?.includes('3 page targets changed for 3 findings'), 'Actual three-change result required');
+  assert(/0 skipped/.test(receipt.extensionApplied.panel.notice) && /0 could not/.test(receipt.extensionApplied.panel.notice), 'No skipped/conflicted operation');
+  await shot('extension-applied', '.repair-summary', 3000, '#barrier-copy');
+  await click('.safe-button', 'Restore the original source properties');
+  await until(async () => { const state = await panelRead(); return !state.busy && state.safe === 'Review Suggested Changes'; }, 'Actual Restore finishes');
+  receipt.extensionRestored = { source: await sourceRead(), panel: await panelRead() }; await sameNodes();
+  assert.deepEqual(teachingProperties(receipt.extensionRestored.source), originalProperties, 'Exact original captured properties restored');
+  assert.equal(receipt.extensionRestored.panel.count, receipt.extensionScanned.panel.count, 'Original finding count restored');
+  assert.deepEqual(receipt.extensionRestored.panel.findings, receipt.extensionScanned.panel.findings, 'Original visible findings restored');
+  await shot('extension-restored', '.summary-heading', 2200, '#barrier-copy');
+  for (const node of sourceNodes) await node.dispose();
+  receipt.flowAssertionsPassed = true;
+}
+function readTargetRegion(selector) {
+  const nodes = document.querySelectorAll(selector);
+  if (nodes.length !== 1) throw new Error('Exactly one native evidence region required');
+  const node = nodes[0], rect = node.getBoundingClientRect();
+  let left = 0, top = 0, right = innerWidth, bottom = innerHeight;
+  for (let parent = node.parentElement; parent; parent = parent.parentElement) {
+    const style = getComputedStyle(parent), r = parent.getBoundingClientRect();
+    if (/auto|scroll|hidden|clip/.test(style.overflowX)) { left = Math.max(left, r.left + parent.clientLeft); right = Math.min(right, r.left + parent.clientLeft + parent.clientWidth); }
+    if (/auto|scroll|hidden|clip/.test(style.overflowY)) { top = Math.max(top, r.top + parent.clientTop); bottom = Math.min(bottom, r.top + parent.clientTop + parent.clientHeight); }
+  }
+  return { selector, text: node.textContent, rect: rect.toJSON(), viewport: { width: innerWidth, height: innerHeight, dpr: devicePixelRatio },
+    complete: rect.width > 0 && rect.height > 0 && rect.left >= left - .5 && rect.top >= top - .5 && rect.right <= right + .5 && rect.bottom <= bottom + .5 };
+}
+async function extensionTrace() {
+  const file = join(output, 'motion-observations.jsonl'); writeFileSync(file, '', { flag: 'wx' }); let bytes = 0;
+  while (!traceStop) {
+    assert(receipt.traceSamples < receipt.limits.traceSamples);
+    const sample = await bounded(page.evaluate(() => ({ wallMs: Date.now(), performanceMs: performance.now(), timeOrigin: performance.timeOrigin,
+      scrollX, scrollY, sourceOutline: document.querySelector('#barrier-copy')?.style.outline,
+      sourceLabel: document.querySelector('#reference-field')?.getAttribute('aria-label'),
+      sourceTabIndex: document.querySelector('#order-button')?.getAttribute('tabindex'),
+      badges: document.querySelectorAll('[data-clearview-badge]').length })), 'Read-only teaching motion');
+    const line = JSON.stringify({ received: stamp(), sample }) + '\n'; bytes += Buffer.byteLength(line); assert(bytes <= receipt.limits.traceBytes);
+    appendFileSync(file, line); receipt.traceSamples++; await sleep(100);
+  }
+  receipt.motionObservationFile = { file: 'motion-observations.jsonl', bytes, sha256: hash(readFileSync(file)), meaning: 'Observed source clocks, not decoded PTS or native cadence' };
+}
 async function trace() {
   const file = join(output, 'motion-observations.jsonl');
   writeFileSync(file, '', { flag: 'wx' }); let bytes = 0;
@@ -736,6 +1098,9 @@ async function drain(handle) {
 
 save();
 try {
+  if (extensionScene) {
+    await extensionReview();
+  } else {
   receipt.nativeRasterConfiguration = { browserArguments: [`--force-device-scale-factor=${captureViewport.deviceScaleFactor}`],
     xvfbScreen: '2560x1600x24', evidence: 'CONFIGURED_NOT_OBSERVED' };
   receipt.nativeLaunchBudgetMs = Math.min(10000, Math.floor(deadline - performance.now()));
@@ -850,6 +1215,7 @@ try {
   }
   receipt.flowAssertionsPassed = true;
   healthy();
+  }
   receipt.status = 'FLOW_COMPLETE_CLEANUP_PENDING';
 } catch (error) {
   receipt.status = 'FAILED_PILOT'; receipt.failure = { message: error.message, stack: error.stack, ...stamp() };
@@ -869,14 +1235,23 @@ try {
     try { await bounded(cdp.send('IO.close', { handle }), 'Close owned stream', 3000, true); }
     catch (error) { (receipt.cleanup.streamErrors ??= []).push(error.message); }
   }
+  if (panelConnection) try { await panelConnection.close(); receipt.cleanup.panelDetached = true; }
+  catch (error) { receipt.cleanup.panelError = error.message; }
   if (context) try { await bounded(context.close(), 'Close owned context', 5000, true); receipt.cleanup.contextClosed = true; }
   catch (error) { receipt.cleanup.contextError = error.message; }
   if (browser) try { await bounded(browser.close(), 'Close owned browser', 5000, true); receipt.cleanup.browserClosed = true; }
   catch (error) { receipt.cleanup.browserError = error.message; }
+  if (fixtureServer) try {
+    fixtureServer.closeAllConnections();
+    await bounded(new Promise((resolveClosed, reject) => fixtureServer.close(error => error ? reject(error) : resolveClosed())), 'Close owned fixture server', 3000, true);
+    receipt.cleanup.fixtureServerClosed = true;
+  } catch (error) { receipt.cleanup.fixtureServerError = error.message; }
   try { await sealResponseChecks(); receipt.cleanup.responseChecksSealed = true; }
   catch (error) { receipt.cleanup.responseVerificationError = error.message; }
   try { assert.deepEqual(inventory(dist, binding.webFiles), binding.webFiles); receipt.cleanup.buildUnchanged = true; }
   catch (error) { receipt.cleanup.buildError = error.message; }
+  if (extensionScene) try { assert.deepEqual(inventory(extensionDist, binding.extensionFiles), binding.extensionFiles); receipt.cleanup.extensionBuildUnchanged = true; }
+  catch (error) { receipt.cleanup.extensionBuildError = error.message; }
   if (fatalAsync || Object.keys(receipt.cleanup).some(key => /error/i.test(key)) || !receipt.recording?.eof
     || receipt.responseVerification?.status !== 'ALL_SETTLED_AND_VERIFIED') {
     receipt.status = 'FAILED_PILOT'; receipt.asyncFailure = fatalAsync?.message ?? null; process.exitCode = 1;

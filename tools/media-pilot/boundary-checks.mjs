@@ -17,11 +17,84 @@ const names = ['inventory', 'launchOwnedBrowser', 'onResponse', 'sealResponseChe
 const functions = new Map(tree.body.filter(node => node.type === 'FunctionDeclaration').map(node => [node.id.name, source.slice(...node.range)]));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 function load(namesToLoad, globals = {}) {
-  const context = vm.createContext({ assert, createHash, hash, Buffer, URL, resolve, join, relative, sep, isAbsolute, constants, ...globals });
+  const context = vm.createContext({ assert, createHash, hash, Buffer, URL, resolve, join, relative, sep, isAbsolute, constants, extensionScene: false, ...globals });
   const snippets = namesToLoad.map(name => { assert(functions.has(name), `Actual function exists: ${name}`); return functions.get(name); });
   vm.runInContext(snippets.join('\n'), context, { timeout: 1000 });
   return context;
 }
+test('extension scene is bound to only its owned fixture kind', () => {
+  const c = load(['reviewedScene']);
+  const scene = c.reviewedScene('extension-review', 'owned-local-accessibility-teaching-fixture');
+  assert.equal(scene.scenario, 'extension'); assert.equal(scene.deviceScaleFactor, 1);
+  assert.throws(() => c.reviewedScene('extension-review', 'built-in-medical-sample'), /source kind/);
+});
+test('extension request boundary rejects nonlocal, non-GET, extra paths and wrong extension IDs', () => {
+  const c = load(['assertExtensionRequest']); const id = 'a'.repeat(32), files = { 'index.html': {}, 'assets/test.js': {} };
+  for (const url of ['http://127.0.0.1:4174/extension-teaching.html', 'http://127.0.0.1:4174/favicon.ico', `chrome-extension://${id}/index.html`]) c.assertExtensionRequest(url, 'GET', id, files);
+  for (const [url, method] of [
+    ['https://example.com/', 'GET'], ['http://127.0.0.1:4173/', 'GET'], ['http://127.0.0.1.evil:4174/extension-teaching.html', 'GET'],
+    ['http://127.0.0.1:4174/extension-teaching.html', 'POST'], ['http://127.0.0.1:4174/private', 'GET'],
+    ['http://127.0.0.1:4174/extension-teaching.html?x=1', 'GET'], ['http://user@127.0.0.1:4174/extension-teaching.html', 'GET'],
+    [`chrome-extension://${'b'.repeat(32)}/index.html`, 'GET'], [`chrome-extension://${id}/unadmitted.js`, 'GET'],
+  ]) assert.throws(() => c.assertExtensionRequest(url, method, id, files));
+});
+test('extension manifest boundary permits only the unchanged narrow permissions', () => {
+  const c = load(['assertExtensionManifest']);
+  const m = { manifest_version: 3, permissions: ['sidePanel', 'activeTab', 'scripting'], background: { service_worker: 'background.js' }, side_panel: { default_path: 'index.html' } };
+  c.assertExtensionManifest(m);
+  for (const mutation of [m => m.permissions.push('tabs'), m => { m.host_permissions = ['<all_urls>']; },
+    m => { m.optional_permissions = ['debugger']; }, m => { m.content_scripts = [{ matches: ['<all_urls>'] }]; },
+    m => { m.background.service_worker = 'other.js'; }, m => { m.side_panel.default_path = 'other.html'; }]) {
+    const value = structuredClone(m); mutation(value); assert.throws(() => c.assertExtensionManifest(value));
+  }
+});
+test('owned extension launch awaits native persistent-context timeout and keeps only exact extension arguments', async () => {
+  const c = load(['launchOwnedExtension']); let calls = 0;
+  const returned = await c.launchOwnedExtension({ launchPersistentContext: async (profile, options) => {
+    calls++; assert.equal(profile, '/owned/profile'); assert.equal(options.timeout, 9000); assert.equal(options.headless, false); assert.equal(options.viewport, null);
+    assert(options.args.includes('--load-extension=/owned/extension')); assert(options.args.includes('--disable-extensions-except=/owned/extension'));
+    assert(!options.args.some(arg => /disable-web-security|remote-debugging-port/.test(arg))); return 'owned';
+  } }, '/owned/profile', '/owned/extension', 9000);
+  assert.equal(returned, 'owned'); assert.equal(calls, 1);
+  for (const remaining of [0, -1, NaN, Infinity]) await assert.rejects(c.launchOwnedExtension({ launchPersistentContext: () => { calls++; } }, '/p', '/e', remaining));
+  assert.equal(calls, 1);
+  await assert.rejects(c.launchOwnedExtension({ launchPersistentContext: async () => { throw Error('Native timeout'); } }, '/p', '/e', 10000), /Native timeout/);
+});
+test('three selected teaching repairs require actual open enabled choices and reject extras', () => {
+  const c = load(['assertTeachingSelection']);
+  const panel = { reviewOpen: true, choices: ['WCAG-1.4.3', 'WCAG-3.3.2', 'WCAG-2.4.3'].map(rule => ({ rule, checked: true, disabled: false })) };
+  c.assertTeachingSelection(panel, 3);
+  for (const mutate of [p => { p.reviewOpen = false; }, p => { p.choices[0].checked = false; }, p => { p.choices[0].disabled = true; },
+    p => p.choices.push({ rule: 'DP-001', checked: true }), p => { p.choices[1].rule = 'WCAG-1.4.3'; }]) {
+    const value = structuredClone(panel); mutate(value); assert.throws(() => c.assertTeachingSelection(value, 3));
+  }
+  for (const choice of panel.choices) choice.checked = false;
+  c.assertTeachingSelection(panel, 0);
+});
+test('teaching source boundary rejects personal values, wrong target identity and every source input event', () => {
+  const c = load(['assertTeachingSource', 'teachingProperties']);
+  const value = { url: 'http://127.0.0.1:4174/extension-teaching.html', timeOrigin: 123, targets: ['barrier-copy', 'reference-field', 'order-button', 'manual-review'].map(id => ({ id, value: id === 'reference-field' ? '' : null })), events: [], submissions: 0, repairBadges: 0 };
+  c.assertTeachingSource(value, value.url);
+  for (const mutate of [v => { v.targets[1].value = 'private'; }, v => { v.targets[0].id = 'replacement'; },
+    v => { v.events.push({ type: 'click' }); }, v => { v.submissions = 1; }, v => { v.url = 'https://example.com'; }]) {
+    const changed = structuredClone(value); mutate(changed); assert.throws(() => c.assertTeachingSource(changed, value.url));
+  }
+});
+test('native target geometry refuses clipped or ambiguous evidence regions', () => {
+  const { JSDOM } = require('jsdom'); const dom = new JSDOM('<div id="clip" style="overflow-x:hidden;overflow-y:hidden"><p class="proof">Original quotation</p></div>');
+  const parent = dom.window.document.querySelector('#clip'), proof = parent.firstElementChild;
+  const rect = (left, top, width, height) => ({ left, top, width, height, right: left + width, bottom: top + height, toJSON() { return { left, top, width, height, right: left + width, bottom: top + height }; } });
+  parent.getBoundingClientRect = () => rect(10, 10, 100, 100);
+  Object.defineProperty(parent, 'clientWidth', { value: 100 }); Object.defineProperty(parent, 'clientHeight', { value: 100 });
+  const c = load(['readTargetRegion'], { document: dom.window.document, getComputedStyle: dom.window.getComputedStyle.bind(dom.window), innerWidth: 200, innerHeight: 200, devicePixelRatio: 1 });
+  try {
+    proof.getBoundingClientRect = () => rect(20, 20, 80, 30); assert.equal(c.readTargetRegion('.proof').complete, true);
+    proof.getBoundingClientRect = () => rect(20, 20, 100, 30); assert.equal(c.readTargetRegion('.proof').complete, false);
+    proof.getBoundingClientRect = () => rect(20, 100, 80, 30); assert.equal(c.readTargetRegion('.proof').complete, false);
+    assert.throws(() => c.readTargetRegion('.missing'), /Exactly one/);
+    parent.append(proof.cloneNode(true)); assert.throws(() => c.readTargetRegion('.proof'), /Exactly one/);
+  } finally { dom.window.close(); }
+});
 function fakeFs(entries) {
   const root = resolve('X:/owned-build');
   const nodes = new Map([['', { kind: 'dir', ino: 1 }]]);
@@ -246,6 +319,23 @@ if (process.env.PILOT_CHECK_INVENTORY_ONLY !== '1') {
     const response = body => ({ url: () => url, status: () => 200, body: () => body });
     return { context, bytes, detached, response };
   }
+  test('extension response verification binds actual fixture and extension bytes and closes its context listener', async () => {
+    const id = 'a'.repeat(32), fixture = Buffer.from('owned fixture'), panel = Buffer.from('admitted panel');
+    for (const tampered of [false, true]) {
+      let detached = 0;
+      const c = load(['assertExtensionRequest', 'onResponse', 'sealResponseChecks'], {
+        extensionScene: true, binding: { fixture: expectedFile(fixture), extensionFiles: { 'index.html': expectedFile(panel) } },
+        receipt: { extensionIdentity: { id }, responses: [], limits: { requests: 150 } }, responseJobs: [], responseCollectionSealed: false, fatalAsync: null,
+        stamp: () => ({}), bounded: async promise => await promise, page: { off() {} }, context: { off() { detached++; } },
+      });
+      const response = (url, bytes) => ({ url: () => url, request: () => ({ method: () => 'GET' }), status: () => 200, body: async () => bytes });
+      c.onResponse(response('http://127.0.0.1:4174/extension-teaching.html', fixture));
+      c.onResponse(response(`chrome-extension://${id}/index.html`, tampered ? Buffer.from('changed panel') : panel));
+      if (tampered) { await assert.rejects(c.sealResponseChecks(), /Every served response/); assert(c.fatalAsync); }
+      else { await c.sealResponseChecks(); assert.equal(c.receipt.responseVerification.status, 'ALL_SETTLED_AND_VERIFIED'); }
+      assert.equal(detached, 1);
+    }
+  });
   test('a valid response begun after the initial join must settle before terminal verification', async () => {
     const { context, bytes, detached, response } = responseContext();
     context.onResponse(response(Promise.resolve(bytes))); await Promise.all(context.responseJobs);
