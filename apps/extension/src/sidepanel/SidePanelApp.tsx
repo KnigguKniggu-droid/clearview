@@ -361,7 +361,7 @@ export function SidePanelApp() {
     const pendingFocus = () => [recoveryFocus.current, mutationFocus.current, locateFocus.current, failedLocateFocus.current, sourceLookupFocus.current, retryFocus.current, exportReveal.current];
     const cancelFocus = () => { for (const pending of pendingFocus()) if (pending) pending.cancelled = true; };
     const cancelScrollFocus = () => {
-      for (const pending of [mutationFocus.current, locateFocus.current, failedLocateFocus.current, sourceLookupFocus.current, retryFocus.current, exportReveal.current]) if (pending) pending.cancelled = true;
+      for (const pending of [recoveryFocus.current, mutationFocus.current, locateFocus.current, failedLocateFocus.current, sourceLookupFocus.current, retryFocus.current, exportReveal.current]) if (pending) pending.cancelled = true;
     };
     const onFocus = (event: FocusEvent) => {
       // Disabling or removing the initiating button can send native focus to the body.

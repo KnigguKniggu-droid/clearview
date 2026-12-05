@@ -3095,6 +3095,71 @@ it.each(['help', 'Tab', 'window blur', 'outside pointer'] as const)('does not ta
   expect(document.activeElement).toBe(movement === 'help' ? help : document.body);
 });
 
+const scanScrollAttentionCases = (['ordinary Scan', 'in-card rescan'] as const).flatMap(kind => [
+  { kind, movement: 'wheel', outcome: 'success' },
+  { kind, movement: 'PageDown', outcome: 'success' },
+  { kind, movement: 'wheel', outcome: 'error' },
+  { kind, movement: 'PageDown', outcome: 'timeout' },
+] as const);
+
+it.each(scanScrollAttentionCases)('C234 leaves focus after $movement during $kind when the result is $outcome', async ({ kind, movement, outcome }) => {
+  if (kind === 'in-card rescan') await staleRecovery();
+  if (outcome === 'timeout') vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  sendMessage.mockClear();
+  let finish: (value: GuardResponse) => void = () => {};
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  const selector = kind === 'ordinary Scan' ? '.scan-button' : '.recovery-scan';
+  const scan = document.querySelector<HTMLButtonElement>(selector)!;
+  scan.focus();
+  await click(selector);
+  expect(scan.disabled).toBe(true);
+  // Model native disabled-button focus loss before deliberate scrolling.
+  focusDocumentBody();
+  if (movement === 'wheel') document.body.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, bubbles: true }));
+  else document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'PageDown', bubbles: true }));
+
+  if (outcome === 'timeout') await act(async () => { await vi.advanceTimersByTimeAsync(15001); });
+  else await act(async () => { finish(outcome === 'error'
+    ? { ok: false, error: 'The page could not be checked. Try scanning again.' }
+    : response()); });
+
+  expect(document.activeElement).toBe(document.body);
+  expect(document.querySelector<HTMLButtonElement>('.scan-button')?.disabled).toBe(false);
+  expect(sendMessage).toHaveBeenCalledOnce();
+  expect(sendMessage.mock.calls[0][1]).toMatchObject({ action: 'scan' });
+  expect(sendMessage.mock.calls[0][1].findingIds).toBeUndefined();
+  if (outcome === 'success') {
+    expect(document.querySelector('.notice')?.textContent).toContain('Scanning did not apply changes.');
+    expect(document.querySelector('.recovery-scan')).toBeNull();
+    expect(document.querySelector('.error')).toBeNull();
+  } else {
+    expect(document.querySelector('.error')?.textContent).toContain(outcome === 'timeout' ? 'did not respond' : 'Try scanning again');
+  }
+  if (outcome === 'timeout') {
+    const error = document.querySelector('.error')?.textContent;
+    await act(async () => { finish(response()); });
+    expect(document.activeElement).toBe(document.body);
+    expect(document.querySelector('.error')?.textContent).toBe(error);
+    expect(document.querySelector('#summary-title')?.textContent).toBe('Previous scan — rescan needed');
+  }
+});
+
+it.each(['ordinary Scan', 'in-card rescan'] as const)('C234 preserves retained-attention focus after a zero-delta wheel during %s', async kind => {
+  if (kind === 'in-card rescan') await staleRecovery();
+  let finish: (value: GuardResponse) => void = () => {};
+  sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
+  const selector = kind === 'ordinary Scan' ? '.scan-button' : '.recovery-scan';
+  const scan = document.querySelector<HTMLButtonElement>(selector)!;
+  scan.focus();
+  await click(selector);
+  expect(scan.disabled).toBe(true);
+  focusDocumentBody();
+  document.body.dispatchEvent(new WheelEvent('wheel', { deltaX: 0, deltaY: 0, deltaZ: 0, bubbles: true }));
+  await act(async () => { finish(response()); });
+  expect(document.activeElement).toBe(document.querySelector('#summary-title'));
+  expect(document.querySelector('.notice')?.textContent).toContain('Scanning did not apply changes.');
+});
+
 it('discards ordinary Scan focus and its late reply after the source tab changes', async () => {
   let finish: (value: GuardResponse) => void = () => {};
   sendMessage.mockImplementationOnce(() => new Promise<GuardResponse>(resolve => { finish = resolve; }));
