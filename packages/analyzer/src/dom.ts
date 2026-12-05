@@ -3,17 +3,42 @@ import type { AuditFinding, AuditReport, AuditRoot, FindingCategory, FindingSeve
 const ids = new WeakMap<Element, string>();
 const counters = new WeakMap<Document, number>();
 const reportRoots = new WeakMap<AuditReport, AuditRoot>();
-interface AccessibleNameProposal { name: string; kind: string; source: Element; context: string }
+interface AccessibleNameProposal { name: string; kind: string; source: Element; context: string; nearbyAncestors?: Element[] }
 const nameProposals = new WeakMap<AuditFinding, AccessibleNameProposal>();
 const reviewedTargets = new WeakMap<AuditReport, Map<string, { element: HTMLElement; signature: string; checkbox?: CheckboxEvidence; nameProposal?: AccessibleNameProposal }>>();
 
+function nearbyNameProposal(element: HTMLElement): AccessibleNameProposal | undefined {
+  const wrapper = element.parentElement, sibling = element.previousElementSibling;
+  // A small, dedicated wrapper and a corroborating authored identifier limit
+  // this guess. Arbitrary neighboring instructions do not gain priority.
+  if (!wrapper || wrapper.tagName !== 'DIV' || wrapper.children.length !== 2
+    || wrapper.firstElementChild !== sibling || wrapper.lastElementChild !== element
+    || !sibling || sibling.tagName !== 'SPAN' || sibling.childElementCount !== 0
+    || Array.from(wrapper.childNodes).some(node => node.nodeType === 3 && normalize(node.textContent))) return undefined;
+  const textControl = element.tagName === 'INPUT'
+    && ['text', 'email', 'tel', 'url', 'search', 'password', 'number', 'date', 'datetime-local', 'month', 'week', 'time'].includes((element as HTMLInputElement).type);
+  if (!textControl && element.tagName !== 'SELECT' && element.tagName !== 'TEXTAREA') return undefined;
+  const excludedContext = `${privateTextContent}, [aria-hidden="true" i], [inert], [role], [tabindex], [onclick], [data-clickable], a, button, label`;
+  if (sibling.closest(excludedContext) || wrapper.closest(excludedContext) || !isVisible(sibling)
+    || typeof (sibling as HTMLElement).onclick === 'function' || typeof wrapper.onclick === 'function'
+    || styleOf(sibling).cursor === 'pointer') return undefined;
+  const name = visibleText(sibling);
+  const identifier = normalize(element.getAttribute('name')) || element.id;
+  if (!name || name.length > 80 || !/\p{L}/u.test(name)
+    || normalize(identifier.replace(/[-_]/g, ' ')).toLowerCase() !== name.toLowerCase()) return undefined;
+  const nearbyAncestors: Element[] = [];
+  for (let ancestor: Element | null = wrapper; ancestor; ancestor = ancestor.parentElement) nearbyAncestors.push(ancestor);
+  return { name, kind: 'qualified-nearby-label', source: sibling, context: name, nearbyAncestors };
+}
+
 function inferredNameProposal(element: HTMLElement): AccessibleNameProposal | undefined {
-  for (const [kind, raw] of [['placeholder', element.getAttribute('placeholder')], ['name', element.getAttribute('name')], ['id', element.id.replace(/[-_]/g, ' ')]]) {
-    const name = normalize(raw);
-    // A long higher-priority candidate is manual, not permission to substitute
-    // a shorter lower-priority name that the person did not review.
-    if (name) return name.length <= 200 ? { name, kind: kind!, source: element, context: name } : undefined;
-  }
+  const primary = [['placeholder', element.getAttribute('placeholder')], ['name', element.getAttribute('name')], ['id', element.id.replace(/[-_]/g, ' ')]]
+    .map(([kind, raw]) => ({ kind: kind!, name: normalize(raw) })).find(candidate => candidate.name);
+  // Preserve the existing manual boundary before considering any shorter guess.
+  if (primary && primary.name.length > 200) return undefined;
+  const nearby = nearbyNameProposal(element);
+  if (nearby) return nearby;
+  if (primary) return { ...primary, source: element, context: primary.name };
   const sibling = element.previousElementSibling;
   const context = sibling ? visibleText(sibling) : '';
   return { name: context.slice(0, 80) || 'Unlabeled field — confirm its purpose', kind: 'sibling-or-fallback', source: sibling ?? element, context };
@@ -35,7 +60,9 @@ export function reviewedAccessibleName(report: AuditReport, item: AuditFinding, 
   if (!expected || target?.element !== element || item.proposedAccessibleName !== expected.name) return undefined;
   const current = inferredNameProposal(element);
   return current && current.name === expected.name && current.kind === expected.kind
-    && current.source === expected.source && current.context === expected.context ? expected.name : undefined;
+    && current.source === expected.source && current.context === expected.context
+    && (current.nearbyAncestors?.length ?? 0) === (expected.nearbyAncestors?.length ?? 0)
+    && (current.nearbyAncestors?.every((ancestor, index) => ancestor === expected.nearbyAncestors?.[index]) ?? true) ? expected.name : undefined;
 }
 export function targetSignature(element: HTMLElement): string {
   const checkbox = element.tagName === 'INPUT' && (element as HTMLInputElement).type === 'checkbox';
