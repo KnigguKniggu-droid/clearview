@@ -10,7 +10,9 @@ interface HighlightRecord {
   timer: ReturnType<typeof setTimeout>;
   animation?: Animation;
   properties: Map<string, HighlightPropertyPatch>;
-  hadStyle: boolean;
+  originalStyleAttribute: string | null;
+  originalStyleRepresentations: string[];
+  expectedStyleRepresentations: string[];
 }
 type OwnedProperty = 'checked' | 'style' | 'aria-label' | 'role' | 'tabindex';
 function signatureAfterWrite(signature: string, property: OwnedProperty, value: string | null | boolean): string {
@@ -37,12 +39,14 @@ const inScope = (root: AuditRoot, element: HTMLElement): boolean => element.isCo
 function ownsChecked(entry: RuntimeRecord): boolean {
   return Boolean(entry.checked && (entry.element as HTMLInputElement).checked === entry.checked.after && sameCheckboxEvidence(entry.element, entry.checked.evidence));
 }
-function restoreOwnedHighlightProperties(style: CSSStyleDeclaration, highlight: HighlightRecord): void {
+function restoreOwnedHighlightProperties(style: CSSStyleDeclaration, highlight: HighlightRecord): boolean {
+  let complete = true;
   for (const [property, patch] of highlight.properties) {
-    if (style.getPropertyValue(property) !== patch.after || style.getPropertyPriority(property) !== patch.afterPriority) continue;
+    if (style.getPropertyValue(property) !== patch.after || style.getPropertyPriority(property) !== patch.afterPriority) { complete = false; continue; }
     if (patch.before) style.setProperty(property, patch.before, patch.beforePriority);
     else style.removeProperty(property);
   }
+  return complete;
 }
 function currentAttribute(element: HTMLElement, name: string): string | null {
   const highlight = highlights.get(element);
@@ -335,8 +339,27 @@ function clearHighlight(element:HTMLElement):void {
   const initial=highlights.get(element);if(!initial)return;
   clearTimeout(initial.timer);
   initial.animation?.cancel();
-  restoreOwnedHighlightProperties(element.style,initial);
-  if(!initial.hadStyle && !element.style.cssText){element.getAttribute('style');element.removeAttribute('style');}
+  // CSSOM writes canonicalize the whole style attribute. Restore its original
+  // spelling only if the complete predicted locator state is still present.
+  // Keep the existing property-level cleanup for any newer host style change.
+  const ownsWholeStyle=initial.properties.size===2 && initial.expectedStyleRepresentations.includes(element.getAttribute('style') ?? '');
+  const expectedCleanupAttributes:Array<string|null>=[];
+  if(ownsWholeStyle) {
+    const projected=element.ownerDocument.createElement('div');
+    projected.setAttribute('style',element.getAttribute('style') ?? '');
+    restoreOwnedHighlightProperties(projected.style,initial);
+    // Raw CSSOM cleanup and its canonical declarations differ in JSDOM when
+    // the final restored property is important. Predict both off-page. Null is
+    // not an expected CSSOM cleanup value: a host removed that attribute.
+    expectedCleanupAttributes.push(projected.getAttribute('style'),projected.style.cssText,plannedStyle(projected));
+  }
+  const restoredAll=restoreOwnedHighlightProperties(element.style,initial);
+  const cleanedStyle=element.style.cssText;
+  if(ownsWholeStyle && restoredAll && expectedCleanupAttributes.includes(element.getAttribute('style'))
+    && initial.originalStyleRepresentations.includes(cleanedStyle)) {
+    if(initial.originalStyleAttribute===null) element.removeAttribute('style');
+    else if(element.getAttribute('style')!==initial.originalStyleAttribute) element.setAttribute('style',initial.originalStyleAttribute);
+  }
   highlights.delete(element);
 }
 export type HighlightOptions = { reveal?: 'native' | 'none' };
@@ -347,13 +370,20 @@ export function highlightElement(root:AuditRoot,clearviewId:string,options:Highl
   // Clear only still-owned locator values before starting another pulse. A host
   // focus/validation update becomes the new baseline, never our old snapshot.
   clearHighlight(element);
-  const hadStyle=element.hasAttribute('style');
+  const originalStyleAttribute=element.getAttribute('style');
+  const projected=element.ownerDocument.createElement('div');
+  if(originalStyleAttribute!==null) projected.setAttribute('style',originalStyleAttribute);
+  // Retain order within each priority group. JSDOM and connected Chromium use
+  // different serialization ordering; both predictions are made off-page.
+  const originalStyleRepresentations=[projected.style.cssText,plannedStyle(projected)];
   // Canonicalize the intended values off-page. A synchronous host callback
   // after a write must not become the value that ClearView claims to own.
   const locatorStyle=element.ownerDocument.createElement('div').style;
   locatorStyle.setProperty('outline','3px solid #EF4444','important');locatorStyle.setProperty('outline-offset','4px');
   const properties=new Map<string,HighlightPropertyPatch>();
   for(const property of ['outline','outline-offset']) properties.set(property,{before:element.style.getPropertyValue(property),beforePriority:element.style.getPropertyPriority(property),after:locatorStyle.getPropertyValue(property),afterPriority:locatorStyle.getPropertyPriority(property)});
+  for(const [property,patch] of properties) projected.style.setProperty(property,patch.after,patch.afterPriority);
+  const expectedStyleRepresentations=[projected.style.cssText,plannedStyle(projected)];
   for(const [property,patch] of properties){
     // An earlier style write can synchronously change a later property.
     if(element.style.getPropertyValue(property)!==patch.before || element.style.getPropertyPriority(property)!==patch.beforePriority){properties.delete(property);continue;}
@@ -364,6 +394,6 @@ export function highlightElement(root:AuditRoot,clearviewId:string,options:Highl
     {duration:750,iterations:2,easing:'ease-in-out'},
   ) : undefined;
   const timer=setTimeout(()=>clearHighlight(element),1500);
-  highlights.set(element,{properties,hadStyle,timer,animation});
+  highlights.set(element,{properties,timer,animation,originalStyleAttribute,originalStyleRepresentations,expectedStyleRepresentations});
   return true;
 }

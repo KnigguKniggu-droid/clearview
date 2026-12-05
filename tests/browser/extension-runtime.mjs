@@ -1,6 +1,7 @@
 import { chromium } from '@playwright/test';
 import axe from 'axe-core';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { resolve, relative } from 'node:path';
 
 const args = process.argv.slice(2);
@@ -157,7 +158,7 @@ function evaluateReadingPosition(before, after) {
 
 async function runFocusCases(panel, page, extensionId, sourceTabId) {
   receipt.focusCases = [];
-  receipt.focusScope = '24 native focus cases, two fresh medical clarity cases and two lost-Scan-reply recovery cases; genuine source Scan replies and native input. Injected one-shot pre-dispatch lookup rejection or rejection after holding a genuine Scan reply. Not a Chrome outage reproduction or timeout test.';
+  receipt.focusScope = '24 native focus cases, two fresh medical clarity cases, two lost-Scan-reply recovery cases and one real Locate serialization journey; genuine source Scan replies and native input. Only focus cases inject one-shot lookup/reply rejection. The Locate journey uses unmodified actual responses. Not an owner-Chrome or outage reproduction.';
   const readSource = () => page.evaluate(() => ({
     url: location.href, timeOrigin: performance.timeOrigin, events: globalThis.cvFocusSourceEvents,
     fields: [...document.querySelectorAll('input,[data-charge],[data-receipt-total],[data-clickable]')].map(node => ({
@@ -636,10 +637,152 @@ async function runFocusCases(panel, page, extensionId, sourceTabId) {
         && record.after.inputs.some(event => event.trusted && event.type === 'keydown' && event.key === 'Enter'));
     });
   }
+  await runCase('locate-inline-serialization', record => runLocateSerializationCase(panel, page, extensionId, sourceTabId, record, check));
   const failures = receipt.focusCases.filter(record => record.status !== 'PASS');
   receipt.checks.push({ name: 'Focused native cases', total: receipt.focusCases.length, failed: failures.length, passed: failures.length === 0 });
   if (failures.length) throw Error(failures.length + ' focused native cases failed; every case and cleanup is recorded.');
   if (receipt.checks.some(check => check.name === 'Panel runtime exception')) throw Error('Panel runtime exception during focused native cases.');
+}
+
+async function runLocateSerializationCase(panel, page, extensionId, sourceTabId, record, check) {
+  const url = 'http://127.0.0.1:4173/__clearview_locate_serialization.html';
+  const fixturePath = resolve(root, 'tests/browser/fixtures/clearview-locate-serialization.html');
+  const fixture = await readFile(fixturePath);
+  record.fixtureSha256 = createHash('sha256').update(fixture).digest('hex');
+  record.scope = 'One owned same-origin fictional page. Real native Scan→Find on Page→cleanup→review→Apply→Restore. No financial selection, source edit, held reply or response replacement.';
+  const source = () => page.evaluate(() => globalThis.cvInlineSource.snapshot());
+  const journal = () => panel.evaluate('cvInlinePanel.messages');
+  const unchanged = (before, after) => before.url === after.url && before.timeOrigin === after.timeOrigin && after.sameNode
+    && after.text === before.text && JSON.stringify(after.fields) === JSON.stringify(before.fields) && after.events.length === 0 && !after.overflow;
+  const command = async (selector, action) => {
+    const count = (await journal()).length;
+    await click(panel, selector);
+    await until(() => panel.evaluate(`cvInlinePanel.messages.length>${count} && !!cvInlinePanel.messages[${count}].response`), action + ' actual reply');
+    const item = (await journal())[count];
+    check(record, action + ' used the genuine source-bound command', item.request.action === action && item.tabId === sourceTabId && !item.error && item.response.ok === true);
+    await until(() => panel.evaluate("!!document.querySelector('main .scan-button:not(:disabled)')"), action + ' settled inspector');
+    return item;
+  };
+  await page.route(url, route => route.request().method() === 'GET'
+    ? route.fulfill({ body: fixture, contentType: 'text/html; charset=utf-8' }) : route.abort('blockedbyclient'));
+  try {
+    await page.goto(url, { waitUntil: 'load' });
+    await page.evaluate(() => {
+      const original = document.getElementById('contrast-target'), controls = [...document.querySelectorAll('input')];
+      const events = [], mutations = []; let overflow = false;
+      const recordEvent = event => {
+        if (events.length >= 64) { overflow = true; return; }
+        events.push({ type: event.type, id: event.target?.id, trusted: event.isTrusted });
+        if (event.type === 'submit') event.preventDefault();
+      };
+      for (const type of ['input', 'change', 'submit', 'click']) document.addEventListener(type, recordEvent, true);
+      const observer = new MutationObserver(rows => {
+        for (const row of rows) {
+          if (mutations.length >= 64) { overflow = true; break; }
+          const css = getComputedStyle(original);
+          mutations.push({ oldStyle: row.oldValue, style: original.getAttribute('style'), atMs: performance.now(),
+            sameNode: document.getElementById('contrast-target') === original, outlineWidth: css.outlineWidth,
+            outlineStyle: css.outlineStyle, outlineColor: css.outlineColor, outlineOffset: css.outlineOffset,
+            priority: original.style.getPropertyPriority('outline') });
+        }
+      });
+      observer.observe(original, { attributes: true, attributeFilter: ['style'], attributeOldValue: true });
+      globalThis.cvInlineSource = { snapshot: () => {
+        const css = getComputedStyle(original), current = [...document.querySelectorAll('input')];
+        return { url: location.href, timeOrigin: performance.timeOrigin, sameNode: original.isConnected && document.getElementById('contrast-target') === original && document.querySelectorAll('#contrast-target').length === 1,
+          sourceId: original.getAttribute('data-clearview-id'), text: original.textContent, rawStyle: original.getAttribute('style'),
+          fields: current.map((node, index) => ({ sameNode: node === controls[index], id: node.id, checked: node.checked, value: node.value,
+            attributes: [...node.attributes].filter(item => item.name !== 'data-clearview-id').map(item => [item.name, item.value]) })),
+          computed: { color: css.color, backgroundColor: css.backgroundColor, opacity: css.opacity },
+          events: [...events], mutations: [...mutations], overflow, badges: document.querySelectorAll('[data-clearview-badge]').length };
+      }, stop: () => { observer.disconnect(); for (const type of ['input', 'change', 'submit', 'click']) document.removeEventListener(type, recordEvent, true); delete globalThis.cvInlineSource; } };
+    });
+    record.before = await source();
+    check(record, 'Fixture starts with the selected real option and compact commented important style', record.before.fields.some(item => item.id === 'optional-membership' && item.checked)
+      && record.before.rawStyle.includes('/* original source spelling */') && record.before.rawStyle.includes('outline-offset:2px!important'));
+    const previous = await panel.evaluate('performance.timeOrigin');
+    await panel.send('Page.navigate', { url: 'chrome-extension://' + extensionId + '/index.html?targetTabId=' + sourceTabId });
+    await until(() => panel.evaluate(`performance.timeOrigin!==${previous} && document.readyState==='complete' && !!document.querySelector('main .scan-button:not(:disabled)')`).catch(() => false), 'fresh Locate inspector');
+    await panel.send('Emulation.setDeviceMetricsOverride', { width: 420, height: 800, deviceScaleFactor: 1, mobile: false });
+    await panel.evaluate('document.fonts.ready');
+    await panel.evaluate(`(() => {
+      const send = chrome.tabs.sendMessage, messages = [], inputs = []; let overflow = false;
+      const input = event => { if(inputs.length>=64){overflow=true;return;} inputs.push({type:event.type,trusted:event.isTrusted,tag:event.target?.tagName,label:event.target?.getAttribute('aria-label')??event.target?.textContent?.slice(0,100)}); };
+      document.addEventListener('click',input,true);
+      chrome.tabs.sendMessage=async function(...args){
+        if(messages.length>=16){overflow=true;throw Error('Locate journey command evidence cap');}
+        const item={tabId:args[0],request:args[1]};messages.push(item);
+        try{item.response=await Reflect.apply(send,this,args);return item.response;}catch(error){item.error=String(error);throw error;}
+      };
+      globalThis.cvInlinePanel={messages,snapshot:()=>({messages,inputs,overflow}),stop:()=>{chrome.tabs.sendMessage=send;document.removeEventListener('click',input,true);delete globalThis.cvInlinePanel;}};
+    })()`);
+    record.scan = await command('main .scan-button:not(.recovery-scan)', 'scan');
+    record.scanned = await source();
+    check(record, 'Scan preserves the complete source values and original style', unchanged(record.before, record.scanned) && record.scanned.rawStyle === record.before.rawStyle);
+    const finding = record.scan.response.report.findings.find(item => item.clearviewId === record.scanned.sourceId && item.ruleId === 'WCAG-1.4.3' && item.isAutoRepairable);
+    check(record, 'Genuine report contains the original nonfinancial contrast source and a financial proposal', !!finding && record.scan.response.report.findings.some(item => item.ruleId === 'DP-001'));
+    record.finding = finding;
+    const locateSelector = '.finding button[aria-label=' + JSON.stringify('Find on Page: ' + finding.title) + ']';
+    check(record, 'Actual source Locate control is unique', await panel.evaluate('document.querySelectorAll(' + JSON.stringify(locateSelector) + ').length') === 1);
+    record.locate = await command(locateSelector, 'locate');
+    check(record, 'Locate keeps accepted source and report identity', record.locate.request.clearviewId === finding.clearviewId
+      && record.locate.request.reportId === record.scan.response.reportId && record.locate.response.reportId === record.scan.response.reportId
+      && record.locate.response.documentToken === record.scan.response.documentToken);
+    await until(async () => {
+      record.cleaned = await source();
+      return record.cleaned.mutations.some(row => row.sameNode && row.outlineWidth === '3px' && row.outlineStyle === 'solid'
+        && row.outlineColor === 'rgb(239, 68, 68)' && row.priority === 'important') && record.cleaned.rawStyle === record.before.rawStyle;
+    }, 'actual pulse and exact original raw cleanup');
+    check(record, 'Locate cleanup restores exact raw spelling without source events or choice changes', unchanged(record.before, record.cleaned) && record.cleaned.rawStyle === record.before.rawStyle && record.cleaned.badges === 0);
+    await openReview(panel);
+    const choices = await panel.evaluate(`([...document.querySelectorAll('.repair-option')].map(label=>({rule:label.dataset.rule,evidence:label.querySelector('.repair-source')?.textContent,id:label.querySelector('input').id,checked:label.querySelector('input').checked})))`);
+    record.reviewBefore = choices;
+    const financial = choices.filter(item => item.rule === 'DP-001'), chosen = choices.filter(item => item.rule === finding.ruleId && item.evidence === finding.evidenceText);
+    check(record, 'Financial proposals remain off and one real contrast choice is identifiable', financial.length > 0 && financial.every(item => !item.checked) && chosen.length === 1);
+    for (const choice of choices) if (choice.checked !== (choice.id === chosen[0].id)) await click(panel, 'input[id=' + JSON.stringify(choice.id) + ']');
+    record.reviewSelected = await panel.evaluate(`([...document.querySelectorAll('.repair-option')].map(label=>({rule:label.dataset.rule,id:label.querySelector('input').id,checked:label.querySelector('input').checked})))`);
+    check(record, 'Only the selected contrast choice is checked; financial choices stay off', record.reviewSelected.filter(item => item.checked).map(item => item.id).join('|') === chosen[0].id
+      && record.reviewSelected.filter(item => item.rule === 'DP-001').every(item => !item.checked));
+    record.applied = await command('.apply-button', 'apply');
+    record.changed = await source();
+    check(record, 'Actual Apply repairs only the reviewed finding with no skip or conflict', JSON.stringify(record.applied.request.findingIds) === JSON.stringify([finding.id])
+      && record.applied.request.reportId === record.scan.response.reportId && record.applied.response.operation?.applied === 1
+      && record.applied.response.operation.skipped === 0 && record.applied.response.operation.conflicted === 0 && record.applied.response.report.safeModeActive);
+    check(record, 'Intended opaque readable palette is measured on the same source', unchanged(record.before, record.changed) && record.changed.computed.color === 'rgb(17, 24, 39)'
+      && record.changed.computed.backgroundColor === 'rgb(254, 240, 138)' && record.changed.computed.opacity === '1' && record.changed.badges === 1);
+    const appliedPicture = resolve(evidence, 'locate-inline-serialization-source-applied.png');
+    await page.screenshot({ path: appliedPicture, fullPage: false }); receipt.screenshots.push(appliedPicture);
+    record.restored = await command('.safe-button.active', 'revert');
+    record.after = await source();
+    check(record, 'Real Restore returns exact original raw style and preserves all source controls', record.restored.response.operation?.restored > 0
+      && record.restored.response.operation.conflicted === 0 && record.restored.response.operation.detached === 0 && !record.restored.response.report.safeModeActive
+      && unchanged(record.before, record.after) && record.after.rawStyle === record.before.rawStyle && record.after.badges === 0);
+    const restoredPicture = resolve(evidence, 'locate-inline-serialization-source-restored.png');
+    await page.screenshot({ path: restoredPicture, fullPage: false }); receipt.screenshots.push(restoredPicture);
+    const totals = reply => [reply.report.summary.totalImmediateDue, reply.report.summary.totalRecurringMonthly];
+    check(record, 'Identified amounts and selected options remain unchanged through all responses', record.scan.response.report.summary.totalRecurringMonthly > 0
+      && [record.locate, record.applied, record.restored].every(item => JSON.stringify(totals(item.response)) === JSON.stringify(totals(record.scan.response))
+        && JSON.stringify(item.response.selectedMonthlyOptionIds) === JSON.stringify(record.scan.response.selectedMonthlyOptionIds) && item.response.removedMonthlyOptionIds.length === 0));
+    record.protocol = await panel.evaluate('cvInlinePanel.snapshot()');
+    check(record, 'Every reply and post-Scan request retains the accepted document and correct report chain',
+      record.protocol.messages.every(item => item.response?.documentToken === record.scan.response.documentToken && item.response.url === url)
+      && [record.locate, record.applied, record.restored].every(item => item.request.documentToken === record.scan.response.documentToken)
+      && record.restored.request.reportId === record.applied.response.reportId);
+    check(record, 'Exactly four genuine commands and trusted panel clicks completed without source submission', record.protocol.messages.map(item => item.request.action).join('|') === 'scan|locate|apply|revert'
+      && record.protocol.messages.every(item => item.tabId === sourceTabId && item.response?.ok && !item.error) && !record.protocol.overflow
+      && record.protocol.inputs.length >= 5 && record.protocol.inputs.every(item => item.trusted));
+  } catch (error) {
+    record.journeyError = { name: error.name, message: error.message }; throw error;
+  } finally {
+    record.finalSource = await source().catch(error => ({ readError: error.message }));
+    record.finalProtocol = await panel.evaluate('globalThis.cvInlinePanel?.snapshot()').catch(error => ({ readError: error.message }));
+    await panel.evaluate('globalThis.cvInlinePanel?.stop()');
+    await page.evaluate(() => globalThis.cvInlineSource?.stop());
+    await page.unroute(url);
+    record.journeyCleanup = await panel.evaluate('typeof globalThis.cvInlinePanel==="undefined"')
+      && await page.evaluate(() => typeof globalThis.cvInlineSource === 'undefined');
+    check(record, 'Locate journey observers and message wrapper were removed', record.journeyCleanup);
+  }
 }
 
 async function runReportReadingCases(panel, page, extensionId, sourceTabId) {
