@@ -3346,7 +3346,7 @@ it.each([false, true])('returns ordinary Scan focus to a retry control after fai
   await act(async () => { finish({ ok: false, error: 'The page could not be checked. Try scanning again.' }); });
   expect(document.querySelector('.error')?.textContent).toContain('Try scanning again');
   expect(scan.disabled).toBe(false);
-  expect(document.activeElement).toBe(scan);
+  expect(document.activeElement).toBe(previous ? document.querySelector('.recovery-scan') : scan);
 });
 
 it.each(['help', 'Tab', 'window blur', 'outside pointer'] as const)('does not take ordinary Scan focus after user attention moves via %s', async movement => {

@@ -618,6 +618,7 @@ export function SidePanelApp() {
     setLocateError(null); failedLocateFocus.current = null;
     let recoverableLocateFailure = false;
     let mutationDispatched = false;
+    let scanDispatched = false;
     let knownStaleFailure = false;
     try {
       const statusBeforeLookup = tabStatusUpdate.current;
@@ -644,6 +645,7 @@ export function SidePanelApp() {
       const message: GuardRequest = { source: 'clearview-panel', action, documentToken: result?.documentToken, reportId: result?.reportId, clearviewId, ...(action === 'apply' ? { findingIds: selection } : {}) };
       // Once sent, a lost response cannot establish that the page stayed unchanged.
       mutationDispatched = action === 'apply' || action === 'revert';
+      scanDispatched = action === 'scan';
       const response = await beforeDeadline(chrome.tabs.sendMessage<GuardRequest, GuardResponse>(current.id, message), deadline);
       if (requestEpoch !== epoch.current) return;
       const statusBeforeConfirmation = tabStatusUpdate.current;
@@ -653,6 +655,7 @@ export function SidePanelApp() {
         if (mutationFocus.current?.requestEpoch === requestEpoch) mutationFocus.current.cancelled = true;
         if (mutationDispatched) throw new Error('The inspected tab changed before ClearView could confirm the result.');
         if (recoveryFocus.current?.requestEpoch === requestEpoch) recoveryFocus.current.cancelled = true;
+        if (action === 'scan') throw new Error('The inspected tab changed before ClearView could confirm the scan.');
         return;
       }
       if (!response || typeof response !== 'object' || typeof response.ok !== 'boolean') throw new Error('ClearView received an invalid page response. Scan again.');
@@ -755,6 +758,11 @@ export function SidePanelApp() {
           if (mutationDispatched && !knownStaleFailure) {
             setStale(true);
             setError(`ClearView could not confirm the result. The page may have changed. Scan the page again before applying or restoring changes. ${friendlyError(failure)}`);
+          } else if (scanDispatched && !knownStaleFailure) {
+            // Scan can replace the content script's accepted report before its reply
+            // reaches this panel. A failed dispatched Scan cannot renew old consent.
+            setStale(true);
+            setError(`ClearView could not confirm the scan. Any previous results may be out of date. Scan the page again before applying or restoring changes. ${friendlyError(failure)}`);
           } else if (recoverableLocateFailure && result && pending?.requestEpoch === requestEpoch && pending.trigger.isConnected) {
             failedLocateFocus.current = pending;
             setLocateError({ message: friendlyError(failure), pending, result });

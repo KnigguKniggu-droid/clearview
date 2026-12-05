@@ -157,7 +157,7 @@ function evaluateReadingPosition(before, after) {
 
 async function runFocusCases(panel, page, extensionId, sourceTabId) {
   receipt.focusCases = [];
-  receipt.focusScope = '24 native focus cases plus two fresh medical clarity cases; genuine Scan replies and native Help/review navigation; injected one-shot pre-dispatch lookup rejection. Not a Chrome outage reproduction or timeout test.';
+  receipt.focusScope = '24 native focus cases, two fresh medical clarity cases and two lost-Scan-reply recovery cases; genuine source Scan replies and native input. Injected one-shot pre-dispatch lookup rejection or rejection after holding a genuine Scan reply. Not a Chrome outage reproduction or timeout test.';
   const readSource = () => page.evaluate(() => ({
     url: location.href, timeOrigin: performance.timeOrigin, events: globalThis.cvFocusSourceEvents,
     fields: [...document.querySelectorAll('input,[data-charge],[data-receipt-total],[data-clickable]')].map(node => ({
@@ -208,7 +208,7 @@ async function runFocusCases(panel, page, extensionId, sourceTabId) {
         const response = await Reflect.apply(original.send, this, args);
         item.reply = { ok: response?.ok, code: response?.code, reportId: response?.reportId, documentToken: response?.documentToken,
           source: response?.url, safeModeActive: response?.report?.safeModeActive };
-        if (hold && !restored) return new Promise(resolve => { heldScan = { response, resolve, atMs: performance.now() }; });
+        if (hold && !restored) return new Promise((resolve, reject) => { heldScan = { response, resolve, reject, atMs: performance.now() }; });
         return response;
       };
       chrome.scripting.executeScript = function (...args) {
@@ -231,6 +231,11 @@ async function runFocusCases(panel, page, extensionId, sourceTabId) {
         scanArmed = kind === 'scan'; lookupArmed = kind === 'lookup';
       };
       probe.ready = kind => !!(kind === 'scan' ? heldScan : heldLookup);
+      probe.loseScanReply = () => {
+        if (!heldScan?.response?.ok) throw Error('A genuine successful Scan reply must exist before losing it');
+        const value = heldScan; heldScan = null;
+        value.reject(Error('Injected reply loss after the source accepted Scan.'));
+      };
       probe.finish = kind => {
         if (kind === 'scan') {
           if (!heldScan) throw Error('No genuine Scan reply held');
@@ -494,6 +499,57 @@ async function runFocusCases(panel, page, extensionId, sourceTabId) {
         check(record, 'Failed lookup preserves review choices, totals and applied record', JSON.stringify(record.reportAfter) === JSON.stringify(record.reportBefore));
         check(record, 'Failed lookup leaves the source unchanged', JSON.stringify(record.sourceAfter) === JSON.stringify(record.sourceBefore));
       }
+    });
+  }
+  for (const lookup of ['query', 'get']) {
+    await runCase('lost-scan-reply-' + lookup, async record => {
+      record.seed = await setup(lookup, 360, 800);
+      await openReview(panel);
+      await click(panel, '.repair-option[data-rule="DP-001"] input');
+      record.reportBefore = await readReport();
+      check(record, 'Financial removal was explicitly selected in the old review', await panel.evaluate("document.querySelector('.repair-option[data-rule=\"DP-001\"] input')?.checked === true"));
+      record.sourceBefore = await readSource();
+      record.disabled = await begin('main .scan-button:not(.recovery-scan)', 'scan', record);
+      record.acceptedButUndelivered = await panel.evaluate('cvFocusProbe.snapshot()');
+      const accepted = record.acceptedButUndelivered.messages[0];
+      check(record, 'Source accepted one genuine new report before reply loss', record.acceptedButUndelivered.messages.length === 1
+        && accepted.action === 'scan' && accepted.reply?.ok === true
+        && accepted.reply.reportId !== record.seed.reply.reportId
+        && accepted.reply.documentToken === record.seed.reply.documentToken);
+      await panel.evaluate('cvFocusProbe.loseScanReply()');
+      await until(() => panel.evaluate("!!document.querySelector('.recovery-scan:not(:disabled)') && !!document.querySelector('.error')"), 'lost Scan recovery');
+      await settle();
+      record.historical = await panel.evaluate(`({
+        heading: document.querySelector('#summary-title')?.textContent,
+        applyDisabled: document.querySelector('.apply-button')?.disabled,
+        financialCount: document.querySelectorAll('.repair-option[data-rule="DP-001"] input').length,
+        financialDisabled: [...document.querySelectorAll('.repair-option[data-rule="DP-001"] input')].every(node => node.matches(':disabled')),
+        recoveryFocused: document.activeElement === document.querySelector('.recovery-scan'),
+        liveLocateCount: document.querySelectorAll('.source-link:not(:disabled)').length,
+        notice: document.querySelector('.notice')?.textContent
+      })`);
+      check(record, 'Old report is visibly historical and cannot Apply or Locate', /Previous scan/.test(record.historical.heading ?? '')
+        && record.historical.applyDisabled === true && record.historical.financialCount > 0 && record.historical.financialDisabled
+        && record.historical.liveLocateCount === 0);
+      check(record, 'Recovery receives retained keyboard attention without success feedback', record.historical.recoveryFocused
+        && !/Scan complete/.test(record.historical.notice ?? ''));
+      record.afterFailure = await panel.evaluate('cvFocusProbe.snapshot()');
+      check(record, 'Reply loss neither retries nor applies a page change', record.afterFailure.messages.length === 1
+        && JSON.stringify(await readSource()) === JSON.stringify(record.sourceBefore));
+      await panel.screenshot(resolve(evidence, record.name + '-historical.png'));
+      await key('Enter');
+      await until(() => panel.evaluate("!!document.querySelector('.safe-button:not(:disabled)') && !document.querySelector('.recovery-scan') && !document.querySelector('.error')"), 'explicit Scan recovery succeeds');
+      await openReview(panel);
+      record.afterRecovery = await panel.evaluate('cvFocusProbe.snapshot()');
+      record.freshFinancial = await panel.evaluate("[...document.querySelectorAll('.repair-option[data-rule=\"DP-001\"] input')].map(node=>({checked:node.checked,disabled:node.matches(':disabled')}))");
+      record.sourceAfter = await readSource();
+      check(record, 'Only explicit recovery obtains a fresh source-bound report', record.afterRecovery.messages.length === 2
+        && record.afterRecovery.messages.every(item => item.action === 'scan' && item.reply?.ok === true)
+        && record.afterRecovery.messages[1].reply.reportId !== accepted.reply.reportId
+        && record.afterRecovery.messages[1].reply.documentToken === record.seed.reply.documentToken);
+      check(record, 'Fresh review requires new financial opt-in and preserves source', record.freshFinancial.length > 0
+        && record.freshFinancial.every(choice => !choice.checked && !choice.disabled)
+        && JSON.stringify(record.sourceAfter) === JSON.stringify(record.sourceBefore));
     });
   }
   for (const [width, height] of [[360, 800], [320, 568]]) {
