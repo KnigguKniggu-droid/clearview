@@ -40,8 +40,55 @@ test('native panel startup needs six stable observations and stops at its bounde
   await assert.rejects(c.settleNativePanelGeometry(async () => { calls++; const value = structuredClone(sample); value.panel.viewport.width += calls; return value; }, async ms => { clock += ms; }, () => clock, 5000, []), /did not settle/);
   assert.equal(calls, 20);
   await assert.rejects(c.settleNativePanelGeometry(async () => { throw Error('actual protocol error'); }, async () => {}, () => 0, 5000, []), /actual protocol error/);
-  const clipped = structuredClone(sample); clipped.panel.complete = false;
-  await assert.rejects(c.settleNativePanelGeometry(async () => clipped, async () => {}, () => 0, 5000, []), /complete/);
+});
+
+test('native startup retains transient incomplete geometry and then needs six complete stable reads', async () => {
+  const c = load(['settleNativePanelGeometry']);
+  const sample = { source: { complete: true, viewport: { width: 1400, height: 740, dpr: 1 } },
+    panel: { complete: true, viewport: { width: 500, height: 740, dpr: 1 } }, window: { bounds: { width: 1920, height: 888 } } };
+  for (const incompleteAt of [[1, 2, 3], [6]]) {
+    let clock = 0, calls = 0;
+    const observations = [];
+    await c.settleNativePanelGeometry(async () => {
+      calls++; const value = structuredClone(sample); value.panel.complete = !incompleteAt.includes(calls); return value;
+    }, async ms => { clock += ms; }, () => clock, 5000, observations);
+    assert.equal(calls, incompleteAt.at(-1) + 6, 'An incomplete read restarts the six-observation requirement');
+    assert.equal(observations.length, calls, 'Every actual measurement is retained');
+    assert.equal(clock, (calls - 1) * 250);
+    for (const index of incompleteAt) assert.equal(observations[index - 1].geometry.panel.complete, false);
+    assert(observations.slice(-6).every(row => row.geometry.source.complete && row.geometry.panel.complete));
+    assert(observations.every(row => row.sha256 === hash(JSON.stringify(row.geometry))));
+  }
+});
+
+test('permanently incomplete native startup retains all reads and rejects at the time or read cap', async () => {
+  const c = load(['settleNativePanelGeometry']);
+  for (const advanceClock of [true, false]) {
+    let clock = 0, calls = 0;
+    const observations = [];
+    const incomplete = { source: { complete: true, viewport: { width: 1400, height: 740, dpr: 1 } },
+      panel: { complete: false, viewport: { width: 500, height: 740, dpr: 1 } }, window: { bounds: { width: 1920, height: 888 } } };
+    await assert.rejects(c.settleNativePanelGeometry(async () => { calls++; return structuredClone(incomplete); },
+      async ms => { if (advanceClock) clock += ms; }, () => clock, 5000, observations), /did not settle/);
+    assert.equal(calls, 20); assert.equal(observations.length, 20);
+    assert(observations.every(row => row.geometry.panel.complete === false));
+    assert.equal(clock, advanceClock ? 5000 : 0);
+  }
+});
+
+test('native startup retains invalid raster and window evidence but rejects without waiting', async () => {
+  const c = load(['settleNativePanelGeometry']);
+  const sample = { source: { complete: true, viewport: { width: 1400, height: 740, dpr: 1 } },
+    panel: { complete: true, viewport: { width: 500, height: 740, dpr: 1 } }, window: { bounds: { width: 1920, height: 888 } } };
+  for (const mutate of [value => { value.source.viewport.dpr = 2; }, value => { value.panel.viewport.width = 0; }, value => { value.window.bounds.width = 1919; }]) {
+    const value = structuredClone(sample); mutate(value); const observations = [];
+    await assert.rejects(c.settleNativePanelGeometry(async () => value, async () => assert.fail('Invalid raster must not wait'), () => 0, 5000, observations), /raster|window/);
+    assert.equal(observations.length, 1); assert.equal(observations[0].geometry, value);
+  }
+  let clock = 0; const observations = [];
+  await assert.rejects(c.settleNativePanelGeometry(async () => { clock = 5000; return structuredClone(sample); },
+    async () => assert.fail('Expired measurement must not wait'), () => clock, 5000, observations), /deadline/);
+  assert.equal(observations.length, 1, 'A read that finishes late is retained but cannot authorize recording');
 });
 test('workspace export admits only the wide actual medical scene', () => {
   const c = load(['reviewedScene']);

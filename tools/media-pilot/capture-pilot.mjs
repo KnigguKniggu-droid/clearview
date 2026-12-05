@@ -1189,16 +1189,19 @@ async function settleNativePanelGeometry(read, pause, now, end, observations) {
   let previous, stable = 0;
   for (let count = 0; count < 20 && now() < end; count++) {
     const value = await read();
+    const signature = JSON.stringify(value);
+    observations.push({ at: now(), geometry: value, sha256: hash(signature) });
     for (const region of [value.source, value.panel]) {
-      assert(region.complete, 'Startup evidence region must be complete');
       assert(region.viewport.width > 0 && region.viewport.height > 0 && region.viewport.dpr === 1, 'Native startup raster');
     }
     assert(value.window.bounds.width === 1920 && value.window.bounds.height === 888, 'Exact owned native window');
-    const signature = JSON.stringify(value);
-    observations.push({ at: now(), geometry: value, sha256: hash(signature) });
     assert(now() < end, 'Native panel geometry did not settle before deadline');
-    stable = signature === previous ? stable + 1 : 0; previous = signature;
-    if (stable >= 5) return;
+    if (value.source.complete === true && value.panel.complete === true) {
+      stable = signature === previous ? stable + 1 : 0; previous = signature;
+      if (stable >= 5) return;
+    } else {
+      stable = 0; previous = undefined;
+    }
     await pause(Math.min(250, Math.max(0, end - now())));
   }
   throw new Error('Native panel geometry did not settle within twenty observations');
