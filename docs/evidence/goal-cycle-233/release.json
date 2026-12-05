@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "status": "PUBLISHED_VERIFIED_WITH_LIMITS",
+  "recordedAtUtc": "2026-12-05T10:39:57.619478+00:00",
+  "sourceRevision": "f3bcba44c168dbf11cf84fe75b46c3f8328f7300",
+  "predecessorRevision": "7023aa0834638175b8b6598e1a36b3eba537c5ec",
+  "sourceBranch": "codex/review-command-semantics-c182",
+  "publicUrl": "https://clearview-brown.vercel.app/",
+  "deployment": {
+    "id": "dpl_Fwi4gks3RLkBmaLz9eTfoDtv2cRs",
+    "url": "https://clearview-mdnoz2n19-kartikeya-lathi.vercel.app",
+    "inspectorUrl": "https://vercel.com/kartikeya-lathi/clearview/Fwi4gks3RLkBmaLz9eTfoDtv2cRs",
+    "readyState": "READY",
+    "target": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_Fwi4gks3RLkBmaLz9eTfoDtv2cRs",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    }
+  },
+  "ci": {
+    "url": "https://github.com/KnigguKniggu-droid/clearview/actions/runs/47508558801",
+    "runId": 47508558801,
+    "jobId": 145638332429,
+    "attempt": 1,
+    "completedAt": "2026-12-05T10:28:16Z",
+    "successfulSteps": 28,
+    "tests": {
+      "analyzer": 945,
+      "reporting": 68,
+      "extension": 485,
+      "web_sandbox": 105,
+      "workspace_total": 1603,
+      "deployment": 250,
+      "browser_e2e": 196,
+      "repeated_analyzer_coverage_not_additive": 945,
+      "analyzer_coverage_percent": {
+        "statements": 98.64,
+        "branches": 95.72,
+        "functions": 97.33,
+        "lines": 98.64
+      }
+    },
+    "verifiedBuildArtifact": {
+      "id": 15927754580,
+      "bytes": 3367413,
+      "sha256": "3553b7295e93e680331b4ce2c8bc9440479fa6c57c9e014cb1e1106a709276dd"
+    }
+  },
+  "delivery": {
+    "status": "PASS_DERIVED_NEWLINE_DELIVERY",
+    "currentFiles": 39,
+    "retainedFiles": 2,
+    "manifestSha256": "9c605502089f5baf4f089ba541e319642cbfef61ae5dfcfd6172f883e57239b1",
+    "bindingSha256": "24549de49aea016adcb9a9915688b0437ce0789c4fffee37a384ca915175b040",
+    "newlineEquivalentPredecessorFiles": [
+      "THIRD_PARTY_NOTICES.txt",
+      "favicon.svg",
+      "fonts/IBM-Plex-OFL.txt",
+      "fonts/ibm-plex.css"
+    ],
+    "compiledRuntimeAndExtension": "CI exact; four listed stable text assets retain verified newline-equivalent predecessor bytes"
+  },
+  "httpVerification": {
+    "local": {
+      "status": "PASS_HTTP_PENDING_NATIVE",
+      "origin": "http://127.0.0.1:4188",
+      "completedAt": "2026-12-05T10:35:31.884Z",
+      "files": 41,
+      "routes": 8,
+      "expected404s": 3,
+      "receiptSha256": "318ec7a1ef2715c7755981d384b67b9a4204c6990cca962774590cd6d18e6b27",
+      "inputsUnchanged": true,
+      "nativeWorkflowStatus": "PENDING_NATIVE"
+    },
+    "public": {
+      "status": "PASS_HTTP_PENDING_NATIVE",
+      "origin": "https://clearview-brown.vercel.app",
+      "completedAt": "2026-12-05T10:38:13.160Z",
+      "files": 41,
+      "routes": 8,
+      "expected404s": 3,
+      "receiptSha256": "e4f5b0a66c9ecddc1219058138503fc2b1913ad77459ec9e5c91b6504f3c77ca",
+      "inputsUnchanged": true,
+      "nativeWorkflowStatus": "PENDING_NATIVE"
+    }
+  },
+  "extensionRelease": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-e3eb70a2176e2e14",
+    "payloadSha256": "e3eb70a2176e2e14fa4443200e3316a7aae203fa273210ad58854897301c4df3",
+    "sha256": "12177a6e02837337bd1a73da28caf2992a7ac838be1c5cb390d7562c6dab52bd",
+    "bytes": 470951,
+    "file": "clearview-extension-e3eb70a2176e2e14fa4443200e3316a7aae203fa273210ad58854897301c4df3.zip"
+  },
+  "publicChromeSpotCheck": {
+    "status": "PASS_BOUNDED_PUBLIC_CHROME_SPOT_CHECK",
+    "observedAtUtc": "2026-12-05T10:39:57.618789+00:00",
+    "origin": "https://clearview-brown.vercel.app/",
+    "browser": "Normal user Chrome via connected extension; no private browser",
+    "viewport": {
+      "width": 1080,
+      "height": 1785
+    },
+    "observations": [
+      "Find on Page for the keyboard-inaccessible payment control revealed the exact simulated source; screenshot showed the source and both return controls.",
+      "Highlight again retained focus on Highlight again.",
+      "Back to the finding I opened restored focus to Find on Page: A button is hard to use with a keyboard.",
+      "The simulated monthly membership remained checked; displayed one-time/monthly amounts stayed $334.00/$29.99.",
+      "Get extension displayed Download build cv-e3eb70a2176e2e14 and the exact content-addressed ZIP link.",
+      "Initial and expanded update instructions located Installed build at the end of How to use ClearView.",
+      "The temporary tab was returned to the live workspace and marked as the updated user-facing demo."
+    ],
+    "limits": [
+      "No event instrumentation in this manual spot check.",
+      "No owner-installed extension update or scan performed.",
+      "No short-height override, actual browser zoom or assistive-technology speech measured here.",
+      "Screenshot was inspected inline; no saved screenshot artifact is claimed.",
+      "HTTP verifier native current/predecessor workflow remains pending."
+    ]
+  },
+  "navigationArtifactReview": {
+    "sourceRevision": "08353ef82a18488ae00cff2bd10e6677352055cf",
+    "runId": 47507365435,
+    "jobId": 145634599031,
+    "artifactId": 15927384600,
+    "artifactSha256": "48002a4aa6f68e49c17fcb5287befc44ae1737f8ca6e47acfd2fb379fc64627c",
+    "selectedFiles": 236,
+    "pointerCases": 4,
+    "visibilityCases": 14,
+    "pendingLocateCases": 10,
+    "scope": "Detailed artifact review precedes copy/docs-only f3bcba; final f3bcba separately passed the complete 196-browser-test CI suite."
+  },
+  "preservedFailedRun": 47504491978,
+  "limits": [
+    "Owner-installed unpacked extension build/update remains unverified.",
+    "Current and predecessor complete native extension workflows remain pending.",
+    "No full WCAG AAA, all-sites reliability, actual browser zoom, screen-reader speech or representative-user comprehension claim.",
+    "Original Google AI conversation has not provided a new C233 critique.",
+    "The private 124.333333-second Liam 1080p60 film has technical and sampled picture acceptance only; full-speed playback and perceptual listening remain unperformed.",
+    "Public video hosting, eligibility, late-entry permission and final Devpost submission remain pending separate authorization or confirmation."
+  ]
+}
