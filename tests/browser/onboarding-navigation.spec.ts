@@ -30,6 +30,7 @@ test('setup keeps its route and refreshes build details after browser Reload', a
   await setup(page).focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('#install-title')).toBeFocused();
+  await expect(page).toHaveTitle('Install the extension — ClearView');
   await expect(page.getByTestId('download-build')).toHaveText(release.buildId);
   const beforeReload = requests;
   await page.reload();
@@ -50,6 +51,7 @@ test('setup direct links work without a previous app visit', async ({ page }) =>
 
 test('Back and Forward follow setup navigation without duplicate same-view entries', async ({ page }) => {
   await page.goto('/?context=history');
+  await expect(page).toHaveTitle('Medical Bill demo — ClearView');
   const initialHistory = await page.evaluate(() => history.length);
   await setup(page).click();
   await expect(page.locator('#install-title')).toBeVisible();
@@ -62,9 +64,11 @@ test('Back and Forward follow setup navigation without duplicate same-view entri
   expect(await page.evaluate(() => history.length)).toBe(initialHistory + 1);
   await page.goBack();
   await expect(page.getByRole('heading', { name: 'Medical Bill', exact: true })).toBeFocused();
+  await expect(page).toHaveTitle('Medical Bill demo — ClearView');
   expect(view(page)).toBeNull();
   await page.goForward();
   await expect(page.locator('#install-title')).toBeFocused();
+  await expect(page).toHaveTitle('Install the extension — ClearView');
   expect(view(page)).toBe('install');
   expect(new URL(page.url()).searchParams.get('context')).toBe('history');
 });
@@ -88,6 +92,7 @@ for (const destination of ['Reset Demo', '2. Internet Checkout']) {
     await page.goto('/?view=install&context=return');
     await expect(page.locator('#install-title')).toBeVisible();
     await page.getByRole('button', { name: destination, exact: true }).click();
+    await expect(page).toHaveTitle(`${destination === 'Reset Demo' ? 'Medical Bill' : 'Internet Checkout'} demo — ClearView`);
     await expect(page.getByTestId('safe-toggle')).toHaveText('Review Suggested Changes');
     expect(view(page)).toBeNull();
     expect(new URL(page.url()).searchParams.get('context')).toBe('return');
@@ -100,17 +105,21 @@ test('local report navigation follows history without persisting report contents
   await page.goto('/?context=local-report');
   const json = await exportedReport(page);
   await footer(page, 'Open report').click();
+  await expect(page).toHaveTitle('Open a saved report — ClearView');
   await chooseReport(page, json);
   await expect(page.locator('.review-state')).toHaveText('Saved report');
+  await expect(page).toHaveTitle('Saved report — Read-only — ClearView');
   expect(view(page)).toBe('report');
   await setup(page).click();
   await expect(page.locator('#install-title')).toBeVisible();
   await page.goBack();
   await expect(page.locator('.review-state')).toHaveText('Saved report');
+  await expect(page).toHaveTitle('Saved report — Read-only — ClearView');
   expect(view(page)).toBe('report');
   expect([...new URL(page.url()).searchParams.keys()].sort()).toEqual(['context', 'view']);
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Keep the evidence in view.', exact: true })).toBeVisible();
+  await expect(page).toHaveTitle('Open a saved report — ClearView');
   await expect(page.locator('.review-state')).toHaveCount(0);
   expect(await page.evaluate(() => ({ local: localStorage.length, session: sessionStorage.length }))).toEqual({ local: 0, session: 0 });
 });
@@ -153,6 +162,7 @@ test(`Back to ${backTarget} cancels a delayed report import without overriding n
 test('unknown views fall back to the workspace without consuming unrelated parameters', async ({ page }) => {
   await page.goto('/?view=unexpected&context=fallback');
   await expect(page.getByRole('heading', { name: 'Medical Bill', exact: true })).toBeVisible();
+  await expect(page).toHaveTitle('Medical Bill demo — ClearView');
   await setup(page).click();
   expect(view(page)).toBe('install');
   expect(new URL(page.url()).searchParams.get('context')).toBe('fallback');
@@ -161,7 +171,33 @@ test('unknown views fall back to the workspace without consuming unrelated param
 test('standalone medical routing retains precedence over a view parameter', async ({ page }) => {
   await page.goto('/?standalone=medical&view=install&context=sample');
   await expect(page.locator('.standalone')).toBeVisible();
+  await expect(page).toHaveTitle('Medical billing sample — ClearView');
   await expect(page.locator('.topbar')).toHaveCount(0);
   await expect(page.locator('.install-page')).toHaveCount(0);
   await expect(page.getByTestId('portal-monthly')).toHaveText('$29.99/mo');
+});
+
+for (const [scenario, title, brand] of [
+  ['subscription', 'Internet checkout sample — ClearView', 'SwiftNet fiber'],
+  ['senior', 'Senior tax service sample — ClearView', 'Senior Relief Services'],
+  ['utility', 'Energy plan sample — ClearView', 'LoneStar Grid'],
+]) {
+  test(`standalone ${scenario} identifies the sample rather than the requested report view`, async ({ page }) => {
+    await page.goto(`/?standalone=${scenario}&view=report&context=sample`);
+    await expect(page.locator('.standalone .portal-brand strong')).toHaveText(brand);
+    await expect(page).toHaveTitle(title);
+    await expect(page.locator('.topbar')).toHaveCount(0);
+    await expect(page.locator('.report-empty')).toHaveCount(0);
+    expect(new URL(page.url()).searchParams.get('context')).toBe('sample');
+  });
+}
+
+test('telecom alias opens the Internet sample and keeps standalone precedence without a redirect', async ({ page }) => {
+  await page.goto('/?standalone=telecom&view=install&context=alias');
+  await expect(page.locator('.standalone .portal.telecom')).toBeVisible();
+  await expect(page.locator('.portal-brand strong')).toHaveText('SwiftNet fiber');
+  await expect(page).toHaveTitle('Internet checkout sample — ClearView');
+  await expect(page.locator('.install-page')).toHaveCount(0);
+  await expect(page.locator('.topbar')).toHaveCount(0);
+  expect(new URL(page.url()).search).toBe('?standalone=telecom&view=install&context=alias');
 });

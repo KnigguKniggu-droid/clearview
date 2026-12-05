@@ -18,10 +18,10 @@ import { useAuditMotion } from './hooks/useAuditMotion';
 import { readView, viewUrl, type View } from './viewUrl';
 import { readReportFile } from './readReportFile';
 import { revealSampleSource } from './revealSampleSource';
+import { PageTitle, readStandaloneScenario, standaloneTitles, type Scenario } from './PageTitle';
 import './hooks/auditMotion.css';
 import './portals/portals.css';
 
-type Scenario = 'medical' | 'subscription' | 'senior' | 'utility';
 type RemovalCandidate = { findingId: string; item: FinancialCommitment; source: HTMLElement; checkbox: HTMLInputElement };
 type RemovedFocusTarget = { element: HTMLElement; intent: number };
 type SelectedSource = { id: string; text: string };
@@ -86,9 +86,9 @@ function saveFile(name: string, text: string, type: string) {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 export default function App() {
-  const standalone = new URLSearchParams(location.search).get('standalone');
-  if (standalone && ['medical', 'subscription', 'utility', 'senior'].includes(standalone)) {
-    return <main className="standalone"><div className="standalone-note">ClearView sample portal · Simulated data · No real transaction</div><Portal scenario={standalone as Scenario} /></main>;
+  const standalone = readStandaloneScenario(location.search);
+  if (standalone) {
+    return <main className="standalone"><PageTitle title={standaloneTitles[standalone]} /><div className="standalone-note">ClearView sample portal · Simulated data · No real transaction</div><Portal scenario={standalone} /></main>;
   }
   return <Workspace />;
 }
@@ -561,7 +561,14 @@ function Workspace() {
     }
   };
 
+  const pageTitle = {
+    workspace: `${selected.label} demo — ClearView`,
+    install: 'Install the extension — ClearView',
+    report: imported ? 'Saved report — Read-only — ClearView' : 'Open a saved report — ClearView',
+  }[view];
+
   return <div className="app-shell">
+    <PageTitle title={pageTitle} />
     <a className="skip-link" href={view === 'workspace' || (view === 'report' && imported) ? '#clearview-review' : '#live-audit'}>Skip to inspector</a>
     {view === 'workspace' && <a className="skip-link" href="#source-panel">Skip to sample page</a>}
     <header className="topbar">

@@ -7,10 +7,12 @@ import App from '../src/App';
 
 let root: Root;
 let container: HTMLDivElement;
+let originalTitle: string;
 const dialogMethods = new Map(['showModal', 'close'].map(name => [name, Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, name)]));
 const scrollDescriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollIntoView');
 
 beforeEach(async () => {
+  originalTitle = document.title;
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false })));
   vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: true })));
@@ -33,6 +35,7 @@ beforeEach(async () => {
 afterEach(async () => {
   await act(async () => root.unmount());
   document.body.replaceChildren();
+  document.title = originalTitle;
   history.replaceState(null, '', '/');
   for (const [name, descriptor] of dialogMethods) {
     if (descriptor) Object.defineProperty(HTMLDialogElement.prototype, name, descriptor);
@@ -93,6 +96,21 @@ async function deliver(read: Promise<string>, size?: number) {
 }
 function status() { return container.querySelector('.session-notice')!; }
 function title() { return container.querySelector('main h1')?.textContent; }
+
+it('identifies imported evidence as a read-only report without adopting its recorded source title', async () => {
+  expect(document.title).toBe('Open a saved report — ClearView');
+  await choose(Promise.resolve(reportText('Recorded external page title')));
+  expect(title()).toBe('Recorded external page title');
+  expect(document.title).toBe('Saved report — Read-only — ClearView');
+  expect(container.querySelector('[data-testid=safe-toggle]')).toBeNull();
+  expect(container.querySelector('.portal-viewport')).toBeNull();
+  await click(button('Installation & help'));
+  expect(document.title).toBe('Install the extension — ClearView');
+  await click(button('Open report'));
+  expect(document.title).toBe('Saved report — Read-only — ClearView');
+  expect(title()).toBe('Recorded external page title');
+  expect(container.querySelector('[data-testid=safe-toggle]')).toBeNull();
+});
 
 it.each(['missing fields', 'unsupported fields', 'invalid JSON', 'unreadable file'] as const)('explains a rejected replacement and preserves the saved report through retry: %s', async failure => {
   await choose(Promise.resolve(reportText()));

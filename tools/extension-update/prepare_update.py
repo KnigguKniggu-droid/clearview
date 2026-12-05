@@ -15,11 +15,16 @@ REPO = 'KnigguKniggu-droid/clearview'
 MIB = 1024 * 1024
 TOOLS = ('tests/browser/extension-update-runtime.mjs', 'tools/extension-update/prepare_update.py',
          'scripts/extension-identity.mjs', 'scripts/package-extension.mjs', 'package-lock.json')
-OLD = {'source': 'd5bb1e14e441cb6f4d82ce84222a241955b0a281', 'run': 47517478339, 'job': 145666133580,
-       'artifact': 15932490697, 'archiveBytes': 3370477,
-       'archiveSha256': '6b1e8abb64c94a558b2add3faa984f0892ee5fe90869e5c22ce6a7ce76af6aab',
-       'buildId': 'cv-875b116e684e3a40', 'payloadSha256': '875b116e684e3a400a87a1614d0aae533054fc7434f1f34a4cb38f56e6630168',
-       'zipBytes': 471984, 'zipSha256': 'd008953dec3836eab3ea1b96b7e2aa931d910e0037cc3ee41360bef299380be2'}
+OLD = {'source': '3e79020d0121ea1a9dbd86e54d79e07df5c6eeec', 'run': 47525352241, 'job': 145690599865,
+       'artifact': 15935142984, 'archiveBytes': 3371363,
+       'archiveSha256': '9f8fc4b240fb33cc2d988d03f7cacd61c87893708f49baa506ccbe1207841601',
+       'buildId': 'cv-6c01123409f543aa', 'payloadSha256': '6c01123409f543aa272667d111e9e67f49028d4a586974d7bb088e59aa35e65c',
+       'zipBytes': 472016, 'zipSha256': '45ebb3d20da31dc1e333d945dc4320ff3fe6f77988506885b1bad89dff7860a0'}
+NEW = {'source': '085b720145f5b046d3f709609dcfcacd807e6388', 'run': 47531307239, 'job': 145708896304,
+       'artifact': 15938086432, 'archiveBytes': 3371034,
+       'archiveSha256': '999ebc3e6893f45a3281eb0d2451614a611ea7987ba614262da21e0d91df4df3',
+       'buildId': 'cv-d27f446ab59b4531', 'payloadSha256': 'd27f446ab59b4531ef25f9251252ca26ddaae14796cbb30da28a702d0500928c',
+       'zipBytes': 471911, 'zipSha256': '27ac4355226e7a30d2bce3cfb09587fefdb9672ad4d3db19c2d74d54515e112a'}
 
 
 def require(value, code):
@@ -89,9 +94,8 @@ def validate_admission(value):
                 'web-sandbox/dist/downloads/clearview-extension.zip',
                 'web-sandbox/dist/downloads/clearview-extension-release.json'} <= names, 'INVENTORY_INCOMPLETE')
     require(all(value['old'][key] == expected for key, expected in OLD.items()) and value['old']['attempt'] == 1, 'OLD_BUILD_NOT_REVIEWED')
-    require(value['new']['source'] not in (OLD['source'], '223d4170f9a22d03e163b2f381e666281fd688fd')
-            and value['new']['buildId'] not in (OLD['buildId'], 'cv-f0abf6d3f39cce30')
-            and value['new']['run'] != value['old']['run'] and value['new']['artifact'] != value['old']['artifact'], 'C237_TARGET_REQUIRED')
+    require(all(value['new'][key] == expected for key, expected in NEW.items()) and value['new']['attempt'] == 1
+            and value['new']['run'] != value['old']['run'] and value['new']['artifact'] != value['old']['artifact'], 'C238_TARGET_REQUIRED')
     return value
 
 

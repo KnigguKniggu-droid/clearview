@@ -5,8 +5,10 @@ import App from '../src/App';
 
 let root: Root;
 let container: HTMLDivElement;
+let originalTitle: string;
 
 beforeEach(async () => {
+  originalTitle = document.title;
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false })));
   vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: true })));
@@ -20,6 +22,7 @@ beforeEach(async () => {
 afterEach(async () => {
   await act(async () => root.unmount());
   document.body.replaceChildren();
+  document.title = originalTitle;
   history.replaceState(null, '', '/');
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
@@ -41,6 +44,7 @@ it.each([
   await act(async () => control.click());
 
   expect(document.activeElement).toBe(heading);
+  expect(document.title).toBe('Install the extension — ClearView');
   expect(container.querySelector('#install-title')).toBe(heading);
   expect(history.length).toBe(previousHistory);
   expect(location.href).toBe(previousUrl);
