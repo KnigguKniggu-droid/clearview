@@ -2,6 +2,15 @@ name: Extension focus regression study
 
 on:
   workflow_dispatch:
+    inputs:
+      study:
+        description: Native component comparison or two-case lower-report reading diagnostic
+        required: true
+        default: focus-components
+        type: choice
+        options:
+          - focus-components
+          - report-reading
 
 permissions:
   contents: read
@@ -13,9 +22,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        component: [current, before-c234]
+        component: ${{ fromJSON(inputs.study == 'report-reading' && '["current"]' || '["current","before-c234"]') }}
     env:
       COMPONENT_VARIANT: ${{ matrix.component }}
+      STUDY_MODE: ${{ inputs.study || 'focus-components' }}
+      DIAGNOSTIC_WORK_DIR: ${{ inputs.study == 'report-reading' && 'work/extension-report-reading' || 'work/extension-focus' }}
       BASELINE_REVISION: 3ab3d8b5a5d987972e3d074d6ed55b04dbb1c339
       BASELINE_SHA256: f8db4303219e69f88cea7bc1dce49a6ddd6e5cb467cd14ac8a5bbfc1a85f5fdc
     steps:
@@ -29,6 +40,11 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if [ "$STUDY_MODE" = 'report-reading' ]; then
+            test "$COMPONENT_VARIANT" = 'current'
+          else
+            test "$STUDY_MODE" = 'focus-components'
+          fi
           if [ "$COMPONENT_VARIANT" = 'before-c234' ]; then
             git fetch --no-tags --depth=1 origin "$BASELINE_REVISION"
             test "$(git rev-parse FETCH_HEAD)" = "$BASELINE_REVISION"
@@ -36,26 +52,31 @@ jobs:
             printf '%s  %s\n' "$BASELINE_SHA256" "$RUNNER_TEMP/baseline-sidepanel.tsx" | sha256sum --check --status
             cp "$RUNNER_TEMP/baseline-sidepanel.tsx" apps/extension/src/sidepanel/SidePanelApp.tsx
           fi
-          mkdir -p work/extension-focus
+          mkdir -p "$DIAGNOSTIC_WORK_DIR"
           python3 - <<'PY'
           import hashlib, json, os, pathlib
           root = pathlib.Path.cwd()
           paths = (
               'apps/extension/src/sidepanel/SidePanelApp.tsx',
+              'apps/extension/src/sidepanel/readingPosition.ts',
               'tests/browser/extension-runtime.mjs',
+              'tests/browser/fixtures/clearview-fallback-stress.html',
               'package.json',
               '.github/workflows/focus-recovery.yml',
           )
           record = {
+              'study': os.environ['STUDY_MODE'],
               'variant': os.environ['COMPONENT_VARIANT'],
               'harnessRevision': os.environ['GITHUB_SHA'],
               'runId': os.environ['GITHUB_RUN_ID'],
               'attempt': os.environ['GITHUB_RUN_ATTEMPT'],
               'baselineRevision': os.environ['BASELINE_REVISION'],
               'files': {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in paths},
-              'scope': 'Same candidate harness. The before-c234 variant replaces only SidePanelApp.tsx with the pinned pre-fix component; it is not a full historical checkout. Failures remain failures and require inspection.',
+              'scope': ('Current component only; two native lower-report reading cases on the owned 100-finding fixture. No financial choices exist in this fixture. Missing nodes and failures remain in the receipt.'
+                        if os.environ['STUDY_MODE'] == 'report-reading' else
+                        'Same candidate harness. The before-c234 variant replaces only SidePanelApp.tsx with the pinned pre-fix component; it is not a full historical checkout. Failures remain failures and require inspection.'),
           }
-          (root / 'work/extension-focus/provenance.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
+          (root / os.environ['DIAGNOSTIC_WORK_DIR'] / 'provenance.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
           PY
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
@@ -64,22 +85,26 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - name: Observe native focus recovery with controlled faults
+      - name: ${{ inputs.study == 'report-reading' && 'Observe lower-report reading with a held Scan' || 'Observe native focus recovery with controlled faults' }}
         shell: bash
         timeout-minutes: 9
         run: |
           set -euo pipefail
-          node node_modules/vite/bin/vite.js preview apps/web-sandbox --host 127.0.0.1 --port 4173 --strictPort > work/extension-focus/preview.log 2>&1 &
+          node node_modules/vite/bin/vite.js preview apps/web-sandbox --host 127.0.0.1 --port 4173 --strictPort > "$DIAGNOSTIC_WORK_DIR/preview.log" 2>&1 &
           preview_pid=$!
           trap 'kill "$preview_pid" 2>/dev/null || true; wait "$preview_pid" 2>/dev/null || true' EXIT
           node --input-type=module -e 'let ready = false; for (let attempt = 0; attempt < 45; attempt++) { try { const response = await fetch("http://127.0.0.1:4173/?standalone=medical", { signal: AbortSignal.timeout(1000) }); if (response.ok) { ready = true; break; } } catch {} await new Promise(done => setTimeout(done, 250)); } if (!ready) throw new Error("Built sandbox preview did not become ready.");'
           kill -0 "$preview_pid"
-          timeout --signal=TERM --kill-after=15s 480s npm run test:extension-focus 2>&1 | tee work/extension-focus/runtime.log
+          if [ "$STUDY_MODE" = 'report-reading' ]; then
+            CLEARVIEW_REPORT_READING=1 timeout --signal=TERM --kill-after=15s 180s node tests/browser/extension-runtime.mjs 2>&1 | tee "$DIAGNOSTIC_WORK_DIR/runtime.log"
+          else
+            timeout --signal=TERM --kill-after=15s 480s npm run test:extension-focus 2>&1 | tee "$DIAGNOSTIC_WORK_DIR/runtime.log"
+          fi
       - name: Preserve observations and failures
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
-          name: extension-focus-${{ matrix.component }}-${{ github.run_id }}
+          name: extension-${{ inputs.study == 'report-reading' && 'report-reading' || 'focus' }}-${{ matrix.component }}-${{ github.run_id }}
           if-no-files-found: warn
           retention-days: 7
           path: |
@@ -89,3 +114,9 @@ jobs:
             work/extension-focus/runtime-*.json
             docs/evidence/extension-focus-*/receipt.json
             docs/evidence/extension-focus-*/*.png
+            work/extension-report-reading/provenance.json
+            work/extension-report-reading/preview.log
+            work/extension-report-reading/runtime.log
+            work/extension-report-reading/runtime-*.json
+            docs/evidence/extension-report-reading-*/receipt.json
+            docs/evidence/extension-report-reading-*/*.png

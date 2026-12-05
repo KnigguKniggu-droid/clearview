@@ -7,10 +7,14 @@ const args = process.argv.slice(2);
 if (args.length > 1 || args.some(arg => !['--help-only', '--focus-only'].includes(arg))) throw new Error('Usage: extension-runtime.mjs [--help-only | --focus-only]');
 const helpOnly = args[0] === '--help-only';
 const focusOnly = args[0] === '--focus-only';
-const scope = focusOnly ? 'focus-only' : helpOnly ? 'help-only' : 'full-runtime';
+const reportReadingOnly = process.env.CLEARVIEW_REPORT_READING === '1';
+if (process.env.CLEARVIEW_REPORT_READING && !reportReadingOnly || reportReadingOnly && args.length)
+  throw new Error('CLEARVIEW_REPORT_READING accepts only 1 and cannot be combined with CLI modes.');
+const scope = reportReadingOnly ? 'report-reading-only' : focusOnly ? 'focus-only' : helpOnly ? 'help-only' : 'full-runtime';
 const root = resolve(import.meta.dirname, '../..');
-const evidence = resolve(root, 'docs/evidence', `${focusOnly ? 'extension-focus' : helpOnly ? 'extension-help' : 'extension-runtime'}-${new Date().toISOString().replaceAll(':', '-')}`);
-const work = resolve(root, focusOnly ? 'work/extension-focus' : helpOnly ? 'work/extension-help' : 'work/extension');
+const evidence = resolve(root, 'docs/evidence', `${reportReadingOnly ? 'extension-report-reading' : focusOnly ? 'extension-focus' : helpOnly ? 'extension-help' : 'extension-runtime'}-${new Date().toISOString().replaceAll(':', '-')}`);
+const work = resolve(root, reportReadingOnly ? 'work/extension-report-reading' : focusOnly ? 'work/extension-focus' : helpOnly ? 'work/extension-help' : 'work/extension');
+const reportReadingUrl = 'http://127.0.0.1:4173/__clearview_fallback_stress.html';
 await mkdir(evidence, { recursive: true });
 await mkdir(work, { recursive: true });
 const extensionPath = resolve(root, 'apps/extension/dist');
@@ -26,10 +30,11 @@ async function saveReceipt() {
     checkedAt, scope, status: receipt.status, browser: receipt.browser, method: receipt.method,
     checks: receipt.checks, error: receipt.error,
     ...(focusOnly ? { focusScope: receipt.focusScope, focusCases: receipt.focusCases } : {}),
-    screenshots: receipt.screenshots.filter(path => !path.includes('failure')).map(path => relative(root, path).replaceAll('\\', '/'))
+    ...(reportReadingOnly ? { reportReadingScope: receipt.reportReadingScope, reportReadingCases: receipt.reportReadingCases } : {}),
+    screenshots: receipt.screenshots.filter(path => reportReadingOnly || !path.includes('failure')).map(path => relative(root, path).replaceAll('\\', '/'))
   }, null, 2);
   await writeFile(resolve(evidence, 'receipt.json'), summary);
-  if (receipt.status === 'PASS' && !helpOnly && !focusOnly) await writeFile(resolve(root, 'docs/evidence/extension-browser-receipt.json'), summary);
+  if (receipt.status === 'PASS' && !helpOnly && !focusOnly && !reportReadingOnly) await writeFile(resolve(root, 'docs/evidence/extension-browser-receipt.json'), summary);
 }
 const contrastResultExpression = `axe.run(document,{runOnly:{type:'rule',values:['color-contrast']}}).then(result=>({
   violations:result.violations.map(rule=>({id:rule.id,nodes:rule.nodes.map(node=>({target:node.target,summary:node.failureSummary,data:node.any.map(check=>check.data)}))})),
@@ -468,6 +473,267 @@ async function runFocusCases(panel, page, extensionId, sourceTabId) {
   if (receipt.checks.some(check => check.name === 'Panel runtime exception')) throw Error('Panel runtime exception during focused native cases.');
 }
 
+async function runReportReadingCases(panel, page, extensionId, sourceTabId) {
+  receipt.reportReadingCases = [];
+  receipt.reportReadingScope = 'Two owned-fixture cases; genuine held Scan reply, native wheel navigation, original lower-finding nodes. No Apply/Restore, synthetic report, forced pending/settlement scroll or replacement anchors.';
+  const readSource = () => page.evaluate(() => {
+    const clone = document.documentElement.cloneNode(true);
+    for (const node of clone.querySelectorAll('[data-clearview-id]')) node.removeAttribute('data-clearview-id');
+    const target = globalThis.cvReadingSourceNode;
+    return { url: location.href, timeOrigin: performance.timeOrigin, markupWithoutAnalyzerIds: clone.outerHTML,
+      events: globalThis.cvReadingSourceEvents, eventOverflow: !!globalThis.cvReadingSourceOverflow,
+      sourceIds: [...document.querySelectorAll('[data-clearview-id]')].map(node => [node.id, node.getAttribute('data-clearview-id')]),
+      fields: [...document.querySelectorAll('input,select,textarea')].map(node => ({ id: node.id, value: node.value, checked: node.checked })),
+      possibleItems: document.querySelectorAll('#possible-controls > .possible-control').length,
+      nativeButtons: document.querySelectorAll('#native-controls button').length, nativeLinks: document.querySelectorAll('#native-controls a').length,
+      target: target ? { connected: target.isConnected, id: target.id, text: target.textContent, clearviewId: target.getAttribute('data-clearview-id') } : null };
+  });
+  const check = (record, name, condition, setup = false) => {
+    record.assertions.push({ name, passed: !!condition });
+    if (!condition) throw Object.assign(Error(name), { code: setup ? 'DIAGNOSTIC_SETUP_UNMET' : 'ASSERTION_OR_RUNTIME' });
+  };
+  const reportIsFixture = reply => reply?.ok === true && reply.url === reportReadingUrl && !!reply.documentToken && !!reply.reportId &&
+    reply.report?.findings.length === 100 && reply.report.summary.totalFindings === 100 &&
+    reply.report.findings.every(item => item.ruleId === 'WCAG-2.1.1' && !item.isAutoRepairable && /^Possible action \d+$/.test(item.evidenceText)) &&
+    reply.report.financialCommitments.length === 0 && reply.report.summary.totalImmediateDue === 0 &&
+    reply.report.summary.totalRecurringMonthly === 0 && reply.report.safeModeActive === false;
+  async function settle() {
+    let previous, stable = 0;
+    for (let sample = 0; sample < 12; sample++) {
+      const value = await panel.evaluate('JSON.stringify([scrollX,scrollY])');
+      stable = value === previous ? stable + 1 : 0; previous = value;
+      if (stable >= 3) return;
+      await sleep(50);
+    }
+    throw Object.assign(Error('Native scrolling did not settle within the diagnostic budget'), { code: 'DIAGNOSTIC_SETUP_UNMET' });
+  }
+  async function installHook() {
+    await panel.evaluate('(' + function () {
+      if (globalThis.cvReportReading) throw Error('Previous reading hook remains installed');
+      const originalSend = chrome.tabs.sendMessage, originalExecute = chrome.scripting.executeScript;
+      let armed = false, held = null, restored = false, timer, released = 0;
+      const probe = { messages: [], injections: [], inputs: [], inputOverflow: false, latest: null, anchors: [], capturedAtMs: null,
+        target: null, trigger: null, keptFocus: null, expired: false, armedAtMs: null, release: null, budgetMs: 8000 };
+      const input = event => {
+        if (probe.inputs.length >= 96) { probe.inputOverflow = true; return; }
+        probe.inputs.push({ type: event.type, key: event.key, deltaY: event.deltaY, trusted: event.isTrusted,
+          atMs: performance.now(), targetTag: event.target?.tagName, targetIsTrigger: event.target === probe.trigger });
+      };
+      const events = ['wheel', 'keydown', 'keyup', 'focusin', 'focusout'];
+      for (const name of events) document.addEventListener(name, input, true);
+      const release = reason => {
+        if (!held) return false;
+        const value = held; held = null; clearTimeout(timer); released++;
+        probe.release = { reason, atMs: performance.now(), heldForMs: performance.now() - value.atMs };
+        value.resolve(value.response); return true;
+      };
+      chrome.tabs.sendMessage = async function (...args) {
+        const shouldHold = armed && args[1]?.action === 'scan';
+        if (shouldHold) armed = false;
+        const item = { tabId: args[0], action: args[1]?.action, atMs: performance.now() };
+        probe.messages.push(item);
+        const response = await Reflect.apply(originalSend, this, args);
+        item.reply = { ok: response?.ok, code: response?.code, documentToken: response?.documentToken, reportId: response?.reportId, url: response?.url };
+        if (args[1]?.action === 'scan') probe.latest = response;
+        if (shouldHold && !restored) return new Promise(resolve => {
+          held = { response, resolve, atMs: performance.now() };
+          // Release the unmodified real reply before the product's 15s deadline.
+          // An automatic release is a diagnostic failure, never a passing sample.
+          timer = setTimeout(() => { probe.expired = true; release('budget-expired'); }, Math.max(0, probe.budgetMs - (performance.now() - probe.armedAtMs)));
+        });
+        return response;
+      };
+      chrome.scripting.executeScript = function (...args) {
+        const request = args[0];
+        probe.injections.push({ target: request?.target, files: request?.files, injectImmediately: request?.injectImmediately,
+          keys: Object.keys(request ?? {}).sort(), atMs: performance.now() });
+        return Reflect.apply(originalExecute, this, args);
+      };
+      const geometry = node => {
+        if (!node) return null;
+        const rect = node.getBoundingClientRect();
+        return { connected: node.isConnected, text: node.textContent, top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right,
+          width: rect.width, height: rect.height, documentTop: rect.top + scrollY };
+      };
+      const visible = box => box?.connected && box.width > 0 && box.height > 0 && box.bottom > 0 && box.top < innerHeight && box.right > 0 && box.left < innerWidth;
+      probe.bind = ordinal => {
+        const article = document.querySelectorAll('.finding')[ordinal - 1], finding = probe.latest?.report?.findings[ordinal - 1];
+        if (!article || !finding || article.querySelector('blockquote')?.textContent !== finding.evidenceText) throw Error('Original finding binding is unavailable or ambiguous');
+        probe.target = { article, finding, text: article.textContent, ordinal,
+          nodes: ['.finding-heading h4', ':scope > p:not(.recommendation)', 'blockquote'].map(selector => ({ selector, node: article.querySelector(selector) })) };
+        return { ordinal, finding, article: geometry(article), originalText: article.textContent };
+      };
+      probe.arm = () => {
+        if (armed || held || released || probe.armedAtMs !== null) throw Error('The diagnostic permits one held Scan only');
+        probe.messages.length = 0; probe.injections.length = 0; probe.inputs.length = 0;
+        probe.trigger = document.querySelector('main .scan-button:not(.recovery-scan)');
+        probe.armedAtMs = performance.now(); armed = true;
+      };
+      probe.ready = () => !!held;
+      probe.destination = () => ({ held: !!held, expired: probe.expired, elapsedMs: performance.now() - probe.armedAtMs,
+        quote: geometry(probe.target?.nodes.find(item => item.selector === 'blockquote')?.node), viewport: [innerWidth, innerHeight] });
+      probe.capture = () => {
+        if (probe.capturedAtMs !== null) throw Error('Original lower nodes must not be recaptured');
+        probe.capturedAtMs = performance.now(); probe.keptFocus = document.activeElement;
+        probe.anchors = probe.target.nodes.filter(item => visible(geometry(item.node))).slice(0, 3)
+          .map(({ selector, node }, index) => ({ selector, node, anchorId: 'anchor-' + index, before: geometry(node) }));
+        return probe.geometry();
+      };
+      probe.geometry = () => ({ atMs: performance.now(), timeOrigin: performance.timeOrigin, captureAtMs: probe.capturedAtMs,
+        scrollX, scrollY, viewport: [innerWidth, innerHeight], documentHeight: document.documentElement.scrollHeight,
+        documentWidth: document.documentElement.scrollWidth, anchorsAvailable: probe.anchors.length > 0,
+        anchors: probe.anchors.map(({ node, selector, anchorId, before }) => ({ selector, anchorId, before, after: geometry(node) })) });
+      probe.snapshot = () => ({ atMs: performance.now(), timeOrigin: performance.timeOrigin, scrollX, scrollY, viewport: [innerWidth, innerHeight],
+        held: !!held, expired: probe.expired, releases: released, release: probe.release, armedAtMs: probe.armedAtMs,
+        documentFocused: document.hasFocus(), busy: !!document.querySelector('main .scan-button:disabled'),
+        focus: { tag: document.activeElement?.tagName, id: document.activeElement?.id, className: document.activeElement?.className,
+          body: document.activeElement === document.body || document.activeElement === document.documentElement, sameAsCaptured: document.activeElement === probe.keptFocus },
+        error: document.querySelector('.error')?.textContent ?? null,
+        filter: [...document.querySelectorAll('.filters button')].map((node, index) => ({ index, value: node.getAttribute('data-filter'),
+          label: node.getAttribute('aria-label') ?? node.textContent.trim(), pressed: node.getAttribute('aria-pressed') })).filter(item => item.pressed === 'true'),
+        renderedCount: document.querySelectorAll('.finding').length, countText: document.querySelector('.finding-count')?.textContent,
+        totalReportCount: probe.latest?.report?.findings.length, applied: !!document.querySelector('.safe-button.active'),
+        choices: [...document.querySelectorAll('#change-review input')].map(node => ({ id: node.id, checked: node.checked })),
+        originalFinding: probe.target ? { ordinal: probe.target.ordinal, id: probe.target.finding.id, clearviewId: probe.target.finding.clearviewId,
+          originalText: probe.target.text, node: geometry(probe.target.article), samePositionNode: document.querySelectorAll('.finding')[probe.target.ordinal - 1] === probe.target.article,
+          freshReportItem: probe.latest?.report?.findings.find(item => item.id === probe.target.finding.id) ?? null } : null,
+        summaryVisible: [...document.querySelectorAll('.summary-card .review-summary dt,.summary-card .safe-button span,.summary-card .action-scope,.summary-card .first-step,#summary-title,.summary-card > p:first-of-type')]
+          .map(geometry).filter(visible), inputs: probe.inputs, inputOverflow: probe.inputOverflow, messages: probe.messages, injections: probe.injections });
+      probe.finish = () => { if (probe.expired || !held || released) throw Error('Held Scan is missing, expired or already released'); release('explicit-once'); };
+      probe.restore = () => {
+        restored = true; armed = false; clearTimeout(timer); release('cleanup');
+        chrome.tabs.sendMessage = originalSend; chrome.scripting.executeScript = originalExecute;
+        for (const name of events) document.removeEventListener(name, input, true);
+        delete globalThis.cvReportReading;
+      };
+      globalThis.cvReportReading = probe;
+    }.toString() + ')()');
+  }
+  for (const [name, ordinal] of [['surviving-lower-finding', 2], ['expanded-finding-13', 13]]) {
+    const record = { name, ordinal, status: 'RUNNING', assertions: [], navigation: [],
+      financialScope: 'This owned fixture has no financial choices or charges. Empty choice lists do not establish consent safety on financial pages.' };
+    receipt.reportReadingCases.push(record);
+    try {
+      await page.reload({ waitUntil: 'load' });
+      await page.locator('#possible-100').waitFor();
+      await page.evaluate(() => {
+        globalThis.cvReadingSourceEvents = []; globalThis.cvReadingSourceOverflow = false; globalThis.cvReadingSourceNode = null;
+        for (const name of ['input', 'change', 'submit', 'click']) document.addEventListener(name, event => {
+          if (globalThis.cvReadingSourceEvents.length >= 64) { globalThis.cvReadingSourceOverflow = true; return; }
+          globalThis.cvReadingSourceEvents.push({ type: name, id: event.target?.id, trusted: event.isTrusted });
+        }, true);
+      });
+      const oldDocument = await panel.evaluate('performance.timeOrigin');
+      await panel.send('Page.navigate', { url: 'chrome-extension://' + extensionId + '/index.html?targetTabId=' + sourceTabId });
+      await until(() => panel.evaluate("performance.timeOrigin!==" + oldDocument + " && document.readyState==='complete' && !!document.querySelector('main .scan-button:not(:disabled)')").catch(() => false), 'fresh report-reading inspector');
+      await panel.evaluate('document.fonts.ready');
+      await panel.send('Emulation.setDeviceMetricsOverride', { width: 420, height: 568, deviceScaleFactor: 1, mobile: false });
+      await installHook();
+      await click(panel, 'main .scan-button:not(.recovery-scan)');
+      await until(() => panel.evaluate("!!cvReportReading.latest && document.querySelectorAll('.finding').length===12 && !!document.querySelector('main .scan-button:not(:disabled)')"), 'real 100-finding seed report');
+      record.seed = await panel.evaluate('cvReportReading.latest');
+      check(record, 'Genuine source-bound 100 manual findings with no financial commitments', reportIsFixture(record.seed), true);
+      if (ordinal > 12) {
+        await click(panel, '.show-more-findings');
+        await until(() => panel.evaluate("document.querySelectorAll('.finding').length===24"), 'real Show next reveals finding 13');
+      }
+      record.binding = await panel.evaluate('cvReportReading.bind(' + ordinal + ')');
+      check(record, 'Selected finding is the expected owned item', record.binding.finding.evidenceText === 'Possible action ' + ordinal, true);
+      await page.evaluate(clearviewId => {
+        globalThis.cvReadingSourceNode = [...document.querySelectorAll('[data-clearview-id]')].find(node => node.getAttribute('data-clearview-id') === clearviewId) ?? null;
+      }, record.binding.finding.clearviewId);
+      record.sourceBefore = await readSource();
+      check(record, 'Owned source and exact finding exist before Scan', record.sourceBefore.url === reportReadingUrl && record.sourceBefore.possibleItems === 100 &&
+        record.sourceBefore.nativeButtons === 25 && record.sourceBefore.nativeLinks === 25 && record.sourceBefore.fields.length === 0 &&
+        record.sourceBefore.target?.connected && record.sourceBefore.target.id === 'possible-' + ordinal &&
+        record.sourceBefore.target.text === record.binding.finding.evidenceText && record.sourceBefore.events.length === 0, true);
+      // Position the real Scan control before the pending phase. All subsequent
+      // navigation is native input; measurements and screenshots are read-only.
+      const point = await panel.evaluate("(()=>{const b=document.querySelector('main .scan-button:not(.recovery-scan)');b.scrollIntoView({block:'center'});const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()");
+      await panel.evaluate('cvReportReading.arm()');
+      await panel.send('Input.dispatchMouseEvent', { type: 'mousePressed', ...point, button: 'left', clickCount: 1 });
+      await panel.send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...point, button: 'left', clickCount: 1 });
+      await until(() => panel.evaluate('cvReportReading.ready() && cvReportReading.snapshot().busy'), 'genuine held Scan reply');
+      record.held = await panel.evaluate('cvReportReading.snapshot()');
+      for (let attempt = 0; attempt < 6; attempt++) {
+        const destination = await panel.evaluate('cvReportReading.destination()');
+        record.navigation.push(destination);
+        check(record, 'Original quote and genuine held reply remain available during native navigation', destination.held && !destination.expired &&
+          destination.elapsedMs < 6000 && destination.quote?.connected && destination.quote.height > 0, true);
+        const center = (destination.quote.top + destination.quote.bottom) / 2;
+        const deltaY = Math.round(center - destination.viewport[1] / 2);
+        if (Math.abs(deltaY) <= 24) break;
+        await panel.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: destination.viewport[0] - 24, y: 240,
+          deltaX: 0, deltaY: Math.max(-10000, Math.min(10000, deltaY)) });
+        await sleep(140);
+      }
+      await settle();
+      record.geometryBefore = await panel.evaluate('cvReportReading.capture()');
+      record.before = await panel.evaluate('cvReportReading.snapshot()');
+      record.beforeScreenshot = resolve(evidence, name + '-before.png'); await panel.screenshot(record.beforeScreenshot);
+      record.afterCapture = await panel.evaluate('cvReportReading.snapshot()');
+      check(record, 'Lower reading sample has native wheel input, original visible quote and no visible summary anchors',
+        record.before.inputs.some(event => event.type === 'wheel' && event.trusted && event.deltaY !== 0) && !record.before.inputOverflow &&
+        record.before.documentFocused && record.before.summaryVisible.length === 0 && record.geometryBefore.anchors.some(anchor => anchor.selector === 'blockquote'), true);
+      check(record, 'Screenshot stayed inside the held reply budget', record.afterCapture.held && !record.afterCapture.expired &&
+        record.afterCapture.atMs - record.afterCapture.armedAtMs < 7500, true);
+      await panel.evaluate('cvReportReading.finish()');
+      await until(() => panel.evaluate("!!document.querySelector('main .scan-button:not(:disabled)') && !cvReportReading.ready()"), 'held real report completion');
+      await settle();
+      record.after = await panel.evaluate('cvReportReading.snapshot()');
+      record.geometryAfter = await panel.evaluate('cvReportReading.geometry()');
+      record.freshReply = await panel.evaluate('cvReportReading.latest');
+      record.sourceAfter = await readSource();
+      record.afterScreenshot = resolve(evidence, name + '-after.png'); await panel.screenshot(record.afterScreenshot);
+      record.readingPosition = evaluateReadingPosition(record.geometryBefore, record.geometryAfter);
+      record.continuity = { originalNodeConnected: record.after.originalFinding?.node?.connected ?? false,
+        freshFindingPresent: !!record.after.originalFinding?.freshReportItem, beforeRendered: record.before.renderedCount,
+        afterRendered: record.after.renderedCount, sameNodeAtOrdinal: record.after.originalFinding?.samePositionNode ?? false,
+        classification: 'unclassified-until-source-checks' };
+      const injection = record.after.injections[0];
+      check(record, 'One real Scan released once with exactly its source-bound content script injection; no Apply or Restore', record.after.releases === 1 && record.after.release?.reason === 'explicit-once' &&
+        !record.after.expired && record.after.messages.length === 1 && record.after.messages[0].action === 'scan' && record.after.messages[0].tabId === sourceTabId &&
+        record.after.messages[0].reply?.ok === true && record.after.injections.length === 1 &&
+        JSON.stringify(injection.target) === JSON.stringify({ tabId: sourceTabId }) && JSON.stringify(injection.files) === JSON.stringify(['contentScript.js']) &&
+        injection.injectImmediately === true && JSON.stringify(injection.keys) === JSON.stringify(['files', 'injectImmediately', 'target']) &&
+        injection.atMs >= record.after.armedAtMs && injection.atMs <= record.after.messages[0].atMs);
+      check(record, 'Fresh report preserves the exact source document and all original findings', reportIsFixture(record.freshReply) &&
+        record.freshReply.documentToken === record.seed.documentToken && record.freshReply.reportId !== record.seed.reportId &&
+        JSON.stringify(record.freshReply.report.findings) === JSON.stringify(record.seed.report.findings));
+      check(record, 'Source text, controls, analyzer IDs and events remain unchanged', JSON.stringify(record.sourceAfter) === JSON.stringify(record.sourceBefore) && !record.sourceAfter.eventOverflow);
+      check(record, 'The exact tracked finding remains in the genuine fresh report', record.continuity.freshFindingPresent &&
+        JSON.stringify(record.after.originalFinding.freshReportItem) === JSON.stringify(record.binding.finding));
+      record.continuity.classification = !record.continuity.originalNodeConnected ? 'fresh-finding-rendered-out'
+        : record.readingPosition.passed ? 'preserved' : 'surviving-anchor-changed';
+      check(record, 'Filter and unapplied state remain unchanged; this fixture has no repair choices', record.before.filter.length === 1 &&
+        record.before.filter[0].value === 'all' && record.before.filter[0].label === 'All issues' && record.before.filter[0].index === 0 &&
+        JSON.stringify(record.before.filter) === JSON.stringify(record.after.filter) &&
+        !record.before.applied && !record.after.applied && record.before.choices.length === 0 && record.after.choices.length === 0 && !record.after.error);
+      check(record, 'Completion keeps the reader focus', record.after.focus.sameAsCaptured && record.after.documentFocused && record.before.timeOrigin === record.after.timeOrigin);
+      check(record, 'Original lower finding remains available at the same reading position', record.readingPosition.passed && record.continuity.originalNodeConnected);
+      record.status = 'PASS';
+    } catch (error) {
+      record.status = 'FAIL'; record.error = error.message; record.failureKind = error.code ?? 'ASSERTION_OR_RUNTIME';
+      record.failureState = await panel.evaluate('globalThis.cvReportReading?.snapshot()').catch(() => null);
+      record.failureGeometry = await panel.evaluate('globalThis.cvReportReading?.geometry()').catch(() => null);
+      record.failureSource = await readSource().catch(() => null);
+      await panel.screenshot(resolve(evidence, name + '-failure.png')).catch(error => { record.screenshotError = error.message; });
+    } finally {
+      try {
+        await panel.evaluate('globalThis.cvReportReading?.restore()');
+        record.cleanup = await panel.evaluate('typeof globalThis.cvReportReading === "undefined"');
+        if (!record.cleanup) throw Error('Reading hook cleanup failed');
+      } catch (error) { record.status = 'FAIL'; record.cleanupError = error.message; }
+    }
+    console.log(JSON.stringify({ reportReadingCase: name, status: record.status, error: record.error, continuity: record.continuity }));
+    await saveReceipt();
+  }
+  const failed = receipt.reportReadingCases.filter(item => item.status !== 'PASS').length;
+  receipt.checks.push({ name: 'Native lower-report reading cases', total: receipt.reportReadingCases.length, failed, passed: failed === 0 });
+  if (failed) throw Error(failed + ' lower-report reading cases failed; original missing/disconnected nodes are retained in the receipt.');
+  if (receipt.checks.some(check => check.name === 'Panel runtime exception')) throw Error('Panel runtime exception during report-reading diagnostic.');
+}
+
 async function runRuntime() {
 try {
   const browser = context.browser();
@@ -481,8 +747,9 @@ try {
   const worker = context.serviceWorkers().find(item => item.url().includes(extension.id)) ?? await context.waitForEvent('serviceworker');
   await worker.evaluate(() => chrome.action.onClicked.addListener(tab => { globalThis.clearviewTestActionTab = tab; }));
   const page = context.pages()[0] ?? await context.newPage();
-  await page.goto('http://127.0.0.1:4173/?standalone=medical');
-  await page.locator('input[type=checkbox]').waitFor();
+  if (reportReadingOnly) await context.route(reportReadingUrl, route => route.fulfill({ path: resolve(root, 'tests/browser/fixtures/clearview-fallback-stress.html'), contentType: 'text/html; charset=utf-8' }));
+  await page.goto(reportReadingOnly ? reportReadingUrl : 'http://127.0.0.1:4173/?standalone=medical');
+  await page.locator(reportReadingOnly ? '#possible-100' : 'input[type=checkbox]').waitFor();
   const pageSession = await context.newCDPSession(page);
   const { targetInfo } = await pageSession.send('Target.getTargetInfo');
   const beforeAccess = await worker.evaluate(async () => {
@@ -511,6 +778,12 @@ try {
   receipt.panelTabs = await panel.evaluate('chrome.tabs.query({active:true,currentWindow:true})');
   await until(() => panel.evaluate(`Boolean(document.querySelector('.scan-button:not(:disabled)'))`), 'panel ready');
   await panel.evaluate('document.fonts.ready');
+  if (reportReadingOnly) {
+    const sourceTabId = receipt.afterActionAccess.actionTab?.id;
+    if (!Number.isInteger(sourceTabId) || !receipt.afterActionAccess.permitted) throw Error('Report-reading diagnostic requires genuine toolbar-granted source access.');
+    await runReportReadingCases(panel, page, extension.id, sourceTabId);
+    receipt.status = 'PASS'; await saveReceipt(); return;
+  }
   // This branch must precede help-only's early return and the full-runtime path.
   if (focusOnly) {
     const sourceTabId = receipt.afterActionAccess.actionTab?.id;
@@ -1020,7 +1293,7 @@ try {
   receipt.status = 'FAIL'; receipt.error = error.message;
   if (currentPanel) {
     receipt.failurePanel = await currentPanel.evaluate('document.body.innerText').catch(() => 'Unavailable');
-    await currentPanel.screenshot(resolve(helpOnly || focusOnly ? evidence : work, 'extension-failure.png')).catch(() => {});
+    await currentPanel.screenshot(resolve(helpOnly || focusOnly || reportReadingOnly ? evidence : work, 'extension-failure.png')).catch(() => {});
   }
   console.log(JSON.stringify({ status: receipt.status, error: receipt.error, checks: receipt.checks, rollbackDifferences: receipt.rollbackDifferences }, null, 2));
   await saveReceipt();
