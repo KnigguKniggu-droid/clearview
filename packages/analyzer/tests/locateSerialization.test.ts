@@ -17,6 +17,7 @@ function fixture(inline: string | null) {
 const originals = [
   null, '', 'color:#aaa;font-size:16px;opacity:1',
   'color:#aaa;outline:1px dashed blue!important;outline-offset:2px!important',
+  '/* original source spelling */color:#aaa;font-size:16px;opacity:1;outline:1px dashed blue!important;outline-offset:2px!important',
   '/* keep source spelling */color:#aaa;font-size:16px;margin-left:7px;margin-inline-start:13px!important',
 ];
 

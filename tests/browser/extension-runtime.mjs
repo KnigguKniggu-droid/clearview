@@ -690,7 +690,7 @@ async function runLocateSerializationCase(panel, page, extensionId, sourceTabId,
       globalThis.cvInlineSource = { snapshot: () => {
         const css = getComputedStyle(original), current = [...document.querySelectorAll('input')];
         return { url: location.href, timeOrigin: performance.timeOrigin, sameNode: original.isConnected && document.getElementById('contrast-target') === original && document.querySelectorAll('#contrast-target').length === 1,
-          sourceId: original.getAttribute('data-clearview-id'), text: original.textContent, rawStyle: original.getAttribute('style'),
+          sourceId: original.getAttribute('data-clearview-id'), text: original.textContent, rawStyle: original.getAttribute('style'), cssText: original.style.cssText,
           fields: current.map((node, index) => ({ sameNode: node === controls[index], id: node.id, checked: node.checked, value: node.value,
             attributes: [...node.attributes].filter(item => item.name !== 'data-clearview-id').map(item => [item.name, item.value]) })),
           computed: { color: css.color, backgroundColor: css.backgroundColor, opacity: css.opacity },
@@ -724,6 +724,40 @@ async function runLocateSerializationCase(panel, page, extensionId, sourceTabId,
     record.finding = finding;
     const locateSelector = '.finding button[aria-label=' + JSON.stringify('Find on Page: ' + finding.title) + ']';
     check(record, 'Actual source Locate control is unique', await panel.evaluate('document.querySelectorAll(' + JSON.stringify(locateSelector) + ').length') === 1);
+    record.styleProjection = await page.evaluate(() => {
+      const original = document.getElementById('contrast-target');
+      const grouped = element => {
+        const planned = document.createElement('div').style;
+        for (const priority of ['', 'important']) for (let index = 0; index < element.style.length; index++) {
+          const property = element.style.item(index);
+          if (element.style.getPropertyPriority(property) === priority) planned.setProperty(property, element.style.getPropertyValue(property), priority);
+        }
+        return planned.cssText;
+      };
+      const representations = element => ({ raw: element.getAttribute('style'), cssText: element.style.cssText, groupedCssText: grouped(element) });
+      const baseline = { raw: original.getAttribute('style'), cssText: original.style.cssText };
+      const projected = document.createElement('div');
+      if (baseline.raw !== null) projected.setAttribute('style', baseline.raw);
+      const originalProjection = representations(projected);
+      const locatorStyle = document.createElement('div').style;
+      locatorStyle.setProperty('outline', '3px solid #EF4444', 'important'); locatorStyle.setProperty('outline-offset', '4px');
+      const patches = ['outline', 'outline-offset'].map(property => ({ property, before: original.style.getPropertyValue(property),
+        beforePriority: original.style.getPropertyPriority(property), after: locatorStyle.getPropertyValue(property), afterPriority: locatorStyle.getPropertyPriority(property) }));
+      for (const patch of patches) projected.style.setProperty(patch.property, patch.after, patch.afterPriority);
+      const pulse = representations(projected);
+      // Match production cleanup's detached projection from the raw pulse.
+      const cleanup = document.createElement('div'); cleanup.setAttribute('style', pulse.raw ?? '');
+      for (const patch of patches) {
+        if (cleanup.style.getPropertyValue(patch.property) !== patch.after || cleanup.style.getPropertyPriority(patch.property) !== patch.afterPriority) continue;
+        if (patch.before) cleanup.style.setProperty(patch.property, patch.before, patch.beforePriority);
+        else cleanup.style.removeProperty(patch.property);
+      }
+      return { baseline, originalProjection, pulse, cleanup: representations(cleanup), patches,
+        scope: 'Read-only source values and detached predictions before native Locate; no private production state is read.' };
+    });
+    record.afterProjection = await source();
+    check(record, 'Detached style diagnostics do not alter the source', unchanged(record.before, record.afterProjection)
+      && record.afterProjection.rawStyle === record.before.rawStyle && record.afterProjection.mutations.length === 0);
     record.locate = await command(locateSelector, 'locate');
     check(record, 'Locate keeps accepted source and report identity', record.locate.request.clearviewId === finding.clearviewId
       && record.locate.request.reportId === record.scan.response.reportId && record.locate.response.reportId === record.scan.response.reportId
@@ -775,6 +809,18 @@ async function runLocateSerializationCase(panel, page, extensionId, sourceTabId,
     record.journeyError = { name: error.name, message: error.message }; throw error;
   } finally {
     record.finalSource = await source().catch(error => ({ readError: error.message }));
+    if (record.styleProjection && record.finalSource.mutations) {
+      const pulseRows = record.finalSource.mutations.filter(row => row.sameNode && row.outlineWidth === '3px' && row.outlineStyle === 'solid'
+        && row.outlineColor === 'rgb(239, 68, 68)' && row.priority === 'important');
+      const predicted = record.styleProjection.pulse;
+      record.styleDiagnostic = { actualPulseRaw: pulseRows.map(row => row.style),
+        pulseMatchesDetachedRaw: pulseRows.some(row => row.style === predicted.raw),
+        pulseMatchesDetachedCssText: pulseRows.some(row => row.style === predicted.cssText),
+        pulseMatchesDetachedGroupedCssText: pulseRows.some(row => row.style === predicted.groupedCssText),
+        actualCleanupRaw: record.cleaned?.rawStyle ?? null, actualCleanupCssText: record.cleaned?.cssText ?? null,
+        cleanupRestoredOriginalRaw: record.cleaned?.rawStyle === record.before?.rawStyle,
+        privateGuardOperands: 'NOT_OBSERVED; detached predictions and native source observations only' };
+    }
     record.finalProtocol = await panel.evaluate('globalThis.cvInlinePanel?.snapshot()').catch(error => ({ readError: error.message }));
     await panel.evaluate('globalThis.cvInlinePanel?.stop()');
     await page.evaluate(() => globalThis.cvInlineSource?.stop());

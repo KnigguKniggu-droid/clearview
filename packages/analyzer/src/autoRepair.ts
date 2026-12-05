@@ -383,7 +383,9 @@ export function highlightElement(root:AuditRoot,clearviewId:string,options:Highl
   const properties=new Map<string,HighlightPropertyPatch>();
   for(const property of ['outline','outline-offset']) properties.set(property,{before:element.style.getPropertyValue(property),beforePriority:element.style.getPropertyPriority(property),after:locatorStyle.getPropertyValue(property),afterPriority:locatorStyle.getPropertyPriority(property)});
   for(const [property,patch] of properties) projected.style.setProperty(property,patch.after,patch.afterPriority);
-  const expectedStyleRepresentations=[projected.style.cssText,plannedStyle(projected)];
+  // A live raw attribute can retain a declaration order different from cssText.
+  // Predict that raw serialization off-page as well; never adopt live host edits.
+  const expectedStyleRepresentations=[projected.getAttribute('style') ?? '',projected.style.cssText,plannedStyle(projected)];
   for(const [property,patch] of properties){
     // An earlier style write can synchronously change a later property.
     if(element.style.getPropertyValue(property)!==patch.before || element.style.getPropertyPriority(property)!==patch.beforePriority){properties.delete(property);continue;}
