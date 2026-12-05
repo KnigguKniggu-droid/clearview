@@ -424,7 +424,13 @@ button:active:not(:disabled) { transform: translateY(1px); }
   /* Keep both source actions reachable. Measure their wrapping height instead
      of assigning overlapping fixed positions to the individual buttons. */
   html:has(.portal-column.has-source-selection) { scroll-padding-bottom: calc(var(--cv-source-actions-space, 18rem) + env(safe-area-inset-bottom, 0px)); }
-  .app-shell:has(.portal-column.has-source-selection) { padding-bottom: calc(var(--cv-source-actions-space, 18rem) + env(safe-area-inset-bottom, 0px)); }
+  .app-shell:has(.portal-column.has-source-selection)::after {
+    /* A trailing spacer preserves room without changing ancestor padding,
+       which suppresses scroll anchoring when a pending Locate is rejected. */
+    content: '';
+    display: block;
+    height: calc(var(--cv-source-actions-space, 18rem) + env(safe-area-inset-bottom, 0px));
+  }
   .portal-column.has-source-selection .portal-viewport {
     padding-bottom: calc(var(--cv-source-actions-space, 18rem) + env(safe-area-inset-bottom, 0px));
     scroll-padding-bottom: calc(var(--cv-source-actions-space, 18rem) + env(safe-area-inset-bottom, 0px));

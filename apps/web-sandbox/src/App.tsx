@@ -27,6 +27,7 @@ type SelectedSource = { id: string; text: string };
 type AcceptedSource = { root: HTMLDivElement; target: HTMLElement; id: string; evidence: string; selection: SelectedSource; context?: SourceLocateContext };
 type WorkspaceLocateError = SourceLocateError & { clippedSource?: { root: HTMLDivElement; target: HTMLElement; id: string } };
 const SOURCE_CHANGED_MESSAGE = 'This source changed or is no longer on the page. Rescan to review the current content.';
+const SOURCE_FOUND_MESSAGE = 'Matching source found. ClearView tried to scroll to it and briefly added an outline. No charge was removed or disputed. Use Back to the finding I opened to continue.';
 function uniqueSource(root: HTMLElement, id: string): HTMLElement | undefined {
   const matches = Array.from(root.querySelectorAll<HTMLElement>('[data-clearview-id]')).filter(element => element.dataset.clearviewId === id);
   return matches.length === 1 ? matches[0] : undefined;
@@ -211,13 +212,23 @@ function Workspace() {
       reject(SOURCE_CHANGED_MESSAGE);
     } else if (isSourceProvablyClipped(request.root, request.id)) {
       reject(CLIPPED_SOURCE_MESSAGE, { root: request.root, target: request.target, id: request.id });
-    } else if (!highlightElement(request.root, request.id)) {
-      reject('This source is no longer on the page. Rescan to review the current content.');
     } else {
-      acceptedSource.current = { root: request.root, target: request.target, id: request.id, evidence: request.evidence, selection: request.selection, context: request.context };
-      setNotice('Matching source found. ClearView tried to scroll to it and briefly added an outline. No charge was removed or disputed. Use Back to the finding I opened to continue.');
+      // Commit the status as well as the source box before measuring the final
+      // scroll destination. Updating this paragraph after starting a smooth
+      // scroll moves the source under the fixed controls on a short viewport.
+      // The next layout effect revalidates and highlights before paint.
+      if (notice !== SOURCE_FOUND_MESSAGE) {
+        pendingLocate.current = request;
+        setNotice(SOURCE_FOUND_MESSAGE);
+        return;
+      }
+      if (!highlightElement(request.root, request.id)) {
+        reject('This source is no longer on the page. Rescan to review the current content.');
+      } else {
+        acceptedSource.current = { root: request.root, target: request.target, id: request.id, evidence: request.evidence, selection: request.selection, context: request.context };
+      }
     }
-  }, [selectedSource, view, report]);
+  }, [selectedSource, view, report, notice]);
   useLayoutEffect(() => {
     const recovery = pendingLocateRecovery.current;
     if (!recovery || selectedSource || notice !== recovery.message) return;
