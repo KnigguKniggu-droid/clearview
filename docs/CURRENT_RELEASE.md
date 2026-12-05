@@ -1,42 +1,42 @@
-# Current release — steadier reading while scans finish
+# Current release — keep expanded findings while Scan finishes
 
-Source [`d5bb1e14`](https://github.com/KnigguKniggu-droid/clearview/commit/d5bb1e14e441cb6f4d82ce84222a241955b0a281) is deployed at [ClearView](https://clearview-brown.vercel.app/). Vercel deployment `dpl_6ASRzYsm5uV6cgXrgtEFyomz5Qh4` is READY production. Public checks matched **40 files, eight routes and three expected 404s** at **12:20:04 UTC on December 5, 2026**. See [C235 release evidence](evidence/goal-cycle-235/release.json).
+Source [`223d4170`](https://github.com/KnigguKniggu-droid/clearview/commit/223d4170f9a22d03e163b2f381e666281fd688fd) is deployed at [ClearView](https://clearview-brown.vercel.app/). Vercel deployment `dpl_7qPPZze4PGsZTZph7nAnNA3dbipV` is READY production, with provider URL [clearview-8j932ap3k](https://clearview-8j932ap3k-kartikeya-lathi.vercel.app). Public HTTP/package checks matched **40 files, eight routes and three expected 404s** at **13:10:05 UTC on December 5, 2026**. See [C236 release evidence](evidence/goal-cycle-236/release.json).
 
 ## What changed
 
-When a reader scrolls through the summary while a Scan or Rescan is pending, the completed report can now preserve the same visible text. ClearView captures an existing summary text element and makes one residual position adjustment after the report layout changes. It leaves keyboard focus alone. It requires the same source page, document, request, text and viewport. A later change of input, focus or visibility cancels the adjustment.
+A Scan on the same page now keeps the expanded findings and “Other prices” lists open. ClearView refreshes the report while retaining the number of rows the reader chose to show. The tab, URL and document token must still match. Source changes reset the lists. Reading-position recovery continues to track original visible text and respect later user input.
 
-The native baseline exposed two visible wheel shifts of **86.39 px** and **49.58 px**. The candidate reduced them to **+0.39 px** and **−0.42 px**. PageDown controls remained within half a pixel, with no settled double adjustment observed. The source page’s choices, totals and repair state stayed unchanged.
+Display preferences remain separate from consent. Every refreshed report closes the change review and resets its selections. Optional financial removals remain off until the user selects them. Warm Civic Daylight, exact source binding and conflict-aware Restore remain in place.
 
-The test also needed correction. Raw scroll offset alone rejected a stable PageDown result and missed both wheel shifts. The new check follows the original visible text elements. Missing, disconnected, replaced, changed or invalid elements cannot silently pass. Source and focus assertions run before the reading-position assertion.
+The native baseline exposed a concrete failure: Scan reduced 24 rendered findings to 12 and removed finding 13 from the page, although the fresh report still contained it. In the candidate, the same original finding-13 node remains connected, with 24 findings before and after Scan. Its three original text anchors move **0.59375 px vertically and 0 px horizontally**. Finding 2 also remains connected, within **0.40625 px**. Both meet the unchanged 2 px tolerance. Independent review checked the measurements and actual before/after images.
 
-Warm Civic Daylight, explicit opt-in for financial changes, exact source binding and conflict-aware Restore remain in place.
+These lower-report cases use a nonfinancial fixture. They establish reading continuity for the measured findings, not financial consent or the geometry of “Other prices” rows.
 
 ## Verification
 
-[Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47517478339), job `145666133580`, passed **all 29 steps**:
+[Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47521873540), job `145679805105`, passed **all 29 steps**:
 
-- **1,665 workspace tests:** 945 analyzer, 68 reporting, 547 extension and 105 web tests.
+- **1,671 workspace tests:** 945 analyzer, 68 reporting, 553 extension and 105 web tests.
 - **250 deployment tests** and **196 browser E2E tests**.
-- **24 native focus cases**, recorded separately from the E2E count.
+- **24 native focus cases** and **two native lower-report reading cases**, recorded separately from the E2E count.
 
-Repeated analyzer coverage execution is not added to those totals. The new application unit cases reproduced five intended failures before the fix. Afterward, the full extension suite passed. The earlier unsupported-matcher attempt is preserved separately from the accepted failing baseline.
+Repeated analyzer coverage execution is not added to these totals. The native suites use the actual unpacked extension in controlled Chromium. The focus cases cover retained and moved attention during Scan/Rescan and one-shot lookup failures before Apply/Restore dispatch. The separate medical cases retain populated choices and totals and verify optional financial changes stay off. All 26 native cases and cleanup checks passed.
 
-The 24 native cases use the actual unpacked extension in controlled Chromium. They cover Scan/Rescan with retained attention, zero wheel, wheel and PageDown; plus Apply/Restore with active-tab and bound-tab lookups, retained attention, Tab, wheel and source changes. The lookup failures are injected once before dispatch. They do not reproduce a real Chrome outage or a timeout. All 24 cases and cleanup checks passed. An independent review viewed the before/after frames and checked all ten unchanged reading anchors.
+The [first candidate CI failure](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47521452728) remains recorded. An obsolete browser assertion expected Rescan to collapse the expanded list. The assertion was updated to require retained rows, with an explicit filter reset before the independent pagination check. The later exact-source run above passed. Native focus and reading steps were skipped in the failed run; they are not counted as observed there.
 
-Local and public HTTP gates verified the package and all staged files. The release uses the successful CI artifact. Four stable text assets retain explicitly checked newline-equivalent predecessor bytes; compiled runtime and extension files are CI-exact. The addressed C234 package remains available. The HTTP gates do not establish native current/predecessor-document interaction on the public site.
+The release uses the successful CI artifact. Four stable text assets retain explicitly checked newline-equivalent predecessor bytes; compiled runtime and extension files remain CI-exact. Local and public HTTP gates verified package bytes and staged files. The addressed C235 package remains available. These gates do not establish native current/predecessor-document interaction on the public site.
 
 ## Install or update the extension
 
-Build **cv-875b116e684e3a40** is available from the [installation guide](https://clearview-brown.vercel.app/?view=install) and [extension ZIP](https://clearview-brown.vercel.app/downloads/clearview-extension.zip).
+Build **cv-f0abf6d3f39cce30** is available from the [installation guide](https://clearview-brown.vercel.app/?view=install) and [extension ZIP](https://clearview-brown.vercel.app/downloads/clearview-extension.zip).
 
-The ZIP is **471,984 bytes**, SHA-256 `d008953dec3836eab3ea1b96b7e2aa931d910e0037cc3ee41360bef299380be2`. Payload SHA-256: `875b116e684e3a400a87a1614d0aae533054fc7434f1f34a4cb38f56e6630168`.
+The ZIP is **472,003 bytes**, SHA-256 `1e84096e7a345deb7aed67ce520bfc6faaaff467645f42b34c2892cac7112d38`. Payload SHA-256: `f0abf6d3f39cce3058aacb1c234411e99a407b114bed793d294d7b423fb870bb`.
 
-Restore page changes where possible. Replace the files in the permanent unpacked-extension folder. Select **Reload** in Chrome and reopen ClearView. Under **How to use ClearView**, confirm **Installed build cv-875b116e684e3a40**. Refresh the webpage and scan again. Reload can end the previous repair session. Downloading a ZIP or deploying the website does not update an unpacked extension automatically.
+Restore page changes where possible. Replace the files in the permanent unpacked-extension folder. Select **Reload** in Chrome and reopen ClearView. Under **How to use ClearView**, confirm **Installed build cv-f0abf6d3f39cce30**. Refresh the webpage and scan again. Reload can end the previous repair session. Downloading a ZIP or deploying the website does not update an unpacked extension automatically.
 
 ## Remaining limits
 
-This correction captures visible summary labels and text. Reading continuity farther down the receipt or findings list remains unmeasured. The user’s installed Chrome copy, docked-panel zoom, screen-reader speech and participant comprehension remain unverified. The earlier [C233 public Chrome spot check](evidence/goal-cycle-233/release.json) retains its original scope. Controlled CI zoom checks are separate from owner-Chrome checks. No full WCAG AAA or arbitrary-site reliability claim follows.
+Native reading measurements cover summary text and two finding rows at controlled viewports. They do not establish amount-row geometry, every changed report, or every zoom level. The user’s installed Chrome copy, docked-panel zoom, screen-reader speech and participant comprehension remain unverified. The earlier [C233 public Chrome spot check](evidence/goal-cycle-233/release.json) retains its original scope. Controlled CI checks do not establish full WCAG AAA conformance or arbitrary-site reliability.
 
 There is no fresh Google AI critique. The original conversation remains the review source. ClearView does not confirm actual financial liability or cancel server-side subscriptions. Imported reports remain read-only. Earlier public-site loading limits remain documented in [C217](evidence/goal-cycle-217/release.json) and [C218](evidence/goal-cycle-218/diagnostic.json).
 

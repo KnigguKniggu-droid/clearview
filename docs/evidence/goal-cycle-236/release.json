@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "cycle": 236,
+  "status": "PUBLIC_RUNTIME_VERIFIED_WITH_SCOPED_LIMITS",
+  "recordedAt": "2026-12-05T13:10:47.430328+00:00",
+  "runtimeSource": "223d4170f9a22d03e163b2f381e666281fd688fd",
+  "predecessorSource": "d5bb1e14e441cb6f4d82ce84222a241955b0a281",
+  "publicUrl": "https://clearview-brown.vercel.app/",
+  "deployment": {
+    "id": "dpl_7qPPZze4PGsZTZph7nAnNA3dbipV",
+    "providerUrl": "https://clearview-8j932ap3k-kartikeya-lathi.vercel.app",
+    "target": "production",
+    "readyState": "READY",
+    "projectId": "prj_Ft6tv6X2Ue69ktHiWRq9ts1PquCc",
+    "orgId": "team_7wOAWJqf7wCETlZ8mZEyZ6va",
+    "inspectionSha256": "27d24399de83562cc534e78b3d4df713a26841c08e0490cb81a0ca391f83ef1d"
+  },
+  "verification": {
+    "run": 47521873540,
+    "job": 145679805105,
+    "workflow": 432410168,
+    "attempt": 1,
+    "stepsPassed": 29,
+    "workspaceTests": 1671,
+    "workspaceBreakdown": {
+      "analyzer": 945,
+      "reporting": 68,
+      "extension": 553,
+      "web_sandbox": 105
+    },
+    "deploymentTests": 250,
+    "browserE2E": 196,
+    "nativeFocusCases": 24,
+    "nativeReportReadingCases": 2,
+    "coverageExecutionCountedAgain": false,
+    "ciReportSha256": "56f147349d3c2b4a5f90f85bd392c11c1afbfa8fbaf2cffd1ee9ae35633ab801",
+    "testCountsSha256": "eb0934a2b21730122b26848dd3c4aeb3b14304093cff99b9488454ca6cacfeab"
+  },
+  "nativeReading": {
+    "redRun": 47520866492,
+    "redSource": "f63a39b20b95bf1c76a475f8f1d49611e7b98dd7",
+    "redPassed": 1,
+    "redFailed": 1,
+    "greenPassed": 2,
+    "cases": [
+      {
+        "name": "surviving-lower-finding",
+        "continuity": {
+          "originalNodeConnected": true,
+          "freshFindingPresent": true,
+          "beforeRendered": 12,
+          "afterRendered": 12,
+          "sameNodeAtOrdinal": true,
+          "classification": "preserved"
+        },
+        "maximumVerticalDisplacementPx": 0.40625,
+        "originalAnchors": 3,
+        "cleanup": true
+      },
+      {
+        "name": "expanded-finding-13",
+        "continuity": {
+          "originalNodeConnected": true,
+          "freshFindingPresent": true,
+          "beforeRendered": 24,
+          "afterRendered": 24,
+          "sameNodeAtOrdinal": true,
+          "classification": "preserved"
+        },
+        "maximumVerticalDisplacementPx": 0.59375,
+        "originalAnchors": 3,
+        "cleanup": true
+      }
+    ],
+    "independentReviewSha256": "5adb5de2161e47cd5b21abaa866462d0507c2e098c4ce23ca45b4ac133da87d7",
+    "rootReviewSha256": "c19bee17d904b2378afea9950940c21c4088f6bb2221c5ae35ac2b07a0d1e4a4",
+    "scope": "Two lower-finding scenarios in the actual unpacked extension on an owned nonfinancial fixture. Amount-row geometry and financial consent are not measured by these cases."
+  },
+  "preservedFailure": {
+    "run": 47521452728,
+    "source": "d1d05f0ca776fcecbf83b8c888624d0ea8f099d2",
+    "conclusion": "failure",
+    "reason": "Legacy fallback assertion required rescan to collapse the report. Corrected expectation preserves expansion and separately tests filter reset.",
+    "nativeStepsSkipped": true
+  },
+  "artifacts": {
+    "build": {
+      "id": 15933249867,
+      "bytes": 3370552,
+      "sha256": "d357e6592f873b55a01fd7cf4c445abb835f41ecfb5b5c635e9b86bdac1f56f7"
+    },
+    "native": {
+      "id": 15933354705,
+      "name": "browser-evidence",
+      "bytes": 33657525,
+      "sha256": "4f8d42be6fbec15e5d1f09dbd0ab1b599a49a4165c1ae70219edbd8654b56cb7"
+    }
+  },
+  "extensionRelease": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-f0abf6d3f39cce30",
+    "payloadSha256": "f0abf6d3f39cce3058aacb1c234411e99a407b114bed793d294d7b423fb870bb",
+    "sha256": "1e84096e7a345deb7aed67ce520bfc6faaaff467645f42b34c2892cac7112d38",
+    "bytes": 472003,
+    "file": "clearview-extension-f0abf6d3f39cce3058aacb1c234411e99a407b114bed793d294d7b423fb870bb.zip"
+  },
+  "stage": {
+    "manifestSha256": "4a2fb367abd813cac29b7dfc6b88a3becee8381bda02dbb654ac79bbbb6bcaa6",
+    "bindingsSha256": "48f9d07371e675b2682223f79f5aa22aa7df2d84b36be85ba556887cf378d253",
+    "currentFiles": 39,
+    "retainedFiles": 1,
+    "newlineEquivalentPredecessorOverrides": [
+      "THIRD_PARTY_NOTICES.txt",
+      "favicon.svg",
+      "fonts/IBM-Plex-OFL.txt",
+      "fonts/ibm-plex.css"
+    ],
+    "compiledRuntimeAndExtensionCiExact": true
+  },
+  "http": {
+    "local": {
+      "status": "PASS_HTTP_PENDING_NATIVE",
+      "completedAt": "2026-12-05T13:09:18.043Z",
+      "receiptSha256": "71bb7c9cdb48dc6e1b81a91bd4f484fc966a99d3a62c5d9f5abb4f7872eecfe7"
+    },
+    "public": {
+      "status": "PASS_HTTP_PENDING_NATIVE",
+      "completedAt": "2026-12-05T13:10:05.357Z",
+      "receiptSha256": "38e3f4bc24777c8ba85a31718317a6be27a2fae0b3b462724c3152c6cde835c5"
+    },
+    "filesPerGate": 40,
+    "routesPerGate": 8,
+    "expected404sPerGate": 3,
+    "nativeDocumentWorkflowStatus": "PENDING_NATIVE"
+  },
+  "ownedServer": {
+    "session": 55914,
+    "closed": true,
+    "exitCode": 0,
+    "reason": "stdin-stop"
+  },
+  "executionNote": "The first local gate command rejected an incorrect relative stage path before starting a server. The corrected absolute-path invocation passed; no binding or predicate changed.",
+  "limits": [
+    "Owner-installed Chrome update, docked-panel zoom and assistive-technology speech remain unverified.",
+    "No fresh Google AI critique; original conversation remains the review source.",
+    "No full WCAG AAA, arbitrary-site reliability or actual financial-liability claim.",
+    "Private Liam film unchanged; full-speed playback/perceptual listening unperformed; older captures do not show current fixes.",
+    "Public video hosting, final Devpost submission, eligibility and late-entry acceptance remain pending separate authorization/confirmation."
+  ]
+}
