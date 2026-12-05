@@ -150,6 +150,90 @@ if (process.env.PILOT_CHECK_INVENTORY_ONLY !== '1') {
     }
     assert.equal(calls, 0);
   });
+  const emptyScreenshot = 'cdpSession.send: Protocol error (Page.captureScreenshot): Unable to capture screenshot';
+  function screenshotContext(outcomes, options = {}) {
+    let now = 0, screenshots = 0;
+    const calls = [], budgets = [];
+    const receipt = { actions: options.actions ?? [], views: [{}], ...(options.startCall ? { startCall: {} } : {}) };
+    const context = load(['captureOriginalPng'], {
+      receipt, recording: options.recording ?? false, fatalAsync: null, deadline: options.deadline ?? 180000,
+      performance: { now: () => now }, stamp: () => ({ elapsedMs: now }), save: () => {},
+      healthy: () => { assert(now < (options.deadline ?? 180000), 'Overall deadline'); },
+      bounded: async (promise, label, budget) => { budgets.push({ label, budget }); return await promise; },
+      cdp: { send: async (method, parameters) => {
+        calls.push(method);
+        if (method === 'Page.bringToFront') {
+          if (options.foregroundError) throw new Error(options.foregroundError);
+          return {};
+        }
+        assert.equal(method, 'Page.captureScreenshot');
+        assert.deepEqual(JSON.parse(JSON.stringify(parameters)), { format: 'png', fromSurface: true, captureBeyondViewport: false });
+        const outcome = outcomes[screenshots++]; assert(outcome, 'No unplanned screenshot attempt');
+        now += outcome.elapsedMs ?? 0;
+        if (outcome.error) throw new Error(outcome.error);
+        return { data: 'fabricated-png-base64' };
+      } },
+      page: {
+        waitForFunction: async () => { calls.push('visible-document'); },
+        evaluate: async () => { calls.push('two-animation-frames'); return { visibility: 'visible', readyState: 'complete', hasFocus: true, animationFrames: 2 }; },
+      },
+    });
+    return { context, receipt, calls, budgets, screenshots: () => screenshots };
+  }
+  test('initial exact empty-image failure may retry after fresh readiness checks and retains both attempts', async () => {
+    const f = screenshotContext([{ error: emptyScreenshot }, {}]);
+    assert.deepEqual(JSON.parse(JSON.stringify(await f.context.captureOriginalPng('native-raster-before-recording'))), { data: 'fabricated-png-base64' });
+    assert.equal(f.screenshots(), 2);
+    assert.deepEqual(f.calls, Array(2).fill(['Page.bringToFront', 'visible-document', 'two-animation-frames', 'Page.captureScreenshot']).flat());
+    assert.equal(f.receipt.screenshotPreflight.attempts[0].error.message, emptyScreenshot);
+    assert.equal(f.receipt.screenshotPreflight.attempts[0].retryAllowed, true);
+    assert.equal(f.receipt.screenshotPreflight.attempts[1].status, 'CAPTURED');
+    assert(f.budgets.every(item => item.budget > 0 && item.budget <= 6000));
+  });
+  test('three initial empty-image failures stop without a fourth screenshot', async () => {
+    const f = screenshotContext(Array(3).fill({ error: emptyScreenshot }));
+    await assert.rejects(f.context.captureOriginalPng('native-raster-before-recording'), { message: emptyScreenshot });
+    assert.equal(f.screenshots(), 3); assert.equal(f.receipt.screenshotPreflight.attempts.length, 3);
+    assert.equal(f.receipt.screenshotPreflight.attempts[2].retryAllowed, false);
+    assert.equal(f.receipt.screenshotPreflight.status, 'FAILED');
+  });
+  for (const error of ['Protocol target closed', 'Initial original PNG: deadline; stop take, no subsequent action']) {
+    test(`initial screenshot does not retry ${error}`, async () => {
+      const f = screenshotContext([{ error }]);
+      await assert.rejects(f.context.captureOriginalPng('native-raster-before-recording'), { message: error });
+      assert.equal(f.screenshots(), 1); assert.equal(f.receipt.screenshotPreflight.attempts[0].retryAllowed, false);
+    });
+  }
+  for (const deadline of [180000, 4500]) {
+    test(`initial empty-image failure cannot retry after the ${deadline === 4500 ? 'global' : 'six-second'} budget`, async () => {
+      const budget = Math.min(deadline, 6000);
+      const f = screenshotContext([{ error: emptyScreenshot, elapsedMs: budget }], { deadline });
+      await assert.rejects(f.context.captureOriginalPng('native-raster-before-recording'), { message: emptyScreenshot });
+      assert.equal(f.screenshots(), 1); assert.equal(f.receipt.screenshotPreflight.attempts[0].retryAllowed, false);
+      assert(f.budgets.every(item => item.budget > 0 && item.budget <= budget));
+    });
+  }
+  test('a readiness failure never qualifies as a screenshot retry even with the same error text', async () => {
+    const f = screenshotContext([], { foregroundError: emptyScreenshot });
+    await assert.rejects(f.context.captureOriginalPng('native-raster-before-recording'), { message: emptyScreenshot });
+    assert.equal(f.screenshots(), 0); assert.equal(f.receipt.screenshotPreflight.attempts.length, 1);
+    assert.equal(f.receipt.screenshotPreflight.attempts[0].phase, 'bring-forward');
+    assert.equal(f.receipt.screenshotPreflight.attempts[0].retryAllowed, false);
+  });
+  for (const options of [{ recording: true }, { startCall: true }, { actions: [{}] }]) {
+    test(`initial label cannot enable retries after recorded activity ${JSON.stringify(options)}`, async () => {
+      const f = screenshotContext([{ error: emptyScreenshot }], options);
+      await assert.rejects(f.context.captureOriginalPng('native-raster-before-recording'), { message: emptyScreenshot });
+      assert.equal(f.screenshots(), 1); assert.equal(f.receipt.screenshotPreflight, undefined);
+      assert.deepEqual(f.calls, ['Page.captureScreenshot']);
+    });
+  }
+  test('ordinary scene screenshots remain fail-fast even before the recorder flag is set', async () => {
+    const f = screenshotContext([{ error: emptyScreenshot }]);
+    await assert.rejects(f.context.captureOriginalPng('fee-located-source'), { message: emptyScreenshot });
+    assert.equal(f.screenshots(), 1); assert.equal(f.receipt.screenshotPreflight, undefined);
+    assert.deepEqual(f.calls, ['Page.captureScreenshot']);
+  });
   function responseContext() {
     const bytes = Buffer.from('served'), url = 'http://127.0.0.1:4173/';
     let tick = 0; const detached = [];

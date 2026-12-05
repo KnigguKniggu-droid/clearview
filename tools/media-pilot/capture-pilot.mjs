@@ -294,6 +294,59 @@ async function geometry(selector) {
     return { viewport: { width: innerWidth, height: innerHeight, dpr: devicePixelRatio }, scrollX, scrollY, regions };
   }), 'Measure original logical regions');
 }
+async function captureOriginalPng(name) {
+  const parameters = { format: 'png', fromSurface: true, captureBeyondViewport: false };
+  // Only the first, pre-recording raster check may retry this known empty-image
+  // response. Every later screenshot remains a single, fail-fast operation.
+  if (name !== 'native-raster-before-recording' || recording || receipt.startCall
+    || receipt.actions.length !== 0 || receipt.views.length !== 1) {
+    return await bounded(cdp.send('Page.captureScreenshot', parameters), 'Original PNG');
+  }
+  assert(!receipt.screenshotPreflight, 'Only one initial screenshot preflight');
+  const end = Math.min(deadline, performance.now() + 6000);
+  const preflight = { status: 'CHECKING', maxAttempts: 3, budgetMs: 6000, attempts: [], started: stamp() };
+  receipt.screenshotPreflight = preflight; save();
+  async function step(operation, label) {
+    healthy();
+    const remaining = Math.floor(end - performance.now());
+    assert(remaining > 0, `${label}: initial screenshot preflight deadline`);
+    return await bounded(operation(), label, remaining);
+  }
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    healthy();
+    assert(!recording && !receipt.startCall && receipt.actions.length === 0, 'Preflight cannot cross into a recorded action');
+    const row = { attempt, phase: 'bring-forward', started: stamp() };
+    preflight.attempts.push(row); save();
+    try {
+      await step(() => cdp.send('Page.bringToFront'), 'Initial page foreground');
+      row.phase = 'document-ready'; save();
+      await step(() => page.waitForFunction(() => document.visibilityState === 'visible' && document.readyState === 'complete',
+        null, { timeout: Math.max(1, Math.floor(end - performance.now())) }), 'Initial visible document');
+      row.phase = 'animation-frames'; save();
+      row.readiness = await step(() => page.evaluate(() => new Promise(resolveReady => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolveReady({ visibility: document.visibilityState,
+          readyState: document.readyState, hasFocus: document.hasFocus(), animationFrames: 2 })));
+      })), 'Initial animation frames');
+      assert(row.readiness.visibility === 'visible' && row.readiness.readyState === 'complete', 'Initial page must remain visible and ready');
+      row.phase = 'screenshot'; save();
+      const image = await step(() => cdp.send('Page.captureScreenshot', parameters), 'Initial original PNG');
+      healthy();
+      assert(performance.now() < end, 'Initial screenshot preflight deadline');
+      row.status = 'CAPTURED'; row.finished = stamp();
+      preflight.status = 'CAPTURED_PENDING_FRAME_CHECKS'; preflight.finished = stamp(); save();
+      return image;
+    } catch (error) {
+      row.status = 'FAILED'; row.error = { name: error.name, message: error.message }; row.finished = stamp();
+      row.retryAllowed = row.phase === 'screenshot'
+        && error.message === 'cdpSession.send: Protocol error (Page.captureScreenshot): Unable to capture screenshot'
+        && attempt < 3 && performance.now() < end && !fatalAsync
+        && !recording && !receipt.startCall && receipt.actions.length === 0;
+      preflight.status = row.retryAllowed ? 'RETRYING_INITIAL_EMPTY_IMAGE' : 'FAILED'; save();
+      if (!row.retryAllowed) { preflight.finished = stamp(); save(); throw error; }
+    }
+  }
+  throw new Error('Initial screenshot preflight exhausted');
+}
 async function frame(name, selector, holdMs = 4000, position = true) {
   healthy();
   if (position) {
@@ -316,7 +369,7 @@ async function frame(name, selector, holdMs = 4000, position = true) {
   receipt.views.push(row); save();
   assert(receipt.views.length <= receipt.limits.screenshotCount);
   row.sourceBeforeImage = await state();
-  const image = await bounded(cdp.send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false }), 'Original PNG');
+  const image = await captureOriginalPng(name);
   const bytes = Buffer.from(image.data, 'base64');
   assert(bytes.length <= receipt.limits.screenshotBytesEach);
   screenshotBytes += bytes.length; assert(screenshotBytes <= receipt.limits.screenshotBytesTotal);
