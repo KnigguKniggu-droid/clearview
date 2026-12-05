@@ -1,37 +1,33 @@
-# Current release — numbered extension Help
+# Current release — clearer reviewed field names
 
-C219 source [`f94e2bb`](https://github.com/KnigguKniggu-droid/clearview/commit/f94e2bb39317baa6834315fde36e5893fdeef6bf) is deployed at [ClearView](https://clearview-brown.vercel.app/). Deployment `dpl_BXHyqySJxYZAALK9yWTmFXh8eNdr` is READY production at [the provider URL](https://clearview-68k9jsaiv-kartikeya-lathi.vercel.app/). Exact public checks passed **40 files, eight routes and three expected 404s** at **23:39:31.988 UTC on December 4, 2026**. All 51 requests succeeded on their first attempt. Seven verification inputs stayed unchanged, and the owned staging server closed. See [compact C219 evidence](evidence/goal-cycle-219/release.json).
-
-The commit carrying this release record includes the tested source. Verification below comes from the exact-source feature run. No separate C219 main CI result is claimed.
+Source [`b88c58f`](https://github.com/KnigguKniggu-droid/clearview/commit/b88c58fa5f8622bc042aeaeef0a13423e6504fed) is deployed at [ClearView](https://clearview-brown.vercel.app/). Deployment `dpl_4zDRkAZnRtdFF3tm5WPehKgWuQG5` is READY production. Exact public checks passed **41 files, eight routes and three expected 404s** at **01:32:04.686 UTC on December 5, 2026**. All 52 requests succeeded on their first attempt. Verification inputs stayed unchanged and the owned staging server closed. See [C224 evidence](evidence/goal-cycle-224/release.json).
 
 ## What changed
 
-The extension's **How to use ClearView** guide now shows native numbers beside its five existing steps. Copy, source binding, financial opt-in, separate Apply and conflict-aware Restore remain unchanged. Help still starts closed. Installed-build details remain beside installation/update guidance at the bottom of Help.
+In the medical sample, Review now proposes **Patient date of birth** and **Insurance member ID** instead of the format hints **MM / DD / YYYY** and **Member ID**. The shared analyzer prefers a short nearby label only when a dedicated field wrapper and the control's authored name or ID corroborate it. Ordinary negative-tabindex focus containers can surround that field. Hidden, private, role-marked and explicitly interactive contexts remain excluded.
 
-**The web application's JavaScript and CSS are unchanged from C217.** This release updates the extension package and its Help presentation; it is not a new web-app redesign.
+These remain guessed names that the user must review. ClearView checks the actual label, target and ancestor identities again before Apply. An old review cannot authorize an equal-looking replacement. Financial changes still require explicit opt-in. Restore preserves later host changes. This release improves a field-name proposal; it is not a complete accessibility certification or a new visual redesign.
+
+## Verified behavior
+
+[Exact-source CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47460387130), job `145484205609`, passed all **28 steps** on attempt 1: **1,560 workspace tests, 250 deployment tests and 192 Chromium tests**. The 939-test coverage rerun is not counted again. Fifteen specialized receipt families also report PASS. No separate main-branch CI result is claimed for the release-record commit.
+
+At 320px and 1440px, the medical browser tests selected only the two name repairs. Actual Chromium accessibility-tree records retain the same backend DOM and source IDs. After Apply, both exact reviewed names appear. Restore returns the original names and full source markup. Synthetic entered values stay unchanged and out of exported reports. The selected membership and $334 due / $29.99 monthly amounts remain unchanged. No source input, change or submit event was recorded.
+
+Independent review inspected all four original target-card screenshots and the raw accessibility-tree records. Root inspected the desktop date-of-birth and narrow insurance images. The target names and guessed-name caution are readable. These scrolled screenshots do not prove visibility of the entire dialog or its action area at once.
 
 ## Install or update the extension
 
-The verified build is **cv-de44cecdf5f889df**. The [extension download](https://clearview-brown.vercel.app/downloads/clearview-extension.zip) is **470,373 bytes**, SHA-256 `c06d37f743eaa96f93519c0bca7af67de51377698b04bfb496dc3ad068a0653f`. Payload SHA-256: `de44cecdf5f889df9e9f4d26b012fc18a1dd9525a47d975c95f3db70148ef575`. These hashes establish byte consistency, not source authenticity or an installed update.
+The new build is **cv-64459de596ad04cb**. The [extension ZIP](https://clearview-brown.vercel.app/downloads/clearview-extension.zip) is **470,941 bytes**, SHA-256 `5ebfc7e8500e96b9ee0215a0e3cbf4b7d11e71c157d903ea66d8b286564d4d0c`. Payload SHA-256: `64459de596ad04cb8ed77ee5623f2ce6ead0e20c062b1e912334657a87cb7e09`.
 
-Follow the [installation guide](https://clearview-brown.vercel.app/?view=install). Restore page changes where possible, replace the files in the permanent unpacked-extension folder, select **Reload** in Chrome, and reopen ClearView. Open **How to use ClearView**, scroll to support details and confirm **Installed build cv-de44cecdf5f889df**. Refresh the webpage and scan again. Reload can end the previous repair session. Downloading the ZIP or deploying the website does not update an unpacked extension automatically.
+Follow the [installation guide](https://clearview-brown.vercel.app/?view=install). Restore page changes where possible, replace the files in the permanent unpacked-extension folder, select **Reload** in Chrome, and reopen ClearView. Under **How to use ClearView**, confirm **Installed build cv-64459de596ad04cb**. Refresh the webpage and scan again. Reload can end the previous repair session. Downloading the ZIP or deploying the site does not update an unpacked extension automatically.
 
-## Verified scope
+## Preserved failures and limits
 
-[Exact-source feature CI](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47446613943), job `145437574519`, passed all **28 steps** on attempt 1: **1,492 workspace tests, 250 deployment tests and 190 Chromium tests**. All 15 specialized receipt families passed. The repeated 871-case analyzer coverage run is not counted again. No actual test failure or retry was found in the reviewed log and artifact.
+The [first candidate](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47456729624) failed because its ancestor guard rejected legitimate programmatic-focus containers. The [second candidate](https://github.com/KnigguKniggu-droid/clearview/actions/runs/47458747645) reached the correct proposals but failed before Apply because screenshot caret hiding inserted empty style attributes. The final test preserves caret behavior and checks complete source state around each capture. No equality assertion was relaxed. See [implementation history](GOAL_CYCLE_222.md).
 
-The named Help gate passed **13 checks**. At 320/420/620 pixels, native Tab reached Help after an explicit programmatic Scan-focus starting point. Native Enter opened and closed it. The measured summary targets were 48px tall with a 3px solid focus ring. Help text was 16px and build metadata 14px. No Help page command or report was created; recorded medical source identity and the selected checkbox stayed unchanged.
+[C217](evidence/goal-cycle-217/release.json) and [C218](evidence/goal-cycle-218/diagnostic.json) retain their distinct public-site loading failures before toolbar or Scan. This controlled release does not establish their causes or fixes. Existing Help guidance remains from [C219](evidence/goal-cycle-219/release.json).
 
-All nine original viewport captures received independent and root visual review. Numbering and focus outlines are visible; all five numbers appear in the 620px expanded view. Narrower views need ordinary scrolling. The complete build identifier fits after scrolling at all three widths. Help remains dense, and comprehension is unmeasured. Scoped 7:1 text checks passed; this is not full AAA or whole-browser keyboard acceptance. Other specialized image sets received no fresh visual audit in this release review.
+The owner's installed Chrome update, arbitrary-site reliability, spoken screen-reader behavior, representative-user comprehension and full WCAG AAA compliance remain unverified. Page changes do not cancel provider subscriptions or verify bills. Imported reports remain read-only evidence.
 
-## Retained diagnostic outcomes
-
-[C217 evidence](evidence/goal-cycle-217/release.json) preserves its separate loading-site navigation timeout before toolbar or Scan. [C218 evidence](evidence/goal-cycle-218/diagnostic.json) preserves HTTP 200 commitment followed by no body within 21 reads / 9,586.369ms, also before toolbar or Scan. Both loading Scan journeys remain unobserved. Their causes remain UNKNOWN; C219's controlled tests do not turn either result into a demonstrated fix. Neither public diagnostic was rerun for this release.
-
-Earlier [C215](evidence/goal-cycle-215/release.json), [C214](evidence/goal-cycle-214/release.json), [C210](evidence/goal-cycle-210/release.json) and [C212](evidence/goal-cycle-212/review.json) records retain their distinct CI, transport, source-refusal and capture outcomes. No historical failure is relabeled.
-
-## Remaining limits and submission
-
-Owner-installed Chrome, speech/screen-reader behavior, representative-user comprehension, arbitrary-site reliability, full keyboard traversal and full WCAG/AAA conformance remain unverified. Native current/predecessor-document workflows remain pending. Findings identify possible issues, not certified failures or a verified bill. Websites can react to changed controls; a local edit does not cancel a subscription. Imported reports remain read-only. Captured export Blob equality does not verify downloaded-file delivery.
-
-The original Google AI conversation still requires human verification. Historical private Liam/1080p60 media and the separate C159 opening remain preserved; they do not show this release. Current product capture and fresh audiovisual acceptance remain pending. Public media hosting and final Devpost submission remain pending authorization and eligibility confirmation. The deadline has passed; late-entry permission remains UNKNOWN. See [submission state](SUBMISSION.md).
+The Liam demo film remains under revision. Actual Figma caption proofs exposed occlusion and text-size problems; they were rejected for final-film use. No new film, public video hosting or final Devpost submission is claimed. Eligibility and late-entry permission remain unconfirmed.

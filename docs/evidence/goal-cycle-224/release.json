@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "cycle": 224,
+  "date": "2026-12-05",
+  "source": "b88c58fa5f8622bc042aeaeef0a13423e6504fed",
+  "status": "DEPLOYED_HTTP_VERIFIED",
+  "deployment": {
+    "deploymentId": "dpl_4zDRkAZnRtdFF3tm5WPehKgWuQG5",
+    "providerUrl": "https://clearview-73tic0u2r-kartikeya-lathi.vercel.app",
+    "alias": "https://clearview-brown.vercel.app",
+    "readyState": "READY",
+    "target": "production"
+  },
+  "extension": {
+    "schemaVersion": 1,
+    "version": "1.0.0",
+    "buildId": "cv-64459de596ad04cb",
+    "payloadSha256": "64459de596ad04cb8ed77ee5623f2ce6ead0e20c062b1e912334657a87cb7e09",
+    "sha256": "5ebfc7e8500e96b9ee0215a0e3cbf4b7d11e71c157d903ea66d8b286564d4d0c",
+    "bytes": 470941,
+    "file": "clearview-extension-64459de596ad04cb8ed77ee5623f2ce6ead0e20c062b1e912334657a87cb7e09.zip"
+  },
+  "ci": {
+    "run": 47460387130,
+    "job": 145484205609,
+    "attempt": 1,
+    "successfulSteps": 28,
+    "workspaceTests": 1560,
+    "deploymentTests": 250,
+    "browserTests": 192,
+    "coverageRerunNotCounted": 939,
+    "separateMainCI": "NOT_CLAIMED"
+  },
+  "medicalVerification": {
+    "widths": [
+      320,
+      1440
+    ],
+    "names": [
+      "Patient date of birth",
+      "Insurance member ID"
+    ],
+    "selectedNameRepairs": 2,
+    "financialChoiceSelected": false,
+    "financialCommitmentsUnchanged": true,
+    "syntheticValuesPreserved": true,
+    "reportExcludesSyntheticValues": true,
+    "sourceAndBackendIdentityPreserved": true,
+    "exactSourceAndAXRestored": true,
+    "sourceEvents": [],
+    "independentReviewSha256": "0d0e125ea3d363c0a13b184e06fd72c85787a166f6b014f5542ebc04c3635851",
+    "originalReviewImagesViewedByIndependentReviewer": 4,
+    "rootViewed": [
+      "1440px DOB",
+      "320px insurance"
+    ],
+    "wholeDialogVisibilityClaimed": false
+  },
+  "http": {
+    "files": 41,
+    "routes": 8,
+    "expected404s": 3,
+    "requests": 52,
+    "attempts": 52,
+    "retries": 0,
+    "httpCompletedAt": "2026-12-05T01:32:04.686Z",
+    "inputsUnchanged": true,
+    "receiptSha256": "42c5653317b0e4827df7a0e33680baf5b98f784073066f6ae70c8bea07f8b9a8",
+    "providerInspectLogSha256": "4d7f8a97abacdd9c98e251fb6d96b7d58df6512b34085314cb8cb200f1f60be0"
+  },
+  "artifacts": {
+    "verifiedBuild": {
+      "id": 15907840200,
+      "bytes": 3365655,
+      "sha256": "5840de25941144a3537bbccac795557c5275f24f10f5f7183f2b228bb5d1ee78"
+    },
+    "browserEvidence": {
+      "id": 15907860344,
+      "bytes": 30062187,
+      "sha256": "141546694540806a6459e509de91b3833824d519741d7fc2f9e3577ea9fc54b5"
+    }
+  },
+  "retainedFailures": [
+    {
+      "source": "0767eb3c9527e16a861925268ba128440bc03726",
+      "run": 47456729624,
+      "cause": "Negative tabindex ancestors rejected the proposed nearby labels."
+    },
+    {
+      "source": "dd304452e31b2ad490f23ed4fffb580c94301852",
+      "run": 47458747645,
+      "cause": "Screenshot caret hiding added empty source style attributes before Apply."
+    }
+  ],
+  "limits": [
+    "owner-installed Chrome update unverified",
+    "screen-reader speech unmeasured",
+    "arbitrary-site correctness not established",
+    "full WCAG AAA not established",
+    "representative-user comprehension unmeasured",
+    "final film and submission incomplete"
+  ]
+}
